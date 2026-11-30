@@ -1,14 +1,14 @@
 {
- "startedAt": "2026-11-23T22:07:02+00:00",
+ "startedAt": "2026-11-30T23:29:04+00:00",
  "domains": [
   "geo",
   "housing",
   "work",
   "immigration"
  ],
- "lastSuccessfulCheckAt": "2026-11-23T22:13:49+00:00",
- "lastSuccessfulUpdateAt": "2026-11-23T22:13:49+00:00",
+ "lastSuccessfulCheckAt": "2026-11-30T23:37:55+00:00",
+ "lastSuccessfulUpdateAt": "2026-11-30T23:37:55+00:00",
  "status": "updated",
  "errors": [],
- "finishedAt": "2026-11-23T22:13:49+00:00"
+ "finishedAt": "2026-11-30T23:37:55+00:00"
 }
