@@ -23,6 +23,8 @@
     "services:check": "python3 -I pipeline/services/check.py",
     "lmia:refresh": "python3 -I pipeline/lmia/run.py",
     "lmia:check": "python3 -I pipeline/lmia/check.py",
+    "lmia:docs:check": "node scripts/check-lmia-docs.mjs",
+    "lmia:docs:update": "node scripts/check-lmia-docs.mjs --write",
     "check:directories": "node scripts/check-services.mjs && node scripts/check-lmia.mjs"
   },
   "dependencies": {

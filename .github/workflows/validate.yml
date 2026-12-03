@@ -45,6 +45,7 @@ jobs:
           npm run services:check
           python3 -I pipeline/services/test_services.py
           npm run lmia:check
+          npm run lmia:docs:check
           python3 -I -m unittest discover -s pipeline/lmia -p 'test_*.py'
           npm run check:directories
           python3 -I pipeline/tests/test_standalone_publication.py
