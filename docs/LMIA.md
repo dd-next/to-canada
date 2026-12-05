@@ -4,19 +4,47 @@ The LMIA History page uses local, validated releases from Employment and Social
 Development Canada (ESDC), under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
 Official catalogue: [Temporary Foreign Worker Program: Positive LMIA Employers List](https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97).
 
-## Current catalogue and verification
+## Current published snapshot
 
-The official catalogue recovered on 7 November 2026 UTC. It lists 80 resources
-(including language alternatives), from which the pipeline selects 40
-non-overlapping reporting periods covering 20 June 2014–30 June 2026.
-The current published counts, coverage gaps and check result are always in
-`public/data/lmia/metadata.json`; a catalogue listing alone does not establish
-that every source file has been parsed successfully.
+[Committed metadata](../public/data/lmia/metadata.json) is the source of truth
+for published counts, reporting coverage, source status and check timestamps.
 
-The first recovered canonical refresh validated 261,651 records across 28
-periods. The remaining releases exposed French `Remarques:` footers, undefined
-legacy Windows-1252 bytes and explicit `(blank)` employer markers. The parser
-keeps the notes, preserves undefined bytes reversibly with an encoding audit,
+<!-- lmia:summary:start -->
+The committed snapshot contains **448,552 published records** across
+**40 non-overlapping reporting periods**, covering **20 June 2014–30 June 2026**.
+
+- Dataset status (`status`): `ok`.
+- Reported coverage gaps (`coverage.gaps`): **0**; recorded source errors (`errors`): **0**.
+- Selected resources (`resources.length`): **40**; catalogue resources (`catalogue.resourceCount`): **80**, including alternatives.
+- Last successful source check (`lastSuccessfulCheckAt`): `2026-12-03T10:42:46+00:00`.
+- Last content update (`lastSuccessfulUpdateAt`): `2026-11-11T16:39:16+00:00`.
+<!-- lmia:summary:end -->
+
+The check date and content-update date have different meanings; reading or
+editing this documentation does not establish a new successful source check.
+Coverage describes the reporting intervals represented in the committed
+snapshot. An `ok` status and no reported gaps do not establish that the
+publisher's list includes every Canadian employer or every LMIA decision.
+ESDC excludes personal names and cautions that employer names may contain errors.
+
+The row count includes explicit unnamed-employer records such as `(blank)`.
+It is not a count of unique employers, approved LMIAs, approved positions,
+work permits, arrivals or current vacancies. Missing or suppressed counts
+remain unknown; names and addresses are not merged into inferred legal entities.
+
+## Catalogue recovery and verification
+
+The official catalogue recovered on 7 November 2026 UTC. Selected resources,
+excluded language/format alternatives and reporting periods are recorded in the
+metadata. A catalogue listing alone does not establish that every source file
+has been parsed successfully.
+
+During recovery on 7 November, the first canonical refresh validated 261,651
+records across 28 periods. Those figures describe an intermediate snapshot,
+not the current published totals above. The remaining releases exposed French
+`Remarques:` footers, undefined legacy Windows-1252 bytes and explicit `(blank)`
+employer markers. The parser keeps the notes, preserves undefined bytes
+reversibly with an encoding audit,
 and includes unnamed rows and their approval counts without inferring an
 employer identity. The UI shows unresolved characters as visible hexadecimal
 escapes and separates unnamed records from known name/location totals.
@@ -32,40 +60,43 @@ permissions, refreshes only its isolated checkout, and retains source bytes and
 validation evidence as a seven-day Actions artifact. It never commits or
 deploys. Ordinary pull-request checks continue to use offline fixtures.
 
-## Initial coverage and source outage
+## Historical initial import and source outage (7 November 2026)
 
-The initial snapshot is **partial**: 12,823 published rows covering
-**1 April–30 September 2021**, split into two non-overlapping releases:
+The initial snapshot was **partial**: 12,823 published rows covering
+**1 April–30 September 2021**, split into two non-overlapping releases.
+This section records the initial import, not the current coverage:
 
 | Period | Rows | Known approved positions | NOC version | Official source |
 | --- | ---: | ---: | --- | --- |
 | 2021 Q2 | 8,168 | 21,813 | 2011 | [ESDC workbook](https://www.esdc.gc.ca/ouvert-open/bca-seb/imt-lmi/TFWP_2021Q2_Positive_EN.xlsx) |
 | 2021 Q3 | 4,655 | 13,193 | 2011 | [ESDC workbook](https://www.esdc.gc.ca/ouvert-open/bca-seb/ae-ei/TFWP_2021Q3_Positive_EN.xlsx) |
 
-These workbooks publish approved **positions**, not approved LMIA counts; the
-latter stay unknown. All provinces and territories and the publisher's separate
-head-office-outside-Canada category occur in these files. Names and addresses
-are preserved with whitespace cleanup; we do not infer current vacancies or
-combine similarly named legal entities.
+These two workbooks published approved **positions**, not approved LMIA counts;
+the latter were unknown in the initial import. All provinces and territories
+and the publisher's separate head-office-outside-Canada category occurred in
+these files. Names and addresses are preserved with whitespace cleanup; we do
+not infer current vacancies or combine similarly named legal entities.
 
-On 7 November 2026 UTC, the official catalogue/API, its JSON/XML alternatives
-and `open.canada.ca` resource downloads returned HTTP 503 connection timeouts.
+During the initial import on 7 November 2026 UTC, the official catalogue/API,
+its JSON/XML alternatives and `open.canada.ca` resource downloads returned
+HTTP 503 connection timeouts.
 An independent web fetch also timed out. The two workbooks above remained
 accessible on ESDC's official host. Their headings, row counts, content hashes,
 notes and reporting periods were verified against the downloaded bytes.
 
 [LMIA Watch's resource manifest](https://lmiawatch.ca/downloads/esdc_resources.csv)
 was used **only to discover official download URLs and catalogue identifiers**.
-None of its employer data or aggregates are imported. Its list contains 40
-positive-release references spanning 20 June 2014–30 June 2026, of which 38
-remain unavailable in this snapshot. That secondary list does **not** establish
-the current official catalogue's completeness. The page shows this limitation,
-missing intervals, failed resources and the separate discovery attribution.
-`lastSuccessfulCheckAt` for the complete series remains `null`; successful
-official per-resource retrieval dates remain real.
+None of its employer data or aggregates were imported. At that stage, its list
+contained 40 positive-release references spanning 20 June 2014–30 June 2026,
+of which 38 were unavailable to the initial import. That secondary list did
+**not** establish the official catalogue's completeness. The initial page
+showed missing intervals, failed resources and the separate discovery attribution.
+The complete-series `lastSuccessfulCheckAt` was `null` in that partial snapshot;
+successful official per-resource retrieval dates were preserved. Current
+coverage and successful-check timestamps are reported above.
 
-`pipeline/lmia/SOURCE_ACCESS.json` records endpoint failures, exact official
-URLs, initial retrieval timestamps, workbook headings and SHA-256 values.
+`pipeline/lmia/SOURCE_ACCESS.json` records the initial endpoint failures, exact
+official URLs, initial retrieval timestamps, workbook headings and SHA-256 values.
 The bounded URL-discovery fallback is `pipeline/lmia/discovery-bootstrap.json`.
 It is only used while the official catalogue is unavailable and no previously
 verified full catalogue has been published. A recovered official catalogue
@@ -137,7 +168,8 @@ published partition's content changes.
   employer tables fails for explicit review rather than double counting them.
 - Province section headers, repeated table headers and grouped blank cells are
   recognised. A new employer/province/stream cannot inherit an unrelated prior
-  address. Missing employer identity or unknown data rows fail the resource.
+  address. Explicit unnamed-employer markers such as `(blank)` are retained;
+  missing identity without such a marker or unknown data rows fail the resource.
 - Unknown province labels are preserved verbatim with a null mapped code.
   Head offices outside Canada are a distinct publisher category, never assigned
   to a Canadian province using an address guess.
@@ -156,8 +188,9 @@ published partition's content changes.
 
 ### Audited corrections to retained tuples
 
-When the official download host became unavailable again, two corrections were
-recoverable from source fields already preserved in validated partitions:
+During recovery on 7 November 2026, when the official download host became
+unavailable again, two corrections were recoverable from source fields already
+preserved in validated partitions:
 4,820 exact French geography labels and 1,572 shortened 2016 occupation codes
 whose original source audit explicitly declares NOC 2011. The maintenance
 command validates each existing record and location identity before changing
@@ -168,12 +201,13 @@ python3 -I pipeline/lmia/reprocess.py --check  # stage and validate; do not publ
 python3 -I pipeline/lmia/reprocess.py          # locked, atomic normalization
 ```
 
-The applied correction affects 6,335 records across 22 periods; 57 records need
-both changes. All 261,651 records, approval counts, names, addresses, original
-province labels, location identities and resource metadata are preserved.
-Occupation corrections change 1,572 record IDs to the parser's correct ordered
-identity; location-history IDs remain stable. An independent before/after audit
-is under `dev/validation/services-immigration/normalization/`.
+The applied correction affected 6,335 records across 22 periods; 57 records needed
+both changes. All 261,651 records in that intermediate snapshot, approval counts,
+names, addresses, original province labels, location identities and resource
+metadata were preserved. Occupation corrections changed 1,572 record IDs to the
+parser's correct ordered identity; location-history IDs remained stable. An
+independent before/after audit is under
+`dev/validation/services-immigration/normalization/`.
 
 Each application writes an immutable `normalization-audits/` record with input
 and output partition hashes, published row indexes, correction samples and
@@ -183,8 +217,10 @@ content timestamp. Source check/attempt dates, errors, coverage gaps and partial
 status remain unchanged. A second run is an exact byte no-op.
 
 This is a narrow migration of preserved fields, without a source re-fetch or a
-full raw-parser replay. The original resource `transformVersion` stays at 1 so
-an ordinary refresh still attempts the current parser when sources recover.
+full raw-parser replay. At the time of the migration, the original resource
+`transformVersion` stayed at 1 so a later refresh would still attempt the current
+parser when sources recovered. This describes the historical migration;
+current transform versions are recorded per resource in the metadata.
 Unknown editions, unexpected identities and unsupported versions are refused.
 
 ESDC's source notes state that personal names are excluded, employers' names
@@ -223,6 +259,32 @@ both statistical build and promotion paths.
 
 ## Validation evidence
 
+### Documentation consistency
+
+The current-snapshot blocks labelled `lmia:summary:start` and
+`lmia:summary:end` in this file and `README.md` are generated from
+`public/data/lmia/metadata.json`:
+
+```bash
+npm run lmia:docs:check   # read-only; exits nonzero if either summary is stale
+npm run lmia:docs:update  # rewrite only the two current-snapshot blocks
+```
+
+The check is offline and needs only Node; it does not fetch sources or replace
+partition validation. It compares counts, coverage dates and, in this file,
+status, gaps, errors, resource counts and successful-check/content-update
+timestamps. Missing or duplicated markers fail explicitly. Historical counts
+outside the blocks remain unchanged.
+
+Ordinary PR validation runs the read-only check. The LMIA refresh workflow
+updates both blocks after validating the feed, commits them with the data and
+checks consistency again after rebasing. The optional live-source validation
+job remains independent because it refreshes an isolated checkout without
+publishing its result. After a manual refresh, run the updater and review both
+documentation diffs together with the metadata changes.
+
+### Ingestion and UI checks
+
 The offline regression suite covers annual/half-year/quarterly periods;
 bilingual, format and revision deduplication; overlap selection; CSV/XLS/XLSX;
 province sections; grouped cells; source notes/totals; missing/suppressed and
@@ -232,12 +294,15 @@ failure and partial-resource retention; conservative identities; and the
 discovery fallback's explicitly unsuccessful catalogue check.
 
 The initial two real workbooks were independently checked against their
-published rows: Q2 has 8,168 records and 21,813 positions; Q3 has 4,655 records
-and 13,193 positions. The committed UI contract validator checks all 12,823
-records across both initial partitions. The recovered catalogue and additional
-historical files are checked by the optional live-source validation job; a
-complete check requires all selected releases to pass, not only the original
-two workbooks. The UI contract validator checks every published row.
+published rows: Q2 had 8,168 records and 21,813 positions; Q3 had 4,655 records
+and 13,193 positions. That initial verification covered 12,823 records across
+two partitions. For the current snapshot, the committed UI contract validator
+checks every published row across all periods listed in the metadata and
+compares the row and period totals with `coverage.rowCount` and
+`coverage.periodCount`, respectively.
+The optional live-source validation job checks the recovered catalogue and
+selected official releases; a complete check requires all selected releases
+to pass, not only the original two workbooks.
 
 The CanQuery project was inspected as an implementation reference. No code
 was reused, so no CanQuery code is incorporated or presented as a data source.

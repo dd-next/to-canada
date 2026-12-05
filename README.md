@@ -52,10 +52,13 @@ organisation whose data it uses.
   to its official publication. Source coverage and failed checks remain visible.
 * **Immigration → LMIA History** (`/immigration/lmia`) — searchable historical
   positive LMIA employer/location records, with reporting-period, geography,
-  occupation, NOC-version and stream filters. The initial snapshot is explicitly
-  partial: 12,823 named-employer records from official 2021 Q2 and Q3 releases.
-  The official catalogue and most download URLs were unavailable at import;
-  the page shows those gaps instead of claiming a complete historical series.
+  occupation, NOC-version and stream filters.
+  <!-- lmia:summary:start -->
+  The committed snapshot contains **448,552 published records** across
+  **40 non-overlapping reporting periods**, covering **20 June 2014–30 June 2026**.
+  <!-- lmia:summary:end -->
+  These are historical published rows, not unique employers, current vacancies
+  or sponsorship offers. See [coverage, source-check dates and limitations](docs/LMIA.md).
 * **Services** (`/services`) — all 1,908 resources in the current Awesome Canada
   catalogue, across 35 original categories and 163 source jurisdiction labels.
   Search, filters, stable entry links and pagination cover the complete snapshot.
@@ -113,6 +116,8 @@ npm run services:refresh # daily/manual Awesome Canada catalogue check
 npm run services:check   # validate catalogue, audit history and full MIT notice
 npm run lmia:refresh     # weekly/manual official LMIA metadata and changed-file check
 npm run lmia:check       # validate periods, resource provenance, partitions and counts
+npm run lmia:docs:check  # compare current documentation summaries with committed LMIA metadata
+npm run lmia:docs:update # regenerate those summaries after a validated LMIA refresh
 npm run neighbourhoods:refresh # manual, staged refresh of published neighbourhood cities
 npm run neighbourhoods:check   # validate neighbourhood sources and values
 ```
@@ -162,9 +167,10 @@ snapshot check reports those integration checks as skipped.
 
 **Independent directories.** Services checks run daily at 07:43 UTC and LMIA
 metadata checks run Wednesdays at 08:47 UTC, each with an Actions manual trigger.
-Their workflows share `northward-data-publication` with the existing refreshes,
-commit only their own directory and deploy the exact validated commit. Both
-statistical publication paths preserve these feeds and their histories under
+Their workflows share `northward-data-publication` with the existing refreshes
+and deploy the exact validated commit. Services commits only its own directory;
+LMIA commits its directory and the generated summaries in `README.md` and
+`docs/LMIA.md`. Both statistical publication paths preserve these feeds and their histories under
 the shared publication lock. A successful check of one feed never updates
 another feed's content date. See [Services](docs/SERVICES.md), [LMIA](docs/LMIA.md)
 and [third-party notices](THIRD_PARTY_NOTICES.md).
@@ -186,6 +192,7 @@ python3 -I pipeline/updates/test_updates.py
 npm run services:check
 python3 -I pipeline/services/test_services.py
 npm run lmia:check
+npm run lmia:docs:check
 python3 -I pipeline/lmia/test_lmia.py
 npm run check:directories
 python3 -I pipeline/tests/test_standalone_publication.py
