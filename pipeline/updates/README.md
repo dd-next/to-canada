@@ -98,7 +98,9 @@ stakeholders. Draw categories remain separate; there is no combined cutoff trend
 ## Scheduling and recovery
 
 `.github/workflows/refresh-ircc-updates.yml` runs at minute 17 every six hours UTC
-and supports a manual trigger. It shares the `northward-data-publication`
+and supports a manual trigger. Changes to the runner, adapters or workflow on
+`main` also run a live check. Changes only to the snapshot or tests do not trigger
+this check. It shares the `northward-data-publication`
 concurrency group with the weekly statistical refresh. It commits the validated
 feed/source-status file and passes that exact commit SHA to the existing Pages
 workflow. A source failure is published as status with retained records, then

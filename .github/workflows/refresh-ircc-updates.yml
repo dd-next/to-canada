@@ -1,6 +1,14 @@
 name: Refresh immigration updates
 
 on:
+  # Check the live publishers when their fetch/parsing logic ships. Generated
+  # snapshots and test-only changes do not start another data publication.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-ircc-updates.yml'
+      - 'pipeline/updates/*.py'
+      - '!pipeline/updates/test_*.py'
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
