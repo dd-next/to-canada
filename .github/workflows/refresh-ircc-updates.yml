@@ -1,4 +1,4 @@
-name: Refresh IRCC updates
+name: Refresh immigration updates
 
 on:
   schedule:
@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'requests>=2.31'
-      - name: Refresh only official IRCC feeds
+      - name: Refresh official immigration feeds
         id: refresh
         run: |
           set +e
@@ -47,7 +47,7 @@ jobs:
       - name: Validate snapshot and ingestion regressions
         run: |
           python3 -I pipeline/updates/check.py
-          python3 -I pipeline/updates/test_updates.py
+          python3 -I -m unittest discover -s pipeline/updates -p 'test_*.py'
       - name: Commit refreshed feed and source status
         id: commit
         run: |
@@ -57,7 +57,7 @@ jobs:
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Refresh official IRCC updates $(date -u +%F)"
+            git commit -m "Refresh official immigration updates $(date -u +%F)"
             git pull --rebase origin main
             git push origin HEAD:main
             echo 'changed=true' >> "$GITHUB_OUTPUT"
@@ -81,5 +81,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo 'IRCC check incomplete. Last valid records were retained and source status was published. Inspect the refresh log.'
+          echo 'Immigration check incomplete. Last valid records were retained and source status was published. Inspect the refresh log.'
           exit 1

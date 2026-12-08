@@ -11,7 +11,7 @@ export const NAV = [
 export const IMMIGRATION_NAV = [
   { to: '/immigration/programs', label: 'Programs' },
   { to: '/immigration/express-entry', label: 'EE Calculator' },
-  { to: '/immigration/updates', label: 'IRCC Updates' },
+  { to: '/immigration/updates', label: 'Updates' },
   { to: '/immigration/lmia', label: 'LMIA History' },
 ] as const;
 

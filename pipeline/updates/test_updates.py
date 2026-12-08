@@ -13,11 +13,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ingest import (SOURCES, NEWS_PAGE, PDU_ENDPOINT, ROUNDS_PAGE, parse_news, parse_pdu,
                     parse_rounds, news_endpoint, rounds_endpoint, merge_source, validate_feed,
                     news_atom_endpoint, news_publication_types)
+from sources import IRCC_IDS, NS_FEED, PEI_NEWS_FEED, PEI_PAGE, NL_PAGE
 from run import refresh
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-NOW = "2026-11-27T00:00:00+00:00"
-LATER = "2026-11-27T06:00:00+00:00"
+NOW = "2026-12-08T00:00:00+00:00"
+LATER = "2026-12-08T06:00:00+00:00"
 
 
 def fixture(name):
@@ -29,7 +30,9 @@ def source_inputs():
     return {NEWS_PAGE: news_landing, news_endpoint(news_landing): fixture("news.json"),
             news_atom_endpoint(news_endpoint(news_landing)): fixture('news-atom.xml'),
             PDU_ENDPOINT: fixture("program-delivery.json"), ROUNDS_PAGE: rounds_landing,
-            rounds_endpoint(rounds_landing): fixture("rounds.json")}
+            rounds_endpoint(rounds_landing): fixture("rounds.json"),
+            NS_FEED: fixture("ns-program-updates.xml"), PEI_PAGE: fixture("pei-eoi.html"),
+            PEI_NEWS_FEED: fixture("pei-workforce-news.xml"), NL_PAGE: fixture("nl-ita.html")}
 
 
 class IRCCUpdatesTests(unittest.TestCase):
@@ -155,6 +158,47 @@ class IRCCUpdatesTests(unittest.TestCase):
     def test_missing_feed_items_are_retained_not_deleted(self):
         rows, _ = merge_source(self.feed, parse_news(fixture("news.json"))[:1], SOURCES[0], LATER)
         self.assertEqual(len(rows), 4)
+
+    def test_v1_snapshot_migrates_without_rewriting_failed_federal_sources(self):
+        legacy = {**self.feed, "schemaVersion": 1,
+                  "sources": [s for s in self.feed["sources"] if s["id"] in IRCC_IDS],
+                  "entries": [e for e in self.feed["entries"] if e["sourceId"] in IRCC_IDS]}
+        validate_feed(legacy)
+        provincial = {u: self.inputs[u] for u in (NS_FEED, PEI_PAGE, PEI_NEWS_FEED, NL_PAGE)}
+        after = refresh(legacy, provincial.__getitem__, LATER)
+        validate_feed(after)
+        self.assertEqual(after["schemaVersion"], 2)
+        self.assertEqual([e for e in after["entries"] if e["sourceId"] in IRCC_IDS], legacy["entries"])
+        self.assertEqual(len(after["sources"]), 7)
+        for state in after["sources"]:
+            if state["id"] in IRCC_IDS:
+                self.assertEqual((state["status"], state["lastSuccessfulCheckAt"]), ("failed", NOW))
+            else:
+                self.assertEqual((state["status"], state["lastSuccessfulCheckAt"]), ("ok", LATER))
+                self.assertGreater(state["count"], 0)
+        for version, feed in [(1, legacy), (2, after)]:
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, "source statuses"):
+                validate_feed({**feed, "sources": feed["sources"][:-1]})
+
+    def test_html_interstitial_keeps_pei_draw_history_and_other_checks_succeed(self):
+        self.inputs[PEI_PAGE] = "<html><title>Radware Page</title></html>"
+        after = refresh(self.feed, self.inputs.__getitem__, LATER)
+        failed = [state for state in after["sources"] if state["status"] == "failed"]
+        self.assertEqual([state["id"] for state in failed], ["pei-eoi-draws"])
+        self.assertEqual(failed[0]["lastSuccessfulCheckAt"], NOW)
+        entries = lambda feed: [e for e in feed["entries"] if e["sourceId"] == "pei-eoi-draws"]
+        self.assertEqual(entries(after), entries(self.feed))
+        self.assertEqual(failed[0]["count"], len(entries(self.feed)))
+
+    def test_publication_urls_are_restricted_to_their_publisher(self):
+        from ingest import official_url
+        for url, source in [(NL_PAGE, "pei-eoi-draws"), (NS_FEED, "ircc-news"),
+                            ("https://www.princeedwardisland.ca.example.org/news", "pei-workforce-news"),
+                            ("https://a@www.gov.nl.ca/news", "nl-ita-updates"),
+                            ("http://www.gov.nl.ca/news", "nl-ita-updates"),
+                            ("https://www.gov.nl.ca:8443/news", "nl-ita-updates")]:
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                official_url(url, source_id=source)
 
     def test_schema_validates_generated_hash(self):
         validate_feed(self.feed)

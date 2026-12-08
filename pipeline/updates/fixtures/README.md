@@ -1,4 +1,4 @@
-# Real IRCC parser examples
+# Immigration parser fixtures
 
 Small excerpts from the official sources with their original titles, dates,
 links and draw fields.
@@ -18,3 +18,15 @@ links and draw fields.
 
 Tests also deliberately modify these inputs to exercise duplicate records,
 changed content, schema failures and irrelevant footer changes.
+
+Provincial fixtures checked 2026-12-08:
+
+- `ns-program-updates.xml` contains metadata from two [RSS items](https://liveinnovascotia.com/taxonomy/term/3/feed).
+- `pei-workforce-news.xml` contains relevant and unrelated items from the
+  [workforce department](https://www.princeedwardisland.ca/en/department/news/1574/rss.xml).
+- `nl-ita.html` excerpts the [ITA table](https://www.gov.nl.ca/immigration/invitations-to-apply-updates/).
+  The header cells in the publisher's HTML are `td` elements.
+- `pei-eoi.html` reconstructs a compact example from the [official rendered results](https://www.princeedwardisland.ca/en/information/office-of-immigration/expression-of-interest-draws).
+  The exercise uses published headers and row values with representative table markup. On the
+  verification network, the direct English results URL served a Radware challenge. The test
+  for a challenge response verifies that prior draw history survives.

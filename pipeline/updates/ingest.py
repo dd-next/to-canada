@@ -1,4 +1,4 @@
-"""Small, strict parsers and merge logic for three official IRCC sources.
+"""Small, strict parsers and merge logic for official immigration publications.
 
 No scraped page-wide text, AI summaries or eligibility inference. News summaries
 are the publisher's teaser; PDU titles stand alone; draw summaries use source fields.
@@ -14,16 +14,8 @@ from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
-BASE = "https://www.canada.ca"
-NEWS_PAGE = BASE + "/en/immigration-refugees-citizenship/news/rss.html"
-PDU_PAGE = BASE + "/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals.html"
-PDU_ENDPOINT = BASE + "/content/dam/ircc/documents/json/pdi/pdu-en.json"
-ROUNDS_PAGE = BASE + "/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html"
-SOURCES = [
-    {"id": "ircc-news", "label": "IRCC newsroom", "url": NEWS_PAGE},
-    {"id": "ircc-program-delivery", "label": "Program delivery updates", "url": PDU_PAGE},
-    {"id": "ircc-express-entry", "label": "Express Entry rounds", "url": ROUNDS_PAGE},
-]
+from sources import (BASE, NEWS_PAGE, PDU_ENDPOINT, PDU_PAGE, ROUNDS_PAGE, IRCC_IDS, IRCC_SOURCES,
+                     SOURCES, SOURCE_BY_ID, SOURCE_TYPES)
 
 
 class Node:
@@ -71,11 +63,20 @@ def text(value):
     return re.sub(r"\s+", " ", Document(unescape(str(value))).root.text()).strip()
 
 
-def official_url(value, base=BASE):
+def official_url(value, base=BASE, *, source_id=None):
+    # Keep the existing IRCC hosts for its discovery endpoints. Each provincial
+    # adapter can only publish links to its own official host.
+    federal = source_id is None or source_id in IRCC_IDS
+    if federal:
+        hosts = {"www.canada.ca", "canada.ca", "api.io.canada.ca"}
+    else:
+        base = SOURCE_BY_ID[source_id]["url"]
+        hosts = {urlsplit(base).hostname}
     p = urlsplit(urljoin(base, unescape(value)))
-    if p.scheme != "https" or p.hostname not in {"www.canada.ca", "canada.ca", "api.io.canada.ca"} or p.username or p.password:
+    if (p.scheme != "https" or p.hostname not in hosts or p.username is not None
+            or p.password is not None or p.port not in {None, 443}):
         raise ValueError("Unexpected non-official publication URL")
-    path = p.path.replace("/content/canadasite/", "/")
+    path = p.path.replace("/content/canadasite/", "/") if federal else p.path
     query = [(k, v) for k, v in parse_qsl(p.query) if not k.startswith("utm_")]
     return urlunsplit((p.scheme, p.netloc, path, urlencode(query), ""))
 
@@ -124,7 +125,7 @@ def related(title):
 
 
 def record(source, kind, title, url, published, **fields):
-    url = official_url(url)
+    url = official_url(url, source_id=source)
     title = text(title)
     if not title:
         raise ValueError("Publication has no title")
@@ -295,18 +296,26 @@ def merge_source(previous, rows, source, checked_at, error=None):
 
 
 def validate_feed(feed):
-    if feed.get("schemaVersion") != 1 or not isinstance(feed.get("entries"), list):
+    version = feed.get("schemaVersion")
+    if version not in (1, 2) or not isinstance(feed.get("entries"), list):
         raise ValueError("Invalid updates snapshot")
+    # v1 is the deployed three-source feed. Validate it before the first v2
+    # refresh so the transition cannot silently discard missing source history.
+    expected = IRCC_SOURCES if version == 1 else SOURCES
+    expected_ids = {s["id"] for s in expected}
+    statuses = feed["sources"]
+    if len(statuses) != len(expected) or {s["id"] for s in statuses} != expected_ids:
+        raise ValueError("Invalid set of source statuses")
     ids = set()
     for item in feed["entries"]:
-        if item["id"] in ids or item["type"] not in {"news", "program_delivery", "express_entry"}:
+        source_id = item["sourceId"]
+        if (item["id"] in ids or source_id not in expected_ids
+                or item["type"] != SOURCE_TYPES[source_id] or not item["id"].startswith(source_id + ":")):
             raise ValueError("Duplicate or invalid update")
         ids.add(item["id"])
-        official_url(item["url"])
+        official_url(item["url"], source_id=source_id)
         iso(item["publishedAt"])
         iso(item["firstSeenAt"])
         iso(item["lastCheckedAt"])
         if content_hash(item) != item["contentHash"]:
             raise ValueError("Update content hash does not match")
-    if {s["id"] for s in feed["sources"]} != {s["id"] for s in SOURCES}:
-        raise ValueError("Missing source status")

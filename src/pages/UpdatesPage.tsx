@@ -19,6 +19,8 @@ const TYPES: Record<IRCCUpdateType, string> = {
   news: 'News',
   program_delivery: 'Program delivery update',
   express_entry: 'Express Entry draw',
+  provincial_notice: 'Provincial notice',
+  provincial_draw: 'Provincial invitation round',
 };
 const PAGE_SIZE = 30;
 const PUBLICATION_TYPES: Record<string, string> = {
@@ -45,7 +47,7 @@ function UpdateCard({ item, programs, source }: { item: IRCCUpdate; programs: Ma
     <article className="update" aria-labelledby={`update-${item.id}`}>
       <div className="update__date">
         <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
-        <span className="update__date-label">Published</span>
+        <span className="update__date-label">{item.type === 'provincial_draw' ? 'Invitations issued' : 'Published'}</span>
       </div>
       <div className="update__body">
         <div className="update__badges">
@@ -84,7 +86,7 @@ function UpdateCard({ item, programs, source }: { item: IRCCUpdate; programs: Ma
         )}
         <footer className="update__footer">
           <ButtonAnchor href={item.url} variant="outline" size="sm" aria-label={`Read the official publication: ${item.title}`}>Official publication</ButtonAnchor>
-          <span>{source?.label ?? 'Immigration, Refugees and Citizenship Canada'}</span>
+          {source && <span>{source.label}</span>}
         </footer>
       </div>
     </article>
@@ -118,7 +120,7 @@ export default function UpdatesPage() {
 
   return (
     <div className="page updates">
-      <SectionHeader level={1} kicker="Official publications" title="IRCC Updates" dek="News, program delivery changes and Express Entry rounds, with direct links to the official record." />
+      <SectionHeader level={1} kicker="Official publications" title="Immigration updates" dek="Federal immigration publications, provincial notices from Nova Scotia and Prince Edward Island, and invitation rounds in PEI and Newfoundland and Labrador." />
       <p className="updates__intro">Reference information, not an eligibility assessment. Check the official publication for current requirements. Draw categories and programs have different selection rules; their cutoffs are shown separately.</p>
 
       {feed.data && (
@@ -140,7 +142,7 @@ export default function UpdatesPage() {
         </section>
       )}
 
-      <section className="updates__filters" aria-label="Filter IRCC updates">
+      <section className="updates__filters" aria-label="Filter immigration updates">
         <div className="field updates__search">
           <label className="field__label label" htmlFor="updates-search">Search updates</label>
           <div className="updates__searchbox"><Icon name="search" size={16} /><input id="updates-search" type="search" value={query} placeholder="Title, topic, audience or draw number…" onChange={(event) => update({ q: event.target.value || null }, { replace: true })} /></div>
@@ -149,8 +151,8 @@ export default function UpdatesPage() {
         <Select label="Topic" value={topic} onChange={(value) => update({ topic: value || null })} options={[{ value: '', label: 'All topics' }, ...topics.map((value) => ({ value, label: value }))]} />
       </section>
 
-      {feed.loading && <p className="app-status" role="status">Loading official IRCC updates…</p>}
-      {feed.error && <EmptyState title="IRCC updates could not be loaded">Please try again later. You can still <a href="https://www.canada.ca/en/immigration-refugees-citizenship/news.html" className="link" target="_blank" rel="noopener noreferrer">read the official IRCC news</a>.</EmptyState>}
+      {feed.loading && <p className="app-status" role="status">Loading immigration updates…</p>}
+      {feed.error && <EmptyState title="Immigration updates could not be loaded">Please try again later. You can still <a href="https://www.canada.ca/en/immigration-refugees-citizenship/news.html" className="link" target="_blank" rel="noopener noreferrer">read the official IRCC news</a>.</EmptyState>}
       {feed.data && (
         <>
           <div className="updates__count" role="status"><span>{plural(filtered.length, 'publication')}{filtering ? ' match your filters' : ''} · Newest first</span>{filtering && <Button size="sm" variant="ghost" onClick={clear}>Clear filters</Button>}</div>

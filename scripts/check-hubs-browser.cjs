@@ -67,12 +67,15 @@ const routes=['/services','/services/updates','/services/sources','/immigration/
  assert.equal(await page.locator('.prog').count(),1);
  const anchorY=await page.locator('#prog-'+programs[0].id).evaluate(e=>e.getBoundingClientRect().top);assert.ok(anchorY>=100,`program anchor hidden: ${anchorY}`);
  await go('/updates?type=express_entry#main');assert.ok(page.url().includes('/immigration/updates?type=express_entry#main'));
+ const updateTypes = page.getByLabel('Type', { exact: true });
+ assert.equal(await updateTypes.locator('option[value="provincial_notice"]').textContent(), 'Provincial notice');
+ assert.equal(await updateTypes.locator('option[value="provincial_draw"]').textContent(), 'Provincial invitation round');
  await go('/express-entry?legacy=1#crs-profile');assert.ok(page.url().includes('/immigration/express-entry?legacy=1#crs-profile'));
  const originalSearch=new URL(page.url()).search;
  const storageBefore=await page.evaluate(()=>JSON.stringify(localStorage));
  await page.getByLabel('Marital status',{exact:true}).selectOption('single');await page.getByLabel('How old are you?',{exact:true}).selectOption('29');
  assert.equal(new URL(page.url()).search,originalSearch);assert.equal(await page.evaluate(()=>JSON.stringify(localStorage)),storageBefore);
- await page.getByRole('navigation',{name:'Immigration sections',exact:true}).getByRole('link',{name:'IRCC Updates',exact:true}).click();
+ await page.getByRole('navigation',{name:'Immigration sections',exact:true}).getByRole('link',{name:'Updates',exact:true}).click();
  await page.getByRole('navigation',{name:'Immigration sections',exact:true}).getByRole('link',{name:'EE Calculator',exact:true}).click();assert.equal(await page.getByLabel('How old are you?',{exact:true}).inputValue(),'');
  await page.getByLabel('How old are you?',{exact:true}).selectOption('30');await page.reload();await page.getByLabel('How old are you?',{exact:true}).waitFor();assert.equal(await page.getByLabel('How old are you?',{exact:true}).inputValue(),'');
  report.checks.push('Full Services counts/category/search/reset/page history/stable detail; initial import drilldown; old links preserve query/hash; CRS answers never persist or enter URLs');

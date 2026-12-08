@@ -1,0 +1,100 @@
+"""Dated invitation rounds from the two provincial immigration offices."""
+import re
+from datetime import datetime
+
+from ingest import Document, Node, record
+from sources import NL_PAGE, PEI_PAGE
+
+
+def _cells(row):
+    # NL publishes its column headings as td elements even inside thead.
+    return [child for child in row.children if isinstance(child, Node) and child.tag in {"td", "th"}]
+
+
+def _value(cell):
+    return " ".join(cell.text().split())
+
+
+def _draw_rows(raw, headers):
+    """Only read tables whose opening row matches the source's column names."""
+    found_rows = False
+    for table in Document(raw).root.find("table"):
+        rows = iter(table.find("tr"))
+        first = next(rows, None)
+        if first is None:
+            continue
+        headings = [_value(cell).lower() for cell in _cells(first)]
+        if not headings or headings[0] != headers[0]:
+            continue
+        if len(headings) != len(headers) or not all(
+            re.fullmatch(expected, actual) for expected, actual in zip(headers, headings)
+        ):
+            raise ValueError("Invitation table column headings have changed")
+        for row in rows:
+            cells = _cells(row)
+            if not cells:
+                raise ValueError("Invitation table has a row without cells")
+            found_rows = True
+            yield cells
+    if not found_rows:
+        raise ValueError("Official invitation table missing or empty")
+
+
+def _count(value):
+    if not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", value):
+        raise ValueError(f"Invalid invitation table number: {value!r}")
+    return int(value.replace(",", ""))
+
+
+def _round(source, province, url, day, description, program_ids):
+    # Every row links to the same real page. The official date identifies the
+    # round independently of corrections to its invitation counts or notes.
+    return record(source, "provincial_draw", f"{province} invitation round — {day}", url, day,
+                  id=f"{source}:{day}", description=description, topics=[province],
+                  programIds=program_ids)
+
+
+def parse_nl(raw):
+    result = []
+    for cells in _draw_rows(raw, ("date issued", "number of itas issued", "notes")):
+        if len(cells) != 3:
+            raise ValueError("Expected three Newfoundland and Labrador invitation columns")
+        issued, count, notes = map(_value, cells)
+        day = datetime.strptime(issued, "%B %d, %Y").date().isoformat()
+        invitations = _count(count)
+        programs = [pid for name, pid in (("NLPNP", "nl-nlpnp"), ("AIP", "aip"))
+                    if re.search(rf"\b{name}\b", notes, re.I)]
+        description = f"{invitations:,} invitations issued."
+        if notes:
+            description += " " + notes
+        result.append(_round("nl-ita-updates", "Newfoundland and Labrador", NL_PAGE,
+                             day, description, programs))
+    return result
+
+
+def parse_pei(raw):
+    headers = ("invitation date", "business work permit entrepreneur invitations",
+               "minimum point threshold for business invitations", "labour & express entry invitations",
+               r"invitation totals(?: for [0-9]{4})?", "selection attributes")
+    result = []
+    for cells in _draw_rows(raw, headers):
+        if _value(cells[0]).lower() == "total":
+            continue
+        if len(cells) not in {5, 6}:
+            raise ValueError("Expected five draw columns and optional selection attributes for PEI")
+        issued, business, threshold, labour, total = map(_value, cells[:5])
+        day = datetime.strptime(issued, "%m/%d/%Y").date().isoformat()
+        business, labour, total = map(_count, (business, labour, total))
+        if business + labour != total:
+            raise ValueError("PEI invitation categories disagree with the published round total")
+        description = (f"{total:,} invitations issued. Labour & Express Entry: {labour:,}. "
+                       f"Business Work Permit Entrepreneur: {business:,}.")
+        if threshold.casefold() not in {"", "-", "–", "—", "n/a"}:
+            description += f" Minimum point threshold for business invitations: {_count(threshold)}."
+        # Selection attributes may be shared across a group of rounds in a
+        # merged cell. The official page provides that context at the source.
+        result.append(_round("pei-eoi-draws", "Prince Edward Island", PEI_PAGE,
+                             day, description, ["pe-pnp"]))
+    if not result:
+        raise ValueError("PEI invitation table has no dated rounds")
+    return result

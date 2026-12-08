@@ -1,14 +1,14 @@
-# IRCC Updates
+# Immigration updates
 
 Run from the repository root with the existing Python requirements installed:
 
 ```sh
 python3 -I pipeline/updates/run.py
 python3 -I pipeline/updates/check.py
-python3 -I pipeline/updates/test_updates.py
+python3 -I -m unittest discover -s pipeline/updates -p 'test_*.py'
 ```
 
-`run.py` checks only the official IRCC publication sources and atomically replaces
+`run.py` checks the official federal and provincial sources below and atomically replaces
 `public/data/updates.json` after validation. It does not download statistical
 tables, regenerate city data or call an LLM. Exit `0` means every source check
 succeeded; `2` means at least one source failed. Existing records from a failed
@@ -35,18 +35,52 @@ check time. The source status records the unsuccessful attempt and its error.
   Retain all available draws with their category, date, invitation count, CRS
   cutoff and tie-breaking rule. IDs such as `91a` and `91b` remain distinct.
 
-On 2026-11-05 all three source checks succeeded. The saved snapshot contains 914
-publications: 50 newsroom entries (2026-04-20 through 2026-11-03), 410 program
-delivery updates (2024-01-04 through 2026-11-03), and 454 draws (2015-01-31 through
-2026-10-28). These ranges describe actual captured records, not a promise of
-complete news coverage. Publications that later leave a rolling source listing
-remain in the retained snapshot. The very first run cannot recover publications
-already absent from the newsroom's latest-50 window.
+### Provincial sources
+
+- Nova Scotia’s [Program Updates](https://liveinnovascotia.com/taxonomy/term/3) links to the
+  [official RSS channel](https://liveinnovascotia.com/taxonomy/term/3/feed). Use each notice’s
+  title, article URL and RSS `pubDate`. The publisher supplies a rolling window of notices.
+  The date in a headline can refer to a future policy change.
+- [PEI Expression of Interest Draws](https://www.princeedwardisland.ca/en/information/office-of-immigration/expression-of-interest-draws)
+  lists actual invitation dates, business and labour/Express Entry counts, round totals
+  and an optional business point threshold. Read the dated rows in the results table and
+  skip the annual total. Selection text can span multiple rows and remains on the source
+  page. An HTML challenge or a table without recognised headings fails the check even with HTTP 200.
+- The [PEI government’s RSS directory](https://www.princeedwardisland.ca/en/news/rss-feeds) lists the
+  [Workforce and Advanced Learning feed](https://www.princeedwardisland.ca/en/department/news/1574/rss.xml).
+  Select notices by explicit immigration terms in their titles. The expressions in `provincial_rss.py`
+  cover topics such as foreign workers, provincial nominees and study permits. This misses stories
+  whose immigration angle appears only in the body, as well as items that left the feed before
+  collection. A valid nonempty channel with no matching titles completes successfully.
+  News and EOI draws have independent statuses.
+- [Newfoundland and Labrador ITA updates](https://www.gov.nl.ca/immigration/invitations-to-apply-updates/)
+  lists the issue date, total invitations and the province’s program breakdown. Read each dated
+  row and retain the notes, including rounds where only one program is named.
+
+The initial PEI draw history was imported on 2026-12-08 from the results displayed
+on the official English page: 13 dated rows and 1,791 invitations. The import preserved
+the actual draw dates, business counts, labour counts and totals. The following direct
+HTTP check returned a verification page and was recorded as failed. Scheduled checks use
+the live publisher table and retain this history during an outage.
+
+Both invitation tables link all rounds to one official page. Each round uses the source ID
+and ISO issue date as its persistent identity. Counts or notes corrected for the same date
+update the existing record. Two conflicting rows for the same date fail the source check.
+For these records `publishedAt` holds the date invitations were issued and the UI labels it
+accordingly. A separate posting time is unavailable. The filtered departmental RSS and
+tables cover only the publications described above.
+
+The three-source snapshot dated 2026-12-08 02:16 UTC has 946 retained IRCC records
+(65 newsroom, 423 program delivery and 458 Express Entry). First refresh validates that
+schema v1 snapshot, merges its records and writes schema v2 with seven source statuses.
+Each new source starts its own history at first discovery. A first-check failure appears
+with zero records and a null last successful check. Previously seen records stay in the
+snapshot when a publisher shortens an index or rolls to a new year.
 
 ## Identity, updates and dates
 
-News/PDU identity is derived from the canonical official URL; draw identity uses
-the official round number. The hash covers meaningful ingested fields, not the
+IRCC news, PDU entries and provincial RSS notices use the canonical official URL for
+identity. Federal Express Entry draws use the official round number. The hash covers meaningful ingested fields, not the
 HTML header/footer, a check timestamp or unrelated pool-distribution fields.
 Repeated processing preserves `firstSeenAt`; changed fields update the existing
 record. `contentChangedAt` is the time this pipeline observed a changed record,
@@ -71,7 +105,7 @@ workflow. A source failure is published as status with retained records, then
 reported as a failed workflow job so it is not mistaken for “no changes.”
 
 Local runs also share `data/raw/.publication.lock` with statistical publication
-and standalone app-data builds. IRCC acquires it before reading the previous feed
+and standalone app-data builds. The updates runner acquires it before reading the previous feed
 and keeps it through the final write, so a simultaneous directory exchange or
 another feed refresh cannot overwrite newly published records.
 

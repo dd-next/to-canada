@@ -1,4 +1,4 @@
-"""Self-contained validation of the committed IRCC feed; no network requests."""
+"""Self-contained validation of the committed immigration feed; no network requests."""
 import json
 import sys
 from pathlib import Path
@@ -12,7 +12,7 @@ validate_feed(feed)
 known_programs = {p["id"] for p in json.loads((root / "public/data/programs.json").read_text())}
 for item in feed["entries"]:
     assert set(item["programIds"]) <= known_programs, item["id"]
-assert feed["entries"], "No IRCC publications in the saved snapshot"
+assert feed["entries"], "No immigration publications in the saved snapshot"
 for source in feed["sources"]:
     assert source["count"] == sum(e["sourceId"] == source["id"] for e in feed["entries"])
-print(f"IRCC snapshot valid: {len(feed['entries'])} unique records, three source statuses, verified program references")
+print(f"Immigration snapshot valid: {len(feed['entries'])} unique records, {len(feed['sources'])} source statuses, verified program references")

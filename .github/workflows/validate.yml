@@ -41,7 +41,7 @@ jobs:
           python3 -I pipeline/tests/test_freshness.py
           python3 -I pipeline/immigration/test_periods.py
           npm run updates:check
-          python3 -I pipeline/updates/test_updates.py
+          python3 -I -m unittest discover -s pipeline/updates -p 'test_*.py'
           npm run services:check
           python3 -I pipeline/services/test_services.py
           npm run lmia:check

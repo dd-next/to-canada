@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selected item metadata from the official Program Updates feed, 2026-12-08.
+     HTML descriptions truncated and author accounts omitted. -->
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0" xml:base="https://liveinnovascotia.com/">
+  <channel>
+    <title>Program Updates</title>
+    <link>https://liveinnovascotia.com/</link>
+    <description/>
+    <language>en</language>
+    <item>
+      <title>NSNP UPDATE: Application Fees Effective September 1, 2026 </title>
+      <link>https://liveinnovascotia.com/resources/nsnp-update-application-fees-effective-september-1-2026</link>
+      <description>&lt;span class="field field--name-title field--type-string field--label-hidden"&gt;NSNP UPDATE: Application Fees&amp;nbsp;Effective&amp;nbsp;September 1, 2026 &lt;/span&gt;</description>
+      <pubDate>Thu, 06 Aug 2026 14:14:41 +0000</pubDate>
+      <guid isPermaLink="false">73 at https://liveinnovascotia.com</guid>
+    </item>
+    <item>
+      <title>NSNP Update: Stream Modernization &amp; Temporary Portal Closure  </title>
+      <link>https://liveinnovascotia.com/stream-modern-temp-portal-closure</link>
+      <pubDate>Thu, 05 Feb 2026 16:10:55 +0000</pubDate>
+      <guid isPermaLink="false">63 at https://liveinnovascotia.com</guid>
+    </item>
+  </channel>
+</rss>

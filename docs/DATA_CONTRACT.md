@@ -93,20 +93,23 @@ can retain this browser's budget. Compatible public context is carried between
 Explore, Compare and Budget. Ordinary navigation does not copy private amounts
 into the URL; explicit sharing and Compare's “Edit on Budget” action do.
 
-## IRCC publication feed
+## Immigration publication feed
 
 `src/types/updates.ts` defines `public/data/updates.json`, an independent feed
-that statistical snapshot builds preserve. Each entry has a stable ID, canonical
-official URL, source ID, publication date, optional explicitly published update
-or effective date, first-seen/check times, and a hash of meaningful content.
-Express Entry records retain their round, category, invitation count and CRS
-cutoff; unlike draws are not combined into an overall trend.
+preserved by statistical builds. Schema v1 holds three IRCC source statuses.
+The reader accepts v1 and v2. Refresh validates the previous snapshot and writes
+v2 with all three federal and four provincial source statuses.
 
-Source status records distinguish attempted checks from the last successful
-check and expose actual captured coverage. A source failure preserves its old
-entries. Reprocessing the same publication updates its record rather than
-adding duplicates. Footer changes are not news. No LLM service or credentials
-are required.
+Every entry carries its publisher URL, source ID, content hash, first-seen and
+last-check times. `publishedAt` carries the publication date for notices and the
+reported round date for draws. Federal Express Entry records include the official
+round number, category, invitation count and CRS cutoff. Provincial round IDs use
+the source and invitation date because all rows share the same results URL.
+Provincial notices use the official article URL for identity.
+
+Each source reports the most recent attempt, last successful check and retained
+coverage. An unavailable source preserves its existing records. Meaningful changes
+update the same record and set `contentChangedAt` to the time of observation.
 
 ## Ownership (avoid concurrent edits)
 

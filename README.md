@@ -47,9 +47,9 @@ organisation whose data it uses.
   federal, provincial, Quebec and community program records from official pages
   (status shown only where the page states it), plus newcomer support links.
   Reference only: no eligibility scoring.
-* **Immigration → IRCC Updates** (`/immigration/updates`) — searchable official news, program delivery
-  updates and Express Entry rounds. Filter by type and topic; follow each item
-  to its official publication. Source coverage and failed checks remain visible.
+* **Immigration → Updates** (`/immigration/updates`) — IRCC publications, Nova Scotia program
+  notices, PEI immigration news and invitation rounds from PEI and Newfoundland and Labrador.
+  Filter by type or topic. Each item links to its publisher, with coverage and check status by source.
 * **Immigration → LMIA History** (`/immigration/lmia`) — searchable historical
   positive LMIA employer/location records, with reporting-period, geography,
   occupation, NOC-version and stream filters.
@@ -110,8 +110,8 @@ npm run data:check -- --sources # strict integration verification against raw so
 npm run data:freshness # compare every source with the publisher's latest release (add -- --strict to exit 1 when newer data exists)
 node scripts/check-model.mjs   # budget and pay arithmetic checks
 npm run check:crs      # offline IRCC reference cases, score bands and CRS limits
-npm run updates:refresh # lightweight IRCC-only refresh, independent of statistical downloads
-npm run updates:check   # validate the saved IRCC feed
+npm run updates:refresh # lightweight immigration publication refresh, independent of statistical downloads
+npm run updates:check   # validate the saved immigration feed
 npm run services:refresh # daily/manual Awesome Canada catalogue check
 npm run services:check   # validate catalogue, audit history and full MIT notice
 npm run lmia:refresh     # weekly/manual official LMIA metadata and changed-file check
@@ -151,12 +151,11 @@ exchange, with rollback if the app swap fails. The GitHub Pages deployment uses
 a complete built artifact. Both scheduled jobs share a concurrency group and
 pass the exact post-refresh commit to the existing Pages workflow.
 
-**IRCC publications.** `.github/workflows/refresh-ircc-updates.yml` checks the
-official newsroom, program delivery updates and Express Entry draw data every
-six hours (minute 17 UTC), with a manual trigger. It only updates `updates.json`;
-it does not redownload statistical tables. Failed sources retain their entries
-and last successful check time. See [IRCC ingestion documentation](pipeline/updates/README.md)
-for endpoints, coverage, identity rules and parser tests.
+**Immigration publications.** `.github/workflows/refresh-ircc-updates.yml` checks three
+federal sources and four provincial sources at minute 17 every six hours UTC. Each
+source has its own status and retained history in `updates.json`. See the
+[ingestion documentation](pipeline/updates/README.md) for coverage, source formats
+and local checks.
 
 **Recovery.** Inspect Sources → publisher checks, the refresh status JSON and
 the failed Actions log. Correct access, a parser or an edition mapping, run the
@@ -188,7 +187,7 @@ python3 -I pipeline/tests/test_wage_editions.py
 python3 -I pipeline/tests/test_freshness.py
 python3 -I pipeline/immigration/test_periods.py
 npm run updates:check
-python3 -I pipeline/updates/test_updates.py
+python3 -I -m unittest discover -s pipeline/updates -p 'test_*.py'
 npm run services:check
 python3 -I pipeline/services/test_services.py
 npm run lmia:check

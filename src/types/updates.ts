@@ -1,5 +1,5 @@
-/** Official IRCC publications. Dates describe the publication, never an inferred eligibility date. */
-export type IRCCUpdateType = 'news' | 'program_delivery' | 'express_entry';
+/** Official federal and provincial immigration publications. */
+export type IRCCUpdateType = 'news' | 'program_delivery' | 'express_entry' | 'provincial_notice' | 'provincial_draw';
 
 export interface IRCCUpdate {
   id: string;
@@ -10,6 +10,7 @@ export interface IRCCUpdate {
   publicationType?: string;
   /** When this pipeline observed a content change, not a publisher date. */
   contentChangedAt?: string;
+  /** Publication date for notices, invitation date for provincial draw rows. */
   publishedAt: string;
   updatedAt?: string;
   effectiveDate?: string;
@@ -45,7 +46,7 @@ export interface IRCCUpdateSource {
 }
 
 export interface IRCCUpdatesFeed {
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   generatedAt: string;
   entries: IRCCUpdate[];
   sources: IRCCUpdateSource[];
