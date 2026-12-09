@@ -3,6 +3,7 @@ export const NAV = [
   { to: '/', label: 'Explore', end: true },
   { to: '/compare', label: 'Compare' },
   { to: '/budget', label: 'Budget' },
+  { to: '/jobs', label: 'Jobs' },
   { to: '/insights', label: 'Insights' },
   { to: '/immigration', label: 'Immigration' },
   { to: '/services', label: 'Services' },

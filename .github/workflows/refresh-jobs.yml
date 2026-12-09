@@ -1,0 +1,62 @@
+name: Refresh Canadian job openings
+
+on:
+  schedule:
+    - cron: '49 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: northward-data-publication
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'requests>=2.31'
+      - name: Check import behaviour and refresh employer listings
+        run: |
+          python3 -I pipeline/jobs/test_jobs.py
+          python3 -I pipeline/jobs/run.py
+          python3 -I pipeline/jobs/run.py --check
+      - name: Publish the verified snapshot
+        id: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/jobs.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Refresh Canadian job openings $(date -u +%F)"
+            git fetch origin main
+            git rebase origin/main
+            python3 -I pipeline/jobs/run.py --check
+            git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
+    with:
+      ref: ${{ needs.refresh.outputs.sha }}

@@ -1,0 +1,27 @@
+.jobs { min-width: 0; }
+.jobs__provenance { padding: var(--s-4) 0; border-bottom: var(--rule-hair); color: var(--ink-2); font-size: var(--fs-sm); }
+.jobs__provenance > p { margin: 0 0 var(--s-2); }
+.jobs__provenance .disclosure__body { max-width: 80ch; }
+.jobs__notice { border-left: 3px solid var(--caution); padding: var(--s-3); background: var(--paper-2); }
+.jobs__filters { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--s-4); align-items: end; margin: var(--s-6) 0; }
+.jobs__filters .field { min-width: 0; }
+.jobs__search input { width: 100%; height: var(--control-h); padding: 0 var(--s-3); border: var(--rule); background: var(--paper-hi); font-size: var(--fs-sm); }
+.jobs__summary, .jobs__pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.jobs__summary { min-height: var(--control-h); border-bottom: var(--rule-strong); }
+.jobs__summary h2 { font: 600 var(--fs-sm)/1.4 var(--font-label); scroll-margin-top: calc(var(--header-h) + 20px); }
+.jobs__list { list-style: none; padding: 0; margin: 0; }
+.jobs__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-5); padding: var(--s-5) 0; border-bottom: var(--rule-hair); overflow-wrap: anywhere; }
+.jobs__employer { margin: 0 0 var(--s-1); font-weight: 600; font-size: var(--fs-sm); }
+.jobs__row h3 { margin: 0; font: 750 var(--fs-lg)/1.2 var(--font-display); }
+.jobs__location { margin: var(--s-2) 0 0; font-size: var(--fs-sm); }
+.jobs__origin, .jobs__action span:not(.btn__label) { color: var(--ink-2); font-size: var(--fs-xs); }
+.jobs__origin { margin: var(--s-2) 0 0; }
+.jobs__action { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: var(--s-2); }
+.jobs__pagination { margin-top: var(--s-5); font-size: var(--fs-sm); }
+@media (max-width: 920px) {
+  .jobs__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .jobs__filters, .jobs__row { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .jobs__action { align-items: flex-start; }
+}

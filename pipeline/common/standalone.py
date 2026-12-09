@@ -5,10 +5,11 @@ Each feed owns its own freshness/history; none contributes to statistical dates.
 """
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 
-FEEDS = ("updates.json", "services", "lmia")
+FEEDS = ("updates.json", "services", "lmia", "jobs.json")
 REPORTS = ("freshness-checks.json", "refresh-status.json")
 
 
@@ -38,3 +39,6 @@ def validate(directory: Path) -> None:
     if (directory / "lmia").exists():
         from lmia.check import validate_directory
         validate_directory(directory / "lmia")
+    if (directory / "jobs.json").exists():
+        from jobs.run import validate as validate_jobs
+        validate_jobs(json.loads((directory / "jobs.json").read_text()))
