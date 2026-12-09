@@ -59,6 +59,18 @@ class BehaviourTest(unittest.TestCase):
         self.assertIsNotNone(behaviour.opening(posting(), KEY, midnight_utc))
         self.assertIsNone(behaviour.opening(posting(), KEY, datetime(2026, 12, 10, 12, tzinfo=timezone.utc)))
 
+    def test_neighbourhood_is_linked_only_at_its_confirmed_clinic_address(self):
+        cases = [
+            ("Leaside", "ON", "M4G 1Z2", "Leaside, East York, Toronto, ON, Canada"),
+            ("Burquitlam", "BC", "V3J 1R4", "Burquitlam, Burnaby, BC, Canada"),
+            ("Leaside", "BC", "M4G 1Z2", "Leaside, BC, Canada"),
+            ("Burquitlam", "BC", "V3J 9Z9", "Burquitlam, BC, Canada"),
+        ]
+        for city, province, postal, expected in cases:
+            with self.subTest(city=city, province=province, postal=postal):
+                address = {"addressCountry": "CA", "addressLocality": city, "addressRegion": province, "postalCode": postal}
+                self.assertEqual(behaviour.opening(posting(address=address), KEY, NOW).locations, [(expected, "CA")])
+
     def test_complete_board_and_pagination(self):
         second = BOARD + "?page=2"
         rows = {BOARD: board([], second), second: board([(URL, TITLE)]), URL: posting()}

@@ -18,6 +18,12 @@ PROVINCES = set("AB BC MB NB NL NS NT NU ON PE QC SK YT".split())
 POSTAL = re.compile(r"[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTVWXYZ] ?\d[ABCEGHJ-NPRSTVWXYZ]\d", re.I)
 # These are the three provinces served by Monarch House.
 LOCAL_ZONE = {"AB": "America/Edmonton", "BC": "America/Vancouver", "ON": "America/Toronto"}
+# Monarch House lists these exact clinic addresses at https://monarchhouse.ca/locations/.
+# Keep the district supplied by JazzHR and append its municipality only for the same clinic.
+CLINIC_MUNICIPALITIES = {
+    ("leaside", "ON", "M4G1Z2"): "East York, Toronto",
+    ("burquitlam", "BC", "V3J1R4"): "Burnaby",
+}
 
 
 def job_id(url):
@@ -135,7 +141,9 @@ def opening(detail, identifier, now):
         expiry = datetime.fromisoformat(valid_through.replace("Z", "+00:00"))
         if (expiry if expiry.tzinfo else expiry.replace(tzinfo=zone)) < now:
             return None
-    label = ", ".join(part for part in (city, region, "Canada") if part)
+    postal_code = (address.get("postalCode") or "").upper().replace(" ", "")
+    municipality = CLINIC_MUNICIPALITIES.get((city.strip().casefold(), region, postal_code))
+    label = ", ".join(part for part in (city, municipality, region, "Canada") if part)
     published = job.get("datePosted")
     return Opening(id=f"jazzhr/monarchhouse/{identifier}", title=job["title"], employer=employer,
                    url=url, locations=[(label, "CA")], posted_date=date.fromisoformat(published[:10]).isoformat() if published else None)
