@@ -35,11 +35,11 @@ organisation whose data it uses.
 * **Compare** (`/compare?compare=a,b,c`) — up to three places under the same
   profession, housing type and budget scenario; dot strips on stable scales and
   a provenance-aware table.
-* **Jobs** (`/jobs`) — search employer openings by role, company and location,
-  or filter by city area, work arrangement and source collection. The directory
-  verifies Canadian postings discovered in six starred GitHub collections against
-  public Greenhouse, Lever and Ashby boards. Each result credits its collections
-  and links to the employer. City profiles open the local search.
+* **Jobs** (`/jobs`) — search by role, company or location. Filter by field of
+  work (for example, `/jobs?field=ece`), city area, work arrangement or source.
+  The directory combines employer career boards with six GitHub job collections.
+  Results link to the original opening and credit each source. City profiles
+  open the local search.
 * **Budget** (`/budget`) — arrival budget: take-home income, savings, household
   size, housing choice, sourced asking rent as an editable start, MBM-based
   estimates, user lines, one-time arrival costs, runway with and without income.
@@ -259,12 +259,11 @@ climate only among census/immigration measures.
 
 ## Limitations (v1)
 
-* The Jobs directory covers directly verifiable postings from the tracked
-  collections. The independent jobs workflow refreshes every six hours. A
-  successful employer check removes missing postings. A failed check retains
-  still-discovered postings with their earlier verification dates. Job Bank
-  searches open on Job Bank. Eligibility and sponsorship are determined by
-  the employer.
+* The Jobs directory refreshes its tracked collections and employer sources
+  every six hours. A successful check removes closed postings. During an outage,
+  retained listings show their earlier verification dates. Each source covers
+  the locations and occupations published on its own board. Job Bank searches
+  open on Job Bank.
 * No gross-to-net tax calculator yet (budget asks for take-home income).
 * Asking rents are StatCan's experimental listing-based series; CMHC covers
   purpose-built rentals only; census commuting reflects May 2021 conditions.

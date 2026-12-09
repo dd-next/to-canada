@@ -16,6 +16,7 @@ import unicodedata
 
 PIPELINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PIPELINE))
+from jobs.employers import FIELDS, add_employer_feeds, configured_feeds
 from jobs.sources import SOURCES, board_jobs, discover, listing_fields, posted_date, safe_url
 
 ROOT = PIPELINE.parent
@@ -117,27 +118,61 @@ def build_snapshot(groups, sources, places, previous, checked, read_board=board_
 
 
 def validate(data):
-    if data["schemaVersion"] != 1 or set(data["sources"]) != set(SOURCES):
-        raise ValueError("Unknown jobs snapshot or collection")
+    # The first Jobs snapshots contain only GitHub collections.
+    feeds = configured_feeds() if "fields" in data else []
+    all_sources = {s: (name, f"https://github.com/{repo}") for s, (name, repo, _) in SOURCES.items()}
+    all_sources.update({feed.id: (feed.name, feed.url) for feed in feeds})
+    if data["schemaVersion"] != 1 or set(data["sources"]) != set(all_sources):
+        raise ValueError("Unknown jobs snapshot or source")
+    fields = {key: label for key, label in FIELDS.items() if any(f.field == key for f in feeds)}
+    if data.get("fields", {}) != fields or data.get("internationalSearch", False) != any(f.field is None for f in feeds):
+        raise ValueError("Unknown jobs field or applicant filter")
     checked = datetime.fromisoformat(data["checkedAt"])
     if checked.tzinfo is None or not isinstance(data["failedBoards"], list) or not isinstance(data["postings"], list):
         raise ValueError("Invalid jobs refresh metadata")
     seen = set()
-    for source, (name, repo, _) in SOURCES.items():
+    for source, (name, url) in all_sources.items():
         meta = data["sources"][source]
-        if meta["name"] != name or meta["url"] != f"https://github.com/{repo}" or not isinstance(meta["available"], bool):
-            raise ValueError("Invalid collection attribution or status")
+        if meta["name"] != name or meta["url"] != url or not isinstance(meta["available"], bool):
+            raise ValueError("Invalid source attribution or status")
         if meta["available"] and (meta["lastReadAt"] != data["checkedAt"] or not isinstance(meta["supportedCandidates"], int)):
-            raise ValueError("Invalid collection check time or candidate count")
+            raise ValueError("Invalid source check time or candidate count")
+    for feed in feeds:
+        if data["sources"][feed.id]["field"] != feed.field:
+            raise ValueError("Incorrect employer source field")
     for job in data["postings"]:
         if (job["id"] in seen or not job["title"] or not job["employer"] or not job["location"]
                 or not safe_url(job["url"]) or not job["collections"]
-                or not set(job["collections"]) <= set(SOURCES) or not isinstance(job["placeIds"], list)
+                or not set(job["collections"]) <= set(all_sources) or not isinstance(job["placeIds"], list)
                 or job["workplace"] not in (None, "Remote", "Hybrid", "On-site")
                 or datetime.fromisoformat(job["retrievedAt"]) > checked):
             raise ValueError(f"Invalid job {job['id']}")
+        expected_fields = {data["sources"][key]["field"] for key in job["collections"] if data["sources"][key].get("field")}
+        if job.get("fields", []) != sorted(expected_fields):
+            raise ValueError(f"Incorrect occupation on {job['id']}")
+        evidence = job.get("international")
+        if evidence is not None and (not data.get("internationalSearch") or job["retrievedAt"] != data["checkedAt"]
+                or not isinstance(evidence, dict) or not isinstance(evidence.get("quote"), str)
+                or not 12 <= len(evidence["quote"].strip()) <= 1200 or not safe_url(evidence["url"])
+                or not any(f.field is None and f.id in job["collections"] and data["sources"][f.id]["available"] for f in feeds)):
+            raise ValueError(f"Unverified overseas recruitment on {job['id']}")
         posted_date(job["postedDate"])
         seen.add(job["id"])
+
+
+def previous_collections(previous, checked):
+    sources = {}
+    for key, (name, repo, _) in SOURCES.items():
+        prior = previous.get("sources", {}).get(key, {})
+        sources[key] = {"name": name, "url": f"https://github.com/{repo}", "available": False,
+                        "lastReadAt": prior.get("lastReadAt"), "supportedCandidates": prior.get("supportedCandidates")}
+    jobs = []
+    for job in previous.get("postings", []):
+        origins = sorted(set(job["collections"]) & set(SOURCES))
+        if origins:
+            jobs.append({**job, "collections": origins})
+    failures = sorted({job["id"].rsplit("/", 1)[0] for job in jobs})
+    return {"schemaVersion": 1, "checkedAt": checked, "sources": sources, "failedBoards": failures, "postings": jobs}
 
 
 def refresh():
@@ -149,8 +184,19 @@ def refresh():
         previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
         places = json.loads((OUTPUT.parent / "places.json").read_text())
         checked = now_iso()
-        groups, sources = discover(previous, checked)
-        data = build_snapshot(groups, sources, places, previous, checked)
+        feeds = configured_feeds()
+        try:
+            groups, sources = discover(previous, checked)
+            data = build_snapshot(groups, sources, places, previous, checked)
+        except ValueError as error:
+            if not feeds:
+                raise
+            print(f"Could not refresh the starred collections: {error}", file=sys.stderr)
+            data = previous_collections(previous, checked)
+        areas = area_patterns(places)
+        add_employer_feeds(data, previous, feeds, lambda locations: canadian_locations(locations, areas))
+        if not any(source["available"] for source in data["sources"].values()):
+            raise ValueError("Every jobs source failed; retaining the previous snapshot")
         validate(data)
         stage = None
         try:

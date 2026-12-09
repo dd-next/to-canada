@@ -92,5 +92,10 @@ class JobsTests(unittest.TestCase):
         self.assertIn(A, groups[A.provider, A.board])
 
 
+def load_tests(loader, tests, pattern):
+    adapters = loader.discover(str(Path(__file__).resolve().parent / "tests"), pattern="test_*.py")
+    return unittest.TestSuite([tests, adapters])
+
+
 if __name__ == "__main__":
     unittest.main()
