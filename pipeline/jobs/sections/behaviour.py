@@ -6,6 +6,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
+from jobs.descriptions import description_text
 from jobs.employers import Feed, Opening, read_text
 
 
@@ -146,7 +147,8 @@ def opening(detail, identifier, now):
     label = ", ".join(part for part in (city, municipality, region, "Canada") if part)
     published = job.get("datePosted")
     return Opening(id=f"jazzhr/monarchhouse/{identifier}", title=job["title"], employer=employer,
-                   url=url, locations=[(label, "CA")], posted_date=date.fromisoformat(published[:10]).isoformat() if published else None)
+                   url=url, locations=[(label, "CA")], posted_date=date.fromisoformat(published[:10]).isoformat() if published else None,
+                   description=description_text(job.get("description")))
 
 
 def openings(read=read_text, now=None):

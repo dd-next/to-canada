@@ -8,6 +8,7 @@ from math import ceil
 from time import sleep
 from urllib.parse import urlsplit
 
+from jobs.descriptions import description_text
 from jobs.employers import Feed, Opening, read_json, retry_deadline
 
 
@@ -128,8 +129,13 @@ def _opening(path, *, api, board, employer, tenant, read=None):
     locations = [(info.get("location") or "Canada", "CA")]
     # Only the primary location has a structured country. Require Canadian evidence for each extra one.
     locations.extend((label, "CA") for label in info.get("additionalLocations", []) if CANADIAN_SUFFIX.search(label))
+    description = description_text(info.get("jobDescription"))
+    employment_type = description_text(info.get("timeType"))
+    if description and employment_type:
+        description = f"Employment type: {employment_type}\n\n{description}"
     return Opening(id=f"workday/{tenant}/{info['jobReqId']}", title=info["title"], employer=employer,
-                   url=url, locations=locations, posted_date=start.isoformat() if start else None)
+                   url=url, locations=locations, posted_date=start.isoformat() if start else None,
+                   description=description)
 
 
 def _workday(employer, tenant, host, site, families=()):

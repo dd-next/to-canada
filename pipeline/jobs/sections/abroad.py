@@ -1,13 +1,16 @@
 """Canadian openings whose own postings explicitly invite international applicants."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
+from html import escape
 from html.parser import HTMLParser
 import json
+import math
 import re
 from urllib.parse import parse_qs, urljoin, urlsplit
 
+from jobs.descriptions import description_text
 from jobs.employers import Feed, Opening, read_json, read_text
-from jobs.sources import posted_date
+from jobs.sources import listing_description, posted_date
 
 
 MARKET = "https://app.immigrate.biz"
@@ -132,6 +135,79 @@ class Page(HTMLParser):
         return next((d for d in self.documents if isinstance(d, dict) and d.get("@type") == kind), None)
 
 
+class MarketPage(Page):
+    """Read the employer's role sections, separately from navigation and site disclosures."""
+
+    def __init__(self, content):
+        self.sections = {}
+        self.section_parts = []
+        self.section_depth = 0
+        super().__init__(content)
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if self.section_depth:
+            self.section_parts.append(self.get_starttag_text())
+            if tag == "section":
+                self.section_depth += 1
+        elif tag == "section" and "section-card" in (dict(attrs).get("class") or "").split():
+            self.section_depth = 1
+            self.section_parts = []
+
+    def handle_data(self, data):
+        super().handle_data(data)
+        if self.section_depth:
+            self.section_parts.append(escape(data))
+
+    def handle_endtag(self, tag):
+        super().handle_endtag(tag)
+        if not self.section_depth:
+            return
+        if tag == "section":
+            self.section_depth -= 1
+            if not self.section_depth:
+                text = description_text("".join(self.section_parts)) or ""
+                heading, _, body = text.partition("\n")
+                if heading in {"About this role", "Requirements", "Terms of employment", "Benefits"} and body.strip():
+                    self.sections[heading] = body.strip()
+                return
+        self.section_parts.append(f"</{tag}>")
+
+    def description(self, job):
+        # The structured description often contains only requirements; the visible role has the duties.
+        fragments = [f"{heading}\n{body}" for heading, body in self.sections.items()]
+        if not ({"About this role", "Requirements"} & self.sections.keys()):
+            fragments.insert(0, job.get("description"))
+        employment = job.get("employmentType")
+        conditions = []
+        if isinstance(employment, str) and employment in {
+                "FULL_TIME", "PART_TIME", "CONTRACTOR", "TEMPORARY", "INTERN", "VOLUNTEER", "PER_DIEM", "OTHER"}:
+            conditions.append(f"Employment type: {employment.replace('_', ' ').capitalize()}")
+        conditions.extend(f"{name}: {self.fields[name]}" for name in
+                      ("Hours per week", "Start date", "End date", "Language requirement", "Disability accommodation")
+                      if self.fields.get(name))
+        pay = market_pay(job.get("baseSalary"))
+        return description_text(*fragments, pay, "\n".join(conditions))
+
+
+def market_pay(salary):
+    if not isinstance(salary, dict) or not isinstance(salary.get("value"), dict):
+        return None
+    values = salary["value"]
+    currency = salary.get("currency")
+    unit = values.get("unitText")
+    low = values.get("minValue", values.get("value"))
+    high = values.get("maxValue", values.get("value"))
+    # Some public listings contain reversed bounds. Do not present those as a verified pay range.
+    if (not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency)
+            or not isinstance(unit, str) or unit.lower() not in {"hour", "day", "week", "month", "year"}
+            or not all(type(n) in (int, float) and math.isfinite(n) and n > 0 for n in (low, high))
+            or high < low):
+        return None
+    rate = f"{low:,.2f}" if low == high else f"{low:,.2f}–{high:,.2f}"
+    return f"Pay: {currency} {rate} per {unit.lower()}"
+
+
 def market_id(url):
     match = re.fullmatch(r"https://app\.immigrate\.biz/jobs/(\d+)/[^/?#]+/[^/?#]+/?", url)
     return match[1] if match else None
@@ -160,7 +236,7 @@ def market_detail(url):
     content = read_text(url)
     if content is None:
         return None
-    page = Page(content)
+    page = MarketPage(content)
     job = page.document("JobPosting")
     vacancy = market_id(url)
     if not job or market_id(job.get("url", "")) != vacancy or page.fields.get("International applicants") != "Yes":
@@ -183,7 +259,8 @@ def market_detail(url):
         return None
     location = f"{address['addressLocality']}, {address['addressRegion']}, Canada"
     return Opening(f"immigrate/jobs/{vacancy}", title, employer, url, [(location, "CA")],
-                   posted_date=posted_date(job.get("datePosted")), international="International applicants Yes")
+                   posted_date=posted_date(job.get("datePosted")), international="International applicants Yes",
+                   description=page.description(job))
 
 
 def international_market():
@@ -253,7 +330,8 @@ def flynn_opening(row, vacancy):
         return None
     mode = {"onsite": "On-site", "remote": "Remote", "hybrid": "Hybrid"}.get(row.get("workplaceType"))
     return Opening(f"lever/flynncompanies/{vacancy}", title, "Flynn Group of Companies",
-                   row["hostedUrl"], [(location, "CA")], workplace=mode, international=quote)
+                   row["hostedUrl"], [(location, "CA")], workplace=mode, international=quote,
+                   description=listing_description("lever", row))
 
 
 def flynn_jobs():
@@ -278,7 +356,7 @@ def flynn_jobs():
 
 
 def turner_jobs():
-    from jobs.sections.project import listed_ids
+    from jobs.sections.project import listed_ids, posting_description
 
     for job_id in listed_ids(TURNER, TURNER_ROLE.fullmatch):
         job = read_json(f"{TURNER}/{job_id}")
@@ -311,7 +389,7 @@ def turner_jobs():
         quote = description[site.start():description.index(TURNER_INVITATION, site.end()) + len(TURNER_INVITATION)]
         yield Opening(f"smartrecruiters/turnertownsend/{job_id}", title, job["company"]["name"], url,
                       [("Kincardine, ON, Canada", "CA")], posted_date=posted_date(job["releasedDate"]),
-                      workplace="Hybrid", international=quote)
+                      workplace="Hybrid", international=quote, description=posting_description(job))
 
 
 FEEDS = (

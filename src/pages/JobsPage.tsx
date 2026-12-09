@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
-import { useUrlState } from '../lib/state';
+import { serializeParams, useUrlState } from '../lib/state';
 import { formatDate, formatNumber } from '../lib/format';
 import { Button, ButtonAnchor } from '../components/ui/Button';
 import { Disclosure } from '../components/ui/Disclosure';
 import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
+import { JobDescription } from '../components/jobs/JobDescription';
 import type { DirectoryPosting, JobsSnapshot } from '../types/jobs';
 import '../styles/jobs.css';
 
 const PAGE_SIZE = 20;
+const JOBS_INDEX = import.meta.env.DEV ? 'jobs.json' : 'jobs-index.json';
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/behaviour/g, 'behavior');
 
 function searchText(job: DirectoryPosting) {
@@ -23,10 +26,9 @@ function searchText(job: DirectoryPosting) {
   return fold(words.join(' '));
 }
 
-function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
+function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) {
   const { places } = useCore();
   const [params, update] = useUrlState();
-  const [now, setNow] = useState(Date.now);
   const heading = useRef<HTMLHeadingElement>(null);
   const query = params.get('q') ?? '';
   const area = params.get('area') ?? '';
@@ -35,19 +37,6 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
   const field = params.get('field') ?? '';
   const international = params.get('international') === '1';
   const filtering = Boolean(query || area || collection || mode || field || international);
-
-  useEffect(() => {
-    let next = Infinity;
-    for (const job of snapshot.postings) {
-      if (!job.validThrough) continue;
-      const deadline = Date.parse(job.validThrough);
-      if (deadline > now && deadline < next) next = deadline;
-    }
-    if (next === Infinity) return;
-    const delay = Math.min(2_147_483_647, Math.max(0, next - Date.now() + 1));
-    const timer = window.setTimeout(() => setNow(Date.now()), delay);
-    return () => window.clearTimeout(timer);
-  }, [snapshot.postings, now]);
 
   const sorted = useMemo(() => [...snapshot.postings].sort((a, b) =>
     (b.postedDate ?? '').localeCompare(a.postedDate ?? '') || a.title.localeCompare(b.title) || a.id.localeCompare(b.id)
@@ -113,7 +102,7 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
     </EmptyState>}
     <ul className="jobs__list">
       {results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((job) =>
-        <JobRow key={job.id} job={job} snapshot={snapshot} />)}
+        <JobRow key={job.id} job={job} snapshot={snapshot} params={params} />)}
     </ul>
     {pages > 1 && <nav className="jobs__pagination" aria-label="Job result pages">
       <Button disabled={page <= 1} onClick={() => go(page - 1)}>Previous</Button>
@@ -123,36 +112,100 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
   </>;
 }
 
-function JobRow({ job, snapshot }: { job: DirectoryPosting; snapshot: JobsSnapshot }) {
-  const previousCheck = job.retrievedAt !== snapshot.checkedAt;
+function HiringConditions({ job }: { job: DirectoryPosting }) {
+  return job.international && <div className="jobs__evidence">
+    <Disclosure variant="plain" summary="Open to applicants outside Canada">
+      <blockquote>{job.international.quote}</blockquote>
+      <a className="link" href={job.international.url}>Read the hiring conditions</a>
+    </Disclosure>
+  </div>;
+}
+
+function JobSources({ job, snapshot }: { job: DirectoryPosting; snapshot: JobsSnapshot }) {
+  return <p className="jobs__origin">{job.collections.map((id, index) =>
+    <span key={id}>{index > 0 && ' · '}<a href={snapshot.sources[id].url}>{snapshot.sources[id].name}</a></span>)}</p>;
+}
+
+function OriginalPosting({ job, snapshot }: { job: DirectoryPosting; snapshot: JobsSnapshot }) {
+  return <div className="jobs__action">
+    <ButtonAnchor href={job.url} size="sm" aria-label={`View original posting for ${job.title} at ${job.employer}`}>View original posting</ButtonAnchor>
+    {job.postedDate && <span>Published {formatDate(job.postedDate)}</span>}
+    {job.retrievedAt !== snapshot.checkedAt && <span>Last verified {formatDate(job.retrievedAt)}</span>}
+  </div>;
+}
+
+function JobRow({ job, snapshot, params }: { job: DirectoryPosting; snapshot: JobsSnapshot; params: URLSearchParams }) {
+  const [reading, setReading] = useState(false);
+  const detail = new URLSearchParams(params);
+  detail.set('job', job.id);
   return <li className="jobs__row">
     <div>
       <p className="jobs__employer">{job.employer}</p>
-      <h3>{job.title}</h3>
+      <h3><Link id={`job-${job.id}`} to={{ pathname: '/jobs', search: serializeParams(detail) }}>{job.title}</Link></h3>
       <p className="jobs__location">{job.location}{job.workplace && <span> · {job.workplace}</span>}</p>
-      {job.international && <div className="jobs__evidence">
-        <Disclosure variant="plain" summary="Open to applicants outside Canada">
-          <blockquote>{job.international.quote}</blockquote>
-          <a className="link" href={job.international.url}>Read the hiring conditions</a>
-        </Disclosure>
-      </div>}
-      <p className="jobs__origin">{job.collections.map((id, index) =>
-        <span key={id}>{index > 0 && ' · '}<a href={snapshot.sources[id].url}>{snapshot.sources[id].name}</a></span>)}</p>
+      <Disclosure className="jobs__read" variant="plain" summary={reading ? 'Hide description' : 'Read description'}
+        open={reading} onOpenChange={setReading}>
+        {reading && <JobDescription job={job} />}
+      </Disclosure>
+      <HiringConditions job={job} />
+      <JobSources job={job} snapshot={snapshot} />
     </div>
-    <div className="jobs__action">
-      <ButtonAnchor href={job.url} size="sm" aria-label={`View opening for ${job.title} at ${job.employer}`}>View opening</ButtonAnchor>
-      {job.postedDate && <span>Published {formatDate(job.postedDate)}</span>}
-      {previousCheck && <span>Last verified {formatDate(job.retrievedAt)}</span>}
-    </div>
+    <OriginalPosting job={job} snapshot={snapshot} />
   </li>;
 }
 
 export default function JobsPage() {
-  const feed = useJSON<JobsSnapshot>('jobs.json');
-  const daysSinceCheck = feed.data ? Math.floor((Date.now() - Date.parse(feed.data.checkedAt)) / 86_400_000) : 0;
+  const feed = useJSON<JobsSnapshot>(JOBS_INDEX);
+  const [params] = useUrlState();
+  const postings = feed.data?.postings;
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    let next = Infinity;
+    for (const job of postings ?? []) {
+      if (!job.validThrough) continue;
+      const deadline = Date.parse(job.validThrough);
+      if (deadline > now && deadline < next) next = deadline;
+    }
+    if (next === Infinity) return;
+    const delay = Math.min(2_147_483_647, Math.max(0, next - Date.now() + 1));
+    const timer = window.setTimeout(() => setNow(Date.now()), delay);
+    return () => window.clearTimeout(timer);
+  }, [postings, now]);
+
+  const daysSinceCheck = feed.data ? Math.floor((now - Date.parse(feed.data.checkedAt)) / 86_400_000) : 0;
   const collectionUnavailable = feed.data && Object.values(feed.data.sources).some((s) => !s.available);
+  const selected = params.get('job');
+  const reader = useRef<HTMLDivElement>(null);
+  const lastSelected = useRef<string | null>(null);
+  useEffect(() => {
+    if (!feed.data) return;
+    if (selected) {
+      lastSelected.current = selected;
+      reader.current?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    } else if (lastSelected.current) {
+      document.getElementById(`job-${lastSelected.current}`)?.focus();
+      lastSelected.current = null;
+    }
+  }, [selected, feed.data]);
+  if (selected && feed.data) {
+    const job = feed.data.postings.find((item) => item.id === selected);
+    const back = new URLSearchParams(params);
+    back.delete('job');
+    return <div className="page jobs jobs__detail" ref={reader} tabIndex={-1}>
+      <Link className="link" to={{ pathname: '/jobs', search: serializeParams(back) }}>← Back to results</Link>
+      {job && (!job.validThrough || Date.parse(job.validThrough) > now) ? <article>
+        <SectionHeader level={1} kicker={job.employer} title={job.title}
+          dek={[job.location, job.workplace].filter(Boolean).join(' · ')} />
+        <JobDescription key={job.id} job={job} />
+        <HiringConditions job={job} />
+        <JobSources job={job} snapshot={feed.data} />
+        <OriginalPosting job={job} snapshot={feed.data} />
+      </article> : <EmptyState title="This opening is no longer listed"><p>Return to the results to find current openings.</p></EmptyState>}
+    </div>;
+  }
   return <div className="page jobs">
-    <SectionHeader level={1} title="Jobs in Canada" dek="Search Canadian openings by occupation, employer or city and apply through the original posting." />
+    <SectionHeader level={1} title="Jobs in Canada" dek="Search Canadian openings, read the job descriptions here and apply through the original posting." />
     {feed.loading && <p className="app-status" role="status">Loading openings…</p>}
     {feed.error && <EmptyState title="The jobs directory could not be loaded"><p>Reload this page to try again.</p></EmptyState>}
     {feed.data && <>
@@ -172,7 +225,7 @@ export default function JobsPage() {
       {feed.data.failedBoards.length > 0 && <p className="jobs__notice" role="status">
         {feed.data.failedBoards.length} employer {feed.data.failedBoards.length === 1 ? 'board was' : 'boards were'} unavailable during this refresh. Retained listings show their last verification date.
       </p>}
-      <JobResults snapshot={feed.data} />
+      <JobResults snapshot={feed.data} now={now} />
     </>}
   </div>;
 }

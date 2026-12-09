@@ -52,6 +52,41 @@ def flynn_row(number, *, country="CA", title="Hiring in Canada: Developer", text
 
 
 class InternationalTests(unittest.TestCase):
+    def test_market_description_uses_role_and_requirements_not_page_navigation(self):
+        job = {**posting(), "description": "A condensed SEO copy of the requirements.",
+               "employmentType": "FULL_TIME",
+               "baseSalary": {"currency": "CAD", "value": {"minValue": 17.2, "maxValue": 19.5, "unitText": "HOUR"}}}
+
+        def section(title, markup):
+            return f'<section class="section-card"><h2>{title}</h2><div class="rich-text">{markup}</div></section>'
+
+        markup = page(job, extra=(
+            section("About this role", "<ul><li><p>Prepare meals.</p></li><li><b>Serve</b> guests.</li></ul>") +
+            section("Requirements", "<p>Food handler certificate.</p>") +
+            section("Benefits", "Staff meals<br>On-the-job training") +
+            section("Similar jobs", "Kitchen positions elsewhere.") +
+            '<section class="job-disclosure"><h3>Site notice</h3>Terms for browsing</section>' +
+            field("Hours per week", "54 hrs") + field("Language requirement", "English")))
+        with patch.object(abroad, "read_text", return_value=markup):
+            opening = abroad.market_detail(job["url"])
+        self.assertEqual(opening.international, "International applicants Yes")
+        self.assertIn("About this role\n• Prepare meals.\n• Serve guests.", opening.description)
+        self.assertIn("Requirements\nFood handler certificate.", opening.description)
+        self.assertIn("Staff meals\nOn-the-job training", opening.description)
+        for fact in ("Employment type: Full time", "Pay: CAD 17.20–19.50 per hour",
+                     "Hours per week: 54 hrs", "Language requirement: English"):
+            self.assertIn(fact, opening.description)
+        for unrelated in ("condensed SEO", "Similar jobs", "elsewhere", "browsing", "Apply Now"):
+            self.assertNotIn(unrelated, opening.description)
+
+    def test_market_structured_fallback_omits_inconsistent_pay(self):
+        job = {**posting(), "description": "<p>Support adults at home.</p>",
+               "baseSalary": {"currency": "CAD", "value": {"minValue": 19.12, "maxValue": 17.75, "unitText": "HOUR"}}}
+        with patch.object(abroad, "read_text", return_value=page(job)):
+            result = abroad.market_detail(job["url"])
+        self.assertEqual(result.description, "Support adults at home.")
+        self.assertIsNone(abroad.market_pay({"currency": "CAD", "value": {"unitText": None}}))
+
     def test_cross_filter_uses_explicit_occupation_titles(self):
         confirmed = {
             "Early Childhood Education Assistant": {"ece"}, "ECE Assistant": {"ece"},
@@ -132,7 +167,12 @@ class InternationalTests(unittest.TestCase):
 
     def test_overseas_recruiting_city_is_not_the_work_site(self):
         eligible = flynn_row(1, country="GB", text=QUOTE + "\n\n" + FLIGHT)
-        self.assertEqual(abroad.flynn_opening(eligible, eligible["id"]).locations, [("Canada", "CA")])
+        eligible["lists"] = [{"text": "Your responsibilities", "content": "<ul><li>Install metal cladding.</li></ul>"}]
+        opening = abroad.flynn_opening(eligible, eligible["id"])
+        self.assertEqual(opening.locations, [("Canada", "CA")])
+        self.assertIn("Your responsibilities", opening.description)
+        self.assertIn("Install metal cladding.", opening.description)
+        self.assertIn(FLIGHT, opening.description)
         for row in (flynn_row(1, country="GB"), flynn_row(1, country="US", text=QUOTE + "\n\n" + FLIGHT),
                     flynn_row(1, title="Hiring in London", text=QUOTE + "\n\n" + FLIGHT),
                     flynn_row(1, text="Relocation to Toronto offered."),
@@ -157,12 +197,15 @@ class InternationalTests(unittest.TestCase):
         job = {"id": key, "name": title, "location": {"country": "ca", "city": "Toronto"},
                "visibility": "PUBLIC", "active": True, "company": {"identifier": "TurnerTownsend", "name": "Turner & Townsend"},
                "postingUrl": url, "applyUrl": url + "?oga=true", "releasedDate": "2026-10-08T00:00:00Z",
-               "jobAd": {"sections": {"jobDescription": {"text": description}}}}
+               "jobAd": {"sections": {"jobDescription": {"text": description},
+                                      "qualifications": {"title": "Qualifications", "text": "<p>Project controls experience.</p>"}}}}
         with patch.object(project, "listed_ids", return_value=[key]), patch.object(abroad, "read_json", return_value=job):
             opening, = abroad.turner_jobs()
         self.assertEqual(opening.locations, [("Kincardine, ON, Canada", "CA")])
         self.assertEqual(opening.workplace, "Hybrid")
         self.assertEqual(opening.international, site + " " + abroad.TURNER_INVITATION)
+        self.assertIn("Project controls experience.", opening.description)
+        self.assertIn(abroad.TURNER_INVITATION, opening.description)
         self.assertEqual(abroad.matching_fields(opening.title, opening.id), {"project"})
         self.assertEqual(abroad.matching_fields(title, "smartrecruiters/other/" + key), set())
         without = lambda text: {"sections": {"jobDescription": {"text": text}}}

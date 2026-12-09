@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from functools import partial
 from urllib.parse import urlsplit
 
+from jobs.descriptions import description_text
 from jobs.employers import Feed, Opening, read_json
 
 
@@ -67,6 +68,31 @@ def listed_ids(base, relevant=_relevant):
             raise ValueError("Incomplete SmartRecruiters listing")
 
 
+def posting_description(job):
+    """Read only this posting's role, qualifications and terms in the source language."""
+    parts = []
+    sections = job["jobAd"]["sections"]
+    for key in ("jobDescription", "qualifications", "additionalInformation"):
+        section = sections.get(key) or {}
+        body = description_text(section.get("text"))
+        if body:
+            title = description_text(section.get("title"))
+            parts.append(f"{title}\n{body}" if title else body)
+    if not parts:
+        return None
+
+    # Some boards publish the pay range only in the posting's structured fields.
+    pay = job.get("compensation") or {}
+    low, high, currency = pay.get("min"), pay.get("max"), pay.get("currency")
+    unit = {"HOURLY": "hour", "DAILY": "day", "WEEKLY": "week", "MONTHLY": "month",
+            "YEARLY": "year"}.get(pay.get("period"))
+    if (type(low) in (int, float) and type(high) in (int, float) and 0 < low <= high
+            and isinstance(currency, str) and re.fullmatch(r"[A-Z]{3}", currency) and unit):
+        amount = f"{low:,}" if low == high else f"{low:,}–{high:,}"
+        parts.append(f"{currency} {amount} per {unit}")
+    return "\n\n".join(parts)
+
+
 def _opening(job, board, job_id):
     if job is None:
         return None
@@ -103,7 +129,8 @@ def _opening(job, board, job_id):
                  "On-site" if location.get("remote") is False and location.get("hybrid") is False else None)
     return Opening(id=f"smartrecruiters/{board.lower()}/{job_id}", title=title,
                    employer=job["company"]["name"], url=url, locations=[(place, "CA")],
-                   posted_date=job["releasedDate"].split("T")[0], workplace=workplace)
+                   posted_date=job["releasedDate"].split("T")[0], workplace=workplace,
+                   description=posting_description(job))
 
 
 def _load(board):

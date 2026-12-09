@@ -4,7 +4,7 @@ from html import unescape
 import re
 
 from jobs.employers import Feed, Opening, read_json
-from jobs.sources import board_jobs, listing_fields, posted_date
+from jobs.sources import Key, board_jobs, greenhouse_detail, listing_description, listing_fields, posted_date
 
 
 # Adjacent titles were checked for these employers. Include them only if the
@@ -65,31 +65,27 @@ def load_board(provider, board, employer, adjacent):
             raise ValueError("Unknown Greenhouse job count")
         return payload
 
+    def candidate(title, locations):
+        return (canadian(locations) and not NOT_AN_OPEN_ROLE.search(title)
+                and (CAMPAIGN_MANAGER.search(title) or re.search(adjacent, title, re.I)))
+
     records = board_jobs((provider, board), (), read=complete_board)
     for vacancy, row in records.items():
         title, company, url, published, mode, locations = listing_fields(provider, row, employer)
-        if not canadian(locations) or NOT_AN_OPEN_ROLE.search(title):
+        if not candidate(title, locations):
             continue
-        if not CAMPAIGN_MANAGER.search(title):
-            if not re.search(adjacent, title, re.I):
+        if provider == "greenhouse":
+            row = greenhouse_detail(Key(provider, board, vacancy), read=read_json)
+            if row is None:
                 continue
-            if provider == "greenhouse":
-                # Read full descriptions only for relevant Canadian roles.
-                detail = read_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{vacancy}")
-                if detail is None:
-                    continue
-                if str(detail["id"]) != vacancy:
-                    raise ValueError("Greenhouse returned a different vacancy")
-                title, company, url, published, mode, locations = listing_fields(provider, detail, employer)
-                if not canadian(locations) or NOT_AN_OPEN_ROLE.search(title) or not re.search(adjacent, title, re.I):
-                    continue
-                description = detail.get("content") or ""
-            else:
-                description = row.get("descriptionPlain") or row.get("descriptionHtml") or ""
-            if not campaign_duties(description):
+            title, company, url, published, mode, locations = listing_fields(provider, row, employer)
+            if not candidate(title, locations):
                 continue
+        description = listing_description(provider, row)
+        if not CAMPAIGN_MANAGER.search(title) and not campaign_duties(description or ""):
+            continue
         yield Opening(f"{provider}/{board}/{vacancy}", unescape(title), unescape(company), url,
-                      locations, posted_date(published), MODES.get((mode or "").lower()))
+                      locations, posted_date(published), MODES.get((mode or "").lower()), description=description)
 
 
 FEEDS = tuple(

@@ -17,7 +17,8 @@ import unicodedata
 PIPELINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PIPELINE))
 from jobs.employers import FIELDS, add_employer_feeds, configured_feeds, occupation_fields, still_open
-from jobs.sources import SOURCES, board_jobs, discover, listing_fields, posted_date, safe_url
+from jobs.sources import (SOURCES, board_jobs, discover, greenhouse_detail, listing_description,
+                          listing_fields, posted_date, safe_url)
 
 ROOT = PIPELINE.parent
 OUTPUT = ROOT / "public/data/jobs.json"
@@ -80,30 +81,44 @@ def verified_posting(key, row, origins, checked, areas):
     mode = modes.get((mode or "").lower())
     if not mode and any(re.search(r"\bremote\b", name, re.I) for name in names):
         mode = "Remote"
-    return {"id": key.identifier(), "title": html.unescape(title).strip(), "employer": html.unescape(employer).strip(),
-            "location": " · ".join(names), "placeIds": place_ids, "url": url, "postedDate": posted_date(published),
-            "workplace": mode, "collections": sorted(origins), "retrievedAt": checked}
+    job = {"id": key.identifier(), "title": html.unescape(title).strip(), "employer": html.unescape(employer).strip(),
+           "location": " · ".join(names), "placeIds": place_ids, "url": url, "postedDate": posted_date(published),
+           "workplace": mode, "collections": sorted(origins), "retrievedAt": checked}
+    description = listing_description(key.provider, row)
+    if description:
+        job["description"] = description
+    return job
 
 
-def build_snapshot(groups, sources, places, previous, checked, read_board=board_jobs):
+def build_snapshot(groups, sources, places, previous, checked, read_board=board_jobs, read_detail=greenhouse_detail):
     areas = area_patterns(places)
     old = {job["id"]: job for job in previous.get("postings", [])}
     postings, failures = [], []
     if not groups:
         raise ValueError("No supported employer references found in the source collections")
+    def verify_board(board, keys):
+        records = read_board(board, keys)
+        batch = []
+        for key, origins in keys.items():
+            row = records.get(key.vacancy)
+            if row is None:
+                continue
+            job = verified_posting(key, row, origins, checked, areas)
+            # Greenhouse's board index omits descriptions. Read only matched Canadian jobs.
+            if job and key.provider == "greenhouse" and "content" not in row:
+                detail = read_detail(key)
+                job = verified_posting(key, detail, origins, checked, areas) if detail else None
+            if job:
+                batch.append(job)
+        return batch
+
     with ThreadPoolExecutor(max_workers=4) as pool:
-        pending = {pool.submit(read_board, board, keys): board for board, keys in groups.items()}
+        pending = {pool.submit(verify_board, board, keys): board for board, keys in groups.items()}
         for future in as_completed(pending):
             board = pending[future]
             keys = groups[board]
-            batch = []
             try:
-                records = future.result()
-                for key, origins in keys.items():
-                    if key.vacancy in records:
-                        job = verified_posting(key, records[key.vacancy], origins, checked, areas)
-                        if job:
-                            batch.append(job)
+                batch = future.result()
             except (OSError, ValueError, KeyError, TypeError) as error:
                 failures.append("/".join(board))
                 print(f"Could not verify {'/'.join(board)}: {error}", file=sys.stderr)
@@ -152,6 +167,8 @@ def validate(data):
             raise ValueError(f"Invalid job {job['id']}")
         if job.get("fields", []) != occupation_fields(job, data["sources"], fields):
             raise ValueError(f"Incorrect occupation on {job['id']}")
+        if "description" in job and (not isinstance(job["description"], str) or not job["description"].strip()):
+            raise ValueError(f"Invalid posting description on {job['id']}")
         evidence = job.get("international")
         if evidence is not None and (not data.get("internationalSearch") or job["retrievedAt"] != data["checkedAt"]
                 or not isinstance(evidence, dict) or not isinstance(evidence.get("quote"), str)

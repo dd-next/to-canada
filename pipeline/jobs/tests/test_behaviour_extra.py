@@ -51,6 +51,18 @@ class BehaviourInnovationsTests(unittest.TestCase):
         self.assertTrue(all(j.international is None for j in jobs))
         self.assertEqual(delay.call_args_list, [call(3)] * 3)
 
+    def test_description_retains_conditions_without_application_contacts(self):
+        body = ('<p>Provide individual ABA support to children with autism in Fort Frances, Ontario.</p>'
+                '<p>Part-time, 6–12 hours a week. Starting pay is $22 per hour.</p>'
+                '<p>To Apply: please email your resume to recruiting@example.org</p>')
+        pages = {source.BOARD: index([('1538', DETAIL)]), DETAIL: detail(description=body, footer='Office phone')}
+        job, = self.read(pages)
+        self.assertIn('support to children with autism', job.description)
+        self.assertIn('6–12 hours a week. Starting pay is $22 per hour.', job.description)
+        self.assertNotIn('@', job.description)
+        self.assertNotIn('Office phone', job.description)
+        self.assertEqual(job.url, DETAIL)
+
     def test_closed_expired_unrelated_or_foreign_posts_are_omitted(self):
         for response in (None, detail(form=False), detail(submit=False), "<p>This position has been filled.</p>",
                          detail(validThrough="2026-12-08"), detail(validThrough="2026-12-09T09:00:00-05:00"),

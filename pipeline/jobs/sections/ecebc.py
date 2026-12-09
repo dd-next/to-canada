@@ -7,6 +7,7 @@ from time import sleep
 from urllib.parse import parse_qs, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
+from jobs.descriptions import description_text
 from jobs.employers import Feed, Opening, read_text
 
 
@@ -26,6 +27,8 @@ CALENDAR_DATE = re.compile(
 CLOSING_PHRASE = re.compile(r"\b(?:applications? (?:closes?|deadline|are due|will be accepted until)|apply by|closing date)\s*(?:is|on|of|:)?\s*$", re.I)
 CLOCK = re.compile(r"\s*,?\s*(?:at\s+)?(?:(\d{1,2})(?::([0-5]\d))?\s*([ap])\.?m\.?(?!\w)|(\d{1,2}):([0-5]\d)\b)", re.I)
 EMAIL = re.compile(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b")
+FACT_LABELS = {"employment type", "type of child care", "hours per week", "working hours", "qualifications",
+               "years experience required", "required experience", "salary & benefits", "position start", "position ends"}
 
 
 def posting_id(url):
@@ -96,7 +99,7 @@ class Index(HTMLParser):
 
 
 class Detail(HTMLParser):
-    """Read the job schema and the employer's labelled closing and application blocks."""
+    """Read the job schema, job-specific facts and the employer's application blocks."""
     def __init__(self):
         super().__init__()
         self.depth = 0
@@ -104,6 +107,10 @@ class Detail(HTMLParser):
         self.label = self.pending = self.field = None
         self.fields = {}
         self.closed = False
+        self.fact_rows = []
+        self.posting_depth = None
+        self.fact_heading = self.fact = None
+        self.facts = {}
 
     def handle_starttag(self, tag, attrs):
         info = dict(attrs)
@@ -111,9 +118,18 @@ class Detail(HTMLParser):
             self.script = []
         elif tag == "div":
             self.depth += 1
+            classes = (info.get("class") or "").split()
+            if "job-posting-content" in classes:
+                self.posting_depth = self.depth
+            if self.posting_depth is not None and "row" in classes:
+                self.fact_rows.append(self.depth)
             if self.pending and self.pending[1] == self.depth:
                 self.field, self.pending = self.pending, None
                 self.fields[self.field[0]] = []
+        elif tag == "h3" and "title" in (info.get("class") or "").split() and self.fact_rows:
+            self.fact_heading, self.fact = [], None
+        elif self.fact and tag in ("br", "li", "p"):
+            self.facts[self.fact[0]].append("\n")
         elif tag == "strong" and not self.field:
             self.label = []
         elif tag == "a" and self.field and info.get("href"):
@@ -122,7 +138,12 @@ class Detail(HTMLParser):
     def handle_data(self, value):
         if self.script is not None:
             self.script.append(value)
-        elif self.field:
+            return
+        if self.fact_heading is not None:
+            self.fact_heading.append(value)
+        elif self.fact:
+            self.facts[self.fact[0]].append(value)
+        if self.field:
             self.fields[self.field[0]].append(value)
         elif self.label is not None:
             self.label.append(value)
@@ -135,6 +156,12 @@ class Detail(HTMLParser):
             if isinstance(obj, dict) and obj.get("@type") == "JobPosting":
                 self.record = obj
             self.script = None
+        elif tag == "h3" and self.fact_heading is not None:
+            name = "".join(self.fact_heading).strip().rstrip(":").casefold()
+            if name in FACT_LABELS:
+                self.fact = name, self.fact_rows[-1]
+                self.facts[name] = []
+            self.fact_heading = None
         elif tag == "strong" and self.label is not None:
             text = "".join(self.label).strip().rstrip(":").casefold()
             if text in ("closing date", "instructions", "contact info"):
@@ -143,6 +170,12 @@ class Detail(HTMLParser):
         elif tag == "div":
             if self.field and self.field[1] == self.depth:
                 self.field = None
+            if self.fact and self.fact[1] == self.depth:
+                self.fact = None
+            if self.fact_rows and self.fact_rows[-1] == self.depth:
+                self.fact_rows.pop()
+            if self.posting_depth == self.depth:
+                self.posting_depth = None
             self.depth -= 1
 
 
@@ -195,6 +228,74 @@ def has_application(fields, address):
     return bool(address.get("streetAddress") and re.search(r"\b(?:drop off|in person|by mail)\b", instructions, re.I))
 
 
+def role_description(job, page):
+    # The association publishes application contacts alongside its job facts. The
+    # inline reader uses the facts and short role-specific passages only.
+    facts = {key: description_text("".join(parts)) for key, parts in page.facts.items()}
+    prose = description_text(job.get("description")) or ""
+    contact = re.compile(r"https?://|\b(?:apply by|send (?:your|a) resum[eé]|e-?mail (?:us|your))\b|@|\b\d{3}[-. ]\d{3}[-. ]\d{4}", re.I)
+    lines = [line.strip(" •\t") for line in prose.splitlines() if line.strip(" •\t") and not contact.search(line)]
+    short = [line for line in lines if len(line) <= 450]
+    duties = [line for line in short if re.match(
+        r"(?:able to )?(?:provide|assist|support|plan|implement|supervise|develop|maintain|organize|coordinate|deliver|observe|"
+        r"create|facilitate|document|collaborate|assess|communicate|engage)(?:s|ing)?\b|this position requires\b",
+        line, re.I) and not line.endswith(":")][:3]
+    if not duties:
+        # Some employers describe the children or program in prose instead of listing duties.
+        sentences = [sentence for line in lines for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])", line)
+                     if 40 <= len(sentence) <= 450 and not contact.search(sentence)]
+        duties = [s for s in sentences if re.search(
+            r"\b(?:assist(?:ing)? in child\s?care|work(?:ing)? with (?:children|infants|toddlers)|"
+            r"provid(?:e|es|ing) .{0,65}(?:care|learning experiences) (?:to|for|and|within)|"
+            r"(?:licensed|play.based|infant[- /]and[- ]toddler) (?:[\d– -]+ year )?program|"
+            r"child to adult ratio|(?:centre|daycare) (?:primarily serves|is home to)|school calendar|"
+            r"child-led .{0,40}curriculum|activities like a program|group settings for infants)\b",
+            s, re.I)][:1]
+        if not duties:
+            duties = [s for s in sentences if re.search(r"\b(?:children|classrooms?|early childhood|preschool program)\b", s, re.I)
+                      and not re.search(r"\b(?:visit|apply|join us|sponsorship)\b", s, re.I)][:1]
+    certificates = [line for line in short if re.search(r"\b(?:certif\w*|licen[cs]e|diploma)\b", line, re.I)
+                    and re.search(r"\b(?:ECEA?|early childhood|infant.{0,12}toddler)\b", line, re.I)
+                    and re.search(r"\b(?:hold|current|valid|require[ds]?|preferred|must|asset)\b", line, re.I)][:3]
+    eligibility = [line for line in short if re.search(
+        r"\b(?:Canadian citizen\w*|permanent resident\w*|work permits?|LMIA|visa sponsorship|authori[sz]ed to work in Canada)\b",
+        line, re.I)][:3]
+    setting = []
+    for key, label in (("type of child care", "Child care setting"), ("employment type", "Employment"),
+                       ("hours per week", "Hours per week"), ("working hours", "Working hours"),
+                       ("position start", "Start"), ("position ends", "End")):
+        value = facts.get(key)
+        if value and not contact.search(value):
+            if key == "working hours" and value == facts.get("hours per week"):
+                continue
+            if key == "type of child care":
+                value = re.sub(r"^Other:\s*", "", value, flags=re.I)
+            if key == "hours per week" and not re.search(r"\d", value):
+                label = "Schedule"
+            setting.append(f"{label}: {value}")
+    if not facts.get("working hours"):
+        setting.extend(line for line in short if re.match(r"^(?:work )?schedule:\s*\S", line, re.I))
+    credentials = list(certificates)
+    if not credentials and facts.get("qualifications"):
+        credentials.append(facts["qualifications"])
+    if facts.get("years experience required"):
+        credentials.append("Years of experience: " + facts["years experience required"])
+    experience = facts.get("required experience")
+    if experience:
+        credentials.extend(part for part in experience.splitlines() if 0 < len(part) <= 350)
+    pay = (facts.get("salary & benefits") or "").splitlines()
+    groups = [("Role", duties), ("", setting), ("Qualifications", credentials),
+              ("Pay and benefits", pay), ("Work authorization", eligibility)]
+    parts = []
+    for label, values in groups:
+        content = "\n".join(dict.fromkeys(v for v in values if not contact.search(v)))
+        if content:
+            parts.append(f"{label}\n{content}" if label else content)
+    if not parts:
+        parts = short[:2]
+    return description_text(*parts)
+
+
 def opening(url, body, now):
     page = Detail()
     page.feed(body)
@@ -231,7 +332,7 @@ def opening(url, body, now):
         return None
     return Opening(id=f"ecebc/job-postings/{posting_id(url)}", title=title, employer=employer,
                    url=url, locations=[(f"{city}, BC, Canada", "CA")], posted_date=posted.isoformat(),
-                   valid_through=deadline.astimezone(timezone.utc).isoformat())
+                   valid_through=deadline.astimezone(timezone.utc).isoformat(), description=role_description(job, page))
 
 
 def openings(*, read=None, pause=None, now=None):

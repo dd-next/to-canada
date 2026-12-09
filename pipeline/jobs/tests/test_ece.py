@@ -41,6 +41,21 @@ class BrightPathTests(unittest.TestCase):
         self.assertEqual(opening.locations, [("Oakville, Ontario", "CA"), ("Toronto, Ontario", "CA")])
         self.assertEqual(self.load([]), [])
 
+    def test_uses_the_same_requisitions_syndicated_description_and_pay_qualifiers(self):
+        row = {**posting(), "jobdesc": "<p>Pay Range: $17.95 - $18per hour, plus an enhancement for full-time staff.</p>"
+               "<p>What will you be doing?</p><ul><li>Assist teachers in the classroom.</li></ul>"
+               "<p>Requirements:</p><p>Certificate preferred.</p>",
+               "description": "Duplicate syndicated body that should be skipped.",
+               "qualificationsdesc": "<p>Current first aid.</p>"}
+        text = self.load([row])[0].description
+        for part in ("$18 per hour, plus an enhancement for full-time staff.", "Assist teachers in the classroom.",
+                     "Certificate preferred.", "Current first aid."):
+            self.assertIn(part, text)
+        self.assertNotIn("Duplicate", text)
+        self.assertNotIn("<", text)
+        self.assertEqual(self.load([{**posting(), "jobdesc": "<p> </p>", "description": "Alternate body."}])[0]
+                         .description, "Alternate body.")
+
     def test_filters_foreign_openings_and_non_educator_child_care_work(self):
         self.assertEqual(self.load([
             posting(country="US"), posting(title="Child Care Kitchen Assistant"),

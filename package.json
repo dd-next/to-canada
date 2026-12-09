@@ -6,7 +6,7 @@
   "description": "Canada relocation and city intelligence explorer built on official open data.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/spa-fallback.mjs",
+    "build": "tsc -b && vite build && node scripts/package-job-descriptions.mjs && node scripts/spa-fallback.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty",
     "check:model": "node scripts/check-model.mjs && node scripts/check-scenarios.mjs && node scripts/check-crs.mjs",

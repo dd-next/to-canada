@@ -54,7 +54,7 @@ class JobsTests(unittest.TestCase):
                   (B.provider, B.board): {B: {"frogg": "Second"}}}
         def success(board, keys):
             return {key.vacancy: POST for key in keys}
-        old = build_snapshot(groups, {}, PLACES, {}, OLD, success)
+        old = build_snapshot(groups, {}, PLACES, {}, OLD, success, lambda key: {**POST, "content": "<p>Develop the product.</p>"})
         self.assertEqual(len(old["postings"]), 2)
         self.assertEqual(old["postings"][0]["collections"], ["frogg", "zapply-jobs"])
         def refresh(board, keys):
@@ -64,6 +64,7 @@ class JobsTests(unittest.TestCase):
         updated = build_snapshot(groups, {}, PLACES, old, NOW, refresh)
         self.assertEqual([job["id"] for job in updated["postings"]], [A.identifier()])
         self.assertEqual(updated["postings"][0]["retrievedAt"], OLD)
+        self.assertEqual(updated["postings"][0]["description"], "Develop the product.")
         self.assertEqual(updated["failedBoards"], ["greenhouse/example"])
 
     def test_restricted_and_unlisted_roles(self):
