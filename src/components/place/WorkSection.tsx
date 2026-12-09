@@ -303,11 +303,10 @@ function JobsPanel({ place, occupation, noc, jobs }: { place: Place; occupation:
   return (
     <div className="ppanel">
       <p className="ppanel__title">Look for openings</p>
-      <p className="ppanel__text">
-        {feed?.currentPostingsFeed === 'available'
-          ? 'Current postings come from a permitted feed.'
-          : 'No live job postings are shown here. Job Bank does not allow automated collection and offers no public postings API, so these links open Job Bank’s own searches in a new tab.'}
-      </p>
+      <ButtonLink to={`/jobs?area=${encodeURIComponent(place.id)}`} size="sm" iconRight="arrowRight">
+        Browse jobs in the {place.name} area
+      </ButtonLink>
+      <p className="ppanel__text">Search Job Bank directly for more openings and filters for international candidates.</p>
       <ul className="pjobs">
         {links.map((l) => (
           <li key={l.url}>

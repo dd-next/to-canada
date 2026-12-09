@@ -1,7 +1,7 @@
 # Northward
 
 An English-language explorer of Canadian cities for people deciding where to
-move, what work to pursue and what life they could afford — built entirely on
+move, what work to pursue and what life they could afford — with city statistics drawn from
 official open data (Statistics Canada, CMHC, ESDC Job Bank, IRCC, ECCC and
 provincial/community program pages). "Northward" is a working name; set
 `VITE_PRODUCT_NAME` to change it.
@@ -35,6 +35,11 @@ organisation whose data it uses.
 * **Compare** (`/compare?compare=a,b,c`) — up to three places under the same
   profession, housing type and budget scenario; dot strips on stable scales and
   a provenance-aware table.
+* **Jobs** (`/jobs`) — search employer openings by role, company and location,
+  or filter by city area, work arrangement and source collection. The directory
+  verifies Canadian postings discovered in six starred GitHub collections against
+  public Greenhouse, Lever and Ashby boards. Each result credits its collections
+  and links to the employer. City profiles open the local search.
 * **Budget** (`/budget`) — arrival budget: take-home income, savings, household
   size, housing choice, sourced asking rent as an editable start, MBM-based
   estimates, user lines, one-time arrival costs, runway with and without income.
@@ -112,6 +117,8 @@ node scripts/check-model.mjs   # budget and pay arithmetic checks
 npm run check:crs      # offline IRCC reference cases, score bands and CRS limits
 npm run updates:refresh # lightweight immigration publication refresh, independent of statistical downloads
 npm run updates:check   # validate the saved immigration feed
+npm run jobs:refresh     # discover listings and verify them against employer boards
+npm run jobs:check       # validate the committed jobs snapshot offline
 npm run services:refresh # daily/manual Awesome Canada catalogue check
 npm run services:check   # validate catalogue, audit history and full MIT notice
 npm run lmia:refresh     # weekly/manual official LMIA metadata and changed-file check
@@ -252,9 +259,12 @@ climate only among census/immigration measures.
 
 ## Limitations (v1)
 
-* No live job postings: Job Bank's terms prohibit automated querying and no
-  permitted feed exists, so the product links to verified Job Bank searches.
-  `src/adapters/jobs.ts` is the boundary for adding other boards later.
+* The Jobs directory covers directly verifiable postings from the tracked
+  collections. The independent jobs workflow refreshes every six hours. A
+  successful employer check removes missing postings. A failed check retains
+  still-discovered postings with their earlier verification dates. Job Bank
+  searches open on Job Bank. Eligibility and sponsorship are determined by
+  the employer.
 * No gross-to-net tax calculator yet (budget asks for take-home income).
 * Asking rents are StatCan's experimental listing-based series; CMHC covers
   purpose-built rentals only; census commuting reflects May 2021 conditions.

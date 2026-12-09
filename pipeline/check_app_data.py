@@ -38,7 +38,7 @@ manifest = json.loads((D / "manifest.json").read_text())
 check(manifest.get("provisional") is False, "snapshot is not provisional")
 try:
     validate_standalone(D)
-    oks.append("independent Services and LMIA snapshots validated when present")
+    oks.append("independent Services, LMIA and Jobs snapshots validated when present")
 except (AssertionError, KeyError, ValueError) as error:
     fails.append(f"independent feed validation failed: {error}")
 
