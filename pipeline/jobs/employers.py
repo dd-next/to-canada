@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import datetime
 from importlib import import_module
 import sys
 
@@ -30,6 +31,7 @@ class Opening:
     posted_date: str | None = None
     workplace: str | None = None
     international: str | None = None
+    valid_through: str | None = None
 
 
 @dataclass(frozen=True)
@@ -66,11 +68,21 @@ def read_text(url):
     return response.text if response is not None else None
 
 
+def still_open(deadline, at):
+    if deadline is None:
+        return True
+    expires = datetime.fromisoformat(deadline)
+    if expires.utcoffset() is None:
+        raise ValueError("An employer deadline needs its time zone")
+    return expires > at
+
+
 def load_source(feed, checked, locate):
     jobs = {}
+    at = datetime.fromisoformat(checked)
     for item in feed.load():
         locations, place_ids = locate(item.locations)
-        if not locations:
+        if not locations or not still_open(item.valid_through, at):
             continue
         if (len(item.id.split("/")) != 3 or not all(item.id.split("/")) or not item.title.strip()
                 or not item.employer.strip() or not safe_url(item.url)
@@ -80,6 +92,8 @@ def load_source(feed, checked, locate):
                "location": " · ".join(locations), "placeIds": place_ids, "url": item.url,
                "postedDate": posted_date(item.posted_date), "workplace": item.workplace,
                "collections": [feed.id], "retrievedAt": checked}
+        if item.valid_through:
+            job["validThrough"] = item.valid_through
         if item.international:
             if not isinstance(item.international, str) or not 12 <= len(item.international.strip()) <= 1200:
                 raise ValueError(f"Invalid overseas hiring evidence: {item.id}")
@@ -104,8 +118,9 @@ def add_employer_feeds(data, previous, feeds, locate):
     """Read each source as a unit. Its own verification time survives an outage."""
     checked = data["checkedAt"]
     sources = data["sources"]
+    at = datetime.fromisoformat(checked)
     jobs = {j["id"]: {k: v for k, v in j.items() if k not in ("fields", "international")}
-            for j in data["postings"]}
+            for j in data["postings"] if still_open(j.get("validThrough"), at)}
     if len({feed.id for feed in feeds} | set(sources)) != len(feeds) + len(sources):
         raise ValueError("Duplicate job source identifier")
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -122,7 +137,8 @@ def add_employer_feeds(data, previous, feeds, locate):
                 # Re-display the prior position, but withdraw an unverified overseas invitation.
                 rows = [{**{k: v for k, v in j.items() if k not in ("fields", "international")},
                          "collections": [feed.id]}
-                        for j in previous.get("postings", []) if feed.id in j["collections"]]
+                        for j in previous.get("postings", [])
+                        if feed.id in j["collections"] and still_open(j.get("validThrough"), at)]
             sources[feed.id] = {"name": feed.name, "url": feed.url, "field": feed.field, **status}
             for row in rows:
                 prior_job = jobs.get(row["id"])

@@ -60,6 +60,16 @@ class EmployerFeedTests(unittest.TestCase):
         empty = Feed(feed.id, feed.name, URL, feed.field, lambda: [])
         self.assertEqual(add_employer_feeds(snapshot(NEXT), initial, [empty], locate)["postings"], [])
 
+    def test_expired_deadlines_are_removed_even_during_a_feed_outage(self):
+        deadline = "2026-12-09T00:00:00-08:00"
+        role = Opening("example/board/2", "Educator", "Centre", URL, [("Vancouver", "CA")], valid_through=deadline)
+        feed = Feed("educators", "Educators", URL, "ece", lambda: [role])
+        initial = add_employer_feeds(snapshot(), {}, [feed], locate)
+        self.assertEqual(initial["postings"][0]["validThrough"], deadline)
+        failed = Feed(feed.id, feed.name, URL, feed.field, unavailable)
+        self.assertEqual(add_employer_feeds(snapshot(NEXT), initial, [failed], locate)["postings"], [])
+        self.assertEqual(add_employer_feeds(snapshot(NEXT), initial, [feed], locate)["postings"], [])
+
     def test_international_feed_requires_job_specific_evidence_and_canadian_job(self):
         abroad = Opening("lever/example/999", "Chef", "Company", URL, [("Boston", "US")], international=QUOTE)
         feed = Feed("example", "Careers", URL, None, lambda: [opening(), abroad])

@@ -12,7 +12,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The ECEBC board requests ten seconds between reads.
+    timeout-minutes: 45
     permissions:
       contents: write
     outputs:

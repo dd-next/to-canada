@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { useUrlState } from '../lib/state';
@@ -16,7 +16,9 @@ const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLo
 
 function searchText(job: DirectoryPosting) {
   const words = [job.title, job.employer, job.location, ...(job.fields ?? [])];
-  if (job.fields?.includes('ece') && /assistant/i.test(job.title)) words.push('ECA ECEA');
+  if (job.fields?.includes('ece') && /\bassistan(?:t|te)s?\b|\bece[ -]?a\b|\beca\b|\baide[- ]educat/.test(fold(job.title))) {
+    words.push('assistant ECA ECEA');
+  }
   if (job.fields?.includes('behaviour')) words.push('autism support');
   return fold(words.join(' '));
 }
@@ -24,6 +26,7 @@ function searchText(job: DirectoryPosting) {
 function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
   const { places } = useCore();
   const [params, update] = useUrlState();
+  const [now, setNow] = useState(Date.now);
   const heading = useRef<HTMLHeadingElement>(null);
   const query = params.get('q') ?? '';
   const area = params.get('area') ?? '';
@@ -33,6 +36,19 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
   const international = params.get('international') === '1';
   const filtering = Boolean(query || area || collection || mode || field || international);
 
+  useEffect(() => {
+    let next = Infinity;
+    for (const job of snapshot.postings) {
+      if (!job.validThrough) continue;
+      const deadline = Date.parse(job.validThrough);
+      if (deadline > now && deadline < next) next = deadline;
+    }
+    if (next === Infinity) return;
+    const delay = Math.min(2_147_483_647, Math.max(0, next - Date.now() + 1));
+    const timer = window.setTimeout(() => setNow(Date.now()), delay);
+    return () => window.clearTimeout(timer);
+  }, [snapshot.postings, now]);
+
   const sorted = useMemo(() => [...snapshot.postings].sort((a, b) =>
     (b.postedDate ?? '').localeCompare(a.postedDate ?? '') || a.title.localeCompare(b.title) || a.id.localeCompare(b.id)
   ), [snapshot]);
@@ -40,6 +56,7 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
   const results = useMemo(() => {
     const words = fold(query).trim().split(/\s+/).filter(Boolean);
     return sorted.filter((job) => {
+      if (job.validThrough && Date.parse(job.validThrough) <= now) return false;
       if (area && !job.placeIds.includes(area)) return false;
       if (collection && !job.collections.includes(collection)) return false;
       if (mode && job.workplace !== mode) return false;
@@ -48,7 +65,7 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
       const text = searchText(job);
       return words.every((word) => text.includes(word));
     });
-  }, [sorted, query, area, collection, mode, field, international]);
+  }, [sorted, query, area, collection, mode, field, international, now]);
 
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const requested = Number(params.get('page'));

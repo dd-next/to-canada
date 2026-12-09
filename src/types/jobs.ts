@@ -6,6 +6,7 @@ export type DirectoryPosting = Pick<JobPosting, 'id' | 'title' | 'location' | 'u
   workplace: string | null;
   collections: string[];
   fields?: string[];
+  validThrough?: string;
   international?: { quote: string; url: string };
 };
 
