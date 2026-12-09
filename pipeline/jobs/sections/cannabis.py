@@ -4,9 +4,11 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from functools import partial
+from math import ceil
+from time import sleep
 from urllib.parse import urlsplit
 
-from jobs.employers import Feed, Opening, read_json
+from jobs.employers import Feed, Opening, read_json, retry_deadline
 
 
 SNDL_FAMILIES = {
@@ -14,6 +16,9 @@ SNDL_FAMILIES = {
     "cc8100d7fc03100a00e54accd16c0000": "Cannabis Operations",
 }
 PAGE_SIZE = 20
+CANOPY_INTERVAL = 2
+CANOPY_DEFAULT_RETRY = 60
+CANOPY_MAX_WAIT = 120
 CANADIAN_SUFFIX = re.compile(
     r",\s*(?:AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT|Alberta|British Columbia|Manitoba|"
     r"New Brunswick|Newfoundland and Labrador|Northwest Territories|Nova Scotia|Nunavut|Ontario|"
@@ -40,14 +45,45 @@ def _check_families(page, total):
         raise ValueError("SNDL listing does not match its cannabis category counts")
 
 
-def _listing_paths(api, families):
+def _retry_after_seconds(header, now):
+    target = retry_deadline(header, now)
+    return max(0, ceil((target - now).total_seconds())) if target is not None else CANOPY_DEFAULT_RETRY
+
+
+class _CanopyReader:
+    """Pace one complete Canopy check and allow a single rate-limit retry across it."""
+
+    def __init__(self):
+        self.started = False
+        self.retried = False
+
+    def __call__(self, url, *, payload=None):
+        if self.started:
+            sleep(CANOPY_INTERVAL)
+        self.started = True
+        try:
+            return read_json(url, payload=payload)
+        except OSError as error:
+            # requests.HTTPError keeps the status and Retry-After on its response.
+            response = getattr(error, "response", None)
+            if response is None or response.status_code != 429 or self.retried:
+                raise
+            delay = _retry_after_seconds(response.headers.get("Retry-After"), datetime.now(timezone.utc))
+            if delay > CANOPY_MAX_WAIT:
+                raise
+            self.retried = True
+            sleep(max(CANOPY_INTERVAL, delay))
+        return read_json(url, payload=payload)
+
+
+def _listing_paths(api, families, read):
     paths = []
     seen = set()
     total = None
     while total is None or len(paths) < total:
         payload = {"appliedFacets": {"jobFamilyGroup": list(families)} if families else {},
                    "limit": PAGE_SIZE, "offset": len(paths), "searchText": ""}
-        page = read_json(f"{api}/jobs", payload=payload)
+        page = read(f"{api}/jobs", payload=payload)
         if not isinstance(page, dict) or not isinstance(page.get("jobPostings"), list):
             raise ValueError("Missing Workday job listings")
         rows = page["jobPostings"]
@@ -69,8 +105,8 @@ def _listing_paths(api, families):
     return paths
 
 
-def _opening(path, *, api, board, employer, tenant):
-    response = read_json(api + path)
+def _opening(path, *, api, board, employer, tenant, read=None):
+    response = (read or read_json)(api + path)
     if response is None:  # A posting may have closed between listing and detail requests.
         return None
     info = response["jobPostingInfo"]
@@ -99,8 +135,12 @@ def _opening(path, *, api, board, employer, tenant):
 def _workday(employer, tenant, host, site, families=()):
     board = f"https://{host}/{site}"
     api = f"https://{host}/wday/cxs/{tenant}/{site}"
-    paths = _listing_paths(api, families)
-    detail = partial(_opening, api=api, board=board, employer=employer, tenant=tenant)
+    serial = tenant == "canopygrowth"
+    read = _CanopyReader() if serial else read_json
+    paths = _listing_paths(api, families, read)
+    detail = partial(_opening, api=api, board=board, employer=employer, tenant=tenant, read=read)
+    if serial:
+        return [opening for opening in map(detail, paths) if opening is not None]
     with ThreadPoolExecutor(max_workers=3) as pool:
         return [opening for opening in pool.map(detail, paths) if opening is not None]
 

@@ -1,5 +1,10 @@
 """Regression tests for combining collections, occupations and employer evidence."""
 import unittest
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+from unittest.mock import Mock
+
+import requests
 
 from jobs.employers import Feed, Opening, add_employer_feeds
 
@@ -27,6 +32,30 @@ def unavailable():
 
 
 class EmployerFeedTests(unittest.TestCase):
+    def test_a_server_pause_survives_the_next_scheduled_refresh(self):
+        start = datetime.now(timezone.utc).replace(microsecond=0)
+        resume = start + timedelta(hours=12)
+        source = Feed("example", "Careers", URL, "project", lambda: [opening()])
+        first = add_employer_feeds(snapshot(start.isoformat()), {}, [source], locate)
+        response = requests.Response()
+        response.status_code = 429
+        response.headers["Retry-After"] = format_datetime(resume, usegmt=True)
+        load = Mock(side_effect=requests.HTTPError("Too Many Requests", response=response))
+        feed = Feed(source.id, source.name, source.url, source.field, load)
+        throttled = add_employer_feeds(snapshot((start + timedelta(seconds=1)).isoformat()), first, [feed], locate)
+        self.assertEqual(throttled["sources"][feed.id]["retryAfter"], resume.isoformat())
+        load.reset_mock()
+        load.side_effect = None
+        load.return_value = [opening()]
+        mid = add_employer_feeds(snapshot((start + timedelta(hours=6)).isoformat()), throttled, [feed], locate)
+        load.assert_not_called()
+        self.assertEqual(mid["postings"][0]["retrievedAt"], start.isoformat())
+        self.assertEqual(mid["sources"][feed.id]["retryAfter"], resume.isoformat())
+        recovered = add_employer_feeds(snapshot(resume.isoformat()), mid, [feed], locate)
+        load.assert_called_once_with()
+        self.assertTrue(recovered["sources"][feed.id]["available"])
+        self.assertNotIn("retryAfter", recovered["sources"][feed.id])
+
     def test_merge_multiple_sources_and_only_fresh_overseas_evidence(self):
         feed = Feed("example-pm", "Careers", URL, "project", lambda: [opening()])
         foreign = Feed("example-permits", "International hiring", URL, None, lambda: [opening(QUOTE)])
