@@ -4,7 +4,8 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from importlib import import_module
 import sys
 
@@ -68,6 +69,21 @@ def read_text(url):
     return response.text if response is not None else None
 
 
+def retry_deadline(header, now):
+    """The server's earliest allowed retry, including across scheduled runs."""
+    value = (header or "").strip()
+    if value.isascii() and value.isdigit():
+        try:
+            return now + timedelta(seconds=int(value))
+        except (ValueError, OverflowError):
+            return datetime.max.replace(tzinfo=timezone.utc)
+    try:
+        target = parsedate_to_datetime(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return target if target.tzinfo is not None else target.replace(tzinfo=timezone.utc)
+
+
 def still_open(deadline, at):
     if deadline is None:
         return True
@@ -124,16 +140,33 @@ def add_employer_feeds(data, previous, feeds, locate):
     if len({feed.id for feed in feeds} | set(sources)) != len(feeds) + len(sources):
         raise ValueError("Duplicate job source identifier")
     with ThreadPoolExecutor(max_workers=3) as pool:
-        pending = [(feed, pool.submit(load_source, feed, checked, locate)) for feed in feeds]
+        pending = []
+        for feed in feeds:
+            prior = previous.get("sources", {}).get(feed.id, {})
+            resume = prior.get("retryAfter")
+            deferred = resume is not None and datetime.fromisoformat(resume) > at
+            future = None if deferred else pool.submit(load_source, feed, checked, locate)
+            pending.append((feed, future))
         for feed, future in pending:
+            prior = previous.get("sources", {}).get(feed.id, {})
             try:
+                if future is None:
+                    raise OSError(f"Source requested a pause until {prior['retryAfter']}")
                 rows = list(future.result())
                 status = {"available": True, "lastReadAt": checked, "supportedCandidates": len(rows)}
             except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
                 print(f"Could not refresh {feed.id}: {error}", file=sys.stderr)
-                prior = previous.get("sources", {}).get(feed.id, {})
                 status = {"available": False, "lastReadAt": prior.get("lastReadAt"),
                           "supportedCandidates": prior.get("supportedCandidates")}
+                if future is None:
+                    status["retryAfter"] = prior["retryAfter"]
+                else:
+                    response = getattr(error, "response", None)
+                    if response is not None and response.status_code == 429:
+                        now = datetime.now(timezone.utc)
+                        resume = retry_deadline(response.headers.get("Retry-After"), now)
+                        if resume is not None and resume > now:
+                            status["retryAfter"] = resume.isoformat()
                 # Re-display the prior position, but withdraw an unverified overseas invitation.
                 rows = [{**{k: v for k, v in j.items() if k not in ("fields", "international")},
                          "collections": [feed.id]}

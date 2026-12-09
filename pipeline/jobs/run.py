@@ -137,6 +137,8 @@ def validate(data):
             raise ValueError("Invalid source attribution or status")
         if meta["available"] and (meta["lastReadAt"] != data["checkedAt"] or not isinstance(meta["supportedCandidates"], int)):
             raise ValueError("Invalid source check time or candidate count")
+        if "retryAfter" in meta and (meta["available"] or datetime.fromisoformat(meta["retryAfter"]).utcoffset() is None):
+            raise ValueError("Invalid source retry date")
     for feed in feeds:
         if data["sources"][feed.id]["field"] != feed.field:
             raise ValueError("Incorrect employer source field")
@@ -218,4 +220,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     data = json.loads(OUTPUT.read_text()) if args.check else refresh()
     validate(data)
-    print(f"{len(data['postings'])} job listings, {len(data['failedBoards'])} unavailable employer boards. Checked {data['checkedAt']}")
+    unavailable = [source["name"] for source in data["sources"].values() if not source["available"]]
+    print(f"{len(data['postings'])} job listings. Checked {data['checkedAt']}.")
+    print("Unavailable sources —", ", ".join(unavailable) or "none")
+    print("Unavailable employer boards from collections —", ", ".join(data["failedBoards"]) or "none")
