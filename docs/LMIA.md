@@ -16,7 +16,7 @@ The committed snapshot contains **448,552 published records** across
 - Dataset status (`status`): `ok`.
 - Reported coverage gaps (`coverage.gaps`): **0**; recorded source errors (`errors`): **0**.
 - Selected resources (`resources.length`): **40**; catalogue resources (`catalogue.resourceCount`): **80**, including alternatives.
-- Last successful source check (`lastSuccessfulCheckAt`): `2026-12-03T10:42:46+00:00`.
+- Last successful source check (`lastSuccessfulCheckAt`): `2026-12-09T23:43:36+00:00`.
 - Last content update (`lastSuccessfulUpdateAt`): `2026-11-11T16:39:16+00:00`.
 <!-- lmia:summary:end -->
 
