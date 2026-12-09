@@ -37,7 +37,8 @@ organisation whose data it uses.
   a provenance-aware table.
 * **Jobs** (`/jobs`) — search by role, company or location. Filter by field of
   work (for example, `/jobs?field=ece`), city area, work arrangement or source.
-  The directory combines employer career boards with six GitHub job collections.
+  The directory combines employer career boards, professional and recruitment
+  job boards and six GitHub job collections.
   Results link to the original opening and credit each source. City profiles
   open the local search. The five fields cover early childhood education,
   behaviour and autism support, cannabis, project management and campaign
