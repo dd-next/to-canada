@@ -1,0 +1,114 @@
+"""Canadian openings at Canopy Growth and SNDL's cannabis divisions on Workday."""
+
+import re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timezone
+from functools import partial
+from urllib.parse import urlsplit
+
+from jobs.employers import Feed, Opening, read_json
+
+
+SNDL_FAMILIES = {
+    "c399f0723ba71005b81fec2cd9d40000": "Cannabis Retail",
+    "cc8100d7fc03100a00e54accd16c0000": "Cannabis Operations",
+}
+PAGE_SIZE = 20
+CANADIAN_SUFFIX = re.compile(
+    r",\s*(?:AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT|Alberta|British Columbia|Manitoba|"
+    r"New Brunswick|Newfoundland and Labrador|Northwest Territories|Nova Scotia|Nunavut|Ontario|"
+    r"Prince Edward Island|Qu[eé]bec|Saskatchewan|Yukon|Canada)(?:,\s*Canada)?\s*$", re.I
+)
+
+
+def _check_families(page, total):
+    """A missing/changed SNDL filter must never import the liquor and shared-services board."""
+    groups = [item for item in page["facets"] if item["facetParameter"] == "jobFamilyGroup"]
+    if not groups and not total:
+        return
+    if len(groups) != 1:
+        raise ValueError("SNDL job category filter is unavailable")
+    selected = 0
+    for item in groups[0]["values"]:
+        if item["id"] in SNDL_FAMILIES:
+            if item["descriptor"] != SNDL_FAMILIES[item["id"]]:
+                raise ValueError("SNDL changed the meaning of a cannabis job category")
+            selected += item["count"]
+        elif item["descriptor"] in SNDL_FAMILIES.values():
+            raise ValueError("SNDL changed a cannabis job category ID")
+    if selected != total:
+        raise ValueError("SNDL listing does not match its cannabis category counts")
+
+
+def _listing_paths(api, families):
+    paths = []
+    seen = set()
+    total = None
+    while total is None or len(paths) < total:
+        payload = {"appliedFacets": {"jobFamilyGroup": list(families)} if families else {},
+                   "limit": PAGE_SIZE, "offset": len(paths), "searchText": ""}
+        page = read_json(f"{api}/jobs", payload=payload)
+        if not isinstance(page, dict) or not isinstance(page.get("jobPostings"), list):
+            raise ValueError("Missing Workday job listings")
+        rows = page["jobPostings"]
+        if total is None:
+            # Workday reports the total on page zero; subsequent pages often report zero.
+            total = page.get("total")
+            if type(total) is not int or total < 0:
+                raise ValueError("Missing Workday posting total")
+            if families:
+                _check_families(page, total)
+        if len(rows) != min(PAGE_SIZE, total - len(paths)):
+            raise ValueError("Incomplete or changing Workday job list")
+        for row in rows:
+            path = row["externalPath"]
+            if not path.startswith("/job/") or path in seen or urlsplit(path).path != path or ".." in path.split("/"):
+                raise ValueError("Invalid or repeated Workday posting path")
+            paths.append(path)
+            seen.add(path)
+    return paths
+
+
+def _opening(path, *, api, board, employer, tenant):
+    response = read_json(api + path)
+    if response is None:  # A posting may have closed between listing and detail requests.
+        return None
+    info = response["jobPostingInfo"]
+    if info["posted"] is not True or info["canApply"] is not True:
+        return None
+    today = datetime.now(timezone.utc).date()
+    start = date.fromisoformat(info["startDate"][:10]) if info.get("startDate") else None
+    end = date.fromisoformat(info["endDate"][:10]) if info.get("endDate") else None
+    if (start and start > today) or (end and end < today):
+        return None
+    country = (info.get("country") or {}).get("descriptor")
+    location_country = (info.get("jobRequisitionLocation") or {}).get("country") or {}
+    code = location_country.get("alpha2Code")
+    if (code and code != "CA") or (country and country != "Canada") or not (code == "CA" or country == "Canada"):
+        return None
+    url = info["externalUrl"]
+    if url != board + path:
+        raise ValueError("Workday canonical link differs from the listed posting")
+    locations = [(info.get("location") or "Canada", "CA")]
+    # Only the primary location has a structured country. Require Canadian evidence for each extra one.
+    locations.extend((label, "CA") for label in info.get("additionalLocations", []) if CANADIAN_SUFFIX.search(label))
+    return Opening(id=f"workday/{tenant}/{info['jobReqId']}", title=info["title"], employer=employer,
+                   url=url, locations=locations, posted_date=start.isoformat() if start else None)
+
+
+def _workday(employer, tenant, host, site, families=()):
+    board = f"https://{host}/{site}"
+    api = f"https://{host}/wday/cxs/{tenant}/{site}"
+    paths = _listing_paths(api, families)
+    detail = partial(_opening, api=api, board=board, employer=employer, tenant=tenant)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        return [opening for opening in pool.map(detail, paths) if opening is not None]
+
+
+FEEDS = (
+    Feed("canopy-growth-careers", "Canopy Growth", "https://canopygrowth.com/careers/", "cannabis",
+         partial(_workday, "Canopy Growth", "canopygrowth", "canopygrowth.wd3.myworkdayjobs.com",
+                 "Canopy_Growth_External_Career_Site")),
+    Feed("sndl-cannabis-careers", "SNDL cannabis careers", "https://sndl.com/careers/", "cannabis",
+         partial(_workday, "SNDL", "sundial", "sundial.wd10.myworkdayjobs.com", "sndl_careers", SNDL_FAMILIES)),
+)

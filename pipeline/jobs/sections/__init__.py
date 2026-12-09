@@ -1,3 +1,3 @@
 """Employer feeds enabled in the published Jobs directory."""
 
-ACTIVE = ("ece", "behaviour",)
+ACTIVE = ("ece", "behaviour", "cannabis",)
