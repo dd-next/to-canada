@@ -5,6 +5,15 @@
 .jobs__notice { border-left: 3px solid var(--caution); padding: var(--s-3); background: var(--paper-2); }
 .jobs__filters { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--s-4); align-items: end; margin: var(--s-6) 0; }
 .jobs__filters .field { min-width: 0; }
+.jobs__fields { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.jobs__fields legend { padding: 0; }
+.jobs__choices { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.jobs__choices button { padding: var(--s-2) var(--s-3); font: inherit; font-size: var(--fs-sm); border: var(--rule); background: var(--paper-hi); color: var(--ink); cursor: pointer; }
+.jobs__choices button[aria-pressed="true"] { background: var(--ink); color: var(--paper-hi); }
+.jobs__overseas { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s-2); width: fit-content; font-size: var(--fs-sm); cursor: pointer; }
+.jobs__overseas input { width: 1.1rem; height: 1.1rem; accent-color: var(--ink); }
+.jobs__evidence { margin-top: var(--s-2); font-size: var(--fs-sm); }
+.jobs__evidence blockquote { margin: 0 0 var(--s-2); padding-left: var(--s-3); border-left: var(--rule); }
 .jobs__search input { width: 100%; height: var(--control-h); padding: 0 var(--s-3); border: var(--rule); background: var(--paper-hi); font-size: var(--fs-sm); }
 .jobs__summary, .jobs__pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
 .jobs__summary { min-height: var(--control-h); border-bottom: var(--rule-strong); }

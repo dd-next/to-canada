@@ -5,12 +5,16 @@ export type DirectoryPosting = Pick<JobPosting, 'id' | 'title' | 'location' | 'u
   placeIds: string[];
   workplace: string | null;
   collections: string[];
+  fields?: string[];
+  international?: { quote: string; url: string };
 };
 
 export interface JobsSnapshot {
   schemaVersion: 1;
   checkedAt: string;
-  sources: Record<string, { name: string; url: string; available: boolean; lastReadAt: string | null; supportedCandidates: number | null }>;
+  fields?: Record<string, string>;
+  internationalSearch?: boolean;
+  sources: Record<string, { name: string; url: string; available: boolean; lastReadAt: string | null; supportedCandidates: number | null; field?: string | null }>;
   failedBoards: string[];
   postings: DirectoryPosting[];
 }

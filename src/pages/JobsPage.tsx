@@ -22,7 +22,9 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
   const area = params.get('area') ?? '';
   const collection = params.get('collection') ?? '';
   const mode = params.get('mode') ?? '';
-  const filtering = Boolean(query || area || collection || mode);
+  const field = params.get('field') ?? '';
+  const international = params.get('international') === '1';
+  const filtering = Boolean(query || area || collection || mode || field || international);
 
   const sorted = useMemo(() => [...snapshot.postings].sort((a, b) =>
     (b.postedDate ?? '').localeCompare(a.postedDate ?? '') || a.title.localeCompare(b.title) || a.id.localeCompare(b.id)
@@ -34,16 +36,18 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
       if (area && !job.placeIds.includes(area)) return false;
       if (collection && !job.collections.includes(collection)) return false;
       if (mode && job.workplace !== mode) return false;
+      if (field && !job.fields?.includes(field)) return false;
+      if (international && !job.international) return false;
       const text = fold([job.title, job.employer, job.location].join(' '));
       return words.every((word) => text.includes(word));
     });
-  }, [sorted, query, area, collection, mode]);
+  }, [sorted, query, area, collection, mode, field, international]);
 
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const requested = Number(params.get('page'));
   const page = Number.isSafeInteger(requested) ? Math.max(1, Math.min(requested, pages)) : 1;
   const change = (key: string, value: string) => update({ [key]: value || null, page: null }, { replace: key === 'q' });
-  const clear = () => update({ q: null, area: null, collection: null, mode: null, page: null });
+  const clear = () => update({ q: null, area: null, collection: null, mode: null, field: null, international: null, page: null });
   const go = (number: number) => {
     update({ page: number === 1 ? null : number });
     heading.current?.focus();
@@ -52,6 +56,13 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
 
   return <>
     <section className="jobs__filters" aria-label="Filter jobs">
+      {snapshot.fields && Object.keys(snapshot.fields).length > 0 && <fieldset className="jobs__fields">
+        <legend className="field__label label">Field of work</legend>
+        <div className="jobs__choices">
+          {Object.entries({ '': 'All fields', ...snapshot.fields }).map(([id, label]) =>
+            <button type="button" key={id} aria-pressed={field === id} onClick={() => change('field', id)}>{label}</button>)}
+        </div>
+      </fieldset>}
       <div className="field jobs__search">
         <label className="field__label label" htmlFor="job-search">Search jobs</label>
         <input id="job-search" type="search" placeholder="Role, employer or location" value={query} onChange={(e) => change('q', e.target.value)} />
@@ -60,8 +71,12 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
         options={[{ value: '', label: 'Across Canada' }, ...places.map((p) => ({ value: p.id, label: p.name })).sort((a, b) => a.label.localeCompare(b.label))]} />
       <Select label="Work arrangement" value={mode} onChange={(value) => change('mode', value)}
         options={[{ value: '', label: 'All arrangements' }, ...['Remote', 'Hybrid', 'On-site'].map((v) => ({ value: v, label: v }))]} />
-      <Select label="Collection" value={collection} onChange={(value) => change('collection', value)}
-        options={[{ value: '', label: 'All collections' }, ...Object.entries(snapshot.sources).map(([id, source]) => ({ value: id, label: source.name }))]} />
+      <Select label="Source" value={collection} onChange={(value) => change('collection', value)}
+        options={[{ value: '', label: 'All sources' }, ...Object.entries(snapshot.sources).map(([id, source]) => ({ value: id, label: source.name }))]} />
+      {snapshot.internationalSearch && <label className="jobs__overseas">
+        <input type="checkbox" checked={international} onChange={(e) => change('international', e.target.checked ? '1' : '')} />
+        Open to applicants outside Canada
+      </label>}
     </section>
     <div className="jobs__summary">
       <h2 ref={heading} tabIndex={-1} aria-live="polite">{formatNumber(results.length)} {results.length === 1 ? 'opening' : 'openings'}</h2>
@@ -89,6 +104,12 @@ function JobRow({ job, snapshot }: { job: DirectoryPosting; snapshot: JobsSnapsh
       <p className="jobs__employer">{job.employer}</p>
       <h3>{job.title}</h3>
       <p className="jobs__location">{job.location}{job.workplace && <span> · {job.workplace}</span>}</p>
+      {job.international && <div className="jobs__evidence">
+        <Disclosure variant="plain" summary="Open to applicants outside Canada">
+          <blockquote>{job.international.quote}</blockquote>
+          <a className="link" href={job.international.url}>Read the hiring conditions</a>
+        </Disclosure>
+      </div>}
       <p className="jobs__origin">{job.collections.map((id, index) =>
         <span key={id}>{index > 0 && ' · '}<a href={snapshot.sources[id].url}>{snapshot.sources[id].name}</a></span>)}</p>
     </div>
@@ -105,23 +126,23 @@ export default function JobsPage() {
   const daysSinceCheck = feed.data ? Math.floor((Date.now() - Date.parse(feed.data.checkedAt)) / 86_400_000) : 0;
   const collectionUnavailable = feed.data && Object.values(feed.data.sources).some((s) => !s.available);
   return <div className="page jobs">
-    <SectionHeader level={1} title="Jobs in Canada" dek="Find roles and internships in Canada and apply on the employer’s careers site." />
+    <SectionHeader level={1} title="Jobs in Canada" dek="Search Canadian openings by occupation, employer or city and apply through the original posting." />
     {feed.loading && <p className="app-status" role="status">Loading openings…</p>}
     {feed.error && <EmptyState title="The jobs directory could not be loaded"><p>Reload this page to try again.</p></EmptyState>}
     {feed.data && <>
       <div className="jobs__provenance">
         <p>Employer boards checked <time dateTime={feed.data.checkedAt}>{formatDate(feed.data.checkedAt)}</time></p>
         <Disclosure variant="plain" summary="Sources and coverage">
-          <p>Openings are discovered through {Object.values(feed.data.sources).map((source, i) =>
+          <p>We check job collections and employer career boards. Sources include {Object.values(feed.data.sources).map((source, i) =>
             <span key={source.url}>{i > 0 && ', '}<a className="link" href={source.url}>{source.name}</a>{!source.available && ' (refresh unavailable)'}</span>)}.
-            {' '}Each listing links to an employer posting on Greenhouse, Lever or Ashby with a Canadian location.
-            Canada-wide roles appear under “Across Canada”. Check the employer’s current requirements before applying.</p>
+            {' '}Each opening links to its original posting. Canada-wide roles appear under “Across Canada”.</p>
+          {feed.data.internationalSearch && <p>The outside-Canada filter includes postings that explicitly invite overseas applications or offer work-permit support. Open the hiring conditions on a listing to see the exact wording.</p>}
         </Disclosure>
       </div>
       {daysSinceCheck >= 2 && <p className="jobs__notice" role="status">
         This snapshot was last checked {daysSinceCheck} days ago. Check the employer’s page for current availability.
       </p>}
-      {collectionUnavailable && <p className="jobs__notice" role="status">Some collections could not be refreshed. See Sources and coverage for details.</p>}
+      {collectionUnavailable && <p className="jobs__notice" role="status">Some sources could not be refreshed. See Sources and coverage for details.</p>}
       {feed.data.failedBoards.length > 0 && <p className="jobs__notice" role="status">
         {feed.data.failedBoards.length} employer {feed.data.failedBoards.length === 1 ? 'board was' : 'boards were'} unavailable during this refresh. Retained listings show their last verification date.
       </p>}
