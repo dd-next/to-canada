@@ -39,7 +39,11 @@ organisation whose data it uses.
   work (for example, `/jobs?field=ece`), city area, work arrangement or source.
   The directory combines employer career boards with six GitHub job collections.
   Results link to the original opening and credit each source. City profiles
-  open the local search.
+  open the local search. The five fields cover early childhood education,
+  behaviour and autism support, cannabis, project management and campaign
+  management. Use `/jobs?international=1` for postings that explicitly welcome
+  overseas applicants or offer work-permit support. Each result quotes its own
+  hiring conditions. The occupation and overseas filters can be combined.
 * **Budget** (`/budget`) — arrival budget: take-home income, savings, household
   size, housing choice, sourced asking rent as an editable start, MBM-based
   estimates, user lines, one-time arrival costs, runway with and without income.

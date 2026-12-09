@@ -92,6 +92,14 @@ def load_source(feed, checked, locate):
     return jobs.values()
 
 
+def occupation_fields(job, sources, enabled):
+    fields = {sources[key]["field"] for key in job["collections"] if sources[key].get("field")}
+    if job.get("international"):
+        from jobs.sections.abroad import matching_fields
+        fields.update(matching_fields(job["title"], job["id"]).intersection(enabled))
+    return sorted(fields)
+
+
 def add_employer_feeds(data, previous, feeds, locate):
     """Read each source as a unit. Its own verification time survives an outage."""
     checked = data["checkedAt"]
@@ -130,6 +138,6 @@ def add_employer_feeds(data, previous, feeds, locate):
     data["fields"] = {field: label for field, label in FIELDS.items() if any(f.field == field for f in feeds)}
     data["internationalSearch"] = any(f.field is None for f in feeds)
     for job in jobs.values():
-        job["fields"] = sorted({sources[key]["field"] for key in job["collections"] if sources[key].get("field")})
+        job["fields"] = occupation_fields(job, sources, data["fields"])
     data["postings"] = sorted(jobs.values(), key=lambda j: j["id"])
     return data

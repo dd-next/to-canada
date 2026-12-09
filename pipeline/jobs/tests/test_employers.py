@@ -42,6 +42,15 @@ class EmployerFeedTests(unittest.TestCase):
         self.assertFalse(refreshed["sources"][foreign.id]["available"])
         self.assertEqual(refreshed["sources"][foreign.id]["lastReadAt"], DAY)
 
+    def test_international_opening_can_match_an_occupation_from_its_own_title(self):
+        role = Opening("lever/example/42", "Project Manager", "Example", URL, [("Toronto", "CA")], international=QUOTE)
+        overseas = Feed("example-abroad", "Overseas", URL, None, lambda: [role])
+        professional = Feed("example-pm", "Project jobs", URL, "project", lambda: [])
+        job, = add_employer_feeds(snapshot(), {}, [overseas, professional], locate)["postings"]
+        self.assertEqual(job["collections"], ["example-abroad"])
+        self.assertEqual(job["fields"], ["project"])
+        self.assertEqual(job["international"]["quote"], QUOTE)
+
     def test_confirmed_closure_removes_job_and_failed_source_preserves_date(self):
         feed = Feed("example", "Example", URL, "project", lambda: [opening()])
         initial = add_employer_feeds(snapshot(), {}, [feed], locate)

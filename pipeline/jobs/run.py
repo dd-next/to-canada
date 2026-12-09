@@ -16,7 +16,7 @@ import unicodedata
 
 PIPELINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PIPELINE))
-from jobs.employers import FIELDS, add_employer_feeds, configured_feeds
+from jobs.employers import FIELDS, add_employer_feeds, configured_feeds, occupation_fields
 from jobs.sources import SOURCES, board_jobs, discover, listing_fields, posted_date, safe_url
 
 ROOT = PIPELINE.parent
@@ -147,8 +147,7 @@ def validate(data):
                 or job["workplace"] not in (None, "Remote", "Hybrid", "On-site")
                 or datetime.fromisoformat(job["retrievedAt"]) > checked):
             raise ValueError(f"Invalid job {job['id']}")
-        expected_fields = {data["sources"][key]["field"] for key in job["collections"] if data["sources"][key].get("field")}
-        if job.get("fields", []) != sorted(expected_fields):
+        if job.get("fields", []) != occupation_fields(job, data["sources"], fields):
             raise ValueError(f"Incorrect occupation on {job['id']}")
         evidence = job.get("international")
         if evidence is not None and (not data.get("internationalSearch") or job["retrievedAt"] != data["checkedAt"]

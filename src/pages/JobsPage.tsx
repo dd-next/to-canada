@@ -12,7 +12,14 @@ import type { DirectoryPosting, JobsSnapshot } from '../types/jobs';
 import '../styles/jobs.css';
 
 const PAGE_SIZE = 20;
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/behaviour/g, 'behavior');
+
+function searchText(job: DirectoryPosting) {
+  const words = [job.title, job.employer, job.location, ...(job.fields ?? [])];
+  if (job.fields?.includes('ece') && /assistant/i.test(job.title)) words.push('ECA ECEA');
+  if (job.fields?.includes('behaviour')) words.push('autism support');
+  return fold(words.join(' '));
+}
 
 function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
   const { places } = useCore();
@@ -38,7 +45,7 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
       if (mode && job.workplace !== mode) return false;
       if (field && !job.fields?.includes(field)) return false;
       if (international && !job.international) return false;
-      const text = fold([job.title, job.employer, job.location].join(' '));
+      const text = searchText(job);
       return words.every((word) => text.includes(word));
     });
   }, [sorted, query, area, collection, mode, field, international]);
@@ -83,7 +90,9 @@ function JobResults({ snapshot }: { snapshot: JobsSnapshot }) {
       {filtering && <Button variant="ghost" size="sm" onClick={clear}>Clear filters</Button>}
     </div>
     {results.length === 0 && <EmptyState title="No matching openings">
-      <p>{filtering ? 'Try another role, a nearby city or a broader collection.' : 'Check back after the next employer-board refresh.'}</p>
+      {international ? <p>No posting in this selection currently confirms overseas applications. You can also{' '}
+        <a className="link" href="https://www.jobbank.gc.ca/findajob/foreign-candidates">search Job Bank for employers recruiting outside Canada</a>.</p>
+        : <p>{filtering ? 'Try another role, a nearby city or a broader source.' : 'Check back after the next employer-board refresh.'}</p>}
     </EmptyState>}
     <ul className="jobs__list">
       {results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((job) =>
@@ -133,8 +142,8 @@ export default function JobsPage() {
       <div className="jobs__provenance">
         <p>Employer boards checked <time dateTime={feed.data.checkedAt}>{formatDate(feed.data.checkedAt)}</time></p>
         <Disclosure variant="plain" summary="Sources and coverage">
-          <p>We check job collections and employer career boards. Sources include {Object.values(feed.data.sources).map((source, i) =>
-            <span key={source.url}>{i > 0 && ', '}<a className="link" href={source.url}>{source.name}</a>{!source.available && ' (refresh unavailable)'}</span>)}.
+          <p>We check job collections and employer career boards. Sources include {Object.entries(feed.data.sources).map(([id, source], i) =>
+            <span key={id}>{i > 0 && ', '}<a className="link" href={source.url}>{source.name}</a>{!source.available && ' (refresh unavailable)'}</span>)}.
             {' '}Each opening links to its original posting. Canada-wide roles appear under “Across Canada”.</p>
           {feed.data.internationalSearch && <p>The outside-Canada filter includes postings that explicitly invite overseas applications or offer work-permit support. Open the hiring conditions on a listing to see the exact wording.</p>}
         </Disclosure>
