@@ -8,6 +8,8 @@ export type DirectoryPosting = Pick<JobPosting, 'id' | 'title' | 'location' | 'u
   fields?: string[];
   validThrough?: string;
   international?: { quote: string; url: string };
+  description?: string;
+  descriptionFile?: string;
 };
 
 export interface JobsSnapshot {

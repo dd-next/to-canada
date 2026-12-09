@@ -33,6 +33,7 @@ class Opening:
     workplace: str | None = None
     international: str | None = None
     valid_through: str | None = None
+    description: str | None = None
 
 
 @dataclass(frozen=True)
@@ -110,6 +111,8 @@ def load_source(feed, checked, locate):
                "collections": [feed.id], "retrievedAt": checked}
         if item.valid_through:
             job["validThrough"] = item.valid_through
+        if item.description:
+            job["description"] = item.description
         if item.international:
             if not isinstance(item.international, str) or not 12 <= len(item.international.strip()) <= 1200:
                 raise ValueError(f"Invalid overseas hiring evidence: {item.id}")
@@ -179,7 +182,11 @@ def add_employer_feeds(data, previous, feeds, locate):
                     origins = sorted(set(row["collections"]) | set(prior_job["collections"]))
                     evidence = row.get("international") or prior_job.get("international")
                     # The employer's most recently verified record supplies the display fields.
-                    row = dict(row if row["retrievedAt"] >= prior_job["retrievedAt"] else prior_job)
+                    newest, other = sorted((row, prior_job), key=lambda item: item["retrievedAt"], reverse=True)
+                    row = dict(newest)
+                    if (not row.get("description") and newest["retrievedAt"] == other["retrievedAt"]
+                            and other.get("description")):
+                        row["description"] = other["description"]
                     row["collections"] = origins
                     if evidence:
                         row["international"] = evidence

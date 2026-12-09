@@ -65,6 +65,27 @@ class EcebcTests(unittest.TestCase):
                 self.assertEqual(ecebc.opening(POST, detail(title=title), NOW).title, title)
         self.assertFalse(ecebc.eligible_title("ECA Program Director"))
 
+    def test_inline_facts_keep_work_authorization_certificates_and_pay_conditions(self):
+        body = detail(description="<p>Support infants and toddlers during play.</p>"
+                      "<p>Hold a valid BC ECE certificate or ECEA certificate.</p>"
+                      "<p>Canadian citizenship or permanent resident status is required.</p>")
+        body += ('<div class="row job-posting-content">'
+                 '<div class="row"><div><h3 class="title">Hours Per Week:</h3><p>Monday - Friday</p></div>'
+                 '<div><h3 class="title">Type of Child Care:</h3><p>Infant/Toddler</p></div></div>'
+                 '<div class="row"><div><h3 class="title">Qualifications:</h3></div><div>Basic ECE</div></div>'
+                 '<div class="row"><div><h3 class="title">Salary &amp; Benefits:</h3></div>'
+                 '<div><p>$22.00–$28.50 per hour, depending on qualifications.</p>'
+                 '<p>Benefits after probation.</p><p>Contact private@example.ca</p></div></div></div>'
+                 '<footer>Private footer text</footer>')
+        opening = ecebc.opening(POST, body, NOW)
+        for part in ("Support infants and toddlers", "ECE certificate or ECEA certificate", "permanent resident",
+                     "Schedule: Monday - Friday", "Infant/Toddler", "$22.00–$28.50 per hour, depending",
+                     "Benefits after probation."):
+            self.assertIn(part, opening.description)
+        for fragment in ("Basic ECE", "Hours per week: Monday", "@", "Private footer", "Please email"):
+            self.assertNotIn(fragment, opening.description)
+        self.assertIsNone(opening.international)
+
     def test_earliest_real_deadline_wins_including_instructions(self):
         newyear = "2027-01-04T23:59:59-0800"
         day_end = datetime(2026, 12, 16, 23, 59, 59, 999999, tzinfo=ecebc.PACIFIC).astimezone(timezone.utc).isoformat()

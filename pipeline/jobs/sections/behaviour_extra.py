@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
+from jobs.descriptions import description_text
 from jobs.employers import Feed, Opening, read_text
 
 
@@ -128,8 +129,11 @@ def _opening(page, identifier, url, now):
     if page.form_id != identifier or job["hiringOrganization"]["name"] != EMPLOYER:
         raise ValueError("Employer or application form does not match the posting")
     title = html.unescape(job["title"]).strip()
-    description = re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html.unescape(job["description"])))
-    if not ROLE.search(title) or not CLINICAL.search(description) or not CLIENTS.search(description):
+    description = description_text(job["description"]) or ""
+    # The original application link already supplies the recruiter's contact instructions.
+    description = re.sub(r"(?im)^to apply:[ \t]*(?:please )?email\b[^\n]*@[^\n]*$", "", description).strip()
+    searchable_text = " ".join(description.split())
+    if not ROLE.search(title) or not CLINICAL.search(searchable_text) or not CLIENTS.search(searchable_text):
         return None
     expiry = job.get("validThrough")
     if expiry:
@@ -141,11 +145,12 @@ def _opening(page, identifier, url, now):
             end = datetime.fromisoformat(expiry.replace("Z", "+00:00"))
             if (end if end.tzinfo else end.replace(tzinfo=local_zone)) <= now:
                 return None
-    place = _location(job["jobLocation"]["address"], description, " ".join(page.text))
+    place = _location(job["jobLocation"]["address"], searchable_text, " ".join(page.text))
     if not place:
         return None
     return Opening(id=f"wordpress/behaviourinnovations/{identifier}", title=title, employer=EMPLOYER,
-                   url=url, locations=[(place, "CA")], posted_date=date.fromisoformat(job["datePosted"][:10]).isoformat())
+                   url=url, locations=[(place, "CA")], posted_date=date.fromisoformat(job["datePosted"][:10]).isoformat(),
+                   description=description)
 
 
 def openings(read=read_text, sleep=time.sleep, now=None):

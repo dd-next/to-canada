@@ -17,6 +17,19 @@ def greenhouse(job_id, title, location, content=None):
 
 
 class CampaignJobsTests(unittest.TestCase):
+    def test_exact_greenhouse_match_loads_its_description_and_rechecks_the_detail(self):
+        row = greenhouse(21, "Senior Campaigns Manager", "Toronto, ON")
+        board = {"jobs": [row], "meta": {"total": 1}}
+        detail = {**row, "content": "&lt;p&gt;Lead campaigns across Canada.&lt;/p&gt;"}
+        def load(detail):
+            with patch.object(campaign, "read_json", side_effect=[board, detail]) as fetch:
+                result = list(campaign.load_board("greenhouse", "agency", "Agency", r"media planning"))
+                self.assertEqual(fetch.call_count, 2)
+                return result
+        self.assertEqual(load(detail)[0].description, "Lead campaigns across Canada.")
+        self.assertEqual(load({**detail, "title": "Software Engineer"}), [])
+        self.assertEqual(load({**detail, "location": {"name": "Denver, Colorado"}}), [])
+
     def test_listed_ashby_openings_match_canadian_location_and_original_id(self):
         role = {"id": "Board-Record", "title": "Senior Campaigns Manager",
                 "jobUrl": "https://jobs.ashbyhq.com/example/Board-Record", "isListed": True,

@@ -31,6 +31,19 @@ def detail(path, **overrides):
 
 
 class CannabisFeedTests(unittest.TestCase):
+    def test_description_comes_from_the_verified_workday_detail(self):
+        path = "/job/Regina-SK/Keyholder_R99-1"
+        body = "<p>Responsabilités</p><ul><li>Aider les clients &amp; former le personnel.</li></ul>"
+        for original, expected in ((body, "Employment type: Part time\n\nResponsabilités\n\n• Aider les clients & former le personnel."),
+                                   ("<p>&nbsp;</p>", None)):
+            with self.subTest(original=original):
+                response = detail(path, jobReqId="R99", jobDescription=original, timeType="Part time")
+                with patch.object(cannabis, "read_json", return_value=response) as read:
+                    job = cannabis._opening(path, api=API, board=BOARD, employer="SNDL", tenant="sundial")
+                read.assert_called_once_with(API + path)
+                self.assertEqual(job.id, "workday/sundial/R99")
+                self.assertEqual(job.description, expected)
+
     def test_employer_filters_and_paginated_requisitions(self):
         paths = [f"/job/Regina-SK/Keyholder_R{i}" for i in range(21)]
         search_requests = []

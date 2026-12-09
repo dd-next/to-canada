@@ -18,10 +18,12 @@ def board(links=(), next_page=None):
     return f'<div class="jobs-list"><ul class="list-group">{rows}</ul>{more}</div>'
 
 
-def posting(url=URL, title=TITLE, address=None, expires="2026-12-09", form=True):
+def posting(url=URL, title=TITLE, address=None, expires="2026-12-09", form=True, description=None):
     address = address if address is not None else {"addressLocality": "Calgary", "addressRegion": "AB", "postalCode": "T2E 7W7"}
     record = {"@type": "JobPosting", "url": url, "title": title, "jobLocation": {"address": address},
               "hiringOrganization": {"name": "Monarch House"}, "datePosted": "2026-10-07", "validThrough": expires}
+    if description is not None:
+        record["description"] = description
     application = '<form id="form_submit_new_resume"></form>' if form else ""
     return f'<script type="application/ld+json">{json.dumps(record)}</script>{application}'
 
@@ -39,6 +41,15 @@ class BehaviourTest(unittest.TestCase):
         self.assertEqual(job.posted_date, "2026-10-07")
         self.assertEqual(job.url, URL)
         self.assertIsNone(job.international)
+
+    def test_description_uses_only_the_matching_job_record(self):
+        source = posting(description='<p>Implement the child’s behavioural plan.</p><ul><li>Evenings from 3–7 pm.</li>'
+                                     '<li>Starts at $23.50 per hour.</li></ul>') + '<footer>Application form questions</footer>'
+        description = behaviour.opening(source, KEY, NOW).description
+        self.assertIn('Implement the child’s behavioural plan.', description)
+        self.assertIn('• Evenings from 3–7 pm.\n• Starts at $23.50 per hour.', description)
+        self.assertNotIn('Application form questions', description)
+        self.assertIsNone(behaviour.opening(posting(), KEY, NOW).description)
 
     def test_foreign_unconfirmed_country_closed_and_expired(self):
         records = [

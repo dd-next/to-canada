@@ -31,9 +31,30 @@ class ProjectJobsTests(unittest.TestCase):
         self.assertEqual(jobs[0].posted_date, "2026-05-01")
         self.assertEqual(jobs[0].locations, [("Toronto, Canada", "CA")])
         self.assertEqual(jobs[0].workplace, "Hybrid")
+        self.assertEqual(jobs[0].description, "Lead the delivery of local projects.")
         self.assertIsNone(jobs[0].international)
         self.assertIn("offset=2", read.call_args_list[1].args[0])
         self.assertTrue(read.call_args_list[-1].args[0].endswith("/3"))
+
+    def test_description_keeps_localized_sections_pay_and_conditional_hiring_terms(self):
+        job = detail(jobAd={"sections": {
+            "qualifications": {"title": "Qualifications", "text": "<ul><li>Diplôme en génie.</li></ul>"},
+            "companyDescription": {"text": "Company history"},
+            "additionalInformation": {"title": "Informations complémentaires",
+                                      "text": "<p>Visa support may be available for exceptional candidates.</p>"},
+            "jobDescription": {"title": "Description du poste", "text": "<p>Planifier les travaux.</p>"},
+        }}, compensation={"min": 102000, "max": 137000, "currency": "CAD", "period": "YEARLY"})
+        opening = project._opening(job, "Chandos", "1")
+        self.assertEqual(opening.description,
+                         "Description du poste\nPlanifier les travaux.\n\n"
+                         "Qualifications\n• Diplôme en génie.\n\n"
+                         "Informations complémentaires\nVisa support may be available for exceptional candidates.\n\n"
+                         "CAD 102,000–137,000 per year")
+
+    def test_empty_or_missing_section_does_not_produce_an_orphan_heading(self):
+        sections = {"qualifications": {"title": "Qualifications", "text": "<p>&nbsp;</p>"},
+                    "companyDescription": {"text": "Company history"}}
+        self.assertIsNone(project.posting_description(detail(jobAd={"sections": sections})))
 
     def test_roles_match_in_english_and_french_without_coordinator_or_talent_pool(self):
         for title in ["Senior Construction Project Manager – Highways", "Chargé(e) de projets",

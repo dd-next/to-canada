@@ -3,6 +3,7 @@ import re
 from email.utils import parsedate_to_datetime
 from urllib.parse import parse_qs, urlsplit
 
+from jobs.descriptions import description_text
 from jobs.employers import Feed, Opening, read_json
 
 
@@ -30,6 +31,23 @@ def posting_link(raw, path):
     return jids[0], url._replace(scheme="https", fragment="").geturl()
 
 
+def brightpath_description(row):
+    # Hirebridge syndicates two copies of the same role, then optional separate qualifications.
+    body = description_text(row.get("jobdesc")) or description_text(row.get("description"))
+    if body:
+        lines = []
+        for line in body.splitlines():
+            if line.startswith(("Build your career in the early childhood education field",
+                                "If this sounds like a good fit, we want to meet you!")):
+                continue
+            if line.startswith("Top Reasons to join BrightPath Kids"):
+                line = "Benefits"
+            lines.append(re.sub(r"(?<=\d)(?=per hour\b)", " ", line, flags=re.I))
+        body = "\n".join(lines)
+    job_type = row.get("jobtype") if not body else None
+    return description_text(body, row.get("skilldesc"), row.get("qualificationsdesc"), job_type)
+
+
 def load_brightpath():
     data = read_json(JOB_FEED)
     source = data.get("source") if isinstance(data, dict) else None
@@ -49,7 +67,7 @@ def load_brightpath():
         if jid not in openings:
             date = parsedate_to_datetime(row["date"]).date().isoformat() if row.get("date") else None
             openings[jid] = Opening(f"hirebridge/8116/{jid}", title, row.get("brand") or EMPLOYER,
-                                    url, [], posted_date=date)
+                                    url, [], posted_date=date, description=brightpath_description(row))
         # One requisition can appear several times with different campus reference numbers.
         if (location, "CA") not in openings[jid].locations:
             openings[jid].locations.append((location, "CA"))

@@ -3,12 +3,15 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 import sys
 from collections import defaultdict
 from datetime import date
 from typing import NamedTuple
 from urllib.parse import urlsplit
+
+from jobs.descriptions import description_text
 
 
 # Collection names and followed repository links are also shown in the directory.
@@ -139,6 +142,13 @@ def public_json(url):
     return response.json()
 
 
+def greenhouse_detail(key, read=public_json):
+    row = read(f"https://boards-api.greenhouse.io/v1/boards/{key.board}/jobs/{key.vacancy}")
+    if row is not None and str(row["id"]) != key.vacancy:
+        raise ValueError("Greenhouse returned a different vacancy")
+    return row
+
+
 def board_jobs(board_key, keys, read=public_json):
     provider, board = board_key
     if provider == "lever":
@@ -175,6 +185,35 @@ def listing_fields(provider, row, company):
     locations = [(categories.get("location"), row.get("country"))]
     locations += [(name, None) for name in (categories.get("allLocations") or []) if name != categories.get("location")]
     return row["text"], company, row["hostedUrl"], None, row.get("workplaceType"), locations
+
+
+def listing_description(provider, row):
+    if provider == "greenhouse":
+        return description_text(row.get("content"))
+    if provider == "ashby":
+        return description_text(row.get("descriptionHtml")) or description_text(row.get("descriptionPlain"))
+
+    # Lever's combined description already contains opening and descriptionBody.
+    def section(key):
+        return description_text(row.get(key)) or description_text(row.get(key + "Plain"))
+
+    body = section("description")
+    parts = [body] if body else [section("opening"), section("descriptionBody")]
+    for item in row.get("lists") or []:
+        content = description_text(item.get("content"))
+        if content:
+            heading = description_text(item.get("text"))
+            parts.append(f"{heading}\n\n{content}" if heading else content)
+    salary = row.get("salaryRange") or {}
+    if isinstance(salary, dict):
+        low, high = salary.get("min"), salary.get("max")
+        if (all(type(n) in (int, float) and math.isfinite(n) and n > 0 for n in (low, high))
+                and low <= high and salary.get("currency") and salary.get("interval")):
+            amount = str(low) if low == high else f"{low}–{high}"
+            period = {"per-hour-wage": "per hour", "per-year-salary": "per year"}.get(salary["interval"], salary["interval"])
+            parts.append(f"Compensation: {salary['currency']} {amount} {period}")
+    parts.extend((section("salaryDescription"), section("additional") or section("closing")))
+    return "\n\n".join(dict.fromkeys(part for part in parts if part)) or None
 
 
 def posted_date(value):
