@@ -12,8 +12,28 @@ module.exports = async function checkStudyCosts(browser, base, data) {
     const requests = [];
     page.on('request', r => requests.push(r.url()));
     try {
-      await page.goto(base + '/study/costs?province=ON');
+      await page.goto(base + '/study/costs?province=ON&qualification=11&field=45.0701');
+      const feeSection = page.getByRole('region', { name: 'Average international tuition' });
       const tuition = page.getByTestId('international-tuition');
+      await feeSection.getByText(/Ontario · graduate degree programs · Social and behavioural sciences, and legal studies/).waitFor();
+      await page.getByText(/Geomatics BA\/BSc, Geographic Information Systems\/Science BA\/BSc/).waitFor();
+      await page.getByText(/degrees shown beside named programs apply only to those programs/).waitFor();
+      const geography = page.getByLabel('Field of study', { exact: true });
+      assert.equal(await geography.inputValue(), '45.0701');
+      assert.match(await geography.locator('option:checked').innerText(), /Geography/);
+      assert.equal(await page.getByLabel('Graduate qualification').inputValue(), '11');
+      const year = feeSection.getByRole('combobox', { name: 'Academic year', exact: true });
+      if (await year.inputValue() !== '2026/2027') await year.selectOption('2026/2027');
+      await tuition.filter({ hasText: /^\$23,079$/ }).waitFor();
+      await feeSection.getByText(/37-10-0006-01/).first().waitFor();
+      assert.equal(await page.getByText(/undergraduate tuition group only/).count(), 0);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+      await geography.selectOption('45.0603');
+      await page.getByText(/CIP 45\.0603\. Figures describe/).waitFor();
+      assert.equal(await page.getByText(/Geomatics BA\/BSc/).count(), 0);
+      assert.equal(await tuition.innerText(), '$23,079');
+
+      await page.goto(base + '/study/costs?province=ON');
       await tuition.waitFor();
       assert.equal(await tuition.textContent(), '$' + data.byProvince.ON.undergraduate.value.toLocaleString('en-CA'));
       await page.getByRole('heading', { name: 'Two years after graduation' }).waitFor();
@@ -23,6 +43,7 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       assert.equal(new URL(page.url()).searchParams.get('year'), '2016/2017');
       await page.getByLabel('Field of study', { exact: true }).selectOption('51.3808');
       await page.getByText(/The listed degree credentials support the graduate tuition group only/).waitFor();
+      await page.getByText(/TLAC Appendix A · 51\.3808 Nursing science \(MS, MSc, PhD\)/).waitFor();
       assert.equal(await tuition.count(), 0);
       await page.getByLabel('Graduate qualification').selectOption('11');
       await tuition.waitFor();
@@ -44,7 +65,6 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       await tuition.filter({ hasText: /^Unavailable$/ }).waitFor();
       assert.ok((await earnings.innerText()).includes('Suppressed') || /suppressed/i.test(await earnings.innerText()));
       await page.getByLabel('Field of study', { exact: true }).selectOption('51.3801');
-      const feeSection = page.getByRole('region', { name: 'Average international tuition' });
       await feeSection.getByText(/37-10-0005-01/).first().waitFor();
       await page.getByLabel('Graduate qualification').selectOption('11');
       await feeSection.getByText(/37-10-0006-01/).first().waitFor();
@@ -103,7 +123,7 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       await page.getByRole('link', { name: /Quebec’s required financial capacity/ }).waitFor();
       assert.equal(await page.getByText(/the annual living-expense amount for/).count(), 0);
       assert.deepEqual(errors, []);
-      console.log(width + 'px tuition, cohorts, northern coverage, family costs, keyboard inputs and private budget sharing passed');
+      console.log(width + 'px Ontario graduate Geography, tuition, cohorts, northern coverage, family costs, keyboard inputs and private budget sharing passed');
     } finally { await context.close(); }
   }
   const failed = await browser.newPage();

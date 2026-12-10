@@ -105,6 +105,21 @@ def verify_sources(directory, records):
     restricted = graduate_classes & set(tuition["byCip"])
     require(restricted and all(not tuition["byCip"][code]["undergraduate"] for code in restricted),
             "Tuition maps a graduate-only class in the TLAC guide to undergraduate fees")
+    if guide["referencePeriod"] == "2026/2027" and "45.0701" in tuition["byCip"]:
+        geography = tuition["byCip"]["45.0701"]
+        printed = "45.07 Geography and Cartography (Geomatics BA/BSc, Geographic Information Systems/Science BA/BSc)"
+        require(printed in words and any(e["text"] == printed and e["prefix"] == "45.07" and e["sourceId"] == guide["id"]
+                                         for e in geography.get("credentialEvidence", [])),
+                "The geography correspondence lost the TLAC guide's named programs or their credentials")
+        path = _cache_path(sources["statcan-cip-2021"]["downloadUrl"], None, None)
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            classes = {r["Code"]: r["Class title"] for r in csv.DictReader(handle) if r["Code"] in {"45.0701", "45.0702"}}
+        require(classes == {"45.0701": "Geography", "45.0702": "Geographic information science and cartography"},
+                "The CIP Canada geography classes changed")
+        for level, members in tuition["fields"].items():
+            field = [m["id"] for m in members if m["label"] == "Social and behavioural sciences, and legal studies"]
+            require(len(field) == 1 and geography[level] == field,
+                    f"General Geography is missing its published {level} tuition field")
     tuition_verified = graduate_verified = 0
     for tid in TUITION:
         sid = "statcan-" + tid
@@ -130,7 +145,8 @@ def verify_sources(directory, records):
                     names = {f["id"]: f["label"] for f in tuition["fields"][row["level"]]}
                     require(raw["Field of study"] == names[row["fieldId"]], f"Tuition field correspondence differs at {tid}/{coord}")
                 cell = row["points"][i]
-                require(raw["SCALAR_FACTOR"] == "units" and raw["UOM"].lower() == tuition["priceBasis"].lower() and
+                require(row["vector"] == raw["VECTOR"] and raw["SCALAR_FACTOR"] == "units" and
+                        raw["UOM"].lower() == tuition["priceBasis"].lower() and
                         (cell["value"], cell["status"], cell["symbol"]) == (official_value(raw), raw["STATUS"], raw["SYMBOL"]),
                         f"Official tuition cell differs at {tid}/{coord}/{raw['REF_DATE']}")
                 observed.add((coord, i))

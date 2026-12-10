@@ -55152,8 +55152,10 @@
    "undergraduate": [
     "4"
    ],
-   "graduate": [],
-   "reason": "The listed degree credentials support the undergraduate tuition group only.",
+   "graduate": [
+    "4"
+   ],
+   "reason": "Confirm the degree and its tuition reporting level with the school. The degrees shown beside named programs apply only to those programs. The tuition figure is the average for the broader published field.",
    "matchedPrefixes": [
     "45.07"
    ],

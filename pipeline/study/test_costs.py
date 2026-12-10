@@ -91,25 +91,30 @@ class CostTableTests(unittest.TestCase):
 
 
 class CostFieldTests(unittest.TestCase):
-    def test_tlac_specific_health_law_data_science_and_mba_rules(self):
-        guide = cost_fields.Appendix()
-        html = (FIXTURES / "tlac-appendix-excerpt.html").read_text()
-        guide.feed(html)
-        self.assertTrue(guide.complete)
+    @classmethod
+    def setUpClass(cls):
+        cls.guide = cost_fields.Appendix()
+        cls.html = (FIXTURES / "tlac-appendix-excerpt.html").read_text()
+        cls.guide.feed(cls.html)
         labels = {"04": ("4", "4"), "05": ("5", "5"), "06": ("6", "6"), "08": ("8", "10"),
+                  "09": ("9", "11"), "10": ("10", "12"),
                   "12": ("13", "15"), "13": ("17", "19"), "16": ("12", "14"), "17": ("14", "16"),
                   "18": ("15", "17"), "19": ("16", "18"),
                   "20": (None, "7"), "21": (None, "8")}
-        members = {"undergraduate": [], "graduate": []}
+        cls.members = {"undergraduate": [], "graduate": []}
         for group, pair in labels.items():
-            for level, value in zip(members, pair):
+            for level, value in zip(cls.members, pair):
                 if value:
-                    members[level].append({"id": value, "label": guide.groups[group]["label"].removesuffix(" (graduate programs)")})
+                    label = cls.guide.groups[group]["label"].removesuffix(" (graduate programs)")
+                    cls.members[level].append({"id": value, "label": label})
+
+    def test_tlac_specific_health_law_data_science_and_mba_rules(self):
+        self.assertTrue(self.guide.complete)
         codes = ["22.0001", "22.0101", "22.0215", "30.7001", "51.1201", "51.1202", "51.3203", "51.3801",
-                 "52.0201", "51.9998", "61.0101", "45.0701", "51.0501", "51.1401", "51.1402",
+                 "52.0201", "51.9998", "61.0101", "51.0501", "51.1401", "51.1402",
                  "51.3802", "51.3808", "51.2001", "51.2002", "01.8001", "01.8101"]
         standard = {c: {"subseries": {"code": c[:5]}} for c in codes if c != "51.9998"}
-        links = cost_fields.tuition_crosswalk(codes, standard, guide.groups, members)
+        links = cost_fields.tuition_crosswalk(codes, standard, self.guide.groups, self.members)
         self.assertEqual((links["51.3203"]["undergraduate"], links["51.3801"]["graduate"]), (["14"], ["16"]))
         self.assertEqual(links["51.1202"]["undergraduate"], ["17"])
         self.assertEqual((links["51.1201"]["undergraduate"], links["51.1201"]["graduate"]), (["13"], []))
@@ -128,7 +133,7 @@ class CostFieldTests(unittest.TestCase):
                 self.assertEqual(links[c]["credentialEvidence"][0]["sourceId"], cost_fields.GUIDE_ID)
         self.assertEqual(links["51.0501"]["credentialEvidence"][0]["prefix"], "51.05")
         self.assertEqual(links["51.3801"]["undergraduate"], ["14"])
-        self.assertEqual(links["45.0701"]["graduate"], [])
+        self.assertEqual(links["51.3808"]["credentialEvidence"][0]["text"], "51.3808 Nursing science (MS, MSc, PhD)")
         self.assertEqual(links["51.2001"]["graduate"], [])
         self.assertIn("professional credential", links["51.2001"]["reason"])
         self.assertTrue(links["01.8001"]["graduate"])
@@ -136,7 +141,33 @@ class CostFieldTests(unittest.TestCase):
         self.assertIn("residency", links["61.0101"]["reason"])
         self.assertEqual(links["51.9998"]["reason"], cost_fields.UNCLASSIFIED)
         with self.assertRaisesRegex(ValueError, "Incomplete TLAC"):
-            cost_fields.parse_guide(html, "2026/2027")
+            cost_fields.parse_guide(self.html, "2026/2027")
+
+    def test_named_program_examples_and_whole_subseries_credential_lists(self):
+        # Six-digit CIP Canada 2021 titles distinguish general Geography from GIS and cartography.
+        titles = {"45.0701": "Geography", "45.0702": "Geographic information science and cartography",
+                  "45.0799": "Geography and cartography, other", "45.0603": "Econometrics and quantitative economics",
+                  "14.3801": "Surveying engineering",
+                  "04.0601": "Landscape architecture (BS, BSc, BSLA, BLA, MSLA, MLA, PhD)"}
+        standard = {c: {"subseries": {"code": c[:5]}, "classTitle": title} for c, title in titles.items()}
+        links = cost_fields.tuition_crosswalk(titles, standard, self.guide.groups, self.members)
+        geog = "45.07 Geography and Cartography (Geomatics BA/BSc, Geographic Information Systems/Science BA/BSc)"
+        for code in ("45.0701", "45.0702", "45.0799"):
+            with self.subTest(cip=code):
+                link = links[code]
+                self.assertEqual((link["undergraduate"], link["graduate"]), (["4"], ["4"]))
+                self.assertEqual(link["matchedPrefixes"], ["45.07"])
+                self.assertEqual(link["credentialEvidence"], [{"sourceId": cost_fields.GUIDE_ID,
+                                                               "prefix": "45.07", "text": geog}])
+                self.assertIn("only to those programs", link["reason"])
+                self.assertIn("average for the broader published field", link["reason"])
+        self.assertNotIn("credentialEvidence", links["45.0603"])
+        survey = links["14.3801"]
+        self.assertEqual((survey["undergraduate"], survey["graduate"], survey["reason"]), (["9"], ["11"], None))
+        arch = links["04.0601"]
+        self.assertEqual((arch["undergraduate"], arch["graduate"]), (["10"], ["12"]))
+        self.assertEqual(arch["credentialEvidence"][0]["prefix"], "04.06")
+        self.assertNotIn("named programs", arch["reason"])
 
     def test_alternative_hierarchy_by_parent_and_professional_degree_footnote(self):
         path = FIXTURES / "cost-cip-alternative.csv"

@@ -1,7 +1,7 @@
 {
  "sourceId": "ircc-dli",
  "sourceUpdated": "2026-11-23",
- "retrievedAt": "2026-12-10T22:25:20+00:00",
+ "retrievedAt": "2026-12-10T22:43:30+00:00",
  "institutionTypeSourceId": "ircc-dli-institution-types",
  "summary": {
   "sourceRows": 1415,
@@ -61,7 +61,7 @@
    "id": "11124",
    "name": "Canada"
   },
-  "retrievedAt": "2026-12-10T22:25:25+00:00",
+  "retrievedAt": "2026-12-10T22:43:35+00:00",
   "sourceRows": 1107,
   "uniqueCodes": 1096,
   "classifiedCodes": 1095,
@@ -13543,7 +13543,7 @@
   "uniqueCodes": 1096,
   "allocatedByLevel": {
    "undergraduate": 623,
-   "graduate": 657
+   "graduate": 658
   },
   "unallocated": [
    "01.8301",

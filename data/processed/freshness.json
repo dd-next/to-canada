@@ -183,8 +183,8 @@
   "latestRelease": "2026-11-23",
   "status": "current",
   "note": "IRCC directory and table read. Page modified 2026-11-23.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "ircc-dli-institution-types",
@@ -194,8 +194,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "ircc-doctors",
@@ -271,8 +271,8 @@
   "latestRelease": "2026-03-09",
   "status": "current",
   "note": "Read 1107 rows in the IRCC table dated 2026-03-09; its policy wording has a separate manual review.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "ircc-pnp",
@@ -381,7 +381,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -392,7 +392,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -403,7 +403,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -414,8 +414,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "ircc-study-permits-province",
@@ -425,8 +425,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "ircc-study-policy-attestation",
@@ -436,7 +436,7 @@
   "latestRelease": "2026-09-02",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -447,7 +447,7 @@
   "latestRelease": "2026-11-23",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -458,7 +458,7 @@
   "latestRelease": "2026-06-24",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -469,7 +469,7 @@
   "latestRelease": "2026-12-01",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -480,7 +480,7 @@
   "latestRelease": "2026-03-09",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -491,7 +491,7 @@
   "latestRelease": "2026-08-28",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -502,7 +502,7 @@
   "latestRelease": "2026-04-15",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -513,7 +513,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -535,7 +535,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -744,8 +744,8 @@
   "latestRelease": "2026-09-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-16); cube ends 2026-01-01.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "statcan-37-10-0006-01",
@@ -755,8 +755,8 @@
   "latestRelease": "2026-09-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-16); cube ends 2026-01-01.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "statcan-37-10-0045-01",
@@ -766,8 +766,8 @@
   "latestRelease": "2026-09-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-16); cube ends 2026-01-01.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "statcan-37-10-0279-01",
@@ -777,8 +777,8 @@
   "latestRelease": "2026-06-24",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-06-24); cube ends 2019-01-01.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "statcan-37-10-0281-01",
@@ -788,8 +788,8 @@
   "latestRelease": "2026-06-24",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-06-24); cube ends 2022-01-01.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "statcan-43-10-0022-01",
@@ -832,7 +832,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -843,7 +843,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -920,7 +920,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -953,7 +953,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Classification of Instructional Programs, Canada 2021 version 1.0: fixed classification vintage.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -964,7 +964,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Classification of Instructional Programs, Canada 2021 version 1.0: fixed classification vintage.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -986,7 +986,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
+  "checkedAt": "2026-12-10T23:09:05+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -997,8 +997,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "study-loyalist-privacy",
@@ -1008,8 +1008,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "study-mohawk-bylaw",
@@ -1019,8 +1019,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "study-nscc-campuses",
@@ -1030,8 +1030,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "study-seneca-governance",
@@ -1041,8 +1041,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  },
  {
   "sourceId": "study-sheridan-legal",
@@ -1052,7 +1052,7 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-10T22:43:47+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T22:43:47+00:00"
+  "checkedAt": "2026-12-10T23:09:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T23:09:05+00:00"
  }
 ]

@@ -20,6 +20,10 @@ LEVELS = ("undergraduate", "graduate")
 DEGREES = {"undergraduate": {"BA", "BS", "BSc", "BArch", "BSLA", "BLA", "BSN", "BScN", "BPharm"},
            "graduate": {"MA", "MS", "MSc", "MSN", "MScN", "MSLA", "MLA", "MArch", "DArch", "PhD", "MPH", "DPH"}}
 PROFESSIONAL = {"DC", "DO", "DPM", "DDS", "DMD", "DVM", "OD", "PharmD", "RD", "ND", "NMD"}
+DEGREE_TERMS = PROFESSIONAL.union(*DEGREES.values())
+# Other designations printed alongside degrees in TLAC and CIP Canada credential lists.
+CREDENTIAL_TERMS = DEGREE_TERMS | {"Cert.", "RN", "ASN", "BPH", "MD", "LLB", "JD", "BCL", "JM", "MJ",
+                                   "LLM", "MCL", "MCJ", "ML", "MLI", "MSL", "MLS", "LLD", "JSD", "SJD"}
 
 
 def directory_codes(directory):
@@ -150,15 +154,22 @@ def load_guide(period):
 
 
 def credential_scope(label):
-    """Use degree abbreviations in the publisher's credential lists, never a field-name substring."""
-    tokens = set(re.findall(r"[A-Za-z]+", " ".join(re.findall(r"\(([^)]*)\)", label))))
-    levels = {level for level, degrees in DEGREES.items() if degrees & tokens}
+    """Only a list of credentials describes the level of the entire class or subseries."""
+    credentials, context = set(), set()
+    for phrase in re.findall(r"\(([^()]*)\)", label):
+        terms = {part.strip() for part in re.split(r"[,/]", phrase)}
+        if terms <= CREDENTIAL_TERMS:
+            credentials.update(terms)
+        elif DEGREE_TERMS.intersection(re.findall(r"[A-Za-z]+", phrase)):
+            # A named program with its degree, e.g. "Geomatics BA/BSc", qualifies that program.
+            context.add("named programs" if any(" " in term for term in terms) else "unverified")
+    levels = {level for level, degrees in DEGREES.items() if degrees & credentials}
     if re.search(r"advanced/graduate dentistry|graduate medical studies", label, re.I):
         levels.add("graduate")
-    if levels:
-        return levels, bool(tokens & PROFESSIONAL)
-    if tokens & PROFESSIONAL:
-        return set(LEVELS), True
+    if credentials & PROFESSIONAL:
+        context.add("professional")
+    if levels or context:
+        return levels or set(LEVELS), context
     return None
 
 
@@ -166,15 +177,15 @@ def program_levels(code, standard, group, prefix, levels):
     """Intersect the guide's applicable subseries/class rules with the official six-digit CIP title."""
     evidence = []
     allowed = set(levels)
-    context = False
+    context = set()
     for key, text, source in [(p, group["entries"][p], GUIDE_ID) for p in dict.fromkeys((prefix, code))
                               if p in group["entries"]] + [(code, standard[code].get("classTitle", ""), fields.CIP_ID)]:
         rule = credential_scope(text)
         if not rule:
             continue
-        supported, professional = rule
+        supported, notes = rule
         allowed &= supported
-        context |= professional
+        context.update(notes)
         if source == fields.CIP_ID and any(item["text"].removeprefix(key + " ").casefold() == text.casefold()
                                             for item in evidence):
             continue
@@ -227,11 +238,11 @@ def tuition_crosswalk(codes, standard, groups, members):
             matches = matches | by_prefix[prefix]
             result["matchedPrefixes"].append(prefix)
             result["reason"] = MBA_REASON
-        evidence, program_context = [], False
+        evidence, program_context = [], set()
         for group in sorted(matches):
             eligible, guides, context = program_levels(code, standard, groups[group], prefix, group_fields[group])
             evidence += guides
-            program_context |= context
+            program_context.update(context)
             for level, member in group_fields[group].items():
                 if level not in eligible or (group == "05" and ((level == "graduate") == (code == "22.0101"))):
                     continue
@@ -251,7 +262,10 @@ def tuition_crosswalk(codes, standard, groups, members):
                 result["reason"] = "The published credential descriptions do not establish a common tuition level."
             else:
                 result["reason"] = "Confirm the degree and its tuition reporting level with the school."
-            if program_context and len(valid) != 2:
+            if "named programs" in program_context:
+                result["reason"] += (" The degrees shown beside named programs apply only to those programs. "
+                                     "The tuition figure is the average for the broader published field.")
+            if "professional" in program_context and len(valid) != 2:
                 result["reason"] += " Ask the school how it reports the professional credential."
         elif len(matches) > 1 and not result["reason"]:
             result["reason"] = "Appendix A lists multiple fee groups for this code. Confirm the program with the school."
