@@ -247,6 +247,18 @@ def build() -> int:
     wages = read("work", "wages")
     if wages is not None:
         dump("wages.json", wages, files, records=len(wages.get("byNoc", {})))
+    outlooks = read("work", "outlooks")
+    if outlooks is not None:
+        if outlooks.get("sourceId") not in sources:
+            errors.append(f"outlooks cite unknown source {outlooks.get('sourceId')}")
+        top = len(outlooks.get("scale", [])) - 1
+        for noc, cells in outlooks.get("byNoc", {}).items():
+            for key, rating in cells.items():
+                if key not in outlooks.get("geos", {}):
+                    errors.append(f"outlook {noc} geography {key} missing from geos")
+                if not isinstance(rating, int) or isinstance(rating, bool) or not 0 <= rating <= top:
+                    errors.append(f"outlook {noc}/{key} rating {rating!r} is outside the published scale")
+        dump("outlooks.json", outlooks, files, records=len(outlooks.get("byNoc", {})))
     job_search = read("work", "job_search")
     if job_search is not None:
         dump("job_search.json", job_search, files, records=len(job_search.get("boards", [])))
@@ -310,6 +322,7 @@ def build() -> int:
     pe = latest_obs_period(["statcan-17-10-0148-01"], "pop_estimate")
     cmhc_sids = sorted(s for s in sources if s.startswith("cmhc-rms-"))
     wage_sids = sorted(s for s in sources if s.startswith("jobbank-wages-"))
+    outlook_sids = sorted(s for s in sources if s.startswith("jobbank-outlooks-"))
     FAMILIES = [  # id, label, short label, source ids (first is primary), latest period, periodType
         ("asking-rents", "Asking rents (StatCan, quarterly)", "rents", ["statcan-46-10-0092-01"], latest_obs_period(["statcan-46-10-0092-01"]), None),
         ("cmhc-rents", "CMHC rents and vacancy (October survey)", "CMHC", cmhc_sids, latest_obs_period(cmhc_sids), None),
@@ -318,6 +331,8 @@ def build() -> int:
         ("cpi", "Consumer Price Index", "CPI", ["statcan-18-10-0004-01"], latest_obs_period(["statcan-18-10-0004-01"]), None),
         ("jobbank-wages", "Job Bank wages (annual edition)", "wages", wage_sids,
          (wages or {}).get("edition", (wages or {}).get("referencePeriod")), None),
+        ("jobbank-outlooks", "Job Bank 3-year employment outlooks", "outlooks", outlook_sids,
+         (outlooks or {}).get("edition"), None),
         ("ircc-admissions", "IRCC permanent-resident admissions (monthly update)", "IRCC", ["ircc-pr-cma"], ref_end_month("ircc-pr-cma"), None),
         ("mbm", "Market Basket Measure thresholds", "MBM", ["statcan-11-10-0066-01"], latest_obs_period(["statcan-11-10-0066-01"]), None),
         ("population-estimates", "Population estimates (July 1)", "population", ["statcan-17-10-0148-01"], f"{pe}-07-01" if pe and len(pe) == 4 else pe, None),

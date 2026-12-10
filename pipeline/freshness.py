@@ -6,7 +6,7 @@ Usage (from repo root):
 
 Checks (all read-only, through common.fetch: cached, honest User-Agent, no bot-protection bypass):
   * StatCan tables: WDS getCubeMetadata -> cubeEndDate / releaseTime vs our referencePeriod / releaseDate.
-  * open.canada.ca datasets (Job Bank wages, IRCC PR admissions): CKAN package_show ->
+  * open.canada.ca datasets (Job Bank wages and 3-year employment outlooks, IRCC PR admissions): CKAN package_show ->
     metadata_modified and resource names/last_modified (a newer yearly edition shows up as a new resource).
   * CMHC Rental Market Survey: does the next edition's workbook URL (pattern in housing/cmhc.py) exist?
   * Census 2021, climate normals 1991-2020, NOC 2021, boundary files: 'static' (fixed reference vintage).
@@ -126,6 +126,32 @@ def check_jobbank(s: dict) -> dict:
                   f"{edition} is the newest edition listed on open.canada.ca (dataset modified {mod}). Editions are annual, usually Nov-Dec.", f"{edition} edition")
 
 
+def check_outlooks(s: dict) -> dict:
+    """3-year Employment Outlooks: a new period (e.g. 2026-2028) appears as a new resource in the dataset."""
+    from work.outlooks import EDITION_RE
+    pid = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", s.get("tableId", "") + s.get("url", "")).group(1)
+    pkg = ckan(pid)
+    ours = re.match(r"(\d{4})-(\d{4})", s.get("referencePeriod") or "")
+    editions = []
+    for r in pkg.get("resources", []):
+        m = EDITION_RE.match(r.get("name") or "")
+        if m:
+            editions.append((int(m.group(1)), int(m.group(2)), day(r.get("last_modified") or r.get("created"))))
+    if not editions:
+        return result(s, "manual_update_required", None, None, "Official catalog contained no recognizable employment-outlook edition; inspect publisher resources before updating.")
+    top = max(editions)
+    label, mod = f"{top[0]}-{top[1]}", day(pkg.get("metadata_modified"))
+    if not ours or not day(s.get("releaseDate")):
+        return result(s, "unknown", label, top[2] or mod, "Our record lacks an edition or release date to compare.")
+    ours_label = f"{ours.group(1)}-{ours.group(2)}"
+    if top[0] > int(ours.group(1)):
+        return result(s, "newer_available", label, top[2] or mod, f"ESDC published the {label} outlooks (resource {top[2] or mod}); we use {ours_label}.", ours_label)
+    if top[0] < int(ours.group(1)):
+        return result(s, "unknown", label, top[2] or mod, "Catalog lists an older edition than the one we hold; freshness cannot be established.", ours_label)
+    return result(s, "current", label, top[2] or mod,
+                  f"{ours_label} is the newest edition listed on open.canada.ca (dataset modified {mod}). Outlooks are annual, usually published Nov-Dec.", ours_label)
+
+
 def check_ircc(s: dict) -> dict:
     pid = re.search(r"dataset ([0-9a-f-]{36})", s["tableId"]).group(1)
     pkg = ckan(pid)
@@ -159,6 +185,8 @@ def check(s: dict) -> dict:
             return result(s, "static", s.get("referencePeriod"), None, note)
     if sid.startswith("jobbank-wages"):
         return check_jobbank(s)
+    if sid.startswith("jobbank-outlooks"):
+        return check_outlooks(s)
     if sid.startswith("ircc-pr-"):
         return check_ircc(s)
     if sid.startswith("cmhc-rms"):

@@ -12,15 +12,19 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 
 from common.contract import write_processed  # noqa: E402
-import wages, lfs, job_search, insights  # noqa: E402
+import wages, lfs, job_search, insights, outlooks  # noqa: E402
 
 
 def main():
     occ, table, meta, mismatches, ref_counts, _ = wages.build()
     wages.write(occ, table)
     print(f"wages: {len(occ)} occupations, {len(table['byNoc'])} with wages, {len(table['geos'])} geographies; ER name mismatches: {mismatches}")
+    outlook_table, outlook_meta, outlook_stats, outlook_mismatches, outlook_nocs = outlooks.build(occ_codes={o["noc"] for o in occ})
+    outlooks.write(outlook_table)
+    print(f"outlooks: {outlook_table['edition']} edition, {outlook_nocs} occupations with a rating, {outlook_stats['rated']} rated cells, "
+          f"{outlook_stats['undetermined']} undetermined (missing) of {outlook_stats['kept']} kept")
     observations, series, period, coverage = lfs.build()
-    sources = wages.sources(meta, ref_counts) + lfs.sources()
+    sources = wages.sources(meta, ref_counts) + lfs.sources() + outlooks.sources(outlook_table, outlook_meta, outlook_stats, outlook_mismatches)
     sources[0]["notes"].append("ER verification against our places: " + (
         "; ".join(f"ER {m['er']}: place list says '{m['placeName']}', Job Bank says '{m['jobBank']}'" for m in mismatches) or "all names match"))
     write_processed("work", "sources", sources)

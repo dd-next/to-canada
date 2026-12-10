@@ -103,5 +103,34 @@
    "Rates are three-month moving averages: each month's value is the average of that month and the two before it, so month-to-month changes are smoothed and overlap."
   ],
   "status": "ok"
+ },
+ {
+  "id": "jobbank-outlooks-2025-2027",
+  "title": "3-Year Employment Outlooks, 2025-2027 edition (NOC 2021)",
+  "publisher": "Employment and Social Development Canada (Job Bank)",
+  "tableId": "dataset b0e112e9-cf53-4e79-8838-23cd98debe5b",
+  "url": "https://open.canada.ca/data/en/dataset/b0e112e9-cf53-4e79-8838-23cd98debe5b",
+  "downloadUrl": "https://open.canada.ca/data/dataset/b0e112e9-cf53-4e79-8838-23cd98debe5b/resource/cb52e1d0-ab62-4357-91cc-d8f5a2114e02/download/20252027_outlook_n21_en_251208.xlsx",
+  "releaseDate": "2025-12-08",
+  "retrievedAt": "2026-12-10T06:18:21+00:00",
+  "lastCheckedAt": "2026-12-10T06:18:21+00:00",
+  "referencePeriod": "2025-2027",
+  "licence": "Open Government Licence - Canada",
+  "attribution": "Contains information licensed under the Open Government Licence - Canada. Source: Employment and Social Development Canada, 3-Year Employment Outlooks.",
+  "transformations": [
+   "Kept the outlook rating (Very good / Good / Moderate / Limited / Very limited) for NOC 2021 unit groups in the economic regions used by our places and in the provinces that publish a province-level row.",
+   "Rating text is mapped one-to-one to a 5-step scale and stored as an index; 'Undetermined' cells are omitted (missing), never scored.",
+   "The narrative 'Employment Trends' text is not republished (about 32 MB of HTML); Job Bank holds it."
+  ],
+  "notes": [
+   "A rating is ESDC's assessment of employment prospects over the 3-year period for that occupation and region, not a forecast of job offers or a guarantee of work.",
+   "Rows read: 43860; kept for our geographies: 24252; rated: 15748; 'Undetermined' (missing): 8504 (35%).",
+   "Ratings kept by level: {'Limited': 3492, 'Moderate': 7714, 'Good': 3182, 'Very good': 576, 'Very limited': 784}.",
+   "Rows carry individual release dates between 2025-11-17 and 2025-12-08; the later date is shown as the edition's release.",
+   "Prince Edward Island and the territories have one economic region equal to the jurisdiction; no separate province key is stored.",
+   "ESDC states that outlooks for the latest period may change as new information becomes available.",
+   "ER name check against our places: all names match"
+  ],
+  "status": "ok"
  }
 ]

@@ -4,13 +4,14 @@ Rebuild everything (from the raw cache in `data/raw/`; `NORTHWARD_REFRESH=1` re-
 
     python3 -I pipeline/work/run.py
 
-Outputs in `data/processed/work/`: `sources`, `metrics`, `observations`, `series`, `insights`, `occupations`, `wages` (compact JSON, ~0.46 MB), `job_search`.
+Outputs in `data/processed/work/`: `sources`, `metrics`, `observations`, `series`, `insights`, `occupations`, `wages` (compact JSON, ~0.46 MB), `outlooks` (~144 KB), `job_search`.
 
 ## Sources
 
 | id | what | period / release |
 |---|---|---|
 | `jobbank-wages-2025` | ESDC Job Bank Wages (open.canada.ca dataset adad580f-76b0-4502-bd05-20c125de9116), 2025 edition CSV, OGL-Canada | wages mostly 2023-2024 (LFS/EI), 2024 (Small Area Estimation), 2021 Census for 356 kept cells; revision date 2025-11-19. A 2026 edition has not been published yet; add its URL in `wages.py` (`WAGE_URL`) when it appears (editions appear each Nov/Dec). |
+| `jobbank-outlooks-2025-2027` | ESDC 3-Year Employment Outlooks (dataset b0e112e9-cf53-4e79-8838-23cd98debe5b), newest English NOC 2021 XLSX (`outlooks.py` discovers it from the CKAN catalog), OGL-Canada | period 2025-2027; rows released 2025-11-17 to 2025-12-08 |
 | `statcan-noc-2021-v1.0` | NOC 2021 V1.0 classification structure and elements (titles, TEER = 2nd digit, broad category, 6 illustrative examples) | n/a |
 | `statcan-14-10-0459-01` | LFS by CMA, **three-month moving average, seasonally adjusted** | monthly to 2026-09, released 2026-10-09 |
 | `statcan-14-10-0292-01` | LFS by territory, 3MMA, SA series, total gender, 15+ | to 2026-09 |
@@ -43,3 +44,8 @@ Outputs in `data/processed/work/`: `sources`, `metrics`, `observations`, `series
 * Wages are for employed workers, nominal hourly dollars, by economic region (not city) and mostly 2023-2024; the low value often looks like a minimum-wage floor.
 * LFS values for small CMAs have large sampling error; 3MMA smoothing overlaps consecutive months. Territory and PEI values are not city values. Nunavut SA equals unadjusted in all months since 2019.
 * Job Bank's terms of use for job seekers prohibit automated query programs; there is no permitted feed of current postings, so the app links out. The monthly postings open-data CSV (dataset ea639e28-c0fc-48bf-b5dd-b8899bd43072) is historical only and was not ingested in this version.
+
+## Employment outlooks
+
+`outlooks.py` reads the XLSX (columns NOC_Code, Outlook, Release Date, Province, Economic Region Code/Name; the HTML narrative column is skipped). Ratings map one-to-one to Very limited..Very good; `Undetermined` is omitted (missing). Kept: the economic regions our places use plus province rows (code = PRUID x 100, e.g. 5900). Edition 2025-2027: 43,860 rows; 24,252 kept for our geographies; 15,748 rated, 8,504 undetermined (35 percent missing); 503 of 516 unit groups have at least one rating. An unknown rating label or changed columns stops the build for manual review. A new edition (e.g. 2026-2028) is picked up automatically by name; `freshness.py` reports it as `newer_available`.
+No stable official per-occupation Job Bank outlook URL (by NOC) could be verified (`/marketreport/outlook-occupation/<noc>/...` returns 404; Job Bank uses internal ids), so the app does not link to individual outlook pages.

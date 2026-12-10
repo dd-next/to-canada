@@ -28,6 +28,7 @@ if (existsSync(index)) {
     }
   }
   for (const i of read('public/data/insights/index.json')) routes.push(`insights/${i.id}`);
+  for (const o of read('public/data/occupations.json')) routes.push(`jobs/occupation/${o.noc}`);
   for (const r of routes) {
     const file = join(dist, `${r}.html`);
     mkdirSync(dirname(file), { recursive: true });
