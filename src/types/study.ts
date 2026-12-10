@@ -100,3 +100,44 @@ export interface OccupationFields {
   coverage: { excludedOccupationAggregates: { code: string; includes: string[] }[] };
   byNoc: Record<string, { college: CredentialFields; bachelors: CredentialFields }>;
 }
+
+export interface PermitRange {
+  low: number | null;
+  high: number | null;
+}
+
+export interface PermitCount extends PermitRange {
+  suppressedCells: number;
+  missingCells: number;
+}
+
+export interface PlacePermitCount extends PermitCount {
+  exclusiveHigh: number | null;
+  inclusiveLow: number | null;
+}
+
+export interface PlacePermitFlow {
+  monthly: PlacePermitCount[];
+  rolling12: (PlacePermitCount | null)[];
+  annual: Record<string, PlacePermitCount>;
+  per1000: PermitRange;
+  change: PermitRange & { baselineYear: string };
+  population: { value: number | null; period: string | null; sourceId: string } | null;
+  wideRange: boolean;
+  includedSchools: number;
+  exclusiveSchools: number;
+  multiCampus: (PermitCount & { dliNumber: string; name: string; cities: string[]; placeIds: string[] })[];
+}
+
+export interface StudyPermits {
+  sourceId: string;
+  sourceUpdated: string;
+  directoryDate: string;
+  months: string[];
+  latestMonth: string;
+  byPlace: Record<string, PlacePermitFlow>;
+  byProvince: Partial<Record<ProvinceCode, { sourceId: string; monthly: PermitCount[] }>>;
+  coverage: { firstMonth: string; lastMonth: string; national: number | null; matched: PermitRange; unmatched: PermitRange; matchedPercent: PermitRange; targetPercent: number };
+  historicalCoverage: { firstMonth: string; lastMonth: string; matchedPercent: PermitRange };
+  annotations: { date: string; label: string; url: string }[];
+}

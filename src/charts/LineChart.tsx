@@ -213,6 +213,13 @@ export function LineChart({ spec, width, ctx, height: hProp }: LineChartProps) {
             {yTitle}
           </text>
         )}
+        {spec.annotations?.filter(event => xs.some(x => String(x) === event.date.slice(0, 7))).map(event => {
+          const at = xPos(event.date.slice(0, 7));
+          return <g key={event.date}><title>{event.date} · {event.label}</title>
+            <line className="ct-event" x1={at} x2={at} y1={top} y2={height - bottom} />
+            <circle className="ct-event-dot" cx={at} cy={top} r={3.5} />
+          </g>;
+        })}
         {ticks.map((t) => (
           <g key={t}>
             <line className={t === 0 && d0 < 0 && d1 > 0 ? 'ct-zero' : 'ct-grid'} x1={plotL} x2={plotR} y1={y(t)} y2={y(t)} />

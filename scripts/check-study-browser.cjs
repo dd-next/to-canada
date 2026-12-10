@@ -11,9 +11,11 @@ const routes = [
   ['overview', '/study', 'Study in Canada'],
   ['schools', '/study/schools', 'Designated learning institutions'],
   ['fields', '/study/fields', 'Fields of study for a PGWP'],
+  ['students', '/study/students', 'International students by place'],
   ['registered-nurses', '/jobs/occupation/31301', 'Registered nurses and registered psychiatric nurses'],
   ['immigration-study', '/immigration/study', 'Study & PGWP'],
   ['map-schools', '/?metric=study_dli_pgwp_count'],
+  ['map-permits', '/?metric=study_permits_per_1000'],
   ['toronto-study', '/place/toronto#study'],
   ['gatineau', '/place/gatineau'],
   ['whitehorse', '/place/whitehorse'],
@@ -44,7 +46,12 @@ async function main() {
         if (route.startsWith('/?metric=')) {
           const current = width === 390 ? page.locator('.xp__filters-current') : page.locator('.map-title__h');
           await current.waitFor();
-          assert.match(await current.innerText(), /PGWP/i);
+          assert.match(await current.innerText(), name === 'map-schools' ? /PGWP/i : /permit/i);
+          if (name === 'map-permits') {
+            const partial = page.locator('.map-marker__dot[data-partial="true"]');
+            assert.ok(await partial.count() > 0, 'Wide ranges missing from map');
+            assert.ok(await partial.evaluateAll(nodes => nodes.some(n => n.style.fill && n.style.strokeDasharray)));
+          }
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `${route} overflow at ${width}`);
         if (route.startsWith('/place/')) await page.locator('#study').waitFor({ state: 'attached' });
@@ -94,7 +101,8 @@ async function main() {
     await page.getByText('No schools match these filters').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('province'), 'NU');
     await go('/place/toronto#study');
-    const group = page.locator('#study details summary').first();
+    const group = page.locator('#study .study-group').filter({ hasNot: page.locator('.study-campus-flows') })
+      .locator('summary').filter({ hasNotText: 'Schools with campuses in several areas' }).first();
     await group.press('Enter');
     await page.locator('#study details[open] article').first().waitFor();
     await page.getByRole('link', { name: 'Browse the school directory for Toronto' }).click();
@@ -153,6 +161,35 @@ async function main() {
       release();
       await slowDirectory.getByRole('heading', { name: '1,096 distinct codes · 1,107 rows' }).waitFor();
     } finally { release(); await slowDirectory.close(); }
+
+    const flows = JSON.parse(fs.readFileSync('public/data/study/permits.json', 'utf8'));
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
+      await go('/study/students?place=toronto');
+      await page.getByLabel('Time series').selectOption('monthly');
+      await page.getByRole('heading', { name: 'Monthly study permit flows' }).waitFor();
+      assert.equal(await page.locator('.ct-event').count(), flows.annotations.length);
+      assert.ok(await page.locator('.chart__event-links a').evaluateAll(links => links.every(a => a.href.startsWith('https://www.canada.ca/'))));
+      await page.locator('.study-permits .chart').getByRole('button', { name: 'View data', exact: true }).press('Enter');
+      await page.locator('.study-permits .chart__table .chart__notes').filter({ hasText: flows.directoryDate }).waitFor();
+      const downloading = page.waitForEvent('download');
+      await page.getByRole('button', { name: 'Download chart data (CSV)' }).click();
+      const download = await downloading;
+      assert.equal(download.suggestedFilename(), 'toronto-study-permits-monthly.csv');
+      const csv = fs.readFileSync(await download.path(), 'utf8');
+      assert.ok(csv.includes(flows.directoryDate) && csv.includes('2016-01') && csv.includes(flows.latestMonth));
+      assert.ok(csv.includes('suppressed_cells') && csv.includes('www.ircc.canada.ca') && csv.includes(flows.annotations[0].url));
+      for (const [id, series] of Object.entries(flows.byPlace)) {
+        if (series.wideRange) assert.equal(await page.locator('.study-rank-table a[href$="/' + id + '#study"]').count(), 0);
+      }
+      await page.getByLabel('Time series').selectOption('province');
+      await page.getByRole('heading', { name: 'Provincial monthly permit holders' }).waitFor();
+      await page.getByLabel('Choose a place').selectOption('iqaluit');
+      await page.getByText('Population estimate unavailable for this geography', { exact: true }).waitFor();
+      await go('/insights/international-students');
+      assert.equal(await page.locator('main h1').first().innerText(),
+        JSON.parse(fs.readFileSync('public/data/insights/international-students.json', 'utf8')).title);
+    }
     assert.deepEqual(errors, []);
     console.log('School filters and campus links, field searches and date windows, Census source values, keyboard NOC selection and occupation deep links passed. Clean Chromium console.');
   } finally { await browser.close(); }

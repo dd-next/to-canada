@@ -67,7 +67,8 @@ export type Flag =
   | 'station_proxy'       // climate station used as proxy for the place
   | 'cma_wide'            // value covers the whole CMA (e.g. both parts of Ottawa–Gatineau)
   | 'annual_wage'         // Job Bank wage published as annual rather than hourly
-  | 'small_sample';
+  | 'small_sample'
+  | 'partial_coverage'; // lower bound with a wide or open school-location range
 
 export interface Place {
   /** Stable URL slug, e.g. 'toronto'. Never changes once published. */
@@ -165,6 +166,8 @@ export interface Observation {
   referenceHouseholdSize?: number;
   /** Source methodology used to determine comparability. */
   methodology?: string;
+  /** Published interval for this derived observation. A null endpoint is open. */
+  bounds?: { low: number | null; high: number | null };
 }
 
 /** A time series for charts and history. */
@@ -321,7 +324,7 @@ export interface SourceRecord {
 // ---------------------------------------------------------------- Insights
 
 export type InsightTopic =
-  | 'housing' | 'work' | 'budget' | 'immigrant_income' | 'settlement' | 'language_life' | 'climate';
+  | 'study' | 'housing' | 'work' | 'budget' | 'immigrant_income' | 'settlement' | 'language_life' | 'climate';
 
 export interface Finding {
   id: string;
@@ -381,6 +384,10 @@ export interface ChartSpec {
   series: ChartSeries[];
   /** Optional reference line(s), e.g. national average. */
   refs?: { label: string; value: number; axis?: 'x' | 'y' }[];
+  /** Dated events on monthly time series, with a direct source for each event. */
+  annotations?: { date: string; label: string; url: string }[];
+  /** Measurement context copied into the data view. */
+  dataNote?: string;
   notes?: string;
   sourceIds: string[];
 }

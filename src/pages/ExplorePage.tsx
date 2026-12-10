@@ -33,6 +33,7 @@ import {
   CATEGORY_LABELS,
   HOURS_PER_WEEK,
   keyObservations,
+  mapValue,
   monthIndex,
   MONTHS_LONG,
   OUTLOOK_LAYER_KEY,
@@ -131,7 +132,7 @@ export default function ExplorePage() {
     return resolved.metric;
   }, [wageActive, shareActive, outlookActive, wageLayer, shareLayer, outlookLayer, occLike, rentMetric, resolved.metric]);
   const scale = useMemo(
-    () => (layer ? (outlookActive ? ordinalScale(OUTLOOK_COLORS) : buildClassScale(layer.metric, [...layer.data.values()].map((d) => d.value))) : null),
+    () => (layer ? (outlookActive ? ordinalScale(OUTLOOK_COLORS) : buildClassScale(layer.metric, [...layer.data.values()].map(mapValue))) : null),
     [layer, outlookActive],
   );
 
@@ -257,7 +258,8 @@ export default function ExplorePage() {
     () =>
       core.places.map((p) => {
         const d = layer?.data.get(p.id);
-        const fill = pending ? PENDING_FILL : d && d.value !== null && scale ? scale.color(d.value) : null;
+        const value = mapValue(d);
+        const fill = pending ? PENDING_FILL : value !== null && scale ? scale.color(value) : null;
         let valueText = 'no comparable data';
         if (pending) valueText = 'loading';
         else if (d && d.shown !== null && metric)
@@ -270,6 +272,7 @@ export default function ExplorePage() {
           lat: p.lat,
           r: radius(p),
           fill,
+          partial: d?.flags.includes('partial_coverage'),
           priority: p.population?.value ?? 0,
           ariaLabel: `${p.name}, ${p.statLabel}. ${metric?.shortLabel ?? ''}: ${valueText}`,
         };
@@ -285,8 +288,8 @@ export default function ExplorePage() {
   );
   const cmaFill = useCallback(
     (id: string) => {
-      const d = layer?.data.get(id);
-      return d && d.value !== null && scale ? scale.color(d.value) : null;
+      const value = mapValue(layer?.data.get(id));
+      return value !== null && scale ? scale.color(value) : null;
     },
     [layer, scale],
   );

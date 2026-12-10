@@ -1,0 +1,391 @@
+{
+  "reviewedOn": "2026-12-10",
+  "institutionNames": [
+    {
+      "province": "ON",
+      "workbookName": "Seneca College of Applied Arts and Technology",
+      "directoryName": "Seneca College",
+      "dliNumber": "O19395536013",
+      "reason": "Seneca’s governance page identifies the college by the full name used in the workbook. The Ontario DLI is listed as Seneca College.",
+      "evidenceUrl": "https://www.senecapolytechnic.ca/about/governance.html",
+      "sourceId": "study-seneca-governance"
+    },
+    {
+      "province": "ON",
+      "workbookName": "The Sheridan College Institute of Technology and Advanced Learning",
+      "directoryName": "Sheridan College",
+      "dliNumber": "O19385946782",
+      "reason": "Sheridan’s legal notice explicitly identifies the institution and the Sheridan brand. Its separately listed partner at Canadian College of Technology and Trades has a different DLI number.",
+      "evidenceUrl": "https://www.sheridancollege.ca/privacy-legal",
+      "sourceId": "study-sheridan-legal"
+    },
+    {
+      "province": "ON",
+      "workbookName": "Mohawk College of Applied Arts and Technology",
+      "directoryName": "Mohawk College",
+      "dliNumber": "O19376045902",
+      "reason": "By-law No. 1 identifies the college by its full legal name. IRCC publishes its triOS partnership in a separate workbook row and under a separate DLI number.",
+      "evidenceUrl": "https://www.mohawkcollege.ca/sites/default/files/Board%20of%20Governors/Policies%20and%20Bylaws/Bylaw-No-1.pdf",
+      "sourceId": "study-mohawk-bylaw"
+    },
+    {
+      "province": "ON",
+      "workbookName": "Durham College of Applied Arts and Technology",
+      "directoryName": "Durham College",
+      "dliNumber": "O19361081012",
+      "reason": "The financial statements in Durham College’s 2025–26 annual report use the full workbook name. IRCC lists Durham College campuses in Oshawa, Pickering and Whitby.",
+      "evidenceUrl": "https://durhamcollege.ca/wp-content/uploads/annual-report-2026-final.pdf",
+      "sourceId": "study-durham-annual-report"
+    },
+    {
+      "province": "MB",
+      "workbookName": "The University of Winnipeg",
+      "directoryName": "University of Winnipeg",
+      "dliNumber": "O19147986012",
+      "reason": "The two published names differ only by the leading article. University of Winnipeg occurs under one Manitoba DLI number.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "province": "ON",
+      "workbookName": "Canadore College of Applied Arts and Technology College Drive Campus North Bay ON",
+      "directoryName": "Canadore College",
+      "dliNumber": "O19395535239",
+      "reason": "The workbook explicitly names College Drive Campus in North Bay. The Canadore College DLI lists this campus and city together. The named Stanford partnership has a separate DLI and workbook row.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "province": "QC",
+      "workbookName": "Collège LaSalleCollège LaSalle",
+      "directoryName": "Collège LaSalle",
+      "dliNumber": "O19358462986",
+      "reason": "The workbook string consists of the exact directory name repeated twice without a space. IRCC lists a single DLI for Collège LaSalle in Quebec. The separately worded LaSalle Ouest row remains separate.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "province": "QC",
+      "workbookName": "Collège Ellis campus de Trois-Rivières",
+      "directoryName": "Collège Ellis",
+      "dliNumber": "O19358462934",
+      "reason": "The workbook gives the institution and the exact city of its Trois-Rivières campus in the directory. Volumes are grouped conservatively across the DLI footprint.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "province": "ON",
+      "workbookName": "Northeastern University - ON",
+      "directoryName": "Northeastern University",
+      "dliNumber": "O141550844262",
+      "reason": "The workbook appends the Ontario provincial code to the exact directory name. The British Columbia DLI has a different number.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "province": "ON",
+      "workbookName": "Loyalist College of Applied Arts and Technology",
+      "directoryName": "Loyalist College",
+      "dliNumber": "O19359011572",
+      "reason": "The college’s privacy and legal page gives its full name, using an ampersand. Its Toronto Business College partnership has a separate DLI number and workbook row.",
+      "evidenceUrl": "https://loyalistcollege.com/about/privacy-legal-and-edi-data/",
+      "sourceId": "study-loyalist-privacy"
+    },
+    {
+      "province": "QC",
+      "workbookName": "Collège Supérieur de Montréal - CSM inc",
+      "directoryName": "Collège Supérieur de Montréal (C.S.M.) Inc.",
+      "dliNumber": "O246881964554",
+      "reason": "The workbook and directory give the same complete name, acronym and corporate suffix. The directory punctuates the acronym as C.S.M.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "province": "NS",
+      "workbookName": "NSCAD University",
+      "directoryName": "NSCAD University (Nova Scotia College of Art and Design)",
+      "dliNumber": "O19021269652",
+      "reason": "The directory publishes the full workbook name followed by the expansion of NSCAD in parentheses.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    }
+  ],
+  "campusFootprints": [
+    {
+      "dliNumber": "O19091820452",
+      "province": "NS",
+      "sourceCity": "Halifax",
+      "campus": "Akerley Campus,\nAnnapolis Valley Campus,\nAviation Institute,\nBurridge Campus,\nCentre of Geographic Sciences (COGS),\nCumberland Campus,\neCampus,\nInstitute of Technology Campus,\nIvany Campus,\nKingstec Campus,\nLunenburg Campus,\nSydney Waterfront Campus,\nNautical Institute,\nPictou Campus,\nSchool of Fisheries,\nShelburne Campus,\nStrait Area Campus, and\nTruro Campus",
+      "additionalCities": [
+        "Dartmouth",
+        "Amherst",
+        "Middleton",
+        "Yarmouth",
+        "Lawrencetown",
+        "Springhill",
+        "Digby",
+        "Kentville",
+        "Bridgewater",
+        "Stellarton",
+        "Shelburne",
+        "Port Hawkesbury",
+        "Sydney",
+        "Truro"
+      ],
+      "reason": "IRCC groups the province-wide campus list and online eCampus under Halifax. NSCC’s campus directory identifies the locations, including the Institute of Technology in Halifax and campuses in Sydney and Truro. The online campus has no physical city.",
+      "evidenceUrl": "https://www.nscc.ca/campuses/index.asp",
+      "sourceId": "study-nscc-campuses",
+      "irccCities": [
+        "Sydney",
+        "Shelburne",
+        "Truro"
+      ]
+    },
+    {
+      "dliNumber": "O19361039982",
+      "province": "ON",
+      "sourceCity": "London",
+      "campus": "London Main Campus,\nLondon Downtown Campus,\nLondon South Campus,\nHuron/Bruce Regional Sites – Clinton Centre,\nSimcoe/Norfolk Campus,\nSt. Thomas/Elgin Campus,\nWoodstock/Oxford County",
+      "additionalCities": [
+        "Clinton",
+        "Simcoe",
+        "St. Thomas",
+        "Woodstock"
+      ],
+      "reason": "The Campus cell explicitly names regional sites and campuses beyond the London City label, including Simcoe, St. Thomas and Woodstock.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O133421346312",
+      "province": "AB",
+      "sourceCity": "Edmonton",
+      "campus": "Calgary, Edmonton, Edmonton – South, Fort McMurray, Grande Prairie, Lloydminster, Red Deer",
+      "additionalCities": [
+        "Calgary",
+        "Fort McMurray",
+        "Grande Prairie",
+        "Lloydminster",
+        "Red Deer"
+      ],
+      "reason": "The Campus cell lists these cities together with Edmonton.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O19516877052",
+      "province": "ON",
+      "sourceCity": "London",
+      "campus": "Brantford, Kitchener, London, Windsor",
+      "additionalCities": [
+        "Brantford",
+        "Kitchener",
+        "Windsor"
+      ],
+      "reason": "These three cities and London appear in this DLI number’s Campus cell. Other Anderson DLIs have separate footprints.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O242536283107",
+      "province": "AB",
+      "sourceCity": "Medicine Hat",
+      "campus": "Cypress College – Brooks Campus; Cypress College – Taber Campus",
+      "additionalCities": [
+        "Brooks",
+        "Taber"
+      ],
+      "reason": "Both separate campus cities are named explicitly in the Campus cell.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O214383061827",
+      "province": "SK",
+      "sourceCity": "Swift Current",
+      "campus": "Swift Current Campus, Kindersley Campus, Warman Campus, Biggar Campus, Maple Creek Campus",
+      "additionalCities": [
+        "Kindersley",
+        "Warman",
+        "Biggar",
+        "Maple Creek"
+      ],
+      "reason": "All four places are identified by name as campuses in the Swift Current row.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O263593006222",
+      "province": "AB",
+      "sourceCity": "Calgary",
+      "campus": "Calgary, Cold Lake, Red Deer",
+      "additionalCities": [
+        "Cold Lake",
+        "Red Deer"
+      ],
+      "reason": "Both cities appear alongside Calgary in the Campus column.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O19375414252",
+      "province": "ON",
+      "sourceCity": "Scarborough",
+      "campus": "Scarborough, Toronto, Mississauga, Peterborough, Burlington",
+      "additionalCities": [
+        "Toronto",
+        "Mississauga",
+        "Peterborough",
+        "Burlington"
+      ],
+      "reason": "The Scarborough row names these additional campus cities.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O137691023352",
+      "province": "NS",
+      "sourceCity": "Sydney",
+      "campus": "Halifax, Sydney",
+      "additionalCities": [
+        "Halifax"
+      ],
+      "reason": "IRCC’s Campus column lists Halifax and Sydney under the single City label Sydney.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O268556002972",
+      "province": "ON",
+      "sourceCity": "Windsor",
+      "campus": "Windsor, Etobicoke",
+      "additionalCities": [
+        "Etobicoke"
+      ],
+      "reason": "IRCC lists Windsor and Etobicoke together in the Campus column.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O176143347092",
+      "province": "QC",
+      "sourceCity": "Québec",
+      "campus": "Cowansville",
+      "additionalCities": [
+        "Cowansville"
+      ],
+      "reason": "The City and Campus columns give different localities. The conservative range retains both published localities as possible sites.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O265645296910",
+      "province": "QC",
+      "sourceCity": "Québec",
+      "campus": "Montréal",
+      "additionalCities": [
+        "Montréal"
+      ],
+      "reason": "IRCC gives Québec as the City and Montréal as the Campus. Both localities are retained as possible sites.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
+    {
+      "dliNumber": "O19361101002",
+      "province": "ON",
+      "sourceCity": "Toronto",
+      "campus": "St. Catharines",
+      "additionalCities": [
+        "St. Catharines"
+      ],
+      "reason": "IRCC gives Toronto as the City and St. Catharines as the Campus. Both localities are retained as possible sites.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    }
+  ],
+  "reviewedUnmatched": [
+    {
+      "province": "ON",
+      "workbookName": "The Algonquin College of Applied Learning and Technology",
+      "reason": "The workbook says Applied Learning. The DLI campus records say Applied Arts. A separately named CDI partnership also appears in both IRCC sources. The available evidence does not verify the divergent workbook name for a single DLI."
+    },
+    {
+      "province": "ON",
+      "workbookName": "Yorkville University - Toronto Film School",
+      "reason": "The workbook joins two names. The directory has a separate Ontario Toronto Film School DLI. The workbook gives no number to resolve that combined identity."
+    },
+    {
+      "province": "BC",
+      "workbookName": "VanWest College",
+      "reason": "IRCC lists Kelowna and Vancouver under different DLI numbers. The workbook name supplies neither city."
+    }
+  ],
+  "sources": [
+    {
+      "id": "study-seneca-governance",
+      "title": "Governance",
+      "publisher": "Seneca Polytechnic",
+      "url": "https://www.senecapolytechnic.ca/about/governance.html",
+      "reviewedRetrievedAt": "2026-12-10T21:00:48+00:00",
+      "quotes": [
+        "Seneca College of Applied Arts and Technology is overseen by a Board of Governors"
+      ],
+      "transformation": "Seneca’s governance page identifies the college by the full name used in the workbook. The Ontario DLI is listed as Seneca College."
+    },
+    {
+      "id": "study-sheridan-legal",
+      "title": "Privacy and Legal Statement",
+      "publisher": "Sheridan College",
+      "url": "https://www.sheridancollege.ca/privacy-legal",
+      "reviewedRetrievedAt": "2026-12-10T20:51:30+00:00",
+      "quotes": [
+        "The Sheridan College Institute of Technology and Advanced Learning name, and “Sheridan”"
+      ],
+      "transformation": "Sheridan’s legal notice explicitly identifies the institution and the Sheridan brand. Its separately listed partner at Canadian College of Technology and Trades has a different DLI number."
+    },
+    {
+      "id": "study-mohawk-bylaw",
+      "title": "By-law No. 1 (General Matters)",
+      "publisher": "Mohawk College",
+      "url": "https://www.mohawkcollege.ca/sites/default/files/Board%20of%20Governors/Policies%20and%20Bylaws/Bylaw-No-1.pdf",
+      "reviewedRetrievedAt": "2026-12-10T21:12:32+00:00",
+      "reviewedSha256": "154b96d0321992dfb948998355c681765ee3927ccb6689738337867be741908b",
+      "transformation": "By-law No. 1 identifies the college by its full legal name. IRCC publishes its triOS partnership in a separate workbook row and under a separate DLI number."
+    },
+    {
+      "id": "study-durham-annual-report",
+      "title": "2025–2026 Annual Report and financial statements",
+      "publisher": "Durham College",
+      "url": "https://durhamcollege.ca/wp-content/uploads/annual-report-2026-final.pdf",
+      "reviewedRetrievedAt": "2026-12-10T21:12:35+00:00",
+      "reviewedSha256": "bed80af611edc9daa29b42a0707fcf844620cd88558e5f97db7094e04e6779fb",
+      "transformation": "The financial statements in Durham College’s 2025–26 annual report use the full workbook name. IRCC lists Durham College campuses in Oshawa, Pickering and Whitby."
+    },
+    {
+      "id": "study-loyalist-privacy",
+      "title": "Privacy, legal and EDI data",
+      "publisher": "Loyalist College",
+      "url": "https://loyalistcollege.com/about/privacy-legal-and-edi-data/",
+      "reviewedRetrievedAt": "2026-12-10T21:11:17+00:00",
+      "quotes": [
+        "Loyalist College of Applied Arts & Technology"
+      ],
+      "transformation": "The college’s privacy and legal page gives its full name, using an ampersand. Its Toronto Business College partnership has a separate DLI number and workbook row."
+    },
+    {
+      "id": "study-nscc-campuses",
+      "title": "Our campuses and locations across Nova Scotia",
+      "publisher": "Nova Scotia Community College",
+      "url": "https://www.nscc.ca/campuses/index.asp",
+      "reviewedRetrievedAt": "2026-12-10T21:10:28+00:00",
+      "quotes": [
+        "Akerley Campus Dartmouth, NS",
+        "Institute of Technology Campus Halifax, NS",
+        "Sydney Waterfront Campus Sydney, NS",
+        "Truro Campus Truro, NS",
+        "eCampus Online"
+      ],
+      "transformation": "IRCC groups the province-wide campus list and online eCampus under Halifax. NSCC’s campus directory identifies the locations, including the Institute of Technology in Halifax and campuses in Sydney and Truro. The online campus has no physical city."
+    }
+  ]
+}

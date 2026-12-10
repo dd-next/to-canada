@@ -45,6 +45,7 @@ export function focusVisible(el: Element): boolean {
 export function qualifierTag(d: LayerDatum | undefined): string | null {
   if (!d?.obs) return null;
   const f = d.flags;
+  if (f.includes('partial_coverage')) return 'Partial';
   if (f.includes('provincial_value')) return 'Province';
   if (f.includes('national_value')) return 'Canada';
   if (f.includes('cma_wide')) return 'CMA-wide';

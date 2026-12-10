@@ -251,8 +251,10 @@ def check(s: dict) -> dict:
     if sid.startswith("ircc-study-policy-"):
         return result(s, "manual_update_required", None, s.get("releaseDate"),
                       f"Review due {s.get('reviewDue')}. Verify each claim against the current IRCC page.")
-    if sid == "ircc-dli-institution-types":
-        return check_study_workbook(s, "institution")
+    study_workbooks = {"ircc-dli-institution-types": "institution", "ircc-study-permits-dli": "administrative",
+                       "ircc-study-permits-province": "province"}
+    if sid in study_workbooks:
+        return check_study_workbook(s, study_workbooks[sid])
     if sid.startswith("reg-"):
         return check_regulation(s)
     for pre, note in STATIC_NOTES.items():

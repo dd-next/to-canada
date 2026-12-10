@@ -20,6 +20,7 @@ export interface MapMarker {
   r: number;
   /** Fill colour; null = no comparable data (hollow, dashed). */
   fill: string | null;
+  partial?: boolean;
   /** Label priority (e.g. population). */
   priority: number;
   /** Full accessible name, e.g. "Halifax, Halifax CMA: $1,950/mo, Q3 2025". */
@@ -568,7 +569,8 @@ export function CanadaMap({
               >
                 <circle className="map-marker__hit" r={Math.max(m.r + 3, 11)} />
                 <circle className="map-marker__halo" r={m.r + 1.75} />
-                <circle className="map-marker__dot" r={m.r} style={m.fill ? { fill: m.fill } : undefined} />
+                <circle className="map-marker__dot" r={m.r} data-partial={m.partial || undefined}
+                  style={m.fill ? { fill: m.fill, strokeDasharray: m.partial ? '3 2' : undefined } : undefined} />
                 <circle className="map-marker__ring" r={m.r + 4} />
               </g>
             );

@@ -6,6 +6,7 @@ import { formatDate } from '../../lib/format';
 import type { Place } from '../../types/contract';
 import type { Campus, SchoolDirectory, StudySchool } from '../../types/study';
 import SchoolListing from './SchoolListing';
+import PlacePermits from './PlacePermits';
 import '../../styles/study.css';
 
 function SchoolGroup({ label, entries }: { label: string; entries: { school: StudySchool; campuses: Campus[] }[] }) {
@@ -29,6 +30,8 @@ export default function PlaceStudy({ place }: { place: Place }) {
     groups.set(type, entries);
   }
   return <>
+    <PlacePermits place={place} />
+    <h3 className="h3">Designated learning institutions</h3>
     <p className="study-note">IRCC lists a campus city in {place.statLabel} for these schools. {feed.data && <>List updated {formatDate(feed.data.sourceUpdated)}. </>}IRCC can group several campuses under one city. Expand an institution type to check the listings and official links.</p>
     {feed.loading && <p role="status">Loading schools…</p>}
     {feed.error && <EmptyState title="School directory could not be loaded">Reload the page to try again.</EmptyState>}

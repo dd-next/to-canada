@@ -74,6 +74,10 @@ RANGES = {"CAD_month": (300, 6000), "CAD_hour": (10, 200), "percent": (-100, 100
 for o in obs:
     m = metrics[o["metricId"]]
     lo_hi = RANGES.get(m["unit"])
+    if m["id"] == "study_permits_change":
+        lo_hi = (-100, float("inf"))  # percent change can exceed 100% when the baseline is small
+    if m["id"] == "study_permits_per_1000":
+        lo_hi = (0, float("inf"))  # school-based flow relative to residents, including renewals
     v = o["value"]
     if v is not None and lo_hi and not (lo_hi[0] <= v <= lo_hi[1]):
         fails.append(f"out-of-range {o['metricId']} {o['placeId']} = {v} {m['unit']}")
@@ -83,9 +87,8 @@ oks.append("unit ranges checked")
 nulls_without_flag = [o for o in obs if o["value"] is None and not o.get("flags")]
 check(not nulls_without_flag, f"every null has a flag ({len(nulls_without_flag)} without)")
 zero_ok_units = {"days", "pp", "percent", "cm", "mm", "degC"}
-# Study directory counts reconcile to distinct campus listings, including a genuine
-# zero only when no unresolved campus could add a school (checked in validate_study).
-counted_metrics = {"study_dli_count", "study_dli_pgwp_count"}
+# The Study checks reconcile directory counts and observed or bounded permit flows to their source slices.
+counted_metrics = {"study_dli_count", "study_dli_pgwp_count", "study_permits_12m", "study_permits_per_1000"}
 zeros = [o for o in obs if o["value"] == 0 and metrics[o["metricId"]]["unit"] not in zero_ok_units
          and o["metricId"] not in counted_metrics]
 check(not zeros, f"no zero-filled money/count values ({[(o['placeId'], o['metricId']) for o in zeros][:5]})")

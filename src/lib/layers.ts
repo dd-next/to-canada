@@ -234,6 +234,12 @@ export interface LayerData {
   calculation?: string;
 }
 
+/** A partial school-location flow has a measured lower bound, displayed with a dashed outline. */
+export function mapValue(datum?: LayerDatum): number | null {
+  if (datum?.flags.includes('partial_coverage')) return datum.shown;
+  return datum?.value ?? null;
+}
+
 /** Default "best-first" order: lowest first when higher is worse, otherwise highest first. */
 export const defaultAscending = (m: Pick<MetricDef, 'higherIs'>) => m.higherIs === 'worse';
 
@@ -292,15 +298,19 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
       obs: o,
       value: hasValue && !reason ? o!.value : null,
       shown: hasValue ? o!.value : null,
+      range: o?.bounds ? [o.bounds.low, o.bounds.high] : undefined,
       shownUnit: metric.unit,
       status: hasValue ? reason ? 'not_comparable' : 'ok' : 'missing',
       period: o?.period ?? null,
-      qualifier: geoQualifier(o),
+      qualifier: flags.includes('partial_coverage') ? ['Partial school-location coverage', geoQualifier(o)].filter(Boolean).join(' · ') : geoQualifier(o),
       reason: hasValue ? reason : o ? missingReason(flags, o.note) : 'No observation for this place in the current snapshot',
       flags,
     });
   }
-  return finalize(metric, data);
+  const caveat = metric.id === 'study_permits_per_1000'
+    ? 'Colour shows the lower bound at matched schools. A dashed coloured marker indicates a partial school-location range. Partial places appear outside the ranking.'
+    : undefined;
+  return finalize(metric, data, caveat);
 }
 
 // ------------------------------------------------------------------ profession wages
