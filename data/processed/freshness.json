@@ -183,8 +183,8 @@
   "latestRelease": "2026-11-23",
   "status": "current",
   "note": "IRCC directory and table read. Page modified 2026-11-23.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T20:23:00+00:00"
+  "checkedAt": "2026-12-10T20:58:02+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T20:58:02+00:00"
  },
  {
   "sourceId": "ircc-dli-institution-types",
@@ -194,8 +194,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T20:23:00+00:00"
+  "checkedAt": "2026-12-10T20:58:02+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T20:58:02+00:00"
  },
  {
   "sourceId": "ircc-doctors",
@@ -262,6 +262,17 @@
   "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
   "checkedAt": "2026-12-08T00:07:00+00:00",
   "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ircc-pgwp-fields",
+  "title": "Post-graduation work permit — Field of study requirement",
+  "ourPeriod": "2026-03-09",
+  "latestPeriod": "2026-03-09",
+  "latestRelease": "2026-03-09",
+  "status": "current",
+  "note": "Read 1107 rows in the IRCC table dated 2026-03-09; its policy wording has a separate manual review.",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T20:58:02+00:00"
  },
  {
   "sourceId": "ircc-pnp",
@@ -370,7 +381,7 @@
   "latestRelease": "2026-09-02",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -381,7 +392,7 @@
   "latestRelease": "2026-11-23",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -392,7 +403,7 @@
   "latestRelease": "2026-06-24",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -403,7 +414,7 @@
   "latestRelease": "2026-12-01",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -414,7 +425,7 @@
   "latestRelease": "2026-03-09",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -425,7 +436,7 @@
   "latestRelease": "2026-08-28",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -436,7 +447,7 @@
   "latestRelease": "2026-04-15",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -458,7 +469,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -700,7 +711,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -711,7 +722,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -781,6 +792,17 @@
   "lastSuccessfulCheckAt": null
  },
  {
+  "sourceId": "statcan-98-10-0447-01",
+  "title": "Occupation unit group by highest level of education, major field of study, age and gender: Canada, provinces and territories",
+  "ourPeriod": "2021 Census",
+  "latestPeriod": "2021 Census",
+  "latestRelease": null,
+  "status": "static",
+  "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
   "sourceId": "statcan-98-10-0457-01",
   "title": "Main mode of commuting by commuting duration, time leaving for work, age and gender: Canada, provinces and territories, census metropolitan areas and census agglomerations with parts",
   "ourPeriod": "2021 Census (May 2021)",
@@ -800,6 +822,28 @@
   "status": "static",
   "note": "2021 Census boundary files: fixed vintage until the 2026 Census geography.",
   "checkedAt": "2026-12-08T00:07:00+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "statcan-cip-2021",
+  "title": "Classification of Instructional Programs (CIP) Canada 2021 Version 1.0",
+  "ourPeriod": "CIP Canada 2021 Version 1.0",
+  "latestPeriod": "CIP Canada 2021 Version 1.0",
+  "latestRelease": null,
+  "status": "static",
+  "note": "Classification of Instructional Programs, Canada 2021 version 1.0: fixed classification vintage.",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "statcan-cip-2021-alternative",
+  "title": "Classification of Instructional Programs (CIP) Canada 2021 Version 1.0 — Alternative primary groupings",
+  "ourPeriod": "CIP Canada 2021 Version 1.0",
+  "latestPeriod": "CIP Canada 2021 Version 1.0",
+  "latestRelease": null,
+  "status": "static",
+  "note": "Classification of Instructional Programs, Canada 2021 version 1.0: fixed classification vintage.",
+  "checkedAt": "2026-12-10T20:58:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {

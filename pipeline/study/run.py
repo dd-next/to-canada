@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -10,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.contract import PROCESSED, load_places, obs, validate, write_processed
 from common.statcan import table_zip
 from geo.places import T_CSD_ALL, T_CSD_HIER
-from study import dli, matching, policy
+from study import dli, fields, matching, occupation_fields, policy
 
 DLI_ID = "ircc-dli"
 TOTAL = "study_dli_count"
@@ -86,7 +87,24 @@ def sources(updated, retrieved, url, type_source, alias_source):
     return result
 
 
-def build():
+def census_snapshot(rebuild):
+    destination = PROCESSED / "study"
+    path, source_path = destination / "occupation-fields.json", destination / "sources.json"
+    if not rebuild and path.is_file() and source_path.is_file():
+        census = json.loads(path.read_text(encoding="utf-8"))
+        required = {"statcan-98-10-0447-01", "statcan-cip-2021-alternative"}
+        records = [s for s in json.loads(source_path.read_text(encoding="utf-8")) if s["id"] in required]
+        if {s["id"] for s in records} == required and census.get("period") == "2021":
+            occupation_fields.validate_noc_inventory(census, json.loads((PROCESSED / "work/occupations.json").read_text()))
+            return census, records
+    if not rebuild and os.environ.get("NORTHWARD_REFRESH") == "1":
+        raise ValueError("The static Census slice needs rebuilding with npm run study:refresh:census before weekly refresh.")
+    census, records = occupation_fields.build()
+    occupation_fields.validate_noc_inventory(census, json.loads((PROCESSED / "work/occupations.json").read_text()))
+    return census, records
+
+
+def build(rebuild_census=False):
     updated, retrieved, rows, data_url = dli.read_directory()
     workbook, type_source = dli.read_types()
     places = load_places()
@@ -105,15 +123,17 @@ def build():
                "placeIdsWithCampuses": sorted({loc.place_id for loc in locations.values() if loc.place_id}),
                "schoolsWithInstitutionType": sum(s["institutionType"] is not None for s in schools)}
     records, policy_sources = policy.build()
-    return {"schools": {**meta, "schools": schools},
-            "match-report": {**meta, "institutionTypeSourceId": dli.TYPE_ID, "summary": summary, **report},
+    directory, field_sources, field_report = fields.build()
+    occupations, census_sources = census_snapshot(rebuild_census)
+    return {"pgwp-fields": directory, "occupation-fields": occupations, "schools": {**meta, "schools": schools},
+            "match-report": {**meta, "institutionTypeSourceId": dli.TYPE_ID, "summary": summary, "fields": field_report, **report},
             "policies": records, "metrics": metrics(), "observations": observations_by_place,
             "sources": [*sources(updated, retrieved, data_url, type_source, aliases["geographySourceRecord"]),
-                        *policy_sources]}
+                        *policy_sources, *field_sources, *census_sources]}
 
 
 def main():
-    outputs = build()
+    outputs = build(rebuild_census="--rebuild-census" in sys.argv)
     # Complete all source reads, joins and contract checks before replacing any previous snapshot.
     for name, value in outputs.items():
         problems = validate(name, value)

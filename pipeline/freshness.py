@@ -35,6 +35,7 @@ CMHC_BASE = ("https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-mar
 CMHC_PROBE_SLUG = "toronto"
 STATIC_NOTES = {
     "statcan-98-10-": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
+    "statcan-cip-2021": "Classification of Instructional Programs, Canada 2021 version 1.0: fixed classification vintage.",
     "statcan-cbf-": "2021 Census boundary files: fixed vintage until the 2026 Census geography.",
     "statcan-noc-": "NOC 2021 Version 1.0 classification: fixed until a new NOC version is published.",
     "eccc-climate-normals": "Climate normals 1991-2020: fixed 30-year period; the next set is not yet published.",
@@ -234,6 +235,19 @@ def check(s: dict) -> dict:
             return result(s, "unknown", latest, latest, "The current directory cannot be reconciled with the stored edition.")
         return result(s, "newer_available" if latest > ours else "current", latest, latest,
                       f"IRCC directory and table read. Page modified {latest}.")
+    if sid == "ircc-pgwp-fields":
+        from study.fields import parse_page
+        try:
+            latest, rows = parse_page(fetch(s["url"], max_age_days=0).read_text(encoding="utf-8-sig"))
+            if not rows:
+                raise ValueError("Empty official field table")
+        except (RuntimeError, ValueError, KeyError, OSError) as exc:
+            return result(s, "failed", None, None, f"Could not verify the IRCC field table ({type(exc).__name__}).")
+        ours = day(s.get("releaseDate"))
+        if not ours or latest < ours:
+            return result(s, "unknown", latest, latest, "The field list edition cannot be reconciled.")
+        return result(s, "newer_available" if latest > ours else "current", latest, latest,
+                      f"Read {len(rows)} rows in the IRCC table dated {latest}; its policy wording has a separate manual review.")
     if sid.startswith("ircc-study-policy-"):
         return result(s, "manual_update_required", None, s.get("releaseDate"),
                       f"Review due {s.get('reviewDue')}. Verify each claim against the current IRCC page.")

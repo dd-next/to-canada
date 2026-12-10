@@ -11,6 +11,7 @@ import { PRODUCT } from '../config';
 import { useSearchParamState } from '../lib/state';
 import { OccupationFinder } from '../components/jobs/OccupationFinder';
 import { OpeningsSection, SearchSection } from '../components/occupation/OpeningsSection';
+import { OccupationStudy } from '../components/study/OccupationStudy';
 import { LicensingSection } from '../components/occupation/LicensingSection';
 import { OutlookSection } from '../components/occupation/OutlookSection';
 import { VacanciesSection } from '../components/occupation/VacanciesSection';
@@ -33,7 +34,7 @@ import '../styles/occupation.css';
 interface SectionSpec {
   id: string;
   title: string;
-  dek: string;
+  dek?: string;
   render: () => ReactNode;
 }
 
@@ -124,6 +125,11 @@ export default function OccupationPage() {
       title: 'Licensing and regulation',
       dek: 'Whether this work is regulated in each province or territory, who regulates it and the route for people trained abroad.',
       render: () => <LicensingSection occupation={occupation} place={place} regulation={regulation} />,
+    },
+    {
+      id: 'study-routes',
+      title: 'Study routes',
+      render: () => <OccupationStudy occupation={occupation} compact />,
     },
     {
       id: 'openings',

@@ -28,3 +28,29 @@
 .study-pagination { justify-content: center; align-items: center; padding-block: var(--s-4); }
 .study-group { border-top: var(--rule-hair); }
 .study-group summary { cursor: pointer; padding-block: var(--s-3); font-weight: 600; }
+.study-block { margin-block: var(--s-7); scroll-margin-top: calc(var(--header-h) + 60px); }
+.study-block > .field { max-width: 540px; margin-block: var(--s-3); }
+.study-guidance { border-left: 3px solid var(--ink); padding-left: var(--s-4); max-width: 85ch; }
+.study-guidance p + p, .study-occ > p { margin-block: var(--s-2); }
+.study-occ { padding-block: var(--s-4); }
+.study-credentials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s-4) var(--s-6); }
+.study-credentials > section { min-width: 0; border-top: var(--rule); padding-top: var(--s-3); }
+.study-series-list { list-style: none; padding: 0; }
+.study-series { padding-block: var(--s-3); border-bottom: var(--rule-hair); }
+.study-series summary, .study-more summary { cursor: pointer; padding-block: var(--s-2); }
+.study-series ul { padding-left: 1.25em; }
+.study-table-wrap { overflow: auto; max-width: 100%; }
+.study-field-table { min-width: 580px; width: 100%; }
+.study-field-table th, .study-field-table td { text-align: left; vertical-align: top; white-space: normal; line-height: 1.45; }
+.study-field-table tbody th { font-weight: 500; }
+.study-field-table small { display: block; color: var(--ink-2); font-weight: 400; }
+.study-field-table ul { padding-left: 1.25em; }
+.study-results h3 { scroll-margin-top: calc(var(--header-h) + 76px); }
+@media (max-width: 680px) {
+  .study-field-table { min-width: 0; display: block; }
+  .study-field-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .study-field-table tbody, .study-field-table tr, .study-field-table th, .study-field-table td { display: block; }
+  .study-field-table tbody tr { border-top: var(--rule); padding-block: var(--s-3); }
+  .study-field-table tbody th, .study-field-table tbody td { border: 0; padding: var(--s-1) var(--s-2); }
+  .study-field-table td::before { content: attr(data-label); display: block; color: var(--ink-2); font-size: var(--fs-xs); font-weight: 600; }
+}

@@ -1,4 +1,4 @@
-import type { ProvinceCode } from './contract';
+import type { Flag, GeoRef, ProvinceCode } from './contract';
 
 export interface ProgramListing {
   text: string;
@@ -50,4 +50,53 @@ export interface PolicyClaim {
   checkedAt: string;
   reviewDue: string;
   needsReview: boolean;
+}
+
+export interface FieldWindow {
+  relation: 'before' | 'after';
+  date: string;
+}
+
+export interface ListedField {
+  category: string;
+  cip: string;
+  title: string;
+  studyPermitEligibility: string;
+  pgwpEligibility: string;
+  studyPermitWindows: FieldWindow[] | null;
+  pgwpWindows: FieldWindow[] | null;
+  series: { code: string; title: string } | null;
+  subseries: { code: string; title: string } | null;
+}
+
+export interface FieldDirectory {
+  sourceId: string;
+  sourceUpdated: string;
+  retrievedAt: string;
+  rows: ListedField[];
+}
+
+export interface CensusFieldSeries {
+  code: string;
+  title: string;
+  count: number;
+  share: number;
+  ciLow: number | null;
+  ciHigh: number | null;
+  cipPrefixes: string[];
+}
+
+export interface CredentialFields {
+  total: number | null;
+  series: CensusFieldSeries[];
+  flags?: Flag[];
+  unavailableSeries?: Record<string, Flag[]>;
+}
+
+export interface OccupationFields {
+  sourceId: string;
+  period: string;
+  geo: GeoRef;
+  coverage: { excludedOccupationAggregates: { code: string; includes: string[] }[] };
+  byNoc: Record<string, { college: CredentialFields; bachelors: CredentialFields }>;
 }

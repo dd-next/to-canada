@@ -79,6 +79,7 @@ def validate(directory, places, metrics, observations, manifest):
                 require(bool(o.get("flags")), f"{mid}/{pid}: missing count has no reason")
     require(metrics["study_dli_pgwp_count"].get("mapLayer"), "Missing DLI map layer")
     require(all(listed[pid] <= totals[pid] for pid in places), "Listed campus count exceeds all DLIs")
+    validate_fields(directory, read("pgwp-fields"), read("occupation-fields"), report["fields"], sources)
     policies = read("policies")
     require(bool(policies) and len({claim["id"] for claim in policies}) == len(policies), "Duplicate or empty policy claims")
     for claim in policies:
@@ -86,6 +87,99 @@ def validate(directory, places, metrics, observations, manifest):
                 f"{claim['id']}: missing policy evidence")
         require((date.fromisoformat(claim["reviewDue"]) - date.fromisoformat(claim["checkedAt"])).days == 90,
                 f"{claim['id']}: incorrect review due date")
+
+
+def validate_fields(directory, fields, census, report, sources):
+    import re
+    from collections import Counter
+    from study import fields as ircc, occupation_fields
+
+    rows = fields["rows"]
+    codes = {r["cip"] for r in rows}
+    require(rows and fields["sourceUpdated"] == sources[fields["sourceId"]]["releaseDate"], "Incorrect IRCC field edition")
+    require(fields["geo"]["level"] == "country" and fields["period"] == fields["sourceUpdated"],
+            "IRCC list lacks its national geography or edition")
+    require(report["sourceRows"] == len(rows) and report["uniqueCodes"] == len(codes), "IRCC field totals differ from matching report")
+    digest = ircc.verify_inventory(fields["sourceUpdated"], rows, ircc.previous_snapshot())
+    require(fields.get("membershipSha256") == report.get("membershipSha256") == digest,
+            "IRCC membership digest differs from the field list or matching report")
+    unknown = {r["cip"] for r in rows if r["series"] is None or r["subseries"] is None}
+    require(unknown == set(report["unclassifiedCodes"]), "Unclassified CIP codes differ from matching report")
+    require(Counter(r["category"] for r in rows) == report["rowsByCategory"], "Incorrect IRCC field category counts")
+    for r in rows:
+        require(re.fullmatch(r"\d{2}\.\d{4}", r["cip"]) and r["category"] and r["title"], "Missing IRCC field identity")
+        if r["series"] is not None:
+            require(r["cip"].startswith(r["series"]["code"]) and r["series"]["title"], "Invalid CIP series")
+        if r["subseries"] is not None:
+            require(r["cip"].startswith(r["subseries"]["code"]) and r["subseries"]["title"], "Invalid CIP subseries")
+        for text_key, windows_key in (("studyPermitEligibility", "studyPermitWindows"), ("pgwpEligibility", "pgwpWindows")):
+            require(bool(r[text_key]), "Missing original IRCC application condition")
+            for window in r[windows_key] or []:
+                date.fromisoformat(window["date"])
+                require(window["relation"] in ("before", "after"), "Unexpected IRCC date window")
+    nocs = json.loads((directory / "occupations.json").read_text())
+    require(census["sourceId"] in sources and str(census["period"]) == "2021" and census["geo"]["level"] == "country",
+            "Census slice lacks its Canadian geography, period or source")
+    occupation_fields.validate_noc_inventory(census, nocs)
+    for noc, groups in census["byNoc"].items():
+        for credential in ("college", "bachelors"):
+            group = groups[credential]
+            total, series = group["total"], group["series"]
+            require(len({s["code"] for s in series}) == len(series), f"{noc}/{credential}: duplicate Census series")
+            for s in series:
+                require(total and s["count"] >= 25 and 1 <= s["share"] <= 100, f"{noc}/{credential}: invalid count or share")
+                require(abs(s["share"] - 100 * s["count"] / total) < 0.00011, f"{noc}/{credential}: incorrect share denominator")
+                lo, hi = s["ciLow"], s["ciHigh"]
+                require(lo is None or hi is None or 0 <= lo <= hi, f"{noc}/{credential}: invalid count confidence limits")
+                require(isinstance(s["cipPrefixes"], list), f"{noc}/{credential}: missing IRCC correspondence")
+
+
+def verify_field_sources(directory, source_records):
+    import csv
+    from zipfile import ZipFile
+    from common.fetch import _cache_path
+    from study.fields import parse_page
+
+    sources = {s["id"]: s for s in source_records}
+    fields = json.loads((directory / "study/pgwp-fields.json").read_text())
+    date_stamp, raw = parse_page(_cache_path(sources[fields["sourceId"]]["url"], None, None).read_text(encoding="utf-8-sig"))
+    keys = ("category", "cip", "title", "studyPermitEligibility", "pgwpEligibility")
+    require(fields["sourceUpdated"] == date_stamp and
+            [[r[k] for k in keys] for r in raw] == [[r[k] for k in keys] for r in fields["rows"]],
+            "Fields differ from the current original five-column IRCC table")
+    census = json.loads((directory / "study/occupation-fields.json").read_text())
+    archive = _cache_path(sources[census["sourceId"]]["downloadUrl"], None, None)
+    targets = {"31301", "33102"}
+    observed = set()
+    with ZipFile(archive) as z, z.open("98100447.csv") as handle:
+        headings = next(csv.reader([next(handle).decode("utf-8-sig")]))
+        credentials = {c: next(i for i, v in enumerate(headings) if name in v) for c, name in
+                       (("college", ":College, CEGEP or other non-university"), ("bachelors", ":Bachelor's degree or higher"))}
+        seen_canada = False
+        for line in handle:
+            if not line.startswith(b"2021,Canada,"):
+                if seen_canada:
+                    break
+                continue
+            seen_canada = True
+            if b"25 to 64 years,Total - Gender" not in line or not any(noc.encode() + b" " in line for noc in targets):
+                continue
+            row = next(csv.reader([line.decode("utf-8")]))
+            if row[4:6] != ["25 to 64 years", "Total - Gender"] or not row[3].startswith("51. "):
+                continue
+            noc = row[7][:5]
+            stat = {"Count": "count", "95% confidence interval lower bound, Count": "ciLow",
+                    "95% confidence interval upper bound, Count": "ciHigh"}.get(row[6])
+            if noc not in targets or not stat:
+                continue
+            for credential, i in credentials.items():
+                cell = next(s for s in census["byNoc"][noc][credential]["series"] if s["code"] == "51")
+                require(cell[stat] == int(row[i]), f"Census {noc}/{credential}/51/{stat} disagrees with source")
+                observed.add((noc, credential, stat))
+            if len(observed) == 12:
+                break
+    require(len(observed) == 12, "The official Census sample is incomplete")
+    print(f"Official field table reconciled: {len(raw)} rows. Twelve original Census counts and confidence bounds verified.")
 
 
 def verify_sources(directory):
@@ -99,6 +193,7 @@ def verify_sources(directory):
     schools = json.loads((directory / "study/schools.json").read_text())["schools"]
     require(ids == {s["dliNumber"] for s in schools}, "DLI numbers differ from official table rows")
     require(listed == {s["dliNumber"] for s in schools if s["pgwpListed"]}, "PGWP directory differs from the official rows")
+    verify_field_sources(directory, sources)
     print(f"Official IRCC table reconciled: {len(rows)} rows, {len(ids)} distinct DLI numbers, {len(listed)} with listed programs")
 
 

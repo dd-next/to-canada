@@ -10,6 +10,8 @@ const capture = process.argv.includes('--screenshots');
 const routes = [
   ['overview', '/study', 'Study in Canada'],
   ['schools', '/study/schools', 'Designated learning institutions'],
+  ['fields', '/study/fields', 'Fields of study for a PGWP'],
+  ['registered-nurses', '/jobs/occupation/31301', 'Registered nurses and registered psychiatric nurses'],
   ['immigration-study', '/immigration/study', 'Study & PGWP'],
   ['map-schools', '/?metric=study_dli_pgwp_count'],
   ['toronto-study', '/place/toronto#study'],
@@ -98,8 +100,61 @@ async function main() {
     await page.getByRole('link', { name: 'Browse the school directory for Toronto' }).click();
     await page.getByRole('searchbox', { name: 'Search schools' }).waitFor();
     assert.equal(new URL(page.url()).searchParams.get('place'), 'toronto');
+    requested.length = 0;
+    await go('/study/fields');
+    assert.ok(!requested.some(url => url.includes('/data/study/occupation-fields.json')), 'No NOC selected but the Census bundle was requested');
+    const fieldSearch = page.getByRole('searchbox', { name: 'Search fields' });
+    await fieldSearch.fill('13.1202');
+    await page.getByRole('heading', { name: '1 distinct code · 1 row' }).waitFor();
+    await page.locator('.study-field-table time[datetime="2025-06-25"]').first().waitFor();
+    await fieldSearch.fill('019999');
+    await page.getByRole('heading', { name: '1 distinct code · 2 rows' }).waitFor();
+    await fieldSearch.fill('unmatched-field-000');
+    await page.getByText('No fields match these filters').waitFor();
+    await page.getByRole('button', { name: 'Clear field filters' }).click();
+    const finder = page.getByRole('combobox', { name: 'Find an occupation' });
+    await finder.fill('31301');
+    await finder.press('Enter');
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('noc') === '31301');
+    await page.locator('.study-credential').first().waitFor();
+    await page.getByText(/87,020 people/).first().waitFor();
+    const list = page.locator('.study-credential').first().locator('.study-series details').first();
+    assert.match(await list.locator('summary').innerText(), /186 six-digit IRCC codes.*across credential levels/);
+    await list.locator('summary').press('Enter');
+    await list.getByRole('link').first().waitFor();
+    await list.getByText(/Ask the school to confirm the credential and six-digit CIP code/).waitFor();
+    await go('/study/fields?noc=33102');
+    await page.getByText(/85,890 people/).first().waitFor();
+    await go('/study/fields?noc=00011');
+    await page.getByText(/together in Census group 00018/).waitFor();
+    await go('/jobs/occupation/31301#study-routes');
+    await page.getByRole('link', { name: 'Explore fields for NOC 31301' }).click();
+    await page.getByRole('heading', { name: 'Fields of study for a PGWP' }).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('noc'), '31301');
+    const failedDirectory = await browser.newPage();
+    try {
+      await failedDirectory.route('**/data/study/pgwp-fields.json', route => route.fulfill({ status: 503, body: 'Temporarily unavailable' }));
+      await failedDirectory.goto(base + '/study/fields?noc=31301');
+      await failedDirectory.getByText('IRCC field list could not be loaded').waitFor();
+      const official = failedDirectory.locator('a[href*="/after-graduation/eligibility/field-of-study.html"]');
+      await official.first().waitFor();
+      await failedDirectory.getByText(/87,020 people/).first().waitFor();
+    } finally { await failedDirectory.close(); }
+
+    const slowDirectory = await browser.newPage();
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    try {
+      await slowDirectory.route('**/data/study/pgwp-fields.json', async route => { await pending; await route.continue(); });
+      await slowDirectory.goto(base + '/study/fields?noc=31301', { waitUntil: 'domcontentloaded' });
+      await slowDirectory.getByText(/87,020 people/).first().waitFor();
+      await slowDirectory.getByText('Loading IRCC codes for these fields…').waitFor();
+      assert.equal(await slowDirectory.getByText(/IRCC field list is unavailable/).count(), 0);
+      release();
+      await slowDirectory.getByRole('heading', { name: '1,096 distinct codes · 1,107 rows' }).waitFor();
+    } finally { release(); await slowDirectory.close(); }
     assert.deepEqual(errors, []);
-    console.log('Directory search, campus-specific listing, filter URL, keyboard pagination and city links passed. Clean Chromium console.');
+    console.log('School filters and campus links, field searches and date windows, Census source values, keyboard NOC selection and occupation deep links passed. Clean Chromium console.');
   } finally { await browser.close(); }
 }
 main().catch(e => { console.error(e); process.exitCode = 1; });
