@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { MetricDef } from '../../types/contract';
 import { compactForUnit, MISSING_LABEL, scaleReading, type ClassScale } from '../../lib/colors';
+import { OUTLOOK_LABELS } from '../../lib/outlook';
 import { formatPeriod, formatTick, plural, unitLabel } from '../../lib/format';
 import type { LayerData } from '../../lib/layers';
 import { Badge } from '../ui/Badge';
@@ -74,13 +75,20 @@ export function MapLegend({ metric, layer, scale, title, compact, pending, class
               <span key={i} className="legend__swatch" style={{ background: c }} />
             ))}
           </div>
-          <div className="legend__ticks num" aria-hidden="true">
-            {scale.thresholds.map((t, i) => (
-              <span key={t} style={{ left: `${((i + 1) / n) * 100}%` }}>
-                {formatTick(t, metric.unit, metric.decimals, compactNum)}
-              </span>
-            ))}
-          </div>
+          {metric.unit === 'rating' ? (
+            <div className="legend__ends" aria-hidden="true">
+              <span>{OUTLOOK_LABELS[0]}</span>
+              <span>{OUTLOOK_LABELS[OUTLOOK_LABELS.length - 1]}</span>
+            </div>
+          ) : (
+            <div className="legend__ticks num" aria-hidden="true">
+              {scale.thresholds.map((t, i) => (
+                <span key={t} style={{ left: `${((i + 1) / n) * 100}%` }}>
+                  {formatTick(t, metric.unit, metric.decimals, compactNum)}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       ) : (
         <p className="legend__pending">No comparable values for this layer.</p>
@@ -127,6 +135,7 @@ export function MapLegend({ metric, layer, scale, title, compact, pending, class
 }
 
 function legendSummary(metric: MetricDef, scale: ClassScale, compact: boolean): string {
+  if (metric.unit === 'rating') return `${scale.colors.length} colour classes from ${OUTLOOK_LABELS[0].toLowerCase()} (lightest) to ${OUTLOOK_LABELS[OUTLOOK_LABELS.length - 1].toLowerCase()} (darkest).`;
   const f = (v: number) => formatTick(v, metric.unit, metric.decimals, compact);
   const parts = scale.bins.map((b) => (b.lo === null ? `below ${f(b.hi!)}` : b.hi === null ? `${f(b.lo)} and above` : `${f(b.lo)} to ${f(b.hi)}`));
   return `${scale.colors.length} colour classes: ${parts.join('; ')}.`;

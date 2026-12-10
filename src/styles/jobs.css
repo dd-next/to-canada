@@ -1,4 +1,7 @@
 .jobs { min-width: 0; }
+.jobs__explore { max-width: 520px; margin: var(--s-5) 0 var(--s-2); }
+.jobs__occupation { margin: 0 0 var(--s-4); font-size: var(--fs-sm); color: var(--ink-2); }
+.jobs__occupation .link { font-weight: 600; }
 .jobs__provenance { padding: var(--s-4) 0; border-bottom: var(--rule-hair); color: var(--ink-2); font-size: var(--fs-sm); }
 .jobs__provenance > p { margin: 0 0 var(--s-2); }
 .jobs__provenance .disclosure__body { max-width: 80ch; }

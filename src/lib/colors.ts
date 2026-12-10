@@ -264,6 +264,15 @@ function signedScale(higherIs: MetricDef['higherIs'], sorted: number[], decimals
 }
 
 /**
+ * Fixed scale for an ordered rating (value 1..n, one class per step), so colours never depend on
+ * which steps happen to be present. Used by the employment-outlook layer.
+ */
+export function ordinalScale(colors: string[]): ClassScale {
+  const thresholds = colors.slice(1).map((_, i) => i + 2);
+  return makeScale('better', 'sequential', thresholds, colors, [1, colors.length]);
+}
+
+/**
  * Build the stable class scale for a metric from every comparable value
  * (all places, not the filtered subset). Returns null when there is no data.
  */
@@ -282,6 +291,7 @@ export function scaleReading(metric: Pick<MetricDef, 'higherIs' | 'unit'>, scale
   if (!scale) return '';
   if (scale.scheme === 'temperature') return 'Blue below 0 °C, red above';
   if (scale.scheme === 'diverging') return 'Diverges at zero';
+  if (metric.unit === 'rating') return 'Darker = better outlook (five ESDC rating steps)';
   if (metric.higherIs === 'worse') return 'Darker = higher (worse for newcomers)';
   if (metric.higherIs === 'better') return 'Darker = higher (better)';
   return 'Darker = higher';

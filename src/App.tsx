@@ -16,6 +16,7 @@ const ExpressEntryPage = lazy(() => import('./pages/ExpressEntryPage'));
 const UpdatesPage = lazy(() => import('./pages/UpdatesPage'));
 const LmiaPage = lazy(() => import('./pages/LmiaPage'));
 const JobsPage = lazy(() => import('./pages/JobsPage'));
+const OccupationPage = lazy(() => import('./pages/OccupationPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const ServicesUpdatesPage = lazy(() => import('./pages/ServicesUpdatesPage'));
 const ServicesSourcesPage = lazy(() => import('./pages/ServicesSourcesPage'));
@@ -48,6 +49,7 @@ export default function App() {
               <Route path="/place/:placeId/neighbourhoods/:neighbourhoodId" element={<NeighbourhoodsPage />} />
               <Route path="/compare" element={<ComparePage />} />
               <Route path="/jobs" element={<JobsPage />} />
+              <Route path="/jobs/occupation/:noc" element={<OccupationPage />} />
               <Route path="/budget" element={<BudgetPage />} />
               <Route path="/insights" element={<InsightsPage />} />
               <Route path="/insights/:insightId" element={<InsightPage />} />

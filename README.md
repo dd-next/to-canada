@@ -23,6 +23,14 @@ organisation whose data it uses.
   chosen occupation (economic region vs province vs Canada), labour-market
   trend, rents (asking vs CMHC vs paid), MBM basket, climate, language and
   commuting, immigration context and programs, job-search links, sources.
+* **Occupation profiles** (`/jobs/occupation/:noc?place=<placeId>`) — new: for one
+  NOC 2021 unit group, ESDC's 3-year **employment outlook** (Very limited to Very
+  good) for the chosen place's economic region and for every place, Job Bank wages,
+  a link into the jobs directory and official Job Bank searches. Reached from the
+  Jobs page ("Explore an occupation"; a curated link for early childhood educators),
+  the explorer's profession lens (and its "Employment outlook" map layer,
+  `?metric=noc_outlook&noc=...`) and the Work section of a city profile. Later
+  stages add job vacancies / offered wages and licensing by province.
 * **Neighbourhoods** (`/place/:id/neighbourhoods`) — Toronto, Vancouver, Halifax,
   Victoria, Winnipeg, Québec City, Edmonton and Calgary maps,
   search and individual profiles with census households, housing, parkland,
@@ -109,6 +117,12 @@ deployments from it by default). The project site is served at
 configuration automatically.
 
 ## Data
+
+Employment outlooks (`public/data/outlooks.json`, ~144 KB, ~14 KB gzip): ESDC / Job Bank
+"3-Year Employment Outlooks" (open.canada.ca dataset `b0e112e9-cf53-4e79-8838-23cd98debe5b`),
+newest NOC 2021 English edition (now 2025-2027), rating per unit group x economic region
+(plus province rows), built by `pipeline/work/outlooks.py`. "Undetermined" is kept as missing;
+the narrative text (about 32 MB) is not republished. `data:freshness` detects a newer edition.
 
 ```bash
 pip install -r pipeline/requirements.txt

@@ -49,7 +49,8 @@ export type Unit =
   | 'CAD' | 'CAD_hour' | 'CAD_month' | 'CAD_year'
   | 'percent' | 'pp'          // percent, percentage points
   | 'degC' | 'mm' | 'cm' | 'days' | 'hours'
-  | 'count' | 'persons' | 'index' | 'ratio' | 'minutes' | 'km' | 'months' | 'per_1000';
+  | 'count' | 'persons' | 'index' | 'ratio' | 'minutes' | 'km' | 'months' | 'per_1000'
+  | 'rating';                 // ordered rating published as words (employment outlook): value 1 = lowest step
 
 /** Quality / provenance flags. Keep the source's own meaning. */
 export type Flag =

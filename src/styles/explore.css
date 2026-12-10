@@ -255,6 +255,14 @@
   color: var(--accent-on-dark);
 }
 
+.profession__profile {
+  margin-top: var(--s-3);
+  font-size: var(--fs-sm);
+}
+.detail__profile {
+  margin-top: var(--s-3);
+  font-size: var(--fs-sm);
+}
 .profession__layers {
   display: flex;
   flex-wrap: wrap;

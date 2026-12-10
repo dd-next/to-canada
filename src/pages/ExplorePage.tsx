@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import type { MetricDef, Occupation, Place, ProvinceCode, RegionCode, WageTable } from '../types/contract';
+import type { OutlookTable } from '../types/outlooks';
 import { CanadaMap, populationRadius, type MapMarker } from '../components/map/CanadaMap';
 import { MapLegend } from '../components/map/MapLegend';
 import { useCanadaGeo } from '../components/map/geo';
@@ -18,12 +20,14 @@ import { Drawer } from '../components/ui/Drawer';
 import { Icon } from '../components/ui/Icon';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { Sheet } from '../components/ui/Sheet';
-import { buildClassScale } from '../lib/colors';
+import { buildClassScale, ordinalScale } from '../lib/colors';
+import { OUTLOOK_COLORS } from '../lib/outlook';
 import { formatPeriod, formatValue, plural } from '../lib/format';
 import { useIsMobile } from '../lib/hooks';
 import {
   buildLayerCatalog,
   buildMetricLayer,
+  buildOutlookLayer,
   buildRentShareLayer,
   buildWageLayer,
   CATEGORY_LABELS,
@@ -31,6 +35,8 @@ import {
   keyObservations,
   monthIndex,
   MONTHS_LONG,
+  OUTLOOK_LAYER_KEY,
+  outlookMetric,
   pickVariant,
   RENT_SHARE_KEY,
   rentFamily,
@@ -96,31 +102,38 @@ export default function ExplorePage() {
   const nocInvalid = !!noc && !!occupations.data && !occupation;
   const nocOk = !!noc && !nocInvalid;
   const wages = useJSON<WageTable>(nocOk ? 'wages.json' : null);
+  const outlooks = useJSON<OutlookTable>(nocOk ? 'outlooks.json' : null);
   const wageActive = metricParam === WAGE_LAYER_KEY && nocOk;
   const shareActive = metricParam === RENT_SHARE_KEY && nocOk && !!rentFam;
-  const virtualActive = wageActive || shareActive;
+  const outlookActive = metricParam === OUTLOOK_LAYER_KEY && nocOk;
+  const virtualActive = wageActive || shareActive || outlookActive;
   const occLike = useMemo(() => (noc ? { noc, title: occupation?.title ?? `NOC ${noc}` } : null), [noc, occupation]);
 
   const resolved = useMemo(
-    () => resolveLayer(catalog, metricParam === WAGE_LAYER_KEY || metricParam === RENT_SHARE_KEY ? null : metricParam, unitParam, monthParam),
+    () => resolveLayer(catalog, metricParam === WAGE_LAYER_KEY || metricParam === RENT_SHARE_KEY || metricParam === OUTLOOK_LAYER_KEY ? null : metricParam, unitParam, monthParam),
     [catalog, metricParam, unitParam, monthParam],
   );
   const metricLayer = useMemo(() => (!virtualActive && resolved.metric ? buildMetricLayer(resolved.metric, core.places, core.obsIndex) : null), [virtualActive, resolved.metric, core.places, core.obsIndex]);
   const wageLayer = useMemo(() => (wages.data && occupation ? buildWageLayer(wages.data, occupation, core.places) : null), [wages.data, occupation, core.places]);
+  const outlookLayer = useMemo(() => (outlooks.data && occupation ? buildOutlookLayer(outlooks.data, occupation, core.places) : null), [outlooks.data, occupation, core.places]);
   const rentMetric = useMemo(() => (rentFam ? pickVariant(rentFam, unitParam) : null), [rentFam, unitParam]);
   const shareLayer = useMemo(() => {
     if (!shareActive || !rentMetric || !wageLayer || !occupation) return null;
     return buildRentShareLayer(buildMetricLayer(rentMetric, core.places, core.obsIndex), wageLayer, occupation, core.places);
   }, [shareActive, rentMetric, wageLayer, occupation, core.places, core.obsIndex]);
 
-  const pending = virtualActive && !wageLayer && !wages.error;
-  const layer: LayerData | null = wageActive ? wageLayer : shareActive ? shareLayer : metricLayer;
+  const pending = (outlookActive ? !outlookLayer && !outlooks.error : virtualActive && !wageLayer && !wages.error);
+  const layer: LayerData | null = wageActive ? wageLayer : shareActive ? shareLayer : outlookActive ? outlookLayer : metricLayer;
   const metric: MetricDef | null = useMemo(() => {
     if (wageActive) return wageLayer?.metric ?? wageMetric(occLike!, PLACEHOLDER_TABLE, false);
     if (shareActive) return shareLayer?.metric ?? rentShareMetric(occLike!, rentMetric!, '');
+    if (outlookActive) return outlookLayer?.metric ?? outlookMetric(occLike!, { sourceId: '' });
     return resolved.metric;
-  }, [wageActive, shareActive, wageLayer, shareLayer, occLike, rentMetric, resolved.metric]);
-  const scale = useMemo(() => (layer ? buildClassScale(layer.metric, [...layer.data.values()].map((d) => d.value)) : null), [layer]);
+  }, [wageActive, shareActive, outlookActive, wageLayer, shareLayer, outlookLayer, occLike, rentMetric, resolved.metric]);
+  const scale = useMemo(
+    () => (layer ? (outlookActive ? ordinalScale(OUTLOOK_COLORS) : buildClassScale(layer.metric, [...layer.data.values()].map((d) => d.value))) : null),
+    [layer, outlookActive],
+  );
 
   const variant: VariantControl = useMemo(() => {
     if (shareActive && rentFam && rentMetric) return { kind: 'unitType', entry: rentFam, value: unitTypeSlug(rentMetric.dims?.unitType ?? '') };
@@ -174,8 +187,8 @@ export default function ExplorePage() {
   const chooseMonth = useCallback((slug: string) => update({ metric: resolved.entry?.key ?? null, month: slug }), [update, resolved.entry]);
   const chooseNoc = useCallback(
     (code: string | null) => {
-      if (code) update({ noc: code, metric: metricParam === RENT_SHARE_KEY ? RENT_SHARE_KEY : WAGE_LAYER_KEY });
-      else update({ noc: null, metric: virtualActive || metricParam === WAGE_LAYER_KEY || metricParam === RENT_SHARE_KEY ? null : metricParam });
+      if (code) update({ noc: code, metric: metricParam === RENT_SHARE_KEY || metricParam === OUTLOOK_LAYER_KEY ? metricParam : WAGE_LAYER_KEY });
+      else update({ noc: null, metric: virtualActive || metricParam === WAGE_LAYER_KEY || metricParam === RENT_SHARE_KEY || metricParam === OUTLOOK_LAYER_KEY ? null : metricParam });
     },
     [update, metricParam, virtualActive],
   );
@@ -190,6 +203,15 @@ export default function ExplorePage() {
           tag: 'ER',
           active: wageActive,
           onSelect: () => update({ metric: WAGE_LAYER_KEY }),
+        },
+        {
+          key: OUTLOOK_LAYER_KEY,
+          category: 'work' as const,
+          label: `Employment outlook: ${occupation.title}`,
+          title: `ESDC 3-year employment outlook for ${occupation.title.toLowerCase()}, by economic region`,
+          tag: 'ER',
+          active: outlookActive,
+          onSelect: () => update({ metric: OUTLOOK_LAYER_KEY }),
         },
         ...(rentFam
           ? [
@@ -294,6 +316,9 @@ export default function ExplorePage() {
   if (wageActive) {
     entryTitle = 'Median wage';
     entrySub = occLike?.title ?? null;
+  } else if (outlookActive) {
+    entryTitle = 'Employment outlook';
+    entrySub = occLike?.title ?? null;
   } else if (shareActive) {
     entryTitle = 'Rent ÷ gross pay';
     entrySub = `${rentMetric?.dims?.unitType ? `${unitTypeShort(rentMetric.dims.unitType)} · ` : ''}${occLike?.title ?? ''}`;
@@ -313,6 +338,12 @@ export default function ExplorePage() {
       'Adds two layers: the median wage in each economic region, and asking rent as a share of that pay.'
     );
 
+  const outlookSummary =
+    occupation && outlookLayer ? (
+      <>
+        ESDC’s 3-year outlook for this occupation by <strong>economic region (ER value)</strong>, {outlooks.data?.edition.replace('-', '–')}. A rating is an assessment of prospects, not a count of openings. {outlookCoverage(outlookLayer)}
+      </>
+    ) : null;
   const detailProps = place
     ? {
         place,
@@ -323,8 +354,11 @@ export default function ExplorePage() {
         pending,
         wageLayer,
         wageActive,
+        outlookLayer,
+        outlookActive,
         occupation,
         wagesLoading: wages.loading,
+        outlooksLoading: outlooks.loading,
         keyObs,
         compare,
         favourites,
@@ -391,11 +425,14 @@ export default function ExplorePage() {
             <h2 id="xp-prof-h" className="xp__h">
               Profession lens
             </h2>
-            <ProfessionPicker occupations={occupations.data} loading={occupations.loading} error={occupations.error} noc={noc} onChange={chooseNoc} summary={wageSummary} />
+            <ProfessionPicker occupations={occupations.data} loading={occupations.loading} error={occupations.error} noc={noc} onChange={chooseNoc} summary={outlookActive && outlookSummary ? outlookSummary : wageSummary} />
             {occupation && (
               <div className="profession__layers" role="group" aria-label="Show the profession on the map as">
                 <ToggleChip size="sm" pressed={wageActive} onPressedChange={() => update({ metric: WAGE_LAYER_KEY })}>
                   Median wage
+                </ToggleChip>
+                <ToggleChip size="sm" pressed={outlookActive} onPressedChange={() => update({ metric: OUTLOOK_LAYER_KEY })}>
+                  Employment outlook
                 </ToggleChip>
                 {rentFam && (
                   <ToggleChip size="sm" pressed={shareActive} onPressedChange={() => update({ metric: RENT_SHARE_KEY })}>
@@ -403,6 +440,13 @@ export default function ExplorePage() {
                   </ToggleChip>
                 )}
               </div>
+            )}
+            {occupation && (
+              <p className="profession__profile">
+                <Link className="link" to={`/jobs/occupation/${occupation.noc}${placeId ? `?place=${encodeURIComponent(placeId)}` : ''}`}>
+                  Outlook, pay and openings for {occupation.title.toLowerCase()} →
+                </Link>
+              </p>
             )}
           </section>
         </div>
@@ -497,7 +541,7 @@ export default function ExplorePage() {
               scale={scale}
               pending={pending}
               title={
-                wageActive
+                wageActive || outlookActive
                   ? `${metric.shortLabel} · NOC ${noc}`
                   : shareActive
                     ? `${metric.shortLabel}${rentMetric?.dims?.unitType ? ` · ${unitTypeShort(rentMetric.dims.unitType)}` : ''}`
@@ -544,5 +588,14 @@ function coverageLine(layer: LayerData) {
   const parts = [`Values for ${withValue} of ${layer.counts.total} places`];
   if (province) parts.push(`${province} use a province-wide value (no ER cell)`);
   if (layer.counts.notComparable) parts.push(`${layer.counts.notComparable} shown as context, outside city rankings`);
+  return parts.join('; ') + '.';
+}
+
+function outlookCoverage(layer: LayerData) {
+  const rated = [...layer.data.values()].filter((d) => d.status === 'ok').length;
+  const province = [...layer.data.values()].filter((d) => d.flags.includes('provincial_value')).length;
+  const parts = [`Rated in ${rated} of ${layer.counts.total} places’ regions`];
+  if (province) parts.push(`${province} shown with a province-wide rating, not coloured`);
+  if (layer.counts.missing) parts.push(`${layer.counts.missing} unrated (“Undetermined”)`);
   return parts.join('; ') + '.';
 }

@@ -7,6 +7,8 @@
  * legend and tooltips all read the same, honest view of the data.
  */
 import type { Flag, GeoRef, MetricCategory, MetricDef, Observation, Occupation, Place, Unit, WageTable } from '../types/contract';
+import type { OutlookTable } from '../types/outlooks';
+import { lookupOutlook } from './outlook';
 import { cityRankingReason, comparisonKey } from './comparability';
 import { cleanGeoName, formatPeriod, geoQualifier, missingReason } from './format';
 
@@ -48,6 +50,8 @@ export function unitTypeSlug(t: string): string {
 
 /** Id of the virtual profession-wage layer (URL: ?metric=noc_wage&noc=21231). */
 export const WAGE_LAYER_KEY = 'noc_wage';
+/** Id of the virtual employment-outlook layer (URL: ?metric=noc_outlook&noc=21231). */
+export const OUTLOOK_LAYER_KEY = 'noc_outlook';
 
 export interface LayerEntry {
   /** URL value: the family id for families, otherwise the metric id. */
@@ -426,6 +430,74 @@ export function buildWageLayer(table: WageTable, occupation: Pick<Occupation, 'n
   notes.push('Regional wages are shown as context, not city ranks. Reference periods and methods vary by record.');
   const caveat = notes.length ? notes.join(' ') : undefined;
   return finalize(metric, data, caveat);
+}
+
+// ------------------------------------------------------------------ profession employment outlook
+
+export function outlookMetric(occupation: Pick<Occupation, 'noc' | 'title'>, table: Pick<OutlookTable, 'sourceId'>): MetricDef {
+  return {
+    id: OUTLOOK_LAYER_KEY,
+    label: `Employment outlook: ${occupation.title}`,
+    shortLabel: 'Employment outlook',
+    category: 'work',
+    unit: 'rating',
+    decimals: 0,
+    higherIs: 'better',
+    description: `ESDC's 3-year employment outlook for ${occupation.title.toLowerCase()} (NOC ${occupation.noc}) in each place's main economic region, from very limited to very good. It is an assessment of prospects, not a count of openings or a guarantee of work.`,
+    basis: 'ESDC rating for the economic region',
+    geoLevel: 'economic_region',
+    periodType: 'period',
+    sourceIds: [table.sourceId],
+    mapLayer: true,
+    dims: { noc: occupation.noc },
+  };
+}
+
+/**
+ * One datum per place. An economic-region rating is coloured; a province-wide rating that stands in
+ * for an unrated region is shown but not coloured; "Undetermined" / no row is missing.
+ */
+export function buildOutlookLayer(table: OutlookTable, occupation: Pick<Occupation, 'noc' | 'title'>, places: Place[]): LayerData {
+  const metric = outlookMetric(occupation, table);
+  const data = new Map<string, LayerDatum>();
+  for (const p of places) {
+    const c = lookupOutlook(table, occupation.noc, p);
+    const er = p.geo.economicRegions[0];
+    if (!c) {
+      data.set(p.id, {
+        placeId: p.id,
+        obs: { placeId: p.id, metricId: OUTLOOK_LAYER_KEY, value: null, period: table.edition, geo: er ?? p.geo.province, sourceId: table.sourceId, flags: ['not_available'] },
+        value: null,
+        shown: null,
+        shownUnit: 'rating',
+        status: 'missing',
+        period: table.edition,
+        qualifier: er ? `Economic region: ${cleanGeoName(er.name)}` : null,
+        reason: `ESDC published no outlook rating (“Undetermined”) for this occupation in ${er ? cleanGeoName(er.name) : 'this economic region'} or ${p.geo.province.name}`,
+        flags: ['not_available'],
+      });
+      continue;
+    }
+    const province = c.fallback === 'province';
+    const flags: Flag[] = [province ? 'provincial_value' : 'regional_value'];
+    const o: Observation = { placeId: p.id, metricId: OUTLOOK_LAYER_KEY, value: c.rating + 1, period: table.edition, geo: c.geo, sourceId: table.sourceId, flags };
+    data.set(p.id, {
+      placeId: p.id,
+      obs: o,
+      value: province ? null : c.rating + 1,
+      shown: c.rating + 1,
+      shownUnit: 'rating',
+      status: province ? 'not_comparable' : 'ok',
+      period: table.edition,
+      comparisonKey: comparisonKey(metric, o),
+      qualifier: province
+        ? `Province-wide rating (${cleanGeoName(c.geo.name)}) — no economic-region rating`
+        : `Economic region: ${cleanGeoName(c.geo.name)}`,
+      reason: province ? 'Province-wide rating stands in for an unrated region — shown, not coloured' : null,
+      flags,
+    });
+  }
+  return finalize(metric, data, 'Ratings describe economic regions, not cities. Darker colour = better outlook. “Undetermined” ratings are shown as missing.');
 }
 
 /**

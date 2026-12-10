@@ -2,17 +2,17 @@ import { useMemo, useState } from 'react';
 import type { ChartSpec, Occupation, Place, Series, WageTable } from '../../types/contract';
 import type { CoreData } from '../../data/core';
 import type { Loadable } from '../../data/useJSON';
-import { jobSearchLinks, type JobSearchConfig } from '../../adapters/jobs';
+import type { JobSearchConfig } from '../../adapters/jobs';
 import { FULL_TIME_HOURS_PER_WEEK, grossMonthly, rentShareOfPay } from '../../model/pay';
-import { formatDate, formatMonthly, formatNumber, formatValue } from '../../lib/format';
+import { formatMonthly, formatNumber, formatValue } from '../../lib/format';
 import { ChartRenderer } from '../../charts';
+import { JobBankLinks } from '../jobs/JobBankLinks';
 import { ProfessionPicker } from '../explore/ProfessionPicker';
 import { Badge } from '../ui/Badge';
 import { ButtonLink } from '../ui/Button';
 import { ToggleChip } from '../ui/Chip';
 import { Disclosure } from '../ui/Disclosure';
 import { MissingValue } from '../ui/EmptyState';
-import { Icon } from '../ui/Icon';
 import { SegmentedControl } from '../ui/SegmentedControl';
 import { SourceNote } from '../ui/SourceNote';
 import { Stat } from '../ui/Stat';
@@ -55,6 +55,11 @@ export function WorkSection({ core, place, noc, onNoc, occupations, occupation, 
             onChange={onNoc}
             summary={occupation ? `NOC ${occupation.noc} · TEER ${occupation.teer} · ${occupation.broadTitle}` : 'Your choice is kept in the page address, so a shared link keeps it.'}
           />
+          {occupation && (
+            <ButtonLink to={`/jobs/occupation/${occupation.noc}?place=${encodeURIComponent(place.id)}`} size="sm" variant="outline" iconRight="arrowRight">
+              Outlook, pay and openings for this occupation
+            </ButtonLink>
+          )}
           {!noc && quick.length > 0 && (
             <div className="pwork__quick" role="group" aria-label="Common newcomer occupations">
               <p className="label">Or try</p>
@@ -289,17 +294,8 @@ function LabourPanel({ core, place, series, seriesLoading }: { core: CoreData; p
 
 function JobsPanel({ place, occupation, noc, jobs }: { place: Place; occupation: Occupation | null; noc: string | null; jobs: Loadable<JobSearchConfig> }) {
   const config = jobs.data;
-  const links = jobSearchLinks({ noc: noc ?? undefined, occupationTitle: occupation?.title, place }, config);
   const hasCity = !!config?.placeLocations?.[place.id]?.jbCityId;
   const feed = config?.feedStatus;
-  // Template labels carry the same placeholders as the URLs ({query}, {city}, {noc}).
-  const city = config?.placeLocations?.[place.id]?.label?.replace(/\s*\([A-Z]{2}\)$/, '') ?? place.name;
-  const fillLabel = (t: string) =>
-    t
-      .replace(/\{query\}/g, occupation?.title ?? 'your occupation')
-      .replace(/\{city\}/g, city)
-      .replace(/\{noc\}/g, noc ?? 'NOC')
-      .replace(/\{province\}/g, place.province);
   return (
     <div className="ppanel">
       <p className="ppanel__title">Look for openings</p>
@@ -307,18 +303,7 @@ function JobsPanel({ place, occupation, noc, jobs }: { place: Place; occupation:
         Browse jobs in the {place.name} area
       </ButtonLink>
       <p className="ppanel__text">Search Job Bank directly for more openings and filters for international candidates.</p>
-      <ul className="pjobs">
-        {links.map((l) => (
-          <li key={l.url}>
-            <a href={l.url} target="_blank" rel="noreferrer noopener" className="pjobs__link">
-              <span className="pjobs__label">{fillLabel(l.label)}</span>
-              <Icon name="external" size={16} />
-            </a>
-            <p className="pjobs__desc">{l.description}</p>
-            {l.verifiedAt && <p className="pjobs__meta mono">Link pattern checked {formatDate(l.verifiedAt)}</p>}
-          </li>
-        ))}
-      </ul>
+      <JobBankLinks config={config} place={place} occupation={occupation} noc={noc} />
       {!occupation && <p className="ppanel__note">Choose a profession above to add searches for it{hasCity ? ` near ${place.name}` : ''}.</p>}
       {occupation && !hasCity && config && (
         <p className="ppanel__note">Job Bank has no city location recorded for {place.name} in this snapshot, so only Canada-wide searches are offered.</p>

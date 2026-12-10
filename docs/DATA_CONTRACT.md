@@ -34,7 +34,7 @@ from common.contract import obs, geo, load_places, write_processed
 | `README.md` | text | what was ingested, how to refresh, limitations |
 
 Domain extras: geo → `places.json` (`Place[]`, verified), `canada.topo.json`;
-work → `occupations.json` (`Occupation[]`), `wages.json` (`WageTable`);
+work → `occupations.json` (`Occupation[]`), `wages.json` (`WageTable`), `outlooks.json` (`OutlookTable`);
 immigration → `programs.json` (`ProgramRecord[]`).
 
 ## Rules
@@ -144,10 +144,36 @@ report; the lead applies it.
   `y` (value), optional `y0`/`y1` (ranges), `placeId` (enables highlighting and
   links). Periods sort lexicographically ('2024-Q4' < '2025-Q1').
 
+## Employment outlooks (`outlooks.json`)
+
+ESDC / Job Bank 3-year employment outlooks (type `OutlookTable`, `src/types/outlooks.ts`):
+
+```
+{ sourceId, edition: "2025-2027", released: "2025-12-08", releasedFrom: "2025-11-17",
+  scale: [{id, label}] /* worst -> best, as published: Very limited, Limited, Moderate, Good, Very good */,
+  geos: { "<erCode>|<provinceCode>": GeoRef },
+  byNoc: { "<noc>": { "<geoKey>": <index into scale 0..4> } } }
+```
+
+A missing cell means ESDC published "Undetermined" (or no row); never zero-filled. Keys are economic-region codes of
+our places' `geo.economicRegions` and province codes (PEI and the territories have only their single region). The UI takes
+`geo.economicRegions[0]` first and falls back to the province, flagged. The Explorer layer `noc_outlook` uses value =
+index + 1 with unit `rating` (UI-only); province fallbacks are shown but not coloured. `check_app_data`/`build_app_data`
+reject unknown geos and out-of-range indexes. The freshness family is `jobbank-outlooks`.
+
+## Application routes (jobs)
+
+* `/jobs` — directory; `?field=`, `?collection=`, `?area=<placeId>`, `?q=`. Shows "Outlook and pay for this occupation" when
+  the field/collection maps to one NOC (curated in `src/lib/occupationLinks.ts`: `ece` and its two sources -> 42202; others
+  are deliberately unmapped and the reasons are documented there).
+* `/jobs/occupation/:noc?place=<placeId>` — occupation profile (sections: outlook, wages, openings, Search Job Bank;
+  stages 2 and 3 add vacancies/offered wages and licensing). Unknown codes show a search.
+
 ## Explorer URL parameters
 
-`/?metric=<metricId>|noc_wage|rent_share&unit=Studio|1 bedroom|2 bedroom|3 bedroom+&noc=<NOC>&month=01..12&region=<RegionCode>&province=<code>&place=<placeId>&compare=a,b,c&highlight=a,b,c&from=<finding headline>`
+`/?metric=<metricId>|noc_wage|noc_outlook|rent_share&unit=Studio|1 bedroom|2 bedroom|3 bedroom+&noc=<NOC>&month=01..12&region=<RegionCode>&province=<code>&place=<placeId>&compare=a,b,c&highlight=a,b,c&from=<finding headline>`
 
 * `noc_wage` — virtual layer: Job Bank median wage for `noc` in each place's primary economic region.
+* `noc_outlook` — virtual layer: ESDC employment-outlook rating for `noc` in each place's primary economic region.
 * `rent_share` — virtual layer: asking rent for `unit` ÷ gross monthly pay for `noc` (37.5 h/week assumption, before tax).
 * `month` — month selector for metric families that carry `dims.month`.

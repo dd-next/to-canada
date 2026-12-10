@@ -1,4 +1,5 @@
 import type { MetricDef, Observation, Occupation, Place } from '../../types/contract';
+import { Link } from 'react-router-dom';
 import type { ClassScale } from '../../lib/colors';
 import { formatNumber, formatPeriod, formatPopulationPeriod, formatValue, ordinal } from '../../lib/format';
 import { defaultAscending, type LayerData, type LayerDatum } from '../../lib/layers';
@@ -70,8 +71,12 @@ export interface PlaceDetailProps {
   /** Wage layer for the chosen profession (shown as a section when it is not the active layer). */
   wageLayer: LayerData | null;
   wageActive: boolean;
+  /** Employment-outlook layer for the chosen profession (shown as a section when it is not the active layer). */
+  outlookLayer: LayerData | null;
+  outlookActive: boolean;
   occupation: Occupation | null;
   wagesLoading?: boolean;
+  outlooksLoading?: boolean;
   keyObs: { metric: MetricDef; obs: Observation }[];
   compare: CompareTray;
   favourites: Favourites;
@@ -131,8 +136,11 @@ export function PlaceDetail({
   pending,
   wageLayer,
   wageActive,
+  outlookLayer,
+  outlookActive,
   occupation,
   wagesLoading,
+  outlooksLoading,
   keyObs,
   compare,
   favourites,
@@ -142,6 +150,7 @@ export function PlaceDetail({
   hideActions,
 }: PlaceDetailProps) {
   const wageDatum = wageLayer?.data.get(place.id);
+  const outlookDatum = outlookLayer?.data.get(place.id);
   return (
     <div className="detail">
       {!hideHeader && (
@@ -166,10 +175,28 @@ export function PlaceDetail({
 
       {metric && <ActiveStat metric={metric} datum={datum} layer={layer} scale={scale} pending={pending} />}
 
-      {occupation && !wageActive && (
+      {occupation && (!wageActive || !outlookActive) && (
         <section className="detail__section">
           <h3 className="detail__h label">Your profession</h3>
-          {wagesLoading || !wageLayer ? (
+          {!outlookActive && (
+            outlooksLoading || !outlookLayer ? (
+              <p className="detail__loading">Loading outlook…</p>
+            ) : outlookDatum ? (
+              <Stat
+                size="md"
+                label={`Employment outlook · ${occupation.title}`}
+                value={outlookDatum.shown}
+                unit={outlookDatum.shownUnit}
+                period={outlookDatum.period}
+                periodType="period"
+                qualifier={outlookDatum.qualifier}
+                flags={outlookDatum.flags}
+                missingReason={outlookDatum.reason}
+                sourceId={outlookDatum.obs?.sourceId}
+              />
+            ) : null
+          )}
+          {wageActive ? null : wagesLoading || !wageLayer ? (
             <p className="detail__loading">Loading wages…</p>
           ) : wageDatum ? (
             <Stat
@@ -193,6 +220,11 @@ export function PlaceDetail({
           ) : (
             <MissingValue reason="No wage cell for this place." />
           )}
+          <p className="detail__profile">
+            <Link className="link" to={`/jobs/occupation/${occupation.noc}?place=${encodeURIComponent(place.id)}`}>
+              Open the occupation profile →
+            </Link>
+          </p>
         </section>
       )}
 

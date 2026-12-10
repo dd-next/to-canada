@@ -4,6 +4,7 @@
  * returns an em dash so a missing value is never rendered as 0.
  */
 import type { Flag, GeoRef, MetricDef, Observation, Unit } from '../types/contract';
+import { outlookLabel } from './outlook';
 
 export const MINUS = '−';
 export const NBSP = ' ';
@@ -123,6 +124,8 @@ export function unitLabel(unit: Unit): string {
       return 'per 1,000 residents';
     case 'months':
       return 'months';
+    case 'rating':
+      return 'ESDC employment-outlook rating';
     default:
       return unitSuffix(unit);
   }
@@ -143,6 +146,8 @@ export function formatValue(v: number | null | undefined, unit: Unit, decimals?:
   const withUnit = opts.withUnit !== false;
   const d = opts.decimals ?? decimals ?? defaultDecimals(unit);
   switch (unit) {
+    case 'rating':
+      return outlookLabel(Math.round(v) - 1) ?? DASH;
     case 'CAD':
       return formatCAD(v, d, opts);
     case 'CAD_hour':
@@ -174,6 +179,7 @@ export function splitValue(v: number | null | undefined, unit: Unit, decimals?: 
   if (unit === 'CAD' || unit === 'CAD_hour' || unit === 'CAD_month' || unit === 'CAD_year')
     return { number: formatCAD(v, d, opts), suffix: unit === 'CAD' ? '' : unitSuffix(unit) };
   if (unit === 'persons' || unit === 'count') return { number: formatNumber(v, d, opts), suffix: '' };
+  if (unit === 'rating') return { number: formatValue(v, unit), suffix: '' };
   return { number: formatNumber(v, d, { ...opts, signed: unit === 'pp' }), suffix: unitSuffix(unit) };
 }
 
@@ -377,6 +383,8 @@ export function formatTick(v: number, unit: Unit, decimals = 0, compact = false)
       return formatNumber(v, d, { signed: true });
     case 'degC':
       return `${formatNumber(v, d)}°`;
+    case 'rating':
+      return formatValue(v, unit);
     default:
       return formatNumber(v, d, { compact });
   }

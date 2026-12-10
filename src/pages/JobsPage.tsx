@@ -10,6 +10,9 @@ import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import { JobDescription } from '../components/jobs/JobDescription';
+import { OccupationFinder } from '../components/jobs/OccupationFinder';
+import { occupationForJobFilters, occupationProfilePath, PROFILE_LINK_TEXT } from '../lib/occupationLinks';
+import type { Occupation } from '../types/contract';
 import type { DirectoryPosting, JobsSnapshot } from '../types/jobs';
 import '../styles/jobs.css';
 
@@ -37,6 +40,7 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
   const field = params.get('field') ?? '';
   const international = params.get('international') === '1';
   const filtering = Boolean(query || area || collection || mode || field || international);
+  const curated = occupationForJobFilters({ field, collection });
 
   const sorted = useMemo(() => [...snapshot.postings].sort((a, b) =>
     (b.postedDate ?? '').localeCompare(a.postedDate ?? '') || a.title.localeCompare(b.title) || a.id.localeCompare(b.id)
@@ -91,6 +95,10 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
         Open to applicants outside Canada
       </label>}
     </section>
+    {curated && <p className="jobs__occupation">
+      <Link className="link" to={occupationProfilePath(curated.noc, area || null)}>{PROFILE_LINK_TEXT} →</Link>
+      <span> {curated.title} (NOC {curated.noc})</span>
+    </p>}
     <div className="jobs__summary">
       <h2 ref={heading} tabIndex={-1} aria-live="polite">{formatNumber(results.length)} {results.length === 1 ? 'opening' : 'openings'}</h2>
       {filtering && <Button variant="ghost" size="sm" onClick={clear}>Clear filters</Button>}
@@ -156,6 +164,7 @@ function JobRow({ job, snapshot, params }: { job: DirectoryPosting; snapshot: Jo
 
 export default function JobsPage() {
   const feed = useJSON<JobsSnapshot>(JOBS_INDEX);
+  const occupations = useJSON<Occupation[]>('occupations.json');
   const [params] = useUrlState();
   const postings = feed.data?.postings;
   const [now, setNow] = useState(Date.now);
@@ -198,6 +207,13 @@ export default function JobsPage() {
         <SectionHeader level={1} kicker={job.employer} title={job.title}
           dek={[job.location, job.workplace].filter(Boolean).join(' · ')} />
         <JobDescription key={job.id} job={job} />
+        {(() => {
+          const curated = occupationForJobFilters({ field: job.fields?.length === 1 ? job.fields[0] : null });
+          return curated && <p className="jobs__occupation">
+            <Link className="link" to={occupationProfilePath(curated.noc)}>{PROFILE_LINK_TEXT} →</Link>
+            <span> {curated.title} (NOC {curated.noc})</span>
+          </p>;
+        })()}
         <HiringConditions job={job} />
         <JobSources job={job} snapshot={feed.data} />
         <OriginalPosting job={job} snapshot={feed.data} />
@@ -206,6 +222,9 @@ export default function JobsPage() {
   }
   return <div className="page jobs">
     <SectionHeader level={1} title="Jobs in Canada" dek="Search Canadian openings, read the job descriptions here and apply through the original posting." />
+    <section className="jobs__explore" aria-label="Explore an occupation">
+      <OccupationFinder occupations={occupations.data} loading={occupations.loading} error={occupations.error} />
+    </section>
     {feed.loading && <p className="app-status" role="status">Loading openings…</p>}
     {feed.error && <EmptyState title="The jobs directory could not be loaded"><p>Reload this page to try again.</p></EmptyState>}
     {feed.data && <>

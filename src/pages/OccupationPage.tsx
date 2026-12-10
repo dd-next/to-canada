@@ -1,0 +1,140 @@
+import { useEffect, useMemo, type ReactNode } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import type { Occupation, WageTable } from '../types/contract';
+import type { OutlookTable } from '../types/outlooks';
+import type { JobSearchConfig } from '../adapters/jobs';
+import { useCore } from '../data/core';
+import { useJSON } from '../data/useJSON';
+import { PRODUCT } from '../config';
+import { useSearchParamState } from '../lib/state';
+import { OccupationFinder } from '../components/jobs/OccupationFinder';
+import { OpeningsSection, SearchSection } from '../components/occupation/OpeningsSection';
+import { OutlookSection } from '../components/occupation/OutlookSection';
+import { WagesSection } from '../components/occupation/WagesSection';
+import { ProfileSection } from '../components/place/ProfileSection';
+import { EmptyState } from '../components/ui/EmptyState';
+import { Kicker } from '../components/ui/SectionHeader';
+import { Select } from '../components/ui/Select';
+import '../styles/place.css';
+import '../styles/occupation.css';
+
+/**
+ * Occupation profile: /jobs/occupation/:noc?place=<placeId>.
+ *
+ * Sections are listed in SECTIONS so that later stages add one entry each:
+ *   STAGE 2 (job vacancies and offered wages, Statistics Canada Job Vacancy and Wage Survey):
+ *     insert a 'vacancies' section after 'wages'. Offered wages must stay separate from the Job Bank wages above.
+ *   STAGE 3 (regulated professions / licensing by province):
+ *     insert a 'licensing' section after 'search', or before 'openings' if it should lead.
+ */
+interface SectionSpec {
+  id: string;
+  title: string;
+  dek: string;
+  render: () => ReactNode;
+}
+
+function usePageTitle(title: string) {
+  useEffect(() => {
+    const prev = document.title;
+    document.title = title;
+    return () => {
+      document.title = prev;
+    };
+  }, [title]);
+}
+
+export default function OccupationPage() {
+  const { noc = '' } = useParams();
+  const core = useCore();
+  const occupations = useJSON<Occupation[]>('occupations.json');
+  const occupation = occupations.data?.find((o) => o.noc === noc) ?? null;
+  const [placeParam, setPlaceParam] = useSearchParamState('place');
+  const place = placeParam ? (core.placeById.get(placeParam) ?? null) : null;
+  const known = !!occupation;
+  const outlooks = useJSON<OutlookTable>(known ? 'outlooks.json' : null);
+  const wages = useJSON<WageTable>(known ? 'wages.json' : null);
+  const jobs = useJSON<JobSearchConfig>(known ? 'job_search.json' : null);
+  usePageTitle(occupation ? `${occupation.title} — occupation profile — ${PRODUCT.name}` : `Occupation profile — ${PRODUCT.name}`);
+
+  const placeOptions = useMemo(
+    () => [{ value: '', label: 'Choose a place' }, ...[...core.places].sort((a, b) => a.name.localeCompare(b.name)).map((p) => ({ value: p.id, label: `${p.name}, ${p.province}` }))],
+    [core.places],
+  );
+
+  if (occupations.loading) return <div className="page occ"><p className="app-status" role="status">Loading occupation…</p></div>;
+  if (occupations.error)
+    return (
+      <div className="page occ">
+        <EmptyState title="The occupation list could not be loaded"><p>Reload this page to try again.</p></EmptyState>
+      </div>
+    );
+  if (!occupation)
+    return (
+      <div className="page occ">
+        <Kicker>Jobs · Occupation profile</Kicker>
+        <h1 className="h1">No occupation with code “{noc}”.</h1>
+        <p className="dek">Occupations use Statistics Canada’s five-digit NOC 2021 codes. Search by name or code to find the one you mean.</p>
+        <div className="occ__find"><OccupationFinder occupations={occupations.data} placeId={place?.id} label="Find an occupation" /></div>
+      </div>
+    );
+
+  const placeHref = (id: string) => `/jobs/occupation/${occupation.noc}?place=${encodeURIComponent(id)}`;
+  const SECTIONS: SectionSpec[] = [
+    {
+      id: 'outlook',
+      title: 'Employment outlook',
+      dek: 'ESDC’s three-year assessment of employment prospects, by economic region.',
+      render: () => <OutlookSection occupation={occupation} place={place} places={core.places} outlooks={outlooks} placeHref={placeHref} />,
+    },
+    {
+      id: 'wages',
+      title: 'Wages',
+      dek: 'What people employed in this occupation earn, from Job Bank.',
+      render: () => <WagesSection occupation={occupation} place={place} wages={wages} />,
+    },
+    // STAGE 2: { id: 'vacancies', ... } goes here (see the note above).
+    {
+      id: 'openings',
+      title: 'Openings',
+      dek: 'Current postings in our jobs directory.',
+      render: () => <OpeningsSection occupation={occupation} place={place} />,
+    },
+    {
+      id: 'search',
+      title: 'Search Job Bank',
+      dek: 'Official searches for this occupation group.',
+      render: () => <SearchSection occupation={occupation} place={place} jobs={jobs} />,
+    },
+    // STAGE 3: { id: 'licensing', ... } goes here (see the note above).
+  ];
+
+  return (
+    <div className="page occ">
+      <header className="occ__head">
+        <Link className="link occ__back" to="/jobs">← Jobs</Link>
+        <Kicker>Occupation profile · NOC {occupation.noc}</Kicker>
+        <h1 className="h1">{occupation.title}</h1>
+        <p className="dek">
+          NOC {occupation.noc} · TEER {occupation.teer} · {occupation.broadTitle}
+        </p>
+        {occupation.examples && occupation.examples.length > 0 && (
+          <p className="occ__examples">
+            <span className="label">Example job titles</span> {occupation.examples.join(' · ')}
+          </p>
+        )}
+        <div className="occ__controls">
+          <Select label="See it for a place" value={place?.id ?? ''} onChange={(v) => setPlaceParam(v || null, { replace: true })} options={placeOptions} />
+          <OccupationFinder occupations={occupations.data} placeId={place?.id} label="Another occupation" />
+        </div>
+      </header>
+      <div className="occ__body">
+        {SECTIONS.map((s, i) => (
+          <ProfileSection key={s.id} id={s.id} num={String(i + 1).padStart(2, '0')} title={s.title} dek={s.dek}>
+            {s.render()}
+          </ProfileSection>
+        ))}
+      </div>
+    </div>
+  );
+}
