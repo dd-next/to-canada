@@ -79,6 +79,18 @@ async function main() {
       await page.getByText('No schools match these filters').waitFor();
       assert.equal(await listingFilter.isChecked(), true);
     }
+    for (const [query, campusLabel] of [['Orizon Aviation', 'Orizon Aviation'], ['Collège Laflèche', 'École de Pilotage']]) {
+      await go('/study/schools?q=' + encodeURIComponent(query));
+      const row = page.locator('article.study-school').first();
+      const flight = row.getByRole('link', { name: new RegExp(campusLabel, 'i') });
+      assert.match(await flight.getAttribute('href'), /details-flight/);
+      const details = row.locator('a[href*="details.html"]');
+      assert.notEqual(await details.first().innerText(), await flight.innerText());
+    }
+    await go('/study/schools');
+    await page.getByLabel('Province or territory').selectOption('NU');
+    await page.getByText('No schools match these filters').waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('province'), 'NU');
     await go('/place/toronto#study');
     const group = page.locator('#study details summary').first();
     await group.press('Enter');

@@ -52,11 +52,15 @@
  {
   "id": "field",
   "title": "When the field of study matters",
-  "text": "For study permit applications from November 1, 2024, IRCC generally checks the field for college, polytechnic and other non-degree programs, including other university programs. Bachelor’s, master’s and doctoral degrees are exempt. Eligible flight-school graduates have separate rules. Ask the school for the six-digit CIP code.",
+  "text": "IRCC assesses your field of study for a PGWP when you applied for both your study permit and your PGWP on or after November 1, 2024. Graduates of bachelor’s, master’s and doctoral programs and graduates of PGWP-eligible flight schools are exempt. For other credentials, including other degrees, ask your school for the program’s six-digit CIP code. It must be eligible on the date of either application.",
   "quotes": [
+   "you may need to meet a field of study requirement to be eligible for a post-graduation work permit (PGWP).",
+   "You submitted your PGWP application before November 1, 2024, regardless of level of study.",
+   "You graduated from a PGWP-eligible flight school.",
    "You graduated with a bachelor’s degree, master’s degree or doctoral degree.",
    "You applied for a study permit before November 1, 2024.",
-   "6-digit CIP codes based on the CIP Canada 2021"
+   "You must graduate from a program that’s on the list of currently eligible Classification of Instructional Programs (CIP) codes when you submit your study permit application or PGWP application",
+   "Contact your DLI for more information about the program and applicable 6-digit CIP codes"
   ],
   "sourceId": "ircc-study-policy-fields",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html",

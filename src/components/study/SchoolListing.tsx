@@ -19,21 +19,29 @@ export function ProgramCaveat() {
   return <p className="study-note">Not every program at a listed school qualifies. Check its type and length, the field of study for most college programs, language test requirements and how the program is delivered. <VerificationLinks /></p>;
 }
 
-export default function SchoolListing({ school, campuses }: { school: StudySchool; campuses: Campus[] }) {
+function CampusRows({ campuses }: { campuses: Campus[] }) {
+  const rows = new Map<string, { campus: Campus; cities: Set<string> }>();
+  for (const campus of campuses) {
+    const key = JSON.stringify([campus.institutionName, campus.province, campus.sourceCity, campus.campus, campus.pgwpPrograms]);
+    const row = rows.get(key) ?? { campus, cities: new Set<string>() };
+    if (campus.city) row.cities.add(campus.city);
+    rows.set(key, row);
+  }
+  return <ul className="study-detail-links">{[...rows].map(([key, { campus, cities }]) => {
+    const labels = [campus.institutionName];
+    if (campus.campus && campus.campus !== campus.sourceCity && !cities.has(campus.campus)) labels.push(campus.campus);
+    labels.push([[...cities].join(', '), campus.province].filter(Boolean).join(', '));
+    const label = labels.join(' · ');
+    const links = campus.pgwpPrograms.flatMap(p => p.url ? [<a key={p.url} href={p.url}>{p.text} — {label}</a>] : []);
+    return <li key={key}>{links.length ? links : label}</li>;
+  })}</ul>;
+}
+
+export default function SchoolListing({ school, campuses, matchedName }: { school: StudySchool; campuses: Campus[]; matchedName?: string }) {
   const listed = campuses.filter(c => c.pgwpListed);
   const other = campuses.filter(c => !c.pgwpListed);
-  const cities = (group: Campus[]) => [...new Set(group.map(c => [c.city, c.province].filter(Boolean).join(', ')))].join(' · ');
   const localNames = [...new Set(campuses.map(c => c.institutionName))];
-  const displayName = localNames.length === 1 ? localNames[0] : school.name;
-  const details = new Map<string, { text: string; places: Set<string> }>();
-  for (const campus of listed) {
-    for (const program of campus.pgwpPrograms) {
-      if (!program.url) continue;
-      const entry = details.get(program.url) ?? { text: program.text, places: new Set<string>() };
-      entry.places.add(campus.city || campus.province);
-      details.set(program.url, entry);
-    }
-  }
+  const displayName = matchedName ?? (localNames.length === 1 ? localNames[0] : school.name);
   return <article className="study-school">
     <div className="study-school__heading">
       <h3 className="h3">{displayName}</h3>
@@ -41,10 +49,8 @@ export default function SchoolListing({ school, campuses }: { school: StudySchoo
     </div>
     <p>{school.publicPrivate} · {school.institutionType ?? 'Institution type unavailable'}</p>
     <p className="study-version">IRCC list updated <time dateTime={school.sourceUpdated}>{formatDate(school.sourceUpdated)}</time></p>
-    {listed.length > 0 && <p><strong>Listed by IRCC as offering PGWP-eligible programs</strong><br />{cities(listed)}</p>}
-    {other.length > 0 && <p><strong>No PGWP listing for these campuses in this edition</strong><br />{cities(other)}</p>}
-    {details.size > 0 && <ul className="study-detail-links">{[...details].map(([url, item]) =>
-      <li key={url}><a href={url}>{item.text} — {[...item.places].join(', ')}</a></li>)}</ul>}
+    {listed.length > 0 && <><p><strong>Listed by IRCC as offering PGWP-eligible programs</strong></p><CampusRows campuses={listed} /></>}
+    {other.length > 0 && <><p><strong>No PGWP listing for these campuses in this edition</strong></p><CampusRows campuses={other} /></>}
     <ProgramCaveat />
   </article>;
 }

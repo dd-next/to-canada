@@ -183,8 +183,8 @@
   "latestRelease": "2026-11-23",
   "status": "current",
   "note": "IRCC directory and table read. Page modified 2026-11-23.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T20:08:51+00:00"
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T20:23:00+00:00"
  },
  {
   "sourceId": "ircc-dli-institution-types",
@@ -194,8 +194,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
-  "lastSuccessfulCheckAt": "2026-12-10T20:08:51+00:00"
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T20:23:00+00:00"
  },
  {
   "sourceId": "ircc-doctors",
@@ -370,7 +370,7 @@
   "latestRelease": "2026-09-02",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -381,7 +381,7 @@
   "latestRelease": "2026-11-23",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -392,7 +392,7 @@
   "latestRelease": "2026-06-24",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -403,7 +403,7 @@
   "latestRelease": "2026-12-01",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -414,7 +414,7 @@
   "latestRelease": "2026-03-09",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -425,7 +425,7 @@
   "latestRelease": "2026-08-28",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -436,7 +436,7 @@
   "latestRelease": "2026-04-15",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -458,7 +458,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -700,7 +700,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -711,7 +711,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T20:08:51+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {

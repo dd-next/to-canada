@@ -7,7 +7,7 @@ import SchoolListing, { ProgramCaveat } from '../components/study/SchoolListing'
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { formatNumber } from '../lib/format';
-import { provinceName } from '../lib/places';
+import { PROVINCE_ORDER, provinceName } from '../lib/places';
 import { useUrlState } from '../lib/state';
 import type { SchoolDirectory } from '../types/study';
 import '../styles/study.css';
@@ -32,7 +32,7 @@ export default function StudySchoolsPage({ immigration = false }: { immigration?
   const listed = params.has('pgwp') ? params.get('pgwp') === '1' : immigration;
   const facets = useMemo(() => {
     const schools = feed.data?.schools ?? [];
-    return { provinces: sorted(schools.flatMap(s => s.provinces)), kinds: sorted(schools.flatMap(s => s.institutionType ? [s.institutionType] : [])),
+    return { kinds: sorted(schools.flatMap(s => s.institutionType ? [s.institutionType] : [])),
       sectors: sorted(schools.map(s => s.publicPrivate)) };
   }, [feed.data]);
   const matches = useMemo(() => {
@@ -42,9 +42,12 @@ export default function StudySchoolsPage({ immigration = false }: { immigration?
       const campuses = school.campuses.filter(c => (!province || c.province === province) && (!place || c.placeId === place));
       const eligible = campuses.filter(c => !listed || c.pgwpListed);
       if (!eligible.length) return [];
-      const nameMatch = [school.dliNumber, ...eligible.map(c => c.institutionName)].some(s => fold(s).includes(query));
-      if (!nameMatch && !eligible.some(c => fold(c.city).includes(query))) return [];
-      return [{ school, campuses }];
+      const named = query ? eligible.filter(c => fold(c.institutionName).includes(query)) : [];
+      if (query && !fold(school.dliNumber).includes(query) && !named.length &&
+          !eligible.some(c => fold(c.city).includes(query) || fold(c.campus).includes(query))) return [];
+      const names = new Set(named.map(c => c.institutionName));
+      const matchedName = names.size === 1 ? named[0].institutionName : undefined;
+      return [{ school, campuses, matchedName }];
     }).sort((a,b) => a.school.name.localeCompare(b.school.name, 'en-CA') || a.school.dliNumber.localeCompare(b.school.dliNumber));
   }, [feed.data, q, province, place, sector, kind, listed]);
   const pageCount = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
@@ -59,13 +62,13 @@ export default function StudySchoolsPage({ immigration = false }: { immigration?
   return <div className="page study">
     <SectionHeader level={1} title={immigration ? 'Study & PGWP' : 'Designated learning institutions'}
       dek={immigration ? 'This directory opens with IRCC’s PGWP listing filter selected. Choose a campus and confirm your specific program with IRCC.' :
-        'Search post-secondary schools by name, campus city or DLI number. The PGWP listing can vary between campuses of the same school.'} />
+        'Search post-secondary schools by name, campus, city or DLI number. The PGWP listing can vary between campuses of the same school.'} />
     <p>IRCC sometimes lists several campuses under one city. Open the official directory to confirm a campus address.</p>
     <ProgramCaveat />
     <section className="study-filters" aria-label="Filter schools">
       <label className="field"><span className="field__label label">Search schools</span>
-        <input type="search" value={q} onChange={e => change('q', e.target.value, true)} placeholder="School, city or DLI number" /></label>
-      <Select label="Province or territory" value={province} onChange={v => change('province', v)} options={options('All provinces and territories', facets.provinces, province, provinceName)} />
+        <input type="search" value={q} onChange={e => change('q', e.target.value, true)} placeholder="School, campus, city or DLI number" /></label>
+      <Select label="Province or territory" value={province} onChange={v => change('province', v)} options={options('All provinces and territories', PROVINCE_ORDER, province, provinceName)} />
       <Select label="Place" value={place} onChange={v => change('place', v)} options={options('All places', sorted(places.map(p => p.id)), place, id => places.find(p => p.id === id)?.name ?? id)} />
       <Select label="Public or private" value={sector} onChange={v => change('sector', v)} options={options('All sectors', facets.sectors, sector)} />
       <Select label="Institution type" value={kind} onChange={v => change('type', v)} options={options('All institution types', [...facets.kinds, 'unknown'], kind, v => v === 'unknown' ? 'Type unavailable' : v)} />
@@ -79,8 +82,8 @@ export default function StudySchoolsPage({ immigration = false }: { immigration?
         {(q || province || place || sector || kind || listed) && <Button variant="ghost" size="sm" onClick={clear}>Clear filters</Button>}
       </div>
       {matches.length === 0 && <EmptyState title="No schools match these filters">Try another place, school name or listing status.</EmptyState>}
-      <div className="study-list">{matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(({ school, campuses }) =>
-        <SchoolListing key={school.dliNumber} school={school} campuses={campuses} />)}</div>
+      <div className="study-list">{matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(({ school, campuses, matchedName }) =>
+        <SchoolListing key={school.dliNumber} school={school} campuses={campuses} matchedName={matchedName} />)}</div>
       {pageCount > 1 && <nav className="study-pagination" aria-label="School result pages">
         <Button disabled={page === 1} onClick={() => turnPage(page - 1)}>Previous</Button>
         <span>Page {page} of {pageCount}</span>

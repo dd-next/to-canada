@@ -51,18 +51,36 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn("alberta-bible-college.html", bible_college["pgwpPrograms"][0]["url"])
 
     def test_rejects_changed_tab_contract_or_partial_inventory(self):
+        inventory = dli.parse_page(self.html)[2]
         with self.assertRaisesRegex(ValueError, "missing"):
             dli.parse_page(self.html.replace('id="dli-table-pgwp"', 'id="other"'))
         with self.assertRaisesRegex(ValueError, "filter changed"):
             dli.parse_page(self.html.replace("(Details|Yes)", "(Yes)"))
         with self.assertRaisesRegex(ValueError, "disagree"):
-            dli.parse_rows({"data": self.raw["data"][:-1]}, dli.parse_page(self.html)[2])
+            dli.parse_rows({"data": self.raw["data"][:-1]}, inventory)
         original = self.raw["data"][0]
         for broken in ({}, {"data": []}, {"data": [dict(original, PGWP="unknown")]},
                        {"data": [{**original, "HTML": "<a href='https://example.org/test'>Details</a>", "PGWP": "Details"}]},
                        {"data": [{**original, "DLI #": "123"}]}):
             with self.subTest(broken=broken), self.assertRaises(ValueError):
-                dli.parse_rows(broken)
+                dli.parse_rows(broken, inventory)
+
+    def test_absent_or_truncated_independent_inventory_rejects_a_valid_json_subset(self):
+        for fragment in (self.html.partition("<noscript>")[0], self.html.partition("</tbody>")[0]):
+            with self.subTest(fragment=fragment), self.assertRaisesRegex(ValueError, "independent HTML campus inventory"):
+                dli.parse_page(fragment)
+        one_valid_row = {"data": self.raw["data"][:1]}
+        with self.assertRaisesRegex(ValueError, "independent HTML campus inventory"):
+            dli.parse_rows(one_valid_row, {})
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            dli.parse_rows(one_valid_row, dli.parse_page(self.html)[2])
+
+    def test_inventory_verifies_campuses_and_listing_status_within_a_dli(self):
+        inventory = dli.parse_page(self.html)[2]
+        for change in ({"City": "Vaughan"}, {"PGWP": "Yes", "HTML": "Yes"}):
+            altered = [dict(row, **change) if row["City"] == "Ottawa" else row for row in self.raw["data"]]
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "disagree"):
+                dli.parse_rows({"data": altered}, inventory)
 
     def test_source_dates_support_both_publisher_templates(self):
         for markup in ('<time property="dateModified">2026-11-23</time>',

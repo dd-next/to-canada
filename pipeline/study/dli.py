@@ -25,6 +25,10 @@ ALL_TABLE = "dli-table-template-all"
 PGWP_TABLE = "dli-table-pgwp"
 
 
+def inventory_row(*fields: str) -> tuple[str, ...]:
+    return tuple(" ".join(field.split()) for field in fields)
+
+
 def official_url(relative: str, base: str) -> str:
     url = urljoin(base, relative)
     parts = urlsplit(url)
@@ -48,7 +52,9 @@ class DirectoryPage(HTMLParser):
         self.noscript = False
         self.cells = []
         self.cell = None
-        self.html_ids = Counter()
+        self.inventory_table = False
+        self.inventory_closed = False
+        self.inventory = Counter()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -69,7 +75,7 @@ class DirectoryPage(HTMLParser):
             self.noscript = True
         if self.noscript and tag == "tr":
             self.cells = []
-        if self.noscript and tag == "td":
+        if self.noscript and tag in ("th", "td"):
             self.cell = []
 
     def handle_data(self, data):
@@ -84,11 +90,22 @@ class DirectoryPage(HTMLParser):
             if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
                 self.dates.add(date.fromisoformat(value).isoformat())
             self.date_tag = None
-        if tag == "td" and self.cell is not None:
+        if tag in ("th", "td") and self.cell is not None:
             self.cells.append("".join(self.cell).strip())
             self.cell = None
-        if tag == "tr" and self.noscript and len(self.cells) >= 3 and re.fullmatch(r"O\d+", self.cells[2]):
-            self.html_ids[self.cells[2]] += 1
+        if tag == "tr" and self.noscript:
+            if self.cells[:5] == ["Province", "Institution", "DLI #", "City", "Campus"]:
+                self.inventory_table = True
+            elif self.inventory_table:
+                if len(self.cells) != 8 or not re.fullmatch(r"O\d+", self.cells[2]):
+                    raise ValueError("Malformed row in the independent HTML campus inventory")
+                province, name, number, city, campus, _, program, ownership = self.cells
+                # The accessibility span following the Details link names the institution.
+                indicator = "Details" if program.startswith("Details") else program
+                self.inventory[inventory_row(province, name, number, city, campus, indicator, ownership)] += 1
+        if tag == "table" and self.inventory_table:
+            self.inventory_closed = True
+            self.inventory_table = False
         if tag == "noscript":
             self.noscript = False
 
@@ -121,7 +138,9 @@ def parse_page(html: str) -> tuple[str, str, Counter]:
     if (len(filters) != 1 or not filters[0].get("regex") or filters[0]["value"] not in ("(Details|Yes)", "(Yes|Details)")
             or displayed[filters[0]["column"]] != "HTML"):
         raise ValueError("IRCC PGWP tab filter changed")
-    return page.source_date(), urls.pop(), page.html_ids
+    if not page.inventory or not page.inventory_closed:
+        raise ValueError("Missing or incomplete independent HTML campus inventory")
+    return page.source_date(), urls.pop(), page.inventory
 
 
 class ProgramCell(HTMLParser):
@@ -160,10 +179,13 @@ class ProgramCell(HTMLParser):
             self.url = None
 
 
-def parse_rows(payload: dict, html_ids: Counter | None = None) -> list[dict]:
+def parse_rows(payload: dict, html_inventory: Counter) -> list[dict]:
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list) or not payload["data"]:
         raise ValueError("IRCC DLI source has no campus rows")
+    if not html_inventory:
+        raise ValueError("Missing independent HTML campus inventory")
     result = []
+    inventory = Counter()
     for index, row in enumerate(payload["data"], 1):
         try:
             number, name, province, ownership, indicator = (
@@ -183,10 +205,11 @@ def parse_rows(payload: dict, html_ids: Counter | None = None) -> list[dict]:
                 raise ValueError("unexpected number, institution, province, ownership or PGWP cell")
         except (AttributeError, KeyError, TypeError, ValueError) as error:
             raise ValueError(f"Invalid IRCC DLI row {index}: {error}") from error
+        inventory[inventory_row(province, name, number, city, campus, indicator, ownership)] += 1
         result.append({"dliNumber": number, "name": name, "province": PROVINCES[province],
                        "city": city, "campus": campus, "publicPrivate": ownership,
                        "pgwpListed": listed, "pgwpPrograms": programs.programs})
-    if html_ids and Counter(r["dliNumber"] for r in result) != html_ids:
+    if inventory != html_inventory:
         raise ValueError("IRCC DLI JSON and HTML campus inventories disagree")
     if not any(r["city"] for r in result):
         raise ValueError("IRCC directory contains no campus cities")
@@ -195,9 +218,9 @@ def parse_rows(payload: dict, html_ids: Counter | None = None) -> list[dict]:
 
 def read_directory(max_age_days: float | None = None) -> tuple[str, str, list[dict], str]:
     page = fetch(DLI_URL, max_age_days=max_age_days)
-    updated, url, html_ids = parse_page(page.read_text(encoding="utf-8"))
+    updated, url, inventory = parse_page(page.read_text(encoding="utf-8"))
     data = fetch(url, max_age_days=max_age_days)
-    rows = parse_rows(json.loads(data.read_text(encoding="utf-8-sig")), html_ids)
+    rows = parse_rows(json.loads(data.read_text(encoding="utf-8-sig")), inventory)
     return updated, meta_for(data)["retrievedAt"], rows, url
 
 
