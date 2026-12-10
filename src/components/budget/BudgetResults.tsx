@@ -66,7 +66,10 @@ function Big({ label, value, tone, hint }: { label: string; value: string; tone?
 export function BudgetResults({ result, income, savings, placeName, rentMissing }: Props) {
   const r = result;
   const nothing = r.monthlySpending === 0 && !rentMissing && r.breakdown.length === 0;
-  const balance = rentMissing ? null : r.monthlyBalance;
+  const balance = r.monthlyBalance;
+  const required = r.missingRequiredRecurring;
+  const missingMonthly = required.length ? `Enter ${list(required.map(x => x.toLowerCase()))} to complete the total.` : undefined;
+  const missingArrival = r.missingOneTime.length ? `Complete ${list(r.missingOneTime.map(x => x.toLowerCase()))} to see the total.` : undefined;
   const shortfall = r.savingsAfterArrival !== null && r.savingsAfterArrival < 0;
   return (
     <div className="bres">
@@ -74,16 +77,16 @@ export function BudgetResults({ result, income, savings, placeName, rentMissing 
         <div className="bres__grid">
           <Big
             label="Monthly spending"
-            value={rentMissing ? '—' : formatCAD(r.monthlySpending)}
-            hint={rentMissing ? 'Enter a rent to complete the total.' : r.missingRecurring.length ? `Incomplete — no amount for ${list(r.missingRecurring.map((m) => m.toLowerCase()))}.` : nothing ? 'Nothing entered yet.' : undefined}
+            value={missingMonthly ? '—' : formatCAD(r.monthlySpending)}
+            hint={missingMonthly ?? (r.missingRecurring.length ? `Incomplete — no amount for ${list(r.missingRecurring.map((m) => m.toLowerCase()))}.` : nothing ? 'Nothing entered yet.' : undefined)}
           />
           <Big
             label="Monthly balance"
             value={balance === null ? '—' : formatCAD(balance)}
             tone={balance !== null && balance < 0 ? 'bad' : undefined}
-            hint={balance === null ? (rentMissing ? 'Needs a rent so spending is complete.' : 'Enter your take-home income to see income minus spending.') : balance < 0 ? 'Spending is higher than income.' : 'Income minus spending.'}
+            hint={balance === null ? (missingMonthly ?? 'Enter your take-home income to see income minus spending.') : balance < 0 ? 'Spending is higher than income.' : 'Income minus spending.'}
           />
-          <Big label="One-time arrival costs" value={formatCAD(r.oneTimeTotal)} hint={r.oneTimeTotal === 0 ? 'None entered.' : undefined} />
+          <Big label="One-time arrival costs" value={r.oneTimeTotal === null ? '—' : formatCAD(r.oneTimeTotal)} hint={missingArrival ?? (r.oneTimeTotal === 0 ? 'None entered.' : undefined)} />
           <Big
             label="Savings after arrival"
             value={r.savingsAfterArrival === null ? '—' : formatCAD(r.savingsAfterArrival)}
@@ -91,7 +94,7 @@ export function BudgetResults({ result, income, savings, placeName, rentMissing 
             hint={
               savings === null
                 ? 'Enter your savings on arrival.'
-                : shortfall
+                : missingArrival ? missingArrival : shortfall
                   ? `One-time costs are ${formatCAD(-r.savingsAfterArrival!)} more than your savings.`
                   : 'Savings minus one-time costs.'
             }

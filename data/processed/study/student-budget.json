@@ -1,0 +1,279 @@
+{
+ "sourceId": "statcan-37-10-0045-01",
+ "sourceUpdated": "2026-09-16",
+ "retrievedAt": "2026-12-10T20:00:02+00:00",
+ "priceBasis": "Current dollars",
+ "period": "2026/2027",
+ "byProvince": {
+  "NL": {
+   "undergraduate": {
+    "value": 18911,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 6996,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "PE": {
+   "undergraduate": {
+    "value": 22067,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 14202,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "NS": {
+   "undergraduate": {
+    "value": 31057,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 26230,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "NB": {
+   "undergraduate": {
+    "value": 20029,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 16691,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "QC": {
+   "undergraduate": {
+    "value": 36879,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 24694,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "ON": {
+   "undergraduate": {
+    "value": 50088,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 28900,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "MB": {
+   "undergraduate": {
+    "value": 23160,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 14030,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "SK": {
+   "undergraduate": {
+    "value": 33496,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 9807,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "AB": {
+   "undergraduate": {
+    "value": 36369,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 18302,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "BC": {
+   "undergraduate": {
+    "value": 40314,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": 27612,
+    "status": "",
+    "symbol": "",
+    "flags": [
+     "preliminary"
+    ]
+   }
+  },
+  "YT": {
+   "undergraduate": {
+    "value": null,
+    "status": "..",
+    "symbol": "",
+    "flags": [
+     "not_available",
+     "preliminary"
+    ]
+   },
+   "graduate": {
+    "value": null,
+    "status": "..",
+    "symbol": "",
+    "flags": [
+     "not_available",
+     "preliminary"
+    ]
+   }
+  }
+ },
+ "permitFee": 150,
+ "biometricsIndividual": 85,
+ "biometricsFamily": 170,
+ "familyMinimums": [
+  23448,
+  29192,
+  35888,
+  43572,
+  49419,
+  55736,
+  62054
+ ],
+ "additionalPerson": 6318,
+ "effectiveFrom": "2026-09-01",
+ "fundsRegion": "All provinces and territories except Quebec",
+ "workHours": 24,
+ "sources": {
+  "fees": {
+   "sourceId": "ircc-study-policy-fees",
+   "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
+   "sourceUpdated": "2026-12-01",
+   "retrievedAt": "2026-12-10T19:32:17+00:00",
+   "status": "ok",
+   "needsReview": false,
+   "reviewDue": "2027-03-10"
+  },
+  "funds": {
+   "sourceId": "ircc-study-policy-funds",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+   "sourceUpdated": "2026-08-28",
+   "retrievedAt": "2026-12-10T19:32:16+00:00",
+   "status": "ok",
+   "needsReview": false,
+   "reviewDue": "2027-03-10"
+  },
+  "work": {
+   "sourceId": "ircc-study-policy-work",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
+   "sourceUpdated": "2026-04-15",
+   "retrievedAt": "2026-12-10T19:32:16+00:00",
+   "status": "ok",
+   "needsReview": false,
+   "reviewDue": "2027-03-10"
+  },
+  "biometrics": {
+   "sourceId": "ircc-study-biometrics",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/biometrics/need-biometrics.html",
+   "sourceUpdated": "2026-11-19",
+   "retrievedAt": "2026-12-10T21:32:57+00:00",
+   "status": "ok"
+  },
+  "quebec": {
+   "sourceId": "ircc-study-quebec-referral",
+   "url": "https://www.quebec.ca/en/education/study-quebec/required-conditions/costs-studies",
+   "sourceUpdated": null,
+   "retrievedAt": null,
+   "status": "partial",
+   "referralUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+   "referralUpdated": "2026-08-28",
+   "referralRetrievedAt": "2026-12-10T19:32:16+00:00"
+  },
+  "tuition": {
+   "sourceId": "statcan-37-10-0045-01",
+   "sourceUpdated": "2026-09-16",
+   "retrievedAt": "2026-12-10T20:00:02+00:00",
+   "priceBasis": "Current dollars",
+   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710004501",
+   "status": "ok"
+  }
+ }
+}

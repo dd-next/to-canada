@@ -12,6 +12,9 @@ const routes = [
   ['schools', '/study/schools', 'Designated learning institutions'],
   ['fields', '/study/fields', 'Fields of study for a PGWP'],
   ['students', '/study/students', 'International students by place'],
+  ['costs', '/study/costs', 'Tuition and graduate earnings'],
+  ['student-budget', '/budget?place=halifax&student=1', 'Arrival budget'],
+  ['compare', '/compare?compare=toronto,halifax,winnipeg', 'Side by side'],
   ['registered-nurses', '/jobs/occupation/31301', 'Registered nurses and registered psychiatric nurses'],
   ['immigration-study', '/immigration/study', 'Study & PGWP'],
   ['map-schools', '/?metric=study_dli_pgwp_count'],
@@ -245,6 +248,7 @@ async function main() {
       assert.equal(await page.locator('main h1').first().innerText(),
         JSON.parse(fs.readFileSync('public/data/insights/international-students.json', 'utf8')).title);
     }
+    await require('./check-study-costs-browser.cjs')(browser, base, JSON.parse(fs.readFileSync('public/data/study/student-budget.json', 'utf8')));
     const retained = await browser.newPage();
     try {
       const id = 'study-seneca-governance';

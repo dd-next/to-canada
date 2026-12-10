@@ -1,0 +1,34 @@
+Hierarchical structure,Code,Parent ,Class title
+Alternative primary groupings,01,,Education
+Sub-Grouping,13.,01,Education
+Subseries,13.12,13.,"Teacher education and professional development, specific levels and methods"
+Class,13.1202,13.12,Elementary education and teaching
+Alternative primary groupings,04,,Social and behavioural sciences and law
+Sub-Grouping,22.,04,Legal professions and studies
+Subseries,22.01,22.,"Law (LLB, JD, BCL)"
+Class,22.0101,22.01,"Law (LLB, JD, BCL)"
+Alternative primary groupings,05,,"Business, management and public administration"
+Sub-Grouping,30.16,05,Accounting and computer science
+Class,30.1601,30.16,Accounting and computer science
+Alternative primary groupings,06,,Physical and life sciences and technologies
+Sub-Grouping,30C,06,Other interdisciplinary physical and life sciences
+Subseries,30.10,30C,Biopsychology
+Class,30.1001,30.10,Biopsychology
+Alternative primary groupings,07,,"Mathematics, computer and information sciences"
+Sub-Grouping,30D,07,"Interdisciplinary mathematics, computer and information sciences"
+Subseries,30.70,30D,Data science
+Class,30.7001,30.70,"Data science, general"
+Alternative primary groupings,09,,"Agriculture, natural resources and conservation"
+Sub-Grouping,01.,09,Agricultural and veterinary sciences/services/operations and related fields
+Subseries,01.80,01.,Veterinary medicine (DVM)
+Class,01.8001,01.80,Veterinary medicine (DVM)
+Alternative primary groupings,10,,Health and related fields
+Sub-Grouping,51.,10,Health professions and related programs
+Subseries,51.04,51.,"Dentistry (DDS, DMD)"
+Class,51.0401,51.04,"Dentistry (DDS, DMD)"
+Subseries,51.12,51.,Medicine
+Class,51.1201,51.12,Medicine (MD)
+Subseries,51.17,51.,Optometry (OD)
+Class,51.1701,51.17,Optometry (OD)
+Subseries,51.20,51.,"Pharmacy, pharmaceutical sciences and administration"
+Class,51.2001,51.20,"Pharmacy (PharmD, BS, BSc, BPharm)"

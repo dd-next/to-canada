@@ -1,13 +1,15 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useCore } from '../data/core';
+import type { StudentBudgetData } from '../types/study-costs';
+import { studentRates } from '../components/budget/studentRates';
 import { useJSON } from '../data/useJSON';
 import type { Occupation, Place, WageTable } from '../types/contract';
 import { CompareTable } from '../components/compare/CompareTable';
 import { DotStrips } from '../components/compare/DotStrips';
 import { buildMeasures, type Measure } from '../components/compare/measures';
 import { ProfessionPicker } from '../components/explore/ProfessionPicker';
-import { buildModel, decodeScenario, encodeScenario, hasSharedNumbers, stripSharedNumbers, UNIT_TYPES, useScenario, type Scenario, type UnitType } from '../components/budget/scenario';
+import { buildModel, decodeScenario, encodeScenario, publicBudgetParams, hasSharedNumbers, stripSharedNumbers, UNIT_TYPES, useScenario, type Scenario, type UnitType } from '../components/budget/scenario';
 import { ButtonLink } from '../components/ui/Button';
 import { Combobox, type ComboOption } from '../components/ui/Combobox';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -40,13 +42,26 @@ function pickStripMeasures(measures: Measure[], unit: string): Measure[] {
   return out;
 }
 
+function sharingPatch(params: URLSearchParams, encoded: URLSearchParams | null) {
+  const patch: Record<string, string | null> = {};
+  const publicParams = new URLSearchParams(params);
+  stripSharedNumbers(publicParams);
+  for (const key of params.keys()) {
+    if (!encoded?.has(key) && (!publicParams.has(key) || (encoded && key === 'place'))) patch[key] = null;
+  }
+  if (encoded) for (const [key, value] of encoded) {
+    if (params.get(key) !== value) patch[key] = value;
+  }
+  return patch;
+}
+
 export default function ComparePage() {
   const core = useCore();
   const [params, updateUrl] = useUrlState();
   const validIds = useMemo(() => new Set(core.places.map((p) => p.id)), [core.places]);
   const tray = useCompareSelection('compare', validIds);
   const favourites = useFavourites();
-  const [stored] = useScenario();
+  const [stored, setScenario] = useScenario();
 
   const selected = useMemo(() => tray.ids.map((id) => core.placeById.get(id)!).filter(Boolean), [tray.ids, core.placeById]);
 
@@ -61,7 +76,10 @@ export default function ComparePage() {
 
   const measures = useMemo(() => buildMeasures(core, unit, noc ? (occupation ?? { noc, title: `NOC ${noc}` }) : null, wages.data), [core, unit, noc, occupation, wages.data]);
   const strips = useMemo(() => pickStripMeasures(measures, unit), [measures, unit]);
-  const models = useMemo(() => selected.map((p) => buildModel(core, p, scenario)), [core, selected, scenario]);
+  const studentData = useJSON<StudentBudgetData>(scenario.student ? 'study/student-budget.json' : null);
+  const models = useMemo(() => selected.map(p => buildModel(core, p, scenario, {
+    studyRates: studentRates(studentData.data, p.province, scenario.study.level),
+  })), [core, selected, scenario, studentData.data]);
 
   // ---- add places
   const search = useCallback(
@@ -75,17 +93,19 @@ export default function ComparePage() {
   );
   const favs = favourites.ids.filter((id) => validIds.has(id) && !tray.ids.includes(id));
 
-  const shareScenario = hasSharedNumbers(params);
+  const shareScenario = urlScenario;
   const toggleShare = (on: boolean) => {
-    const patch: Record<string, string | null> = {};
-    const clean = new URLSearchParams(params);
-    stripSharedNumbers(clean);
-    for (const k of params.keys()) if (!clean.has(k)) patch[k] = null;
-    if (on) for (const [k, v] of encodeScenario(scenario)) patch[k] = v;
-    updateUrl(patch);
+    if (!on && shareScenario) setScenario(() => scenario);
+    updateUrl(sharingPatch(params, on ? encodeScenario(scenario, { placeIds: tray.ids }) : null));
   };
+  useEffect(() => {
+    if (!shareScenario || !core.places.length) return;
+    // Changing a shared comparison also removes private overrides for the places it no longer displays.
+    const patch = sharingPatch(params, encodeScenario(scenario, { placeIds: tray.ids }));
+    if (Object.keys(patch).length) updateUrl(patch, { replace: true });
+  }, [core.places.length, params, scenario, shareScenario, tray.ids, updateUrl]);
   const budgetScenario = { ...scenario, placeId: selected[0]?.id ?? scenario.placeId };
-  const budgetHref = `/budget?${encodeScenario(budgetScenario)}`;
+  const budgetHref = `/budget?${publicBudgetParams(budgetScenario)}`;
 
   const suggestions = SUGGESTIONS.filter((s) => s.ids.every((id) => validIds.has(id)));
   const ready = selected.length > 0;
@@ -150,7 +170,7 @@ export default function ComparePage() {
               label="Housing type by bedrooms"
               options={UNIT_TYPES.map((u) => ({ value: u, label: unitTypeButton(u), title: u }))}
               value={unit}
-              onChange={(v) => updateUrl({ unit: unitTypeSlug(v) })}
+              onChange={(v) => updateUrl({ unit: unitTypeSlug(v), ...(shareScenario && v !== unit ? { rent: null } : {}) })}
               block
             />
           </div>
@@ -162,14 +182,17 @@ export default function ComparePage() {
           <strong>Budget scenario:</strong> {scenario.household} {scenario.household === 1 ? 'person' : 'people'} · take-home {scenario.income === null ? 'not entered' : `${formatCAD(scenario.income)}/mo`} · savings{' '}
           {scenario.savings === null ? 'not entered' : formatCAD(scenario.savings)}.{' '}
           {urlScenario ? 'These numbers came from the link you opened.' : 'Taken from your Budget page; they stay in this browser.'}{' '}
-          <Link to={budgetHref} className="link">
+          {scenario.student && <span>Coming to study. </span>}
+          <Link to={budgetHref} onClick={() => setScenario(() => budgetScenario)} className="link">
             Edit on Budget
           </Link>
         </p>
+        {scenario.student && studentData.loading && <p role="status">Loading student costs…</p>}
+        {scenario.student && studentData.error && <p role="alert">Student costs could not be loaded. Reload to calculate the full scenario.</p>}
         <label className="cmp-share">
           <input type="checkbox" checked={shareScenario} onChange={(e) => toggleShare(e.target.checked)} />
           <span>
-            Include the complete budget scenario in this page’s link. <em>Off by default. “Edit on Budget” also passes the complete scenario to that page.</em>
+            Include the complete budget scenario in this page’s link. <em>Off by default. “Edit on Budget” opens these inputs in this browser.</em>
           </span>
         </label>
       </section>

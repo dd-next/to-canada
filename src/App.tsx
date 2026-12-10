@@ -17,6 +17,7 @@ const ExpressEntryRoundsPage = lazy(() => import('./pages/ExpressEntryRoundsPage
 const UpdatesPage = lazy(() => import('./pages/UpdatesPage'));
 const LmiaPage = lazy(() => import('./pages/LmiaPage'));
 const JobsPage = lazy(() => import('./pages/JobsPage'));
+const StudyCostsPage = lazy(() => import('./pages/StudyCostsPage'));
 const StudyPage = lazy(() => import('./pages/StudyPage'));
 const StudyStudentsPage = lazy(() => import('./pages/StudyStudentsPage'));
 const StudyFieldsPage = lazy(() => import('./pages/StudyFieldsPage'));
@@ -61,6 +62,7 @@ export default function App() {
                 <Route path="schools" element={<StudySchoolsPage />} />
                 <Route path="fields" element={<StudyFieldsPage />} />
                 <Route path="students" element={<StudyStudentsPage />} />
+                <Route path="costs" element={<StudyCostsPage />} />
               </Route>
               <Route path="/insights" element={<InsightsPage />} />
               <Route path="/insights/:insightId" element={<InsightPage />} />

@@ -67,7 +67,7 @@ interface Props {
 
 function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNullable<Props['scenario']> }) {
   const { models, hasIncome } = scenario;
-  const spend = models.map((m) => (m.rent.value === null ? null : m.result.monthlySpending));
+  const spend = models.map((m) => (m.result.missingRequiredRecurring.length ? null : m.result.monthlySpending));
   const bal = models.map((m, i) => (spend[i] === null ? null : m.result.monthlyBalance));
   // Scenario totals combine rent and basket vintages/methods. Display the results
   // without a city ranking; underlying observations retain their own provenance.
@@ -91,7 +91,7 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
         {places.map((p, i) =>
           spend[i] === null ? (
             <td key={p.id} className="cmp__cell is-missing">
-              <MissingValue compact reason="No asking rent for this place — enter one on the Budget page" />
+              <MissingValue compact reason={`Enter ${models[i].result.missingRequiredRecurring.join(', ').toLowerCase()} on the Budget page`} />
             </td>
           ) : (
             <td key={p.id} className={['cmp__cell', mk(sH, i) && `is-${mk(sH, i)}`].filter(Boolean).join(' ')}>
@@ -109,7 +109,7 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
         {places.map((p, i) =>
           bal[i] === null ? (
             <td key={p.id} className="cmp__cell is-missing">
-              <MissingValue compact reason={!hasIncome ? 'Enter take-home income on the Budget page' : 'Needs a rent'} />
+              <MissingValue compact reason={!hasIncome ? 'Enter take-home income on the Budget page' : `Needs ${models[i].result.missingRequiredRecurring.join(', ').toLowerCase()}`} />
             </td>
           ) : (
             <td key={p.id} className={['cmp__cell', mk(bH, i) && `is-${mk(bH, i)}`].filter(Boolean).join(' ')}>

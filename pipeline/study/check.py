@@ -79,7 +79,10 @@ def validate(directory, places, metrics, observations, manifest):
                 require(bool(o.get("flags")), f"{mid}/{pid}: missing count has no reason")
     require(metrics["study_dli_pgwp_count"].get("mapLayer"), "Missing DLI map layer")
     require(all(listed[pid] <= totals[pid] for pid in places), "Listed campus count exceeds all DLIs")
-    validate_fields(directory, read("pgwp-fields"), read("occupation-fields"), report["fields"], sources)
+    fields = read("pgwp-fields")
+    validate_fields(directory, fields, read("occupation-fields"), report["fields"], sources)
+    from study import cost_checks
+    cost_checks.validate(read("tuition"), read("outcomes"), read("student-budget"), fields, sources, report)
     from study import permit_checks
     permits = read("permits")
     permit_checks.validate(permits, bundle["sourceUpdated"], places, metrics, observations, sources,
@@ -202,6 +205,8 @@ def verify_sources(directory):
     require(ids == {s["dliNumber"] for s in schools}, "DLI numbers differ from official table rows")
     require(listed == {s["dliNumber"] for s in schools if s["pgwpListed"]}, "PGWP directory differs from the official rows")
     verify_field_sources(directory, sources)
+    from study import cost_checks
+    cost_checks.verify_sources(directory, sources)
     from study import permit_checks
     permit_checks.verify_sources(json.loads((directory / "study/permits.json").read_text()), {s["id"]: s for s in sources},
                                  json.loads((directory / "study/match-report.json").read_text())["permits"])

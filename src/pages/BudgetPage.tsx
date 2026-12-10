@@ -1,4 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useJSON } from '../data/useJSON';
+import { OfficialLink, StudentArrival, StudentMinimum, StudentRecurring } from '../components/budget/StudentBudget';
+import { studentRates } from '../components/budget/studentRates';
+import type { StudentBudgetData } from '../types/study-costs';
+import type { StudentInputs } from '../model/student';
 import { useCore } from '../data/core';
 import { BudgetResults } from '../components/budget/BudgetResults';
 import { GrossBenchmark } from '../components/budget/GrossBenchmark';
@@ -70,7 +75,10 @@ export default function BudgetPage() {
   const place = placeId ? (core.placeById.get(placeId) ?? null) : null;
   const patch = useCallback((p: Partial<Scenario>) => setScenario((x) => ({ ...x, ...p })), [setScenario]);
 
-  const model = useMemo(() => buildModel(core, place, s), [core, place, s]);
+  const studentData = useJSON<StudentBudgetData>(s.student ? 'study/student-budget.json' : null);
+  const model = useMemo(() => buildModel(core, place, s, { studyRates: studentRates(studentData.data, place?.province, s.study.level) }),
+    [core, place, s, studentData.data]);
+  const editStudy = (changes: Partial<StudentInputs>) => setScenario(x => ({ ...x, study: { ...x.study, ...changes } }));
   const { result, rent, mbm } = model;
 
   // ---- place picker
@@ -98,7 +106,7 @@ export default function BudgetPage() {
     });
 
   const clearAll = () => {
-    setScenario(() => ({ ...DEFAULT_SCENARIO, placeId }));
+    setScenario(x => ({ ...DEFAULT_SCENARIO, placeId, student: x.student }));
     setFromLink(false);
     updateUrl({ noc: null, unit: null }, { replace: true });
   };
@@ -113,7 +121,7 @@ export default function BudgetPage() {
           dek="How far could your savings go in a new city? Start from official rent and cost-of-living benchmarks, change anything that does not match your life, and see the runway."
         />
         <p className="budget__privacy">
-          <strong>Your numbers are stored in this browser by default.</strong> They are added to a link when you choose “Share these numbers” or “Edit on Budget” from Compare. Those links carry the complete scenario so another browser can reproduce it.
+          <strong>Your numbers are stored in this browser by default.</strong> Choose “Share these numbers” to create a link that carries your scenario to another browser.
         </p>
         {fromLink && (
           <p className="budget__notice" role="status">
@@ -161,12 +169,22 @@ export default function BudgetPage() {
               />
               <p className="field__hint">{s.unit === 'Studio' ? 'Studio / bachelor' : s.unit}</p>
             </div>
+            <div className="study-budget">
+              <h3 className="h3">Coming to study</h3>
+              <label><input type="checkbox" checked={s.student} onChange={e => {
+                patch({ student: e.target.checked });
+                updateUrl({ student: e.target.checked ? '1' : null }, { replace: true });
+              }} /> Include tuition and study permit costs in this budget</label>
+              {s.student && studentData.loading && <p role="status">Loading student costs…</p>}
+              {s.student && studentData.error && <p role="alert">Student cost sources could not be loaded. Reload to see the full estimate.</p>}
+            </div>
             <NumberField
               label="Household take-home income per month (net, after tax)"
               value={s.income}
               onChange={(v) => patch({ income: v })}
               hint="What reaches your bank account each month, for everyone in the household. Leave empty if you have no income yet."
             />
+            {s.student && s.income !== null && studentData.data && <p className="field__hint">{studentData.data.sources.work.status === 'ok' ? <>Eligible students can work off campus up to {studentData.data.workHours} hours per week during regular academic sessions. Separate conditions apply during scheduled breaks.</> : 'Check the current off-campus work limits for your application.'} <OfficialLink source={studentData.data.sources.work}>IRCC off-campus work rules</OfficialLink></p>}
             <NumberField label="Savings on arrival" value={s.savings} onChange={(v) => patch({ savings: v })} hint="Money you can spend after you land." />
           </div>
         </section>
@@ -221,6 +239,7 @@ export default function BudgetPage() {
             {mbm.some((m) => m.obs) && <SourceNote sourceId={mbm.find((m) => m.obs)!.obs!.sourceId} period={mbmPeriod} periodType="year" />}
           </div>
 
+          {model.study && <StudentRecurring settings={s.study} edit={editStudy} calculation={model.study} />}
           <div className="budget__sub">
             <h3 className="label">Your other monthly costs</h3>
             <p className="field__hint">Optional. Leave empty if they do not apply — empty lines are left out, not counted as zero.</p>
@@ -237,12 +256,13 @@ export default function BudgetPage() {
             3 · One-time arrival costs
           </h2>
           <p className="field__hint">Paid once. These come out of your savings before the monthly runway starts.</p>
+          {model.study && <StudentArrival settings={s.study} edit={editStudy} data={studentData.data} place={place} calculation={model.study} household={s.household} />}
           <div className="budget__lines">
             {ONE_TIME_LINES.map((l) => (
               <NumberField
                 key={l.id}
                 label={l.label}
-                hint={l.hint || undefined}
+                hint={s.student && l.id === 'fees' ? 'Other fees you still have to pay. The study permit and biometrics are already included above.' : l.hint || undefined}
                 value={s.oneTime[l.id] ?? null}
                 onChange={(v) => setRecord('oneTime', l.id, v)}
                 badge={s.oneTime[l.id] !== undefined ? <OriginBadge origin="user" /> : undefined}
@@ -257,6 +277,7 @@ export default function BudgetPage() {
               Results
             </h2>
             <BudgetResults result={result} income={s.income} savings={s.savings} placeName={place?.name ?? null} rentMissing={rent.value === null} />
+            {model.study && <StudentMinimum data={studentData.data} place={place} calculation={model.study} after={result.savingsAfterArrival} />}
             <div className="budget__actions">
               <ShareBox scenario={s} />
               <Button variant="ghost" onClick={clearAll}>

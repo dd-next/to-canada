@@ -90,8 +90,13 @@ are reset to defaults, including custom MBM, monthly and one-time expenses.
 Legacy links containing household/personal fields are treated the same way.
 Plain city, occupation and housing navigation is not a complete scenario and
 can retain this browser's budget. Compatible public context is carried between
-Explore, Compare and Budget. Ordinary navigation does not copy private amounts
-into the URL; explicit sharing and Compare's “Edit on Budget” action do.
+Explore, Compare and Budget. Only explicit sharing writes private amounts into a URL. Compare’s “Edit on
+Budget” transfers the scenario through the browser’s local budget store. The
+public `student=1` parameter selects the study budget. Complete share links
+can also carry a tuition override, application settings and other student costs.
+A school quote is scoped to its place and program level. Budget shares carry
+only the active quote. Compare shares carry a quote only when its place is in
+the selected comparison and its program level matches the scenario.
 
 ## Immigration publication feed
 

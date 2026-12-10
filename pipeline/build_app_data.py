@@ -232,15 +232,20 @@ def build() -> int:
     dump("insights/index.json", index, files)
 
     # ---------------------------------------------------------------- domain extras
+    study_periods = {}
     schools = read("study", "schools")
     if schools is not None:
         dump("study/schools.json", schools, files, records=len(schools["schools"]))
-        for name in ("policies", "match-report", "pgwp-fields", "occupation-fields", "permits"):
+        for name in ("policies", "match-report", "pgwp-fields", "occupation-fields", "permits", "tuition", "outcomes", "student-budget"):
             bundle = read("study", name)
             if bundle is None:
                 errors.append(f"Study snapshot is missing {name}")
             else:
                 dump(f"study/{name}.json", bundle, files)
+                if name == "student-budget":
+                    study_periods["tuition"] = bundle["period"]
+                elif name == "outcomes":
+                    study_periods["earnings"] = str(max(h["earningsYear"] for h in bundle["horizons"].values()))
     from neighbourhoods.check import validate as validate_neighbourhoods
     for neighbourhoods in neighbourhood_bundles:
         city = neighbourhoods["placeId"]
@@ -397,6 +402,12 @@ def build() -> int:
          ["statcan-98-10-0447-01"], "2021", "census"),
         ("ircc-study-permits", "IRCC study permit holders (monthly)", "study permits",
          ["ircc-study-permits-dli", "ircc-study-permits-province"], sources.get("ircc-study-permits-dli", {}).get("latestMonth"), None),
+        ("study-tuition", "University tuition fees (academic year)", "tuition",
+         ["statcan-37-10-0045-01", "statcan-37-10-0005-01", "statcan-37-10-0006-01"],
+         study_periods.get("tuition"), None),
+        ("study-graduate-income", "Graduate employment income (earnings year)", "graduate income",
+         ["statcan-37-10-0281-01", "statcan-37-10-0279-01"],
+         study_periods.get("earnings"), "year"),
         ("mbm", "Market Basket Measure thresholds", "MBM", ["statcan-11-10-0066-01"], latest_obs_period(["statcan-11-10-0066-01"]), None),
         ("population-estimates", "Population estimates (July 1)", "population", ["statcan-17-10-0148-01"], f"{pe}-07-01" if pe and len(pe) == 4 else pe, None),
         ("census-2021", "Census of Population 2021", "census", ["statcan-98-10-0005-01"], "2021", "census"),
