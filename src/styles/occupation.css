@@ -54,3 +54,17 @@
 
 /* Long button labels (e.g. a searched job title) wrap instead of widening the page. */
 .occ .btn { max-width: 100%; height: auto; min-height: var(--control-h, 40px); white-space: normal; text-align: left; }
+
+/* Vacancies and advertised pay */
+.occ-vac { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-6); align-items: start; }
+.occ-vac .ppanel + .ppanel { margin-top: 0; }
+.occ-vac__pay { grid-column: 1 / -1; }
+.occ-vac__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
+.occ-vac__level { margin: var(--s-2) 0 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.occ-vac__level p { margin: 0 0 var(--s-1); }
+.occ-vac__why { max-width: 80ch; margin: var(--s-4) 0 0; }
+.occ-vac__links { margin-top: var(--s-3); }
+@media (max-width: 860px) {
+  .occ-vac { grid-template-columns: minmax(0, 1fr); }
+  .occ-vac__pair { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+}

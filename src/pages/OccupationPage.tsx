@@ -2,6 +2,7 @@ import { useEffect, useMemo, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { Occupation, WageTable } from '../types/contract';
 import type { OutlookTable } from '../types/outlooks';
+import type { VacancyTable } from '../types/vacancies';
 import type { JobSearchConfig } from '../adapters/jobs';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
@@ -10,6 +11,7 @@ import { useSearchParamState } from '../lib/state';
 import { OccupationFinder } from '../components/jobs/OccupationFinder';
 import { OpeningsSection, SearchSection } from '../components/occupation/OpeningsSection';
 import { OutlookSection } from '../components/occupation/OutlookSection';
+import { VacanciesSection } from '../components/occupation/VacanciesSection';
 import { WagesSection } from '../components/occupation/WagesSection';
 import { ProfileSection } from '../components/place/ProfileSection';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -22,8 +24,8 @@ import '../styles/occupation.css';
  * Occupation profile: /jobs/occupation/:noc?place=<placeId>.
  *
  * Sections are listed in SECTIONS so that later stages add one entry each:
- *   STAGE 2 (job vacancies and offered wages, Statistics Canada Job Vacancy and Wage Survey):
- *     insert a 'vacancies' section after 'wages'. Offered wages must stay separate from the Job Bank wages above.
+ *   Stage 2 added 'vacancies' (Statistics Canada Job Vacancy and Wage Survey) after 'wages'. Offered wages stay
+ *     separate from the Job Bank wages: the section shows both side by side and never merges them.
  *   STAGE 3 (regulated professions / licensing by province):
  *     insert a 'licensing' section after 'search', or before 'openings' if it should lead.
  */
@@ -54,6 +56,7 @@ export default function OccupationPage() {
   const known = !!occupation;
   const outlooks = useJSON<OutlookTable>(known ? 'outlooks.json' : null);
   const wages = useJSON<WageTable>(known ? 'wages.json' : null);
+  const vacancies = useJSON<VacancyTable>(known ? 'vacancies.json' : null);
   const jobs = useJSON<JobSearchConfig>(known ? 'job_search.json' : null);
   usePageTitle(occupation ? `${occupation.title} — occupation profile — ${PRODUCT.name}` : `Occupation profile — ${PRODUCT.name}`);
 
@@ -93,7 +96,12 @@ export default function OccupationPage() {
       dek: 'What people employed in this occupation earn, from Job Bank.',
       render: () => <WagesSection occupation={occupation} place={place} wages={wages} />,
     },
-    // STAGE 2: { id: 'vacancies', ... } goes here (see the note above).
+    {
+      id: 'vacancies',
+      title: 'Vacancies and advertised pay',
+      dek: 'What employers are recruiting for and the hourly wage they offer, from Statistics Canada.',
+      render: () => <VacanciesSection occupation={occupation} place={place} vacancies={vacancies} wages={wages} />,
+    },
     {
       id: 'openings',
       title: 'Openings',

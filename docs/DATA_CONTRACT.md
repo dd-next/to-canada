@@ -34,7 +34,7 @@ from common.contract import obs, geo, load_places, write_processed
 | `README.md` | text | what was ingested, how to refresh, limitations |
 
 Domain extras: geo → `places.json` (`Place[]`, verified), `canada.topo.json`;
-work → `occupations.json` (`Occupation[]`), `wages.json` (`WageTable`), `outlooks.json` (`OutlookTable`);
+work → `occupations.json` (`Occupation[]`), `wages.json` (`WageTable`), `outlooks.json` (`OutlookTable`), `vacancies.json` (`VacancyTable`);
 immigration → `programs.json` (`ProgramRecord[]`).
 
 ## Rules
@@ -161,13 +161,53 @@ our places' `geo.economicRegions` and province codes (PEI and the territories ha
 index + 1 with unit `rating` (UI-only); province fallbacks are shown but not coloured. `check_app_data`/`build_app_data`
 reject unknown geos and out-of-range indexes. The freshness family is `jobbank-outlooks`.
 
+## Job vacancies and offered wages (`vacancies.json`)
+
+Statistics Canada Job Vacancy and Wage Survey (JVWS), type `VacancyTable` (`src/types/vacancies.ts`). Quarterly, **not seasonally
+adjusted**, NOC 2021, economic regions (ER 2021) and provinces. Quarter labels follow the app convention (`2026-Q2` = StatCan
+REF_DATE `2026-04`, April to June).
+
+```
+{ sourceId: "statcan-14-10-0441-01", occupationSourceId: "statcan-14-10-0444-01",
+  frequency: "quarterly", seasonalAdjustment: "unadjusted",
+  latest: "2026-Q2", occupationPeriod: "2026-Q2", released: "2026-09-15",
+  periods: ["2022-Q3", ..., "2026-Q2"],                      // 16 quarters, oldest first
+  geos:   { "<erCode>|<provinceCode>": GeoRef },             // ER code '5920' or province 'BC'
+  region: { "<geoKey>": { vacancies: (n|null)[], employees: (n|null)[], rate: (pct|null)[], wage: (CAD/h|null)[],
+                          vacanciesQ: "AAB.F...", employeesQ, rateQ, wageQ } },   // one char per period
+  classes: { "<code>": "<title>" },                          // titles of the parent groups used as fallbacks
+  byNoc: { "<noc>": { "<erCode>": [ vacancyPart|null, wagePart|null ] } } }
+vacancyPart / wagePart = [ classificationCode, value, qualityLetter, scope ]   // scope 0 = economic region, 1 = province
+```
+
+* Quality: `A`..`E` as published by Statistics Canada (`E` = use with caution; shown with `use_with_caution`). In a `*Q` string
+  `F` = too unreliable to publish, `x` = suppressed, `.` = not available; the matching value is `null`, never 0.
+* Occupation level: `classificationCode` is the occupation's own unit group (5 digits) or the nearest published parent
+  (4 minor group, 3 sub-major group, 2 major group, 1 broad occupational category), so `noc.startswith(code)`. The vacancy count and
+  the wage are resolved separately (Statistics Canada often publishes a wage for a unit group whose count is too unreliable).
+  Order: most detailed level first; at the same level the economic region before the province (`scope`). Regions that are a whole
+  province or territory (PEI, Yukon, NWT, Nunavut) have no province lookup. Cells exist only for each place's primary economic region.
+* A vacancy count may be a published `0` (counts are rounded to the nearest 5); an offered wage is never 0. There is no
+  occupation-level vacancy rate or payroll count, and no median offered wage, in the survey tables.
+* Offered wage = average hourly wage employers offer for vacant positions (the lowest value when a range is advertised;
+  excludes overtime, tips, commissions, bonuses). It is **not** the Job Bank wage of people employed in the occupation; the UI shows
+  both side by side and never merges them.
+
+Explorer layers `jvws_vacancy_rate` (percent) and `jvws_offered_wage` (CAD_hour) and the non-layer metric `jvws_job_vacancies` use
+the normal metric/observation path: one observation per place for its primary economic region, `geo.level = economic_region`,
+flag `regional_value`, period = latest quarter, source `statcan-14-10-0441-01`. Because the metric's own `geoLevel` is
+`economic_region`, the explorer ranks these regional values (places sharing a region share a value); every other layer still treats
+`regional_value` as context only. Per-place series `jvws_vacancy_rate:<placeId>` and `jvws_offered_wage:<placeId>` hold the history.
+`build_app_data` validates sources, geos and aligned history; `check_app_data` checks quality-letter/null agreement, parent codes,
+mixed levels and layer coverage. The freshness family is `jvws` (both tables are checked against StatCan release metadata).
+
 ## Application routes (jobs)
 
 * `/jobs` — directory; `?field=`, `?collection=`, `?area=<placeId>`, `?q=`. Shows "Outlook and pay for this occupation" when
   the field/collection maps to one NOC (curated in `src/lib/occupationLinks.ts`: `ece` and its two sources -> 42202; others
   are deliberately unmapped and the reasons are documented there).
-* `/jobs/occupation/:noc?place=<placeId>` — occupation profile (sections: outlook, wages, openings, Search Job Bank;
-  stages 2 and 3 add vacancies/offered wages and licensing). Unknown codes show a search.
+* `/jobs/occupation/:noc?place=<placeId>` — occupation profile (sections: outlook, wages, vacancies and advertised pay, openings, Search Job Bank;
+  stage 3 adds licensing). Unknown codes show a search.
 
 ## Explorer URL parameters
 

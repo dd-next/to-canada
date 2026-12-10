@@ -1,7 +1,16 @@
 import type { MetricDef, Observation, Place } from '../types/contract';
 
-/** Eligibility for a city ranking. Context values remain visible outside it. */
-export function cityRankingReason(o: Observation, place: Place): string | null {
+/**
+ * Eligibility for a city ranking. Context values remain visible outside it.
+ * A layer that is regional by design (the metric's own geoLevel is economic_region, e.g. the Job Vacancy and Wage
+ * Survey) compares places by the economic region each one sits in: its regional values are ranked, flagged
+ * regional_value, and places that share a region share a value.
+ */
+export function cityRankingReason(o: Observation, place: Place, metric?: Pick<MetricDef, 'geoLevel'>): string | null {
+  const er = place.geo.economicRegions[0];
+  if (metric?.geoLevel === 'economic_region') {
+    return o.geo.level === 'economic_region' && er && String(o.geo.id) === String(er.id) ? null : 'Different geographic coverage — shown as context, not ranked as a city value';
+  }
   if (o.flags?.some((f) => ['regional_value', 'provincial_value', 'national_value', 'station_proxy', 'cma_wide'].includes(f)))
     return 'Broader area or station proxy — shown as context, not ranked as a city value';
   const expected = { cma: place.geo.cma, ca: place.geo.cma, cma_part: place.geo.cmaPart, csd: place.geo.principalCsd };

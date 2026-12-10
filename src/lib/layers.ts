@@ -284,7 +284,7 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
     const o = obsIndex.get(p.id)?.get(metric.id) ?? null;
     const flags = o?.flags ?? [];
     const hasValue = o !== null && o.value !== null && !flags.includes('too_unreliable');
-    const reason = hasValue ? cityRankingReason(o!, p) : null;
+    const reason = hasValue ? cityRankingReason(o!, p, metric) : null;
     data.set(p.id, {
       comparisonKey: o ? comparisonKey(metric, o) : undefined,
       placeId: p.id,

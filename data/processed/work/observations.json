@@ -1911,7 +1911,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3530",
-   "name": "Toronto, Ontario",
+   "name": "Toronto",
    "dguid": "2021S05003530",
    "vintage": "ER 2021"
   },
@@ -1919,7 +1919,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Toronto, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Toronto itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Toronto economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Toronto itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "toronto",
@@ -1929,7 +1929,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3530",
-   "name": "Toronto, Ontario",
+   "name": "Toronto",
    "dguid": "2021S05003530",
    "vintage": "ER 2021"
   },
@@ -1937,7 +1937,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Toronto, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Toronto itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Toronto economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Toronto itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "toronto",
@@ -1947,7 +1947,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3530",
-   "name": "Toronto, Ontario",
+   "name": "Toronto",
    "dguid": "2021S05003530",
    "vintage": "ER 2021"
   },
@@ -1955,7 +1955,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Toronto, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Toronto itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Toronto economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Toronto itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "montreal",
@@ -1965,7 +1965,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2440",
-   "name": "Montréal, Quebec",
+   "name": "Montréal",
    "dguid": "2021S05002440",
    "vintage": "ER 2021"
   },
@@ -1973,7 +1973,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Montréal, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Montréal itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Montréal economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Montréal itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "montreal",
@@ -1983,7 +1983,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2440",
-   "name": "Montréal, Quebec",
+   "name": "Montréal",
    "dguid": "2021S05002440",
    "vintage": "ER 2021"
   },
@@ -1991,7 +1991,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Montréal, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Montréal itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Montréal economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Montréal itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "montreal",
@@ -2001,7 +2001,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2440",
-   "name": "Montréal, Quebec",
+   "name": "Montréal",
    "dguid": "2021S05002440",
    "vintage": "ER 2021"
   },
@@ -2009,7 +2009,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Montréal, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Montréal itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Montréal economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Montréal itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "vancouver",
@@ -2019,7 +2019,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest, British Columbia",
+   "name": "Lower Mainland-Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -2027,7 +2027,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Lower Mainland-Southwest, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Vancouver itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Lower Mainland-Southwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Vancouver itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "vancouver",
@@ -2037,7 +2037,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest, British Columbia",
+   "name": "Lower Mainland-Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -2045,7 +2045,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Lower Mainland-Southwest, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Vancouver itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Lower Mainland-Southwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Vancouver itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "vancouver",
@@ -2055,7 +2055,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest, British Columbia",
+   "name": "Lower Mainland-Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -2063,7 +2063,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Lower Mainland-Southwest, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Vancouver itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Lower Mainland-Southwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Vancouver itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "calgary",
@@ -2073,7 +2073,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4830",
-   "name": "Calgary, Alberta",
+   "name": "Calgary",
    "dguid": "2021S05004830",
    "vintage": "ER 2021"
   },
@@ -2081,7 +2081,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Calgary, Alberta economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Calgary itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Calgary economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Calgary itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "calgary",
@@ -2091,7 +2091,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4830",
-   "name": "Calgary, Alberta",
+   "name": "Calgary",
    "dguid": "2021S05004830",
    "vintage": "ER 2021"
   },
@@ -2099,7 +2099,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Calgary, Alberta economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Calgary itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Calgary economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Calgary itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "calgary",
@@ -2109,7 +2109,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4830",
-   "name": "Calgary, Alberta",
+   "name": "Calgary",
    "dguid": "2021S05004830",
    "vintage": "ER 2021"
   },
@@ -2117,7 +2117,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Calgary, Alberta economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Calgary itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Calgary economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Calgary itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "edmonton",
@@ -2127,7 +2127,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4860",
-   "name": "Edmonton, Alberta",
+   "name": "Edmonton",
    "dguid": "2021S05004860",
    "vintage": "ER 2021"
   },
@@ -2135,7 +2135,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Edmonton, Alberta economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Edmonton itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Edmonton economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Edmonton itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "edmonton",
@@ -2145,7 +2145,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4860",
-   "name": "Edmonton, Alberta",
+   "name": "Edmonton",
    "dguid": "2021S05004860",
    "vintage": "ER 2021"
   },
@@ -2153,7 +2153,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Edmonton, Alberta economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Edmonton itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Edmonton economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Edmonton itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "edmonton",
@@ -2163,7 +2163,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4860",
-   "name": "Edmonton, Alberta",
+   "name": "Edmonton",
    "dguid": "2021S05004860",
    "vintage": "ER 2021"
   },
@@ -2171,7 +2171,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Edmonton, Alberta economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Edmonton itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Edmonton economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Edmonton itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "ottawa",
@@ -2181,7 +2181,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3510",
-   "name": "Ottawa, Ontario",
+   "name": "Ottawa",
    "dguid": "2021S05003510",
    "vintage": "ER 2021"
   },
@@ -2189,7 +2189,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Ottawa, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Ottawa itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Ottawa economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Ottawa itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "ottawa",
@@ -2199,7 +2199,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3510",
-   "name": "Ottawa, Ontario",
+   "name": "Ottawa",
    "dguid": "2021S05003510",
    "vintage": "ER 2021"
   },
@@ -2207,7 +2207,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Ottawa, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Ottawa itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Ottawa economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Ottawa itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "ottawa",
@@ -2217,7 +2217,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3510",
-   "name": "Ottawa, Ontario",
+   "name": "Ottawa",
    "dguid": "2021S05003510",
    "vintage": "ER 2021"
   },
@@ -2225,7 +2225,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Ottawa, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Ottawa itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Ottawa economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Ottawa itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "gatineau",
@@ -2235,7 +2235,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2460",
-   "name": "Outaouais, Quebec",
+   "name": "Outaouais",
    "dguid": "2021S05002460",
    "vintage": "ER 2021"
   },
@@ -2243,7 +2243,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Outaouais, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Gatineau itself. Statistics Canada quality indicator B (very good)."
+  "note": "Outaouais economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Gatineau itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "gatineau",
@@ -2253,7 +2253,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2460",
-   "name": "Outaouais, Quebec",
+   "name": "Outaouais",
    "dguid": "2021S05002460",
    "vintage": "ER 2021"
   },
@@ -2261,7 +2261,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Outaouais, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Gatineau itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Outaouais economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Gatineau itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "gatineau",
@@ -2271,7 +2271,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2460",
-   "name": "Outaouais, Quebec",
+   "name": "Outaouais",
    "dguid": "2021S05002460",
    "vintage": "ER 2021"
   },
@@ -2279,7 +2279,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Outaouais, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Gatineau itself. Statistics Canada quality indicator B (very good)."
+  "note": "Outaouais economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Gatineau itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "winnipeg",
@@ -2289,7 +2289,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4650",
-   "name": "Winnipeg, Manitoba",
+   "name": "Winnipeg",
    "dguid": "2021S05004650",
    "vintage": "ER 2021"
   },
@@ -2297,7 +2297,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Winnipeg, Manitoba economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Winnipeg itself. Statistics Canada quality indicator B (very good)."
+  "note": "Winnipeg economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Winnipeg itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "winnipeg",
@@ -2307,7 +2307,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4650",
-   "name": "Winnipeg, Manitoba",
+   "name": "Winnipeg",
    "dguid": "2021S05004650",
    "vintage": "ER 2021"
   },
@@ -2315,7 +2315,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Winnipeg, Manitoba economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Winnipeg itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Winnipeg economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Winnipeg itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "winnipeg",
@@ -2325,7 +2325,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4650",
-   "name": "Winnipeg, Manitoba",
+   "name": "Winnipeg",
    "dguid": "2021S05004650",
    "vintage": "ER 2021"
   },
@@ -2333,7 +2333,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Winnipeg, Manitoba economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Winnipeg itself. Statistics Canada quality indicator B (very good)."
+  "note": "Winnipeg economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Winnipeg itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "quebec-city",
@@ -2343,7 +2343,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2420",
-   "name": "Capitale-Nationale, Quebec",
+   "name": "Capitale-Nationale",
    "dguid": "2021S05002420",
    "vintage": "ER 2021"
   },
@@ -2351,7 +2351,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Capitale-Nationale, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Québec City itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Capitale-Nationale economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Québec City itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "quebec-city",
@@ -2361,7 +2361,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2420",
-   "name": "Capitale-Nationale, Quebec",
+   "name": "Capitale-Nationale",
    "dguid": "2021S05002420",
    "vintage": "ER 2021"
   },
@@ -2369,7 +2369,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Capitale-Nationale, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Québec City itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Capitale-Nationale economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Québec City itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "quebec-city",
@@ -2379,7 +2379,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2420",
-   "name": "Capitale-Nationale, Quebec",
+   "name": "Capitale-Nationale",
    "dguid": "2021S05002420",
    "vintage": "ER 2021"
   },
@@ -2387,7 +2387,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Capitale-Nationale, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Québec City itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Capitale-Nationale economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Québec City itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "hamilton",
@@ -2397,7 +2397,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3550",
-   "name": "Hamilton-Niagara Peninsula, Ontario",
+   "name": "Hamilton-Niagara Peninsula",
    "dguid": "2021S05003550",
    "vintage": "ER 2021"
   },
@@ -2405,7 +2405,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Hamilton-Niagara Peninsula, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Hamilton itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Hamilton-Niagara Peninsula economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Hamilton itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "hamilton",
@@ -2415,7 +2415,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3550",
-   "name": "Hamilton-Niagara Peninsula, Ontario",
+   "name": "Hamilton-Niagara Peninsula",
    "dguid": "2021S05003550",
    "vintage": "ER 2021"
   },
@@ -2423,7 +2423,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Hamilton-Niagara Peninsula, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Hamilton itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Hamilton-Niagara Peninsula economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Hamilton itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "hamilton",
@@ -2433,7 +2433,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3550",
-   "name": "Hamilton-Niagara Peninsula, Ontario",
+   "name": "Hamilton-Niagara Peninsula",
    "dguid": "2021S05003550",
    "vintage": "ER 2021"
   },
@@ -2441,7 +2441,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Hamilton-Niagara Peninsula, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Hamilton itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Hamilton-Niagara Peninsula economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Hamilton itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "kitchener-waterloo",
@@ -2451,7 +2451,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3540",
-   "name": "Kitchener-Waterloo-Barrie, Ontario",
+   "name": "Kitchener-Waterloo-Barrie",
    "dguid": "2021S05003540",
    "vintage": "ER 2021"
   },
@@ -2459,7 +2459,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Kitchener-Waterloo-Barrie, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kitchener–Waterloo itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Kitchener-Waterloo-Barrie economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kitchener–Waterloo itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "kitchener-waterloo",
@@ -2469,7 +2469,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3540",
-   "name": "Kitchener-Waterloo-Barrie, Ontario",
+   "name": "Kitchener-Waterloo-Barrie",
    "dguid": "2021S05003540",
    "vintage": "ER 2021"
   },
@@ -2477,7 +2477,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Kitchener-Waterloo-Barrie, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kitchener–Waterloo itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Kitchener-Waterloo-Barrie economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kitchener–Waterloo itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "kitchener-waterloo",
@@ -2487,7 +2487,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3540",
-   "name": "Kitchener-Waterloo-Barrie, Ontario",
+   "name": "Kitchener-Waterloo-Barrie",
    "dguid": "2021S05003540",
    "vintage": "ER 2021"
   },
@@ -2495,7 +2495,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Kitchener-Waterloo-Barrie, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kitchener–Waterloo itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Kitchener-Waterloo-Barrie economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kitchener–Waterloo itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "london",
@@ -2505,7 +2505,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3560",
-   "name": "London, Ontario",
+   "name": "London",
    "dguid": "2021S05003560",
    "vintage": "ER 2021"
   },
@@ -2513,7 +2513,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "London, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for London itself. Statistics Canada quality indicator B (very good)."
+  "note": "London economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for London itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "london",
@@ -2523,7 +2523,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3560",
-   "name": "London, Ontario",
+   "name": "London",
    "dguid": "2021S05003560",
    "vintage": "ER 2021"
   },
@@ -2531,7 +2531,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "London, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for London itself. Statistics Canada quality indicator A (excellent)."
+  "note": "London economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for London itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "london",
@@ -2541,7 +2541,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3560",
-   "name": "London, Ontario",
+   "name": "London",
    "dguid": "2021S05003560",
    "vintage": "ER 2021"
   },
@@ -2549,7 +2549,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "London, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for London itself. Statistics Canada quality indicator B (very good)."
+  "note": "London economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for London itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "halifax",
@@ -2559,7 +2559,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1250",
-   "name": "Halifax, Nova Scotia",
+   "name": "Halifax",
    "dguid": "2021S05001250",
    "vintage": "ER 2021"
   },
@@ -2567,7 +2567,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Halifax, Nova Scotia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Halifax itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Halifax economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Halifax itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "halifax",
@@ -2577,7 +2577,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1250",
-   "name": "Halifax, Nova Scotia",
+   "name": "Halifax",
    "dguid": "2021S05001250",
    "vintage": "ER 2021"
   },
@@ -2585,7 +2585,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Halifax, Nova Scotia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Halifax itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Halifax economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Halifax itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "halifax",
@@ -2595,7 +2595,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1250",
-   "name": "Halifax, Nova Scotia",
+   "name": "Halifax",
    "dguid": "2021S05001250",
    "vintage": "ER 2021"
   },
@@ -2603,7 +2603,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Halifax, Nova Scotia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Halifax itself. Statistics Canada quality indicator B (very good)."
+  "note": "Halifax economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Halifax itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "victoria",
@@ -2613,7 +2613,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5910",
-   "name": "Vancouver Island and Coast, British Columbia",
+   "name": "Vancouver Island and Coast",
    "dguid": "2021S05005910",
    "vintage": "ER 2021"
   },
@@ -2621,7 +2621,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Vancouver Island and Coast, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Victoria itself. Statistics Canada quality indicator B (very good)."
+  "note": "Vancouver Island and Coast economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Victoria itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "victoria",
@@ -2631,7 +2631,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5910",
-   "name": "Vancouver Island and Coast, British Columbia",
+   "name": "Vancouver Island and Coast",
    "dguid": "2021S05005910",
    "vintage": "ER 2021"
   },
@@ -2639,7 +2639,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Vancouver Island and Coast, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Victoria itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Vancouver Island and Coast economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Victoria itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "victoria",
@@ -2649,7 +2649,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5910",
-   "name": "Vancouver Island and Coast, British Columbia",
+   "name": "Vancouver Island and Coast",
    "dguid": "2021S05005910",
    "vintage": "ER 2021"
   },
@@ -2657,7 +2657,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Vancouver Island and Coast, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Victoria itself. Statistics Canada quality indicator B (very good)."
+  "note": "Vancouver Island and Coast economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Victoria itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "saskatoon",
@@ -2667,7 +2667,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4730",
-   "name": "Saskatoon-Biggar, Saskatchewan",
+   "name": "Saskatoon-Biggar",
    "dguid": "2021S05004730",
    "vintage": "ER 2021"
   },
@@ -2675,7 +2675,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Saskatoon-Biggar, Saskatchewan economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saskatoon itself. Statistics Canada quality indicator B (very good)."
+  "note": "Saskatoon-Biggar economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saskatoon itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "saskatoon",
@@ -2685,7 +2685,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4730",
-   "name": "Saskatoon-Biggar, Saskatchewan",
+   "name": "Saskatoon-Biggar",
    "dguid": "2021S05004730",
    "vintage": "ER 2021"
   },
@@ -2693,7 +2693,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Saskatoon-Biggar, Saskatchewan economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saskatoon itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Saskatoon-Biggar economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saskatoon itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "saskatoon",
@@ -2703,7 +2703,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4730",
-   "name": "Saskatoon-Biggar, Saskatchewan",
+   "name": "Saskatoon-Biggar",
    "dguid": "2021S05004730",
    "vintage": "ER 2021"
   },
@@ -2711,7 +2711,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Saskatoon-Biggar, Saskatchewan economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saskatoon itself. Statistics Canada quality indicator B (very good)."
+  "note": "Saskatoon-Biggar economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saskatoon itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "regina",
@@ -2721,7 +2721,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4710",
-   "name": "Regina-Moose Mountain, Saskatchewan",
+   "name": "Regina-Moose Mountain",
    "dguid": "2021S05004710",
    "vintage": "ER 2021"
   },
@@ -2729,7 +2729,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Regina-Moose Mountain, Saskatchewan economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Regina itself. Statistics Canada quality indicator B (very good)."
+  "note": "Regina-Moose Mountain economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Regina itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "regina",
@@ -2739,7 +2739,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4710",
-   "name": "Regina-Moose Mountain, Saskatchewan",
+   "name": "Regina-Moose Mountain",
    "dguid": "2021S05004710",
    "vintage": "ER 2021"
   },
@@ -2747,7 +2747,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Regina-Moose Mountain, Saskatchewan economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Regina itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Regina-Moose Mountain economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Regina itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "regina",
@@ -2757,7 +2757,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4710",
-   "name": "Regina-Moose Mountain, Saskatchewan",
+   "name": "Regina-Moose Mountain",
    "dguid": "2021S05004710",
    "vintage": "ER 2021"
   },
@@ -2765,7 +2765,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Regina-Moose Mountain, Saskatchewan economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Regina itself. Statistics Canada quality indicator B (very good)."
+  "note": "Regina-Moose Mountain economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Regina itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "st-johns",
@@ -2775,7 +2775,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1010",
-   "name": "Avalon Peninsula, Newfoundland and Labrador",
+   "name": "Avalon Peninsula",
    "dguid": "2021S05001010",
    "vintage": "ER 2021"
   },
@@ -2783,7 +2783,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Avalon Peninsula, Newfoundland and Labrador economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for St. John's itself. Statistics Canada quality indicator B (very good)."
+  "note": "Avalon Peninsula economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for St. John's itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "st-johns",
@@ -2793,7 +2793,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1010",
-   "name": "Avalon Peninsula, Newfoundland and Labrador",
+   "name": "Avalon Peninsula",
    "dguid": "2021S05001010",
    "vintage": "ER 2021"
   },
@@ -2801,7 +2801,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Avalon Peninsula, Newfoundland and Labrador economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for St. John's itself. Statistics Canada quality indicator B (very good)."
+  "note": "Avalon Peninsula economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for St. John's itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "st-johns",
@@ -2811,7 +2811,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1010",
-   "name": "Avalon Peninsula, Newfoundland and Labrador",
+   "name": "Avalon Peninsula",
    "dguid": "2021S05001010",
    "vintage": "ER 2021"
   },
@@ -2819,7 +2819,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Avalon Peninsula, Newfoundland and Labrador economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for St. John's itself. Statistics Canada quality indicator B (very good)."
+  "note": "Avalon Peninsula economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for St. John's itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "windsor",
@@ -2829,7 +2829,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3570",
-   "name": "Windsor-Sarnia, Ontario",
+   "name": "Windsor-Sarnia",
    "dguid": "2021S05003570",
    "vintage": "ER 2021"
   },
@@ -2837,7 +2837,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Windsor-Sarnia, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Windsor itself. Statistics Canada quality indicator B (very good)."
+  "note": "Windsor-Sarnia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Windsor itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "windsor",
@@ -2847,7 +2847,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3570",
-   "name": "Windsor-Sarnia, Ontario",
+   "name": "Windsor-Sarnia",
    "dguid": "2021S05003570",
    "vintage": "ER 2021"
   },
@@ -2855,7 +2855,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Windsor-Sarnia, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Windsor itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Windsor-Sarnia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Windsor itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "windsor",
@@ -2865,7 +2865,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3570",
-   "name": "Windsor-Sarnia, Ontario",
+   "name": "Windsor-Sarnia",
    "dguid": "2021S05003570",
    "vintage": "ER 2021"
   },
@@ -2873,7 +2873,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Windsor-Sarnia, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Windsor itself. Statistics Canada quality indicator B (very good)."
+  "note": "Windsor-Sarnia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Windsor itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "kelowna",
@@ -2883,7 +2883,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5930",
-   "name": "Thompson-Okanagan, British Columbia",
+   "name": "Thompson-Okanagan",
    "dguid": "2021S05005930",
    "vintage": "ER 2021"
   },
@@ -2891,7 +2891,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Thompson-Okanagan, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kelowna itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Thompson-Okanagan economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kelowna itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "kelowna",
@@ -2901,7 +2901,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5930",
-   "name": "Thompson-Okanagan, British Columbia",
+   "name": "Thompson-Okanagan",
    "dguid": "2021S05005930",
    "vintage": "ER 2021"
   },
@@ -2909,7 +2909,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Thompson-Okanagan, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kelowna itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Thompson-Okanagan economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kelowna itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "kelowna",
@@ -2919,7 +2919,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5930",
-   "name": "Thompson-Okanagan, British Columbia",
+   "name": "Thompson-Okanagan",
    "dguid": "2021S05005930",
    "vintage": "ER 2021"
   },
@@ -2927,7 +2927,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Thompson-Okanagan, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kelowna itself. Statistics Canada quality indicator B (very good)."
+  "note": "Thompson-Okanagan economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Kelowna itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "abbotsford-mission",
@@ -2937,7 +2937,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest, British Columbia",
+   "name": "Lower Mainland-Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -2945,7 +2945,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Lower Mainland-Southwest, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Abbotsford–Mission itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Lower Mainland-Southwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Abbotsford–Mission itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "abbotsford-mission",
@@ -2955,7 +2955,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest, British Columbia",
+   "name": "Lower Mainland-Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -2963,7 +2963,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Lower Mainland-Southwest, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Abbotsford–Mission itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Lower Mainland-Southwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Abbotsford–Mission itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "abbotsford-mission",
@@ -2973,7 +2973,7 @@
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest, British Columbia",
+   "name": "Lower Mainland-Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -2981,7 +2981,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Lower Mainland-Southwest, British Columbia economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Abbotsford–Mission itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Lower Mainland-Southwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Abbotsford–Mission itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "moncton",
@@ -2991,7 +2991,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1320",
-   "name": "Moncton-Richibucto, New Brunswick",
+   "name": "Moncton-Richibucto",
    "dguid": "2021S05001320",
    "vintage": "ER 2021"
   },
@@ -2999,7 +2999,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Moncton-Richibucto, New Brunswick economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Moncton itself. Statistics Canada quality indicator B (very good)."
+  "note": "Moncton-Richibucto economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Moncton itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "moncton",
@@ -3009,7 +3009,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1320",
-   "name": "Moncton-Richibucto, New Brunswick",
+   "name": "Moncton-Richibucto",
    "dguid": "2021S05001320",
    "vintage": "ER 2021"
   },
@@ -3017,7 +3017,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Moncton-Richibucto, New Brunswick economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Moncton itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Moncton-Richibucto economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Moncton itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "moncton",
@@ -3027,7 +3027,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1320",
-   "name": "Moncton-Richibucto, New Brunswick",
+   "name": "Moncton-Richibucto",
    "dguid": "2021S05001320",
    "vintage": "ER 2021"
   },
@@ -3035,7 +3035,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Moncton-Richibucto, New Brunswick economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Moncton itself. Statistics Canada quality indicator B (very good)."
+  "note": "Moncton-Richibucto economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Moncton itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "saint-john",
@@ -3045,7 +3045,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1330",
-   "name": "Saint John-St. Stephen, New Brunswick",
+   "name": "Saint John-St. Stephen",
    "dguid": "2021S05001330",
    "vintage": "ER 2021"
   },
@@ -3053,7 +3053,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Saint John-St. Stephen, New Brunswick economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saint John itself. Statistics Canada quality indicator B (very good)."
+  "note": "Saint John-St. Stephen economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saint John itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "saint-john",
@@ -3063,7 +3063,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1330",
-   "name": "Saint John-St. Stephen, New Brunswick",
+   "name": "Saint John-St. Stephen",
    "dguid": "2021S05001330",
    "vintage": "ER 2021"
   },
@@ -3071,7 +3071,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Saint John-St. Stephen, New Brunswick economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saint John itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Saint John-St. Stephen economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saint John itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "saint-john",
@@ -3081,7 +3081,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1330",
-   "name": "Saint John-St. Stephen, New Brunswick",
+   "name": "Saint John-St. Stephen",
    "dguid": "2021S05001330",
    "vintage": "ER 2021"
   },
@@ -3089,7 +3089,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Saint John-St. Stephen, New Brunswick economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saint John itself. Statistics Canada quality indicator B (very good)."
+  "note": "Saint John-St. Stephen economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Saint John itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "fredericton",
@@ -3099,7 +3099,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1340",
-   "name": "Fredericton-Oromocto, New Brunswick",
+   "name": "Fredericton-Oromocto",
    "dguid": "2021S05001340",
    "vintage": "ER 2021"
   },
@@ -3107,7 +3107,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Fredericton-Oromocto, New Brunswick economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Fredericton itself. Statistics Canada quality indicator C (good)."
+  "note": "Fredericton-Oromocto economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Fredericton itself. Statistics Canada quality indicator C (good)."
  },
  {
   "placeId": "fredericton",
@@ -3117,7 +3117,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1340",
-   "name": "Fredericton-Oromocto, New Brunswick",
+   "name": "Fredericton-Oromocto",
    "dguid": "2021S05001340",
    "vintage": "ER 2021"
   },
@@ -3125,7 +3125,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Fredericton-Oromocto, New Brunswick economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Fredericton itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Fredericton-Oromocto economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Fredericton itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "fredericton",
@@ -3135,7 +3135,7 @@
   "geo": {
    "level": "economic_region",
    "id": "1340",
-   "name": "Fredericton-Oromocto, New Brunswick",
+   "name": "Fredericton-Oromocto",
    "dguid": "2021S05001340",
    "vintage": "ER 2021"
   },
@@ -3143,7 +3143,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Fredericton-Oromocto, New Brunswick economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Fredericton itself. Statistics Canada quality indicator C (good)."
+  "note": "Fredericton-Oromocto economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Fredericton itself. Statistics Canada quality indicator C (good)."
  },
  {
   "placeId": "sherbrooke",
@@ -3153,7 +3153,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2430",
-   "name": "Estrie, Quebec",
+   "name": "Estrie",
    "dguid": "2021S05002430",
    "vintage": "ER 2021"
   },
@@ -3161,7 +3161,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Estrie, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Sherbrooke itself. Statistics Canada quality indicator B (very good)."
+  "note": "Estrie economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Sherbrooke itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "sherbrooke",
@@ -3171,7 +3171,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2430",
-   "name": "Estrie, Quebec",
+   "name": "Estrie",
    "dguid": "2021S05002430",
    "vintage": "ER 2021"
   },
@@ -3179,7 +3179,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Estrie, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Sherbrooke itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Estrie economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Sherbrooke itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "sherbrooke",
@@ -3189,7 +3189,7 @@
   "geo": {
    "level": "economic_region",
    "id": "2430",
-   "name": "Estrie, Quebec",
+   "name": "Estrie",
    "dguid": "2021S05002430",
    "vintage": "ER 2021"
   },
@@ -3197,7 +3197,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Estrie, Quebec economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Sherbrooke itself. Statistics Canada quality indicator B (very good)."
+  "note": "Estrie economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Sherbrooke itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "sudbury",
@@ -3207,7 +3207,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3590",
-   "name": "Northeast, Ontario",
+   "name": "Northeast",
    "dguid": "2021S05003590",
    "vintage": "ER 2021"
   },
@@ -3215,7 +3215,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Northeast, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Greater Sudbury itself. Statistics Canada quality indicator B (very good)."
+  "note": "Northeast economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Greater Sudbury itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "sudbury",
@@ -3225,7 +3225,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3590",
-   "name": "Northeast, Ontario",
+   "name": "Northeast",
    "dguid": "2021S05003590",
    "vintage": "ER 2021"
   },
@@ -3233,7 +3233,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Northeast, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Greater Sudbury itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Northeast economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Greater Sudbury itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "sudbury",
@@ -3243,7 +3243,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3590",
-   "name": "Northeast, Ontario",
+   "name": "Northeast",
    "dguid": "2021S05003590",
    "vintage": "ER 2021"
   },
@@ -3251,7 +3251,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Northeast, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Greater Sudbury itself. Statistics Canada quality indicator B (very good)."
+  "note": "Northeast economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Greater Sudbury itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "thunder-bay",
@@ -3261,7 +3261,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3595",
-   "name": "Northwest, Ontario",
+   "name": "Northwest",
    "dguid": "2021S05003595",
    "vintage": "ER 2021"
   },
@@ -3269,7 +3269,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Northwest, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Thunder Bay itself. Statistics Canada quality indicator B (very good)."
+  "note": "Northwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Thunder Bay itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "thunder-bay",
@@ -3279,7 +3279,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3595",
-   "name": "Northwest, Ontario",
+   "name": "Northwest",
    "dguid": "2021S05003595",
    "vintage": "ER 2021"
   },
@@ -3287,7 +3287,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Northwest, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Thunder Bay itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Northwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Thunder Bay itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "thunder-bay",
@@ -3297,7 +3297,7 @@
   "geo": {
    "level": "economic_region",
    "id": "3595",
-   "name": "Northwest, Ontario",
+   "name": "Northwest",
    "dguid": "2021S05003595",
    "vintage": "ER 2021"
   },
@@ -3305,7 +3305,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Northwest, Ontario economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Thunder Bay itself. Statistics Canada quality indicator B (very good)."
+  "note": "Northwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Thunder Bay itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "charlottetown",
@@ -3369,7 +3369,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4630",
-   "name": "Southwest, Manitoba",
+   "name": "Southwest",
    "dguid": "2021S05004630",
    "vintage": "ER 2021"
   },
@@ -3377,7 +3377,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Southwest, Manitoba economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Brandon itself. Statistics Canada quality indicator B (very good)."
+  "note": "Southwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Brandon itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "brandon",
@@ -3387,7 +3387,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4630",
-   "name": "Southwest, Manitoba",
+   "name": "Southwest",
    "dguid": "2021S05004630",
    "vintage": "ER 2021"
   },
@@ -3395,7 +3395,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Southwest, Manitoba economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Brandon itself. Statistics Canada quality indicator A (excellent)."
+  "note": "Southwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Brandon itself. Statistics Canada quality indicator A (excellent)."
  },
  {
   "placeId": "brandon",
@@ -3405,7 +3405,7 @@
   "geo": {
    "level": "economic_region",
    "id": "4630",
-   "name": "Southwest, Manitoba",
+   "name": "Southwest",
    "dguid": "2021S05004630",
    "vintage": "ER 2021"
   },
@@ -3413,7 +3413,7 @@
   "flags": [
    "regional_value"
   ],
-  "note": "Southwest, Manitoba economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Brandon itself. Statistics Canada quality indicator B (very good)."
+  "note": "Southwest economic region, quarter 2026-Q2 (not seasonally adjusted). Statistics Canada does not publish JVWS estimates for Brandon itself. Statistics Canada quality indicator B (very good)."
  },
  {
   "placeId": "whitehorse",

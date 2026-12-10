@@ -77,6 +77,7 @@ export function WorkSection({ core, place, noc, onNoc, occupations, occupation, 
       </div>
       <div className="pwork__col">
         <LabourPanel core={core} place={place} series={series} seriesLoading={seriesLoading} />
+        <VacancyPanel core={core} place={place} />
         <JobsPanel place={place} occupation={occupation} noc={noc} jobs={jobs} />
       </div>
     </div>
@@ -287,6 +288,33 @@ function LabourPanel({ core, place, series, seriesLoading }: { core: CoreData; p
         <p className="ppanel__text">Loading history…</p>
       ) : (
         <MissingValue compact label="No history" reason="No Labour Force Survey series for this place in the snapshot." />
+      )}
+    </div>
+  );
+}
+
+/** Job Vacancy and Wage Survey tiles for the place's economic region (advertised pay, not the wage of employed workers). */
+function VacancyPanel({ core, place }: { core: CoreData; place: Place }) {
+  const rate = findMetric(core, ['jvws_vacancy_rate']);
+  const wage = findMetric(core, ['jvws_offered_wage']);
+  if (!rate && !wage) return null;
+  const er = place.geo.economicRegions[0];
+  return (
+    <div className="ppanel">
+      <p className="ppanel__title">Job vacancies and advertised pay</p>
+      <div className="pstats pstats--2">
+        <ObsStat core={core} place={place} metric={rate} label="Job vacancy rate" source={false} />
+        <ObsStat core={core} place={place} metric={wage} label="Average offered hourly wage" source={false} />
+      </div>
+      <GroupSource core={core} place={place} metrics={[rate, wage]} />
+      <p className="ppanel__note">
+        All occupations, for the {er ? `${geoName(er.name)} economic region` : 'economic region'} that {place.name} sits in: Statistics Canada does not publish these for cities. The offered wage is what employers advertise for vacant jobs
+        (the lowest value when they advertise a range), not what people employed today earn, and it reflects the mix of jobs being filled. Quarterly, not seasonally adjusted.
+      </p>
+      {rate && (
+        <ButtonLink to={`/?metric=${rate.id}&place=${encodeURIComponent(place.id)}`} size="sm" variant="outline" iconRight="arrowRight">
+          Compare regions on the map
+        </ButtonLink>
       )}
     </div>
   );

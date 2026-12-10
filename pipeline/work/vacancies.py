@@ -116,7 +116,8 @@ def build_region(df: pd.DataFrame, keys: dict[str, dict]):
             entry[stat + "Q"] = "".join(quality_char(c) for _, c in cells)
         region[key] = entry
         first = sub.iloc[0]
-        name = first.GEO
+        # JVWS labels economic regions "Halifax, Nova Scotia"; the province is carried by the place, so keep the region's own name.
+        name = first.GEO.rsplit(", ", 1)[0] if key.isdigit() else first.GEO
         geos[key] = geo("economic_region" if key.isdigit() else "province", key if key.isdigit() else PRUID[key], name, first.DGUID,
                         "ER 2021" if key.isdigit() else None)
     return [quarter_label(p) for p in periods], periods, region, geos

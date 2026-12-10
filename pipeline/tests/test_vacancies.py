@@ -147,6 +147,8 @@ class RegionSeries(unittest.TestCase):
         self.assertEqual(len(labels), v.HISTORY_QUARTERS)
         self.assertEqual((labels[0], labels[-1], raw[-1]), ('2022-Q3', '2026-Q2', '2026-04'))
         self.assertEqual(geos[VAN]['level'], 'economic_region')
+        self.assertEqual(geos[VAN]['name'], 'Lower Mainland-Southwest')  # province suffix of the StatCan label dropped
+        self.assertEqual(geos['BC']['name'], 'British Columbia')
         self.assertEqual(geos['BC']['level'], 'province')
         self.assertEqual(region[VAN]['rateQ'], 'E' * 16)
 

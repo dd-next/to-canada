@@ -29,8 +29,15 @@ organisation whose data it uses.
   a link into the jobs directory and official Job Bank searches. Reached from the
   Jobs page ("Explore an occupation"; a curated link for early childhood educators),
   the explorer's profession lens (and its "Employment outlook" map layer,
-  `?metric=noc_outlook&noc=...`) and the Work section of a city profile. Later
-  stages add job vacancies / offered wages and licensing by province.
+  `?metric=noc_outlook&noc=...`) and the Work section of a city profile. A
+  "Vacancies and advertised pay" section (Statistics Canada Job Vacancy and Wage
+  Survey) shows the occupation's job vacancies at the most detailed level
+  published (unit group, else its parent group, always labelled), the region's
+  overall vacancy rate with a quarterly trend, and the average **offered** hourly
+  wage next to the Job Bank median wage of **employed** workers. The explorer gets
+  "Job vacancy rate" and "Average offered wage" layers (economic-region values),
+  and a city's Work section shows both as tiles. A later stage adds licensing by
+  province.
 * **Neighbourhoods** (`/place/:id/neighbourhoods`) — Toronto, Vancouver, Halifax,
   Victoria, Winnipeg, Québec City, Edmonton and Calgary maps,
   search and individual profiles with census households, housing, parkland,
@@ -117,6 +124,15 @@ deployments from it by default). The project site is served at
 configuration automatically.
 
 ## Data
+
+Job Vacancy and Wage Survey (`public/data/vacancies.json`, ~0.8 MB, ~96 KB gzip): Statistics Canada
+Table 14-10-0441-01 (economic regions, all occupations: job vacancies, payroll employees, job vacancy rate,
+average offered hourly wage) and Table 14-10-0444-01 (job vacancies and offered wage by NOC 2021 unit group and
+every parent level, by economic region and province). Both are quarterly and **not seasonally adjusted**;
+latest quarter Q2 2026 (released 2026-09-15), 16 quarters of region history. Built by
+`pipeline/work/vacancies.py`; quality letters A-E kept, F / suppressed / not available are missing, never 0.
+Only an average offered wage is published (no median), and there is no occupation-level vacancy rate. The same
+region values also feed the `jvws_vacancy_rate` and `jvws_offered_wage` map layers and per-place series.
 
 Employment outlooks (`public/data/outlooks.json`, ~144 KB, ~14 KB gzip): ESDC / Job Bank
 "3-Year Employment Outlooks" (open.canada.ca dataset `b0e112e9-cf53-4e79-8838-23cd98debe5b`),
