@@ -36,7 +36,7 @@ export function WagesSection({ occupation, place, wages }: WagesSectionProps) {
     <div className="ppanel occ-wages">
       <Stat
         size="lg"
-        label={`Median ${annual ? 'annual' : 'hourly'} wage in ${place.name}`}
+        label={`Median ${annual ? 'annual' : 'hourly'} wage · ${cell ? (cell.fallback === 'province' ? `${geoName(cell.geo.name)} (province-wide)` : `${geoName(cell.geo.name)} economic region`) : place.name}`}
         value={cell?.median ?? null}
         unit={unit}
         period={cell?.referencePeriod ?? 'Not recorded'}

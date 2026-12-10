@@ -14,6 +14,11 @@ import { Stat } from '../ui/Stat';
 
 function rankLine(d: LayerDatum | undefined, layer: LayerData | null, metric: MetricDef | null): string | null {
   if (!d || !layer || !metric) return null;
+  if (metric.unit === 'rating') {
+    if (d.status !== 'ok') return d.reason;
+    const same = [...layer.data.values()].filter((x) => x.status === 'ok' && x.value === d.value).length;
+    return same > 1 ? `Shared by ${same} of ${layer.counts.ok} rated places — ratings are not ranked` : 'Only rated place with this rating';
+  }
   if (d.rank !== undefined) return `${ordinal(d.rank)} of ${layer.counts.ranked} places · ${defaultAscending(metric) ? 'lowest' : 'highest'} first`;
   if (d.status === 'other_period' || d.status === 'not_comparable') return d.reason;
   return null;
@@ -77,6 +82,7 @@ export interface PlaceDetailProps {
   occupation: Occupation | null;
   wagesLoading?: boolean;
   outlooksLoading?: boolean;
+  outlooksError?: Error;
   keyObs: { metric: MetricDef; obs: Observation }[];
   compare: CompareTray;
   favourites: Favourites;
@@ -141,6 +147,7 @@ export function PlaceDetail({
   occupation,
   wagesLoading,
   outlooksLoading,
+  outlooksError,
   keyObs,
   compare,
   favourites,
@@ -179,7 +186,9 @@ export function PlaceDetail({
         <section className="detail__section">
           <h3 className="detail__h label">Your profession</h3>
           {!outlookActive && (
-            outlooksLoading || !outlookLayer ? (
+            outlooksError ? (
+              <MissingValue label="Outlook unavailable" reason={`The outlook data could not be loaded (${outlooksError.message}).`} />
+            ) : outlooksLoading || !outlookLayer ? (
               <p className="detail__loading">Loading outlook…</p>
             ) : outlookDatum ? (
               <Stat

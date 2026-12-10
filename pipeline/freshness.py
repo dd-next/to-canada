@@ -128,14 +128,14 @@ def check_jobbank(s: dict) -> dict:
 
 def check_outlooks(s: dict) -> dict:
     """3-year Employment Outlooks: a new period (e.g. 2026-2028) appears as a new resource in the dataset."""
-    from work.outlooks import EDITION_RE
+    from work.outlooks import EDITION_RE, is_french
     pid = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", s.get("tableId", "") + s.get("url", "")).group(1)
     pkg = ckan(pid)
     ours = re.match(r"(\d{4})-(\d{4})", s.get("referencePeriod") or "")
     editions = []
     for r in pkg.get("resources", []):
         m = EDITION_RE.match(r.get("name") or "")
-        if m:
+        if m and not is_french(r):
             editions.append((int(m.group(1)), int(m.group(2)), day(r.get("last_modified") or r.get("created"))))
     if not editions:
         return result(s, "manual_update_required", None, None, "Official catalog contained no recognizable employment-outlook edition; inspect publisher resources before updating.")
@@ -148,8 +148,14 @@ def check_outlooks(s: dict) -> dict:
         return result(s, "newer_available", label, top[2] or mod, f"ESDC published the {label} outlooks (resource {top[2] or mod}); we use {ours_label}.", ours_label)
     if top[0] < int(ours.group(1)):
         return result(s, "unknown", label, top[2] or mod, "Catalog lists an older edition than the one we hold; freshness cannot be established.", ours_label)
-    return result(s, "current", label, top[2] or mod,
-                  f"{ours_label} is the newest edition listed on open.canada.ca (dataset modified {mod}). Outlooks are annual, usually published Nov-Dec.", ours_label)
+    # Same edition: ESDC re-uploads corrected files (2023-2025 and 2024-2026 were re-posted in January), so compare the file's own date.
+    ours_modified, theirs = day(s.get("publisherModified")), top[2]
+    if not ours_modified or not theirs:
+        return result(s, "unknown", label, theirs or mod, "No stored or published file date to detect a re-uploaded file; freshness cannot be established.", ours_label)
+    if theirs > ours_modified:
+        return result(s, "newer_available", label, theirs, f"ESDC re-uploaded the {label} outlooks file on {theirs}; we hold the file dated {ours_modified}.", ours_label)
+    return result(s, "current", label, theirs,
+                  f"{ours_label} is the newest edition on open.canada.ca and its file is unchanged since {ours_modified} (dataset modified {mod}). Outlooks are annual, usually published Nov-Dec.", ours_label)
 
 
 def check_ircc(s: dict) -> dict:

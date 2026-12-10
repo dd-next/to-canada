@@ -43,18 +43,27 @@ EXPECTED_COLUMNS = ["NOC_Code", "NOC Title", "Outlook", "Employment Trends", "Re
                     "Economic Region Code", "Economic Region Name", "LANG"]
 
 
+def is_french(resource: dict) -> bool:
+    """French file: declared language, or a `_fr_` / `-fr.` / `/fr/` marker in the file name or resource name."""
+    languages = resource.get("language") or []
+    if isinstance(languages, str):
+        languages = [languages]
+    if languages and not any(x.lower() in ("en", "eng", "en-ca") for x in languages):
+        return True
+    url = (resource.get("url") or "").lower()
+    name = (resource.get("name") or "").lower()
+    return bool(re.search(r"[_/.-]fr[_./-]", url.rsplit("/", 1)[-1] or url) or re.search(r"\b(fr|fra|french|français|francais)\b", name))
+
+
 def discover_resource(package: dict) -> dict:
-    """Choose the newest English NOC 2021 XLSX edition advertised by the publisher."""
+    """Choose the newest English NOC 2021 XLSX edition advertised by the publisher (French files are skipped explicitly)."""
     choices = []
     for resource in package.get("resources", []):
         match = EDITION_RE.match(resource.get("name") or "")
         url = resource.get("url") or ""
-        languages = resource.get("language") or []
-        if isinstance(languages, str):
-            languages = [languages]
         if not match or not url.startswith("https://") or not url.lower().endswith((".xlsx", ".csv")):
             continue
-        if languages and not any(x in ("en", "eng", "en-ca") for x in languages):
+        if is_french(resource):
             continue
         start, end = int(match.group(1)), int(match.group(2))
         choices.append((start, end, resource.get("last_modified") or resource.get("created") or "", url, resource))
@@ -91,6 +100,8 @@ def read_rows(path: Path):
         for row in rows:
             if not row or row[at["NOC_Code"]] is None:
                 continue
+            if str(row[at["LANG"]] or "EN").strip().upper() != "EN":
+                raise ValueError("Employment outlook workbook is not the English file (LANG column); manual review required")
             yield {k: ("" if row[i] is None else str(row[i]).strip()) for k, i in at.items() if k != "Employment Trends"}
     finally:
         workbook.close()
@@ -219,6 +230,8 @@ def sources(table: dict, meta: dict, stats: dict, mismatches: list[dict]) -> lis
         "retrievedAt": meta.get("retrievedAt"),
         "lastCheckedAt": meta.get("lastCheckedAt"),
         "referencePeriod": table["edition"],
+        # Day the publisher last modified this edition's resource; freshness.py compares it to detect a same-edition re-upload.
+        "publisherModified": meta.get("resourceModified"),
         "licence": "Open Government Licence - Canada",
         "attribution": "Contains information licensed under the Open Government Licence - Canada. Source: Employment and Social Development Canada, 3-Year Employment Outlooks.",
         "transformations": [
@@ -229,7 +242,7 @@ def sources(table: dict, meta: dict, stats: dict, mismatches: list[dict]) -> lis
         "notes": [
             "A rating is ESDC's assessment of employment prospects over the 3-year period for that occupation and region, not a forecast of job offers or a guarantee of work.",
             f"Rows read: {stats['rows']}; kept for our geographies: {kept}; rated: {stats['rated']}; 'Undetermined' (missing): {stats['undetermined']} ({share}).",
-            f"Ratings kept by level: {stats['ratings']}.",
+            "Ratings kept: " + ", ".join(f"{label} {stats['ratings'].get(label, 0):,}" for label in (s["label"] for s in SCALE)) + ".",
             f"Rows carry individual release dates between {table['releasedFrom']} and {table['released']}; the later date is shown as the edition's release.",
             "Prince Edward Island and the territories have one economic region equal to the jurisdiction; no separate province key is stored.",
             "ESDC states that outlooks for the latest period may change as new information becomes available.",

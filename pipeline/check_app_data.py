@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -108,6 +109,27 @@ missing_provenance = [(noc, geo) for noc, cells in wage_table["byNoc"].items() f
                       if not wage_table.get("metadata", {}).get(noc, {}).get(geo, {}).get("referencePeriod")
                       or not wage_table.get("metadata", {}).get(noc, {}).get(geo, {}).get("methodology") or cell[3] not in (0, 1)]
 check(bool(wage_table["byNoc"]) and not missing_provenance, f"Every wage cell retains individual period, methodology and annual/hourly unit ({len(missing_provenance)} missing)")
+
+
+# Employment outlooks: shape, scale, geographies, our places' primary regions, no stored "Undetermined".
+outlooks = json.loads((D / "outlooks.json").read_text())
+scale = [r.get("label") for r in outlooks.get("scale", [])]
+check(scale == ["Very limited", "Limited", "Moderate", "Good", "Very good"], f"Outlook scale is the five published ratings, worst to best ({scale})")
+cells = [(noc, key, v) for noc, row in outlooks.get("byNoc", {}).items() for key, v in row.items()]
+check(bool(cells) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v < len(scale) for _, _, v in cells),
+      "Every outlook cell is an index into the published scale (no 'Undetermined', no zero-filled gaps)")
+check(all(key in outlooks.get("geos", {}) for _, key, _ in cells), "Every outlook geography is described in geos")
+check("undetermined" not in json.dumps(outlooks).lower(), "No 'Undetermined' text stored in outlooks.json")
+check(all(len(noc) == 5 and noc.isdigit() for noc in outlooks.get("byNoc", {})) and set(outlooks.get("byNoc", {})) <= {o["noc"] for o in json.loads((D / "occupations.json").read_text())},
+      "Outlook NOC codes are NOC 2021 unit groups present in occupations.json")
+check(re.fullmatch(r"20\d{2}-20\d{2}", outlooks.get("edition", "")) is not None and outlooks.get("released") is not None, f"Outlook edition and release date present ({outlooks.get('edition')}, {outlooks.get('released')})")
+outlook_source = next((r for r in json.loads((D / "sources.json").read_text()) if r["id"] == outlooks.get("sourceId")), None)
+check(outlook_source is not None and outlook_source.get("referencePeriod") == outlooks.get("edition"), "Outlook sourceId is a SourceRecord for the same edition")
+all_keys = {key for _, key, _ in cells}
+missing_er = sorted({p["geo"]["economicRegions"][0]["id"] for p in places.values()} - set(outlooks.get("geos", {})))
+check(not missing_er, f"Every place's primary economic region appears in outlooks.json geos (missing: {missing_er})")
+check(all(outlooks["geos"][k]["level"] in ("economic_region", "province") for k in outlooks.get("geos", {})), "Outlook geographies are economic regions or provinces")
+check(bool(all_keys), "Outlook cells exist for places' regions")
 
 
 def value(pid: str, mid: str):

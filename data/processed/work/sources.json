@@ -115,6 +115,7 @@
   "retrievedAt": "2026-12-10T06:18:21+00:00",
   "lastCheckedAt": "2026-12-10T06:18:21+00:00",
   "referencePeriod": "2025-2027",
+  "publisherModified": "2025-12-15",
   "licence": "Open Government Licence - Canada",
   "attribution": "Contains information licensed under the Open Government Licence - Canada. Source: Employment and Social Development Canada, 3-Year Employment Outlooks.",
   "transformations": [
@@ -125,7 +126,7 @@
   "notes": [
    "A rating is ESDC's assessment of employment prospects over the 3-year period for that occupation and region, not a forecast of job offers or a guarantee of work.",
    "Rows read: 43860; kept for our geographies: 24252; rated: 15748; 'Undetermined' (missing): 8504 (35%).",
-   "Ratings kept by level: {'Limited': 3492, 'Moderate': 7714, 'Good': 3182, 'Very good': 576, 'Very limited': 784}.",
+   "Ratings kept: Very limited 784, Limited 3,492, Moderate 7,714, Good 3,182, Very good 576.",
    "Rows carry individual release dates between 2025-11-17 and 2025-12-08; the later date is shown as the edition's release.",
    "Prince Edward Island and the territories have one economic region equal to the jurisdiction; no separate province key is stored.",
    "ESDC states that outlooks for the latest period may change as new information becomes available.",

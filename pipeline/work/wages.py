@@ -69,7 +69,7 @@ def catalog_from_html(html: str) -> dict:
             return unescape(m.group(1)).strip() if m else ""
         date = re.search(r'property="datePublished" value="([^"]+)"', block)
         resources.append({"name": field("name"), "url": field("url"), "format": field("fileFormat"),
-                          "language": ["en"], "last_modified": date.group(1) if date else None})
+                          "language": ["fr"] if re.search(r"[_/-]fr[_./-]", (field("url") or "").lower()) else ["en"], "last_modified": date.group(1) if date else None})
     modified = re.search(r'<span property="dateModified">([^<]+)', html)
     return {"resources": resources, "metadata_modified": modified.group(1) if modified else None}
 

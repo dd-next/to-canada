@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import type { Occupation, Place } from '../../types/contract';
 import type { Loadable } from '../../data/useJSON';
 import type { OutlookTable } from '../../types/outlooks';
-import { cleanGeoName, formatDate, formatPeriod } from '../../lib/format';
-import { lookupOutlook, OUTLOOK_COLORS, OUTLOOK_LABELS } from '../../lib/outlook';
+import { englishGeoName, formatDate, formatPeriod } from '../../lib/format';
+import { LOW_EMPLOYMENT_NOTE, lookupOutlook, noOutlookReason, OUTLOOK_COLORS, OUTLOOK_LABELS } from '../../lib/outlook';
 import { Badge } from '../ui/Badge';
 import { ButtonLink } from '../ui/Button';
 import { MissingValue } from '../ui/EmptyState';
@@ -20,6 +20,8 @@ export interface OutlookSectionProps {
   placeHref: (placeId: string) => string;
 }
 
+const DATASET_ID = 'b0e112e9-cf53-4e79-8838-23cd98debe5b';
+
 export function OutlookSection({ occupation, place, places, outlooks, placeHref }: OutlookSectionProps) {
   const table = outlooks.data;
   const rows = useMemo(() => (table ? places.map((p) => ({ place: p, cell: lookupOutlook(table, occupation.noc, p) })) : []), [table, places, occupation.noc]);
@@ -28,6 +30,7 @@ export function OutlookSection({ occupation, place, places, outlooks, placeHref 
 
   const chosen = place ? lookupOutlook(table, occupation.noc, place) : null;
   const er = place?.geo.economicRegions[0];
+  const erName = er ? englishGeoName(er.name) : 'local';
   const counts = OUTLOOK_LABELS.map((_, i) => rows.filter((r) => r.cell?.rating === i && !r.cell.fallback).length);
   const byRating = (i: number) => rows.filter((r) => r.cell?.rating === i && !r.cell.fallback).sort((a, b) => a.place.name.localeCompare(b.place.name));
   const provinceOnly = rows.filter((r) => r.cell?.fallback).sort((a, b) => a.place.name.localeCompare(b.place.name));
@@ -51,11 +54,11 @@ export function OutlookSection({ occupation, place, places, outlooks, placeHref 
             <p className="ppanel__note">
               {chosen.fallback === 'province' ? (
                 <>
-                  <Badge variant="neutral">Province-wide</Badge> ESDC gives no rating for the {er ? cleanGeoName(er.name) : 'local'} economic region, so this is the rating for {cleanGeoName(chosen.geo.name)} as a whole.
+                  <Badge variant="neutral">Province-wide</Badge> ESDC gives no rating for the {erName} economic region, so this is the rating for {englishGeoName(chosen.geo.name)} as a whole. It may not reflect {erName}: {LOW_EMPLOYMENT_NOTE}
                 </>
               ) : (
                 <>
-                  <Badge variant="neutral">Economic region</Badge> Rating for the {cleanGeoName(chosen.geo.name)} economic region, the area ESDC rates; {place.name} sits inside it.
+                  <Badge variant="neutral">Economic region</Badge> Rating for the {englishGeoName(chosen.geo.name)} economic region, the area ESDC rates; {place.name} sits inside it.
                 </>
               )}
             </p>
@@ -64,14 +67,14 @@ export function OutlookSection({ occupation, place, places, outlooks, placeHref 
         {place && !chosen && (
           <MissingValue
             label="No rating"
-            reason={`ESDC did not assign a rating (“Undetermined”) for this occupation in ${er ? cleanGeoName(er.name) : 'this economic region'} or ${place.geo.province.name}, so none is shown rather than a guess.`}
+            reason={noOutlookReason(place)}
           />
         )}
         <div className="ppanel__text occ-outlook__meaning">
           <p>
             <strong>What this means.</strong> ESDC rates employment prospects for each occupation and region over three years ({period}), using indicators such as expected employment growth, retirements and the number of
-            unemployed workers with recent experience. It is ESDC’s assessment, not a forecast of jobs for you: a good rating does not guarantee work and a limited one does not rule it out. Read the narrative for
-            this region on Job Bank before deciding.
+            unemployed workers with recent experience. It is ESDC’s assessment, not a forecast of jobs for you: a good rating does not guarantee work and a limited one does not rule it out. ESDC publishes the narrative behind each rating on Job Bank and in its{' '}
+            <a className="link" href={`https://open.canada.ca/data/en/dataset/${DATASET_ID}`} target="_blank" rel="noreferrer noopener">open dataset</a>; read it before deciding.
           </p>
         </div>
         <ButtonLink to={`/?metric=noc_outlook&noc=${occupation.noc}${place ? `&place=${encodeURIComponent(place.id)}` : ''}`} size="sm" variant="outline" iconRight="arrowRight">

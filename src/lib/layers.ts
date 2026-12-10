@@ -8,9 +8,9 @@
  */
 import type { Flag, GeoRef, MetricCategory, MetricDef, Observation, Occupation, Place, Unit, WageTable } from '../types/contract';
 import type { OutlookTable } from '../types/outlooks';
-import { lookupOutlook } from './outlook';
+import { LOW_EMPLOYMENT_NOTE, lookupOutlook, noOutlookReason } from './outlook';
 import { cityRankingReason, comparisonKey } from './comparability';
-import { cleanGeoName, formatPeriod, geoQualifier, missingReason } from './format';
+import { cleanGeoName, englishGeoName, formatPeriod, geoQualifier, missingReason } from './format';
 
 export const CATEGORY_ORDER: MetricCategory[] = ['housing', 'work', 'cost', 'immigration', 'climate', 'people'];
 export const CATEGORY_LABELS: Record<MetricCategory, string> = {
@@ -472,8 +472,8 @@ export function buildOutlookLayer(table: OutlookTable, occupation: Pick<Occupati
         shownUnit: 'rating',
         status: 'missing',
         period: table.edition,
-        qualifier: er ? `Economic region: ${cleanGeoName(er.name)}` : null,
-        reason: `ESDC published no outlook rating (“Undetermined”) for this occupation in ${er ? cleanGeoName(er.name) : 'this economic region'} or ${p.geo.province.name}`,
+        qualifier: er ? `Economic region: ${englishGeoName(er.name)}` : null,
+        reason: noOutlookReason(p),
         flags: ['not_available'],
       });
       continue;
@@ -491,13 +491,17 @@ export function buildOutlookLayer(table: OutlookTable, occupation: Pick<Occupati
       period: table.edition,
       comparisonKey: comparisonKey(metric, o),
       qualifier: province
-        ? `Province-wide rating (${cleanGeoName(c.geo.name)}) — no economic-region rating`
-        : `Economic region: ${cleanGeoName(c.geo.name)}`,
-      reason: province ? 'Province-wide rating stands in for an unrated region — shown, not coloured' : null,
+        ? `Province-wide rating (${englishGeoName(c.geo.name)}) — no economic-region rating`
+        : `Economic region: ${englishGeoName(c.geo.name)}`,
+      reason: province ? `Province-wide rating stands in for an unrated region and may not reflect it — shown, not coloured. ${LOW_EMPLOYMENT_NOTE}` : null,
       flags,
     });
   }
-  return finalize(metric, data, 'Ratings describe economic regions, not cities. Darker colour = better outlook. “Undetermined” ratings are shown as missing.');
+  // Ratings are ordered steps shared by many places: ranking them would imply differences that do not exist.
+  const layer = finalize(metric, data, 'Ratings describe economic regions, not cities. Darker colour = better outlook. “Undetermined” ratings are shown as missing.');
+  for (const d of layer.data.values()) delete d.rank;
+  layer.counts.ranked = 0;
+  return layer;
 }
 
 /**

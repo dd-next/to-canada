@@ -10,6 +10,7 @@ import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import { JobDescription } from '../components/jobs/JobDescription';
+import { fold, JOBS_INDEX, searchText } from '../components/jobs/search';
 import { OccupationFinder } from '../components/jobs/OccupationFinder';
 import { occupationForJobFilters, occupationProfilePath, PROFILE_LINK_TEXT } from '../lib/occupationLinks';
 import type { Occupation } from '../types/contract';
@@ -17,17 +18,6 @@ import type { DirectoryPosting, JobsSnapshot } from '../types/jobs';
 import '../styles/jobs.css';
 
 const PAGE_SIZE = 20;
-const JOBS_INDEX = import.meta.env.DEV ? 'jobs.json' : 'jobs-index.json';
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/behaviour/g, 'behavior');
-
-function searchText(job: DirectoryPosting) {
-  const words = [job.title, job.employer, job.location, ...(job.fields ?? [])];
-  if (job.fields?.includes('ece') && /\bassistan(?:t|te)s?\b|\bece[ -]?a\b|\beca\b|\baide[- ]educat/.test(fold(job.title))) {
-    words.push('assistant ECA ECEA');
-  }
-  if (job.fields?.includes('behaviour')) words.push('autism support');
-  return fold(words.join(' '));
-}
 
 function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) {
   const { places } = useCore();
@@ -166,6 +156,9 @@ export default function JobsPage() {
   const feed = useJSON<JobsSnapshot>(JOBS_INDEX);
   const occupations = useJSON<Occupation[]>('occupations.json');
   const [params] = useUrlState();
+  const { placeById } = useCore();
+  const areaParam = params.get('area');
+  const placeFilter = areaParam && placeById.has(areaParam) ? areaParam : null;
   const postings = feed.data?.postings;
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -223,7 +216,7 @@ export default function JobsPage() {
   return <div className="page jobs">
     <SectionHeader level={1} title="Jobs in Canada" dek="Search Canadian openings, read the job descriptions here and apply through the original posting." />
     <section className="jobs__explore" aria-label="Explore an occupation">
-      <OccupationFinder occupations={occupations.data} loading={occupations.loading} error={occupations.error} />
+      <OccupationFinder occupations={occupations.data} loading={occupations.loading} error={occupations.error} placeId={placeFilter} />
     </section>
     {feed.loading && <p className="app-status" role="status">Loading openings…</p>}
     {feed.error && <EmptyState title="The jobs directory could not be loaded"><p>Reload this page to try again.</p></EmptyState>}

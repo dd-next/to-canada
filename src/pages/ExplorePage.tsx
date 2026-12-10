@@ -359,6 +359,7 @@ export default function ExplorePage() {
         occupation,
         wagesLoading: wages.loading,
         outlooksLoading: outlooks.loading,
+        outlooksError: outlooks.error,
         keyObs,
         compare,
         favourites,

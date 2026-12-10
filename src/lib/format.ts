@@ -276,6 +276,9 @@ export function formatDate(iso: string | null | undefined): string {
 
 // ------------------------------------------------------------------ geography
 
+/** Geography name in English only: dashes cleaned, bilingual 'English / French' names shortened. */
+export const englishGeoName = (name: string) => cleanGeoName(name).split(' / ')[0];
+
 /** StatCan names use '--' and ' - ' as separators; display them with en dashes. */
 export function cleanGeoName(name: string): string {
   return name.replace(/\s*--\s*/g, '–').replace(/\s+-\s+/g, '–').replace(/\s*\/\s*Grand Sudbury$/, '');

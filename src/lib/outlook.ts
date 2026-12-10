@@ -8,6 +8,7 @@
 import type { GeoRef, Place } from '../types/contract';
 import type { OutlookTable } from '../types/outlooks';
 import { PALETTES, ramp } from './colors';
+import { englishGeoName } from './format';
 
 /** Ratings worst to best, as published. A layer value is the index + 1 (1..5). */
 export const OUTLOOK_LABELS = ['Very limited', 'Limited', 'Moderate', 'Good', 'Very good'] as const;
@@ -25,6 +26,20 @@ export interface OutlookCell {
   label: string;
   fallback: 'province' | null;
 }
+
+/** Where we looked for a rating: "the X economic region or Province", or just the name when the region is the whole province/territory. */
+export function outlookWhere(place: Place): string {
+  const er = place.geo.economicRegions[0];
+  const erName = er ? englishGeoName(er.name) : null;
+  const prov = englishGeoName(place.geo.province.name);
+  return erName && erName !== prov ? `the ${erName} economic region or ${prov}` : prov;
+}
+
+export const LOW_EMPLOYMENT_NOTE = 'ESDC most often leaves a regional rating undetermined where employment in the occupation is low.';
+
+/** Why a place has no rating. */
+export const noOutlookReason = (place: Place) =>
+  `ESDC published no rating (“Undetermined”) for this occupation in ${outlookWhere(place)}. ${LOW_EMPLOYMENT_NOTE} None is shown rather than a guess.`;
 
 /** Rating for a place: its primary economic region, else its province (flagged), else null. */
 export function lookupOutlook(table: OutlookTable, noc: string, place: Place): OutlookCell | null {

@@ -96,6 +96,16 @@ class TableBuild(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'schema changed'):
                 list(outlooks.read_rows(path))
 
+    def test_workbook_that_is_not_english_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'o.xlsx'
+            book = openpyxl.Workbook()
+            book.active.append(HEADER)
+            book.active.append(['NOC_42202', 'Titre', 'Modéré', 'x', '2025-12-05 00:00:00', 'BC', '5920', 'Lower Mainland', 'FR'])
+            book.save(path)
+            with self.assertRaisesRegex(ValueError, 'not the English file'):
+                list(outlooks.read_rows(path))
+
     def test_er_name_comparison_ignores_dash_style_accents_and_bilingual_names(self):
         self.assertEqual(outlooks.fold_name('Lower Mainland--Southwest / Lower Mainland--Sud-ouest'), outlooks.fold_name('Lower Mainland - Southwest'))
         self.assertEqual(outlooks.fold_name('Montréal'), outlooks.fold_name('Montreal'))
@@ -114,6 +124,20 @@ class EditionDiscovery(unittest.TestCase):
         self.assertEqual(resource['edition'], '2026-2028')
         self.assertIn('NOC_2021', resource['url'])
 
+    def test_french_file_is_skipped_even_when_labelled_english_and_listed_first(self):
+        pkg = {'resources': [
+            {'name': '2025-2027 Employment Outlooks - NOC 2021', 'url': 'https://x.ca/r/2/download/20252027_outlook_n21_fr_251208.xlsx', 'language': ['en'], 'last_modified': '2025-12-15T00:00:00'},
+            {'name': '2025-2027 Employment Outlooks - NOC 2021', 'url': 'https://x.ca/r/1/download/20252027_outlook_n21_en_251208.xlsx', 'language': ['en'], 'last_modified': '2025-12-15T00:00:00'}]}
+        self.assertIn('_en_', outlooks.discover_resource(pkg)['url'])
+        pkg['resources'].reverse()
+        self.assertIn('_en_', outlooks.discover_resource(pkg)['url'])
+
+    def test_html_catalog_fallback_does_not_label_french_files_english(self):
+        import wages
+        html = ('<span property="distribution"><span property="name">2025-2027 Employment Outlooks - NOC 2021</span>'
+                '<span property="url">https://x.ca/a_fr_251208.xlsx</span><span property="fileFormat">XLSX</span></span></span>')
+        self.assertEqual(wages.catalog_from_html(html)['resources'][0]['language'], ['fr'])
+
     def test_french_and_older_noc_editions_are_ignored(self):
         with self.assertRaisesRegex(ValueError, 'Manual update required'):
             outlooks.discover_resource(package('2025-2027 Employment Outlooks - NOC 2021', language=('fr',)))
@@ -123,7 +147,7 @@ class EditionDiscovery(unittest.TestCase):
 
 class FreshnessCheck(unittest.TestCase):
     SOURCE = {'id': 'jobbank-outlooks-2025-2027', 'title': 't', 'tableId': f'dataset {outlooks.DATASET}', 'url': outlooks.DATASET_URL,
-              'referencePeriod': '2025-2027', 'releaseDate': '2025-12-08'}
+              'referencePeriod': '2025-2027', 'releaseDate': '2025-12-08', 'publisherModified': '2025-12-10'}
 
     def check(self, *names):
         pkg = package(*names)
@@ -136,6 +160,21 @@ class FreshnessCheck(unittest.TestCase):
 
     def test_same_period_is_current(self):
         self.assertEqual(self.check('2025-2027 Employment Outlooks - NOC 2021')['status'], 'current')
+
+    def test_reupload_of_the_same_edition_is_reported_as_newer(self):
+        pkg = package('2025-2027 Employment Outlooks - NOC 2021')
+        pkg['resources'][0]['last_modified'] = '2026-01-20T00:00:00'
+        pkg['metadata_modified'] = '2026-01-20T00:00:00'
+        with patch.object(freshness, 'ckan', return_value=pkg):
+            self.assertEqual(freshness.check_outlooks(self.SOURCE)['status'], 'newer_available')
+        with patch.object(freshness, 'ckan', return_value=pkg):
+            self.assertEqual(freshness.check_outlooks({**self.SOURCE, 'publisherModified': None})['status'], 'unknown')
+
+    def test_french_file_is_never_the_comparison_target(self):
+        pkg = package('2025-2027 Employment Outlooks - NOC 2021')
+        pkg['resources'].append({'name': '2026-2028 Employment Outlooks - NOC 2021', 'url': 'https://x.ca/20262028_outlook_n21_fr_261208.xlsx', 'language': ['en'], 'last_modified': '2026-12-10T00:00:00'})
+        with patch.object(freshness, 'ckan', return_value=pkg):
+            self.assertEqual(freshness.check_outlooks(self.SOURCE)['status'], 'current')
 
     def test_unrecognizable_catalog_requires_manual_review(self):
         self.assertEqual(self.check('Something else')['status'], 'manual_update_required')

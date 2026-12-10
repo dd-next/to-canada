@@ -76,9 +76,10 @@ export function MapLegend({ metric, layer, scale, title, compact, pending, class
             ))}
           </div>
           {metric.unit === 'rating' ? (
-            <div className="legend__ends" aria-hidden="true">
-              <span>{OUTLOOK_LABELS[0]}</span>
-              <span>{OUTLOOK_LABELS[OUTLOOK_LABELS.length - 1]}</span>
+            <div className="legend__steps" aria-hidden="true">
+              {OUTLOOK_LABELS.map((l) => (
+                <span key={l}>{l}</span>
+              ))}
             </div>
           ) : (
             <div className="legend__ticks num" aria-hidden="true">
