@@ -204,6 +204,21 @@ async function main() {
       for (const [id, series] of Object.entries(flows.byPlace)) {
         if (series.wideRange) assert.equal(await page.locator('.study-rank-table a[href$="/' + id + '#study"]').count(), 0);
       }
+      if (width === 390) {
+        await go('/study/students?place=brandon&permitSeries=monthly');
+        const chart = page.locator('.study-permits .chart');
+        await chart.getByRole('button', { name: 'View data', exact: true }).click();
+        const viewport = chart.locator('.chart-table__scroll');
+        await viewport.waitFor({ state: 'visible' });
+        const sizes = await viewport.evaluate(el => {
+          el.scrollLeft = el.scrollWidth;
+          return { document: document.documentElement.scrollWidth, viewport: innerWidth, content: el.scrollWidth,
+            container: el.clientWidth, at: el.scrollLeft };
+        });
+        assert.equal(sizes.document, sizes.viewport, 'Expanded chart table widens the Brandon page');
+        assert.ok(sizes.content > sizes.container, 'Expected horizontal scrolling inside the mobile table');
+        assert.ok(Math.abs(sizes.at - (sizes.content - sizes.container)) <= 1, 'Cannot reach the rightmost table column');
+      }
       for (const series of ['monthly', 'province']) {
         await go('/study/students?place=whitehorse&permitSeries=' + series);
         const chart = page.locator('.study-permits .chart');

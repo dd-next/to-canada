@@ -386,6 +386,10 @@
 }
 
 /* ---- footer */
+.chart__foot,
+.chart__table {
+  min-width: 0;
+}
 .chart__foot {
   display: grid;
   gap: 6px;
