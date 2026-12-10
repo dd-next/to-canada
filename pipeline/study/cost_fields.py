@@ -17,12 +17,12 @@ MBA_REASON = ("Business administration can be a non-MBA degree, an executive MBA
               "The graduate program determines the applicable fee group.")
 UNCLASSIFIED = "This IRCC code has no verified class in CIP Canada 2021."
 LEVELS = ("undergraduate", "graduate")
-DEGREES = {"undergraduate": {"BA", "BS", "BSc", "BArch", "BSLA", "BLA", "BSN", "BScN", "BPharm"},
+DEGREES = {"undergraduate": {"BA", "BS", "BSc", "BArch", "BSLA", "BLA", "BSN", "BScN", "BPharm", "BPH"},
            "graduate": {"MA", "MS", "MSc", "MSN", "MScN", "MSLA", "MLA", "MArch", "DArch", "PhD", "MPH", "DPH"}}
 PROFESSIONAL = {"DC", "DO", "DPM", "DDS", "DMD", "DVM", "OD", "PharmD", "RD", "ND", "NMD"}
 DEGREE_TERMS = PROFESSIONAL.union(*DEGREES.values())
 # Other designations printed alongside degrees in TLAC and CIP Canada credential lists.
-CREDENTIAL_TERMS = DEGREE_TERMS | {"Cert.", "RN", "ASN", "BPH", "MD", "LLB", "JD", "BCL", "JM", "MJ",
+CREDENTIAL_TERMS = DEGREE_TERMS | {"Cert.", "RN", "ASN", "MD", "LLB", "JD", "BCL", "JM", "MJ",
                                    "LLM", "MCL", "MCJ", "ML", "MLI", "MSL", "MLS", "LLD", "JSD", "SJD"}
 
 

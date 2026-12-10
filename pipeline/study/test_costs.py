@@ -143,6 +143,16 @@ class CostFieldTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incomplete TLAC"):
             cost_fields.parse_guide(self.html, "2026/2027")
 
+    def test_public_health_class_includes_bachelor_and_graduate_degrees(self):
+        title = "Public health, general (BPH, MPH, DPH)"
+        standard = {"51.2201": {"subseries": {"code": "51.22"}, "classTitle": title}}
+        groups = {"13": {"label": self.guide.groups["13"]["label"], "prefixes": {"51.22"},
+                         "entries": {"51.22": "51.22 Public Health"}}}
+        link = cost_fields.tuition_crosswalk(["51.2201"], standard, groups, self.members)["51.2201"]
+        self.assertEqual((link["undergraduate"], link["graduate"]), (["17"], ["19"]))
+        self.assertEqual(link["credentialEvidence"], [{"sourceId": cost_fields.fields.CIP_ID, "prefix": "51.2201",
+                                                       "text": title}])
+
     def test_named_program_examples_and_whole_subseries_credential_lists(self):
         # Six-digit CIP Canada 2021 titles distinguish general Geography from GIS and cartography.
         titles = {"45.0701": "Geography", "45.0702": "Geographic information science and cartography",
