@@ -1,0 +1,42 @@
+Level/Niveau,Hierarchical structure,Code,Parent ,Class title
+1,Alternative primary groupings,01,,Education
+2,Sub-Grouping,13.,01,Education
+3,Subseries,13.12,13.,"Teacher education and professional development, specific levels and methods"
+4,Class,13.1202,13.12,Elementary education and teaching
+4,Class,13.1207,13.12,Montessori teacher education
+1,Alternative primary groupings,06,,Physical and life sciences and technologies
+2,Sub-Grouping,30C,06,Other interdisciplinary physical and life sciences
+3,Subseries,30.10,30C,Biopsychology
+4,Class,30.1001,30.10,Biopsychology
+3,Subseries,30.18,30C,Natural sciences
+4,Class,30.1801,30.18,Natural sciences
+3,Subseries,30.19,30C,Nutrition sciences
+4,Class,30.1901,30.19,Nutrition sciences
+3,Subseries,30.27,30C,Human biology
+4,Class,30.2701,30.27,Human biology
+3,Subseries,30.32,30C,Marine sciences
+4,Class,30.3201,30.32,Marine sciences
+3,Subseries,30.35,30C,Climate science
+4,Class,30.3501,30.35,Climate science
+3,Subseries,30.38,30C,Earth systems science
+4,Class,30.3801,30.38,Earth systems science
+3,Subseries,30.41,30C,Environmental geosciences
+4,Class,30.4101,30.41,Environmental geosciences
+3,Subseries,30.42,30C,Geoarchaeology
+4,Class,30.4201,30.42,Geoarchaeology
+3,Subseries,30.43,30C,Geobiology
+4,Class,30.4301,30.43,Geobiology
+3,Subseries,30.50,30C,Mathematics and atmospheric/oceanic science
+4,Class,30.5001,30.50,Mathematics and atmospheric/oceanic science
+2,Sub-Grouping,30.01,06,Biological and physical sciences
+3,Class,30.0101,30.01,Biological and physical sciences
+1,Alternative primary groupings,09,,"Agriculture, natural resources and conservation"
+2,Sub-Grouping,01.,09,Agricultural and veterinary sciences/services/operations and related fields
+3,Subseries,01.00,01.,"Agriculture, general"
+4,Class,01.0000,01.00,"Agriculture, general"
+3,Subseries,01.99,01.,"Agricultural and veterinary sciences/services/operations and related fields, other"
+4,Class,01.9999,01.99,"Agricultural and veterinary sciences/services/operations and related fields, other"
+1,Alternative primary groupings,10,,Health and related fields
+2,Sub-Grouping,51.,10,Health professions and related programs
+3,Subseries,51.38,51.,"Registered nursing, nursing administration, nursing research and clinical nursing"
+4,Class,51.3801,51.38,"Registered nursing/registered nurse (RN, ASN, BSN, BScN, MSN, MScN)"

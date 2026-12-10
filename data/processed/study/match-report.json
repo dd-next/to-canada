@@ -1,7 +1,7 @@
 {
  "sourceId": "ircc-dli",
  "sourceUpdated": "2026-11-23",
- "retrievedAt": "2026-12-10T20:08:45+00:00",
+ "retrievedAt": "2026-12-10T20:40:44+00:00",
  "institutionTypeSourceId": "ircc-dli-institution-types",
  "summary": {
   "sourceRows": 1415,
@@ -49,6 +49,78 @@
    "yellowknife"
   ],
   "schoolsWithInstitutionType": 876
+ },
+ "fields": {
+  "sourceId": "ircc-pgwp-fields",
+  "classificationSourceId": "statcan-cip-2021",
+  "sourceUpdated": "2026-03-09",
+  "period": "2026-03-09",
+  "geo": {
+   "level": "country",
+   "id": "11124",
+   "name": "Canada"
+  },
+  "retrievedAt": "2026-12-10T20:40:50+00:00",
+  "sourceRows": 1107,
+  "uniqueCodes": 1096,
+  "classifiedCodes": 1095,
+  "unclassifiedCodes": [
+   "60.0299"
+  ],
+  "multipleCategories": {
+   "01.9999": [
+    "Agriculture and agri-food",
+    "Science, technology, engineering and math (STEM)"
+   ],
+   "14.3301": [
+    "Science, technology, engineering and math (STEM)",
+    "Trade"
+   ],
+   "15.1001": [
+    "Science, technology, engineering and math (STEM)",
+    "Trade"
+   ],
+   "26.0802": [
+    "Healthcare and social services",
+    "Science, technology, engineering and math (STEM)"
+   ],
+   "26.0807": [
+    "Healthcare and social services",
+    "Science, technology, engineering and math (STEM)"
+   ],
+   "26.0899": [
+    "Healthcare and social services",
+    "Science, technology, engineering and math (STEM)"
+   ],
+   "26.0910": [
+    "Healthcare and social services",
+    "Science, technology, engineering and math (STEM)"
+   ],
+   "30.1901": [
+    "Healthcare and social services",
+    "Science, technology, engineering and math (STEM)"
+   ],
+   "44.0403": [
+    "Science, technology, engineering and math (STEM)",
+    "Transport"
+   ],
+   "47.0615": [
+    "Trade",
+    "Transport"
+   ],
+   "48.0507": [
+    "Science, technology, engineering and math (STEM)",
+    "Trade"
+   ]
+  },
+  "rowsByCategory": {
+   "Agriculture and agri-food": 43,
+   "Education": 69,
+   "Healthcare and social services": 594,
+   "Science, technology, engineering and math (STEM)": 314,
+   "Trade": 66,
+   "Transport": 21
+  }
  },
  "unresolvedCities": [
   {

@@ -10,6 +10,8 @@ const capture = process.argv.includes('--screenshots');
 const routes = [
   ['overview', '/study', 'Study in Canada'],
   ['schools', '/study/schools', 'Designated learning institutions'],
+  ['fields', '/study/fields', 'Fields of study for a PGWP'],
+  ['registered-nurses', '/jobs/occupation/31301', 'Registered nurses and registered psychiatric nurses'],
   ['immigration-study', '/immigration/study', 'Study & PGWP'],
   ['map-schools', '/?metric=study_dli_pgwp_count'],
   ['toronto-study', '/place/toronto#study'],
@@ -98,8 +100,37 @@ async function main() {
     await page.getByRole('link', { name: 'Browse the school directory for Toronto' }).click();
     await page.getByRole('searchbox', { name: 'Search schools' }).waitFor();
     assert.equal(new URL(page.url()).searchParams.get('place'), 'toronto');
+    requested.length = 0;
+    await go('/study/fields');
+    assert.ok(!requested.some(url => url.includes('/data/study/occupation-fields.json')), 'No NOC selected but the Census bundle was requested');
+    const fieldSearch = page.getByRole('searchbox', { name: 'Search fields' });
+    await fieldSearch.fill('13.1202');
+    await page.getByRole('heading', { name: '1 distinct code · 1 row' }).waitFor();
+    await page.locator('.study-field-table time[datetime="2025-06-25"]').first().waitFor();
+    await fieldSearch.fill('019999');
+    await page.getByRole('heading', { name: '1 distinct code · 2 rows' }).waitFor();
+    await fieldSearch.fill('unmatched-field-000');
+    await page.getByText('No fields match these filters').waitFor();
+    await page.getByRole('button', { name: 'Clear field filters' }).click();
+    const finder = page.getByRole('combobox', { name: 'Find an occupation' });
+    await finder.fill('31301');
+    await finder.press('Enter');
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('noc') === '31301');
+    await page.locator('.study-credential').first().waitFor();
+    await page.getByText(/87,020 people/).first().waitFor();
+    const list = page.locator('.study-credential').first().locator('.study-series details').first();
+    await list.locator('summary').press('Enter');
+    await list.getByRole('link').first().waitFor();
+    await go('/study/fields?noc=33102');
+    await page.getByText(/85,890 people/).first().waitFor();
+    await go('/study/fields?noc=00011');
+    await page.getByText(/together in Census group 00018/).waitFor();
+    await go('/jobs/occupation/31301#study-routes');
+    await page.getByRole('link', { name: 'Explore fields for NOC 31301' }).click();
+    await page.getByRole('heading', { name: 'Fields of study for a PGWP' }).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('noc'), '31301');
     assert.deepEqual(errors, []);
-    console.log('Directory search, campus-specific listing, filter URL, keyboard pagination and city links passed. Clean Chromium console.');
+    console.log('School filters and campus links, field searches and date windows, Census source values, keyboard NOC selection and occupation deep links passed. Clean Chromium console.');
   } finally { await browser.close(); }
 }
 main().catch(e => { console.error(e); process.exitCode = 1; });

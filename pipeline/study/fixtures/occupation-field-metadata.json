@@ -1,0 +1,94 @@
+{
+ "dimension": [
+  {
+   "dimensionNameEn": "Major field of study - Classification of Instructional Programs (CIP) 2021 (63)",
+   "dimensionPositionId": 2,
+   "member": [
+    {
+     "memberId": 1,
+     "parentMemberId": null,
+     "memberNameEn": "Total - Major field of study - Classification of Instructional Programs (CIP) 2021"
+    },
+    {
+     "memberId": 3,
+     "parentMemberId": 1,
+     "memberNameEn": "Education"
+    },
+    {
+     "memberId": 4,
+     "parentMemberId": 3,
+     "memberNameEn": "13. Education"
+    },
+    {
+     "memberId": 29,
+     "parentMemberId": 1,
+     "memberNameEn": "Physical and life sciences and technologies"
+    },
+    {
+     "memberId": 31,
+     "parentMemberId": 29,
+     "memberNameEn": "30.01 Biological and physical sciences"
+    },
+    {
+     "memberId": 32,
+     "parentMemberId": 29,
+     "memberNameEn": "30C Other interdisciplinary physical and life sciences"
+    },
+    {
+     "memberId": 51,
+     "parentMemberId": 1,
+     "memberNameEn": "Health and related fields"
+    },
+    {
+     "memberId": 54,
+     "parentMemberId": 51,
+     "memberNameEn": "51. Health professions and related programs"
+    }
+   ]
+  },
+  {
+   "dimensionNameEn": "Occupation - Unit group - National Occupational Classification (NOC) 2021 (821A)",
+   "dimensionPositionId": 6,
+   "member": [
+    {
+     "memberId": 8,
+     "parentMemberId": 7,
+     "memberNameEn": "00010 Legislators"
+    },
+    {
+     "memberId": 9,
+     "parentMemberId": 7,
+     "memberNameEn": "00018 Seniors managers - public and private sector"
+    },
+    {
+     "memberId": 232,
+     "parentMemberId": 230,
+     "memberNameEn": "31301 Registered nurses and registered psychiatric nurses"
+    },
+    {
+     "memberId": 265,
+     "parentMemberId": 262,
+     "memberNameEn": "33102 Nurse aides, orderlies and patient service associates"
+    }
+   ]
+  }
+ ],
+ "footnote": [
+  {
+   "link": {
+    "footnoteId": 5,
+    "dimensionPositionId": 2,
+    "memberId": 32
+   },
+   "footnotesEn": "Includes '30.10 Biopsychology', '30.18 Natural sciences', '30.19 Nutrition sciences', '30.27 Human biology', '30.32 Marine sciences', '30.35 Climate science', '30.38 Earth systems science', '30.41 Environmental geosciences', '30.42 Geoarchaeology', '30.43 Geobiology', and '30.50 Mathematics and atmospheric/oceanic science'."
+  },
+  {
+   "link": {
+    "footnoteId": 19,
+    "dimensionPositionId": 6,
+    "memberId": 9
+   },
+   "footnotesEn": "Census 2021 National Occupational Classification (NOC) code exception: The code and title of this category are not found in the NOC 2021; this category includes codes 00011-00015."
+  }
+ ]
+}
