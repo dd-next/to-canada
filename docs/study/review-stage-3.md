@@ -1,0 +1,15 @@
+# Stage 3 study permit review
+
+Independent review of `1d4bcd5..5ab773e`. **Initial verdict: FAIL.** Three Major and two Minor findings, with no Blocker or Nit.
+
+| Severity | Location at initial review | Reproduction and correction |
+| --- | --- | --- |
+| Major | `pipeline/study/permits.py:645` | A 503 from Seneca's previously verified governance page silently removes 6,180 permits while IRCC's files are unchanged. Toronto's upper bound drops from 72,550 to 66,370 and the matched lower percentage from 95.87% to 93.29%. Publication checks accept this edition. Retain the last valid snapshot when evidence for a used join becomes unavailable or changes and record the failed source. |
+| Major | `src/lib/layers.ts:237`, `src/components/map/MapLegend.tsx:33` | The map legend labels 26 places with a hollow “No comparable data” marker. Twenty-five of them have coloured, dashed markers with measured lower bounds. Iqaluit alone is hollow. Give partial and unavailable values distinct visible keys and counts consistent with the rendered map. |
+| Major | `src/pages/StudyStudentsPage.tsx:41`, `src/lib/layers.ts:310` | The ranking and map identify the 12 permit months but omit the population year and historical campus assumption at comparison time. Show the actual denominator period and the directory date used retrospectively beside both comparisons. |
+| Minor | `pipeline/study/permits.py:410`, `pipeline/study/permits.py:661` | Whitehorse and provincial Yukon each have a January 2016 interval of 0–5 from one suppressed cell. The monthly point carried no suppression or caution flags into the chart, table or CSV. Propagate point-level quality and expose it in accessible data and exports. |
+| Minor | `pipeline/study/permit_checks.py:180` | Direct provincial verification samples five of the available 13 series. Use all 13 and reconcile all 1,677 published provincial monthly cells. |
+
+The reviewer used original IRCC school rows, the DLI directory and population sources to reconstruct all 129 monthly points, each complete rolling window, and published calendar-year totals at four places. The latest bounds were Brandon 205–585, Regina 1,865–3,055, Whitehorse 0–85 and Kitchener–Waterloo 0–12,695. Their 2025 population denominators were 62,723, 291,187, 39,584 and 701,568. Conestoga's eight listed cities shared a whole-school flow of 5,960.
+
+The independent national reconstruction matched 905 of 1,345 rows (886 exact and 19 aliases) to 900 distinct DLI numbers. The matched interval was 229,845–240,050 and the unmatched interval was 5,450–6,935. The 12 national monthly counts sum to 239,750. The published 2023 count is 525,770 and the sum of that year's monthly cells is 538,210. All 13 original provincial series reconciled. Chromium at both widths verified the chart, keyboard controls, download, map, city and insight routes, missing and published-zero states, loading and network failures, with a clean console. All 27 workflow commands including setup and build, plus direct original-source checks, passed.
