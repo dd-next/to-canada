@@ -30,10 +30,14 @@ check time. The source status records the unsuccessful attempt and its error.
   prior years. Each entry shows the publisher's title and a direct link.
   [Program delivery updates](https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals.html)
   · [Official JSON](https://www.canada.ca/content/dam/ircc/documents/json/pdi/pdu-en.json)
-- [Express Entry rounds](https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html):
-  discover the official English JSON endpoint from the table's configuration.
-  Retain all available draws with their category, date, invitation count, CRS
-  cutoff and tie-breaking rule. IDs such as `91a` and `91b` remain distinct.
+- The Express Entry table on Canada.ca identifies its English JSON endpoint.
+  The pipeline retains each round's exact category or program label, date,
+  invitation count, CRS cutoff and published tie-breaking rule. Round numbers
+  such as `91a` and `91b` are distinct even when the dates coincide. The
+  `ircc-express-entry` source in `updates.json` reports the archive's coverage
+  and last successful check.
+  [Express Entry rounds](https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html)
+  · [Official JSON](https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json)
 
 ### Provincial sources
 

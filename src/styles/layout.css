@@ -330,6 +330,10 @@
     letter-spacing: 0.1em;
   }
 }
+@media (max-width: 359.98px) {
+  .topbar { gap: var(--s-1); padding-inline: var(--s-2); }
+  .topbar__menu-btn { flex-direction: column; justify-content: center; gap: 2px; }
+}
 
 /* ---- footer */
 .footer {
