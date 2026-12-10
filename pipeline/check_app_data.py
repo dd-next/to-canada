@@ -37,6 +37,14 @@ manifest = json.loads((D / "manifest.json").read_text())
 
 # 1. Not a provisional build
 check(manifest.get("provisional") is False, "snapshot is not provisional")
+from study.check import validate as validate_study, verify_sources as verify_study_sources
+try:
+    validate_study(D, places, metrics, obs, manifest)
+    if VERIFY_SOURCES:
+        verify_study_sources(D)
+    oks.append("Study directory, campus counts, geographic coverage and policy evidence reconcile")
+except (KeyError, OSError, TypeError, ValueError) as error:
+    fails.append(f"Study snapshot: {error}")
 try:
     validate_standalone(D)
     oks.append("independent Services, LMIA and Jobs snapshots validated when present")
@@ -75,7 +83,11 @@ oks.append("unit ranges checked")
 nulls_without_flag = [o for o in obs if o["value"] is None and not o.get("flags")]
 check(not nulls_without_flag, f"every null has a flag ({len(nulls_without_flag)} without)")
 zero_ok_units = {"days", "pp", "percent", "cm", "mm", "degC"}
-zeros = [o for o in obs if o["value"] == 0 and metrics[o["metricId"]]["unit"] not in zero_ok_units]
+# Study directory counts reconcile to distinct campus listings, including a genuine
+# zero only when no unresolved campus could add a school (checked in validate_study).
+counted_metrics = {"study_dli_count", "study_dli_pgwp_count"}
+zeros = [o for o in obs if o["value"] == 0 and metrics[o["metricId"]]["unit"] not in zero_ok_units
+         and o["metricId"] not in counted_metrics]
 check(not zeros, f"no zero-filled money/count values ({[(o['placeId'], o['metricId']) for o in zeros][:5]})")
 
 # 4. Geography honesty: a value measured for a broader area must be flagged

@@ -12,8 +12,9 @@ import { LOW_EMPLOYMENT_NOTE, lookupOutlook, noOutlookReason } from './outlook';
 import { cityRankingReason, comparisonKey } from './comparability';
 import { cleanGeoName, englishGeoName, formatPeriod, geoQualifier, missingReason } from './format';
 
-export const CATEGORY_ORDER: MetricCategory[] = ['housing', 'work', 'cost', 'immigration', 'climate', 'people'];
+export const CATEGORY_ORDER: MetricCategory[] = ['housing', 'work', 'cost', 'immigration', 'study', 'climate', 'people'];
 export const CATEGORY_LABELS: Record<MetricCategory, string> = {
+  study: 'Study',
   housing: 'Housing',
   work: 'Work',
   cost: 'Cost',

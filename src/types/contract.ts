@@ -116,7 +116,7 @@ export interface Place {
   blurb?: string;
 }
 
-export type MetricCategory = 'housing' | 'work' | 'cost' | 'immigration' | 'climate' | 'people';
+export type MetricCategory = 'housing' | 'work' | 'cost' | 'immigration' | 'study' | 'climate' | 'people';
 
 export interface MetricDef {
   /** e.g. 'rent_asking_1br' */
@@ -305,6 +305,11 @@ export interface SourceRecord {
   retrievedAt: string;
   /** Reference period covered by the data we kept. */
   referencePeriod?: string;
+  /** Next scheduled review of a manually verified source claim. */
+  reviewDue?: string;
+  /** CKAN modification timestamp and final month from the workbook itself, when both apply. */
+  datasetModified?: string;
+  latestMonth?: string;
   licence: string;
   attribution?: string;
   /** Plain-language description of what we did to it. */
@@ -422,7 +427,7 @@ export interface SourceCheck {
   ourPeriod: string | null;
   latestPeriod: string | null;
   latestRelease: string | null;
-  status: 'current' | 'newer_available' | 'static' | 'unknown' | 'manual_update_required';
+  status: 'current' | 'newer_available' | 'static' | 'unknown' | 'failed' | 'manual_update_required';
   note: string;
   checkedAt: string;
   lastSuccessfulCheckAt: string | null;

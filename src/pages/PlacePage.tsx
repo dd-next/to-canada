@@ -14,6 +14,7 @@ import { CostSection } from '../components/place/CostSection';
 import { HousingSection } from '../components/place/HousingSection';
 import { NeighbourhoodSection } from '../components/place/NeighbourhoodSection';
 import { ImmigrationSection, hasImmigrationData, programsFor } from '../components/place/ImmigrationSection';
+import PlaceStudy from '../components/study/PlaceStudy';
 import { KeyFacts } from '../components/place/KeyFacts';
 import { PeopleSection, hasPeopleData } from '../components/place/PeopleSection';
 import { PlaceFindings } from '../components/place/PlaceFindings';
@@ -94,6 +95,7 @@ function Profile({ place }: { place: Place }) {
   const seriesState = useJSON<Series[]>(`series/${encodeURIComponent(place.id)}.json`);
   const series = seriesState.data;
   const showImm = hasImmigrationData(core);
+  const showStudy = !!core.manifest.files['study/schools.json'];
   const programs = useJSON<ProgramRecord[]>(showImm ? 'programs.json' : null);
   const index = useJSON<InsightSummary[]>(INDEX_PATH);
   const relatedIds = useMemo(() => (index.data ? index.data.filter((i) => i.relatedPlaceIds.includes(place.id)).map((i) => i.id) : null), [index.data, place.id]);
@@ -115,6 +117,7 @@ function Profile({ place }: { place: Place }) {
     ...(showClimate ? [{ id: 'climate', label: 'Climate' }] : []),
     ...(showPeople ? [{ id: 'people', label: 'People' }] : []),
     ...(showImm ? [{ id: 'immigration', label: 'Immigration' }] : []),
+    ...(showStudy ? [{ id: 'study', label: 'Study' }] : []),
     { id: 'findings', label: 'Findings' },
     { id: 'sources', label: 'Sources' },
   ];
@@ -214,6 +217,9 @@ function Profile({ place }: { place: Place }) {
           </ProfileSection>
         )}
 
+        {showStudy && <ProfileSection id="study" num={num('study')} title="Study">
+          <PlaceStudy place={place} />
+        </ProfileSection>}
         <ProfileSection id="findings" num={num('findings')} title="In the insights" dek={`Findings that mention ${place.name}.`}>
           <PlaceFindings place={place} insights={insights.insights} loading={insights.loading || index.loading} />
         </ProfileSection>

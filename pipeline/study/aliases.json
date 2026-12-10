@@ -1,0 +1,611 @@
+{
+  "reviewedAt": "2026-12-10",
+  "geographySource": "https://geogratis.gc.ca/services/geoname/en/geonames/",
+  "boundarySource": "https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/9",
+  "geography": [
+    {
+      "province": "AB",
+      "city": "Fort McMurray",
+      "csdId": "4816037",
+      "geographicalNameId": "IAFFI",
+      "reason": "The official Fort McMurray locality point falls in the 2021 Wood Buffalo census subdivision."
+    },
+    {
+      "province": "AB",
+      "city": "Fort Vermillion",
+      "csdId": "4817095",
+      "geographicalNameId": "IAFFY",
+      "reason": "IRCC publishes “Fort Vermillion”. The official Fort Vermilion locality point falls in the 2021 Mackenzie County census subdivision."
+    },
+    {
+      "province": "AB",
+      "city": "Grand Prairie",
+      "csdId": "4819012",
+      "geographicalNameId": "IAHMM",
+      "reason": "IRCC publishes “Grand Prairie”. The official Grande Prairie locality point falls in the 2021 Grande Prairie census subdivision."
+    },
+    {
+      "province": "AB",
+      "city": "Grouard",
+      "csdId": "4817027",
+      "geographicalNameId": "IAHRU",
+      "reason": "The official Grouard populated place point falls in the 2021 Big Lakes County census subdivision."
+    },
+    {
+      "province": "AB",
+      "city": "Lac La Biche",
+      "csdId": "4812037",
+      "geographicalNameId": "IABSI",
+      "reason": "The official Lac La Biche locality point falls in the 2021 Lac la Biche County census subdivision."
+    },
+    {
+      "province": "AB",
+      "city": "Lloydminster",
+      "csdId": "4810039",
+      "sourceId": "statcan-98-10-0002-01",
+      "reason": "The 2021 Census splits Lloydminster at the provincial boundary. The IRCC Alberta row identifies the Alberta part."
+    },
+    {
+      "province": "AB",
+      "city": "Rosebud",
+      "csdId": "4805012",
+      "geographicalNameId": "IAFPV",
+      "reason": "The official Rosebud populated place point falls in the 2021 Wheatland County census subdivision."
+    },
+    {
+      "province": "AB",
+      "city": "Springbrook",
+      "csdId": "4808001",
+      "geographicalNameId": "IBAQA",
+      "reason": "The official Springbrook populated place point falls in the 2021 Red Deer County census subdivision."
+    },
+    {
+      "province": "AB",
+      "city": "Vermillion",
+      "csdId": "4810042",
+      "geographicalNameId": "IAOMB",
+      "reason": "IRCC publishes “Vermillion”. The official Vermilion locality point falls in the 2021 Vermilion census subdivision."
+    },
+    {
+      "province": "BC",
+      "city": "Cloverdale",
+      "csdId": "5915004",
+      "geographicalNameId": "JASCX",
+      "reason": "The official Cloverdale locality point falls in the 2021 Surrey census subdivision."
+    },
+    {
+      "province": "BC",
+      "city": "Fort Nelson",
+      "csdId": "5959007",
+      "geographicalNameId": "JDIGT",
+      "reason": "The official Fort Nelson locality point falls in the 2021 Northern Rockies census subdivision."
+    },
+    {
+      "province": "BC",
+      "city": "Kaslo Centre",
+      "csdId": "5903023",
+      "geographicalNameId": "JAFPO",
+      "reason": "IRCC publishes “Kaslo Centre”. The official Kaslo locality point falls in the 2021 Kaslo census subdivision."
+    },
+    {
+      "province": "BC",
+      "city": "Masset (Haida Gwaii)",
+      "csdId": "5947023",
+      "geographicalNameId": "JCLGE",
+      "reason": "IRCC publishes “Masset (Haida Gwaii)”. The official Masset locality point falls in the 2021 Masset census subdivision."
+    },
+    {
+      "province": "BC",
+      "city": "Thetis Island",
+      "csdId": "5919015",
+      "geographicalNameId": "JBASW",
+      "reason": "The official Thetis Island locality point falls in the 2021 Cowichan Valley G census subdivision."
+    },
+    {
+      "province": "MB",
+      "city": "Otterburne",
+      "csdId": "4602032",
+      "geographicalNameId": "GAUPS",
+      "reason": "The official Otterburne locality point falls in the 2021 De Salaberry census subdivision."
+    },
+    {
+      "province": "NB",
+      "city": "Moncton",
+      "csdId": "1307022",
+      "geographicalNameId": "DADHJ",
+      "reason": "The City label identifies the official Moncton city point. The other Moncton CSD is the surrounding parish."
+    },
+    {
+      "province": "NB",
+      "city": "St. Andrews",
+      "csdId": "1302026",
+      "geographicalNameId": "DAEBC",
+      "reason": "IRCC publishes “St. Andrews”. The official Saint Andrews locality point falls in the 2021 Saint Andrews census subdivision."
+    },
+    {
+      "province": "NB",
+      "city": "Victoria Corner",
+      "csdId": "1311014",
+      "geographicalNameId": "DAPZG",
+      "reason": "The official Victoria Corner populated place point falls in the 2021 Wakefield census subdivision."
+    },
+    {
+      "province": "NL",
+      "city": "Burin Bay Arm",
+      "csdId": "1002005",
+      "geographicalNameId": "AADCH",
+      "reason": "The official Burin Bay Arm locality point falls in the 2021 Burin census subdivision."
+    },
+    {
+      "province": "NL",
+      "city": "Cornerbrook",
+      "csdId": "1005018",
+      "geographicalNameId": "AAEOU",
+      "reason": "IRCC publishes “Cornerbrook”. The official Corner Brook locality point falls in the 2021 Corner Brook census subdivision."
+    },
+    {
+      "province": "NL",
+      "city": "Port aux Basques",
+      "csdId": "1003034",
+      "geographicalNameId": "AADVG",
+      "reason": "IRCC publishes “Port aux Basques”. The official Channel-Port aux Basques locality point falls in the 2021 Channel-Port aux Basques census subdivision."
+    },
+    {
+      "province": "NS",
+      "city": "Church Point",
+      "csdId": "1203001",
+      "geographicalNameId": "CAHAU",
+      "reason": "The official Church Point locality point falls in the 2021 Clare census subdivision."
+    },
+    {
+      "province": "NS",
+      "city": "Dartmouth",
+      "csdId": "1209034",
+      "geographicalNameId": "CAIYJ",
+      "reason": "The official Dartmouth locality point falls in the 2021 Halifax census subdivision."
+    },
+    {
+      "province": "NS",
+      "city": "Lower Sackville",
+      "csdId": "1209034",
+      "geographicalNameId": "CAVWT",
+      "reason": "The official Lower Sackville locality point falls in the 2021 Halifax census subdivision."
+    },
+    {
+      "province": "NS",
+      "city": "New Minas",
+      "csdId": "1207011",
+      "geographicalNameId": "CBBKR",
+      "reason": "The official New Minas locality point falls in the 2021 Kings, Subd. C census subdivision."
+    },
+    {
+      "province": "NS",
+      "city": "Sydney",
+      "csdId": "1217030",
+      "geographicalNameId": "CBLGX",
+      "reason": "The official Sydney locality point falls in the 2021 Cape Breton census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Alfred",
+      "csdId": "3502023",
+      "geographicalNameId": "FACIQ",
+      "reason": "The official Alfred locality point falls in the 2021 Alfred and Plantagenet census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Ancaster",
+      "csdId": "3525005",
+      "geographicalNameId": "FACYB",
+      "reason": "The official Ancaster locality point falls in the 2021 Hamilton census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Barry’s Bay",
+      "csdId": "3547030",
+      "geographicalNameId": "FAFHU",
+      "reason": "The official Barry's Bay populated place point falls in the 2021 Madawaska Valley census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Breslau",
+      "csdId": "3530035",
+      "geographicalNameId": "FALNO",
+      "reason": "The official Breslau locality point falls in the 2021 Woolwich census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Chatham",
+      "csdId": "3536020",
+      "geographicalNameId": "FAQDA",
+      "reason": "The official Chatham locality point falls in the 2021 Chatham-Kent census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Concord",
+      "csdId": "3519028",
+      "geographicalNameId": "FASNC",
+      "reason": "The official Concord locality point falls in the 2021 Vaughan census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Durham",
+      "csdId": "3542004",
+      "geographicalNameId": "FBAPV",
+      "reason": "The official Durham populated place point falls in the 2021 West Grey census subdivision. The other Ontario name denotes a regional municipality."
+    },
+    {
+      "province": "ON",
+      "city": "Etobicoke",
+      "csdId": "3520005",
+      "geographicalNameId": "FDQBW",
+      "reason": "The official Etobicoke locality point falls in the 2021 Toronto census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Geraldton",
+      "csdId": "3558075",
+      "geographicalNameId": "FBHCK",
+      "reason": "The official Geraldton locality point falls in the 2021 Greenstone census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Haliburton",
+      "csdId": "3546024",
+      "geographicalNameId": "FBLEV",
+      "reason": "The official Haliburton populated place point falls in the 2021 Dysart et al census subdivision. The other Ontario name denotes a county."
+    },
+    {
+      "province": "ON",
+      "city": "Hamilton",
+      "csdId": "3525005",
+      "geographicalNameId": "FBLJL",
+      "reason": "The IRCC City label matches the official Hamilton populated place in the City of Hamilton. The other Ontario CSD is Hamilton Township in Northumberland County."
+    },
+    {
+      "province": "ON",
+      "city": "Kemptville",
+      "csdId": "3507065",
+      "geographicalNameId": "FBTUI",
+      "reason": "The official Kemptville locality point falls in the 2021 North Grenville census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "King City",
+      "csdId": "3519049",
+      "geographicalNameId": "FBUQL",
+      "reason": "The official King City locality point falls in the 2021 King census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Kleinburg",
+      "csdId": "3519028",
+      "geographicalNameId": "FCDKL",
+      "reason": "The official Kleinburg locality point falls in the 2021 Vaughan census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Lindsay",
+      "csdId": "3516010",
+      "geographicalNameId": "FDGDT",
+      "reason": "The official Lindsay locality point falls in the 2021 Kawartha Lakes census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "New Liskeard",
+      "csdId": "3554020",
+      "geographicalNameId": "FDOQG",
+      "reason": "The official New Liskeard locality point falls in the 2021 Temiskaming Shores census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "North York",
+      "csdId": "3520005",
+      "geographicalNameId": "FDQBX",
+      "reason": "The official North York locality point falls in the 2021 Toronto census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Ohsweken",
+      "csdId": "3529020",
+      "geographicalNameId": "FCGSY",
+      "reason": "The official Ohsweken locality point falls in the 2021 Six Nations (Part) 40 census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Queenston",
+      "csdId": "3526047",
+      "geographicalNameId": "FCJBN",
+      "reason": "The official Queenston locality point falls in the 2021 Niagara-on-the-Lake census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Ridgetown",
+      "csdId": "3536020",
+      "geographicalNameId": "FCLBC",
+      "reason": "The official Ridgetown locality point falls in the 2021 Chatham-Kent census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Scarborough",
+      "csdId": "3520005",
+      "geographicalNameId": "FDQBU",
+      "reason": "The official Scarborough locality point falls in the 2021 Toronto census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "South Porcupine",
+      "csdId": "3556027",
+      "geographicalNameId": "FCQQF",
+      "reason": "The official South Porcupine locality point falls in the 2021 Timmins census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Stoney Creek",
+      "csdId": "3525005",
+      "geographicalNameId": "FCSTR",
+      "reason": "The official Stoney Creek locality point falls in the 2021 Hamilton census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Sturgeon Falls",
+      "csdId": "3548055",
+      "geographicalNameId": "FCTKE",
+      "reason": "The official Sturgeon Falls locality point falls in the 2021 West Nipissing / Nipissing Ouest census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Sudbury",
+      "csdId": "3553005",
+      "geographicalNameId": "FCTOV",
+      "reason": "The official Sudbury locality point falls in the 2021 Greater Sudbury / Grand Sudbury census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Summerstown",
+      "csdId": "3501005",
+      "geographicalNameId": "FCTUI",
+      "reason": "The official Summerstown locality point falls in the 2021 South Glengarry census subdivision."
+    },
+    {
+      "province": "ON",
+      "city": "Virgil",
+      "csdId": "3526047",
+      "geographicalNameId": "FDACF",
+      "reason": "The official Virgil locality point falls in the 2021 Niagara-on-the-Lake census subdivision."
+    },
+    {
+      "province": "PE",
+      "city": "Brudenell",
+      "csdId": "1101045",
+      "geographicalNameId": "BAANG",
+      "reason": "The official Brudenell populated place point falls in the 2021 Three Rivers census subdivision."
+    },
+    {
+      "province": "PE",
+      "city": "DeBlois",
+      "csdId": "1103061",
+      "geographicalNameId": "BAAVP",
+      "reason": "The official DeBlois populated place point falls in the 2021 Tignish census subdivision."
+    },
+    {
+      "province": "PE",
+      "city": "Georgetown",
+      "csdId": "1101045",
+      "geographicalNameId": "BABDH",
+      "reason": "The official Georgetown populated place point falls in the 2021 Three Rivers census subdivision."
+    },
+    {
+      "province": "PE",
+      "city": "Little Sands",
+      "csdId": "1101005",
+      "geographicalNameId": "BABPZ",
+      "reason": "The official Little Sands populated place point falls in the 2021 Murray River, Part 1 census subdivision."
+    },
+    {
+      "province": "PE",
+      "city": "Slemon Park",
+      "csdId": "1103025",
+      "geographicalNameId": "BACIC",
+      "reason": "The official Slemon Park populated place point falls in the 2021 Summerside census subdivision."
+    },
+    {
+      "province": "PE",
+      "city": "Vernon Bridge",
+      "csdId": "1102016",
+      "geographicalNameId": "BAETJ",
+      "reason": "The official Vernon Bridge populated place point falls in the 2021 Vernon River census subdivision."
+    },
+    {
+      "province": "QC",
+      "city": "Centre de Gatineau",
+      "csdId": "2481017",
+      "sourceId": "ircc-dli",
+      "reason": "The same IRCC row names the campus “Gatineau”."
+    },
+    {
+      "province": "QC",
+      "city": "Centre de Québec",
+      "csdId": "2423027",
+      "sourceId": "ircc-dli",
+      "reason": "The same IRCC row names the campus “Québec”."
+    },
+    {
+      "province": "QC",
+      "city": "Chicoutimi",
+      "csdId": "2494068",
+      "geographicalNameId": "ERCBY",
+      "reason": "The official Chicoutimi locality point falls in the 2021 Saguenay census subdivision."
+    },
+    {
+      "province": "QC",
+      "city": "Lachine",
+      "csdId": "2466023",
+      "geographicalNameId": "ERCAI",
+      "reason": "The official Lachine locality point falls in the 2021 Montréal census subdivision."
+    },
+    {
+      "province": "QC",
+      "city": "LaSalle",
+      "csdId": "2466023",
+      "geographicalNameId": "ERGZE",
+      "reason": "The official LaSalle locality point falls in the 2021 Montréal census subdivision."
+    },
+    {
+      "province": "QC",
+      "city": "Longueuil (Saint-Hubert)",
+      "csdId": "2458227",
+      "sourceId": "statcan-98-10-0002-01",
+      "reason": "IRCC supplies the city before the parenthesis. Saint-Hubert is a borough in the Longueuil CSD."
+    },
+    {
+      "province": "QC",
+      "city": "Pierrefonds",
+      "csdId": "2466023",
+      "geographicalNameId": "ERKGP",
+      "reason": "The official Pierrefonds locality point falls in the 2021 Montréal census subdivision."
+    },
+    {
+      "province": "QC",
+      "city": "Saguenay Jonquière",
+      "csdId": "2494068",
+      "geographicalNameId": "ERCBZ",
+      "reason": "IRCC publishes “Saguenay Jonquière”. The official Jonquière locality point falls in the 2021 Saguenay census subdivision."
+    },
+    {
+      "province": "QC",
+      "city": "Saint-Hubert",
+      "csdId": "2458227",
+      "geographicalNameId": "ERCBW",
+      "reason": "The official Saint-Hubert locality point falls in the 2021 Longueuil census subdivision."
+    },
+    {
+      "province": "QC",
+      "city": "Saint-Léonard",
+      "csdId": "2466023",
+      "geographicalNameId": "ERCAF",
+      "reason": "The official Saint-Léonard locality point falls in the 2021 Montréal census subdivision."
+    },
+    {
+      "province": "QC",
+      "city": "St-Eustache",
+      "csdId": "2472005",
+      "sourceId": "statcan-98-10-0002-01",
+      "reason": "The published abbreviation is Saint-Eustache, the unique Quebec CSD with this name."
+    },
+    {
+      "province": "QC",
+      "city": "Verdun",
+      "csdId": "2466023",
+      "geographicalNameId": "ERCAD",
+      "reason": "The official Verdun locality point falls in the 2021 Montréal census subdivision."
+    },
+    {
+      "province": "SK",
+      "city": "Mel fort",
+      "csdId": "4714051",
+      "geographicalNameId": "HAUTW",
+      "reason": "IRCC publishes “Mel fort”. The official Melfort locality point falls in the 2021 Melfort census subdivision."
+    },
+    {
+      "province": "SK",
+      "city": "Nipa win",
+      "csdId": "4714076",
+      "geographicalNameId": "HAMFS",
+      "reason": "IRCC publishes “Nipa win”. The official Nipawin locality point falls in the 2021 Nipawin census subdivision."
+    },
+    {
+      "province": "SK",
+      "city": "Pambrun",
+      "csdId": "4703059",
+      "geographicalNameId": "HAPCC",
+      "reason": "The official Pambrun populated place point falls in the 2021 Whiska Creek No. 106 census subdivision."
+    },
+    {
+      "province": "YT",
+      "city": "Dawson City",
+      "csdId": "6001029",
+      "geographicalNameId": "KABPC",
+      "reason": "IRCC publishes “Dawson City”. The official Dawson locality point falls in the 2021 Dawson census subdivision."
+    }
+  ],
+  "institutionNames": [
+    {
+      "province": "AB",
+      "workbookName": "Northern Alberta Institute of Technology",
+      "directoryName": "NAIT (Northern Alberta Institute of Technology)",
+      "dliNumber": "O18713200642",
+      "reason": "The DLI directory spells out the acronym using the complete workbook name."
+    },
+    {
+      "province": "AB",
+      "workbookName": "Southern Alberta Institute of Technology",
+      "directoryName": "Southern Alberta Institute of Technology (SAIT Polytechnic)",
+      "dliNumber": "O18761749692",
+      "reason": "The DLI directory adds the parenthetical name SAIT Polytechnic to the same official name."
+    },
+    {
+      "province": "BC",
+      "workbookName": "Simon Fraser University",
+      "directoryName": "Simon Fraser University (SFU)",
+      "dliNumber": "O18781994282",
+      "reason": "The directory adds the abbreviation SFU in parentheses."
+    },
+    {
+      "province": "BC",
+      "workbookName": "University of British Columbia",
+      "directoryName": "University of British Columbia (UBC)",
+      "dliNumber": "O19330231062",
+      "reason": "The directory adds the abbreviation UBC in parentheses."
+    },
+    {
+      "province": "ON",
+      "workbookName": "Humber College Institute of Technology and Advanced Learning Humber Lakeshore Campus",
+      "directoryName": "Humber College",
+      "dliNumber": "O19376943122",
+      "reason": "The workbook specifies Humber Lakeshore Campus, which the IRCC directory names under this DLI number."
+    },
+    {
+      "province": "SK",
+      "workbookName": "University of Regina including Campion College First Nations University of Canada and Luther Colle",
+      "directoryName": "University of Regina, including Campion College, First Nations University of Canada and Luther College",
+      "dliNumber": "O19425660270",
+      "reason": "The workbook truncates College after Colle. All three named affiliated colleges agree in order."
+    },
+    {
+      "province": "ON",
+      "workbookName": "Toronto Metropolitan University",
+      "directoryName": "Toronto Metropolitan University (TMU)",
+      "dliNumber": "O19395677651",
+      "reason": "The directory adds the abbreviation TMU in parentheses. Its international college holds a separate DLI number."
+    }
+  ],
+  "geographySourceRecord": {
+    "id": "nrcan-cgn-study",
+    "title": "Canadian Geographical Names – CGN",
+    "publisher": "Natural Resources Canada",
+    "tableId": "e27c6eba-3c5d-4051-9db2-082dc6411c2c",
+    "url": "https://open.canada.ca/data/en/dataset/e27c6eba-3c5d-4051-9db2-082dc6411c2c",
+    "downloadUrl": "https://geogratis.gc.ca/services/geoname/en/geonames.json",
+    "releaseDate": "2025-12-22",
+    "retrievedAt": "2026-12-10T20:04:30+00:00",
+    "referencePeriod": "Localities reviewed on 2026-12-10 against 2021 Census boundaries",
+    "licence": "Open Government Licence - Canada",
+    "attribution": "Contains information licensed under the Open Government Licence – Canada. Source: Natural Resources Canada, Canadian Geographical Names Database.",
+    "transformations": [
+      "For reviewed spelling variants and communities within municipalities, checked the official locality point against the Statistics Canada 2021 census subdivision boundary. The alias list records the geographical name identifier, CSD identifier and reason."
+    ],
+    "status": "ok"
+  },
+  "cityComponents": [
+    {
+      "province": "PE",
+      "publishedCity": "Vernon Bridge Brudenell",
+      "cities": [
+        "Vernon Bridge",
+        "Brudenell"
+      ],
+      "reason": "IRCC gives the Uigg and Brudenell campuses on separate lines. Its City cell joins the two published localities without punctuation. The Canada Geographical Names records identify Vernon Bridge and Brudenell in Prince Edward Island."
+    }
+  ]
+}

@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common.standalone import is_standalone, preserve, validate as validate_standalone
 
 ROOT = Path(__file__).resolve().parents[1]
-ORDER = ['geo', 'housing', 'work', 'immigration', 'regulation']
+ORDER = ['geo', 'housing', 'work', 'immigration', 'regulation', 'study']
 VOLATILE = {'builtAt', 'generatedAt', 'computedAt', 'retrievedAt', 'lastCheckedAt', 'lastSuccessfulCheckAt', 'checkedAt', 'runId'}
 
 

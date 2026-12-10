@@ -1,0 +1,1026 @@
+[
+ {
+  "placeId": "toronto",
+  "metricId": "study_dli_count",
+  "value": 240,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "535",
+   "name": "Toronto",
+   "dguid": "2021S0503535",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "toronto",
+  "metricId": "study_dli_pgwp_count",
+  "value": 61,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "535",
+   "name": "Toronto",
+   "dguid": "2021S0503535",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "montreal",
+  "metricId": "study_dli_count",
+  "value": 152,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "462",
+   "name": "Montréal",
+   "dguid": "2021S0503462",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "montreal",
+  "metricId": "study_dli_pgwp_count",
+  "value": 151,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "462",
+   "name": "Montréal",
+   "dguid": "2021S0503462",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "study_dli_count",
+  "value": 145,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "study_dli_pgwp_count",
+  "value": 40,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "study_dli_count",
+  "value": 59,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "study_dli_pgwp_count",
+  "value": 16,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "edmonton",
+  "metricId": "study_dli_count",
+  "value": 40,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "835",
+   "name": "Edmonton",
+   "dguid": "2021S0503835",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "edmonton",
+  "metricId": "study_dli_pgwp_count",
+  "value": 17,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "835",
+   "name": "Edmonton",
+   "dguid": "2021S0503835",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "ottawa",
+  "metricId": "study_dli_count",
+  "value": 22,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma_part",
+   "id": "35505",
+   "name": "Ottawa - Gatineau (Ontario part)",
+   "dguid": "2021S050535505",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "ottawa",
+  "metricId": "study_dli_pgwp_count",
+  "value": 9,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma_part",
+   "id": "35505",
+   "name": "Ottawa - Gatineau (Ontario part)",
+   "dguid": "2021S050535505",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "gatineau",
+  "metricId": "study_dli_count",
+  "value": 12,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma_part",
+   "id": "24505",
+   "name": "Ottawa - Gatineau (Quebec part)",
+   "dguid": "2021S050524505",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "gatineau",
+  "metricId": "study_dli_pgwp_count",
+  "value": 12,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma_part",
+   "id": "24505",
+   "name": "Ottawa - Gatineau (Quebec part)",
+   "dguid": "2021S050524505",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "winnipeg",
+  "metricId": "study_dli_count",
+  "value": 28,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "602",
+   "name": "Winnipeg",
+   "dguid": "2021S0503602",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "winnipeg",
+  "metricId": "study_dli_pgwp_count",
+  "value": 11,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "602",
+   "name": "Winnipeg",
+   "dguid": "2021S0503602",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "quebec-city",
+  "metricId": "study_dli_count",
+  "value": 41,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "421",
+   "name": "Québec",
+   "dguid": "2021S0503421",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "quebec-city",
+  "metricId": "study_dli_pgwp_count",
+  "value": 41,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "421",
+   "name": "Québec",
+   "dguid": "2021S0503421",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "hamilton",
+  "metricId": "study_dli_count",
+  "value": 19,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "537",
+   "name": "Hamilton",
+   "dguid": "2021S0503537",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "hamilton",
+  "metricId": "study_dli_pgwp_count",
+  "value": 8,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "537",
+   "name": "Hamilton",
+   "dguid": "2021S0503537",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "kitchener-waterloo",
+  "metricId": "study_dli_count",
+  "value": 11,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "541",
+   "name": "Kitchener - Cambridge - Waterloo",
+   "dguid": "2021S0503541",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "kitchener-waterloo",
+  "metricId": "study_dli_pgwp_count",
+  "value": 8,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "541",
+   "name": "Kitchener - Cambridge - Waterloo",
+   "dguid": "2021S0503541",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "london",
+  "metricId": "study_dli_count",
+  "value": 16,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "555",
+   "name": "London",
+   "dguid": "2021S0503555",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "london",
+  "metricId": "study_dli_pgwp_count",
+  "value": 8,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "555",
+   "name": "London",
+   "dguid": "2021S0503555",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "halifax",
+  "metricId": "study_dli_count",
+  "value": 28,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "205",
+   "name": "Halifax",
+   "dguid": "2021S0503205",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "halifax",
+  "metricId": "study_dli_pgwp_count",
+  "value": 7,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "205",
+   "name": "Halifax",
+   "dguid": "2021S0503205",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "victoria",
+  "metricId": "study_dli_count",
+  "value": 26,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "935",
+   "name": "Victoria",
+   "dguid": "2021S0503935",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "victoria",
+  "metricId": "study_dli_pgwp_count",
+  "value": 7,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "935",
+   "name": "Victoria",
+   "dguid": "2021S0503935",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "saskatoon",
+  "metricId": "study_dli_count",
+  "value": 11,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "725",
+   "name": "Saskatoon",
+   "dguid": "2021S0503725",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "saskatoon",
+  "metricId": "study_dli_pgwp_count",
+  "value": 8,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "725",
+   "name": "Saskatoon",
+   "dguid": "2021S0503725",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "regina",
+  "metricId": "study_dli_count",
+  "value": 4,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "705",
+   "name": "Regina",
+   "dguid": "2021S0503705",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "regina",
+  "metricId": "study_dli_pgwp_count",
+  "value": 3,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "705",
+   "name": "Regina",
+   "dguid": "2021S0503705",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "st-johns",
+  "metricId": "study_dli_count",
+  "value": 6,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "001",
+   "name": "St. John's",
+   "dguid": "2021S0503001",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "st-johns",
+  "metricId": "study_dli_pgwp_count",
+  "value": 4,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "001",
+   "name": "St. John's",
+   "dguid": "2021S0503001",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "windsor",
+  "metricId": "study_dli_count",
+  "value": 7,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "559",
+   "name": "Windsor",
+   "dguid": "2021S0503559",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "windsor",
+  "metricId": "study_dli_pgwp_count",
+  "value": 4,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "559",
+   "name": "Windsor",
+   "dguid": "2021S0503559",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "kelowna",
+  "metricId": "study_dli_count",
+  "value": 12,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "915",
+   "name": "Kelowna",
+   "dguid": "2021S0503915",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "kelowna",
+  "metricId": "study_dli_pgwp_count",
+  "value": 3,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "915",
+   "name": "Kelowna",
+   "dguid": "2021S0503915",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "abbotsford-mission",
+  "metricId": "study_dli_count",
+  "value": 11,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "932",
+   "name": "Abbotsford - Mission",
+   "dguid": "2021S0503932",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "abbotsford-mission",
+  "metricId": "study_dli_pgwp_count",
+  "value": 5,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "932",
+   "name": "Abbotsford - Mission",
+   "dguid": "2021S0503932",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "moncton",
+  "metricId": "study_dli_count",
+  "value": 9,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "305",
+   "name": "Moncton",
+   "dguid": "2021S0503305",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "moncton",
+  "metricId": "study_dli_pgwp_count",
+  "value": 5,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "305",
+   "name": "Moncton",
+   "dguid": "2021S0503305",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "saint-john",
+  "metricId": "study_dli_count",
+  "value": 3,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "310",
+   "name": "Saint John",
+   "dguid": "2021S0503310",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "saint-john",
+  "metricId": "study_dli_pgwp_count",
+  "value": 2,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "310",
+   "name": "Saint John",
+   "dguid": "2021S0503310",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "fredericton",
+  "metricId": "study_dli_count",
+  "value": 11,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "320",
+   "name": "Fredericton",
+   "dguid": "2021S0503320",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "fredericton",
+  "metricId": "study_dli_pgwp_count",
+  "value": 6,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "320",
+   "name": "Fredericton",
+   "dguid": "2021S0503320",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "sherbrooke",
+  "metricId": "study_dli_count",
+  "value": 11,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "sherbrooke",
+  "metricId": "study_dli_pgwp_count",
+  "value": 11,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "sudbury",
+  "metricId": "study_dli_count",
+  "value": 5,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "580",
+   "name": "Greater Sudbury / Grand Sudbury",
+   "dguid": "2021S0503580",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "sudbury",
+  "metricId": "study_dli_pgwp_count",
+  "value": 4,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "580",
+   "name": "Greater Sudbury / Grand Sudbury",
+   "dguid": "2021S0503580",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "thunder-bay",
+  "metricId": "study_dli_count",
+  "value": 2,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "595",
+   "name": "Thunder Bay",
+   "dguid": "2021S0503595",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "thunder-bay",
+  "metricId": "study_dli_pgwp_count",
+  "value": 2,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "cma",
+   "id": "595",
+   "name": "Thunder Bay",
+   "dguid": "2021S0503595",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "The count covers matched campus locations. Unresolved city labels in the match report could place additional institutions here."
+ },
+ {
+  "placeId": "charlottetown",
+  "metricId": "study_dli_count",
+  "value": 7,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "ca",
+   "id": "105",
+   "name": "Charlottetown",
+   "dguid": "2021S0504105",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "charlottetown",
+  "metricId": "study_dli_pgwp_count",
+  "value": 3,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "ca",
+   "id": "105",
+   "name": "Charlottetown",
+   "dguid": "2021S0504105",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "brandon",
+  "metricId": "study_dli_count",
+  "value": 4,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "ca",
+   "id": "610",
+   "name": "Brandon",
+   "dguid": "2021S0504610",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "brandon",
+  "metricId": "study_dli_pgwp_count",
+  "value": 4,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "ca",
+   "id": "610",
+   "name": "Brandon",
+   "dguid": "2021S0504610",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "whitehorse",
+  "metricId": "study_dli_count",
+  "value": 2,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "ca",
+   "id": "990",
+   "name": "Whitehorse",
+   "dguid": "2021S0504990",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "whitehorse",
+  "metricId": "study_dli_pgwp_count",
+  "value": 2,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "ca",
+   "id": "990",
+   "name": "Whitehorse",
+   "dguid": "2021S0504990",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "yellowknife",
+  "metricId": "study_dli_count",
+  "value": 1,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "ca",
+   "id": "995",
+   "name": "Yellowknife",
+   "dguid": "2021S0504995",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "yellowknife",
+  "metricId": "study_dli_pgwp_count",
+  "value": 1,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "ca",
+   "id": "995",
+   "name": "Yellowknife",
+   "dguid": "2021S0504995",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "iqaluit",
+  "metricId": "study_dli_count",
+  "value": 0,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "csd",
+   "id": "6204003",
+   "name": "Iqaluit",
+   "dguid": "2021A00056204003",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ },
+ {
+  "placeId": "iqaluit",
+  "metricId": "study_dli_pgwp_count",
+  "value": 0,
+  "period": "2026-11-23",
+  "geo": {
+   "level": "csd",
+   "id": "6204003",
+   "name": "Iqaluit",
+   "dguid": "2021A00056204003",
+   "vintage": "2021"
+  },
+  "sourceId": "ircc-dli"
+ }
+]

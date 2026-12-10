@@ -4,6 +4,7 @@ export const NAV = [
   { to: '/compare', label: 'Compare' },
   { to: '/budget', label: 'Budget' },
   { to: '/jobs', label: 'Jobs' },
+  { to: '/study', label: 'Study' },
   { to: '/insights', label: 'Insights' },
   { to: '/immigration', label: 'Immigration' },
   { to: '/services', label: 'Services' },
@@ -11,6 +12,7 @@ export const NAV = [
 
 export const IMMIGRATION_NAV = [
   { to: '/immigration/programs', label: 'Programs' },
+  { to: '/immigration/study', label: 'Study & PGWP' },
   { to: '/immigration/express-entry', label: 'EE Calculator' },
   { to: '/immigration/express-entry/rounds', label: 'EE Draw History' },
   { to: '/immigration/updates', label: 'Updates' },
@@ -21,6 +23,11 @@ export const SERVICES_NAV = [
   { to: '/services', label: 'Directory' },
   { to: '/services/updates', label: 'Update log' },
   { to: '/services/sources', label: 'Sources & credits' },
+] as const;
+
+export const STUDY_NAV = [
+  { to: '/study', label: 'Overview' },
+  { to: '/study/schools', label: 'Schools' },
 ] as const;
 
 export const FOOTER_NAV = [

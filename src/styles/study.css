@@ -1,0 +1,28 @@
+.study { min-width: 0; }
+.study-actions, .study-links, .study-results, .study-pagination, .study-school__heading {
+  display: flex; align-items: baseline; gap: var(--s-3) var(--s-4); flex-wrap: wrap;
+}
+.study-actions { align-items: center; margin-block: var(--s-5); }
+.study-note, .study-version { color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.55; }
+.study-note { max-width: 85ch; margin: var(--s-4) 0; }
+.study-links { display: inline-flex; font-size: var(--fs-xs); }
+.study-policies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: var(--s-5) var(--s-7); }
+.study-policies section { border-top: var(--rule); padding: var(--s-4) 0; min-width: 0; }
+.study-policies p, .study-school p { margin-top: var(--s-2); line-height: 1.55; }
+.study-version { font-size: var(--fs-xs); }
+.study-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s-4); margin: var(--s-5) 0; }
+.study-filters .field { min-width: 0; }
+.study-filters input[type="search"] { width: 100%; padding: var(--s-2); min-height: 44px; border: var(--rule); background: var(--paper); color: var(--ink); font: inherit; }
+.study-checkbox { align-self: end; display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.study-checkbox input { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+.study-results { justify-content: space-between; padding-block: var(--s-3); border-top: var(--rule-strong); }
+.study-results h2 { scroll-margin-top: calc(var(--header-h) + 76px); }
+.study-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 0 var(--s-6); }
+.study-school { min-width: 0; border-top: var(--rule-hair); padding: var(--s-4) 0; overflow-wrap: anywhere; }
+.study-school__heading { justify-content: space-between; }
+.study-school__heading .mono { font-size: var(--fs-xs); color: var(--ink-2); }
+.study-school .study-note { font-size: var(--fs-xs); }
+.study-detail-links { padding-left: 1.2em; margin-top: var(--s-2); }
+.study-pagination { justify-content: center; align-items: center; padding-block: var(--s-4); }
+.study-group { border-top: var(--rule-hair); }
+.study-group summary { cursor: pointer; padding-block: var(--s-3); font-weight: 600; }

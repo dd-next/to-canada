@@ -253,3 +253,9 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
 * `noc_outlook` — virtual layer: ESDC employment-outlook rating for `noc` in each place's primary economic region.
 * `rent_share` — virtual layer: asking rent for `unit` ÷ gross monthly pay for `noc` (37.5 h/week assumption, before tax).
 * `month` — month selector for metric families that carry `dims.month`.
+
+## Study
+
+The Study domain publishes its directory and policy guidance under `study/`. The school directory identifies institutions by trimmed DLI number. Each campus carries the province, source city, resolved CSD and Northward place where available. Its own PGWP listing and official program details determine local counts. A school-level listing covers at least one published campus. `study_dli_count` and `study_dli_pgwp_count` count distinct numbers with mapped campuses in each place, including the separate provincial parts of Ottawa–Gatineau.
+
+`study/policies.json` records a human review date, source page date, supporting quotes and a review due date 90 days later. A changed page can require a new review before Northward displays a previous interpretation. `study/match-report.json` documents the campus and institution joins. See the [source audit](STUDY.md).

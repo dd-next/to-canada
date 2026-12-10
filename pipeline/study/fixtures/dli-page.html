@@ -1,0 +1,58 @@
+<table id="dli-table-template-all" class="table wb-tables" data-wb-tables="{
+                            &quot;bDeferRender&quot;: true,
+                            &quot;ajaxSource&quot;: &quot;/content/dam/ircc/documents/json/dli/dli-full-list.json&quot;,
+                                           &quot;order&quot;: [1, &quot;asc&quot;],
+                            &quot;columns&quot;: [
+                                { &quot;data&quot;: &quot;Province&quot;, &quot;visible&quot;: false },
+                                { &quot;data&quot;: &quot;Institution&quot;, &quot;className&quot;: &quot;institution&quot; },
+                                { &quot;data&quot;: &quot;DLI #&quot;, &quot;className&quot;: &quot;dli&quot; },
+                                { &quot;data&quot;: &quot;City&quot;, &quot;className&quot;: &quot;city&quot; },
+                                { &quot;data&quot;: &quot;Campus&quot;,  &quot;className&quot;: &quot;campus&quot; },
+                                { &quot;data&quot;: &quot;Public/Private&quot;,  &quot;className&quot;: &quot;type&quot;  }]
+                                                }">
+                                <caption class="prov text-left">Designated learning institutions</caption>
+                                <thead>
+                                    <tr>
+                                        <th>Province</th>
+                                        <th>DLI name</th>
+                                        <th>DLI number</th>
+                                        <th>City</th>
+                                        <th>Campus</th>
+                                        <th>Public/private</th>
+                                    </tr>
+                                </thead>
+                            </table>
+<table id="dli-table-pgwp" class="table wb-tables" data-wb-tables="{
+                            &quot;bDeferRender&quot;: true,
+                            &quot;ajaxSource&quot;: &quot;/content/dam/ircc/documents/json/dli/dli-full-list.json&quot;,
+                            &quot;columns&quot;: [
+                                { &quot;data&quot;: &quot;Province&quot;, &quot;visible&quot;: false },
+                                { &quot;data&quot;: &quot;Institution&quot;, &quot;className&quot;: &quot;institution&quot; },
+                                { &quot;data&quot;: &quot;DLI #&quot;, &quot;className&quot;: &quot;dli&quot; },
+                                { &quot;data&quot;: &quot;City&quot;, &quot;className&quot;: &quot;city&quot; },
+                                { &quot;data&quot;: &quot;HTML&quot;,  &quot;className&quot;: &quot;pgwp&quot;  }]
+                                                }">
+                                <caption class="prov text-left">Designated learning institution</caption>
+                                <thead>
+                                    <tr>
+                                        <th>Province</th>
+                                        <th>DLI name</th>
+                                        <th>DLI number</th>
+                                        <th>City</th>
+                                        <th>Eligible programs</th>
+                                    </tr>
+                                </thead>
+                            </table>
+<div class="wb-fieldflow" data-wb-fieldflow="{
+                        &quot;isoptional&quot;: true,
+                        &quot;noForm&quot;: true,
+                        &quot;live&quot;: true,
+                        &quot;base&quot;: {&quot;live&quot;: true},
+                        &quot;default&quot;: [{&quot;action&quot;: &quot;removeClass&quot;, &quot;class&quot;: &quot;hidden&quot;, &quot;source&quot;: &quot;.dli-content-pgwp&quot;},
+                        {&quot;action&quot;: &quot;tblfilter&quot;,&quot;source&quot;: &quot;#dli-table-pgwp&quot;,&quot;column&quot;: 4,&quot;value&quot;: &quot;(Details|Yes)&quot;,&quot;regex&quot;:true,&quot;smart&quot;:false},
+                        {&quot;action&quot;: &quot;addClass&quot;, &quot;class&quot;: &quot;hidden&quot;, &quot;source&quot;: &quot;#bc-warning&quot;}]
+                    }"></div>
+<gcds-date-modified>
+	2026-11-23
+</gcds-date-modified>
+<noscript><table><thead><tr><th>Province</th><th>Institution</th><th>DLI #</th><th>City</th><th>Campus</th><th>Grad Program</th><th>Public/Private</th><th>Public/Private</th></tr></thead><tbody><tr><td>Alberta</td><td>Alberta Bible College</td><td>O122912253227</td><td>Calgary</td><td>Calgary</td><td>No</td><td><a href="/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list/alberta-bible-college.html" target="_blank">Details<span class="wb-inv"> forAlberta Bible College, opens in a new tab</span></a></td><td>Private institution</td></tr><tr><td>British Columbia</td><td>Kwantlen Polytechnic University</td><td>O19350676872</td><td>Cloverdale, Langley, Richmond,Surrey</td><td></td><td>No</td><td>Yes</td><td>Public institution</td></tr><tr><td>Ontario</td><td>Conestoga College</td><td>O19376158572</td><td>Milton</td><td>Milton Campus</td><td>No</td><td>Yes</td><td>Public institution</td></tr><tr><td>Ontario</td><td>Conestoga College</td><td>O19376158572</td><td>Kitchener</td><td>Kitchener Campus, Doon Campus</td><td>No</td><td>Yes</td><td>Public institution</td></tr><tr><td>Ontario</td><td>Herzing College</td><td>O19397544252</td><td>Ottawa</td><td>Ottawa Campus</td><td>No</td><td>No</td><td>Private institution</td></tr><tr><td>Ontario</td><td>Herzing College</td><td>O19397544252</td><td>Toronto</td><td>Toronto Campus</td><td>No</td><td>Yes</td><td>Private institution</td></tr><tr><td>Ontario</td><td>Southeast College</td><td>O145024872092</td><td>Weyburn Estevan</td><td>Weyburn Estevan</td><td>No</td><td>Yes</td><td>Public institution</td></tr><tr><td>Saskatchewan</td><td>Southeast College</td><td>O145024872092</td><td>Weyburn, Estevan, Assiniboia, Indian Head, Moosomin, Whitewood</td><td>Weyburn, Estevan, Assiniboia, Indian Head, Moosomin, Whitewood</td><td>No</td><td>Yes</td><td>Public institution</td></tr></tbody></table></noscript>

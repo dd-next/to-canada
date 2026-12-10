@@ -24,7 +24,7 @@ from common.contract import FLAGS, PROCESSED, ROOT, UNITS, load_places  # noqa: 
 from common.standalone import REPORTS, is_standalone, preserve, validate as validate_standalone  # noqa: E402
 
 OUT = Path(os.environ.get("NORTHWARD_APP_DATA", ROOT / "public" / "data"))
-DOMAINS = ["geo", "housing", "work", "immigration", "cost", "neighbourhoods", "regulation"]
+DOMAINS = ["geo", "housing", "work", "immigration", "cost", "neighbourhoods", "regulation", "study"]
 PRODUCT = "Northward"
 
 
@@ -232,6 +232,15 @@ def build() -> int:
     dump("insights/index.json", index, files)
 
     # ---------------------------------------------------------------- domain extras
+    schools = read("study", "schools")
+    if schools is not None:
+        dump("study/schools.json", schools, files, records=len(schools["schools"]))
+        for name in ("policies", "match-report"):
+            bundle = read("study", name)
+            if bundle is None:
+                errors.append(f"Study snapshot is missing {name}")
+            else:
+                dump(f"study/{name}.json", bundle, files)
     from neighbourhoods.check import validate as validate_neighbourhoods
     for neighbourhoods in neighbourhood_bundles:
         city = neighbourhoods["placeId"]
@@ -381,6 +390,7 @@ def build() -> int:
         ("jvws", "Job Vacancy and Wage Survey (quarterly)", "JVWS", ["statcan-14-10-0441-01", "statcan-14-10-0444-01"],
          (vacancies or {}).get("latest"), None),
         ("ircc-admissions", "IRCC permanent-resident admissions (monthly update)", "IRCC", ["ircc-pr-cma"], ref_end_month("ircc-pr-cma"), None),
+        ("ircc-dli", "IRCC designated learning institutions", "schools", ["ircc-dli"], (schools or {}).get("sourceUpdated"), None),
         ("mbm", "Market Basket Measure thresholds", "MBM", ["statcan-11-10-0066-01"], latest_obs_period(["statcan-11-10-0066-01"]), None),
         ("population-estimates", "Population estimates (July 1)", "population", ["statcan-17-10-0148-01"], f"{pe}-07-01" if pe and len(pe) == 4 else pe, None),
         ("census-2021", "Census of Population 2021", "census", ["statcan-98-10-0005-01"], "2021", "census"),

@@ -17,6 +17,8 @@ const ExpressEntryRoundsPage = lazy(() => import('./pages/ExpressEntryRoundsPage
 const UpdatesPage = lazy(() => import('./pages/UpdatesPage'));
 const LmiaPage = lazy(() => import('./pages/LmiaPage'));
 const JobsPage = lazy(() => import('./pages/JobsPage'));
+const StudyPage = lazy(() => import('./pages/StudyPage'));
+const StudySchoolsPage = lazy(() => import('./pages/StudySchoolsPage'));
 const OccupationPage = lazy(() => import('./pages/OccupationPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const ServicesUpdatesPage = lazy(() => import('./pages/ServicesUpdatesPage'));
@@ -52,11 +54,16 @@ export default function App() {
               <Route path="/jobs" element={<JobsPage />} />
               <Route path="/jobs/occupation/:noc" element={<OccupationPage />} />
               <Route path="/budget" element={<BudgetPage />} />
+              <Route path="/study" element={<HubLayout section="study" />}>
+                <Route index element={<StudyPage />} />
+                <Route path="schools" element={<StudySchoolsPage />} />
+              </Route>
               <Route path="/insights" element={<InsightsPage />} />
               <Route path="/insights/:insightId" element={<InsightPage />} />
               <Route path="/immigration" element={<HubLayout section="immigration" />}>
                 <Route index element={<LegacyRedirect to="/immigration/programs" />} />
                 <Route path="programs" element={<ImmigrationPage />} />
+                <Route path="study" element={<StudySchoolsPage immigration />} />
                 <Route path="express-entry" element={<ExpressEntryPage />} />
                 <Route path="express-entry/rounds" element={<ExpressEntryRoundsPage />} />
                 <Route path="updates" element={<UpdatesPage />} />
