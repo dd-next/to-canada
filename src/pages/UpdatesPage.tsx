@@ -9,6 +9,7 @@ import { Icon } from '../components/ui/Icon';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import { formatDate, formatNumber, plural } from '../lib/format';
+import { checkedAt, isStale } from '../lib/ircc';
 import { normalize } from '../lib/places';
 import { useUrlState } from '../lib/state';
 import type { ProgramRecord } from '../types/contract';
@@ -27,19 +28,6 @@ const PUBLICATION_TYPES: Record<string, string> = {
   'backgrounders': 'Backgrounder', 'news releases': 'News release',
   'statements': 'Statement', 'media advisories': 'Media advisory', 'speeches': 'Speech',
 };
-const STALE_AFTER = 24 * 60 * 60 * 1000;
-
-function checkedAt(iso: string | null) {
-  if (!iso) return 'No successful check recorded';
-  const date = new Date(iso);
-  if (!Number.isFinite(date.getTime())) return 'Check time unavailable';
-  return `${new Intl.DateTimeFormat('en-CA', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(date)} UTC`;
-}
-
-function isStale(source: IRCCUpdateSource) {
-  const successful = source.lastSuccessfulCheckAt ? Date.parse(source.lastSuccessfulCheckAt) : NaN;
-  return source.status === 'failed' || !Number.isFinite(successful) || Date.now() - successful > STALE_AFTER;
-}
 
 function UpdateCard({ item, programs, source }: { item: IRCCUpdate; programs: Map<string, ProgramRecord>; source?: IRCCUpdateSource }) {
   const related = item.programIds.map((id) => programs.get(id)).filter((p): p is ProgramRecord => !!p);
@@ -74,6 +62,7 @@ function UpdateCard({ item, programs, source }: { item: IRCCUpdate; programs: Ma
               <div><dt className="label">CRS cutoff</dt><dd className="num">{formatNumber(item.draw.crsCutoff)}</dd></div>
             </dl>
             {item.draw.tieBreaking && <p className="update__tie">Tie-breaking rule: {item.draw.tieBreaking}</p>}
+            <Link className="link" to={`/immigration/express-entry/rounds?category=${encodeURIComponent(item.draw.category)}`}>View CRS history for this category →</Link>
           </div>
         )}
         {related.length > 0 && (

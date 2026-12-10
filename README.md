@@ -101,6 +101,11 @@ organisation whose data it uses.
   factors and a complete points breakdown. Uses published IRCC criteria and
   flags known differences from IRCC’s web calculator. This is ranking, not an
   eligibility assessment. Answers are held only in page memory.
+* **Immigration → EE Draw History** (`/immigration/express-entry/rounds`) — filter
+  IRCC rounds by program or category and year. The chart shows historical CRS
+  cutoffs. Each table row links to IRCC's instructions for that round.
+  Category versions use IRCC's published names. The page shares the six-hour
+  refresh and the last successful snapshot with Immigration updates.
 * **Sources & methods** (`/sources`) — the source registry, a coverage matrix and
   methodology notes.
 

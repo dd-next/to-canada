@@ -2,7 +2,7 @@
 import re
 from datetime import datetime
 
-from ingest import Document, Node, record
+from ingest import Document, Node, draw_integer, record
 from sources import NL_PAGE, PEI_PAGE
 
 
@@ -40,12 +40,6 @@ def _draw_rows(raw, headers):
         raise ValueError("Official invitation table missing or empty")
 
 
-def _count(value):
-    if not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", value):
-        raise ValueError(f"Invalid invitation table number: {value!r}")
-    return int(value.replace(",", ""))
-
-
 def _round(source, province, url, day, description, program_ids):
     # Every row links to the same real page. The official date identifies the
     # round independently of corrections to its invitation counts or notes.
@@ -61,7 +55,7 @@ def parse_nl(raw):
             raise ValueError("Expected three Newfoundland and Labrador invitation columns")
         issued, count, notes = map(_value, cells)
         day = datetime.strptime(issued, "%B %d, %Y").date().isoformat()
-        invitations = _count(count)
+        invitations = draw_integer(count)
         programs = [pid for name, pid in (("NLPNP", "nl-nlpnp"), ("AIP", "aip"))
                     if re.search(rf"\b{name}\b", notes, re.I)]
         description = f"{invitations:,} invitations issued."
@@ -84,13 +78,13 @@ def parse_pei(raw):
             raise ValueError("Expected five draw columns and optional selection attributes for PEI")
         issued, business, threshold, labour, total = map(_value, cells[:5])
         day = datetime.strptime(issued, "%m/%d/%Y").date().isoformat()
-        business, labour, total = map(_count, (business, labour, total))
+        business, labour, total = map(draw_integer, (business, labour, total))
         if business + labour != total:
             raise ValueError("PEI invitation categories disagree with the published round total")
         description = (f"{total:,} invitations issued. Labour & Express Entry: {labour:,}. "
                        f"Business Work Permit Entrepreneur: {business:,}.")
         if threshold.casefold() not in {"", "-", "–", "—", "n/a"}:
-            description += f" Minimum point threshold for business invitations: {_count(threshold)}."
+            description += f" Minimum point threshold for business invitations: {draw_integer(threshold)}."
         # Selection attributes may be shared across a group of rounds in a
         # merged cell. The official page provides that context at the source.
         result.append(_round("pei-eoi-draws", "Prince Edward Island", PEI_PAGE,

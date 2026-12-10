@@ -9,7 +9,7 @@
     "build": "tsc -b && vite build && node scripts/package-job-descriptions.mjs && node scripts/spa-fallback.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty",
-    "check:model": "node scripts/check-model.mjs && node scripts/check-scenarios.mjs && node scripts/check-crs.mjs",
+    "check:model": "node scripts/check-model.mjs && node scripts/check-scenarios.mjs && node scripts/check-crs.mjs && node scripts/check-rounds.mjs",
     "check:regulation": "node scripts/check-regulation-badges.mjs",
     "check:crs": "node scripts/check-crs.mjs",
     "data:build": "python3 -I pipeline/build_app_data.py",

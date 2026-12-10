@@ -13,6 +13,7 @@ const InsightsPage = lazy(() => import('./pages/InsightsPage'));
 const InsightPage = lazy(() => import('./pages/InsightPage'));
 const ImmigrationPage = lazy(() => import('./pages/ImmigrationPage'));
 const ExpressEntryPage = lazy(() => import('./pages/ExpressEntryPage'));
+const ExpressEntryRoundsPage = lazy(() => import('./pages/ExpressEntryRoundsPage'));
 const UpdatesPage = lazy(() => import('./pages/UpdatesPage'));
 const LmiaPage = lazy(() => import('./pages/LmiaPage'));
 const JobsPage = lazy(() => import('./pages/JobsPage'));
@@ -57,6 +58,7 @@ export default function App() {
                 <Route index element={<LegacyRedirect to="/immigration/programs" />} />
                 <Route path="programs" element={<ImmigrationPage />} />
                 <Route path="express-entry" element={<ExpressEntryPage />} />
+                <Route path="express-entry/rounds" element={<ExpressEntryRoundsPage />} />
                 <Route path="updates" element={<UpdatesPage />} />
                 <Route path="lmia" element={<LmiaPage />} />
               </Route>

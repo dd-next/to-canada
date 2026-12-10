@@ -17,7 +17,7 @@ if (existsSync(index)) {
     }
   };
   const routes = ['compare', 'budget', 'jobs', 'insights', 'immigration', 'express-entry', 'updates', 'sources', 'about',
-    'immigration/programs', 'immigration/express-entry', 'immigration/updates', 'immigration/lmia',
+    'immigration/programs', 'immigration/express-entry', 'immigration/express-entry/rounds', 'immigration/updates', 'immigration/lmia',
     'services', 'services/updates', 'services/sources'];
   for (const p of read('public/data/places.json')) {
     routes.push(`place/${p.id}`);

@@ -226,6 +226,13 @@ def parse_pdu(raw, earliest_year):
     return result
 
 
+def draw_integer(value):
+    digits = str(value).strip()
+    if not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", digits):
+        raise ValueError(f"Invalid invitation table number: {value!r}")
+    return int(digits.replace(",", ""))
+
+
 def parse_rounds(raw):
     rows = json.loads(raw)["rounds"]
     if not isinstance(rows, list) or not rows:
@@ -238,17 +245,20 @@ def parse_rounds(raw):
         links = list(Document(row["drawNumberURL"]).root.find("a"))
         if len(links) != 1:
             raise ValueError("Draw publication link missing or ambiguous")
-        category = text(row["drawName"])
-        invitations = int(str(row["drawSize"]).replace(",", ""))
-        cutoff = int(row["drawCRS"])
-        if not category or invitations <= 0 or not 0 <= cutoff <= 1200:
+        draw_date = date.fromisoformat(row["drawDate"])
+        category = text(row["drawName"]) if isinstance(row["drawName"], str) else ""
+        invitations = draw_integer(row["drawSize"])
+        cutoff = draw_integer(row["drawCRS"])
+        # The November 2026 labour market integration rules raised the CRS ceiling.
+        maximum = 1270 if draw_date >= date(2026, 11, 3) else 1200
+        if not category or invitations <= 0 or cutoff > maximum:
             raise ValueError("Invalid Express Entry draw fields")
-        draw = {"round": number, "date": iso(row["drawDate"]), "category": category,
+        draw = {"round": number, "date": draw_date.isoformat(), "category": category,
                 "invitations": invitations, "crsCutoff": cutoff}
         if row.get("drawCutOff"):
             draw["tieBreaking"] = text(row["drawCutOff"])
         item = record("ircc-express-entry", "express_entry", f"Express Entry #{number} — {category}",
-                      links[0].attrs["href"], row["drawDate"], topics=["Express Entry", category],
+                      links[0].attrs["href"], draw["date"], topics=["Express Entry", category],
                       programIds=list(dict.fromkeys(["express-entry", *related(category)])), draw=draw,
                       description=f"{invitations:,} invitations issued; CRS score of the lowest-ranked candidate invited: {cutoff}.")
         # Publication URL spelling can change; the official round number is the

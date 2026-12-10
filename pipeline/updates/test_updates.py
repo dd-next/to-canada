@@ -82,6 +82,31 @@ class IRCCUpdatesTests(unittest.TestCase):
         self.assertTrue(rows[0]["url"].endswith("invitations.html?q=453"))
         self.assertNotIn("/content/canadasite/", rows[0]["url"])
 
+    def test_cutoff_uses_the_points_scale_in_effect_on_the_draw_date(self):
+        raw = json.loads(fixture("rounds.json"))
+        draw = raw["rounds"][0]
+        draw.update(drawDate="2026-11-03", drawCRS="1,270")
+        self.assertEqual(parse_rounds(json.dumps(raw))[0]["draw"]["crsCutoff"], 1270)
+        for day, cutoff in [("2026-11-02", "1,201"), ("2026-11-03", "1271")]:
+            with self.subTest(day=day, cutoff=cutoff):
+                draw.update(drawDate=day, drawCRS=cutoff)
+                with self.assertRaises(ValueError):
+                    parse_rounds(json.dumps(raw))
+
+    def test_invalid_draw_fields_retain_the_last_successful_archive(self):
+        endpoint = rounds_endpoint(self.inputs[ROUNDS_PAGE])
+        for field, invalid in [("drawName", None), ("drawSize", "1,2"), ("drawCRS", 542.5)]:
+            with self.subTest(field=field):
+                raw = json.loads(fixture("rounds.json"))
+                raw["rounds"][-1][field] = invalid
+                self.inputs[endpoint] = json.dumps(raw)
+                after = refresh(self.feed, self.inputs.__getitem__, LATER)
+                state = next(s for s in after["sources"] if s["id"] == "ircc-express-entry")
+                self.assertEqual(state["status"], "failed")
+                self.assertEqual(state["lastSuccessfulCheckAt"], NOW)
+                self.assertEqual([r for r in after["entries"] if r["type"] == "express_entry"],
+                                 [r for r in self.feed["entries"] if r["type"] == "express_entry"])
+
     def test_repeated_processing_has_stable_ids_hashes_and_first_seen(self):
         again = refresh(self.feed, self.inputs.__getitem__, LATER)
         self.assertEqual(len(again["entries"]), len(self.feed["entries"]))

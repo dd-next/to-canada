@@ -14,7 +14,7 @@ fs.mkdirSync(output,{recursive:true});
 const catalogue=JSON.parse(fs.readFileSync('public/data/services/catalogue.json','utf8'));
 const lmia=JSON.parse(fs.readFileSync('public/data/lmia/metadata.json','utf8'));
 const programs=JSON.parse(fs.readFileSync('public/data/programs.json','utf8'));
-const routes=['/services','/services/updates','/services/sources','/immigration/programs','/immigration/express-entry','/immigration/updates','/immigration/lmia'];
+const routes=['/services','/services/updates','/services/sources','/immigration/programs','/immigration/express-entry','/immigration/express-entry/rounds','/immigration/updates','/immigration/lmia'];
 (async()=>{
  const browserArgs=['--no-sandbox','--disable-dev-shm-usage'];
  if(process.env.NORTHWARD_BROWSER_CA_CERT){
@@ -70,6 +70,26 @@ const routes=['/services','/services/updates','/services/sources','/immigration/
  const updateTypes = page.getByLabel('Type', { exact: true });
  assert.equal(await updateTypes.locator('option[value="provincial_notice"]').textContent(), 'Provincial notice');
  assert.equal(await updateTypes.locator('option[value="provincial_draw"]').textContent(), 'Provincial invitation round');
+ await page.locator('.update__draw').first().getByRole('link', { name: 'View CRS history for this category' }).click();
+ const selectedCategory = new URL(page.url()).searchParams.get('category');
+ assert.ok(selectedCategory);
+ assert.equal(await page.getByLabel('Program or category', { exact: true }).inputValue(), selectedCategory);
+ const categoryCells = await page.locator('#rounds-table tbody td.rounds__category-col').allTextContents();
+ assert.ok(categoryCells.length > 0 && categoryCells.every(label => label === selectedCategory));
+ await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+ assert.equal(new URL(page.url()).searchParams.has('category'), false);
+ const point = page.getByRole('button', { name: /^Round 33,/ });
+ await point.scrollIntoViewIfNeeded();
+ const box = await point.boundingBox();
+ await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+ await page.locator('.chart-tip__title').filter({ hasText: /^Round 33 ·/ }).waitFor();
+ const roundRows = page.locator('#rounds-table tbody tr');
+ const initialRows = await roundRows.count();
+ await page.getByRole('button', { name: 'Show more rounds' }).press('Enter');
+ const firstNewLink = roundRows.nth(initialRows).getByRole('link');
+ await firstNewLink.waitFor();
+ assert.ok(await firstNewLink.evaluate(link => link === document.activeElement));
+ report.checks.push('Federal draw links select the exact category; dense chart points and keyboard pagination reach the intended round');
  await go('/express-entry?legacy=1#crs-profile');assert.ok(page.url().includes('/immigration/express-entry?legacy=1#crs-profile'));
  const originalSearch=new URL(page.url()).search;
  const storageBefore=await page.evaluate(()=>JSON.stringify(localStorage));

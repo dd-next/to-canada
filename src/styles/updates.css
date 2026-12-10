@@ -43,6 +43,7 @@
 .update__draw dl { display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-7); margin-top: var(--s-3); }
 .update__draw dd { margin: var(--s-1) 0 0; font-size: var(--fs-xl); font-weight: 750; }
 .update__tie { margin-top: var(--s-3); color: var(--ink-2); font-size: var(--fs-xs); }
+.update__draw > .link { display: inline-block; margin-top: var(--s-3); font-size: var(--fs-sm); }
 .update__programs { margin-top: var(--s-4); font-size: var(--fs-sm); line-height: 1.5; }
 .update__footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-4); }
 .update__footer > span { font-size: var(--fs-xs); color: var(--ink-3); }
