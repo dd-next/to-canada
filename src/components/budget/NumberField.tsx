@@ -18,8 +18,7 @@ export interface NumberFieldProps {
 }
 
 /**
- * Text field for money amounts. Accepts "$1,250.50"; non-numeric, negative and
- * absurdly large input shows an inline error and reports null (never a stale number).
+ * Canadian money input with English or French grouping and decimal separators.
  */
 export function NumberField({ label, hideLabel, disabled, value, onChange, roundDisplay, placeholder, hint, prefix = '$', className, badge }: NumberFieldProps) {
   const auto = useId();
@@ -39,7 +38,9 @@ export function NumberField({ label, hideLabel, disabled, value, onChange, round
       ? draft
       : value === null
         ? ''
-        : (roundDisplay ? Math.round(value) : value).toLocaleString('en-CA', { maximumFractionDigits: 2 });
+        : (roundDisplay ? Math.round(value) : value).toLocaleString(
+          typeof navigator !== 'undefined' && navigator.language.startsWith('fr') ? 'fr-CA' : 'en-CA',
+          { maximumFractionDigits: 2 });
 
   return (
     <div className={['field', 'nf', error && 'nf--error', className].filter(Boolean).join(' ')}>

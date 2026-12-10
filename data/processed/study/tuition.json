@@ -49772,153 +49772,220 @@
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "01.8001"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8001",
+     "text": "01.8001 Veterinary medicine (DVM)"
+    }
    ]
   },
   "01.8101": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8101"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8101",
+     "text": "01.8101 Veterinary sciences/veterinary clinical sciences, general (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8102": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8102"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8102",
+     "text": "01.8102 Comparative and laboratory animal medicine (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8103": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8103"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8103",
+     "text": "01.8103 Large animal/food animal and equine surgery and medicine (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8104": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8104"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8104",
+     "text": "01.8104 Small/companion animal surgery and medicine (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8105": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8105"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8105",
+     "text": "01.8105 Veterinary anatomy (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8106": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8106"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8106",
+     "text": "01.8106 Veterinary infectious diseases (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8107": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8107"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8107",
+     "text": "01.8107 Veterinary microbiology and immunobiology (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8108": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8108"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8108",
+     "text": "01.8108 Veterinary pathology and pathobiology (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8109": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8109"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8109",
+     "text": "01.8109 Veterinary physiology (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8110": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8110"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8110",
+     "text": "01.8110 Veterinary preventive medicine, epidemiology and public health (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8111": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8111"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8111",
+     "text": "01.8111 Veterinary toxicology and pharmacology (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8199": {
-   "undergraduate": [
-    "16"
-   ],
+   "undergraduate": [],
    "graduate": [
     "18"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "01.8199"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "01.8199",
+     "text": "01.8199 Veterinary biomedical and clinical sciences, other (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "01.8301": {
@@ -50072,21 +50139,33 @@
    "graduate": [
     "12"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "04.02"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "04.0201",
+     "text": "Architecture (BArch, BA, BS, BSc, MArch, MA, MS, MSc, DArch, PhD)"
+    }
    ]
   },
   "04.0202": {
-   "undergraduate": [
-    "10"
-   ],
+   "undergraduate": [],
    "graduate": [
     "12"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "04.02"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "04.0202",
+     "text": "Advanced architectural design (MArch, MA, MS, MSc, DArch, PhD)"
+    }
    ]
   },
   "04.0301": {
@@ -50156,9 +50235,21 @@
    "graduate": [
     "12"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "04.06"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "04.06",
+     "text": "04.06 Landscape Architecture (BS, BSc, BSLA, BLA, MSLA, MLA, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "04.0601",
+     "text": "Landscape architecture (BS, BSc, BSLA, BLA, MSLA, MLA, PhD)"
+    }
    ]
   },
   "04.1001": {
@@ -55061,12 +55152,17 @@
    "undergraduate": [
     "4"
    ],
-   "graduate": [
-    "4"
-   ],
-   "reason": null,
+   "graduate": [],
+   "reason": "The listed degree credentials support the undergraduate tuition group only.",
    "matchedPrefixes": [
     "45.07"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "45.07",
+     "text": "45.07 Geography and Cartography (Geomatics BA/BSc, Geographic Information Systems/Science BA/BSc)"
+    }
    ]
   },
   "45.1201": {
@@ -55640,9 +55736,21 @@
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "51.01"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.01",
+     "text": "51.01 Chiropractic (DC)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0101",
+     "text": "Chiropractic (DC)"
+    }
    ]
   },
   "51.0201": {
@@ -55712,189 +55820,351 @@
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "51.04"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.04",
+     "text": "51.04 Dentistry (DDS, DMD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0401",
+     "text": "Dentistry (DDS, DMD)"
+    }
    ]
   },
   "51.0501": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0501",
+     "text": "Dental clinical sciences, general (MS, MSc, PhD)"
+    }
    ]
   },
   "51.0502": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0502",
+     "text": "Advanced general dentistry (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0503": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0503",
+     "text": "Oral biology and oral and maxillofacial pathology (MS, MSc, PhD)"
+    }
    ]
   },
   "51.0504": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0504",
+     "text": "Dental public health and education (Cert., MS, MSc, MPH, PhD, DPH)"
+    }
    ]
   },
   "51.0505": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0505",
+     "text": "Dental materials (MS, MSc, PhD)"
+    }
    ]
   },
   "51.0506": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0506",
+     "text": "Endodontics/endodontology (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0507": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0507",
+     "text": "Oral/maxillofacial surgery (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0508": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0508",
+     "text": "Orthodontics/orthodontology (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0509": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0509",
+     "text": "Pediatric dentistry/pedodontics (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0510": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0510",
+     "text": "Periodontics/periodontology (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0511": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0511",
+     "text": "Prosthodontics/prosthodontology (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0512": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0512",
+     "text": "Digital dentistry (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0513": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0513",
+     "text": "Geriatric dentistry (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0514": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0514",
+     "text": "Implantology/implant dentistry (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0599": {
-   "undergraduate": [
-    "12"
-   ],
+   "undergraduate": [],
    "graduate": [
     "14"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.05"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.05",
+     "text": "51.05 Advanced/Graduate Dentistry and Oral Sciences (Cert., MS, MSc, PhD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.0599",
+     "text": "Advanced/graduate dentistry and oral sciences, other (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.0602": {
@@ -56472,9 +56742,16 @@
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "51.1202"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.1202",
+     "text": "51.1202 Osteopathic Medicine/Osteopathy (DO)"
+    }
    ]
   },
   "51.1203": {
@@ -56484,69 +56761,126 @@
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "51.1203"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.1203",
+     "text": "51.1203 Podiatric Medicine/Podiatry (DPM)"
+    }
    ]
   },
   "51.1401": {
-   "undergraduate": [
-    "17"
-   ],
+   "undergraduate": [],
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.1401"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.14",
+     "text": "51.14 Medical clinical sciences/graduate medical studies"
+    },
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.1401",
+     "text": "51.1401 Medical science/scientist (MS, MSc, PhD)"
+    }
    ]
   },
   "51.1402": {
-   "undergraduate": [
-    "17"
-   ],
+   "undergraduate": [],
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.14"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.14",
+     "text": "51.14 Medical clinical sciences/graduate medical studies"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.1402",
+     "text": "Clinical and translational science (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.1403": {
-   "undergraduate": [
-    "17"
-   ],
+   "undergraduate": [],
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.14"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.14",
+     "text": "51.14 Medical clinical sciences/graduate medical studies"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.1403",
+     "text": "Pain management (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.1405": {
-   "undergraduate": [
-    "17"
-   ],
+   "undergraduate": [],
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.14"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.14",
+     "text": "51.14 Medical clinical sciences/graduate medical studies"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.1405",
+     "text": "Tropical medicine (Cert., MS, MSc, PhD)"
+    }
    ]
   },
   "51.1499": {
-   "undergraduate": [
-    "17"
-   ],
+   "undergraduate": [],
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.14"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.14",
+     "text": "51.14 Medical clinical sciences/graduate medical studies"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.1499",
+     "text": "Medical clinical sciences/graduate medical studies, other"
+    }
    ]
   },
   "51.1501": {
@@ -56700,9 +57034,21 @@
    "graduate": [
     "22"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "51.17"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.17",
+     "text": "51.17 Optometry (OD)"
+    },
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.1701",
+     "text": "Optometry (OD)"
+    }
    ]
   },
   "51.1802": {
@@ -56733,36 +57079,51 @@
    "undergraduate": [
     "15"
    ],
-   "graduate": [
-    "17"
-   ],
-   "reason": null,
+   "graduate": [],
+   "reason": "The listed degree credentials support the undergraduate tuition group only. Ask the school how it reports the professional credential.",
    "matchedPrefixes": [
     "51.2001"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.2001",
+     "text": "51.2001 Pharmacy (PharmD, BS, BSc, BPharm)"
+    }
    ]
   },
   "51.2008": {
-   "undergraduate": [
-    "15"
-   ],
+   "undergraduate": [],
    "graduate": [
     "17"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.2008"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.2008",
+     "text": "51.2008 Clinical, hospital and managed care pharmacy (MS, MSc, PhD)"
+    }
    ]
   },
   "51.2009": {
-   "undergraduate": [
-    "15"
-   ],
+   "undergraduate": [],
    "graduate": [
     "17"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.2009"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.2009",
+     "text": "51.2009 Industrial and physical pharmacy and cosmetic sciences (MS, MSc, PhD)"
+    }
    ]
   },
   "51.2202": {
@@ -57060,9 +57421,16 @@
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "51.3101"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.3101",
+     "text": "51.3101 Dietetics/dietitian (RD)"
+    }
    ]
   },
   "51.3102": {
@@ -57156,9 +57524,16 @@
    "graduate": [
     "19"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "51.33"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-cip-2021",
+     "prefix": "51.3303",
+     "text": "Naturopathic medicine/naturopathy (ND, NMD)"
+    }
    ]
   },
   "51.3304": {
@@ -57372,21 +57747,33 @@
    "graduate": [
     "16"
    ],
-   "reason": null,
+   "reason": "Confirm the degree and its tuition reporting level with the school.",
    "matchedPrefixes": [
     "51.3801"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.3801",
+     "text": "51.3801 Registered nursing/registered nurse (RN, ASN, BSN, BScN, MSN, MScN)"
+    }
    ]
   },
   "51.3802": {
-   "undergraduate": [
-    "14"
-   ],
+   "undergraduate": [],
    "graduate": [
     "16"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.3802"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.3802",
+     "text": "51.3802 Nursing administration (Cert., MSN, MS, MScN, MSc, PhD)"
+    }
    ]
   },
   "51.3803": {
@@ -57450,15 +57837,20 @@
    ]
   },
   "51.3808": {
-   "undergraduate": [
-    "14"
-   ],
+   "undergraduate": [],
    "graduate": [
     "16"
    ],
-   "reason": null,
+   "reason": "The listed degree credentials support the graduate tuition group only.",
    "matchedPrefixes": [
     "51.3808"
+   ],
+   "credentialEvidence": [
+    {
+     "sourceId": "statcan-tlac-guide",
+     "prefix": "51.3808",
+     "text": "51.3808 Nursing science (MS, MSc, PhD)"
+    }
    ]
   },
   "51.3809": {
@@ -59789,11 +60181,16 @@
   "Published means use enrolment weights and exclude programs with unknown enrolment. Financial assistance and tax rebates are outside these fees. Changing enrolment weights affect comparisons over time.",
   "Graduate averages combine 8- and 12-month reporting periods. Overall means exclude regular and executive MBA programs. Dental, medical and veterinary residencies at teaching hospitals and similar sites are excluded."
  ],
+ "fieldSourceIds": {
+  "undergraduate": "statcan-37-10-0005-01",
+  "graduate": "statcan-37-10-0006-01"
+ },
  "classificationSourceIds": [
   "ircc-pgwp-fields",
   "statcan-cip-2021",
   "statcan-tlac-guide"
  ],
  "missingStatus": "not_published",
- "classificationPeriod": "2026/2027"
+ "classificationPeriod": "2026/2027",
+ "classificationUpdated": "2026-02-18"
 }

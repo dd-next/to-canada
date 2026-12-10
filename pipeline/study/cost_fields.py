@@ -16,6 +16,10 @@ SURVEY_URL = "https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=3
 MBA_REASON = ("Business administration can be a non-MBA degree, an executive MBA or a regular MBA. "
               "The graduate program determines the applicable fee group.")
 UNCLASSIFIED = "This IRCC code has no verified class in CIP Canada 2021."
+LEVELS = ("undergraduate", "graduate")
+DEGREES = {"undergraduate": {"BA", "BS", "BSc", "BArch", "BSLA", "BLA", "BSN", "BScN", "BPharm"},
+           "graduate": {"MA", "MS", "MSc", "MSN", "MScN", "MSLA", "MLA", "MArch", "DArch", "PhD", "MPH", "DPH"}}
+PROFESSIONAL = {"DC", "DO", "DPM", "DDS", "DMD", "DVM", "OD", "PharmD", "RD", "ND", "NMD"}
 
 
 def directory_codes(directory):
@@ -25,6 +29,10 @@ def directory_codes(directory):
         raise ValueError("A six-digit IRCC directory is required for the study cost crosswalk")
     with fetch(fields.CIP_URL).open(encoding="utf-8-sig", newline="") as source:
         standard, counts = fields.parse_structure(source)
+        source.seek(0)
+        for row in csv.DictReader(source):
+            if row["Hierarchical structure"] == "Class":
+                standard[row["Code"]]["classTitle"] = row["Class title"]
     if counts != {"Series": 50, "Subseries": 454, "Class": 2119}:
         raise ValueError("Incomplete official CIP Canada 2021 Version 1.0 structure")
     for row in rows:
@@ -55,14 +63,16 @@ class Appendix(HTMLParser):
             if not match or match[1] in self.groups:
                 raise ValueError(f"Invalid TLAC group heading {label!r}")
             self.group = match[1]
-            self.groups[self.group] = {"label": match[2], "prefixes": set()}
+            self.groups[self.group] = {"label": match[2], "prefixes": set(), "entries": {}}
         else:
             # Two-digit series are headings for explicitly listed subsets. The same heading
             # can introduce different fields (for example CIP 51 in Nursing and Medicine).
             for line in lines:
                 match = re.match(r"^(\d{2}\.(?:\d{4}|\d{2}))(?=\s|$)", line)
                 if match:
-                    self.groups[self.group]["prefixes"].add(match[1])
+                    group = self.groups[self.group]
+                    group["prefixes"].add(match[1])
+                    group["entries"][match[1]] = line
 
     def handle_starttag(self, tag, attrs):
         if tag == "h2" and dict(attrs).get("id") == "V":
@@ -139,6 +149,39 @@ def load_guide(period):
     return groups, source
 
 
+def credential_scope(label):
+    """Use degree abbreviations in the publisher's credential lists, never a field-name substring."""
+    tokens = set(re.findall(r"[A-Za-z]+", " ".join(re.findall(r"\(([^)]*)\)", label))))
+    levels = {level for level, degrees in DEGREES.items() if degrees & tokens}
+    if re.search(r"advanced/graduate dentistry|graduate medical studies", label, re.I):
+        levels.add("graduate")
+    if levels:
+        return levels, bool(tokens & PROFESSIONAL)
+    if tokens & PROFESSIONAL:
+        return set(LEVELS), True
+    return None
+
+
+def program_levels(code, standard, group, prefix, levels):
+    """Intersect the guide's applicable subseries/class rules with the official six-digit CIP title."""
+    evidence = []
+    allowed = set(levels)
+    context = False
+    for key, text, source in [(p, group["entries"][p], GUIDE_ID) for p in dict.fromkeys((prefix, code))
+                              if p in group["entries"]] + [(code, standard[code].get("classTitle", ""), fields.CIP_ID)]:
+        rule = credential_scope(text)
+        if not rule:
+            continue
+        supported, professional = rule
+        allowed &= supported
+        context |= professional
+        if source == fields.CIP_ID and any(item["text"].removeprefix(key + " ").casefold() == text.casefold()
+                                            for item in evidence):
+            continue
+        evidence.append({"sourceId": source, "prefix": key, "text": text})
+    return allowed, evidence, context
+
+
 def tuition_crosswalk(codes, standard, groups, members):
     # Match the publisher's names. Guide ordinals are not WDS member IDs.
     by_prefix = defaultdict(set)
@@ -184,16 +227,32 @@ def tuition_crosswalk(codes, standard, groups, members):
             matches = matches | by_prefix[prefix]
             result["matchedPrefixes"].append(prefix)
             result["reason"] = MBA_REASON
+        evidence, program_context = [], False
         for group in sorted(matches):
+            eligible, guides, context = program_levels(code, standard, groups[group], prefix, group_fields[group])
+            evidence += guides
+            program_context |= context
             for level, member in group_fields[group].items():
-                if group == "05" and ((level == "graduate") == (code == "22.0101")):
+                if level not in eligible or (group == "05" and ((level == "graduate") == (code == "22.0101"))):
                     continue
                 result[level].append(member)
+        if evidence:
+            result["credentialEvidence"] = evidence
         if "05" in matches:
             result["reason"] = ("Law covers professional faculty-of-law degrees. Report the first LLB, JD or "
                                 "BCL at the undergraduate level and post-LLB/JD programs at the graduate level.")
         elif "12" in matches:
             result["reason"] = "Only the MD is reported under undergraduate Medicine in TLAC."
+        elif evidence:
+            valid = [level for level in LEVELS if result[level]]
+            if len(valid) == 1:
+                result["reason"] = f"The listed degree credentials support the {valid[0]} tuition group only."
+            elif not valid:
+                result["reason"] = "The published credential descriptions do not establish a common tuition level."
+            else:
+                result["reason"] = "Confirm the degree and its tuition reporting level with the school."
+            if program_context and len(valid) != 2:
+                result["reason"] += " Ask the school how it reports the professional credential."
         elif len(matches) > 1 and not result["reason"]:
             result["reason"] = "Appendix A lists multiple fee groups for this code. Confirm the program with the school."
     return output

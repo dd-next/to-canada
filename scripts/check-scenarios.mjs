@@ -17,7 +17,7 @@ try {
     export { mbmScale, mbmMonthly } from './src/model/budget';
   `, resolveDir: process.cwd(), loader: 'ts' }, outfile: join(out, 'checks.mjs'),
   bundle: true, format: 'esm', platform: 'node', define: { 'import.meta.env': '{}' }, logLevel: 'error' });
-  const { DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, mbmInfo,
+  const { DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo,
     mbmScale, buildMetricLayer, buildWageLayer, buildRentShareLayer, bestWorst, withNavigationContext } = await import(join(out, 'checks.mjs'));
   const recipient = { ...DEFAULT_SCENARIO, income: 9000, savings: 100000, noc: '21231',
     rent: { key: 'toronto|1 bedroom', value: 999 }, mbm: { food: 700 }, user: { childcare: 2000 }, oneTime: { travel: 4000 } };
@@ -68,6 +68,33 @@ try {
   assert.deepEqual(sanitizeScenario({}).study, DEFAULT_SCENARIO.study);
   assert.equal(decodeScenario(new URLSearchParams('student=1&st_geo=NS&st_tuition=99&st_tuition_level=nonsense'), recipient).study.tuition, null);
   ok('student modes navigate privately, preserve legacy scenarios and round-trip only through explicit Share');
+
+  for (const [text, expected] of [['$12,345.50', 12345.5], ['12\u00a0345,50 $', 12345.5],
+    ['12\u202f345,50', 12345.5], ['12 345 678,50', 12345678.5], ['75,50', 75.5], ['75.50', 75.5],
+    ['1,234,567', 1234567], ['12,345', 12345], ['0,00', 0], ['.50', 0.5], [',50', 0.5], [' ', null]]) {
+    assert.deepEqual(parseAmount(text), { value: expected }, text);
+  }
+  for (const text of ['1,23,456', '12,34.50', '1 2 345,50', '12 345,5,0', '12.345,50', '1$23', '$12$', '-75', '1,000,000,000.01']) {
+    assert.equal(parseAmount(text).value, null, text);
+    assert.ok(parseAmount(text).error, text);
+  }
+  ok('English and French Canadian monetary inputs preserve cents and reject malformed grouping');
+
+  const inactive = { ...student, study: { ...student.study, tuition: { province: 'NS', placeId: 'halifax', level: 'undergraduate', value: 29871 } } };
+  for (const link of [encodeScenario(inactive), encodeScenario(inactive, { placeIds: ['halifax', 'toronto'] }),
+    encodeScenario({ ...inactive, study: { ...inactive.study, level: 'undergraduate' } }, { placeIds: ['toronto'] })]) {
+    assert.doesNotMatch(link.toString(), /29871|st_geo|st_place|st_tuition/);
+    assert.equal(decodeScenario(link, recipient).study.tuition, null);
+  }
+  const compared = { ...inactive, placeId: 'vancouver', study: { ...inactive.study, level: 'undergraduate' },
+    rent: { key: 'toronto|2 bedroom', value: 2109 } };
+  const comparison = encodeScenario(compared, { placeIds: ['halifax', 'toronto'] });
+  assert.doesNotMatch(comparison.toString(), /vancouver/);
+  const received = decodeScenario(comparison, recipient);
+  assert.deepEqual(received.study, compared.study);
+  assert.deepEqual(received.rent, compared.rent);
+  assert.deepEqual(compared.study.tuition, inactive.study.tuition);
+  ok('sharing serializes only applied tuition and rent for the selected Budget or Compare places');
 
   const places = JSON.parse(readFileSync('public/data/places.json', 'utf8'));
   const chosen = ['toronto', 'vancouver', 'calgary', 'whitehorse'].map((id) => places.find((p) => p.id === id));

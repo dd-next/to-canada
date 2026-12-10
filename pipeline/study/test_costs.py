@@ -97,7 +97,8 @@ class CostFieldTests(unittest.TestCase):
         guide.feed(html)
         self.assertTrue(guide.complete)
         labels = {"04": ("4", "4"), "05": ("5", "5"), "06": ("6", "6"), "08": ("8", "10"),
-                  "12": ("13", "15"), "13": ("17", "19"), "17": ("14", "16"),
+                  "12": ("13", "15"), "13": ("17", "19"), "16": ("12", "14"), "17": ("14", "16"),
+                  "18": ("15", "17"), "19": ("16", "18"),
                   "20": (None, "7"), "21": (None, "8")}
         members = {"undergraduate": [], "graduate": []}
         for group, pair in labels.items():
@@ -105,7 +106,8 @@ class CostFieldTests(unittest.TestCase):
                 if value:
                     members[level].append({"id": value, "label": guide.groups[group]["label"].removesuffix(" (graduate programs)")})
         codes = ["22.0001", "22.0101", "22.0215", "30.7001", "51.1201", "51.1202", "51.3203", "51.3801",
-                 "52.0201", "51.9998", "61.0101"]
+                 "52.0201", "51.9998", "61.0101", "45.0701", "51.0501", "51.1401", "51.1402",
+                 "51.3802", "51.3808", "51.2001", "51.2002", "01.8001", "01.8101"]
         standard = {c: {"subseries": {"code": c[:5]}} for c in codes if c != "51.9998"}
         links = cost_fields.tuition_crosswalk(codes, standard, guide.groups, members)
         self.assertEqual((links["51.3203"]["undergraduate"], links["51.3801"]["graduate"]), (["14"], ["16"]))
@@ -118,6 +120,19 @@ class CostFieldTests(unittest.TestCase):
         self.assertEqual(links["52.0201"]["graduate"], ["6", "7", "8"])
         self.assertEqual(links["52.0201"]["undergraduate"], ["6"])
         self.assertEqual(links["52.0201"]["reason"], cost_fields.MBA_REASON)
+        for c in ("51.0501", "51.1401", "51.1402", "51.3802", "51.3808", "51.2002", "01.8101"):
+            with self.subTest(cip=c):
+                self.assertEqual(links[c]["undergraduate"], [])
+                self.assertTrue(links[c]["graduate"])
+                self.assertIn("graduate tuition group only", links[c]["reason"])
+                self.assertEqual(links[c]["credentialEvidence"][0]["sourceId"], cost_fields.GUIDE_ID)
+        self.assertEqual(links["51.0501"]["credentialEvidence"][0]["prefix"], "51.05")
+        self.assertEqual(links["51.3801"]["undergraduate"], ["14"])
+        self.assertEqual(links["45.0701"]["graduate"], [])
+        self.assertEqual(links["51.2001"]["graduate"], [])
+        self.assertIn("professional credential", links["51.2001"]["reason"])
+        self.assertTrue(links["01.8001"]["graduate"])
+        self.assertIn("reporting level", links["01.8001"]["reason"])
         self.assertIn("residency", links["61.0101"]["reason"])
         self.assertEqual(links["51.9998"]["reason"], cost_fields.UNCLASSIFIED)
         with self.assertRaisesRegex(ValueError, "Incomplete TLAC"):

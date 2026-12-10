@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+from html import unescape
 import io
 import json
 import re
@@ -96,6 +97,14 @@ def verify_sources(directory, records):
     tuition = json.loads((study / "tuition.json").read_text())
     outcomes = json.loads((study / "outcomes.json").read_text())
     sources = {s["id"]: s for s in records}
+    # Check degree restrictions independently against the guide's printed Canadian CIP titles.
+    guide = sources["statcan-tlac-guide"]
+    guide_html = _cache_path(guide["url"], None, None).read_text(encoding="utf-8-sig")
+    words = " ".join(unescape(re.sub(r"<[^>]+>", " ", guide_html)).split())
+    graduate_classes = set(re.findall(r"(\d{2}\.\d{4})\s+(?:(?!\d{2}\.\d{4})[^()]){1,135}\((?:Cert\.,\s*)?MS,\s*MSc,\s*PhD\)", words))
+    restricted = graduate_classes & set(tuition["byCip"])
+    require(restricted and all(not tuition["byCip"][code]["undergraduate"] for code in restricted),
+            "Tuition maps a graduate-only class in the TLAC guide to undergraduate fees")
     tuition_verified = graduate_verified = 0
     for tid in TUITION:
         sid = "statcan-" + tid
@@ -168,4 +177,5 @@ def verify_sources(directory, records):
                 observed.add((key, name))
         require(len(observed) >= 100, f"Too few original graduate checks at horizon {years}")
         graduate_verified += len(observed)
-    print(f"Statistics Canada originals confirmed {tuition_verified:,} tuition observations and {graduate_verified:,} graduate measures.")
+    print(f"Statistics Canada originals confirmed {tuition_verified:,} tuition observations and {graduate_verified:,} graduate measures. "
+          f"The TLAC guide also confirmed {len(restricted)} explicitly graduate-only listed classes.")

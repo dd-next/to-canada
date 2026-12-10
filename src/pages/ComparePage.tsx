@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useCore } from '../data/core';
 import type { StudentBudgetData } from '../types/study-costs';
@@ -42,6 +42,19 @@ function pickStripMeasures(measures: Measure[], unit: string): Measure[] {
   return out;
 }
 
+function sharingPatch(params: URLSearchParams, encoded: URLSearchParams | null) {
+  const patch: Record<string, string | null> = {};
+  const publicParams = new URLSearchParams(params);
+  stripSharedNumbers(publicParams);
+  for (const key of params.keys()) {
+    if (!encoded?.has(key) && (!publicParams.has(key) || (encoded && key === 'place'))) patch[key] = null;
+  }
+  if (encoded) for (const [key, value] of encoded) {
+    if (params.get(key) !== value) patch[key] = value;
+  }
+  return patch;
+}
+
 export default function ComparePage() {
   const core = useCore();
   const [params, updateUrl] = useUrlState();
@@ -80,16 +93,17 @@ export default function ComparePage() {
   );
   const favs = favourites.ids.filter((id) => validIds.has(id) && !tray.ids.includes(id));
 
-  const shareScenario = hasSharedNumbers(params);
+  const shareScenario = urlScenario;
   const toggleShare = (on: boolean) => {
-    const patch: Record<string, string | null> = {};
-    const clean = new URLSearchParams(params);
-    stripSharedNumbers(clean);
-    for (const k of params.keys()) if (!clean.has(k)) patch[k] = null;
-    if (on) for (const [k, v] of encodeScenario(scenario)) patch[k] = v;
-    else if (shareScenario) setScenario(() => scenario);
-    updateUrl(patch);
+    if (!on && shareScenario) setScenario(() => scenario);
+    updateUrl(sharingPatch(params, on ? encodeScenario(scenario, { placeIds: tray.ids }) : null));
   };
+  useEffect(() => {
+    if (!shareScenario || !core.places.length) return;
+    // Changing a shared comparison also removes private overrides for the places it no longer displays.
+    const patch = sharingPatch(params, encodeScenario(scenario, { placeIds: tray.ids }));
+    if (Object.keys(patch).length) updateUrl(patch, { replace: true });
+  }, [core.places.length, params, scenario, shareScenario, tray.ids, updateUrl]);
   const budgetScenario = { ...scenario, placeId: selected[0]?.id ?? scenario.placeId };
   const budgetHref = `/budget?${publicBudgetParams(budgetScenario)}`;
 
@@ -156,7 +170,7 @@ export default function ComparePage() {
               label="Housing type by bedrooms"
               options={UNIT_TYPES.map((u) => ({ value: u, label: unitTypeButton(u), title: u }))}
               value={unit}
-              onChange={(v) => updateUrl({ unit: unitTypeSlug(v) })}
+              onChange={(v) => updateUrl({ unit: unitTypeSlug(v), ...(shareScenario && v !== unit ? { rent: null } : {}) })}
               block
             />
           </div>

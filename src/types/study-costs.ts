@@ -37,8 +37,12 @@ export interface TuitionTable {
   periods: string[];
   geographies: Record<string, TableGeography>;
   fields: Record<TuitionSeries['level'], PublishedField[]>;
+  fieldSourceIds: Record<TuitionSeries['level'], string>;
+  classificationPeriod: string;
+  classificationUpdated: string;
   series: TuitionSeries[];
-  byCip: Record<string, { undergraduate: string[]; graduate: string[]; reason: string | null }>;
+  byCip: Record<string, { undergraduate: string[]; graduate: string[]; reason: string | null;
+    credentialEvidence?: { sourceId: string; prefix: string; text: string }[] }>;
   notes: string[];
 }
 

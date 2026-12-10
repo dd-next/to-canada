@@ -17,6 +17,19 @@ import '../styles/study.css';
 const overall = 'all';
 const choose = { value: '', label: 'Choose a published group' };
 const geoOptions = [{ value: 'CA', label: 'Canada' }, ...PROVINCE_ORDER.map(p => ({ value: p, label: provinceName(p) }))];
+// Preserve published qualification selections while the independent graduate detail is loading or unavailable.
+const fallbackQualifications = [
+  { id: '1', label: 'Total, educational qualification' },
+  { id: '2', label: 'Career, technical or professional training short credential' },
+  { id: '3', label: 'Career, technical or professional training certificate' },
+  { id: '4', label: 'Career, technical or professional training diploma' },
+  { id: '5', label: 'Post career, technical or professional training program certificate' },
+  { id: '6', label: 'Undergraduate certificate' },
+  { id: '7', label: 'Undergraduate degree' }, { id: '8', label: 'Post-baccalaureate non-graduate diploma' },
+  { id: '9', label: 'Professional degree' }, { id: '10', label: "Master's diploma" },
+  { id: '11', label: "Master's degree" }, { id: '12', label: 'Doctoral degree' },
+  { id: '13', label: 'Other educational qualifications' },
+];
 const money = (value: number | null | undefined, flags?: Flag[]) => value == null ? missingReason(flags) : formatCAD(value);
 
 function groupLabel(field: PublishedField, fields: PublishedField[]) {
@@ -59,7 +72,7 @@ function TuitionResult({ data, geo, level, group, groupName, period, setPeriod }
     {group === overall && canadian?.points[index]?.value != null && <p>Canadian students at the same level averaged {formatCAD(canadian.points[index].value)}.</p>}
     <p className="study-note">Statistics Canada weights fees at publicly funded degree-granting institutions by enrolment. Each school sets its actual program fees.</p>
     {level === 'graduate' && <p className="study-note">Graduate fees cover eight- or twelve-month programs. The overall mean excludes executive and regular MBAs. Medical, dental and veterinary hospital residencies are excluded.</p>}
-    <SourceNote sourceId={series?.sourceId ?? data.sourceId} period={period} />
+    <SourceNote sourceId={series?.sourceId ?? (group !== overall && level ? data.fieldSourceIds[level] : data.sourceId)} period={period} />
     {history && <ChartRenderer spec={history} />}
   </section>;
 }
@@ -106,9 +119,7 @@ export default function StudyCostsPage() {
   const program = qualification === '9' ? params.get('tuitionLevel') : null;
   const level = qualification === '7' || program === 'undergraduate' ? 'undergraduate'
     : ['11', '12'].includes(qualification) || program === 'graduate' ? 'graduate' : undefined;
-  const qualifications = incomeData?.qualifications ?? [
-    { id: '7', label: 'Undergraduate degree' }, { id: '11', label: 'Master’s degree' }, { id: '12', label: 'Doctoral degree' },
-  ];
+  const qualifications = incomeData?.qualifications ?? fallbackQualifications;
   const qa = qualifications.find(q => q.id === qualification);
   const tuitionGroups = level ? feesData?.fields[level] ?? [] : [];
   const graduateGroups = incomeData?.fields ?? [];
@@ -116,7 +127,7 @@ export default function StudyCostsPage() {
   const keyed = selection !== overall && !custom;
   const mapping = feesData?.byCip[selection];
   const outcomeMap = incomeData?.byCip[selection];
-  const incomeQualification = outcomeMap?.professionalQualificationId && ['7', '8'].includes(qualification)
+  const incomeQualification = outcomeMap?.professionalQualificationId && qualification === '7'
     ? outcomeMap.professionalQualificationId : qualification;
   const feeChoices = custom ? tuitionGroups : tuitionGroups.filter(f => level && mapping?.[level]?.includes(f.id));
   const outChoices = custom ? graduateGroups : graduateGroups.filter(f => outcomeMap?.fieldIds.includes(f.id));
@@ -125,6 +136,8 @@ export default function StudyCostsPage() {
   const feeName = tGroup === overall ? 'All fields' : tuitionGroups.find(f => f.id === tGroup)?.label ?? '';
   const latest = feesData?.periods.at(-1) ?? '';
   const selectedYear = params.get('year') ?? latest;
+  const codeOptions = codes.map(([value, title]) => ({ value, label: value + ' · ' + title }));
+  if (keyed && !directory.data && /^\d{2}\.\d{4}$/.test(selection)) codeOptions.push({ value: selection, label: 'CIP ' + selection });
   return <div className="page study">
     <SectionHeader level={1} title="Tuition and graduate earnings" dek="Compare university tuition with employment income reported by graduates of Canadian public institutions. Choose a geography, credential and field to see which figures the two surveys publish." />
     {(fees.loading || incomes.loading || directory.loading) && <p role="status">Loading education tables…</p>}
@@ -138,18 +151,21 @@ export default function StudyCostsPage() {
           onChange={v => update({ qualification: v, tuitionLevel: null, tuitionField: null })} />
         <Select label="Field of study" value={selection} onChange={field => update({ field, tuitionField: null, outcomeField: null })}
           options={[{ value: overall, label: 'All fields of study' }, { value: 'groups', label: 'Browse published field groups' },
-            { group: 'Link the tables by an IRCC program code', options: codes.map(([value, title]) => ({ value, label: value + ' · ' + title })) }]} />
+            { group: 'Link the tables by an IRCC program code', options: codeOptions }]} />
         {qualification === '9' && <Select label="Tuition level reported by your school" value={program ?? ''} onChange={v => update({ tuitionLevel: v, tuitionField: null })}
           options={[{ value: '', label: 'Choose the school’s reporting level' }, { value: 'undergraduate', label: 'Undergraduate' }, { value: 'graduate', label: 'Graduate' }]} />}
         {custom && <p className="study-note">These sources use different groupings. Choose each published group, or select a six-digit program code above to see the official correspondence.</p>}
-        {(custom || feeChoices.length > 1) && level && <Select label="Published tuition field" value={tGroup} onChange={v => update({ tuitionField: v })}
+        {feesData && (custom || feeChoices.length > 1) && level && <Select label="Published tuition field" value={tGroup} onChange={v => update({ tuitionField: v })}
           options={[custom ? { value: overall, label: 'All fields' } : choose, ...feeChoices.map(f => ({ value: f.id, label: f.label }))]} />}
-        {(custom || outChoices.length > 1) && <Select label="Published graduate field" value={oGroup} onChange={v => update({ outcomeField: v })}
+        {incomeData && (custom || outChoices.length > 1) && <Select label="Published graduate field" value={oGroup} onChange={v => update({ outcomeField: v })}
           options={[choose, ...outChoices.map(f => ({ value: f.id, label: groupLabel(f, graduateGroups) }))]} />}
       </div>
       {keyed && <p className="study-note">CIP {selection}. Figures describe the published groups that contain this code. {mapping?.reason} {outcomeMap?.reason !== mapping?.reason && outcomeMap?.reason} {outcomeMap?.qualificationNote}{' '}
         <Link to={'/study/fields?q=' + encodeURIComponent(selection)}>See this code in the IRCC field list</Link>.</p>}
-      {keyed && <SourceNote sourceId={['statcan-tlac-guide', 'statcan-cip-2021-alternative']} />}
+      {mapping?.credentialEvidence && feesData && <p className="study-note">Credential evidence for the {feesData.classificationPeriod} tuition guide
+        {' '}(updated {formatDate(feesData.classificationUpdated)}). {mapping.credentialEvidence.map(e =>
+          e.sourceId === 'statcan-tlac-guide' ? 'TLAC Appendix A · ' + e.text : 'CIP Canada 2021 · ' + e.prefix + ' ' + e.text).join(' · ')}</p>}
+      {keyed && <SourceNote sourceId={['statcan-tlac-guide', 'statcan-cip-2021', 'statcan-cip-2021-alternative']} />}
       {!geoOptions.some(g => g.value === geo) || !qa || (keyed && !mapping && !outcomeMap && !codes.some(([code]) => code === selection))
         ? <EmptyState title="Selection unavailable">Choose a published geography, qualification and field.</EmptyState>
         : <div className="study-cost-pair">

@@ -88,16 +88,21 @@ export const rentKey = (placeId: string | null, unit: string) => `${placeId ?? '
 
 export type AmountParse = { value: number | null; error?: string };
 
-/** Parse a typed amount ("$1,250.50"). Empty = no value (not an error). */
+/** Accept Canadian dollars in English or French notation, retaining at most two cents digits. */
 export function parseAmount(raw: string): AmountParse {
-  const t = raw.replace(/[\s$,]/g, '');
-  if (t === '') return { value: null };
-  if (/^-/.test(t)) return { value: null, error: 'Amounts can’t be negative.' };
-  if (!/^(\d+\.?\d*|\.\d+)$/.test(t)) return { value: null, error: 'Enter a number, for example 1,250.' };
-  const v = Number(t);
-  if (!Number.isFinite(v)) return { value: null, error: 'Enter a number, for example 1,250.' };
+  const input = raw.trim();
+  if (!input) return { value: null };
+  const text = input.startsWith('$') ? input.slice(1).trimStart() : input.replace(/\s*\$$/, '').trimEnd();
+  if (text.startsWith('-')) return { value: null, error: 'Amounts can’t be negative.' };
+  const english = /^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?|\.\d{1,2})$/;
+  const french = /^(?:(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:,\d{1,2})?|,\d{1,2})$/;
+  let canonical: string;
+  if (english.test(text)) canonical = text.replace(/,/g, '');
+  else if (french.test(text)) canonical = text.replace(/[ \u00a0\u202f]/g, '').replace(',', '.');
+  else return { value: null, error: 'Enter an amount such as 1,250.50 or 1 250,50.' };
+  const v = Number(canonical);
   if (v > MAX_AMOUNT) return { value: null, error: 'That number is too large (limit 1,000,000,000).' };
-  return { value: Math.round(v * 100) / 100 };
+  return { value: v };
 }
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= MAX_AMOUNT ? v : null);
@@ -220,8 +225,12 @@ export function publicBudgetParams(s: Scenario): URLSearchParams {
 }
 
 /** Complete scenario for an explicitly requested share link. */
-export function encodeScenario(s: Scenario, opts: { lines?: boolean } = { lines: true }): URLSearchParams {
-  const p = publicBudgetParams(s);
+export function encodeScenario(s: Scenario, opts: { lines?: boolean; placeIds?: readonly string[] } = {}): URLSearchParams {
+  const places = opts.placeIds ?? (s.placeId ? [s.placeId] : []);
+  const rentPlace = places.find(id => s.rent?.key === rentKey(id, s.unit));
+  // Legacy shared rent is keyed to the public place. It may belong to a secondary Compare column.
+  const placeId = rentPlace ?? (s.placeId && places.includes(s.placeId) ? s.placeId : places[0] ?? null);
+  const p = publicBudgetParams({ ...s, placeId });
   p.set('scenario', '1');
   if (s.student) {
     const st = s.study;
@@ -231,7 +240,7 @@ export function encodeScenario(s: Scenario, opts: { lines?: boolean } = { lines:
     if (st.familySize !== null) p.set('st_family', String(st.familySize));
     if (opts.lines !== false) {
       if (st.books !== null) p.set('st_books', String(st.books));
-      if (st.tuition) {
+      if (st.tuition && st.tuition.level === st.level && places.includes(st.tuition.placeId)) {
         p.set('st_tuition', String(st.tuition.value));
         p.set('st_geo', st.tuition.province);
         p.set('st_place', st.tuition.placeId);
@@ -243,7 +252,7 @@ export function encodeScenario(s: Scenario, opts: { lines?: boolean } = { lines:
   if (s.income !== null) p.set('income', String(s.income));
   if (s.savings !== null) p.set('savings', String(s.savings));
   if (opts.lines !== false) {
-    if (s.rent && s.rent.key === rentKey(s.placeId, s.unit)) p.set('rent', String(s.rent.value));
+    if (s.rent && rentPlace) p.set('rent', String(s.rent.value));
     for (const [k, v] of Object.entries(s.mbm)) p.set(`m_${k}`, String(v));
     for (const [k, v] of Object.entries(s.user)) p.set(`u_${k}`, String(v));
     for (const [k, v] of Object.entries(s.oneTime)) p.set(`o_${k}`, String(v));

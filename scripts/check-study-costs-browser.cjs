@@ -21,6 +21,18 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       assert.ok(/Canadian and international students/.test(await earnings.innerText()));
       await page.getByRole('combobox', { name: 'Academic year', exact: true }).selectOption('2016/2017');
       assert.equal(new URL(page.url()).searchParams.get('year'), '2016/2017');
+      await page.getByLabel('Field of study', { exact: true }).selectOption('51.3808');
+      await page.getByText(/The listed degree credentials support the graduate tuition group only/).waitFor();
+      assert.equal(await tuition.count(), 0);
+      await page.getByLabel('Graduate qualification').selectOption('11');
+      await tuition.waitFor();
+      assert.notEqual(await tuition.innerText(), 'Unavailable');
+      await page.getByLabel('Field of study', { exact: true }).selectOption('51.1201');
+      await page.getByLabel('Graduate qualification').selectOption('8');
+      await earnings.getByText(/Post-baccalaureate non-graduate diploma/).waitFor();
+      const international = earnings.getByRole('row', { name: /^International students/ });
+      assert.equal(await international.count(), 2);
+      assert.ok((await international.allInnerTexts()).every(t => t.includes('Not published') && !t.includes('Suppressed')));
       await page.getByLabel('Field of study', { exact: true }).selectOption('51.3801');
       await page.getByRole('link', { name: 'See this code in the IRCC field list' }).waitFor();
       await page.getByLabel('Graduate qualification').selectOption('4');
@@ -29,8 +41,13 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       await page.getByLabel('Graduate qualification').selectOption('7');
       await page.getByLabel('Province or territory').selectOption('NU');
       await page.getByText(/Territories.*location of the public institution/).waitFor();
-      assert.equal(await tuition.innerText(), 'Unavailable');
+      await tuition.filter({ hasText: /^Unavailable$/ }).waitFor();
       assert.ok((await earnings.innerText()).includes('Suppressed') || /suppressed/i.test(await earnings.innerText()));
+      await page.getByLabel('Field of study', { exact: true }).selectOption('51.3801');
+      const feeSection = page.getByRole('region', { name: 'Average international tuition' });
+      await feeSection.getByText(/37-10-0005-01/).first().waitFor();
+      await page.getByLabel('Graduate qualification').selectOption('11');
+      await feeSection.getByText(/37-10-0006-01/).first().waitFor();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
 
       requests.length = 0;
@@ -106,4 +123,92 @@ module.exports = async function checkStudyCosts(browser, base, data) {
     assert.equal(await failed.getByText(/above the published living-expense amount/).count(), 0);
     console.log('Tuition source outage preserves graduate outcomes. Overdue policy evidence keeps the financial check unavailable.');
   } finally { await failed.close(); }
+
+  const partial = await browser.newPage();
+  try {
+    await partial.route('**/data/study/outcomes.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
+    await partial.route('**/data/study/pgwp-fields.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
+    await partial.goto(base + '/study/costs?province=ON&qualification=9&tuitionLevel=undergraduate&field=51.1201');
+    await partial.getByText('Graduate earnings table could not be loaded', { exact: true }).waitFor();
+    const field = partial.getByLabel('Field of study', { exact: true });
+    const fee = partial.getByTestId('international-tuition');
+    await fee.waitFor();
+    assert.equal(await partial.getByLabel('Graduate qualification').inputValue(), '9');
+    assert.equal(await partial.getByLabel('Tuition level reported by your school').inputValue(), 'undergraduate');
+    assert.equal(await field.inputValue(), '51.1201');
+    assert.equal(await fee.innerText(), '$98,967');
+    await partial.goto(base + '/study/costs?province=ON&field=13.0101');
+    await fee.waitFor();
+    assert.equal(await field.inputValue(), '13.0101');
+    assert.match(await field.locator('option:checked').innerText(), /13\.0101/);
+    console.log('Professional tuition and selected CIP remain available when the graduate and directory requests fail');
+  } finally { await partial.close(); }
+
+  const context = await browser.newContext({ locale: 'fr-CA' });
+  const french = await context.newPage();
+  try {
+    await french.goto(base + '/budget?place=halifax&student=1');
+    const fee = french.getByRole('textbox', { name: 'First-year tuition' });
+    const books = french.getByRole('textbox', { name: 'Textbooks and supplies per month' });
+    const shareButton = french.getByRole('button', { name: 'Share these numbers' });
+    const shareLink = french.getByRole('textbox', { name: 'Link with your numbers' });
+    await books.fill('1 2 3,45');
+    await books.press('Tab');
+    assert.equal(await books.getAttribute('aria-invalid'), 'true');
+    await french.getByRole('alert').filter({ hasText: 'Enter an amount' }).waitFor();
+    await books.fill('75,50');
+    await fee.fill('12\u00a0345,50');
+    await fee.press('Tab');
+    await shareButton.click();
+    let link = new URL(await shareLink.inputValue());
+    assert.equal(link.searchParams.get('st_tuition'), '12345.5');
+    assert.equal(link.searchParams.get('st_books'), '75.5');
+    await french.goto(base + '/budget?place=toronto&student=1');
+    await french.getByLabel('Program level for tuition').selectOption('graduate');
+    await shareButton.click();
+    link = new URL(await shareLink.inputValue());
+    assert.doesNotMatch(link.search, /12345|halifax|st_tuition|st_geo|st_place/);
+    await french.goto(base + '/compare?compare=toronto,winnipeg&student=1');
+    const sharing = french.getByRole('checkbox', { name: /Include the complete budget scenario/ });
+    await sharing.click();
+    await french.locator('.cmp-share input:checked').waitFor();
+    await french.waitForFunction(() => new URLSearchParams(location.search).has('st_books'));
+    assert.doesNotMatch(french.url(), /12345|halifax|st_tuition|st_geo|st_place/);
+    assert.equal(new URL(french.url()).searchParams.get('st_books'), '75.5');
+    await sharing.click();
+    await french.locator('.cmp-share input:not(:checked)').waitFor();
+    // An override can apply to a secondary compared place. A fresh recipient needs that place and level.
+    await french.goto(base + '/budget?place=toronto&student=1');
+    await fee.fill('28\u202f912,50');
+    await fee.press('Tab');
+    await french.goto(base + '/compare?compare=winnipeg,toronto&student=1');
+    await sharing.click();
+    await french.locator('.cmp-share input:checked').waitFor();
+    await french.waitForFunction(() => new URLSearchParams(location.search).has('st_tuition'));
+    const sharedUrl = french.url();
+    assert.equal(new URL(sharedUrl).searchParams.get('st_place'), 'toronto');
+    const spending = french.getByRole('row', { name: /Monthly spending/ }).first();
+    await spending.locator('.cmp__val').nth(1).waitFor();
+    const amounts = await spending.locator('.cmp__val').allTextContents();
+    assert.equal(amounts.length, 2);
+    const recipient = await browser.newPage({ locale: 'fr-CA' });
+    try {
+      await recipient.goto(sharedUrl);
+      await recipient.getByRole('heading', { name: 'Full comparison' }).waitFor();
+      const row = recipient.getByRole('row', { name: /Monthly spending/ }).first();
+      await row.locator('.cmp__val').nth(1).waitFor();
+      assert.deepEqual(await row.locator('.cmp__val').allTextContents(), amounts);
+      await recipient.getByRole('link', { name: 'Edit on Budget' }).click();
+      await recipient.getByRole('heading', { name: 'Arrival budget' }).waitFor();
+      await recipient.goto(base + '/budget?place=toronto&student=1');
+      const importedFee = recipient.getByRole('textbox', { name: 'First-year tuition' });
+      await recipient.waitForFunction(() => [...document.querySelectorAll('input')].some(input => input.value === (28912.5).toLocaleString('fr-CA')));
+      assert.equal(await importedFee.inputValue(), (28912.5).toLocaleString('fr-CA'));
+      await recipient.goto(sharedUrl);
+      await recipient.getByRole('button', { name: /Remove Toronto from the comparison/ }).first().click();
+      await recipient.waitForFunction(() => !new URLSearchParams(location.search).has('st_tuition'));
+      assert.doesNotMatch(recipient.url(), /toronto|28912/);
+      console.log('French Canadian amounts and scoped tuition round-trip through Budget and a fresh Compare recipient');
+    } finally { await recipient.close(); }
+  } finally { await context.close(); }
 };

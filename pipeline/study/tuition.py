@@ -138,8 +138,9 @@ def build(field_directory):
             "retrievedAt": tables[source_id]["retrievedAt"], "priceBasis": PRICE}
     bundle = {**base, "geographies": geographies, "periods": periods, "tables": tables,
               "fields": members, "series": series, "byCip": crosswalk, "notes": NOTES,
+              "fieldSourceIds": {level: f"statcan-{table}" for level, table in BY_LEVEL.items()},
               "classificationSourceIds": [fields.SOURCE_ID, fields.CIP_ID, cost_fields.GUIDE_ID],
-              "missingStatus": "not_published", "classificationPeriod": latest}
+              "missingStatus": "not_published", "classificationPeriod": latest, "classificationUpdated": guide_source["releaseDate"]}
     applicant, references = applicant_costs.build()
     applicant["sources"]["tuition"] = {**base, "url": table_url(MAIN), "status": "ok"}
     budget = {**base, "period": latest, "byProvince": by_province, **applicant}
@@ -160,6 +161,7 @@ def build(field_directory):
                     "overlappingPrefixes": overlaps}
     report = {"sourceId": source_id, "sourceUpdated": base["sourceUpdated"], "period": latest,
               "tables": counts, "guide": guide_report, "sourceRows": len(field_directory["rows"]), "uniqueCodes": len(codes),
+              "allocatedByLevel": {level: sum(bool(c[level]) for c in crosswalk.values()) for level in BY_LEVEL},
               "unallocated": missing, "ambiguous": ambiguous,
               "unallocatedByReason": dict(Counter(crosswalk[c]["reason"] for c in missing))}
     return {"bundle": bundle, "budget": budget, "sources": sources + references, "report": report}
