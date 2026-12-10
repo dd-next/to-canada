@@ -1,14 +1,23 @@
 """Source excerpts and geographic/suppression edge cases for postsecondary permit flows."""
+from contextlib import ExitStack, redirect_stdout
+import hashlib
+import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from openpyxl import load_workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from study import matching, permits
+import freshness
+import refresh
+from common import contract
+from study import matching, permits, run
 
 
 FIXTURE = Path(__file__).with_name("fixtures") / "permit-excerpts.xlsx"
@@ -38,6 +47,120 @@ class PermitWorkbookTests(unittest.TestCase):
         nursing = table.rows["NL", "Public Institution", "Centre for Nursing Studies"]
         self.assertEqual((nursing[0], nursing[5], nursing[size-1]), (permits.ZERO, permits.HIDDEN, permits.HIDDEN))
         self.assertEqual(permits.latest_sum(nursing, size), permits.Tally(0, 10))
+
+    def test_required_join_failure_retains_each_file_and_reports_the_official_source(self):
+        raw_admin = permits.parse_admin(self.raw)
+        provincial = permits.parse_province(self.provincial)
+        counts = raw_admin.rows["ON", "Public Institution", "Conestoga College"]
+        reviewed = json.loads(permits.REVIEWED.read_text())
+        wanted = {"study-seneca-governance", "study-mohawk-bylaw", "study-nscc-campuses", "study-loyalist-privacy"}
+        sources = {s["id"]: s for s in reviewed["sources"] if s["id"] in wanted}
+        aliases = [a for a in reviewed["institutionNames"] if a["sourceId"] in {"study-seneca-governance", "study-mohawk-bylaw"}]
+        footprint = next(r for r in reviewed["campusFootprints"] if r["sourceId"] == "study-nscc-campuses")
+        admin_rows = {("ON", "Public Institution", a["workbookName"]): counts for a in aliases}
+        admin_rows["NS", "Public Institution", "Nova Scotia Community College"] = counts
+        table = permits.Workbook(raw_admin.columns, admin_rows, raw_admin.national, raw_admin.source_date)
+        inventory = ([(pr, n, "College") for pr, _, n in admin_rows], {"sourceDate": table.source_date})
+        schools = []
+        for a in aliases:
+            c = {**campus("ON", "Town", "town"), "institutionName": a["directoryName"]}
+            schools.append(school(a["dliNumber"], a["directoryName"], [c]))
+        c = {**campus("NS", footprint["sourceCity"], "halifax", footprint["campus"]),
+             "institutionName": "Nova Scotia Community College"}
+        schools.append(school(footprint["dliNumber"], c["institutionName"], [c]))
+        geography = Mock()
+        geography.locate.return_value = matching.Location(None, None, "outside_coverage", (), ())
+
+        with tempfile.TemporaryDirectory() as temp, ExitStack() as stack:
+            root = Path(temp)
+            metadata = root / "package.json"
+            metadata.write_text(json.dumps({"success": True, "result": {"id": permits.dli.PACKAGE_ID}}))
+            files, original = {}, {}
+            for sid, doc in sources.items():
+                content = " ".join(doc.get("quotes", ["Reviewed institutional PDF"])).encode()
+                path = root / sid
+                path.write_bytes(content)
+                if "reviewedSha256" in doc:
+                    doc["reviewedSha256"] = hashlib.sha256(content).hexdigest()
+                files[doc["url"]], original[sid] = path, content
+            reviewed_file = root / "reviewed.json"
+            reviewed_file.write_text(json.dumps({**reviewed, "sources": list(sources.values()), "institutionNames": aliases,
+                                                  "campusFootprints": [footprint]}))
+            # This document is only a reference in this fixture. Its school does not occur in the workbook.
+            unavailable = {sources["study-loyalist-privacy"]["url"]}
+            def fetch(url, **kwargs):
+                if url in unavailable:
+                    raise permits.FetchError("HTTP 503")
+                return metadata if url == permits.dli.PACKAGE_API else files[url]
+
+            stack.enter_context(patch.object(permits, "fetch", side_effect=fetch))
+            stack.enter_context(patch.object(permits, "meta_for", return_value={"retrievedAt": "2026-12-10T12:00:00Z"}))
+            stack.enter_context(patch.object(permits, "REVIEWED", reviewed_file))
+            stack.enter_context(patch.object(matching, "read_aliases", return_value={"institutionNames": []}))
+            stack.enter_context(patch.object(permits, "read_workbook", side_effect=lambda pkg, kind, parser, sid:
+                (table if kind == "administrative" else provincial, {"id": sid, "retrievedAt": "2026-12-10T12:00:00Z"})))
+            stack.enter_context(patch.object(permits, "policy_annotations", return_value=([], [])))
+            stack.enter_context(patch.object(contract, "PROCESSED", root / "processed"))
+            failure_receipt = root / "source-failures.json"
+            stack.enter_context(patch.dict(os.environ, {"NORTHWARD_SOURCE_FAILURE_REPORT": str(failure_receipt)}))
+
+            def build(**kwargs):
+                output = permits.build(schools, "2026-11-23", [place("town", "111"), place("halifax", "222")], [],
+                                       institution_inventory=inventory, geography=geography)
+                return {"permits": output["bundle"], "match-report": {"summary": {}, "permits": output["report"]},
+                        "observations": output["observations"], "metrics": output["metrics"], "sources": output["sources"]}
+            stack.enter_context(patch.object(run, "build", side_effect=build))
+            stack.enter_context(redirect_stdout(io.StringIO()))
+            run.main()
+            previous = {p: p.read_bytes() for p in (root / "processed/study").glob("*.json")}
+            self.assertEqual(len(previous), 5)
+            published = {s["id"]: s for s in json.loads((root / "processed/study/sources.json").read_text())}
+            self.assertEqual(published["study-loyalist-privacy"]["status"], "partial")
+            self.assertEqual(freshness.check(published["study-loyalist-privacy"])["status"], "manual_update_required")
+            for sid, change in (("study-seneca-governance", "outage"), ("study-mohawk-bylaw", "changed"),
+                                ("study-nscc-campuses", "outage"), ("study-nscc-campuses", "changed")):
+                url = sources[sid]["url"]
+                with self.subTest(sid=sid, change=change):
+                    if change == "outage":
+                        unavailable.add(url)
+                    else:
+                        files[url].write_bytes(b"New edition without reviewed evidence")
+                    with self.assertRaisesRegex(permits.PermitEvidenceError, sid) as failure:
+                        run.main()
+                    self.assertIn(url, str(failure.exception))
+                    receipt = json.loads(failure_receipt.read_text())
+                    self.assertEqual([(r["sourceId"], r["url"]) for r in receipt], [(sid, url)])
+                    self.assertTrue(receipt[0]["reason"])
+                    self.assertEqual({p: p.read_bytes() for p in previous}, previous)
+                    check = freshness.check(published[sid])
+                    self.assertEqual((check["sourceId"], check["status"]), (sid, "failed"))
+                    unavailable.discard(url)
+                    files[url].write_bytes(original[sid])
+
+    def test_failure_receipt_survives_a_later_successful_freshness_probe(self):
+        source = {"sourceId": "study-seneca-governance", "url": "https://www.senecapolytechnic.ca/about/governance.html",
+                  "reason": "Official source unavailable (HTTP 503)."}
+        with tempfile.TemporaryDirectory() as temp, ExitStack() as stack:
+            root = Path(temp)
+            previous_files = [root / "data/processed/study/permits.json", root / "public/data/study/permits.json"]
+            for path in previous_files:
+                path.parent.mkdir(parents=True)
+                path.write_bytes(b'{"previous":true}')
+            def invoke(command, **kwargs):
+                if command[-1].endswith("study/run.py"):
+                    Path(kwargs["env"]["NORTHWARD_SOURCE_FAILURE_REPORT"]).write_text(json.dumps([source]))
+                    return subprocess.CompletedProcess(command, 1)
+                self.assertTrue(command[-1].endswith("freshness.py"))
+                return subprocess.CompletedProcess(command, 0)
+            stack.enter_context(patch.object(refresh, "ROOT", root))
+            stack.enter_context(patch.object(refresh.subprocess, "run", side_effect=invoke))
+            stack.enter_context(patch.object(sys, "argv", ["refresh.py", "--domains", "study"]))
+            stack.enter_context(redirect_stdout(io.StringIO()))
+            self.assertEqual(refresh.main(), 2)
+            for path in previous_files:
+                self.assertEqual(path.read_bytes(), b'{"previous":true}')
+                status = json.loads((path.parent.parent / "refresh-status.json").read_text())
+                self.assertEqual((status["status"], status["errors"][0]["sourceFailures"]), ("error", [source]))
 
     def test_historical_coverage_excludes_quarters_and_annual_totals(self):
         table = permits.parse_admin(self.raw)
@@ -100,7 +223,8 @@ class PermitWorkbookTests(unittest.TestCase):
                 permits.cell(unknown)
         part = permits.period_point(permits.Tally(15, 2), permits.Tally(95, 3, 1))
         self.assertEqual(part, {"low": 15, "exclusiveHigh": 25, "inclusiveLow": None, "high": None,
-                                "suppressedCells": 3, "missingCells": 1})
+                                "suppressedCells": 3, "missingCells": 1,
+                                "flags": ["preliminary", "rounded", "suppressed", "use_with_caution", "not_available", "partial_coverage"]})
         self.assertTrue(permits.wide_range(part))
 
 
@@ -172,7 +296,8 @@ class PermitLocationTests(unittest.TestCase):
         self.assertEqual(result["rolling12"][:11], [None] * 11)
         self.assertTrue(result["wideRange"])
         self.assertEqual(result["rolling12"][-1], {"low": 120, "high": 180, "inclusiveLow": 120, "exclusiveHigh": 120,
-                                                   "suppressedCells": 12, "missingCells": 0})
+                                                   "suppressedCells": 12, "missingCells": 0,
+                                                   "flags": ["preliminary", "rounded", "suppressed", "use_with_caution", "partial_coverage"]})
         self.assertEqual((result["annual"]["2023"]["low"], result["annual"]["2023"]["high"]), (115, 130))
         self.assertAlmostEqual(result["change"]["low"], 100 * (120/130 - 1))
         self.assertAlmostEqual(result["change"]["high"], 100 * (180/115 - 1))

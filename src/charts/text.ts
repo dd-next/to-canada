@@ -34,7 +34,8 @@ export function flagNotes(f: Flag[] | undefined): string[] {
     if (x === 'rounded') out.push('Rounded by the source');
     else if (x === 'provincial_value') out.push('Province-wide value');
     else if (x === 'regional_value') out.push('Regional value');
-    else if (x === 'partial_coverage') out.push('Partial coverage: school-location range');
+    else if (x === 'suppressed') out.push('Includes a suppressed source count');
+    else if (x === 'not_available') out.push('Data unavailable');
     else if (x === 'cma_wide') out.push('Whole-CMA value');
     else if (x === 'station_proxy') out.push('Nearest climate station');
   }

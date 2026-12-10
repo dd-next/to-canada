@@ -168,6 +168,9 @@ export interface Observation {
   methodology?: string;
   /** Published interval for this derived observation. A null endpoint is open. */
   bounds?: { low: number | null; high: number | null };
+  /** Denominator and historical campus edition for a school-location permit rate. */
+  population?: { value: number | null; period: string | null; sourceId: string };
+  directoryDate?: string;
 }
 
 /** A time series for charts and history. */
@@ -446,7 +449,8 @@ export interface RefreshStatus {
   finishedAt: string;
   lastSuccessfulUpdateAt: string | null;
   domains: string[];
-  errors: { step: string; exitCode?: number; error?: string }[];
+  errors: { step: string; exitCode?: number; error?: string;
+    sourceFailures?: { sourceId: string; url: string; reason: string }[] }[];
   note?: string;
   freshnessCheckFailed?: boolean;
 }

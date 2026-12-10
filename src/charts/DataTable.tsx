@@ -35,6 +35,7 @@ export function ChartDataTable({ spec, ctx, periodType }: { spec: ChartSpec; ctx
     const kind = xKindOf(xs);
     const ordered = orderXs(xs, kind);
     const maps = spec.series.map((s) => new Map(s.points.map((p) => [String(p.x), p])));
+    const hasNotes = spec.series.some(s => s.points.some(p => notesOf([p])));
     return (
       <table className="data-table chart-table">
         {caption}
@@ -46,6 +47,7 @@ export function ChartDataTable({ spec, ctx, periodType }: { spec: ChartSpec; ctx
                 <PlaceName name={s.label} placeId={s.placeId} />
               </th>
             ))}
+            {hasNotes && <th scope="col">Notes</th>}
           </tr>
         </thead>
         <tbody>
@@ -55,6 +57,7 @@ export function ChartDataTable({ spec, ctx, periodType }: { spec: ChartSpec; ctx
               {maps.map((m, i) => (
                 <Cell key={spec.series[i].id} p={m.get(String(x)) ?? { x, y: null }} unit={unit} decimals={decimals} />
               ))}
+              {hasNotes && <td className="chart-table__note">{notesOf(maps.map(m => m.get(String(x))))}</td>}
             </tr>
           ))}
         </tbody>

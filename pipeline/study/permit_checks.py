@@ -13,6 +13,21 @@ def index_month(month):
     return parsed.year * 12 + parsed.month - 1
 
 
+def check_point_quality(point, location=False):
+    low, high = point["low"], point["high"]
+    suppressed = point["suppressedCells"]
+    required = {"rounded", "preliminary"}
+    if suppressed:
+        required.add("suppressed")
+        if high is None or 50 * suppressed > high:
+            required.add("use_with_caution")
+    if low is None or high is None:
+        required.add("not_available")
+    if location and (low is None or high is None or 4 * (high - low) > high):
+        required.add("partial_coverage")
+    require(set(point.get("flags", [])) == required, f"Permit point has inconsistent quality flags: {point}")
+
+
 def validate(bundle, directory_date, places, metrics, observations, sources, insight):
     months = bundle["months"]
     latest = bundle["latestMonth"]
@@ -36,6 +51,7 @@ def validate(bundle, directory_date, places, metrics, observations, sources, ins
             for value in (point, rolling[i]):
                 if value is None:
                     continue
+                check_point_quality(value, location=True)
                 require(value["missingCells"] >= 0 and value["suppressedCells"] >= 0, f"{pid}: invalid cell counts")
                 if value["low"] is not None and value["high"] is not None:
                     require(0 <= value["low"] <= value["high"], f"{pid}: reversed permit interval")
@@ -46,6 +62,8 @@ def validate(bundle, directory_date, places, metrics, observations, sources, ins
                 a = [r[k] for r in window]
                 expected = None if None in a else sum(a)
                 require(rolling[i][k] == expected, f"{pid}/{months[i]}/{k}: wrong 12-month window")
+        for annual in series["annual"].values():
+            check_point_quality(annual, location=True)
         year = series["change"]["baselineYear"]
         require(str(year) == "2023" and str(year) in series["annual"], f"{pid}: missing 2023 baseline")
         current = rolling[-1]
@@ -94,6 +112,8 @@ def validate(bundle, directory_date, places, metrics, observations, sources, ins
         require(len({s["dliNumber"] for s in shared}) == len(shared) and all(pid in s["placeIds"] for s in shared),
                 f"{pid}: invalid shared-school membership")
     for province, series in bundle["byProvince"].items():
+        for point in series["monthly"]:
+            check_point_quality(point)
         require(len(series["monthly"]) == len(months) and sources[series["sourceId"]]["latestMonth"] == latest,
                 f"{province}: wrong provincial permit period")
     coverage = bundle["coverage"]
@@ -177,8 +197,8 @@ def verify_sources(bundle, records, report):
                 shared_count += 1
     finally:
         book.close()
-    provinces = {"Ontario": "ON", "Quebec": "QC", "Manitoba": "MB", "Yukon": "YT", "Nunavut": "NU"}
     provincial = bundle["byProvince"]
+    require(set(provincial) == set(provinces.values()), "Expected every province and territory of intended destination")
     book = raw_rows(provincial["ON"]["sourceId"])
     try:
         rows = iter(book.active.values)

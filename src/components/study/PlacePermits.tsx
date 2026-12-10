@@ -6,12 +6,14 @@ import { useJSON } from '../../data/useJSON';
 import { formatNumber, formatPeriod } from '../../lib/format';
 import { provinceName } from '../../lib/places';
 import { useSearchParamState } from '../../lib/state';
-import type { ChartSpec, Place } from '../../types/contract';
+import type { ChartSpec, Flag, Place } from '../../types/contract';
 import type { PermitCount, PermitRange, StudyPermits } from '../../types/study';
 import { Button } from '../ui/Button';
 import { EmptyState } from '../ui/EmptyState';
 import { Select } from '../ui/Select';
 import { SourceNote } from '../ui/SourceNote';
+
+const windowUnavailable: Flag[] = ['not_available'];
 
 export function permitRange(value: PermitRange | null | undefined, decimals = 0, suffix = '') {
   if (!value || (value.low === null && value.high === null)) return 'Unavailable';
@@ -53,7 +55,11 @@ export function PlacePermitDetail({ place, data }: { place: Place; data: StudyPe
     subtitle: geography + ' · ' + formatPeriod(data.months[0]) + ' to ' + formatPeriod(data.latestMonth),
     series: (['low', 'high'] as const).map(endpoint => ({
       id: endpoint, label: endpoint === 'low' ? 'Lower bound' : 'Upper bound',
-      points: data.months.map((month, i) => ({ x: month, y: counts[i]?.[endpoint] ?? null })),
+      points: data.months.map((month, i) => {
+        const count = counts[i];
+        return { x: month, y: count?.[endpoint] ?? null, f: count?.flags ?? windowUnavailable,
+          label: !count && view === 'rolling12' && i < 11 ? 'Requires twelve published months' : undefined };
+      }),
     })),
     annotations: data.annotations, sourceIds: view === 'province' ? [sourceId] : [sourceId, 'ircc-dli'], dataNote,
     notes: view === 'province' ? dataNote : 'The lower line includes only schools assigned wholly to this area. The upper line also includes their possible suppressed counts and the full flow at shared schools.',
@@ -61,10 +67,10 @@ export function PlacePermitDetail({ place, data }: { place: Place; data: StudyPe
 
   if (!flow) return <EmptyState title="No school-location series for this place" />;
   const csv = () => downloadSeries(place.id + '-study-permits-' + view + '.csv', [
-    ['period', 'series', 'geography', 'lower_bound', 'upper_bound', 'suppressed_cells', 'missing_cells', 'source_id', 'official_workbook',
+    ['period', 'series', 'geography', 'lower_bound', 'upper_bound', 'suppressed_cells', 'missing_cells', 'quality_flags', 'source_id', 'official_workbook',
       'campus_directory_date', 'measurement', 'dated_policy_sources'],
     ...data.months.map((month, i) => [month, view, geography, counts[i]?.low, counts[i]?.high, counts[i]?.suppressedCells,
-      counts[i]?.missingCells, sourceId, sourceUrl, view === 'province' ? null : data.directoryDate, dataNote,
+      counts[i]?.missingCells, (counts[i]?.flags ?? windowUnavailable).join(' | '), sourceId, sourceUrl, view === 'province' ? null : data.directoryDate, dataNote,
       data.annotations.filter(a => a.date.startsWith(month)).map(a => a.date + ' ' + a.url).join(' | ')]),
   ]);
   return <div className="study-permits">

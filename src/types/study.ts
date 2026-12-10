@@ -109,6 +109,7 @@ export interface PermitRange {
 export interface PermitCount extends PermitRange {
   suppressedCells: number;
   missingCells: number;
+  flags: Flag[];
 }
 
 export interface PlacePermitCount extends PermitCount {

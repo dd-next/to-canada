@@ -1119,7 +1119,13 @@
     "inclusiveLow": 171565,
     "high": 171855,
     "suppressedCells": 58,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 39280,
@@ -1127,7 +1133,13 @@
     "inclusiveLow": 70885,
     "high": 72550,
     "suppressedCells": 333,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -1224,7 +1236,12 @@
     "inclusiveLow": 38030,
     "high": 38135,
     "suppressedCells": 21,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    },
    "latest": {
     "low": 26260,
@@ -1232,7 +1249,12 @@
     "inclusiveLow": 27365,
     "high": 29520,
     "suppressedCells": 431,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    }
   }
  },
@@ -1332,7 +1354,12 @@
     "inclusiveLow": 73295,
     "high": 73405,
     "suppressedCells": 22,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    },
    "latest": {
     "low": 23975,
@@ -1340,7 +1367,13 @@
     "inclusiveLow": 36815,
     "high": 38845,
     "suppressedCells": 406,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -1437,7 +1470,12 @@
     "inclusiveLow": 12780,
     "high": 12870,
     "suppressedCells": 18,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    },
    "latest": {
     "low": 6500,
@@ -1445,7 +1483,12 @@
     "inclusiveLow": 7475,
     "high": 7960,
     "suppressedCells": 97,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    }
   }
  },
@@ -1545,7 +1588,13 @@
     "inclusiveLow": 11295,
     "high": 11340,
     "suppressedCells": 9,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 2495,
@@ -1553,7 +1602,13 @@
     "inclusiveLow": 8645,
     "high": 9050,
     "suppressedCells": 81,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -1653,7 +1708,13 @@
     "inclusiveLow": 22495,
     "high": 22515,
     "suppressedCells": 4,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 1645,
@@ -1661,7 +1722,13 @@
     "inclusiveLow": 13425,
     "high": 13535,
     "suppressedCells": 22,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -1761,7 +1828,13 @@
     "inclusiveLow": 2495,
     "high": 2515,
     "suppressedCells": 4,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 870,
@@ -1769,7 +1842,13 @@
     "inclusiveLow": 1440,
     "high": 1545,
     "suppressedCells": 21,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -1866,7 +1945,12 @@
     "inclusiveLow": 13265,
     "high": 13275,
     "suppressedCells": 2,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    },
    "latest": {
     "low": 7205,
@@ -1874,7 +1958,12 @@
     "inclusiveLow": 7865,
     "high": 8000,
     "suppressedCells": 27,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    }
   }
  },
@@ -1971,7 +2060,12 @@
     "inclusiveLow": 6710,
     "high": 6745,
     "suppressedCells": 7,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    },
    "latest": {
     "low": 4520,
@@ -1979,7 +2073,12 @@
     "inclusiveLow": 4600,
     "high": 5100,
     "suppressedCells": 100,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    }
   }
  },
@@ -2079,7 +2178,13 @@
     "inclusiveLow": 9430,
     "high": 9440,
     "suppressedCells": 2,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 5,
@@ -2087,7 +2192,13 @@
     "inclusiveLow": 6025,
     "high": 6200,
     "suppressedCells": 35,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -2188,7 +2299,13 @@
     "inclusiveLow": 39775,
     "high": 39790,
     "suppressedCells": 3,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 0,
@@ -2196,7 +2313,13 @@
     "inclusiveLow": 12675,
     "high": 12695,
     "suppressedCells": 4,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -2296,7 +2419,13 @@
     "inclusiveLow": 14280,
     "high": 14305,
     "suppressedCells": 5,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 2545,
@@ -2304,7 +2433,13 @@
     "inclusiveLow": 6465,
     "high": 6560,
     "suppressedCells": 19,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -2404,7 +2539,12 @@
     "inclusiveLow": 5330,
     "high": 5370,
     "suppressedCells": 8,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    },
    "latest": {
     "low": 2820,
@@ -2412,7 +2552,13 @@
     "inclusiveLow": 3690,
     "high": 4030,
     "suppressedCells": 68,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -2512,7 +2658,13 @@
     "inclusiveLow": 7930,
     "high": 7960,
     "suppressedCells": 6,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 3310,
@@ -2520,7 +2672,13 @@
     "inclusiveLow": 4260,
     "high": 4580,
     "suppressedCells": 64,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -2620,7 +2778,13 @@
     "inclusiveLow": 4940,
     "high": 4950,
     "suppressedCells": 2,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 1370,
@@ -2628,7 +2792,13 @@
     "inclusiveLow": 2560,
     "high": 2655,
     "suppressedCells": 19,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -2728,7 +2898,13 @@
     "inclusiveLow": 6290,
     "high": 6295,
     "suppressedCells": 1,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 1865,
@@ -2736,7 +2912,13 @@
     "inclusiveLow": 3040,
     "high": 3055,
     "suppressedCells": 3,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -2836,7 +3018,13 @@
     "inclusiveLow": 3235,
     "high": 3240,
     "suppressedCells": 1,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 0,
@@ -2844,7 +3032,13 @@
     "inclusiveLow": 2355,
     "high": 2435,
     "suppressedCells": 16,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -2941,7 +3135,12 @@
     "inclusiveLow": 18015,
     "high": 18015,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 1440,
@@ -2949,7 +3148,12 @@
     "inclusiveLow": 8075,
     "high": 8075,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -3050,7 +3254,13 @@
     "inclusiveLow": 11330,
     "high": 11340,
     "suppressedCells": 2,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 0,
@@ -3058,7 +3268,13 @@
     "inclusiveLow": 10830,
     "high": 10985,
     "suppressedCells": 31,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -3158,7 +3374,13 @@
     "inclusiveLow": 3815,
     "high": 3830,
     "suppressedCells": 3,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 0,
@@ -3166,7 +3388,13 @@
     "inclusiveLow": 1680,
     "high": 1830,
     "suppressedCells": 30,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -3266,7 +3494,13 @@
     "inclusiveLow": 5720,
     "high": 5725,
     "suppressedCells": 1,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 40,
@@ -3274,7 +3508,13 @@
     "inclusiveLow": 3315,
     "high": 3385,
     "suppressedCells": 14,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -3372,7 +3612,12 @@
     "inclusiveLow": 3655,
     "high": 3655,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 0,
@@ -3380,7 +3625,12 @@
     "inclusiveLow": 2115,
     "high": 2115,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -3480,7 +3730,13 @@
     "inclusiveLow": 3885,
     "high": 3900,
     "suppressedCells": 3,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 50,
@@ -3488,7 +3744,13 @@
     "inclusiveLow": 2170,
     "high": 2310,
     "suppressedCells": 28,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -3585,7 +3847,12 @@
     "inclusiveLow": 2755,
     "high": 2760,
     "suppressedCells": 1,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    },
    "latest": {
     "low": 2085,
@@ -3593,7 +3860,12 @@
     "inclusiveLow": 2155,
     "high": 2265,
     "suppressedCells": 22,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed"
+    ]
    }
   }
  },
@@ -3690,7 +3962,12 @@
     "inclusiveLow": 11830,
     "high": 11830,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 1050,
@@ -3698,7 +3975,12 @@
     "inclusiveLow": 3120,
     "high": 3120,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -3796,7 +4078,12 @@
     "inclusiveLow": 1235,
     "high": 1235,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 0,
@@ -3804,7 +4091,12 @@
     "inclusiveLow": 835,
     "high": 835,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -3904,7 +4196,13 @@
     "inclusiveLow": 1845,
     "high": 1850,
     "suppressedCells": 1,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 685,
@@ -3912,7 +4210,13 @@
     "inclusiveLow": 965,
     "high": 1025,
     "suppressedCells": 12,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -4012,7 +4316,13 @@
     "inclusiveLow": 1100,
     "high": 1105,
     "suppressedCells": 1,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 205,
@@ -4020,7 +4330,13 @@
     "inclusiveLow": 565,
     "high": 585,
     "suppressedCells": 4,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -4124,7 +4440,12 @@
     "inclusiveLow": 115,
     "high": 115,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 0,
@@ -4132,7 +4453,14 @@
     "inclusiveLow": 70,
     "high": 85,
     "suppressedCells": 3,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "use_with_caution",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -4236,7 +4564,12 @@
     "inclusiveLow": 10,
     "high": 10,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": 0,
@@ -4244,7 +4577,14 @@
     "inclusiveLow": 0,
     "high": 25,
     "suppressedCells": 5,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "suppressed",
+     "use_with_caution",
+     "partial_coverage"
+    ]
    }
   }
  },
@@ -4340,19 +4680,31 @@
    "baselineYear": "2023",
    "baseline": {
     "low": null,
-    "high": null,
     "exclusiveHigh": null,
     "inclusiveLow": null,
+    "high": null,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "not_available",
+     "partial_coverage"
+    ]
    },
    "latest": {
     "low": null,
-    "high": null,
     "exclusiveHigh": null,
     "inclusiveLow": null,
+    "high": null,
     "suppressedCells": 0,
-    "missingCells": 0
+    "missingCells": 0,
+    "flags": [
+     "preliminary",
+     "rounded",
+     "not_available",
+     "partial_coverage"
+    ]
    }
   }
  }

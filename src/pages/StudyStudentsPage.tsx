@@ -39,7 +39,7 @@ export default function StudyStudentsPage() {
         {place ? <PlacePermitDetail data={data} place={place} /> : <EmptyState title="Place unavailable">Choose a place in the list.</EmptyState>}
       </section>
       <section className="study-block" id="permit-ranking" aria-labelledby="permit-ranking-title"><h2 className="h2" id="permit-ranking-title">Permits per 1,000 residents</h2>
-        <p className="study-note">Places are ranked by the lower bound for the 12 months ending {formatPeriod(data.latestMonth)}, within comparable geographies. A range wider than 25% of its upper bound, or an open range, is recorded as partial.</p>
+        <p className="study-note">Places are ranked by the lower bound for the 12 months ending {formatPeriod(data.latestMonth)}, within comparable geographies. A range wider than 25% of its upper bound, or an open range, is recorded as partial. {layer?.measurementNote}</p>
         <table className="data-table study-rank-table"><thead><tr><th scope="col">Rank</th><th scope="col">Place</th><th scope="col">Per 1,000 residents</th></tr></thead>
           <tbody>{ranked.map(r => <tr key={r.place.id}><td>{r.datum?.rank}</td><th scope="row"><Link to={'/place/' + r.place.id + '#study'}>{r.place.name}</Link></th>
             <td>{permitRange(data.byPlace[r.place.id]?.per1000, 2)}</td></tr>)}</tbody></table>

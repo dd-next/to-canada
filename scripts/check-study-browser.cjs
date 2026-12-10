@@ -38,6 +38,10 @@ async function main() {
       await page.locator('main h1').first().waitFor({ state: 'attached' });
       await page.waitForLoadState('networkidle');
     }
+    const flows = JSON.parse(fs.readFileSync('public/data/study/permits.json', 'utf8'));
+    const partialPlaces = Object.values(flows.byPlace).filter(p => p.wideRange && p.per1000.low !== null).length;
+    const unavailablePlaces = Object.values(flows.byPlace).filter(p => p.per1000.low === null).length;
+    const populationYears = [...new Set(Object.values(flows.byPlace).map(p => p.population?.period).filter(Boolean))];
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
       for (const [name, route, heading] of routes) {
@@ -48,9 +52,25 @@ async function main() {
           await current.waitFor();
           assert.match(await current.innerText(), name === 'map-schools' ? /PGWP/i : /permit/i);
           if (name === 'map-permits') {
-            const partial = page.locator('.map-marker__dot[data-partial="true"]');
-            assert.ok(await partial.count() > 0, 'Wide ranges missing from map');
-            assert.ok(await partial.evaluateAll(nodes => nodes.some(n => n.style.fill && n.style.strokeDasharray)));
+            const partial = page.locator('.map-marker:not(.is-missing) .map-marker__dot[data-partial="true"]');
+            const hollow = page.locator('.map-marker.is-missing .map-marker__dot');
+            assert.equal(await partial.count(), partialPlaces);
+            assert.equal(await hollow.count(), unavailablePlaces);
+            assert.ok(await partial.evaluateAll(nodes => nodes.every(n => n.style.fill && n.style.strokeDasharray)));
+            const legend = page.getByRole('region', { name: 'Map legend' });
+            const partialKey = legend.locator('[data-marker-key="partial"]');
+            const hollowKey = legend.locator('[data-marker-key="hollow"]');
+            assert.ok(await partialKey.isVisible() && await hollowKey.isVisible());
+            assert.equal(await partialKey.locator('.legend__count').innerText(), '(' + partialPlaces + ')');
+            assert.equal((await hollowKey.locator('.legend__count').innerText()).trim(), '(' + unavailablePlaces + ')');
+            const partialStyle = await partialKey.locator('.legend__partial').evaluate(el => [
+              getComputedStyle(el).backgroundColor, getComputedStyle(el).borderTopStyle]);
+            const hollowColor = await hollowKey.locator('.legend__missing').evaluate(el => getComputedStyle(el).backgroundColor);
+            assert.notEqual(partialStyle[0], hollowColor);
+            assert.equal(partialStyle[1], 'dashed');
+            const measurement = await legend.locator('.legend__measurement').innerText();
+            assert.ok(measurement.includes(flows.directoryDate) && measurement.includes('all years'));
+            for (const year of populationYears) assert.ok(measurement.includes(year));
           }
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `${route} overflow at ${width}`);
@@ -162,10 +182,12 @@ async function main() {
       await slowDirectory.getByRole('heading', { name: '1,096 distinct codes · 1,107 rows' }).waitFor();
     } finally { release(); await slowDirectory.close(); }
 
-    const flows = JSON.parse(fs.readFileSync('public/data/study/permits.json', 'utf8'));
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
       await go('/study/students?place=toronto');
+      const rankingNote = await page.locator('#permit-ranking .study-note').innerText();
+      assert.ok(rankingNote.includes(flows.directoryDate) && rankingNote.includes('all years'));
+      for (const year of populationYears) assert.ok(rankingNote.includes(year));
       await page.getByLabel('Time series').selectOption('monthly');
       await page.getByRole('heading', { name: 'Monthly study permit flows' }).waitFor();
       assert.equal(await page.locator('.ct-event').count(), flows.annotations.length);
@@ -182,6 +204,24 @@ async function main() {
       for (const [id, series] of Object.entries(flows.byPlace)) {
         if (series.wideRange) assert.equal(await page.locator('.study-rank-table a[href$="/' + id + '#study"]').count(), 0);
       }
+      for (const series of ['monthly', 'province']) {
+        await go('/study/students?place=whitehorse&permitSeries=' + series);
+        const chart = page.locator('.study-permits .chart');
+        await chart.getByRole('button', { name: 'View data', exact: true }).click();
+        const january = chart.locator('.chart__table tbody tr').filter({ has: page.getByRole('rowheader', { name: /^Jan(?:uary)? 2016$/ }) });
+        const cells = await january.getByRole('cell').allTextContents();
+        assert.deepEqual(cells.slice(0, 2), ['0', '5']);
+        for (const note of ['Use with caution', 'suppressed source count', 'Preliminary', 'Rounded by the source']) {
+          assert.ok(cells[2].includes(note), series + ' table omits ' + note);
+        }
+        const event = page.waitForEvent('download');
+        await page.getByRole('button', { name: 'Download chart data (CSV)' }).click();
+        const saved = await event;
+        const lines = fs.readFileSync(await saved.path(), 'utf8').split(/\r?\n/);
+        assert.ok(lines[0].includes('quality_flags'));
+        const januaryCsv = lines.find(row => row.startsWith('"2016-01"'));
+        for (const flag of ['rounded', 'preliminary', 'suppressed', 'use_with_caution']) assert.ok(januaryCsv.includes(flag));
+      }
       await page.getByLabel('Time series').selectOption('province');
       await page.getByRole('heading', { name: 'Provincial monthly permit holders' }).waitFor();
       await page.getByLabel('Choose a place').selectOption('iqaluit');
@@ -190,6 +230,22 @@ async function main() {
       assert.equal(await page.locator('main h1').first().innerText(),
         JSON.parse(fs.readFileSync('public/data/insights/international-students.json', 'utf8')).title);
     }
+    const retained = await browser.newPage();
+    try {
+      const id = 'study-seneca-governance';
+      const source = JSON.parse(fs.readFileSync('public/data/sources.json', 'utf8')).find(s => s.id === id);
+      await retained.route('**/data/refresh-status.json', route => route.fulfill({
+        json: { status: 'error', finishedAt: '2026-12-10T12:00:00Z', domains: ['study'],
+          errors: [{ step: 'study', sourceFailures: [{ sourceId: id, reason: 'Official source unavailable (HTTP 503).',
+            url: 'https://example.invalid/unverified' }] }, { step: 'publish', error: 'Publication unavailable' }] },
+      }));
+      await retained.goto(base + '/sources');
+      const status = retained.getByRole('status').filter({ hasText: 'previous validated snapshot is retained' });
+      const official = status.getByRole('link', { name: new RegExp(id) });
+      await official.waitFor();
+      assert.equal(await official.getAttribute('href'), source.url);
+      assert.ok((await status.innerText()).includes('HTTP 503') && (await status.innerText()).includes('Publication unavailable'));
+    } finally { await retained.close(); }
     assert.deepEqual(errors, []);
     console.log('School filters and campus links, field searches and date windows, Census source values, keyboard NOC selection and occupation deep links passed. Clean Chromium console.');
   } finally { await browser.close(); }

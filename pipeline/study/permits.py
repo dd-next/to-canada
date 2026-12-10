@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 
@@ -286,31 +287,61 @@ def policy_annotations():
     return result, sources
 
 
-def institution_sources(reviews):
-    """Recheck quoted names and the exact reviewed PDFs. Unverified aliases stay unmatched."""
-    records = []
+class PermitEvidenceError(ValueError):
+    """A source supporting an actual school match or campus footprint could not be verified."""
+
+
+def verify_institution_source(source, max_age_days=None):
+    retrieved = source["reviewedRetrievedAt"]
+    try:
+        path = fetch(source["url"], max_age_days=max_age_days)
+        metadata = meta_for(path)
+        if not metadata.get("retrievedAt"):
+            return retrieved, "The official source has no retrieval receipt."
+        retrieved = metadata["retrievedAt"]
+        if "reviewedSha256" in source:
+            if hashlib.sha256(path.read_bytes()).hexdigest() != source["reviewedSha256"]:
+                return retrieved, "The official document has changed since its contents were reviewed."
+        else:
+            page = PageText()
+            page.feed(path.read_text(encoding="utf-8-sig"))
+            body = " ".join(" ".join(page.words).split())
+            if not all(quote in body for quote in source["quotes"]):
+                return retrieved, "The official page no longer contains the reviewed evidence."
+    except (FetchError, OSError, UnicodeError) as error:
+        status = re.search(r"HTTP ([0-9]{3})", str(error))
+        reason = f"Official source unavailable (HTTP {status[1]})." if status else "The official source could not be read."
+        return retrieved, reason
+    return retrieved, None
+
+
+def institution_sources(reviews, required=()):
+    records, failures = [], []
+    unknown = set(required) - {s["id"] for s in reviews["sources"]} - {DIRECTORY}
+    if unknown:
+        raise PermitEvidenceError(f"Required institutional source is missing from the registry: {sorted(unknown)}")
     for source in reviews["sources"]:
-        retrieved = source["reviewedRetrievedAt"]
-        try:
-            path = fetch(source["url"])
-            retrieved = meta_for(path)["retrievedAt"]
-            if "reviewedSha256" in source:
-                verified = hashlib.sha256(path.read_bytes()).hexdigest() == source["reviewedSha256"]
-            else:
-                page = PageText()
-                page.feed(path.read_text(encoding="utf-8-sig"))
-                body = " ".join(" ".join(page.words).split())
-                verified = all(quote in body for quote in source["quotes"])
-        except FetchError:
-            verified = False
+        retrieved, error = verify_institution_source(source)
+        used = source["id"] in required
         note = f"Institutional evidence reviewed on {reviews['reviewedOn']}."
-        if not verified:
-            note += " The reviewed evidence could not be verified on this run."
+        if error:
+            note += f" Verification failed. {error}"
+            if used:
+                failures.append({"sourceId": source["id"], "url": source["url"], "reason": error})
         records.append({"id": source["id"], "publisher": source["publisher"], "title": source["title"],
                         "url": source["url"], "retrievedAt": retrieved, "referencePeriod": reviews["reviewedOn"],
                         "licence": "No open-data licence identified in this institutional reference",
-                        "transformations": [source["transformation"]], "notes": [note],
-                        "status": "ok" if verified else "partial"})
+                        "transformations": [source["transformation"]], "notes": [note], "permitJoinRequired": used,
+                        "status": "partial" if error else "ok"})
+    if failures:
+        receipt = os.environ.get("NORTHWARD_SOURCE_FAILURE_REPORT")
+        if receipt:
+            destination = Path(receipt)
+            temporary = destination.with_suffix(".tmp")
+            temporary.write_text(json.dumps(failures), encoding="utf-8")
+            temporary.replace(destination)
+        details = " | ".join(f"{f['sourceId']} ({f['url']}): {f['reason']}" for f in failures)
+        raise PermitEvidenceError("Study permit join evidence failed. " + details)
     return records
 
 
@@ -409,11 +440,10 @@ def match_rows(admin, matcher):
 
 def period_point(exclusive, inclusive, has_schools=True):
     inside, any_campus = exclusive.bounds(), inclusive.bounds()
-    if not has_schools:
-        return {"low": None, "high": None, "exclusiveHigh": None, "inclusiveLow": None,
-                "suppressedCells": 0, "missingCells": 0}
-    return {"low": inside["low"], "exclusiveHigh": inside["high"], "inclusiveLow": any_campus["low"],
-            "high": any_campus["high"], "suppressedCells": inclusive.suppressed, "missingCells": inclusive.missing}
+    point = {"low": inside["low"] if has_schools else None, "exclusiveHigh": inside["high"] if has_schools else None,
+             "inclusiveLow": any_campus["low"] if has_schools else None, "high": any_campus["high"] if has_schools else None,
+             "suppressedCells": inclusive.suppressed, "missingCells": inclusive.missing}
+    return with_quality(point, school_locations=True)
 
 
 def wide_range(point):
@@ -424,6 +454,19 @@ def wide_range(point):
 def substantial_suppression(point):
     upper = point["high"]
     return bool(point["suppressedCells"] and (upper is None or 500 * point["suppressedCells"] > CAUTION_PERCENT * upper))
+
+
+def with_quality(point, *, school_locations=False):
+    flags = ["preliminary", "rounded"]
+    if point["suppressedCells"]:
+        flags.append("suppressed")
+    if substantial_suppression(point):
+        flags.append("use_with_caution")
+    if point["low"] is None or point["high"] is None:
+        flags.append("not_available")
+    if school_locations and wide_range(point):
+        flags.append("partial_coverage")
+    return {**point, "flags": flags}
 
 
 def change_bounds(recent, baseline):
@@ -463,7 +506,7 @@ def place_series(place, periods, matched, footprint, population_observations):
     rate = {key: 1000 * latest[key] / population["value"] if latest[key] is not None and population["value"] else None
             for key in ("low", "high")}
     shared = [{"dliNumber": n, "name": footprint[n].name, "placeIds": sorted(footprint[n].place_ids),
-               "cities": footprint[n].cities, **latest_sum(matched[n], size).bounds()}
+               "cities": footprint[n].cities, **with_quality(latest_sum(matched[n], size).bounds())}
               for n in included if n not in exclusive]
     shared.sort(key=lambda s: (-(s["high"] or 0), s["name"], s["dliNumber"]))
     return {"geo": matching.place_geo(place), "monthly": points[:size], "rolling12": rolling,
@@ -594,7 +637,7 @@ def insights(bundle, retrieved):
             "Counts include renewals and are rounded and preliminary.")
     chart = {"id": "national-monthly-permits", "type": "line", "title": "Canadian post-secondary permit holders by effective month",
              "unit": "count", "series": [{"id": "canada", "label": "Canada", "points": [
-                 {"x": m, "y": c["low"] if c["low"] == c["high"] else None}
+                 {"x": m, "y": c["low"] if c["low"] == c["high"] else None, "f": c["flags"]}
                  for m, c in zip(bundle["months"], national["monthly"], strict=True)]}],
              "sourceIds": [SOURCE], "dataNote": note, "notes": note, "annotations": bundle["annotations"]}
     return [{"id": "international-students", "topic": "study", "title": findings[0]["headline"],
@@ -642,28 +685,31 @@ def build(schools, directory_date, places, population_observations, *, instituti
 
     reviewed = json.loads(REVIEWED.read_text(encoding="utf-8"))
     directory_aliases = matching.read_aliases()
-    institutional = institution_sources(reviewed)
-    verified_sources = {s["id"] for s in institutional if s["status"] == "ok"} | {DIRECTORY}
-    aliases = directory_aliases["institutionNames"] + [
-        a for a in reviewed["institutionNames"] if a["sourceId"] in verified_sources]
-    # If an institutional page is unavailable, preserve the published City/Campus evidence from IRCC itself.
-    footprint_reviews = [r if r["sourceId"] in verified_sources else {**r, "additionalCities": r["irccCities"]}
-                         for r in reviewed["campusFootprints"]]
+    aliases = directory_aliases["institutionNames"] + reviewed["institutionNames"]
+    footprint_reviews = reviewed["campusFootprints"]
     name_rows = [{"province": c["province"], "name": c["institutionName"], "dliNumber": s["dliNumber"]}
                  for s in schools for c in s["campuses"]]
     matcher = matching.SchoolNames(name_rows, aliases)
     matched, coverage, report = match_rows(admin, matcher)
+    # Determine which joins this edition would use before checking supporting sources. Failure must never
+    # silently remove a previously verified school or narrow a matched institution's campus footprint.
+    alias_keys = {(r["province"], matching.normalize(r["workbookName"]), r["dliNumber"])
+                  for r in report["matchedInstitutionRows"] if r["method"] == "alias"}
+    required_evidence = {a["sourceId"] for a in reviewed["institutionNames"]
+                         if (a["province"], matching.normalize(a["workbookName"]), a["dliNumber"]) in alias_keys}
+    required_evidence.update(r["sourceId"] for r in footprint_reviews if r["dliNumber"] in matched)
+    institutional = institution_sources(reviewed, required_evidence)
     if geography is None:
         geography = matching.read_geography(places, directory_aliases)
     footprint = footprints(schools, footprint_reviews, geography)
     by_place = {p["id"]: place_series(p, periods, matched, footprint, population_observations) for p in places}
     size = len(periods.months)
     offset = provinces.columns.months.index(periods.months[0])
-    by_province = {p: {"sourceId": PROV_SOURCE, "monthly": [v.bounds() for v in values[offset:offset+size]]}
+    by_province = {p: {"sourceId": PROV_SOURCE, "monthly": [with_quality(v.bounds()) for v in values[offset:offset+size]]}
                    for p, values in provinces.rows.items()}
     national = {"geo": {"level": "country", "id": "CA", "name": "Canada"}, "sourceId": SOURCE,
-                "monthly": [t.bounds() for t in admin.national[:size]],
-                "annual": {y: t.bounds() for y, t in zip(periods.years, admin.national[size:], strict=True)}}
+                "monthly": [with_quality(t.bounds()) for t in admin.national[:size]],
+                "annual": {y: with_quality(t.bounds()) for y, t in zip(periods.years, admin.national[size:], strict=True)}}
     totals = defaultdict(Tally)
     unlocated = []
     for number, counts in matched.items():

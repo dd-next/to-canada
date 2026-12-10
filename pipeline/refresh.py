@@ -109,9 +109,15 @@ def main() -> int:
                    'NORTHWARD_PROCESSED': str(staged_processed), 'NORTHWARD_APP_DATA': str(staged_app)}
             def run(label, arguments):
                 print(f'[{label}]', flush=True)
-                code = subprocess.run([sys.executable, '-I', *arguments], cwd=ROOT, env=env).returncode
+                # Keep a source-specific receipt even if the retained-snapshot freshness probe later succeeds.
+                failure_report = staging / f'{label}-source-failures.json'
+                child_env = {**env, 'NORTHWARD_SOURCE_FAILURE_REPORT': str(failure_report)}
+                code = subprocess.run([sys.executable, '-I', *arguments], cwd=ROOT, env=child_env).returncode
                 if code:
-                    errors.append({'step': label, 'exitCode': code})
+                    detail = {'step': label, 'exitCode': code}
+                    if failure_report.is_file():
+                        detail['sourceFailures'] = json.loads(failure_report.read_text(encoding='utf-8'))
+                    errors.append(detail)
                 return code
             for domain in args.domains:
                 arguments = [str(ROOT / 'pipeline' / domain / 'run.py')]
