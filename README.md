@@ -36,8 +36,14 @@ organisation whose data it uses.
   overall vacancy rate with a quarterly trend, and the average **offered** hourly
   wage next to the Job Bank median wage of **employed** workers. The explorer gets
   "Job vacancy rate" and "Average offered wage" layers (economic-region values),
-  and a city's Work section shows both as tiles. A later stage adds licensing by
-  province.
+  and a city's Work section shows both as tiles. A "Licensing and regulation"
+  section shows, for the chosen place's province, whether the occupation is regulated,
+  who regulates it, the protected titles and the route for people trained outside
+  Canada, with all 13 provinces and territories listed below. It covers engineers,
+  early childhood educators, cannabis store workers and (Ontario) behaviour
+  analysts; anything we could not confirm from an official page we could read is
+  shown as "Not confirmed", never as unregulated. Job rows for those roles carry a
+  small badge such as "Certification required in BC".
 * **Neighbourhoods** (`/place/:id/neighbourhoods`) — Toronto, Vancouver, Halifax,
   Victoria, Winnipeg, Québec City, Edmonton and Calgary maps,
   search and individual profiles with census households, housing, parkland,
@@ -133,6 +139,14 @@ latest quarter Q2 2026 (released 2026-09-15), 16 quarters of region history. Bui
 `pipeline/work/vacancies.py`; quality letters A-E kept, F / suppressed / not available are missing, never 0.
 Only an average offered wage is published (no median), and there is no occupation-level vacancy rate. The same
 region values also feed the `jvws_vacancy_rate` and `jvws_offered_wage` map layers and per-place series.
+
+Regulated professions (`public/data/regulation.json`, ~0.1 MB): hand-read official pages (Engineers Canada's list of
+regulators and each regulator or ministry page; provincial child care, cannabis and Ontario health-profession pages),
+196 records keyed by NOC x province or territory (x variant), each with status, requirement, regulator link,
+protected titles, international route, notes, source URL and the date the page was read. Curated in
+`pipeline/regulation/records.json`, built offline by `pipeline/regulation/run.py` (`--verify` re-fetches each source URL;
+pages that refuse automated access are recorded, never worked around). Records read more than 180 days ago are reported by
+`pipeline/freshness.py` as review due; they are never reported as current. See `data/processed/regulation/README.md`.
 
 Employment outlooks (`public/data/outlooks.json`, ~144 KB, ~14 KB gzip): ESDC / Job Bank
 "3-Year Employment Outlooks" (open.canada.ca dataset `b0e112e9-cf53-4e79-8838-23cd98debe5b`),

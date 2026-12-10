@@ -39,6 +39,7 @@ STATIC_NOTES = {
     "statcan-noc-": "NOC 2021 Version 1.0 classification: fixed until a new NOC version is published.",
     "eccc-climate-normals": "Climate normals 1991-2020: fixed 30-year period; the next set is not yet published.",
 }
+REGULATION_REVIEW_DAYS = 180
 TABLE_RE = re.compile(r"^\d{2}-\d{2}-\d{4}-\d{2}$")
 
 
@@ -185,8 +186,21 @@ def check_cmhc(s: dict) -> dict:
                   f"Newest workbook edition linked by the official CMHC catalog: {newest}; stored edition: {edition}.")
 
 
+def check_regulation(s: dict) -> dict:
+    """Regulated-professions pages are read by hand: never 'current'. Older than 180 days means review is due."""
+    read = day(s.get("retrievedAt"))
+    age = (datetime.now(timezone.utc).date() - datetime.strptime(read, "%Y-%m-%d").date()).days if read else None
+    due = age is None or age > REGULATION_REVIEW_DAYS
+    note = ("Review due: " if due else "Hand-read regulator page; ") + (
+        f"last read {read} ({age} days ago); re-read the page and the records that cite it every {REGULATION_REVIEW_DAYS} days or sooner."
+        if read else "no read date recorded.")
+    return result(s, "manual_update_required", None, None, note)
+
+
 def check(s: dict) -> dict:
     sid = s["id"]
+    if sid.startswith("reg-"):
+        return check_regulation(s)
     for pre, note in STATIC_NOTES.items():
         if sid.startswith(pre):
             return result(s, "static", s.get("referencePeriod"), None, note)

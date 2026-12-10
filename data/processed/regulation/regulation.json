@@ -87,6 +87,7 @@
    "title": "Civil engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -109,6 +110,7 @@
    "title": "Mechanical engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -131,6 +133,7 @@
    "title": "Electrical and electronics engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -153,6 +156,7 @@
    "title": "Computer engineers (except software engineers and designers)",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -175,6 +179,7 @@
    "title": "Chemical engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -197,6 +202,7 @@
    "title": "Industrial and manufacturing engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -219,6 +225,7 @@
    "title": "Metallurgical and materials engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -241,6 +248,7 @@
    "title": "Mining engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -263,6 +271,7 @@
    "title": "Geological engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -285,6 +294,7 @@
    "title": "Petroleum engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -307,6 +317,7 @@
    "title": "Aerospace engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -329,6 +340,7 @@
    "title": "Other professional engineers",
    "group": "Engineers",
    "groupId": "engineers",
+   "note": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -351,6 +363,7 @@
    "title": "Software engineers and designers",
    "group": "Engineers",
    "groupId": "software-engineers",
+   "note": "Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -373,6 +386,7 @@
    "title": "Early childhood educators and assistants",
    "group": "Early childhood educators",
    "groupId": "ece",
+   "note": null,
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -396,6 +410,8 @@
    "group": "Cannabis retail",
    "groupId": "cannabis-retail",
    "variant": "cannabis-retail-store-worker",
+   "variantLabel": "Workers in licensed cannabis retail stores",
+   "note": "Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -419,6 +435,8 @@
    "group": "Behaviour analysts",
    "groupId": "behaviour-analysts",
    "variant": "behaviour-analyst",
+   "variantLabel": "Behaviour analysts (title and registration rules)",
+   "note": "NOC 2021 examples for 41301 (Therapists in counselling and related specialized therapies) do not list behaviour analysts; the mapping to 41301 is Northward's assumption and is flagged for review. Other provinces were not researched in this pass.",
    "jurisdictionsCovered": [
     "ON"
    ],
@@ -457,7 +475,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -481,7 +499,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -505,7 +522,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -529,7 +546,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -553,7 +569,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -577,7 +593,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -601,7 +616,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -625,7 +639,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -649,7 +662,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -673,7 +685,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -697,7 +708,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -721,7 +732,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -745,7 +756,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -769,7 +780,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -793,7 +804,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -817,7 +827,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -841,7 +851,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -865,7 +874,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -889,7 +898,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -913,7 +921,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -937,7 +944,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -961,7 +967,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -985,7 +990,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -1009,7 +1013,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1033,7 +1037,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1057,7 +1061,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1081,7 +1085,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -1105,7 +1109,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -1129,7 +1132,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -1153,7 +1156,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -1177,7 +1179,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -1201,7 +1203,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -1225,7 +1226,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -1249,7 +1249,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -1273,7 +1272,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -1297,7 +1295,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -1321,7 +1318,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1345,7 +1342,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1369,7 +1366,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1393,7 +1390,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -1417,7 +1414,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -1441,7 +1437,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -1465,7 +1461,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -1489,7 +1484,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -1513,7 +1508,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -1537,7 +1531,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -1561,7 +1554,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -1585,7 +1577,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -1609,7 +1600,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -1633,7 +1623,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1657,7 +1647,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1681,7 +1671,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1705,7 +1695,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -1729,7 +1719,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -1753,7 +1742,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -1777,7 +1766,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -1801,7 +1789,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -1825,7 +1813,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -1849,7 +1836,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -1873,7 +1859,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -1897,7 +1882,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -1921,7 +1905,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -1945,7 +1928,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1969,7 +1952,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -1993,7 +1976,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2017,7 +2000,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -2041,7 +2024,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -2065,7 +2047,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -2089,7 +2071,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -2113,7 +2094,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -2137,7 +2118,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -2161,7 +2141,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -2185,7 +2164,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -2209,7 +2187,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -2233,7 +2210,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -2257,7 +2233,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2281,7 +2257,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2305,7 +2281,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2329,7 +2305,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -2353,7 +2329,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -2377,7 +2352,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -2401,7 +2376,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -2425,7 +2399,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -2449,7 +2423,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -2473,7 +2446,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -2497,7 +2469,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -2521,7 +2492,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -2545,7 +2515,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -2569,7 +2538,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2593,7 +2562,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2617,7 +2586,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2641,7 +2610,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -2665,7 +2634,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -2689,7 +2657,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -2713,7 +2681,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -2737,7 +2704,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -2761,7 +2728,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -2785,7 +2751,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -2809,7 +2774,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -2833,7 +2797,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -2857,7 +2820,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -2881,7 +2843,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2905,7 +2867,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2929,7 +2891,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -2953,7 +2915,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -2977,7 +2939,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -3001,7 +2962,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -3025,7 +2986,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -3049,7 +3009,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -3073,7 +3033,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -3097,7 +3056,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -3121,7 +3079,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -3145,7 +3102,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -3169,7 +3125,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -3193,7 +3148,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -3217,7 +3172,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -3241,7 +3196,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -3265,7 +3220,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -3289,7 +3244,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -3313,7 +3267,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -3337,7 +3291,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -3361,7 +3314,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -3385,7 +3338,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -3409,7 +3361,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -3433,7 +3384,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -3457,7 +3407,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -3481,7 +3430,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -3505,7 +3453,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -3529,7 +3477,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -3553,7 +3501,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -3577,7 +3525,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -3601,7 +3549,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -3625,7 +3572,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -3649,7 +3596,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -3673,7 +3619,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -3697,7 +3643,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -3721,7 +3666,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -3745,7 +3689,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -3769,7 +3712,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -3793,7 +3735,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -3817,7 +3758,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -3841,7 +3782,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -3865,7 +3806,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -3889,7 +3830,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-egbc",
    "sourceUrl": "https://www.egbc.ca",
    "lastChecked": "2026-12-10",
@@ -3913,7 +3854,6 @@
     "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
     "url": "https://www.apega.ca/apply/membership"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
    "lastChecked": "2026-12-10",
@@ -3937,7 +3877,7 @@
     "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
     "url": "https://www.apegs.ca/apply/how-to-apply"
    },
-   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
    "lastChecked": "2026-12-10",
@@ -3961,7 +3901,6 @@
     "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
     "url": "https://www.enggeomb.ca/IEP.html"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
    "lastChecked": "2026-12-10",
@@ -3985,7 +3924,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403). Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator page refused automated access (HTTP 403).",
    "sourceId": "reg-eng-peo",
    "sourceUrl": "http://www.peo.on.ca/",
    "lastChecked": "2026-12-10",
@@ -4009,7 +3948,6 @@
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "lastChecked": "2026-12-10",
@@ -4033,7 +3971,6 @@
     "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
    "lastChecked": "2026-12-10",
@@ -4057,7 +3994,6 @@
     "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
     "url": "https://engineersnovascotia.ca/registration/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
    "lastChecked": "2026-12-10",
@@ -4081,7 +4017,6 @@
     "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
     "url": "https://www.engineerspei.com/node/403"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
    "lastChecked": "2026-12-10",
@@ -4105,7 +4040,6 @@
     "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
     "url": "https://pegnl.ca/applicants/"
    },
-   "notes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
    "lastChecked": "2026-12-10",
@@ -4129,7 +4063,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -4153,7 +4087,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -4177,7 +4111,7 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut. Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
    "lastChecked": "2026-12-10",
@@ -4197,7 +4131,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4217,7 +4151,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada reports that in 2023 Alberta amended its Engineering and Geoscience Professions Act so technology companies and workers can use the title 'software engineer' (or similar) without an APEGA professional engineering licence. Licensing still applies to the practice of engineering. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada reports that in 2023 Alberta amended its Engineering and Geoscience Professions Act so technology companies and workers can use the title 'software engineer' (or similar) without an APEGA professional engineering licence. Licensing still applies to the practice of engineering.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4237,7 +4171,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4257,7 +4191,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4277,7 +4211,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4297,7 +4231,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4317,7 +4251,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4337,7 +4271,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4357,7 +4291,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4377,7 +4311,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4397,7 +4331,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4417,7 +4351,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4437,7 +4371,7 @@
     "Professional Engineer",
     "P.Eng."
    ],
-   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code. Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
    "lastChecked": "2026-12-10",
@@ -4678,7 +4612,7 @@
     "name": "Alcohol and Gaming Commission of Ontario (AGCO)",
     "url": "https://www.agco.ca/en/cannabis"
    },
-   "notes": "All cannabis retail employees, managers and store authorization holders must complete an AGCO Board-approved cannabis retail employee training program before their first day of work; this includes deliveries and security services. CannSell describes itself as AGCO-approved. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "All cannabis retail employees, managers and store authorization holders must complete an AGCO Board-approved cannabis retail employee training program before their first day of work; this includes deliveries and security services. CannSell describes itself as AGCO-approved.",
    "sourceId": "reg-can-on",
    "sourceUrl": "https://agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
    "lastChecked": "2026-12-10",
@@ -4694,7 +4628,7 @@
     "name": "Alberta Gaming, Liquor and Cannabis (AGLC)",
     "url": "https://aglc.ca/cannabis"
    },
-   "notes": "Employees of licensed cannabis stores (owners, managers, supervisors, retailers, cashiers and some security staff) require AGLC SellSafe certification, an online program. Alberta's ProServe (liquor) is a separate program. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "Employees of licensed cannabis stores (owners, managers, supervisors, retailers, cashiers and some security staff) require AGLC SellSafe certification, an online program. Alberta's ProServe (liquor) is a separate program.",
    "sourceId": "reg-can-ab",
    "sourceUrl": "https://aglc.ca/cannabis/working-cannabis-industry/requirements-retail-staff",
    "lastChecked": "2026-12-10",
@@ -4710,7 +4644,7 @@
     "name": "Saskatchewan Liquor and Gaming Authority (SLGA)",
     "url": "https://www.slga.com/"
    },
-   "notes": "SLGA's policy manual says staff in a cannabis retail store must complete the CannaSell SK Responsible Cannabis Sales training before selling or providing services related to cannabis. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "SLGA's policy manual says staff in a cannabis retail store must complete the CannaSell SK Responsible Cannabis Sales training before selling or providing services related to cannabis.",
    "sourceId": "reg-can-sk",
    "sourceUrl": "https://www.slga.com/-/media/slga/files/permits-and-licences/cannabis/cannabis-regulatory-policy-manual-june-23.pdf",
    "lastChecked": "2026-12-10",
@@ -4726,7 +4660,7 @@
     "name": "Liquor, Gaming and Cannabis Authority of Manitoba (LGCA)",
     "url": "https://lgcamb.ca/"
    },
-   "notes": "LGCA states Smart Choices is its certification program required for hospitality and cannabis industry employees. The cannabis retail section was not read in detail. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "LGCA states Smart Choices is its certification program required for hospitality and cannabis industry employees. The cannabis retail section was not read in detail.",
    "sourceId": "reg-can-mb",
    "sourceUrl": "https://lgcamb.ca/social-responsibility/smart-choices-certification/",
    "lastChecked": "2026-12-10",
@@ -4742,7 +4676,7 @@
     "name": "BC Liquor and Cannabis Regulation Branch",
     "url": "https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing"
    },
-   "notes": "A 2021 provincial news release announced removal of security verification requirements for cannabis retail workers (licensees and their associates remain screened). No other worker-level training or licence requirement was confirmed, so status is unknown rather than 'not regulated'. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "A 2021 provincial news release announced removal of security verification requirements for cannabis retail workers (licensees and their associates remain screened). No other worker-level training or licence requirement was confirmed, so status is unknown rather than 'not regulated'.",
    "sourceId": "reg-can-bc",
    "sourceUrl": "https://news.gov.bc.ca/releases/2021PSSG0051-001120",
    "lastChecked": "2026-12-10",
@@ -4758,7 +4692,7 @@
     "name": "Societe quebecoise du cannabis (SQDC) / Gouvernement du Quebec",
     "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief"
    },
-   "notes": "Only the SQDC is authorized to sell cannabis at retail in Quebec; staff are its employees. The page does not describe any separate worker licence or training requirement, and absence from the page is not treated as proof, so status stays unknown. Persons under 21 may not enter a retail outlet, with an exception for certain SQDC employees aged 18 to 20. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "Only the SQDC is authorized to sell cannabis at retail in Quebec; staff are its employees. The page does not describe any separate worker licence or training requirement, and absence from the page is not treated as proof, so status stays unknown. Persons under 21 may not enter a retail outlet, with an exception for certain SQDC employees aged 18 to 20.",
    "sourceId": "reg-can-qc",
    "sourceUrl": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
    "lastChecked": "2026-12-10",
@@ -4774,7 +4708,7 @@
     "name": "Nova Scotia Liquor Corporation (NSLC)",
     "url": "https://novascotia.ca/cannabis/laws/"
    },
-   "notes": "The NSLC is the only authorized retailer of recreational cannabis in Nova Scotia (provincial page); staff are NSLC employees. No separate worker licence or training requirement was found on the pages read. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "The NSLC is the only authorized retailer of recreational cannabis in Nova Scotia (provincial page); staff are NSLC employees. No separate worker licence or training requirement was found on the pages read.",
    "sourceId": "reg-can-ns",
    "sourceUrl": "https://novascotia.ca/cannabis/laws/",
    "lastChecked": "2026-12-10",
@@ -4790,7 +4724,7 @@
     "name": "Newfoundland and Labrador Liquor Corporation (NLC)",
     "url": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/"
    },
-   "notes": "Cannabis is sold by NLC-licensed private retailers. The licence conditions in the Cannabis Retail Licensing Regulations bind retailers and their employees (pricing, no gifts, no inducements) but no worker training or personal licence provision was found in the sections read, which is not proof that none exists. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "Cannabis is sold by NLC-licensed private retailers. The licence conditions in the Cannabis Retail Licensing Regulations bind retailers and their employees (pricing, no gifts, no inducements) but no worker training or personal licence provision was found in the sections read, which is not proof that none exists.",
    "sourceId": "reg-can-nl",
    "sourceUrl": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/",
    "lastChecked": "2026-12-10",
@@ -4806,7 +4740,7 @@
     "name": "Cannabis NB (Crown) and authorized private retailers",
     "url": "https://www.cannabis-nb.com/"
    },
-   "notes": "Cannabis NB's site lists its own stores and authorized private retailers. No official page stating a worker licence or training rule was found. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "Cannabis NB's site lists its own stores and authorized private retailers. No official page stating a worker licence or training rule was found.",
    "sourceId": "reg-can-nb",
    "sourceUrl": "https://www.cannabis-nb.com/",
    "lastChecked": "2026-12-10",
@@ -4822,7 +4756,7 @@
     "name": "NWT Liquor and Cannabis Commission (NTLCC)",
     "url": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program"
    },
-   "notes": "The NTLCC offers the free CannSell online training for cannabis retail owners, managers and employees. The page says completion will eventually become a requirement for all retail vendors and staff under the Cannabis Retail Vendor Handbook; it does not say it is mandatory now, and the site is marked as no longer updated. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "The NTLCC offers the free CannSell online training for cannabis retail owners, managers and employees. The page says completion will eventually become a requirement for all retail vendors and staff under the Cannabis Retail Vendor Handbook; it does not say it is mandatory now, and the site is marked as no longer updated.",
    "sourceId": "reg-can-nt",
    "sourceUrl": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program",
    "lastChecked": "2026-12-10",
@@ -4838,7 +4772,7 @@
     "name": "PEI Cannabis Management Corporation",
     "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis"
    },
-   "notes": "PEI page refused automated access (HTTP 403): official page refused automated access; check the regulator.  Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "PEI page refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
    "sourceId": "reg-can-pei",
    "sourceUrl": "https://www.princeedwardisland.ca/en/information/selling-cannabis",
    "lastChecked": "2026-12-10",
@@ -4854,7 +4788,7 @@
     "name": "Yukon Liquor Corporation / Cannabis Licensing Board",
     "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies"
    },
-   "notes": "Yukon pages refused automated access (HTTP 403): official page refused automated access; check the regulator. Retail is by licensed private retailers. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "Yukon pages refused automated access (HTTP 403): official page refused automated access; check the regulator. Retail is by licensed private retailers.",
    "sourceId": "reg-can-yt",
    "sourceUrl": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
    "lastChecked": "2026-12-10",
@@ -4870,7 +4804,7 @@
     "name": "Government of Nunavut, Department of Finance (Nunavut Liquor and Cannabis Commission)",
     "url": "https://gov.nu.ca/en/finance/cannabis"
    },
-   "notes": "Nunavut page refused automated access (HTTP 403): official page refused automated access; check the regulator.  Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "notes": "Nunavut page refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
    "sourceId": "reg-can-nu",
    "sourceUrl": "https://gov.nu.ca/en/finance/cannabis",
    "lastChecked": "2026-12-10",
@@ -4893,7 +4827,7 @@
     "summary": "The College's applicant menu lists an Entry Level Route (supervised practice) and an examination for behaviour analysts; transitional routes were time-limited, so applicants should confirm current routes with the College.",
     "url": "https://cpbao.ca/"
    },
-   "notes": "Since the Psychology and Applied Behaviour Analysis Act, 2021 was proclaimed on 1 July 2024, 'Behaviour Analyst' is a restricted title in Ontario, limited to people registered with the College as Behaviour Analysts (College guidance, read). Behaviour analysts are not authorized to perform controlled acts, and the Act does not restrict competent registered professionals from practising ABA techniques, so the practice itself is not restricted; the title is. Ontario.ca lists applied behaviour analysis among regulated health professions. NOC 2021 examples for 41301 (Therapists in counselling and related specialized therapies) do not list behaviour analysts; the mapping to 41301 is Northward's assumption and is flagged for review. Other provinces were not researched in this pass.",
+   "notes": "Since the Psychology and Applied Behaviour Analysis Act, 2021 was proclaimed on 1 July 2024, 'Behaviour Analyst' is a restricted title in Ontario, limited to people registered with the College as Behaviour Analysts (College guidance, read). Behaviour analysts are not authorized to perform controlled acts, and the Act does not restrict competent registered professionals from practising ABA techniques, so the practice itself is not restricted; the title is. Ontario.ca lists applied behaviour analysis among regulated health professions.",
    "sourceId": "reg-ba-on-college-faq",
    "sourceUrl": "https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services",
    "lastChecked": "2026-12-10",

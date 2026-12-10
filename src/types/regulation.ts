@@ -1,0 +1,49 @@
+import type { ProvinceCode } from './contract';
+
+export type RegulationStatus = 'regulated' | 'not_regulated' | 'varies' | 'unknown';
+export type RegulationRequirement =
+  | 'licence' | 'registration' | 'certification' | 'classification' | 'qualification'
+  | 'compulsory_trade' | 'mandatory_training' | 'title_protection' | 'none';
+
+/** One (occupation, province or territory[, variant]) record: public/data/regulation.json. */
+export interface RegulationRecord {
+  noc: string;
+  jurisdiction: ProvinceCode;
+  /** Set for records that apply to one kind of work within a NOC (for example cannabis store workers within 64100). */
+  variant?: string;
+  status: RegulationStatus;
+  requirement: RegulationRequirement | null;
+  regulator?: { name: string; url: string };
+  protectedTitles?: string[];
+  internationalRoute?: { summary: string; url: string };
+  notes?: string;
+  sourceId: string;
+  sourceUrl: string;
+  /** ISO date the official page was read. */
+  lastChecked: string;
+  groupId: string;
+}
+
+export interface RegulationOccupation {
+  noc: string;
+  title: string | null;
+  group: string;
+  groupId: string;
+  variant?: string;
+  variantLabel?: string | null;
+  /** Note that applies to every record of this group (mapping caveats, scope). */
+  note?: string | null;
+  jurisdictionsCovered: ProvinceCode[];
+  jurisdictionsNotResearched: ProvinceCode[];
+}
+
+export interface RegulationTable {
+  schemaVersion: 1;
+  generatedAt: string;
+  asOf: string;
+  jurisdictions: ProvinceCode[];
+  requirementTypes: { id: RegulationRequirement; label: string; meaning: string }[];
+  statusTypes: { id: RegulationStatus; meaning: string }[];
+  occupations: RegulationOccupation[];
+  records: RegulationRecord[];
+}

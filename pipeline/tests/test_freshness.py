@@ -15,6 +15,16 @@ STATCAN = {'id': 'statcan-11-10-0066-01', 'tableId': '11-10-0066-01', 'releaseDa
 IRCC = {'id': 'ircc-pr-cma', 'tableId': 'dataset f7e5498e-0ad8-4417-85c9-9b8aff9b9eda', 'releaseDate': '2026-10-20', 'referencePeriod': '2015-01 to 2026-08'}
 
 class FreshnessIntegrity(unittest.TestCase):
+    def test_regulation_pages_are_never_current_and_old_reads_are_review_due(self):
+        from datetime import date, timedelta
+        old = {'id': 'reg-ece-bc', 'retrievedAt': (date.today() - timedelta(days=200)).isoformat()}
+        fresh = {'id': 'reg-ece-bc', 'retrievedAt': (date.today() - timedelta(days=10)).isoformat()}
+        for source in (old, fresh, {'id': 'reg-ece-bc'}):
+            self.assertEqual(freshness.check(source)['status'], 'manual_update_required')
+        self.assertIn('Review due', freshness.check(old)['note'])
+        self.assertIn('Review due', freshness.check({'id': 'reg-ece-bc'})['note'])
+        self.assertNotIn('Review due', freshness.check(fresh)['note'])
+
     def test_statcan_empty_success_is_unknown(self):
         with patch.object(freshness, 'fetch_json', return_value=[{'status': 'SUCCESS', 'object': {}}]):
             self.assertEqual(freshness.check_statcan(STATCAN)['status'], 'unknown')

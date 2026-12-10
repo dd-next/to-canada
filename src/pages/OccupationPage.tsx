@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import type { Occupation, WageTable } from '../types/contract';
 import type { OutlookTable } from '../types/outlooks';
 import type { VacancyTable } from '../types/vacancies';
+import type { RegulationTable } from '../types/regulation';
 import type { JobSearchConfig } from '../adapters/jobs';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
@@ -10,6 +11,7 @@ import { PRODUCT } from '../config';
 import { useSearchParamState } from '../lib/state';
 import { OccupationFinder } from '../components/jobs/OccupationFinder';
 import { OpeningsSection, SearchSection } from '../components/occupation/OpeningsSection';
+import { LicensingSection } from '../components/occupation/LicensingSection';
 import { OutlookSection } from '../components/occupation/OutlookSection';
 import { VacanciesSection } from '../components/occupation/VacanciesSection';
 import { WagesSection } from '../components/occupation/WagesSection';
@@ -26,8 +28,7 @@ import '../styles/occupation.css';
  * Sections are listed in SECTIONS so that later stages add one entry each:
  *   Stage 2 added 'vacancies' (Statistics Canada Job Vacancy and Wage Survey) after 'wages'. Offered wages stay
  *     separate from the Job Bank wages: the section shows both side by side and never merges them.
- *   STAGE 3 (regulated professions / licensing by province):
- *     insert a 'licensing' section after 'search', or before 'openings' if it should lead.
+ *   Stage 3 added 'licensing' (regulated professions by province or territory, from regulation.json) before 'openings'.
  */
 interface SectionSpec {
   id: string;
@@ -57,6 +58,7 @@ export default function OccupationPage() {
   const outlooks = useJSON<OutlookTable>(known ? 'outlooks.json' : null);
   const wages = useJSON<WageTable>(known ? 'wages.json' : null);
   const vacancies = useJSON<VacancyTable>(known && place ? 'vacancies.json' : null);
+  const regulation = useJSON<RegulationTable>(known ? 'regulation.json' : null);
   const jobs = useJSON<JobSearchConfig>(known ? 'job_search.json' : null);
   usePageTitle(occupation ? `${occupation.title} — occupation profile — ${PRODUCT.name}` : `Occupation profile — ${PRODUCT.name}`);
 
@@ -103,6 +105,12 @@ export default function OccupationPage() {
       render: () => <VacanciesSection occupation={occupation} place={place} vacancies={vacancies} wages={wages} />,
     },
     {
+      id: 'licensing',
+      title: 'Licensing and regulation',
+      dek: 'Whether this work is regulated in each province or territory, who regulates it and the route for people trained abroad.',
+      render: () => <LicensingSection occupation={occupation} place={place} regulation={regulation} />,
+    },
+    {
       id: 'openings',
       title: 'Openings',
       dek: 'Current postings in our jobs directory.',
@@ -114,7 +122,6 @@ export default function OccupationPage() {
       dek: 'Official searches for this occupation group.',
       render: () => <SearchSection occupation={occupation} place={place} jobs={jobs} />,
     },
-    // STAGE 3: { id: 'licensing', ... } goes here (see the note above).
   ];
 
   return (

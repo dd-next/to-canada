@@ -132,6 +132,24 @@ check(all(outlooks["geos"][k]["level"] in ("economic_region", "province") for k 
 check(bool(all_keys), "Outlook cells exist for places' regions")
 
 
+# Regulated professions: shape, allowed values, honest provenance.
+reg = json.loads((D / "regulation.json").read_text())
+reg_sources = {r["id"]: r for r in json.loads((D / "sources.json").read_text())}
+reg_occ = {o["noc"] for o in json.loads((D / "occupations.json").read_text())}
+reg_status = {d["id"] for d in reg.get("statusTypes", [])}
+reg_req = {d["id"] for d in reg.get("requirementTypes", [])}
+reg_records = reg.get("records", [])
+check(reg.get("schemaVersion") == 1 and bool(reg.get("generatedAt")) and bool(reg_records), f"regulation.json has records and a generation time ({len(reg_records)} records)")
+check(reg_status == {"regulated", "not_regulated", "varies", "unknown"} and all(d.get("meaning") for d in reg["statusTypes"] + reg["requirementTypes"]), "regulation status and requirement types are documented")
+check(all(r["status"] in reg_status and (r.get("requirement") is None or r["requirement"] in reg_req) for r in reg_records), "regulation statuses and requirements are among the documented values")
+check(all(r["noc"] in reg_occ for r in reg_records), "every regulation record is for a NOC in occupations.json")
+check(all(r["jurisdiction"] in reg["jurisdictions"] and len(reg["jurisdictions"]) == 13 for r in reg_records), "regulation jurisdictions are the 13 provinces and territories")
+check(all(str(r.get("sourceUrl", "")).startswith("http") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r.get("lastChecked", "")) and r.get("sourceId") in reg_sources for r in reg_records), "every regulation record has a source URL, a registered source and a lastChecked date")
+check(all((r.get("regulator") or {}).get("name") and (r["regulator"].get("url") or "").startswith("http") for r in reg_records if r["status"] == "regulated"), "every regulated record names a regulator with a link")
+check(len({(r["noc"], r["jurisdiction"], r.get("variant", "")) for r in reg_records}) == len(reg_records), "regulation records are unique per NOC, jurisdiction and variant")
+check(all(r.get("notes") for r in reg_records if r["status"] in ("unknown", "not_regulated")), "unknown and not_regulated records explain themselves")
+
+
 # Job Vacancy and Wage Survey: shape, quality handling, honest levels, region coverage, layer values.
 jv = json.loads((D / "vacancies.json").read_text())
 jv_sources = {r["id"]: r for r in json.loads((D / "sources.json").read_text())}

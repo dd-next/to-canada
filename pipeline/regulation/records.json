@@ -988,7 +988,8 @@
      "sourceId": "can-nu",
      "notes": "Nunavut page refused automated access (HTTP 403): official page refused automated access; check the regulator. "
     }
-   }
+   },
+   "variantLabel": "Workers in licensed cannabis retail stores"
   },
   {
    "id": "behaviour-analysts",
@@ -1016,7 +1017,8 @@
      },
      "notes": "Since the Psychology and Applied Behaviour Analysis Act, 2021 was proclaimed on 1 July 2024, 'Behaviour Analyst' is a restricted title in Ontario, limited to people registered with the College as Behaviour Analysts (College guidance, read). Behaviour analysts are not authorized to perform controlled acts, and the Act does not restrict competent registered professionals from practising ABA techniques, so the practice itself is not restricted; the title is. Ontario.ca lists applied behaviour analysis among regulated health professions."
     }
-   }
+   },
+   "variantLabel": "Behaviour analysts (title and registration rules)"
   }
  ],
  "jurisdictions": [

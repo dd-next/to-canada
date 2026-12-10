@@ -24,7 +24,7 @@ from common.contract import FLAGS, PROCESSED, ROOT, UNITS, load_places  # noqa: 
 from common.standalone import REPORTS, is_standalone, preserve, validate as validate_standalone  # noqa: E402
 
 OUT = Path(os.environ.get("NORTHWARD_APP_DATA", ROOT / "public" / "data"))
-DOMAINS = ["geo", "housing", "work", "immigration", "cost", "neighbourhoods"]
+DOMAINS = ["geo", "housing", "work", "immigration", "cost", "neighbourhoods", "regulation"]
 PRODUCT = "Northward"
 
 
@@ -247,6 +247,29 @@ def build() -> int:
     wages = read("work", "wages")
     if wages is not None:
         dump("wages.json", wages, files, records=len(wages.get("byNoc", {})))
+    regulation = read("regulation", "regulation")
+    if regulation is not None:
+        noc_ids = {o["noc"] for o in (occ or [])}
+        statuses = {d["id"] for d in regulation.get("statusTypes", [])}
+        requirements = {d["id"] for d in regulation.get("requirementTypes", [])}
+        seen = set()
+        for r in regulation.get("records", []):
+            key = (r["noc"], r["jurisdiction"], r.get("variant", ""))
+            if key in seen:
+                errors.append(f"regulation duplicate record {key}")
+            seen.add(key)
+            if r["noc"] not in noc_ids:
+                errors.append(f"regulation record for unknown NOC {r['noc']}")
+            if r["jurisdiction"] not in regulation.get("jurisdictions", []):
+                errors.append(f"regulation record {key} has invalid jurisdiction")
+            if r["status"] not in statuses or (r.get("requirement") is not None and r["requirement"] not in requirements):
+                errors.append(f"regulation record {key} has an undeclared status or requirement")
+            if r.get("sourceId") not in sources:
+                errors.append(f"regulation record {key} cites unknown source {r.get('sourceId')}")
+            if r["status"] == "regulated" and not (r.get("regulator") or {}).get("name"):
+                errors.append(f"regulated record {key} has no regulator")
+        regulation = {**regulation, "generatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat()}
+        dump("regulation.json", regulation, files, records=len(regulation.get("records", [])))
     outlooks = read("work", "outlooks")
     if outlooks is not None:
         if outlooks.get("sourceId") not in sources:

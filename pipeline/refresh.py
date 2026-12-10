@@ -1,6 +1,6 @@
 """Stage, validate and publish a complete statistical generation; retain the last valid one on failure.
 
-Usage: NORTHWARD_REFRESH=1 python3 -I pipeline/refresh.py [--domains geo housing work immigration]
+Usage: NORTHWARD_REFRESH=1 python3 -I pipeline/refresh.py [--domains geo housing work immigration regulation]
 The normal weekly geo step refreshes population only; --full-geo includes fixed census/boundaries/climate.
 IRCC Updates has a separate lightweight runner and is preserved by this publication path.
 """
@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common.standalone import is_standalone, preserve, validate as validate_standalone
 
 ROOT = Path(__file__).resolve().parents[1]
-ORDER = ['geo', 'housing', 'work', 'immigration']
+ORDER = ['geo', 'housing', 'work', 'immigration', 'regulation']
 VOLATILE = {'builtAt', 'computedAt', 'retrievedAt', 'lastCheckedAt', 'lastSuccessfulCheckAt', 'checkedAt', 'runId'}
 
 

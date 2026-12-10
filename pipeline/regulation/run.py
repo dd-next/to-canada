@@ -19,10 +19,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
+from common.contract import PROCESSED  # noqa: E402
 
 SRC_FILE = HERE / "records.json"
-OUT = ROOT / "data" / "processed" / "regulation"
-OCC = ROOT / "data" / "processed" / "work" / "occupations.json"
+OUT = PROCESSED / "regulation"
+OCC = PROCESSED / "work" / "occupations.json"
 
 STATUSES = ("regulated", "not_regulated", "varies", "unknown")
 REQUIREMENTS = ("licence", "registration", "certification", "classification", "qualification",
@@ -63,7 +64,7 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                     rec["protectedTitles"] = titles_p
                 if f.get("internationalRoute"):
                     rec["internationalRoute"] = f["internationalRoute"]
-                notes = " ".join(x for x in (f.get("notes"), rs.get("commonNotes")) if x)
+                notes = f.get("notes")
                 if notes:
                     rec["notes"] = notes
                 rec.update(sourceId=f["sourceId"], sourceUrl=s["url"], lastChecked=as_of, groupId=rs["id"])
@@ -74,8 +75,8 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
         covered = sorted(rs["byJurisdiction"], key=juris.index)
         for noc in rs["nocs"]:
             occ.append({"noc": noc, "title": titles.get(noc), "group": rs["group"], "groupId": rs["id"],
-                        **({"variant": rs["variant"]} if rs.get("variant") else {}),
-                        "jurisdictionsCovered": covered,
+                        **({"variant": rs["variant"], "variantLabel": rs.get("variantLabel")} if rs.get("variant") else {}),
+                        "note": rs.get("commonNotes"), "jurisdictionsCovered": covered,
                         "jurisdictionsNotResearched": [j for j in juris if j not in covered]})
 
     used = sorted({r["sourceId"] for r in records})

@@ -120,6 +120,7 @@ update the same record and set `contentChangedAt` to the time of observation.
 | `pipeline/work/`, `data/processed/work/` | B — employment & earnings |
 | `pipeline/immigration/`, `data/processed/immigration/` | C — immigration |
 | `pipeline/geo/`, `data/processed/geo/` (incl. climate & census) | D — geography & everyday life |
+| `pipeline/regulation/`, `data/processed/regulation/` | F — regulated professions |
 | `src/components/`, `src/pages/`, `src/charts/`, `src/styles/`, `src/lib/`, `public/fonts` | E — design & interface |
 
 Need a dependency or a change to a lead-owned file? Write it in your final
@@ -201,13 +202,47 @@ flag `regional_value`, period = latest quarter, source `statcan-14-10-0441-01`. 
 `build_app_data` validates sources, geos and aligned history; `check_app_data` checks quality-letter/null agreement, parent codes,
 mixed levels and layer coverage. The freshness family is `jvws` (both tables are checked against StatCan release metadata).
 
+## Regulated professions (`regulation.json`)
+
+`data/processed/regulation/{regulation,sources}.json` are built offline by `pipeline/regulation/run.py` from the curated,
+citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publishes `public/data/regulation.json` (plus
+`generatedAt`) and merges the SourceRecords (ids `reg-*`). Types: `src/types/regulation.ts`.
+
+```
+{ schemaVersion: 1, generatedAt, asOf, jurisdictions: ProvinceCode[13],
+  requirementTypes: [{id, label, meaning}], statusTypes: [{id, meaning}],
+  occupations: [{noc, title, group, groupId, variant?, variantLabel?, note?, jurisdictionsCovered[], jurisdictionsNotResearched[]}],
+  records: [{noc, jurisdiction, variant?, status, requirement|null, regulator?{name,url}, protectedTitles?[],
+             internationalRoute?{summary,url}, notes?, sourceId, sourceUrl, lastChecked, groupId}] }
+```
+
+* `occupations[].note` holds caveats that apply to every record of a group (scope, mapping assumptions); record `notes` are specific to one province or territory.
+* Key: (`noc`, `jurisdiction`, `variant`). A `variant` marks rules for one kind of work inside a NOC: `cannabis-retail-store-worker`
+  (64100, licensed cannabis stores only) and `behaviour-analyst` (41301; the NOC 2021 examples do not list behaviour analysts,
+  so that mapping is Northward's assumption). Engineers are the 12 professional-engineering unit groups 21300-21399; software
+  engineers (21231) are `varies`/`title_protection`.
+* `status`: `regulated` (an official page says a licence, registration, certificate, classification or mandatory training applies),
+  `varies` (depends on role/employer or covers part of the workforce), `not_regulated` (an official source says no requirement; none
+  recorded yet) and `unknown` (not confirmed from an official page we could read; `notes` says why, the regulator link is kept when known).
+  `unknown` is never shown as unregulated. `requirement` values and labels are in `requirementTypes`
+  (licence, registration, certification, classification, qualification, compulsory_trade, mandatory_training, title_protection, none).
+* Facts come only from pages the pipeline could read; search-engine snippets are never a source. Pages that refused automated access
+  (HTTP 403) are recorded in `sources.json` with status `partial`, and never worked around.
+* Freshness: sources are hand-read, so `freshness.py` reports them as `manual_update_required`, with a "Review due" note when the
+  read is more than 180 days old. The occupation page repeats "Review due" next to the read date.
+* Checks: `pipeline/tests/test_regulation.py` (offline) and the regulation block of `check_app_data.py` (shape, documented values,
+  NOCs exist, 13 jurisdictions, sourceUrl + lastChecked, regulated -> regulator, unique keys, unknown explains itself).
+* UI: the occupation page section `licensing` (province of the chosen place highlighted, all 13 listed; occupations with no records say
+  so and link to Government of Canada foreign credential recognition guidance). Jobs-page badges come from per-posting mapping in
+  `src/lib/regulation.ts` (`regulationTarget`: ECE field -> 42202; SNDL keyholder/store supervisor/store manager -> cannabis variant;
+  titles naming a behaviour analyst or BCBA -> behaviour-analyst variant) and only appear for `regulated` or `varies` records in the posting's province.
+
 ## Application routes (jobs)
 
-* `/jobs` — directory; `?field=`, `?collection=`, `?area=<placeId>`, `?q=`. Shows "Outlook and pay for this occupation" when
+* `/jobs` — directory; `?field=`, `?collection=`, `?area=<placeId>`, `?q=`. Shows "Outlook, pay and requirements for this occupation" when
   the field/collection maps to one NOC (curated in `src/lib/occupationLinks.ts`: `ece` and its two sources -> 42202; others
   are deliberately unmapped and the reasons are documented there).
-* `/jobs/occupation/:noc?place=<placeId>` — occupation profile (sections: outlook, wages, vacancies and advertised pay, openings, Search Job Bank;
-  stage 3 adds licensing). Unknown codes show a search.
+* `/jobs/occupation/:noc?place=<placeId>` — occupation profile (sections: outlook, wages, vacancies and advertised pay, licensing and regulation, openings, Search Job Bank). Unknown codes show a search.
 
 ## Explorer URL parameters
 

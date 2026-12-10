@@ -36,3 +36,9 @@ Groups: engineers (12 NOCs + software engineers 21231), early childhood educator
 (64100, variant `cannabis-retail-store-worker`), behaviour analysts (41301 assumed, variant `behaviour-analyst`; Ontario only).
 Pages that refused automated access (HTTP 403) are recorded in `sources.json` and never worked around. Facts that could
 only be seen in search-engine snippets are not recorded as regulated. Reference only; always confirm with the regulator.
+
+## Published and refreshed
+`build_app_data.py` publishes `public/data/regulation.json` (adds `generatedAt`) and merges `sources.json` (ids `reg-*`).
+`pipeline/refresh.py` runs the regulation builder (offline) with the other domains. `pipeline/freshness.py` reports records read more than
+180 days ago as "Review due" (status `manual_update_required`, never `current`). Re-read pages with `python3 -I pipeline/regulation/run.py --verify`
+(checks every source URL answers), then update `records.json` and its `asOf` date by hand.

@@ -8,7 +8,11 @@
  *   field "ece" (Early childhood educators & assistants; BrightPath, Early Childhood Educators of BC)
  *     -> NOC 42202 Early childhood educators and assistants.
  *
- * Deliberately NOT mapped (several plausible NOC unit groups, so a single link would mislead):
+ * Licensing badges (src/lib/regulation.ts regulationTarget) use a narrower, per-posting mapping: ECE field postings -> 42202;
+ * SNDL store roles (keyholder, store supervisor/manager) -> 64100 cannabis-retail-store-worker; titles naming a behaviour
+ * analyst or BCBA -> 41301 behaviour-analyst. These do not create collection-level occupation links.
+ *
+ * Deliberately NOT mapped as collection links (several plausible NOC unit groups, so a single link would mislead):
  *   "behaviour"  Behaviour intervention & autism support: spans social and community service workers
  *                (42201), counsellors, therapists and support workers.
  *   "cannabis"   Cannabis: retail, cultivation, production and head-office roles.
@@ -50,7 +54,7 @@ export function fieldForNoc(noc: string): string | null {
 }
 
 /** Link text for the occupation profile (one place so later stages can widen it). */
-export const PROFILE_LINK_TEXT = 'Outlook and pay for this occupation';
+export const PROFILE_LINK_TEXT = 'Outlook, pay and requirements for this occupation';
 
 export const occupationProfilePath = (noc: string, placeId?: string | null) =>
   `/jobs/occupation/${noc}${placeId ? `?place=${encodeURIComponent(placeId)}` : ''}`;

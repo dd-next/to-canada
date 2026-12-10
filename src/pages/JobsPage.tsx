@@ -15,6 +15,9 @@ import { OccupationFinder } from '../components/jobs/OccupationFinder';
 import { occupationForJobFilters, occupationProfilePath, PROFILE_LINK_TEXT } from '../lib/occupationLinks';
 import type { Occupation } from '../types/contract';
 import type { DirectoryPosting, JobsSnapshot } from '../types/jobs';
+import type { RegulationTable } from '../types/regulation';
+import { badgeText, postingProvinces, recordsFor, regulationTarget } from '../lib/regulation';
+import type { ProvinceCode } from '../types/contract';
 import '../styles/jobs.css';
 
 const PAGE_SIZE = 20;
@@ -31,6 +34,8 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
   const international = params.get('international') === '1';
   const filtering = Boolean(query || area || collection || mode || field || international);
   const curated = occupationForJobFilters({ field, collection });
+  const regulation = useJSON<RegulationTable>('regulation.json');
+  const areaProvince = area ? places.find((p) => p.id === area)?.province ?? null : null;
 
   const sorted = useMemo(() => [...snapshot.postings].sort((a, b) =>
     (b.postedDate ?? '').localeCompare(a.postedDate ?? '') || a.title.localeCompare(b.title) || a.id.localeCompare(b.id)
@@ -88,6 +93,7 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
     {curated && <p className="jobs__occupation">
       <Link className="link" to={occupationProfilePath(curated.noc, area || null)}>{PROFILE_LINK_TEXT} →</Link>
       <span> {curated.title} (NOC {curated.noc})</span>
+      {areaProvince && <RegulationBadges table={regulation.data} target={{ noc: curated.noc }} provinces={[areaProvince]} placeId={area} />}
     </p>}
     <div className="jobs__summary">
       <h2 ref={heading} tabIndex={-1} aria-live="polite">{formatNumber(results.length)} {results.length === 1 ? 'opening' : 'openings'}</h2>
@@ -100,7 +106,7 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
     </EmptyState>}
     <ul className="jobs__list">
       {results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((job) =>
-        <JobRow key={job.id} job={job} snapshot={snapshot} params={params} />)}
+        <JobRow key={job.id} job={job} snapshot={snapshot} params={params} regulation={regulation.data} />)}
     </ul>
     {pages > 1 && <nav className="jobs__pagination" aria-label="Job result pages">
       <Button disabled={page <= 1} onClick={() => go(page - 1)}>Previous</Button>
@@ -132,8 +138,25 @@ function OriginalPosting({ job, snapshot }: { job: DirectoryPosting; snapshot: J
   </div>;
 }
 
-function JobRow({ job, snapshot, params }: { job: DirectoryPosting; snapshot: JobsSnapshot; params: URLSearchParams }) {
+function RegulationBadges({ table, target, provinces, placeId }: { table?: RegulationTable; target: { noc: string; variant?: string } | null; provinces: ProvinceCode[]; placeId?: string | null }) {
+  if (!table || !target) return null;
+  const records = recordsFor(table, target.noc, target.variant);
+  const badges = provinces.flatMap((province) => {
+    const record = records.find((r) => r.jurisdiction === province);
+    const text = record && badgeText(table, record);
+    return record && text ? [{ province, text }] : [];
+  });
+  if (badges.length === 0) return null;
+  return <span className="jobs__reg">{badges.map(({ province, text }) =>
+    <Link key={province} className="jobs__reg-badge" to={`${occupationProfilePath(target.noc, provinces.length === 1 ? placeId : null)}#licensing`}
+      title={`Official requirement for ${province}; open the occupation page for the regulator and the route for people trained abroad`}>{text}</Link>)}</span>;
+}
+
+function JobRow({ job, snapshot, params, regulation }: { job: DirectoryPosting; snapshot: JobsSnapshot; params: URLSearchParams; regulation?: RegulationTable }) {
+  const { placeById } = useCore();
   const [reading, setReading] = useState(false);
+  const target = regulationTarget(job);
+  const provinces = target ? postingProvinces(job, placeById) : [];
   const detail = new URLSearchParams(params);
   detail.set('job', job.id);
   return <li className="jobs__row">
@@ -141,6 +164,7 @@ function JobRow({ job, snapshot, params }: { job: DirectoryPosting; snapshot: Jo
       <p className="jobs__employer">{job.employer}</p>
       <h3><Link id={`job-${job.id}`} to={{ pathname: '/jobs', search: serializeParams(detail) }}>{job.title}</Link></h3>
       <p className="jobs__location">{job.location}{job.workplace && <span> · {job.workplace}</span>}</p>
+      <RegulationBadges table={regulation} target={target} provinces={provinces} placeId={provinces.length === 1 ? job.placeIds.find((id) => placeById.get(id)?.province === provinces[0]) : null} />
       <Disclosure className="jobs__read" variant="plain" summary={reading ? 'Hide description' : 'Read description'}
         open={reading} onOpenChange={setReading}>
         {reading && <JobDescription job={job} />}
