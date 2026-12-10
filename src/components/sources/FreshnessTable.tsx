@@ -20,7 +20,7 @@ export function FreshnessTable({ entries }: { entries: FreshnessEntry[] }) {
             </a>
           </span>
           <span className="fresh__period num" role="cell" data-label="Latest period">
-            {/^\d{4}-\d{2}-\d{2}$/.test(f.latestPeriod) ? formatPopulationPeriod(f.latestPeriod) : formatPeriod(f.latestPeriod, f.periodType)}
+            {f.id === 'population-estimates' ? formatPopulationPeriod(f.latestPeriod) : formatPeriod(f.latestPeriod, f.periodType)}
           </span>
           <span role="cell" data-label="Released">
             {f.releaseDate ? formatDate(f.releaseDate) : 'Not published / unknown'}

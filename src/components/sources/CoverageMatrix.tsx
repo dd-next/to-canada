@@ -10,7 +10,7 @@ type Status = 'filled' | 'partial' | 'regional' | 'missing';
 
 const STATUS_TEXT: Record<Status, string> = {
   filled: 'Full: nearly all indicators for the place’s own area',
-  partial: 'Partial: some indicators missing',
+  partial: 'Partial: some indicators are missing or have limited coverage',
   regional: 'Regional: only province- or region-wide values',
   missing: 'Missing: no published values',
 };
@@ -26,15 +26,19 @@ function compute(core: CoreData) {
       const ids = expected.get(c)!;
       let have = 0;
       let local = 0;
+      let limited = 0;
       for (const id of ids) {
         const o = core.obsIndex.get(p.id)?.get(id);
         if (o && o.value !== null) {
           have++;
+          if (o.flags?.includes('partial_coverage')) limited++;
           if (!(o.flags ?? []).some((f) => REGIONAL.includes(f))) local++;
         }
       }
-      const status: Status = have === 0 ? 'missing' : local === 0 ? 'regional' : have >= ids.length * 0.85 && local >= have * 0.6 ? 'filled' : 'partial';
-      return { status, have, local, total: ids.length };
+      const full = limited === 0 && have >= ids.length * 0.85 && local >= have * 0.6;
+      const status: Status = have === 0 ? 'missing' : local === 0 ? 'regional' : full ? 'filled' : 'partial';
+      const count = ids.length ? `${have} of ${ids.length} indicators` : 'No indicators published yet';
+      return { status, detail: limited ? `${count}, ${limited} with limited coverage` : count };
     });
     return { place: p, cells };
   });
@@ -94,10 +98,10 @@ export function CoverageMatrix({ core }: { core: CoreData }) {
                   {place.name} <span className="cov__prov">{provinceAbbr(place.province)}</span>
                 </th>
                 {cells.map((cell, i) => (
-                  <td key={DOMAINS[i]} className="cov__c" title={cell.total ? `${cell.have} of ${cell.total} indicators` : 'No indicators published yet'}>
+                  <td key={DOMAINS[i]} className="cov__c" title={cell.detail}>
                     <Mark status={cell.status} />
                     <span className="sr-only">
-                      {STATUS_TEXT[cell.status]} ({cell.have} of {cell.total})
+                      {STATUS_TEXT[cell.status]} ({cell.detail})
                     </span>
                   </td>
                 ))}

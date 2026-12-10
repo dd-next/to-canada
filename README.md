@@ -66,14 +66,26 @@ organisation whose data it uses.
   management. Use `/jobs?international=1` for postings that explicitly welcome
   overseas applicants or offer work-permit support. Each result quotes its own
   hiring conditions. The occupation and overseas filters can be combined.
+* **Study** (`/study`) — find an IRCC-designated school and campus in `/study/schools`,
+  or look up a six-digit field of study in `/study/fields`. Immigration → Study
+  (`/immigration/study`) opens the same catalogue with the PGWP filter selected.
+  Check the specific program with the school and IRCC. Occupation profiles show
+  what people with that occupation studied in the 2021 Census.
+  `/study/students` shows permit trends at school locations and separate provincial
+  intended-destination counts. The map layers show listed schools and permit lower
+  bounds per 1,000 residents. Compare provincial tuition and graduate earnings in
+  `/study/costs`, or open the Study section of a city profile for local coverage.
 * **Budget** (`/budget`) — arrival budget: take-home income, savings, household
   size, housing choice, sourced asking rent as an editable start, MBM-based
   estimates, user lines, one-time arrival costs, runway with and without income.
-  Inputs stay in the browser (localStorage) unless you explicitly share a complete
-  scenario link or use Compare's "Edit on Budget" action to pass that scenario.
-* **Insights** (`/insights`) — eight data explorations (housing, arrival budget,
+  `/budget?place=halifax&student=1` adds provincial tuition, application fees and
+  a family-size living-expense comparison. Your amounts stay in this browser,
+  including when you choose “Edit on Budget” from Compare. Budget’s “Share these
+  numbers” and Compare’s complete-scenario checkbox create links that disclose
+  your inputs to anyone who opens them.
+* **Insights** (`/insights`) — nine data explorations (housing, arrival budget,
   wages, labour markets, immigrant income, settlement, language and daily life,
-  climate) with computed findings that jump to the map.
+  climate and international students) with computed findings that jump to the map.
 * **Immigration → Programs** (`/immigration/programs`) — a searchable reference directory of 68
   federal, provincial, Quebec and community program records from official pages
   (status shown only where the page states it), plus newcomer support links.
@@ -136,6 +148,23 @@ configuration automatically.
 
 ## Data
 
+Study uses nine on-demand files in `public/data/study/`. The November 23, 2026
+IRCC directory has 1,099 distinct DLI numbers, 615 with at least one campus
+listed as offering PGWP-eligible programs. Its March 9 field table has 1,096
+distinct codes. The 2021 Census gives national education backgrounds by
+occupation. IRCC’s school permit series spans January 2016–September 2026.
+City estimates use the current directory for all years and have bounds when a
+school serves multiple places. Only five of the 31 latest place rates are
+comparable. [Study coverage, original-source examples and limitations](docs/STUDY.md)
+
+Statistics Canada tuition covers academic years 2016/17–2026/27 in current
+Canadian dollars. Graduate earnings are in 2024 constant dollars for the
+separate 2022 and 2019 cohorts, grouped by location of the public institution
+of graduation. Budget uses the provincial or territorial international tuition
+mean, where published, or a school quote you enter. IRCC links to Quebec’s
+own financial requirements.
+[Study data contract](docs/DATA_CONTRACT.md#study) · [Study refresh runbook](pipeline/study/README.md)
+
 Job Vacancy and Wage Survey (`public/data/vacancies.json`, ~0.8 MB, ~96 KB gzip): Statistics Canada
 Table 14-10-0441-01 (economic regions, all occupations: job vacancies, payroll employees, job vacancy rate,
 average offered hourly wage) and Table 14-10-0444-01 (job vacancies and offered wage by NOC 2021 unit group and
@@ -173,6 +202,10 @@ npm run updates:refresh # lightweight immigration publication refresh, independe
 npm run updates:check   # validate the saved immigration feed
 npm run jobs:refresh     # discover listings and verify them against employer boards
 npm run jobs:check       # validate the committed jobs snapshot offline
+npm run study:refresh    # rebuild Study and its publisher checks using the saved Census slice
+npm run study:refresh:census # also rebuild the national occupation slice from the 2021 archive
+npm run study:check      # validate the published Study files and their shared-data links offline
+npm run study:check -- --sources # compare Study with the original files in data/raw/
 npm run services:refresh # daily/manual Awesome Canada catalogue check
 npm run services:check   # validate catalogue, audit history and full MIT notice
 npm run lmia:refresh     # weekly/manual official LMIA metadata and changed-file check
@@ -193,8 +226,8 @@ The Sources page shows both snapshot dates and publisher/check failures.
 edition is available. Manual-only sources are explicitly labelled.
 
 **Weekly statistics.** `.github/workflows/refresh-data.yml` runs Mondays at
-10:23 UTC and on manual dispatch. It stages housing, work, immigration and
-population outputs with `NORTHWARD_REFRESH=1`, validates the complete result,
+10:23 UTC and on manual dispatch. It stages population, housing, work,
+immigration, regulation and Study outputs with `NORTHWARD_REFRESH=1`, validates the complete result,
 then promotes it as one app generation. Census/boundaries/climate are fixed
 references; use `--full-geo` for their expensive refresh. For a scoped update:
 `NORTHWARD_REFRESH=1 npm run data:refresh -- --domains geo`.
@@ -247,6 +280,7 @@ python3 -I pipeline/test_pipeline.py
 python3 -I pipeline/tests/test_wage_editions.py
 python3 -I pipeline/tests/test_freshness.py
 python3 -I pipeline/immigration/test_periods.py
+python3 -I -m unittest discover -s pipeline/study -p 'test_*.py'
 npm run updates:check
 python3 -I -m unittest discover -s pipeline/updates -p 'test_*.py'
 npm run services:check

@@ -249,6 +249,7 @@ async function main() {
         JSON.parse(fs.readFileSync('public/data/insights/international-students.json', 'utf8')).title);
     }
     await require('./check-study-costs-browser.cjs')(browser, base, JSON.parse(fs.readFileSync('public/data/study/student-budget.json', 'utf8')));
+    await require('./check-study-sources-browser.cjs')(page, go);
     const retained = await browser.newPage();
     try {
       const id = 'study-seneca-governance';

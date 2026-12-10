@@ -42,7 +42,7 @@ try:
     validate_study(D, places, metrics, obs, manifest)
     if VERIFY_SOURCES:
         verify_study_sources(D)
-    oks.append("Study directory, campus counts, geographic coverage and policy evidence reconcile")
+    oks.append("Study schools, occupation fields, permit ranges, tuition, graduate earnings and policy evidence reconcile")
 except (KeyError, OSError, TypeError, ValueError) as error:
     fails.append(f"Study snapshot: {error}")
 try:

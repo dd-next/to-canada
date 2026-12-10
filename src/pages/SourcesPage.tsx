@@ -53,7 +53,7 @@ export default function SourcesPage() {
         <h2 id="registry-h" className="h2">
           Source registry
         </h2>
-        <p className="srcpage__lede">Each record shows the publisher, table, reference period, release and retrieval dates and licence, and what we did to the data.</p>
+        <p className="srcpage__lede">Each record identifies the edition we read, its coverage, licence and transformations. The publisher checks above show when that edition was last compared with the official source.</p>
         <SourceRegistry sources={core.sources} />
       </section>
 
@@ -77,6 +77,13 @@ export default function SourcesPage() {
           <h3>Missing data</h3>
           <p>
             If a source does not publish a value, or suppresses it for confidentiality or reliability, it stays missing and the reason is shown. We do not fill gaps with zeros, averages or estimates from other places. Rankings and “best/worst” marks use only values for the same period and the same kind of geography.
+          </p>
+          <h3>Study permits by school location</h3>
+          <p>
+            IRCC counts permits that took effect, including renewals. A suppressed monthly cell represents zero to five holders.
+            The lower city bound counts schools whose listed campuses all fall inside the area. The upper bound also includes the full
+            volume of schools with campuses both inside and outside it. The same directory edition supplies the campus locations for
+            earlier years. Students may live elsewhere.
           </p>
           <h3>Wages are not take-home pay</h3>
           <p>
