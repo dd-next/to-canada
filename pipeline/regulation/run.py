@@ -59,7 +59,7 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                     rec["variant"] = rs["variant"]
                 if f.get("regulator"):
                     rec["regulator"] = f["regulator"]
-                titles_p = f.get("protectedTitles") or rs.get("protectedTitles")
+                titles_p = f["protectedTitles"] if "protectedTitles" in f else rs.get("protectedTitles")
                 if titles_p and f["status"] != "unknown":
                     rec["protectedTitles"] = titles_p
                 if f.get("internationalRoute"):
@@ -67,7 +67,8 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                 notes = f.get("notes")
                 if notes:
                     rec["notes"] = notes
-                rec.update(sourceId=f["sourceId"], sourceUrl=s["url"], lastChecked=as_of, groupId=rs["id"])
+                rec.update(sourceId=f["sourceId"], sourceUrl=s["url"], sourceRead=access.get(s["id"], s["automatedAccess"]) != "refused",
+                           lastChecked=as_of, groupId=rs["id"])
                 records.append(rec)
 
     occ = []
@@ -79,17 +80,17 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                         "note": rs.get("commonNotes"), "jurisdictionsCovered": covered,
                         "jurisdictionsNotResearched": [j for j in juris if j not in covered]})
 
-    used = sorted({r["sourceId"] for r in records})
+    used = sorted({r["sourceId"] for r in records} | {s["id"] for s in src["sources"] if s["automatedAccess"] == "refused"})
     sources = []
     for sid in used:
         s = by_id[sid]
         acc = access.get(sid, s["automatedAccess"])
         notes = [s["note"]] if s.get("note") else []
-        if acc == "refused":
-            notes.append("Page refused automated access; not worked around.")
+        if acc == "refused" and not notes:
+            notes.append("Automated request refused; not worked around.")
         sources.append({
             "id": f"reg-{sid}", "title": s["title"], "publisher": s["publisher"], "url": s["url"],
-            "retrievedAt": as_of, "referencePeriod": f"Page read on {as_of}", "licence": LICENCE,
+            "retrievedAt": as_of, "referencePeriod": f"Page read on {as_of}" if acc != "refused" else f"Page requested on {as_of}; refused automated access", "licence": LICENCE,
             "attribution": f"Source: {s['publisher']}, {s['url']}",
             "transformations": ["Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."],
             "notes": notes, "status": "ok" if acc in ("ok", "unchecked") else "partial",

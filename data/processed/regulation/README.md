@@ -25,7 +25,7 @@ marks sources whose pages refused automated access as `partial`. Nothing is scra
 | classification | Classification | A government classification level (for example child care staff levels) is required or counted toward staffing rules. |
 | qualification | Qualification rule | The employer must meet staffing rules on qualified staff; individual workers may not need a personal certificate. |
 | compulsory_trade | Compulsory trade | Working in the trade requires trade certification or apprenticeship status. |
-| mandatory_training | Mandatory training | A specific approved training course must be completed before you work. |
+| mandatory_training | Mandatory training | A specific approved training course must be completed to do this work. The deadline (for example before the first shift, or within a set time after starting) differs by province and is stated in each record. |
 | title_protection | Protected title | Only registered members may use the title; the work itself may not be restricted. |
 | none | None | No requirement, stated by an official source. |
 

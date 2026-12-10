@@ -41,7 +41,10 @@ function RecordDetail({ table, record, headingLevel }: { table: RegulationTable;
         {record.regulator && (
           <>
             <dt className="label">{record.status === 'unknown' ? 'Regulator to ask' : 'Regulator'}</dt>
-            <dd><ExternalLink href={record.regulator.url}>{record.regulator.name}</ExternalLink></dd>
+            <dd>
+              <ExternalLink href={record.regulator.url}>{record.regulator.name}</ExternalLink>
+              {record.regulator.notReadable && <span className="lic-detail__aside"> · official site (could not be read automatically)</span>}
+            </dd>
           </>
         )}
         {record.protectedTitles && record.protectedTitles.length > 0 && (
@@ -67,10 +70,10 @@ function RecordDetail({ table, record, headingLevel }: { table: RegulationTable;
         )}
       </dl>
       <p className="lic-detail__checked mono">
-        Page read {formatDate(record.lastChecked)}
-        {due && <span className="lic-detail__due"> · Review due: read more than 180 days ago</span>}
+        {record.sourceRead ? `Page read ${formatDate(record.lastChecked)}` : `Checked ${formatDate(record.lastChecked)}: the official page refused automated access, so it was not read`}
+        {due && <span className="lic-detail__due"> · Review due: checked more than 180 days ago</span>}
         {' · '}
-        <a className="link" href={record.sourceUrl} target="_blank" rel="noreferrer noopener">Official page</a>
+        <a className="link" href={record.sourceUrl} target="_blank" rel="noreferrer noopener">{record.sourceRead ? 'Official page' : 'Official page (not readable automatically)'}</a>
       </p>
     </div>
   );
@@ -80,7 +83,8 @@ function Group({ table, entry, place }: { table: RegulationTable; entry: Regulat
   const records = table.records.filter((r) => r.noc === entry.noc && (r.variant ?? '') === (entry.variant ?? ''));
   const byJur = new Map(records.map((r) => [r.jurisdiction, r]));
   const chosen = place ? byJur.get(place.province) : undefined;
-  const sourceIds = [...new Set(records.map((r) => r.sourceId))];
+  const sourceIds = [...new Set(records.filter((r) => r.sourceRead).map((r) => r.sourceId))];
+  const unread = [...new Set(records.filter((r) => !r.sourceRead).map((r) => r.jurisdiction))].map((c) => PROVINCES[c].name);
   return (
     <div className="lic-group">
       {entry.variant && <h3 className="lic-group__title">{entry.variantLabel ?? entry.group}</h3>}
@@ -114,7 +118,10 @@ function Group({ table, entry, place }: { table: RegulationTable; entry: Regulat
           })}
         </ul>
       </div>
-      <SourceNote className="lic-group__source" lead="Sources" sourceId={sourceIds} />
+      <div className="lic-group__source">
+        <SourceNote lead="Sources" sourceId={sourceIds} />
+        {unread.length > 0 && <p className="lic-group__unread">Official pages that refused automated access and were not read: {unread.join(', ')}.</p>}
+      </div>
     </div>
   );
 }
@@ -133,7 +140,7 @@ export function LicensingSection({ occupation, place, regulation }: LicensingSec
       {entries.length === 0 ? (
         <div className="ppanel ppanel--quiet">
           <p className="ppanel__text">
-            We have not yet checked licensing or registration rules for {occupation.title.toLowerCase()}. That does not mean the occupation is unregulated: many are,
+            We have not yet checked licensing or registration rules for this occupation (“{occupation.title}”). That does not mean it is unregulated: many occupations are,
             and the rules differ by province and territory.
           </p>
         </div>

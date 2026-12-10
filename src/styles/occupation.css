@@ -98,6 +98,13 @@
 .lic-cell__name { font-weight: 600; min-width: 11ch; }
 .lic-cell__req { color: var(--ink-2); font-size: var(--fs-xs); }
 .lic-cell .lic-detail, .lic-cell > details > p { padding: var(--s-3); border-top: var(--rule-hair); }
+.lic-detail__aside { color: var(--ink-3); }
+.lic-group__unread { margin: var(--s-1) 0 0; font-size: var(--fs-xs); color: var(--ink-3); }
+.lic-cell summary { list-style: none; position: relative; padding-right: var(--s-6); }
+.lic-cell summary::-webkit-details-marker { display: none; }
+.lic-cell summary::after { content: ''; position: absolute; right: var(--s-3); top: 50%; width: 0.5rem; height: 0.5rem; margin-top: -0.35rem; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); transition: transform 0.15s; }
+.lic-cell details[open] > summary::after { margin-top: -0.1rem; transform: rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { .lic-cell summary::after { transition: none; } }
 .lic-fcr { max-width: 80ch; }
 @media (max-width: 860px) {
   .lic-group { grid-template-columns: minmax(0, 1fr); }

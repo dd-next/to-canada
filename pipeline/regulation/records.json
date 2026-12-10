@@ -46,7 +46,7 @@
   {
    "id": "eng-oiq",
    "title": "International graduates",
-   "publisher": "Ordre des ingenieurs du Quebec",
+   "publisher": "Ordre des ingénieurs du Québec",
    "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
    "automatedAccess": "ok"
   },
@@ -84,7 +84,7 @@
    "publisher": "Professional Engineers Ontario",
    "url": "http://www.peo.on.ca/",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); regulator identity taken from the Engineers Canada list only."
+   "note": "Automated request refused (HTTP 403); not worked around."
   },
   {
    "id": "eng-egbc",
@@ -92,7 +92,7 @@
    "publisher": "Engineers and Geoscientists British Columbia",
    "url": "https://www.egbc.ca",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); regulator identity taken from the Engineers Canada list only."
+   "note": "Automated request refused (HTTP 403); not worked around."
   },
   {
    "id": "eng-engineerhere",
@@ -154,15 +154,15 @@
   },
   {
    "id": "ece-qc",
-   "title": "Obtenir une certification d'educatrice ou educateur (French-language page)",
-   "publisher": "Gouvernement du Quebec",
+   "title": "Obtenir une certification d'éducatrice ou éducateur (French-language page)",
+   "publisher": "Gouvernement du Québec",
    "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur",
    "automatedAccess": "ok"
   },
   {
    "id": "ece-qc-career",
-   "title": "A propos du metier d'educatrice ou educateur (French-language page)",
-   "publisher": "Gouvernement du Quebec",
+   "title": "À propos du métier d'éducatrice ou éducateur (French-language page)",
+   "publisher": "Gouvernement du Québec",
    "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/a-propos-metier-educateur",
    "automatedAccess": "ok"
   },
@@ -201,7 +201,7 @@
    "publisher": "Government of Prince Edward Island",
    "url": "https://earlyyearspei.princeedwardisland.ca/join-profession",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403)."
+   "note": "Automated request refused (HTTP 403); not worked around."
   },
   {
    "id": "ece-yt",
@@ -209,7 +209,7 @@
    "publisher": "Government of Yukon",
    "url": "https://yukon.ca/en/apply-early-childhood-educator-certification",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403)."
+   "note": "Automated request refused (HTTP 403); not worked around."
   },
   {
    "id": "ece-nu",
@@ -217,7 +217,7 @@
    "publisher": "Government of Nunavut",
    "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403)."
+   "note": "Automated request refused (HTTP 403); not worked around."
   },
   {
    "id": "can-on",
@@ -286,7 +286,7 @@
   },
   {
    "id": "ece-ns-reg",
-   "title": "Day Care and Child Care Regulations, Early Learning and Child Care Act (unofficial consolidation)",
+   "title": "Early Learning and Child Care Regulations, Early Learning and Child Care Act (unofficial consolidation)",
    "publisher": "Government of Nova Scotia (Office of the Registrar of Regulations)",
    "url": "https://novascotia.ca/just/regulations/regs/elcc.htm",
    "automatedAccess": "ok",
@@ -294,7 +294,7 @@
   },
   {
    "id": "ece-nl-reg",
-   "title": "Child Care Regulations, NLR 39/17 (Part II Certification)",
+   "title": "Child Care Regulations, NLR 39/17 (s. 16 and Part II Certification)",
    "publisher": "Government of Newfoundland and Labrador (House of Assembly, official regulations)",
    "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm",
    "automatedAccess": "ok"
@@ -316,7 +316,7 @@
   {
    "id": "can-qc",
    "title": "The legislation on cannabis in brief",
-   "publisher": "Gouvernement du Quebec",
+   "publisher": "Gouvernement du Québec",
    "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
    "automatedAccess": "ok"
   },
@@ -361,7 +361,7 @@
    "publisher": "Government of Prince Edward Island",
    "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403)."
+   "note": "Automated request refused (HTTP 403); not worked around."
   },
   {
    "id": "can-yt",
@@ -369,7 +369,7 @@
    "publisher": "Government of Yukon",
    "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403)."
+   "note": "Automated request refused (HTTP 403); not worked around."
   },
   {
    "id": "can-nu",
@@ -377,7 +377,7 @@
    "publisher": "Government of Nunavut",
    "url": "https://gov.nu.ca/en/finance/cannabis",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403)."
+   "note": "Automated request refused (HTTP 403); not worked around."
   }
  ],
  "recordSets": [
@@ -409,16 +409,17 @@
    "titleSourceId": "eng-canada-title",
    "byJurisdiction": {
     "BC": {
-     "sourceId": "eng-egbc",
+     "sourceId": "eng-canada-regulators",
      "regulator": {
       "name": "Engineers and Geoscientists British Columbia",
-      "url": "https://www.egbc.ca"
+      "url": "https://www.egbc.ca",
+      "notReadable": true
      },
      "internationalRoute": {
       "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
       "url": "https://engineerhere.ca/"
      },
-     "notes": "Regulator page refused automated access (HTTP 403)."
+     "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide."
     },
     "AB": {
      "sourceId": "eng-apega",
@@ -455,27 +456,33 @@
      }
     },
     "ON": {
-     "sourceId": "eng-peo",
+     "sourceId": "eng-canada-regulators",
      "regulator": {
       "name": "Professional Engineers Ontario (PEO)",
-      "url": "http://www.peo.on.ca/"
+      "url": "http://www.peo.on.ca/",
+      "notReadable": true
      },
      "internationalRoute": {
       "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
       "url": "https://engineerhere.ca/"
      },
-     "notes": "Regulator page refused automated access (HTTP 403)."
+     "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide."
     },
     "QC": {
      "sourceId": "eng-oiq",
      "regulator": {
-      "name": "Ordre des ingenieurs du Quebec (OIQ)",
+      "name": "Ordre des ingénieurs du Québec (OIQ)",
       "url": "https://www.oiq.qc.ca/en/"
      },
      "internationalRoute": {
       "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
       "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
-     }
+     },
+     "protectedTitles": [
+      "engineer (Eng.)",
+      "ingénieur (ing.)"
+     ],
+     "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll."
     },
     "NB": {
      "sourceId": "eng-apegnb",
@@ -588,7 +595,10 @@
       "name": "Association of Professional Engineers and Geoscientists of Alberta (APEGA)",
       "url": "https://www.apega.ca/"
      },
-     "notes": "Engineers Canada reports that in 2023 Alberta amended its Engineering and Geoscience Professions Act so technology companies and workers can use the title 'software engineer' (or similar) without an APEGA professional engineering licence. Licensing still applies to the practice of engineering."
+     "notes": "Engineers Canada reports that in 2023 Alberta amended its Engineering and Geoscience Professions Act so technology companies and workers can use the title 'software engineer' (or similar) without an APEGA professional engineering licence. Work that counts as the practice of engineering under the Act is still licensed; the page does not say where that line falls for software roles, so ask APEGA.",
+     "status": "varies",
+     "requirement": null,
+     "protectedTitles": []
     },
     "SK": {
      "sourceId": "eng-canada-title",
@@ -617,7 +627,7 @@
     "QC": {
      "sourceId": "eng-canada-title",
      "regulator": {
-      "name": "Ordre des ingenieurs du Quebec (OIQ)",
+      "name": "Ordre des ingénieurs du Québec (OIQ)",
       "url": "https://www.oiq.qc.ca/en/"
      },
      "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
@@ -729,7 +739,7 @@
      "status": "regulated",
      "requirement": "classification",
      "sourceId": "ece-mb",
-     "notes": "To work as an employee in a licensed child care facility you must hold a classification certificate issued by the government. Levels are Child Care Assistant, ECE II and ECE III, based on completed post-secondary education; a 40-hour course is part of the CCA pathway.",
+     "notes": "To work as an employee in a licensed child care facility you must hold a classification certificate issued by the government. Levels are Child Care Assistant, ECE II and ECE III, based on completed post-secondary education; a 40-hour course is part of the CCA pathway. The page says licensed family home-based providers do not need classification but must complete the 40-hour course within their first year.",
      "regulator": {
       "name": "Manitoba Education and Early Childhood Learning, Early Learning and Child Care",
       "url": "https://gov.mb.ca/education/childcare/students_workforce/classification.html"
@@ -763,9 +773,9 @@
      "status": "varies",
      "requirement": "qualification",
      "sourceId": "ece-qc",
-     "notes": "Qualified educators hold a college diploma (DEC) in early childhood education techniques or a recognized equivalent. The government page says a person can work as non-qualified educator staff and obtain qualification while employed. Certification is an official recognition issued by the Service quebecois de certification.",
+     "notes": "Qualified educators hold a college diploma (DEC) in early childhood education techniques or a recognized equivalent. The government page says a person can work as non-qualified educator staff and obtain qualification while employed. Certification is an official recognition issued by the Service québécois de certification.",
      "regulator": {
-      "name": "Ministere de la Famille (Service quebecois de certification du personnel educateur de la petite enfance)",
+      "name": "Ministère de la Famille (Service québécois de certification du personnel éducateur de la petite enfance)",
       "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur"
      },
      "internationalRoute": {
@@ -777,7 +787,7 @@
      "status": "regulated",
      "requirement": "certification",
      "sourceId": "ece-nt",
-     "notes": "Staff in licensed centre-based facilities are certified (levels A, 1 to 4 plus a 4-month provisional certification for new hires; educators must become certified before it ends). No application fee is stated. Non-residents with a job offer from a licensed centre are eligible, with certificates issued on arrival.",
+     "notes": "Staff in licensed centre-based facilities are certified by the GNWT (levels A and 1 to 4, plus a 4-month provisional certification for new hires, who must apply and become certified before it ends). The page states no application fee. Non-residents with a job offer from a licensed centre are eligible, with certificates issued on arrival. The page is marked as no longer updated; check gnwt.ca.",
      "regulator": {
       "name": "Government of the Northwest Territories, Early Learning and Child Care (Recognition of Qualifications)",
       "url": "https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees"
@@ -787,7 +797,7 @@
      "status": "varies",
      "requirement": "qualification",
      "sourceId": "ece-nb-reg",
-     "notes": "Licensing Regulation 2018-11 (s. 11): administrators and educators must hold valid first aid and CPR certificates; an educator without a one-year Early Childhood Education Certificate (or Minister-accepted equivalent) must have completed the Introduction to Early Childhood Education course; in full- and part-time centres an administrator or at least 25% of educators, and since 1 July 2020 at least 50% of educators and the administrator, must hold the one-year certificate or equivalent. No individual licence or registry applies.",
+     "notes": "Licensing Regulation 2018-11 (s. 11): administrators and educators must hold valid first aid and CPR certificates; an educator without a one-year Early Childhood Education Certificate (or Minister-accepted equivalent) must have completed the Introduction to Early Childhood Education course; in full- and part-time centres an administrator or at least 25% of educators, and since 1 July 2020 at least 50% of educators and the administrator, must hold the one-year certificate or equivalent.",
      "regulator": {
       "name": "Government of New Brunswick, Department of Education and Early Childhood Development",
       "url": "https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html"
@@ -801,7 +811,7 @@
      "status": "regulated",
      "requirement": "certification",
      "sourceId": "ece-nl-reg",
-     "notes": "The Child Care Regulations (NLR 39/17) set out certification: trainee certification (valid one year) and levels based on early childhood education diplomas, each requiring an orientation course; other certification is valid up to 3 years. Section 17 lets the minister waive a certification requirement for a caregiver in a specific service for up to one year, which presupposes certification is required. The Early Learning Gateway shows certification reviewed by AECENL.",
+     "notes": "Child Care Regulations (NLR 39/17), s. 16(3): a person may not be a caregiver, or count in the caregiver-to-child ratio, unless they hold certification for the type of facility, at the level the regulations require, for the age range of the children assigned, and are at least 18. Certification is trainee (valid one year) or a level based on early childhood education diplomas, each with an orientation course; other certification is valid up to 3 years (ss. 11-12). Under s. 17 a manager may waive a certification requirement for a caregiver in a specific child care service for up to one year, renewable up to 4 times. The Early Learning Gateway shows certification reviewed by AECENL.",
      "regulator": {
       "name": "Government of Newfoundland and Labrador, Department of Education (child care certification under the Child Care Regulations)",
       "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm"
@@ -811,7 +821,7 @@
      "status": "varies",
      "requirement": "classification",
      "sourceId": "ece-ns-reg",
-     "notes": "Under the regulations, at least two-thirds of staff working directly with children in a full-day or part-day program must hold a level 1, 2 or 3 classification (school-age programs may also count school-age training approval). Classifications are issued by the Minister. The consolidation read is unofficial.",
+     "notes": "Early Learning and Child Care Regulations: at least two-thirds of staff working directly with children in a full-day or part-day program must hold a level 1, 2 or 3 classification (school-age programs may also count school-age training approval), issued by the Minister. Under s. 37, every staff person who works directly with children must complete the orientation training (or post-secondary early childhood courses the Minister considers comparable) and give proof to the Minister. The consolidation read is unofficial.",
      "regulator": {
       "name": "Government of Nova Scotia, Department of Education and Early Childhood Development (Early Childhood Classification Services)",
       "url": "https://www.ednet.ns.ca/earlyyears/pd"
@@ -821,7 +831,7 @@
      "status": "unknown",
      "requirement": null,
      "sourceId": "ece-pei",
-     "notes": "PEI pages and legislation PDFs refused automated access (HTTP 403) so no statement could be read directly: official page refused automated access; check the regulator. The regulator link is kept.",
+     "notes": "PEI pages and legislation PDFs refused automated access so no statement could be read directly: official page refused automated access; check the regulator. The regulator link is kept.",
      "regulator": {
       "name": "Early Learning and Child Care Board (Government of Prince Edward Island)",
       "url": "https://earlyyearspei.princeedwardisland.ca/join-profession"
@@ -831,7 +841,7 @@
      "status": "unknown",
      "requirement": null,
      "sourceId": "ece-yt",
-     "notes": "Yukon pages (certification application, guide, guidelines) and legislation refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
+     "notes": "Yukon pages (certification application, guide, guidelines) and legislation refused automated access: official page refused automated access; check the regulator. ",
      "regulator": {
       "name": "Government of Yukon, Early Learning and Child Care Branch",
       "url": "https://yukon.ca/en/apply-early-childhood-educator-certification"
@@ -841,7 +851,7 @@
      "status": "unknown",
      "requirement": null,
      "sourceId": "ece-nu",
-     "notes": "Nunavut pages and the nunavutlegislation.ca regulation downloads refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
+     "notes": "Nunavut pages and the nunavutlegislation.ca regulation downloads refused automated access: official page refused automated access; check the regulator. ",
      "regulator": {
       "name": "Government of Nunavut, Department of Education, Early Learning and Child Care",
       "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0"
@@ -856,7 +866,7 @@
     "64100"
    ],
    "variant": "cannabis-retail-store-worker",
-   "commonNotes": "Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "commonNotes": "Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'Not confirmed' means the official pages read did not state a worker rule, or could not be read.",
    "byJurisdiction": {
     "ON": {
      "status": "regulated",
@@ -876,7 +886,7 @@
       "url": "https://aglc.ca/cannabis"
      },
      "sourceId": "can-ab",
-     "notes": "Employees of licensed cannabis stores (owners, managers, supervisors, retailers, cashiers and some security staff) require AGLC SellSafe certification, an online program. Alberta's ProServe (liquor) is a separate program."
+     "notes": "Employees of licensed cannabis stores (owners, managers, supervisors, retailers, cashiers and some security staff) require AGLC SellSafe certification, an online program. AGLC says new employees must be certified within 30 days of their employment start date. Alberta's ProServe (liquor) is a separate program."
     },
     "SK": {
      "status": "regulated",
@@ -896,7 +906,7 @@
       "url": "https://lgcamb.ca/"
      },
      "sourceId": "can-mb",
-     "notes": "LGCA states Smart Choices is its certification program required for hospitality and cannabis industry employees. The cannabis retail section was not read in detail."
+     "notes": "LGCA says managers and staff who sell cannabis in a licensed retail store must complete the Smart Choices Cannabis Retail Certification before beginning work (separate from Smart Choices liquor service training)."
     },
     "BC": {
      "status": "unknown",
@@ -906,17 +916,17 @@
       "url": "https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing"
      },
      "sourceId": "can-bc",
-     "notes": "A 2021 provincial news release announced removal of security verification requirements for cannabis retail workers (licensees and their associates remain screened). No other worker-level training or licence requirement was confirmed, so status is unknown rather than 'not regulated'."
+     "notes": "A 2021 provincial news release announced removal of security verification requirements for cannabis retail workers (licensees and their associates remain screened). No other worker-level training or licence requirement was confirmed, so status is 'Not confirmed' rather than 'not regulated'."
     },
     "QC": {
      "status": "unknown",
      "requirement": null,
      "regulator": {
-      "name": "Societe quebecoise du cannabis (SQDC) / Gouvernement du Quebec",
+      "name": "Société québécoise du cannabis (SQDC) / Gouvernement du Québec",
       "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief"
      },
      "sourceId": "can-qc",
-     "notes": "Only the SQDC is authorized to sell cannabis at retail in Quebec; staff are its employees. The page does not describe any separate worker licence or training requirement, and absence from the page is not treated as proof, so status stays unknown. Persons under 21 may not enter a retail outlet, with an exception for certain SQDC employees aged 18 to 20."
+     "notes": "Only the SQDC is authorized to sell cannabis at retail in Quebec; staff are its employees. The page does not describe any separate worker licence or training requirement, and absence from the page is not treated as proof, so status stays 'Not confirmed'. Persons under 21 may not enter a retail outlet, with an exception for certain SQDC employees aged 18 to 20."
     },
     "NS": {
      "status": "unknown",
@@ -966,7 +976,7 @@
       "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis"
      },
      "sourceId": "can-pei",
-     "notes": "PEI page refused automated access (HTTP 403): official page refused automated access; check the regulator. "
+     "notes": "PEI page refused automated access: official page refused automated access; check the regulator. "
     },
     "YT": {
      "status": "unknown",
@@ -976,7 +986,7 @@
       "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies"
      },
      "sourceId": "can-yt",
-     "notes": "Yukon pages refused automated access (HTTP 403): official page refused automated access; check the regulator. Retail is by licensed private retailers."
+     "notes": "Yukon pages refused automated access: official page refused automated access; check the regulator. Retail is by licensed private retailers."
     },
     "NU": {
      "status": "unknown",
@@ -986,7 +996,7 @@
       "url": "https://gov.nu.ca/en/finance/cannabis"
      },
      "sourceId": "can-nu",
-     "notes": "Nunavut page refused automated access (HTTP 403): official page refused automated access; check the regulator. "
+     "notes": "Nunavut page refused automated access: official page refused automated access; check the regulator. "
     }
    },
    "variantLabel": "Workers in licensed cannabis retail stores"
@@ -1012,7 +1022,7 @@
       "Behaviour Analyst"
      ],
      "internationalRoute": {
-      "summary": "The College's applicant menu lists an Entry Level Route (supervised practice) and an examination for behaviour analysts; transitional routes were time-limited, so applicants should confirm current routes with the College.",
+      "summary": "The College's applicant menu lists an Entry Level Route (supervised practice) and an examination for behaviour analysts. The College's transitional routes for existing practitioners closed on 30 June 2026, so new applicants should confirm current routes with the College.",
       "url": "https://cpbao.ca/"
      },
      "notes": "Since the Psychology and Applied Behaviour Analysis Act, 2021 was proclaimed on 1 July 2024, 'Behaviour Analyst' is a restricted title in Ontario, limited to people registered with the College as Behaviour Analysts (College guidance, read). Behaviour analysts are not authorized to perform controlled acts, and the Act does not restrict competent registered professionals from practising ABA techniques, so the practice itself is not restricted; the title is. Ontario.ca lists applied behaviour analysis among regulated health professions."
@@ -1070,7 +1080,7 @@
   {
    "id": "mandatory_training",
    "label": "Mandatory training",
-   "meaning": "A specific approved training course must be completed before you work."
+   "meaning": "A specific approved training course must be completed to do this work. The deadline (for example before the first shift, or within a set time after starting) differs by province and is stated in each record."
   },
   {
    "id": "title_protection",

@@ -146,6 +146,7 @@ check(all(r["noc"] in reg_occ for r in reg_records), "every regulation record is
 check(all(r["jurisdiction"] in reg["jurisdictions"] and len(reg["jurisdictions"]) == 13 for r in reg_records), "regulation jurisdictions are the 13 provinces and territories")
 check(all(str(r.get("sourceUrl", "")).startswith("http") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r.get("lastChecked", "")) and r.get("sourceId") in reg_sources for r in reg_records), "every regulation record has a source URL, a registered source and a lastChecked date")
 check(all((r.get("regulator") or {}).get("name") and (r["regulator"].get("url") or "").startswith("http") for r in reg_records if r["status"] == "regulated"), "every regulated record names a regulator with a link")
+check(all(r.get("sourceRead") for r in reg_records if r["status"] in ("regulated", "varies")), "regulated and varies records rest on pages that were read, not pages that refused automated access")
 check(len({(r["noc"], r["jurisdiction"], r.get("variant", "")) for r in reg_records}) == len(reg_records), "regulation records are unique per NOC, jurisdiction and variant")
 check(all(r.get("notes") for r in reg_records if r["status"] in ("unknown", "not_regulated")), "unknown and not_regulated records explain themselves")
 

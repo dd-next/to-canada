@@ -125,15 +125,14 @@
   "publisher": "Government of Nunavut",
   "url": "https://gov.nu.ca/en/finance/cannabis",
   "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page read on 2026-12-10",
+  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: Government of Nunavut, https://gov.nu.ca/en/finance/cannabis",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "Automated request refused (HTTP 403).",
-   "Page refused automated access; not worked around."
+   "Automated request refused (HTTP 403); not worked around."
   ],
   "status": "partial"
  },
@@ -158,27 +157,26 @@
   "publisher": "Government of Prince Edward Island",
   "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis",
   "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page read on 2026-12-10",
+  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: Government of Prince Edward Island, https://www.princeedwardisland.ca/en/information/selling-cannabis",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "Automated request refused (HTTP 403).",
-   "Page refused automated access; not worked around."
+   "Automated request refused (HTTP 403); not worked around."
   ],
   "status": "partial"
  },
  {
   "id": "reg-can-qc",
   "title": "The legislation on cannabis in brief",
-  "publisher": "Gouvernement du Quebec",
+  "publisher": "Gouvernement du Québec",
   "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Gouvernement du Quebec, https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
+  "attribution": "Source: Gouvernement du Québec, https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -206,15 +204,14 @@
   "publisher": "Government of Yukon",
   "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
   "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page read on 2026-12-10",
+  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: Government of Yukon, https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "Automated request refused (HTTP 403).",
-   "Page refused automated access; not worked around."
+   "Automated request refused (HTTP 403); not worked around."
   ],
   "status": "partial"
  },
@@ -280,7 +277,7 @@
  },
  {
   "id": "reg-ece-nl-reg",
-  "title": "Child Care Regulations, NLR 39/17 (Part II Certification)",
+  "title": "Child Care Regulations, NLR 39/17 (s. 16 and Part II Certification)",
   "publisher": "Government of Newfoundland and Labrador (House of Assembly, official regulations)",
   "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm",
   "retrievedAt": "2026-12-10",
@@ -295,7 +292,7 @@
  },
  {
   "id": "reg-ece-ns-reg",
-  "title": "Day Care and Child Care Regulations, Early Learning and Child Care Act (unofficial consolidation)",
+  "title": "Early Learning and Child Care Regulations, Early Learning and Child Care Act (unofficial consolidation)",
   "publisher": "Government of Nova Scotia (Office of the Registrar of Regulations)",
   "url": "https://novascotia.ca/just/regulations/regs/elcc.htm",
   "retrievedAt": "2026-12-10",
@@ -331,15 +328,14 @@
   "publisher": "Government of Nunavut",
   "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
   "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page read on 2026-12-10",
+  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: Government of Nunavut, https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "Automated request refused (HTTP 403).",
-   "Page refused automated access; not worked around."
+   "Automated request refused (HTTP 403); not worked around."
   ],
   "status": "partial"
  },
@@ -364,27 +360,26 @@
   "publisher": "Government of Prince Edward Island",
   "url": "https://earlyyearspei.princeedwardisland.ca/join-profession",
   "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page read on 2026-12-10",
+  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: Government of Prince Edward Island, https://earlyyearspei.princeedwardisland.ca/join-profession",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "Automated request refused (HTTP 403).",
-   "Page refused automated access; not worked around."
+   "Automated request refused (HTTP 403); not worked around."
   ],
   "status": "partial"
  },
  {
   "id": "reg-ece-qc",
-  "title": "Obtenir une certification d'educatrice ou educateur (French-language page)",
-  "publisher": "Gouvernement du Quebec",
+  "title": "Obtenir une certification d'éducatrice ou éducateur (French-language page)",
+  "publisher": "Gouvernement du Québec",
   "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Gouvernement du Quebec, https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur",
+  "attribution": "Source: Gouvernement du Québec, https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -412,15 +407,14 @@
   "publisher": "Government of Yukon",
   "url": "https://yukon.ca/en/apply-early-childhood-educator-certification",
   "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page read on 2026-12-10",
+  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: Government of Yukon, https://yukon.ca/en/apply-early-childhood-educator-certification",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "Automated request refused (HTTP 403).",
-   "Page refused automated access; not worked around."
+   "Automated request refused (HTTP 403); not worked around."
   ],
   "status": "partial"
  },
@@ -505,15 +499,14 @@
   "publisher": "Engineers and Geoscientists British Columbia",
   "url": "https://www.egbc.ca",
   "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page read on 2026-12-10",
+  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: Engineers and Geoscientists British Columbia, https://www.egbc.ca",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "Automated request refused (HTTP 403); regulator identity taken from the Engineers Canada list only.",
-   "Page refused automated access; not worked around."
+   "Automated request refused (HTTP 403); not worked around."
   ],
   "status": "partial"
  },
@@ -565,12 +558,12 @@
  {
   "id": "reg-eng-oiq",
   "title": "International graduates",
-  "publisher": "Ordre des ingenieurs du Quebec",
+  "publisher": "Ordre des ingénieurs du Québec",
   "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Ordre des ingenieurs du Quebec, https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+  "attribution": "Source: Ordre des ingénieurs du Québec, https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -598,15 +591,14 @@
   "publisher": "Professional Engineers Ontario",
   "url": "http://www.peo.on.ca/",
   "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page read on 2026-12-10",
+  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: Professional Engineers Ontario, http://www.peo.on.ca/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "Automated request refused (HTTP 403); regulator identity taken from the Engineers Canada list only.",
-   "Page refused automated access; not worked around."
+   "Automated request refused (HTTP 403); not worked around."
   ],
   "status": "partial"
  },

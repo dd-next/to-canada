@@ -1,5 +1,5 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import type { Occupation, WageTable } from '../types/contract';
 import type { OutlookTable } from '../types/outlooks';
 import type { VacancyTable } from '../types/vacancies';
@@ -60,6 +60,21 @@ export default function OccupationPage() {
   const vacancies = useJSON<VacancyTable>(known && place ? 'vacancies.json' : null);
   const regulation = useJSON<RegulationTable>(known ? 'regulation.json' : null);
   const jobs = useJSON<JobSearchConfig>(known ? 'job_search.json' : null);
+  const { hash } = useLocation();
+  const hashReady = !!occupation && !outlooks.loading && !wages.loading && !regulation.loading;
+  useEffect(() => {
+    // Links such as /jobs/occupation/42202#licensing scroll to the section once its data has rendered.
+    if (!hash || !hashReady) return;
+    let id = '';
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const frame = requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, hashReady]);
   usePageTitle(occupation ? `${occupation.title} — occupation profile — ${PRODUCT.name}` : `Occupation profile — ${PRODUCT.name}`);
 
   const placeOptions = useMemo(

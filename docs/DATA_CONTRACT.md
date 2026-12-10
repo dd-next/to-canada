@@ -212,8 +212,8 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
 { schemaVersion: 1, generatedAt, asOf, jurisdictions: ProvinceCode[13],
   requirementTypes: [{id, label, meaning}], statusTypes: [{id, meaning}],
   occupations: [{noc, title, group, groupId, variant?, variantLabel?, note?, jurisdictionsCovered[], jurisdictionsNotResearched[]}],
-  records: [{noc, jurisdiction, variant?, status, requirement|null, regulator?{name,url}, protectedTitles?[],
-             internationalRoute?{summary,url}, notes?, sourceId, sourceUrl, lastChecked, groupId}] }
+  records: [{noc, jurisdiction, variant?, status, requirement|null, regulator?{name,url,notReadable?}, protectedTitles?[],
+             internationalRoute?{summary,url}, notes?, sourceId, sourceUrl, sourceRead, lastChecked, groupId}] }
 ```
 
 * `occupations[].note` holds caveats that apply to every record of a group (scope, mapping assumptions); record `notes` are specific to one province or territory.
@@ -226,6 +226,7 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
   recorded yet) and `unknown` (not confirmed from an official page we could read; `notes` says why, the regulator link is kept when known).
   `unknown` is never shown as unregulated. `requirement` values and labels are in `requirementTypes`
   (licence, registration, certification, classification, qualification, compulsory_trade, mandatory_training, title_protection, none).
+* `sourceRead` is false when the cited page refused automated access; such a record can only be `unknown`, and `regulator.notReadable` marks a regulator whose own site could not be read (identity and title protection then come from a page that was read, e.g. Engineers Canada). The UI says "checked", not "page read", for them.
 * Facts come only from pages the pipeline could read; search-engine snippets are never a source. Pages that refused automated access
   (HTTP 403) are recorded in `sources.json` with status `partial`, and never worked around.
 * Freshness: sources are hand-read, so `freshness.py` reports them as `manual_update_required`, with a "Review due" note when the
@@ -234,7 +235,7 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
   NOCs exist, 13 jurisdictions, sourceUrl + lastChecked, regulated -> regulator, unique keys, unknown explains itself).
 * UI: the occupation page section `licensing` (province of the chosen place highlighted, all 13 listed; occupations with no records say
   so and link to Government of Canada foreign credential recognition guidance). Jobs-page badges come from per-posting mapping in
-  `src/lib/regulation.ts` (`regulationTarget`: ECE field -> 42202; SNDL keyholder/store supervisor/store manager -> cannabis variant;
+  `src/lib/regulation.ts` (`regulationTarget`/`recordAppliesToRole`: ECE field -> 42202, but never an Ontario badge on assistant (ECA) roles or on a header that covers assistants, because Ontario registers educators; SNDL keyholder/store supervisor/store manager -> cannabis variant, never bare 'supervisor';
   titles naming a behaviour analyst or BCBA -> behaviour-analyst variant) and only appear for `regulated` or `varies` records in the posting's province.
 
 ## Application routes (jobs)

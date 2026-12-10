@@ -41,6 +41,7 @@ jobs:
           python3 -I pipeline/tests/test_outlooks.py
           python3 -I pipeline/tests/test_vacancies.py
           python3 -I pipeline/tests/test_regulation.py
+          npm run check:regulation
           python3 -I pipeline/tests/test_freshness.py
           python3 -I pipeline/immigration/test_periods.py
           npm run updates:check

@@ -16,7 +16,7 @@ import { occupationForJobFilters, occupationProfilePath, PROFILE_LINK_TEXT } fro
 import type { Occupation } from '../types/contract';
 import type { DirectoryPosting, JobsSnapshot } from '../types/jobs';
 import type { RegulationTable } from '../types/regulation';
-import { badgeText, postingProvinces, recordsFor, regulationTarget } from '../lib/regulation';
+import { badgeText, postingProvinces, recordAppliesToRole, recordsFor, regulationTarget } from '../lib/regulation';
 import type { ProvinceCode } from '../types/contract';
 import '../styles/jobs.css';
 
@@ -93,7 +93,7 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
     {curated && <p className="jobs__occupation">
       <Link className="link" to={occupationProfilePath(curated.noc, area || null)}>{PROFILE_LINK_TEXT} →</Link>
       <span> {curated.title} (NOC {curated.noc})</span>
-      {areaProvince && <RegulationBadges table={regulation.data} target={{ noc: curated.noc }} provinces={[areaProvince]} placeId={area} />}
+      {areaProvince && <RegulationBadges table={regulation.data} target={{ noc: curated.noc }} provinces={[areaProvince]} placeId={area} title={null} />}
     </p>}
     <div className="jobs__summary">
       <h2 ref={heading} tabIndex={-1} aria-live="polite">{formatNumber(results.length)} {results.length === 1 ? 'opening' : 'openings'}</h2>
@@ -138,12 +138,12 @@ function OriginalPosting({ job, snapshot }: { job: DirectoryPosting; snapshot: J
   </div>;
 }
 
-function RegulationBadges({ table, target, provinces, placeId }: { table?: RegulationTable; target: { noc: string; variant?: string } | null; provinces: ProvinceCode[]; placeId?: string | null }) {
+function RegulationBadges({ table, target, provinces, placeId, title }: { table?: RegulationTable; target: { noc: string; variant?: string } | null; provinces: ProvinceCode[]; placeId?: string | null; title: string | null }) {
   if (!table || !target) return null;
   const records = recordsFor(table, target.noc, target.variant);
   const badges = provinces.flatMap((province) => {
     const record = records.find((r) => r.jurisdiction === province);
-    const text = record && badgeText(table, record);
+    const text = record && recordAppliesToRole(record, title) ? badgeText(table, record) : null;
     return record && text ? [{ province, text }] : [];
   });
   if (badges.length === 0) return null;
@@ -164,7 +164,7 @@ function JobRow({ job, snapshot, params, regulation }: { job: DirectoryPosting; 
       <p className="jobs__employer">{job.employer}</p>
       <h3><Link id={`job-${job.id}`} to={{ pathname: '/jobs', search: serializeParams(detail) }}>{job.title}</Link></h3>
       <p className="jobs__location">{job.location}{job.workplace && <span> · {job.workplace}</span>}</p>
-      <RegulationBadges table={regulation} target={target} provinces={provinces} placeId={provinces.length === 1 ? job.placeIds.find((id) => placeById.get(id)?.province === provinces[0]) : null} />
+      <RegulationBadges table={regulation} target={target} provinces={provinces} placeId={provinces.length === 1 ? job.placeIds.find((id) => placeById.get(id)?.province === provinces[0]) : null} title={job.title} />
       <Disclosure className="jobs__read" variant="plain" summary={reading ? 'Hide description' : 'Read description'}
         open={reading} onOpenChange={setReading}>
         {reading && <JobDescription job={job} />}

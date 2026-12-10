@@ -75,6 +75,17 @@ class RegulationData(unittest.TestCase):
         for d in self.doc['requirementTypes'] + self.doc['statusTypes']:
             self.assertTrue(d['meaning'])
 
+    def test_regulated_records_rest_on_pages_that_were_read(self):
+        refused = {s['id'] for s in self.sources if 'refused automated access' in (s.get('referencePeriod') or '')}
+        for r in self.doc['records']:
+            self.assertEqual(r['sourceRead'], r['sourceId'] not in refused, r)
+            if r['status'] in ('regulated', 'varies'):
+                self.assertTrue(r['sourceRead'], f"{r['noc']}/{r['jurisdiction']} cites a page that refused automated access")
+        for s in self.sources:
+            if s['id'] in refused:
+                self.assertEqual(s['status'], 'partial')
+                self.assertNotIn('Page read on', s['referencePeriod'])
+
     def test_unknown_records_explain_why(self):
         for r in self.doc['records']:
             if r['status'] == 'unknown':

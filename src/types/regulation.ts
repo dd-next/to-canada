@@ -13,12 +13,15 @@ export interface RegulationRecord {
   variant?: string;
   status: RegulationStatus;
   requirement: RegulationRequirement | null;
-  regulator?: { name: string; url: string };
+  /** notReadable: the regulator's own site refused automated access, so its pages were not read. */
+  regulator?: { name: string; url: string; notReadable?: boolean };
   protectedTitles?: string[];
   internationalRoute?: { summary: string; url: string };
   notes?: string;
   sourceId: string;
   sourceUrl: string;
+  /** False when the cited page refused automated access (the record then rests on other pages or is 'unknown'). */
+  sourceRead: boolean;
   /** ISO date the official page was read. */
   lastChecked: string;
   groupId: string;

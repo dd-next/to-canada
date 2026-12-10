@@ -50,7 +50,7 @@
   {
    "id": "mandatory_training",
    "label": "Mandatory training",
-   "meaning": "A specific approved training course must be completed before you work."
+   "meaning": "A specific approved training course must be completed to do this work. The deadline (for example before the first shift, or within a set time after starting) differs by province and is stated in each record."
   },
   {
    "id": "title_protection",
@@ -411,7 +411,7 @@
    "groupId": "cannabis-retail",
    "variant": "cannabis-retail-store-worker",
    "variantLabel": "Workers in licensed cannabis retail stores",
-   "note": "Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "note": "Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'Not confirmed' means the official pages read did not state a worker rule, or could not be read.",
    "jurisdictionsCovered": [
     "BC",
     "AB",
@@ -464,7 +464,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -475,9 +476,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -501,6 +503,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -525,6 +528,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -548,6 +552,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -558,7 +563,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -569,9 +575,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -581,20 +588,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -618,6 +626,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -641,6 +650,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -664,6 +674,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -687,6 +698,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -711,6 +723,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -735,6 +748,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -759,6 +773,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -769,7 +784,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -780,9 +796,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -806,6 +823,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -830,6 +848,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -853,6 +872,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -863,7 +883,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -874,9 +895,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -886,20 +908,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -923,6 +946,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -946,6 +970,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -969,6 +994,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -992,6 +1018,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1016,6 +1043,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1040,6 +1068,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1064,6 +1093,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1074,7 +1104,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -1085,9 +1116,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1111,6 +1143,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1135,6 +1168,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1158,6 +1192,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1168,7 +1203,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -1179,9 +1215,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1191,20 +1228,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1228,6 +1266,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1251,6 +1290,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1274,6 +1314,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1297,6 +1338,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1321,6 +1363,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1345,6 +1388,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1369,6 +1413,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1379,7 +1424,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -1390,9 +1436,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1416,6 +1463,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1440,6 +1488,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1463,6 +1512,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1473,7 +1523,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -1484,9 +1535,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1496,20 +1548,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1533,6 +1586,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1556,6 +1610,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1579,6 +1634,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1602,6 +1658,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1626,6 +1683,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1650,6 +1708,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1674,6 +1733,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1684,7 +1744,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -1695,9 +1756,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1721,6 +1783,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1745,6 +1808,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1768,6 +1832,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1778,7 +1843,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -1789,9 +1855,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1801,20 +1868,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1838,6 +1906,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1861,6 +1930,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1884,6 +1954,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1907,6 +1978,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1931,6 +2003,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1955,6 +2028,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1979,6 +2053,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -1989,7 +2064,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -2000,9 +2076,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2026,6 +2103,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2050,6 +2128,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2073,6 +2152,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2083,7 +2163,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -2094,9 +2175,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2106,20 +2188,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2143,6 +2226,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2166,6 +2250,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2189,6 +2274,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2212,6 +2298,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2236,6 +2323,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2260,6 +2348,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2284,6 +2373,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2294,7 +2384,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -2305,9 +2396,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2331,6 +2423,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2355,6 +2448,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2378,6 +2472,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2388,7 +2483,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -2399,9 +2495,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2411,20 +2508,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2448,6 +2546,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2471,6 +2570,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2494,6 +2594,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2517,6 +2618,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2541,6 +2643,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2565,6 +2668,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2589,6 +2693,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2599,7 +2704,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -2610,9 +2716,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2636,6 +2743,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2660,6 +2768,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2683,6 +2792,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2693,7 +2803,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -2704,9 +2815,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2716,20 +2828,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2753,6 +2866,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2776,6 +2890,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2799,6 +2914,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2822,6 +2938,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2846,6 +2963,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2870,6 +2988,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2894,6 +3013,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2904,7 +3024,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -2915,9 +3036,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2941,6 +3063,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2965,6 +3088,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2988,6 +3112,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -2998,7 +3123,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -3009,9 +3135,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3021,20 +3148,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3058,6 +3186,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3081,6 +3210,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3104,6 +3234,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3127,6 +3258,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3151,6 +3283,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3175,6 +3308,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3199,6 +3333,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3209,7 +3344,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -3220,9 +3356,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3246,6 +3383,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3270,6 +3408,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3293,6 +3432,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3303,7 +3443,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -3314,9 +3455,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3326,20 +3468,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3363,6 +3506,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3386,6 +3530,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3409,6 +3554,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3432,6 +3578,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3456,6 +3603,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3480,6 +3628,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3504,6 +3653,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3514,7 +3664,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -3525,9 +3676,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3551,6 +3703,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3575,6 +3728,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3598,6 +3752,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3608,7 +3763,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -3619,9 +3775,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3631,20 +3788,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3668,6 +3826,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3691,6 +3850,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3714,6 +3874,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3737,6 +3898,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3761,6 +3923,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3785,6 +3948,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3809,6 +3973,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3819,7 +3984,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Engineers and Geoscientists British Columbia",
-    "url": "https://www.egbc.ca"
+    "url": "https://www.egbc.ca",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -3830,9 +3996,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-egbc",
-   "sourceUrl": "https://www.egbc.ca",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3856,6 +4023,7 @@
    },
    "sourceId": "reg-eng-apega",
    "sourceUrl": "https://www.apega.ca/apply/membership",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3880,6 +4048,7 @@
    "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
    "sourceId": "reg-eng-apegs",
    "sourceUrl": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3903,6 +4072,7 @@
    },
    "sourceId": "reg-eng-egm",
    "sourceUrl": "https://www.enggeomb.ca/IEP.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3913,7 +4083,8 @@
    "requirement": "licence",
    "regulator": {
     "name": "Professional Engineers Ontario (PEO)",
-    "url": "http://www.peo.on.ca/"
+    "url": "http://www.peo.on.ca/",
+    "notReadable": true
    },
    "protectedTitles": [
     "engineer",
@@ -3924,9 +4095,10 @@
     "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
     "url": "https://engineerhere.ca/"
    },
-   "notes": "Regulator page refused automated access (HTTP 403).",
-   "sourceId": "reg-eng-peo",
-   "sourceUrl": "http://www.peo.on.ca/",
+   "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+   "sourceId": "reg-eng-canada-regulators",
+   "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3936,20 +4108,21 @@
    "status": "regulated",
    "requirement": "licence",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
+    "engineer (Eng.)",
+    "ingénieur (ing.)"
    ],
    "internationalRoute": {
     "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
    },
+   "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
    "sourceId": "reg-eng-oiq",
    "sourceUrl": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3973,6 +4146,7 @@
    },
    "sourceId": "reg-eng-apegnb",
    "sourceUrl": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -3996,6 +4170,7 @@
    },
    "sourceId": "reg-eng-ens",
    "sourceUrl": "https://engineersnovascotia.ca/registration/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -4019,6 +4194,7 @@
    },
    "sourceId": "reg-eng-epei",
    "sourceUrl": "https://www.engineerspei.com/node/403",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -4042,6 +4218,7 @@
    },
    "sourceId": "reg-eng-pegnl",
    "sourceUrl": "https://pegnl.ca/applicants/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -4066,6 +4243,7 @@
    "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -4090,6 +4268,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -4114,6 +4293,7 @@
    "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
    "sourceId": "reg-eng-canada-regulators",
    "sourceUrl": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "engineers"
   },
@@ -4134,6 +4314,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4141,19 +4322,15 @@
    "noc": "21231",
    "jurisdiction": "AB",
    "status": "varies",
-   "requirement": "title_protection",
+   "requirement": null,
    "regulator": {
     "name": "Association of Professional Engineers and Geoscientists of Alberta (APEGA)",
     "url": "https://www.apega.ca/"
    },
-   "protectedTitles": [
-    "engineer",
-    "Professional Engineer",
-    "P.Eng."
-   ],
-   "notes": "Engineers Canada reports that in 2023 Alberta amended its Engineering and Geoscience Professions Act so technology companies and workers can use the title 'software engineer' (or similar) without an APEGA professional engineering licence. Licensing still applies to the practice of engineering.",
+   "notes": "Engineers Canada reports that in 2023 Alberta amended its Engineering and Geoscience Professions Act so technology companies and workers can use the title 'software engineer' (or similar) without an APEGA professional engineering licence. Work that counts as the practice of engineering under the Act is still licensed; the page does not say where that line falls for software roles, so ask APEGA.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4174,6 +4351,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4194,6 +4372,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4214,6 +4393,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4223,7 +4403,7 @@
    "status": "varies",
    "requirement": "title_protection",
    "regulator": {
-    "name": "Ordre des ingenieurs du Quebec (OIQ)",
+    "name": "Ordre des ingénieurs du Québec (OIQ)",
     "url": "https://www.oiq.qc.ca/en/"
    },
    "protectedTitles": [
@@ -4234,6 +4414,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4254,6 +4435,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4274,6 +4456,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4294,6 +4477,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4314,6 +4498,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4334,6 +4519,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4354,6 +4540,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4374,6 +4561,7 @@
    "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code.",
    "sourceId": "reg-eng-canada-title",
    "sourceUrl": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "software-engineers"
   },
@@ -4393,6 +4581,7 @@
    "notes": "To work as an ECE or ECE Assistant in a licensed child care facility in B.C. you must be certified by the ECE Registry (page last updated 23 Sept 2026).",
    "sourceId": "reg-ece-bc",
    "sourceUrl": "https://www2.gov.bc.ca/gov/content/education-training/early-learning/teach/training-and-professional-development/become-an-early-childhood-educator",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4412,6 +4601,7 @@
    "notes": "Certification as an ECE is required to work in a licensed daycare, preschool program, family day home under a licensed agency or out-of-school care; staff must be certified within 6 months of employment. Levels 1 to 3 depend on education.",
    "sourceId": "reg-ece-ab",
    "sourceUrl": "https://www.alberta.ca/early-childhood-educator-certification",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4427,6 +4617,7 @@
    "notes": "Saskatchewan requires educators working in child care centres to hold ECE certification from the Ministry of Education (levels I, II and III). Under The Child Care Regulations, 2015, people working fewer than 65 hours per month in a centre are not required to have ECE training.",
    "sourceId": "reg-ece-sk",
    "sourceUrl": "https://www.saskatchewan.ca/en/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4443,9 +4634,10 @@
     "summary": "A dedicated page covers internationally educated applicants and how to become classified.",
     "url": "https://gov.mb.ca/education/childcare/students_workforce/ieq/print,index.html"
    },
-   "notes": "To work as an employee in a licensed child care facility you must hold a classification certificate issued by the government. Levels are Child Care Assistant, ECE II and ECE III, based on completed post-secondary education; a 40-hour course is part of the CCA pathway.",
+   "notes": "To work as an employee in a licensed child care facility you must hold a classification certificate issued by the government. Levels are Child Care Assistant, ECE II and ECE III, based on completed post-secondary education; a 40-hour course is part of the CCA pathway. The page says licensed family home-based providers do not need classification but must complete the 40-hour course within their first year.",
    "sourceId": "reg-ece-mb",
    "sourceUrl": "https://gov.mb.ca/education/childcare/students_workforce/classification.html",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4471,6 +4663,7 @@
    "notes": "To work as an early childhood educator you must be registered with the College of Early Childhood Educators. A diploma or equivalent education is needed first; one-time application and annual fees apply (see Ontario.ca for current amounts).",
    "sourceId": "reg-ece-on",
    "sourceUrl": "https://www.ontario.ca/page/become-registered-early-childhood-educator",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4480,16 +4673,17 @@
    "status": "varies",
    "requirement": "qualification",
    "regulator": {
-    "name": "Ministere de la Famille (Service quebecois de certification du personnel educateur de la petite enfance)",
+    "name": "Ministère de la Famille (Service québécois de certification du personnel éducateur de la petite enfance)",
     "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur"
    },
    "internationalRoute": {
     "summary": "For a diploma obtained outside Canada, the application needs the comparative evaluation of studies issued by Quebec's immigration ministry plus the transcript. Page is in French.",
     "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur"
    },
-   "notes": "Qualified educators hold a college diploma (DEC) in early childhood education techniques or a recognized equivalent. The government page says a person can work as non-qualified educator staff and obtain qualification while employed. Certification is an official recognition issued by the Service quebecois de certification.",
+   "notes": "Qualified educators hold a college diploma (DEC) in early childhood education techniques or a recognized equivalent. The government page says a person can work as non-qualified educator staff and obtain qualification while employed. Certification is an official recognition issued by the Service québécois de certification.",
    "sourceId": "reg-ece-qc",
    "sourceUrl": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4502,9 +4696,10 @@
     "name": "Government of the Northwest Territories, Early Learning and Child Care (Recognition of Qualifications)",
     "url": "https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees"
    },
-   "notes": "Staff in licensed centre-based facilities are certified (levels A, 1 to 4 plus a 4-month provisional certification for new hires; educators must become certified before it ends). No application fee is stated. Non-residents with a job offer from a licensed centre are eligible, with certificates issued on arrival.",
+   "notes": "Staff in licensed centre-based facilities are certified by the GNWT (levels A and 1 to 4, plus a 4-month provisional certification for new hires, who must apply and become certified before it ends). The page states no application fee. Non-residents with a job offer from a licensed centre are eligible, with certificates issued on arrival. The page is marked as no longer updated; check gnwt.ca.",
    "sourceId": "reg-ece-nt",
    "sourceUrl": "https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4521,9 +4716,10 @@
     "summary": "Internationally trained ECEs have credentials evaluated (IQAS) and then validated by the province; a validated credential can affect the wage rate, and applicants without validated credentials can still apply for entry-level jobs with on-the-job training.",
     "url": "https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html"
    },
-   "notes": "Licensing Regulation 2018-11 (s. 11): administrators and educators must hold valid first aid and CPR certificates; an educator without a one-year Early Childhood Education Certificate (or Minister-accepted equivalent) must have completed the Introduction to Early Childhood Education course; in full- and part-time centres an administrator or at least 25% of educators, and since 1 July 2020 at least 50% of educators and the administrator, must hold the one-year certificate or equivalent. No individual licence or registry applies.",
+   "notes": "Licensing Regulation 2018-11 (s. 11): administrators and educators must hold valid first aid and CPR certificates; an educator without a one-year Early Childhood Education Certificate (or Minister-accepted equivalent) must have completed the Introduction to Early Childhood Education course; in full- and part-time centres an administrator or at least 25% of educators, and since 1 July 2020 at least 50% of educators and the administrator, must hold the one-year certificate or equivalent.",
    "sourceId": "reg-ece-nb-reg",
    "sourceUrl": "https://laws.gnb.ca/en/document/cr/2018-11",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4536,9 +4732,10 @@
     "name": "Government of Newfoundland and Labrador, Department of Education (child care certification under the Child Care Regulations)",
     "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm"
    },
-   "notes": "The Child Care Regulations (NLR 39/17) set out certification: trainee certification (valid one year) and levels based on early childhood education diplomas, each requiring an orientation course; other certification is valid up to 3 years. Section 17 lets the minister waive a certification requirement for a caregiver in a specific service for up to one year, which presupposes certification is required. The Early Learning Gateway shows certification reviewed by AECENL.",
+   "notes": "Child Care Regulations (NLR 39/17), s. 16(3): a person may not be a caregiver, or count in the caregiver-to-child ratio, unless they hold certification for the type of facility, at the level the regulations require, for the age range of the children assigned, and are at least 18. Certification is trainee (valid one year) or a level based on early childhood education diplomas, each with an orientation course; other certification is valid up to 3 years (ss. 11-12). Under s. 17 a manager may waive a certification requirement for a caregiver in a specific child care service for up to one year, renewable up to 4 times. The Early Learning Gateway shows certification reviewed by AECENL.",
    "sourceId": "reg-ece-nl-reg",
    "sourceUrl": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4551,9 +4748,10 @@
     "name": "Government of Nova Scotia, Department of Education and Early Childhood Development (Early Childhood Classification Services)",
     "url": "https://www.ednet.ns.ca/earlyyears/pd"
    },
-   "notes": "Under the regulations, at least two-thirds of staff working directly with children in a full-day or part-day program must hold a level 1, 2 or 3 classification (school-age programs may also count school-age training approval). Classifications are issued by the Minister. The consolidation read is unofficial.",
+   "notes": "Early Learning and Child Care Regulations: at least two-thirds of staff working directly with children in a full-day or part-day program must hold a level 1, 2 or 3 classification (school-age programs may also count school-age training approval), issued by the Minister. Under s. 37, every staff person who works directly with children must complete the orientation training (or post-secondary early childhood courses the Minister considers comparable) and give proof to the Minister. The consolidation read is unofficial.",
    "sourceId": "reg-ece-ns-reg",
    "sourceUrl": "https://novascotia.ca/just/regulations/regs/elcc.htm",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4566,9 +4764,10 @@
     "name": "Early Learning and Child Care Board (Government of Prince Edward Island)",
     "url": "https://earlyyearspei.princeedwardisland.ca/join-profession"
    },
-   "notes": "PEI pages and legislation PDFs refused automated access (HTTP 403) so no statement could be read directly: official page refused automated access; check the regulator. The regulator link is kept.",
+   "notes": "PEI pages and legislation PDFs refused automated access so no statement could be read directly: official page refused automated access; check the regulator. The regulator link is kept.",
    "sourceId": "reg-ece-pei",
    "sourceUrl": "https://earlyyearspei.princeedwardisland.ca/join-profession",
+   "sourceRead": false,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4581,9 +4780,10 @@
     "name": "Government of Yukon, Early Learning and Child Care Branch",
     "url": "https://yukon.ca/en/apply-early-childhood-educator-certification"
    },
-   "notes": "Yukon pages (certification application, guide, guidelines) and legislation refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
+   "notes": "Yukon pages (certification application, guide, guidelines) and legislation refused automated access: official page refused automated access; check the regulator. ",
    "sourceId": "reg-ece-yt",
    "sourceUrl": "https://yukon.ca/en/apply-early-childhood-educator-certification",
+   "sourceRead": false,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4596,9 +4796,10 @@
     "name": "Government of Nunavut, Department of Education, Early Learning and Child Care",
     "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0"
    },
-   "notes": "Nunavut pages and the nunavutlegislation.ca regulation downloads refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
+   "notes": "Nunavut pages and the nunavutlegislation.ca regulation downloads refused automated access: official page refused automated access; check the regulator. ",
    "sourceId": "reg-ece-nu",
    "sourceUrl": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
+   "sourceRead": false,
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
@@ -4615,6 +4816,7 @@
    "notes": "All cannabis retail employees, managers and store authorization holders must complete an AGCO Board-approved cannabis retail employee training program before their first day of work; this includes deliveries and security services. CannSell describes itself as AGCO-approved.",
    "sourceId": "reg-can-on",
    "sourceUrl": "https://agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4628,9 +4830,10 @@
     "name": "Alberta Gaming, Liquor and Cannabis (AGLC)",
     "url": "https://aglc.ca/cannabis"
    },
-   "notes": "Employees of licensed cannabis stores (owners, managers, supervisors, retailers, cashiers and some security staff) require AGLC SellSafe certification, an online program. Alberta's ProServe (liquor) is a separate program.",
+   "notes": "Employees of licensed cannabis stores (owners, managers, supervisors, retailers, cashiers and some security staff) require AGLC SellSafe certification, an online program. AGLC says new employees must be certified within 30 days of their employment start date. Alberta's ProServe (liquor) is a separate program.",
    "sourceId": "reg-can-ab",
    "sourceUrl": "https://aglc.ca/cannabis/working-cannabis-industry/requirements-retail-staff",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4647,6 +4850,7 @@
    "notes": "SLGA's policy manual says staff in a cannabis retail store must complete the CannaSell SK Responsible Cannabis Sales training before selling or providing services related to cannabis.",
    "sourceId": "reg-can-sk",
    "sourceUrl": "https://www.slga.com/-/media/slga/files/permits-and-licences/cannabis/cannabis-regulatory-policy-manual-june-23.pdf",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4660,9 +4864,10 @@
     "name": "Liquor, Gaming and Cannabis Authority of Manitoba (LGCA)",
     "url": "https://lgcamb.ca/"
    },
-   "notes": "LGCA states Smart Choices is its certification program required for hospitality and cannabis industry employees. The cannabis retail section was not read in detail.",
+   "notes": "LGCA says managers and staff who sell cannabis in a licensed retail store must complete the Smart Choices Cannabis Retail Certification before beginning work (separate from Smart Choices liquor service training).",
    "sourceId": "reg-can-mb",
    "sourceUrl": "https://lgcamb.ca/social-responsibility/smart-choices-certification/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4676,9 +4881,10 @@
     "name": "BC Liquor and Cannabis Regulation Branch",
     "url": "https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing"
    },
-   "notes": "A 2021 provincial news release announced removal of security verification requirements for cannabis retail workers (licensees and their associates remain screened). No other worker-level training or licence requirement was confirmed, so status is unknown rather than 'not regulated'.",
+   "notes": "A 2021 provincial news release announced removal of security verification requirements for cannabis retail workers (licensees and their associates remain screened). No other worker-level training or licence requirement was confirmed, so status is 'Not confirmed' rather than 'not regulated'.",
    "sourceId": "reg-can-bc",
    "sourceUrl": "https://news.gov.bc.ca/releases/2021PSSG0051-001120",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4689,12 +4895,13 @@
    "requirement": null,
    "variant": "cannabis-retail-store-worker",
    "regulator": {
-    "name": "Societe quebecoise du cannabis (SQDC) / Gouvernement du Quebec",
+    "name": "Société québécoise du cannabis (SQDC) / Gouvernement du Québec",
     "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief"
    },
-   "notes": "Only the SQDC is authorized to sell cannabis at retail in Quebec; staff are its employees. The page does not describe any separate worker licence or training requirement, and absence from the page is not treated as proof, so status stays unknown. Persons under 21 may not enter a retail outlet, with an exception for certain SQDC employees aged 18 to 20.",
+   "notes": "Only the SQDC is authorized to sell cannabis at retail in Quebec; staff are its employees. The page does not describe any separate worker licence or training requirement, and absence from the page is not treated as proof, so status stays 'Not confirmed'. Persons under 21 may not enter a retail outlet, with an exception for certain SQDC employees aged 18 to 20.",
    "sourceId": "reg-can-qc",
    "sourceUrl": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4711,6 +4918,7 @@
    "notes": "The NSLC is the only authorized retailer of recreational cannabis in Nova Scotia (provincial page); staff are NSLC employees. No separate worker licence or training requirement was found on the pages read.",
    "sourceId": "reg-can-ns",
    "sourceUrl": "https://novascotia.ca/cannabis/laws/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4727,6 +4935,7 @@
    "notes": "Cannabis is sold by NLC-licensed private retailers. The licence conditions in the Cannabis Retail Licensing Regulations bind retailers and their employees (pricing, no gifts, no inducements) but no worker training or personal licence provision was found in the sections read, which is not proof that none exists.",
    "sourceId": "reg-can-nl",
    "sourceUrl": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4743,6 +4952,7 @@
    "notes": "Cannabis NB's site lists its own stores and authorized private retailers. No official page stating a worker licence or training rule was found.",
    "sourceId": "reg-can-nb",
    "sourceUrl": "https://www.cannabis-nb.com/",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4759,6 +4969,7 @@
    "notes": "The NTLCC offers the free CannSell online training for cannabis retail owners, managers and employees. The page says completion will eventually become a requirement for all retail vendors and staff under the Cannabis Retail Vendor Handbook; it does not say it is mandatory now, and the site is marked as no longer updated.",
    "sourceId": "reg-can-nt",
    "sourceUrl": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4772,9 +4983,10 @@
     "name": "PEI Cannabis Management Corporation",
     "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis"
    },
-   "notes": "PEI page refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
+   "notes": "PEI page refused automated access: official page refused automated access; check the regulator. ",
    "sourceId": "reg-can-pei",
    "sourceUrl": "https://www.princeedwardisland.ca/en/information/selling-cannabis",
+   "sourceRead": false,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4788,9 +5000,10 @@
     "name": "Yukon Liquor Corporation / Cannabis Licensing Board",
     "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies"
    },
-   "notes": "Yukon pages refused automated access (HTTP 403): official page refused automated access; check the regulator. Retail is by licensed private retailers.",
+   "notes": "Yukon pages refused automated access: official page refused automated access; check the regulator. Retail is by licensed private retailers.",
    "sourceId": "reg-can-yt",
    "sourceUrl": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
+   "sourceRead": false,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4804,9 +5017,10 @@
     "name": "Government of Nunavut, Department of Finance (Nunavut Liquor and Cannabis Commission)",
     "url": "https://gov.nu.ca/en/finance/cannabis"
    },
-   "notes": "Nunavut page refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
+   "notes": "Nunavut page refused automated access: official page refused automated access; check the regulator. ",
    "sourceId": "reg-can-nu",
    "sourceUrl": "https://gov.nu.ca/en/finance/cannabis",
+   "sourceRead": false,
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4824,12 +5038,13 @@
     "Behaviour Analyst"
    ],
    "internationalRoute": {
-    "summary": "The College's applicant menu lists an Entry Level Route (supervised practice) and an examination for behaviour analysts; transitional routes were time-limited, so applicants should confirm current routes with the College.",
+    "summary": "The College's applicant menu lists an Entry Level Route (supervised practice) and an examination for behaviour analysts. The College's transitional routes for existing practitioners closed on 30 June 2026, so new applicants should confirm current routes with the College.",
     "url": "https://cpbao.ca/"
    },
    "notes": "Since the Psychology and Applied Behaviour Analysis Act, 2021 was proclaimed on 1 July 2024, 'Behaviour Analyst' is a restricted title in Ontario, limited to people registered with the College as Behaviour Analysts (College guidance, read). Behaviour analysts are not authorized to perform controlled acts, and the Act does not restrict competent registered professionals from practising ABA techniques, so the practice itself is not restricted; the title is. Ontario.ca lists applied behaviour analysis among regulated health professions.",
    "sourceId": "reg-ba-on-college-faq",
    "sourceUrl": "https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services",
+   "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "behaviour-analysts"
   }

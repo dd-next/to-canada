@@ -25,7 +25,7 @@ from common.standalone import is_standalone, preserve, validate as validate_stan
 
 ROOT = Path(__file__).resolve().parents[1]
 ORDER = ['geo', 'housing', 'work', 'immigration', 'regulation']
-VOLATILE = {'builtAt', 'computedAt', 'retrievedAt', 'lastCheckedAt', 'lastSuccessfulCheckAt', 'checkedAt', 'runId'}
+VOLATILE = {'builtAt', 'generatedAt', 'computedAt', 'retrievedAt', 'lastCheckedAt', 'lastSuccessfulCheckAt', 'checkedAt', 'runId'}
 
 
 def now() -> str:

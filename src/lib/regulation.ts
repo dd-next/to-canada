@@ -62,14 +62,29 @@ export function postingProvinces(job: DirectoryPosting, places: Map<string, Plac
 /**
  * Occupation mapping for job postings that is documented in docs/DATA_CONTRACT.md:
  *  - ECE postings (field "ece") -> 42202;
- *  - cannabis STORE roles (SNDL postings titled keyholder / store supervisor / store manager / budtender style) -> 64100, variant cannabis-retail-store-worker;
+ *  - cannabis STORE roles (SNDL postings titled keyholder / store supervisor / store manager / budtender) -> 64100, variant cannabis-retail-store-worker;
  *  - postings whose title names a behaviour analyst or BCBA -> 41301, variant behaviour-analyst.
  * Anything else gets no regulation badge.
  */
+/** ECE roles the Ontario registration rule does not cover: assistants (ECA) and anything not clearly an ECE role. */
+const ON_ECE_ROLE = /\b(early childhood educator|RECE|ECE)\b/i;
+const ASSISTANT_ROLE = /\bassistants?\b|\bECA\b/i;
+
+/**
+ * Whether a record's requirement applies to the role: Ontario registers educators (RECE), not assistants, so no Ontario
+ * ECE badge on assistant postings or on a group header that covers educators and assistants (title null).
+ */
+export function recordAppliesToRole(record: RegulationRecord, title: string | null): boolean {
+  if (record.noc === '42202' && record.jurisdiction === 'ON') {
+    return title !== null && ON_ECE_ROLE.test(title) && !ASSISTANT_ROLE.test(title);
+  }
+  return true;
+}
+
 export function regulationTarget(job: DirectoryPosting): { noc: string; variant?: string } | null {
   if (job.fields?.length === 1 && job.fields[0] === 'ece') return { noc: '42202' };
   if (/\b(behaviou?r analyst|BCBA)\b/i.test(job.title)) return { noc: '41301', variant: 'behaviour-analyst' };
-  if (job.collections.includes('sndl-cannabis-careers') && /^(interim multi unit )?(keyholder|store (supervisor|manager)|budtender|supervisor)\b/i.test(job.title)) {
+  if (job.collections.includes('sndl-cannabis-careers') && /^(interim multi unit )?(keyholder|store (supervisor|manager)|budtender)\b/i.test(job.title)) {
     return { noc: '64100', variant: 'cannabis-retail-store-worker' };
   }
   return null;
