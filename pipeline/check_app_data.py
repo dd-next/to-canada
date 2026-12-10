@@ -87,7 +87,7 @@ for o in obs:
         continue  # missing values are shown as missing; their geo only says what was looked up
     if lvl == "province" and "provincial_value" not in fl:
         fails.append(f"province-level value not flagged: {o['placeId']} {o['metricId']}")
-    if lvl == "economic_region" and "regional_value" not in fl and o["metricId"].startswith(("lfs_", "imm_")):
+    if lvl == "economic_region" and "regional_value" not in fl and o["metricId"].startswith(("lfs_", "imm_", "jvws_")):
         fails.append(f"ER-level value not flagged: {o['placeId']} {o['metricId']}")
     if p["id"] in ("ottawa", "gatineau") and lvl == "cma" and "cma_wide" not in fl and o["metricId"].startswith(("rent_", "lfs_", "imm_")):
         fails.append(f"Ottawa–Gatineau CMA-wide value not flagged: {o['placeId']} {o['metricId']}")
@@ -132,6 +132,45 @@ check(all(outlooks["geos"][k]["level"] in ("economic_region", "province") for k 
 check(bool(all_keys), "Outlook cells exist for places' regions")
 
 
+# Job Vacancy and Wage Survey: shape, quality handling, honest levels, region coverage, layer values.
+jv = json.loads((D / "vacancies.json").read_text())
+jv_sources = {r["id"]: r for r in json.loads((D / "sources.json").read_text())}
+check(jv.get("sourceId") in jv_sources and jv.get("occupationSourceId") in jv_sources, "JVWS source records exist for both tables")
+check(re.fullmatch(r"20\d{2}-Q[1-4]", jv.get("latest", "")) is not None and jv.get("periods", [""])[-1] == jv.get("latest") and len(jv.get("periods", [])) >= 8,
+      f"JVWS history has at least 8 quarters ending at the latest ({len(jv.get('periods', []))} to {jv.get('latest')})")
+check(jv.get("seasonalAdjustment") == "unadjusted" and jv.get("frequency") == "quarterly" and bool(jv.get("released")), "JVWS frequency, seasonal adjustment and release date recorded")
+n_periods = len(jv.get("periods", []))
+bad_region = []
+for key, e in jv.get("region", {}).items():
+    for stat in ("vacancies", "employees", "rate", "wage"):
+        vals, q = e.get(stat, []), e.get(stat + "Q", "")
+        if len(vals) != n_periods or len(q) != n_periods or any((v is None) == (c in "ABCDE") for v, c in zip(vals, q)) or any(v is not None and v <= 0 for v in vals):
+            bad_region.append((key, stat))
+check(bool(jv.get("region")) and not bad_region, f"JVWS region series: aligned, letters match values, no zero-filled missing ({bad_region[:3]})")
+check(all(0 < v < 40 for e in jv["region"].values() for v in e["rate"] if v is not None), "JVWS vacancy rates are plausible percentages")
+primary_ers = {p["geo"]["economicRegions"][0]["id"] for p in places.values()}
+check(primary_ers <= set(jv.get("region", {})) and primary_ers <= set(jv.get("geos", {})), f"JVWS covers every place's primary economic region (missing {sorted(primary_ers - set(jv.get('region', {})))})")
+parts = [(noc, key, i, part) for noc, cells in jv.get("byNoc", {}).items() for key, pair in cells.items() for i, part in enumerate(pair) if part is not None]
+# A vacancy count can be a published 0 (Statistics Canada rounds counts to the nearest 5); an offered wage can never be 0.
+check(bool(parts) and all(noc.startswith(part[0]) and 1 <= len(part[0]) <= 5 and part[1] is not None and part[1] >= (0 if i == 0 else 0.01) and part[2] in "ABCDE" and part[3] in (0, 1) for noc, _, i, part in parts),
+      "JVWS occupation values are published values of the unit group or a parent group, with a quality letter; no null, no zero wage")
+check(all(key in jv["geos"] for cells in jv["byNoc"].values() for key in cells), "JVWS occupation cells point at described geographies")
+check(all(c in jv["classes"] for _, _, _, p in parts for c in [p[0]] if len(c) < 5), "JVWS parent groups used have a title")
+unit_group_share = sum(1 for _, _, _, part in parts if len(part[0]) == 5) / max(1, len(parts))
+check(0.2 < unit_group_share < 1, f"JVWS occupation levels are mixed (unit-group share {unit_group_share:.0%}), not all forced to one level")
+check(set(jv["byNoc"]) <= {o["noc"] for o in json.loads((D / "occupations.json").read_text())}, "JVWS NOC codes are NOC 2021 unit groups in occupations.json")
+for metric in ("jvws_vacancy_rate", "jvws_offered_wage"):
+    m = metrics.get(metric)
+    rows = [o for o in obs if o["metricId"] == metric]
+    check(m is not None and m.get("mapLayer") and m["category"] == "work" and m["geoLevel"] == "economic_region" and len(rows) == len(places),
+          f"{metric}: map layer in Work, one observation per place ({len(rows)})")
+    check(all(o["period"] == jv["latest"] and "regional_value" in o.get("flags", []) and o["geo"]["level"] == "economic_region" and o["sourceId"] == jv["sourceId"] for o in rows),
+          f"{metric}: latest quarter, economic-region geography, flagged regional_value")
+    check(all((o["value"] is None) == bool(set(o.get("flags", [])) & {"suppressed", "not_available", "too_unreliable"}) for o in rows), f"{metric}: missing values carry a reason, present values none")
+toronto_rate = next(o for o in obs if o["placeId"] == "toronto" and o["metricId"] == "jvws_vacancy_rate")
+check(toronto_rate["value"] == jv["region"]["3530"]["rate"][-1], "Toronto vacancy-rate observation equals the last point of the region series")
+
+
 def value(pid: str, mid: str):
     for o in obs:
         if o["placeId"] == pid and o["metricId"] == mid:
@@ -174,6 +213,15 @@ if VERIFY_SOURCES:
                            and "Seasonally adjusted" in json.dumps(r) and "Estimate" in json.dumps(r))
         raw = [float(r["VALUE"]) for r in rows if r["VALUE"]]
         check(bool(raw) and abs(raw[0] - o["value"]) < 0.05, f"Kelowna unemployment {o['period']}: app {o['value']} vs StatCan {raw[:1]}")
+
+    jv_rows = statcan_row("14100441", lambda r: r["REF_DATE"] == "2026-04" and r["DGUID"] == "2021S05005920" and r["Statistics"] == "Job vacancy rate")
+    jv_obs = value("vancouver", "jvws_vacancy_rate")
+    check(bool(jv_rows) and jv_obs is not None and jv_obs["period"] == "2026-Q2" and abs(float(jv_rows[0]["VALUE"]) - jv_obs["value"]) < 0.05,
+          f"Vancouver JVWS vacancy rate: app {jv_obs and jv_obs['value']} vs StatCan {[r['VALUE'] for r in jv_rows[:1]]}")
+    jv_occ = statcan_row("14100444", lambda r: r["REF_DATE"] == "2026-04" and r["DGUID"] == "2021S05005920" and r["National Occupational Classification"].endswith("[42202]") and r["Statistics"] == "Job vacancies")
+    cell = jv["byNoc"].get("42202", {}).get("5920")
+    check(bool(jv_occ) and bool(cell) and cell[0] is not None and cell[0][0] == "42202" and abs(float(jv_occ[0]["VALUE"]) - cell[0][1]) < 0.5,
+          f"JVWS early-childhood educators, Lower Mainland unit-group vacancies: app {cell and cell[0]} vs StatCan {[r['VALUE'] for r in jv_occ[:1]]}") if jv_occ and jv_occ[0]["VALUE"] else None
 
     wages = json.loads((D / "wages.json").read_text())
     er = places["calgary"]["geo"]["economicRegions"][0]["id"]

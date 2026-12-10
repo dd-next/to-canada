@@ -24666,5 +24666,5089 @@
     "v": 53.9
    }
   ]
+ },
+ {
+  "id": "jvws_vacancy_rate:toronto",
+  "label": "Job vacancy rate, Toronto, Ontario",
+  "unit": "percent",
+  "placeId": "toronto",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "3530",
+   "name": "Toronto, Ontario",
+   "dguid": "2021S05003530",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.0
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.4
+   },
+   {
+    "t": "2023-Q1",
+    "v": 3.8
+   },
+   {
+    "t": "2023-Q2",
+    "v": 3.8
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.5
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.0
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.0
+   },
+   {
+    "t": "2024-Q2",
+    "v": 2.8
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.7
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.5
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.4
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.5
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.4
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.2
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.3
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.5
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:toronto",
+  "label": "Average offered hourly wage, Toronto, Ontario",
+  "unit": "CAD_hour",
+  "placeId": "toronto",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "3530",
+   "name": "Toronto, Ontario",
+   "dguid": "2021S05003530",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 26.15
+   },
+   {
+    "t": "2022-Q4",
+    "v": 27.35
+   },
+   {
+    "t": "2023-Q1",
+    "v": 27.75
+   },
+   {
+    "t": "2023-Q2",
+    "v": 28.15
+   },
+   {
+    "t": "2023-Q3",
+    "v": 27.8
+   },
+   {
+    "t": "2023-Q4",
+    "v": 28.7
+   },
+   {
+    "t": "2024-Q1",
+    "v": 29.9
+   },
+   {
+    "t": "2024-Q2",
+    "v": 29.35
+   },
+   {
+    "t": "2024-Q3",
+    "v": 30.3
+   },
+   {
+    "t": "2024-Q4",
+    "v": 31.0
+   },
+   {
+    "t": "2025-Q1",
+    "v": 31.7
+   },
+   {
+    "t": "2025-Q2",
+    "v": 31.5
+   },
+   {
+    "t": "2025-Q3",
+    "v": 31.2
+   },
+   {
+    "t": "2025-Q4",
+    "v": 32.95
+   },
+   {
+    "t": "2026-Q1",
+    "v": 32.8
+   },
+   {
+    "t": "2026-Q2",
+    "v": 31.55
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:montreal",
+  "label": "Job vacancy rate, Montréal, Quebec",
+  "unit": "percent",
+  "placeId": "montreal",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "2440",
+   "name": "Montréal, Quebec",
+   "dguid": "2021S05002440",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.7
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.7
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.6
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.4
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.4
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.3
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.1
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.8
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.5
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.5
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.3
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.6
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:montreal",
+  "label": "Average offered hourly wage, Montréal, Quebec",
+  "unit": "CAD_hour",
+  "placeId": "montreal",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "2440",
+   "name": "Montréal, Quebec",
+   "dguid": "2021S05002440",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 25.8
+   },
+   {
+    "t": "2022-Q4",
+    "v": 26.0
+   },
+   {
+    "t": "2023-Q1",
+    "v": 26.45
+   },
+   {
+    "t": "2023-Q2",
+    "v": 26.85
+   },
+   {
+    "t": "2023-Q3",
+    "v": 27.05
+   },
+   {
+    "t": "2023-Q4",
+    "v": 27.85
+   },
+   {
+    "t": "2024-Q1",
+    "v": 28.5
+   },
+   {
+    "t": "2024-Q2",
+    "v": 29.05
+   },
+   {
+    "t": "2024-Q3",
+    "v": 30.15
+   },
+   {
+    "t": "2024-Q4",
+    "v": 30.15
+   },
+   {
+    "t": "2025-Q1",
+    "v": 31.55
+   },
+   {
+    "t": "2025-Q2",
+    "v": 31.05
+   },
+   {
+    "t": "2025-Q3",
+    "v": 30.65
+   },
+   {
+    "t": "2025-Q4",
+    "v": 31.75
+   },
+   {
+    "t": "2026-Q1",
+    "v": 32.35
+   },
+   {
+    "t": "2026-Q2",
+    "v": 31.45
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:vancouver",
+  "label": "Job vacancy rate, Lower Mainland-Southwest, British Columbia",
+  "unit": "percent",
+  "placeId": "vancouver",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "5920",
+   "name": "Lower Mainland-Southwest, British Columbia",
+   "dguid": "2021S05005920",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.9
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.9
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.6
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.8
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.3
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.9
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.9
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.8
+   },
+   {
+    "t": "2024-Q4",
+    "v": 3.2
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.7
+   },
+   {
+    "t": "2026-Q1",
+    "v": 3.0
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.2
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:vancouver",
+  "label": "Average offered hourly wage, Lower Mainland-Southwest, British Columbia",
+  "unit": "CAD_hour",
+  "placeId": "vancouver",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "5920",
+   "name": "Lower Mainland-Southwest, British Columbia",
+   "dguid": "2021S05005920",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 26.55
+   },
+   {
+    "t": "2022-Q4",
+    "v": 27.5
+   },
+   {
+    "t": "2023-Q1",
+    "v": 27.25
+   },
+   {
+    "t": "2023-Q2",
+    "v": 26.25
+   },
+   {
+    "t": "2023-Q3",
+    "v": 27.45
+   },
+   {
+    "t": "2023-Q4",
+    "v": 27.45
+   },
+   {
+    "t": "2024-Q1",
+    "v": 29.0
+   },
+   {
+    "t": "2024-Q2",
+    "v": 28.9
+   },
+   {
+    "t": "2024-Q3",
+    "v": 29.65
+   },
+   {
+    "t": "2024-Q4",
+    "v": 30.85
+   },
+   {
+    "t": "2025-Q1",
+    "v": 31.75
+   },
+   {
+    "t": "2025-Q2",
+    "v": 29.9
+   },
+   {
+    "t": "2025-Q3",
+    "v": 31.25
+   },
+   {
+    "t": "2025-Q4",
+    "v": 31.85
+   },
+   {
+    "t": "2026-Q1",
+    "v": 31.7
+   },
+   {
+    "t": "2026-Q2",
+    "v": 30.95
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:calgary",
+  "label": "Job vacancy rate, Calgary, Alberta",
+  "unit": "percent",
+  "placeId": "calgary",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "4830",
+   "name": "Calgary, Alberta",
+   "dguid": "2021S05004830",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 4.8
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.4
+   },
+   {
+    "t": "2023-Q1",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q2",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.6
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.4
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.2
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.2
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.1
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.6
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.6
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.5
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.8
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:calgary",
+  "label": "Average offered hourly wage, Calgary, Alberta",
+  "unit": "CAD_hour",
+  "placeId": "calgary",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "4830",
+   "name": "Calgary, Alberta",
+   "dguid": "2021S05004830",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 25.1
+   },
+   {
+    "t": "2022-Q4",
+    "v": 26.0
+   },
+   {
+    "t": "2023-Q1",
+    "v": 25.6
+   },
+   {
+    "t": "2023-Q2",
+    "v": 25.4
+   },
+   {
+    "t": "2023-Q3",
+    "v": 26.5
+   },
+   {
+    "t": "2023-Q4",
+    "v": 27.85
+   },
+   {
+    "t": "2024-Q1",
+    "v": 27.05
+   },
+   {
+    "t": "2024-Q2",
+    "v": 27.35
+   },
+   {
+    "t": "2024-Q3",
+    "v": 26.5
+   },
+   {
+    "t": "2024-Q4",
+    "v": 27.85
+   },
+   {
+    "t": "2025-Q1",
+    "v": 28.6
+   },
+   {
+    "t": "2025-Q2",
+    "v": 27.1
+   },
+   {
+    "t": "2025-Q3",
+    "v": 28.85
+   },
+   {
+    "t": "2025-Q4",
+    "v": 29.45
+   },
+   {
+    "t": "2026-Q1",
+    "v": 29.05
+   },
+   {
+    "t": "2026-Q2",
+    "v": 28.4
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:edmonton",
+  "label": "Job vacancy rate, Edmonton, Alberta",
+  "unit": "percent",
+  "placeId": "edmonton",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "4860",
+   "name": "Edmonton, Alberta",
+   "dguid": "2021S05004860",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 4.7
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.0
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.1
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.5
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.3
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.7
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.5
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.7
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.4
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.5
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.6
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:edmonton",
+  "label": "Average offered hourly wage, Edmonton, Alberta",
+  "unit": "CAD_hour",
+  "placeId": "edmonton",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "4860",
+   "name": "Edmonton, Alberta",
+   "dguid": "2021S05004860",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 24.4
+   },
+   {
+    "t": "2022-Q4",
+    "v": 24.95
+   },
+   {
+    "t": "2023-Q1",
+    "v": 25.95
+   },
+   {
+    "t": "2023-Q2",
+    "v": 25.0
+   },
+   {
+    "t": "2023-Q3",
+    "v": 24.5
+   },
+   {
+    "t": "2023-Q4",
+    "v": 26.65
+   },
+   {
+    "t": "2024-Q1",
+    "v": 26.3
+   },
+   {
+    "t": "2024-Q2",
+    "v": 25.55
+   },
+   {
+    "t": "2024-Q3",
+    "v": 27.0
+   },
+   {
+    "t": "2024-Q4",
+    "v": 26.0
+   },
+   {
+    "t": "2025-Q1",
+    "v": 26.85
+   },
+   {
+    "t": "2025-Q2",
+    "v": 27.1
+   },
+   {
+    "t": "2025-Q3",
+    "v": 27.35
+   },
+   {
+    "t": "2025-Q4",
+    "v": 27.4
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.9
+   },
+   {
+    "t": "2026-Q2",
+    "v": 27.9
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:ottawa",
+  "label": "Job vacancy rate, Ottawa, Ontario",
+  "unit": "percent",
+  "placeId": "ottawa",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "3510",
+   "name": "Ottawa, Ontario",
+   "dguid": "2021S05003510",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.5
+   },
+   {
+    "t": "2022-Q4",
+    "v": 5.0
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.0
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.2
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.5
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.0
+   },
+   {
+    "t": "2024-Q2",
+    "v": 2.9
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.1
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.4
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.4
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.1
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.1
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.8
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:ottawa",
+  "label": "Average offered hourly wage, Ottawa, Ontario",
+  "unit": "CAD_hour",
+  "placeId": "ottawa",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "3510",
+   "name": "Ottawa, Ontario",
+   "dguid": "2021S05003510",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 24.75
+   },
+   {
+    "t": "2022-Q4",
+    "v": 24.95
+   },
+   {
+    "t": "2023-Q1",
+    "v": 25.75
+   },
+   {
+    "t": "2023-Q2",
+    "v": 25.35
+   },
+   {
+    "t": "2023-Q3",
+    "v": 25.35
+   },
+   {
+    "t": "2023-Q4",
+    "v": 26.2
+   },
+   {
+    "t": "2024-Q1",
+    "v": 29.1
+   },
+   {
+    "t": "2024-Q2",
+    "v": 27.9
+   },
+   {
+    "t": "2024-Q3",
+    "v": 27.95
+   },
+   {
+    "t": "2024-Q4",
+    "v": 29.8
+   },
+   {
+    "t": "2025-Q1",
+    "v": 31.05
+   },
+   {
+    "t": "2025-Q2",
+    "v": 29.7
+   },
+   {
+    "t": "2025-Q3",
+    "v": 29.3
+   },
+   {
+    "t": "2025-Q4",
+    "v": 31.25
+   },
+   {
+    "t": "2026-Q1",
+    "v": 31.3
+   },
+   {
+    "t": "2026-Q2",
+    "v": 30.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:gatineau",
+  "label": "Job vacancy rate, Outaouais, Quebec",
+  "unit": "percent",
+  "placeId": "gatineau",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "2460",
+   "name": "Outaouais, Quebec",
+   "dguid": "2021S05002460",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.7
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.8
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.7
+   },
+   {
+    "t": "2023-Q2",
+    "v": 5.2
+   },
+   {
+    "t": "2023-Q3",
+    "v": 5.0
+   },
+   {
+    "t": "2023-Q4",
+    "v": 4.0
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.7
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.2
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.5
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.9
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.2
+   },
+   {
+    "t": "2025-Q4",
+    "v": 1.9
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.1
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.7
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:gatineau",
+  "label": "Average offered hourly wage, Outaouais, Quebec",
+  "unit": "CAD_hour",
+  "placeId": "gatineau",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "2460",
+   "name": "Outaouais, Quebec",
+   "dguid": "2021S05002460",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 21.95
+   },
+   {
+    "t": "2022-Q4",
+    "v": 22.95
+   },
+   {
+    "t": "2023-Q1",
+    "v": 22.5
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.65
+   },
+   {
+    "t": "2023-Q3",
+    "v": 24.35
+   },
+   {
+    "t": "2023-Q4",
+    "v": 24.45
+   },
+   {
+    "t": "2024-Q1",
+    "v": 25.0
+   },
+   {
+    "t": "2024-Q2",
+    "v": 24.75
+   },
+   {
+    "t": "2024-Q3",
+    "v": 26.45
+   },
+   {
+    "t": "2024-Q4",
+    "v": 27.6
+   },
+   {
+    "t": "2025-Q1",
+    "v": 28.95
+   },
+   {
+    "t": "2025-Q2",
+    "v": 28.05
+   },
+   {
+    "t": "2025-Q3",
+    "v": 27.45
+   },
+   {
+    "t": "2025-Q4",
+    "v": 27.5
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.7
+   },
+   {
+    "t": "2026-Q2",
+    "v": 28.3
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:winnipeg",
+  "label": "Job vacancy rate, Winnipeg, Manitoba",
+  "unit": "percent",
+  "placeId": "winnipeg",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "4650",
+   "name": "Winnipeg, Manitoba",
+   "dguid": "2021S05004650",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.2
+   },
+   {
+    "t": "2022-Q4",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.5
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.2
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.6
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.6
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.3
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.3
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.0
+   },
+   {
+    "t": "2024-Q4",
+    "v": 3.0
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.5
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.7
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.9
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:winnipeg",
+  "label": "Average offered hourly wage, Winnipeg, Manitoba",
+  "unit": "CAD_hour",
+  "placeId": "winnipeg",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "4650",
+   "name": "Winnipeg, Manitoba",
+   "dguid": "2021S05004650",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 22.15
+   },
+   {
+    "t": "2022-Q4",
+    "v": 22.6
+   },
+   {
+    "t": "2023-Q1",
+    "v": 22.95
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.35
+   },
+   {
+    "t": "2023-Q3",
+    "v": 24.0
+   },
+   {
+    "t": "2023-Q4",
+    "v": 23.25
+   },
+   {
+    "t": "2024-Q1",
+    "v": 24.6
+   },
+   {
+    "t": "2024-Q2",
+    "v": 24.7
+   },
+   {
+    "t": "2024-Q3",
+    "v": 24.75
+   },
+   {
+    "t": "2024-Q4",
+    "v": 25.05
+   },
+   {
+    "t": "2025-Q1",
+    "v": 24.95
+   },
+   {
+    "t": "2025-Q2",
+    "v": 25.5
+   },
+   {
+    "t": "2025-Q3",
+    "v": 26.4
+   },
+   {
+    "t": "2025-Q4",
+    "v": 25.5
+   },
+   {
+    "t": "2026-Q1",
+    "v": 27.2
+   },
+   {
+    "t": "2026-Q2",
+    "v": 26.0
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:quebec-city",
+  "label": "Job vacancy rate, Capitale-Nationale, Quebec",
+  "unit": "percent",
+  "placeId": "quebec-city",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "2420",
+   "name": "Capitale-Nationale, Quebec",
+   "dguid": "2021S05002420",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 7.0
+   },
+   {
+    "t": "2022-Q4",
+    "v": 6.2
+   },
+   {
+    "t": "2023-Q1",
+    "v": 6.0
+   },
+   {
+    "t": "2023-Q2",
+    "v": 6.1
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.7
+   },
+   {
+    "t": "2023-Q4",
+    "v": 4.1
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.4
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.1
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.3
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.8
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:quebec-city",
+  "label": "Average offered hourly wage, Capitale-Nationale, Quebec",
+  "unit": "CAD_hour",
+  "placeId": "quebec-city",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "2420",
+   "name": "Capitale-Nationale, Quebec",
+   "dguid": "2021S05002420",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 23.9
+   },
+   {
+    "t": "2022-Q4",
+    "v": 24.0
+   },
+   {
+    "t": "2023-Q1",
+    "v": 24.2
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.25
+   },
+   {
+    "t": "2023-Q3",
+    "v": 24.5
+   },
+   {
+    "t": "2023-Q4",
+    "v": 25.75
+   },
+   {
+    "t": "2024-Q1",
+    "v": 26.05
+   },
+   {
+    "t": "2024-Q2",
+    "v": 25.35
+   },
+   {
+    "t": "2024-Q3",
+    "v": 27.15
+   },
+   {
+    "t": "2024-Q4",
+    "v": 27.65
+   },
+   {
+    "t": "2025-Q1",
+    "v": 28.5
+   },
+   {
+    "t": "2025-Q2",
+    "v": 27.45
+   },
+   {
+    "t": "2025-Q3",
+    "v": 28.3
+   },
+   {
+    "t": "2025-Q4",
+    "v": 28.25
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.6
+   },
+   {
+    "t": "2026-Q2",
+    "v": 28.25
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:hamilton",
+  "label": "Job vacancy rate, Hamilton-Niagara Peninsula, Ontario",
+  "unit": "percent",
+  "placeId": "hamilton",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "3550",
+   "name": "Hamilton-Niagara Peninsula, Ontario",
+   "dguid": "2021S05003550",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.7
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.9
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.3
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.4
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.0
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.4
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.2
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.2
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.8
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.3
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.4
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.9
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.1
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.5
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.8
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:hamilton",
+  "label": "Average offered hourly wage, Hamilton-Niagara Peninsula, Ontario",
+  "unit": "CAD_hour",
+  "placeId": "hamilton",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "3550",
+   "name": "Hamilton-Niagara Peninsula, Ontario",
+   "dguid": "2021S05003550",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 22.2
+   },
+   {
+    "t": "2022-Q4",
+    "v": 23.35
+   },
+   {
+    "t": "2023-Q1",
+    "v": 24.35
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.6
+   },
+   {
+    "t": "2023-Q3",
+    "v": 24.6
+   },
+   {
+    "t": "2023-Q4",
+    "v": 25.45
+   },
+   {
+    "t": "2024-Q1",
+    "v": 26.25
+   },
+   {
+    "t": "2024-Q2",
+    "v": 26.05
+   },
+   {
+    "t": "2024-Q3",
+    "v": 26.2
+   },
+   {
+    "t": "2024-Q4",
+    "v": 26.65
+   },
+   {
+    "t": "2025-Q1",
+    "v": 27.2
+   },
+   {
+    "t": "2025-Q2",
+    "v": 26.2
+   },
+   {
+    "t": "2025-Q3",
+    "v": 25.9
+   },
+   {
+    "t": "2025-Q4",
+    "v": 27.85
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.85
+   },
+   {
+    "t": "2026-Q2",
+    "v": 27.2
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:kitchener-waterloo",
+  "label": "Job vacancy rate, Kitchener-Waterloo-Barrie, Ontario",
+  "unit": "percent",
+  "placeId": "kitchener-waterloo",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "3540",
+   "name": "Kitchener-Waterloo-Barrie, Ontario",
+   "dguid": "2021S05003540",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.8
+   },
+   {
+    "t": "2022-Q4",
+    "v": 5.2
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.4
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.4
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.5
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.2
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.2
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.6
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.5
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.4
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.3
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.4
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.7
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:kitchener-waterloo",
+  "label": "Average offered hourly wage, Kitchener-Waterloo-Barrie, Ontario",
+  "unit": "CAD_hour",
+  "placeId": "kitchener-waterloo",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "3540",
+   "name": "Kitchener-Waterloo-Barrie, Ontario",
+   "dguid": "2021S05003540",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 23.5
+   },
+   {
+    "t": "2022-Q4",
+    "v": 24.05
+   },
+   {
+    "t": "2023-Q1",
+    "v": 25.45
+   },
+   {
+    "t": "2023-Q2",
+    "v": 25.3
+   },
+   {
+    "t": "2023-Q3",
+    "v": 25.45
+   },
+   {
+    "t": "2023-Q4",
+    "v": 26.0
+   },
+   {
+    "t": "2024-Q1",
+    "v": 27.5
+   },
+   {
+    "t": "2024-Q2",
+    "v": 27.05
+   },
+   {
+    "t": "2024-Q3",
+    "v": 27.75
+   },
+   {
+    "t": "2024-Q4",
+    "v": 28.4
+   },
+   {
+    "t": "2025-Q1",
+    "v": 28.75
+   },
+   {
+    "t": "2025-Q2",
+    "v": 27.25
+   },
+   {
+    "t": "2025-Q3",
+    "v": 27.25
+   },
+   {
+    "t": "2025-Q4",
+    "v": 28.3
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.7
+   },
+   {
+    "t": "2026-Q2",
+    "v": 27.7
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:london",
+  "label": "Job vacancy rate, London, Ontario",
+  "unit": "percent",
+  "placeId": "london",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "3560",
+   "name": "London, Ontario",
+   "dguid": "2021S05003560",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 6.2
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.7
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.3
+   },
+   {
+    "t": "2023-Q2",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.2
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.7
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.0
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.3
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.0
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.0
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.9
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.4
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.5
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.8
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:london",
+  "label": "Average offered hourly wage, London, Ontario",
+  "unit": "CAD_hour",
+  "placeId": "london",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "3560",
+   "name": "London, Ontario",
+   "dguid": "2021S05003560",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 22.35
+   },
+   {
+    "t": "2022-Q4",
+    "v": 22.95
+   },
+   {
+    "t": "2023-Q1",
+    "v": 23.95
+   },
+   {
+    "t": "2023-Q2",
+    "v": 24.6
+   },
+   {
+    "t": "2023-Q3",
+    "v": 23.95
+   },
+   {
+    "t": "2023-Q4",
+    "v": 24.2
+   },
+   {
+    "t": "2024-Q1",
+    "v": 27.3
+   },
+   {
+    "t": "2024-Q2",
+    "v": 25.65
+   },
+   {
+    "t": "2024-Q3",
+    "v": 24.9
+   },
+   {
+    "t": "2024-Q4",
+    "v": 25.85
+   },
+   {
+    "t": "2025-Q1",
+    "v": 26.0
+   },
+   {
+    "t": "2025-Q2",
+    "v": 25.0
+   },
+   {
+    "t": "2025-Q3",
+    "v": 26.4
+   },
+   {
+    "t": "2025-Q4",
+    "v": 26.3
+   },
+   {
+    "t": "2026-Q1",
+    "v": 26.3
+   },
+   {
+    "t": "2026-Q2",
+    "v": 26.4
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:halifax",
+  "label": "Job vacancy rate, Halifax, Nova Scotia",
+  "unit": "percent",
+  "placeId": "halifax",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "1250",
+   "name": "Halifax, Nova Scotia",
+   "dguid": "2021S05001250",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.2
+   },
+   {
+    "t": "2022-Q4",
+    "v": 5.2
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.4
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.4
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.1
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.3
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.1
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.5
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.8
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.9
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.0
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.3
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.7
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.8
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:halifax",
+  "label": "Average offered hourly wage, Halifax, Nova Scotia",
+  "unit": "CAD_hour",
+  "placeId": "halifax",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "1250",
+   "name": "Halifax, Nova Scotia",
+   "dguid": "2021S05001250",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 22.0
+   },
+   {
+    "t": "2022-Q4",
+    "v": 22.55
+   },
+   {
+    "t": "2023-Q1",
+    "v": 23.7
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.95
+   },
+   {
+    "t": "2023-Q3",
+    "v": 25.3
+   },
+   {
+    "t": "2023-Q4",
+    "v": 24.4
+   },
+   {
+    "t": "2024-Q1",
+    "v": 26.45
+   },
+   {
+    "t": "2024-Q2",
+    "v": 25.55
+   },
+   {
+    "t": "2024-Q3",
+    "v": 26.1
+   },
+   {
+    "t": "2024-Q4",
+    "v": 27.15
+   },
+   {
+    "t": "2025-Q1",
+    "v": 27.05
+   },
+   {
+    "t": "2025-Q2",
+    "v": 26.6
+   },
+   {
+    "t": "2025-Q3",
+    "v": 26.25
+   },
+   {
+    "t": "2025-Q4",
+    "v": 27.8
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.2
+   },
+   {
+    "t": "2026-Q2",
+    "v": 27.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:victoria",
+  "label": "Job vacancy rate, Vancouver Island and Coast, British Columbia",
+  "unit": "percent",
+  "placeId": "victoria",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "5910",
+   "name": "Vancouver Island and Coast, British Columbia",
+   "dguid": "2021S05005910",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 6.0
+   },
+   {
+    "t": "2022-Q4",
+    "v": 5.0
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.8
+   },
+   {
+    "t": "2023-Q2",
+    "v": 5.2
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.4
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.6
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.4
+   },
+   {
+    "t": "2024-Q2",
+    "v": 4.3
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.7
+   },
+   {
+    "t": "2024-Q4",
+    "v": 3.3
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.0
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.8
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.4
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.8
+   },
+   {
+    "t": "2026-Q1",
+    "v": 3.0
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.9
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:victoria",
+  "label": "Average offered hourly wage, Vancouver Island and Coast, British Columbia",
+  "unit": "CAD_hour",
+  "placeId": "victoria",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "5910",
+   "name": "Vancouver Island and Coast, British Columbia",
+   "dguid": "2021S05005910",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 23.5
+   },
+   {
+    "t": "2022-Q4",
+    "v": 24.75
+   },
+   {
+    "t": "2023-Q1",
+    "v": 25.0
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.8
+   },
+   {
+    "t": "2023-Q3",
+    "v": 25.1
+   },
+   {
+    "t": "2023-Q4",
+    "v": 26.35
+   },
+   {
+    "t": "2024-Q1",
+    "v": 27.05
+   },
+   {
+    "t": "2024-Q2",
+    "v": 25.7
+   },
+   {
+    "t": "2024-Q3",
+    "v": 27.95
+   },
+   {
+    "t": "2024-Q4",
+    "v": 28.2
+   },
+   {
+    "t": "2025-Q1",
+    "v": 28.2
+   },
+   {
+    "t": "2025-Q2",
+    "v": 26.5
+   },
+   {
+    "t": "2025-Q3",
+    "v": 27.55
+   },
+   {
+    "t": "2025-Q4",
+    "v": 28.0
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.4
+   },
+   {
+    "t": "2026-Q2",
+    "v": 27.3
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:saskatoon",
+  "label": "Job vacancy rate, Saskatoon-Biggar, Saskatchewan",
+  "unit": "percent",
+  "placeId": "saskatoon",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "4730",
+   "name": "Saskatoon-Biggar, Saskatchewan",
+   "dguid": "2021S05004730",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.6
+   },
+   {
+    "t": "2022-Q4",
+    "v": 5.1
+   },
+   {
+    "t": "2023-Q1",
+    "v": 5.2
+   },
+   {
+    "t": "2023-Q2",
+    "v": 5.1
+   },
+   {
+    "t": "2023-Q3",
+    "v": 5.0
+   },
+   {
+    "t": "2023-Q4",
+    "v": 4.1
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.9
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.9
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.5
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.4
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.9
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.8
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.2
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:saskatoon",
+  "label": "Average offered hourly wage, Saskatoon-Biggar, Saskatchewan",
+  "unit": "CAD_hour",
+  "placeId": "saskatoon",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "4730",
+   "name": "Saskatoon-Biggar, Saskatchewan",
+   "dguid": "2021S05004730",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 23.2
+   },
+   {
+    "t": "2022-Q4",
+    "v": 22.85
+   },
+   {
+    "t": "2023-Q1",
+    "v": 24.9
+   },
+   {
+    "t": "2023-Q2",
+    "v": 24.3
+   },
+   {
+    "t": "2023-Q3",
+    "v": 24.8
+   },
+   {
+    "t": "2023-Q4",
+    "v": 24.7
+   },
+   {
+    "t": "2024-Q1",
+    "v": 25.3
+   },
+   {
+    "t": "2024-Q2",
+    "v": 25.8
+   },
+   {
+    "t": "2024-Q3",
+    "v": 26.0
+   },
+   {
+    "t": "2024-Q4",
+    "v": 28.75
+   },
+   {
+    "t": "2025-Q1",
+    "v": 26.9
+   },
+   {
+    "t": "2025-Q2",
+    "v": 25.95
+   },
+   {
+    "t": "2025-Q3",
+    "v": 27.4
+   },
+   {
+    "t": "2025-Q4",
+    "v": 28.95
+   },
+   {
+    "t": "2026-Q1",
+    "v": 29.1
+   },
+   {
+    "t": "2026-Q2",
+    "v": 27.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:regina",
+  "label": "Job vacancy rate, Regina-Moose Mountain, Saskatchewan",
+  "unit": "percent",
+  "placeId": "regina",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "4710",
+   "name": "Regina-Moose Mountain, Saskatchewan",
+   "dguid": "2021S05004710",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 4.3
+   },
+   {
+    "t": "2022-Q4",
+    "v": 3.6
+   },
+   {
+    "t": "2023-Q1",
+    "v": 3.6
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.6
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.2
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.7
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.1
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.9
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.5
+   },
+   {
+    "t": "2024-Q4",
+    "v": 3.2
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.3
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.3
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.0
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.9
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.6
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:regina",
+  "label": "Average offered hourly wage, Regina-Moose Mountain, Saskatchewan",
+  "unit": "CAD_hour",
+  "placeId": "regina",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "4710",
+   "name": "Regina-Moose Mountain, Saskatchewan",
+   "dguid": "2021S05004710",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 22.65
+   },
+   {
+    "t": "2022-Q4",
+    "v": 22.6
+   },
+   {
+    "t": "2023-Q1",
+    "v": 23.4
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.8
+   },
+   {
+    "t": "2023-Q3",
+    "v": 22.6
+   },
+   {
+    "t": "2023-Q4",
+    "v": 24.4
+   },
+   {
+    "t": "2024-Q1",
+    "v": 23.85
+   },
+   {
+    "t": "2024-Q2",
+    "v": 23.5
+   },
+   {
+    "t": "2024-Q3",
+    "v": 25.9
+   },
+   {
+    "t": "2024-Q4",
+    "v": 24.85
+   },
+   {
+    "t": "2025-Q1",
+    "v": 25.8
+   },
+   {
+    "t": "2025-Q2",
+    "v": 26.2
+   },
+   {
+    "t": "2025-Q3",
+    "v": 25.8
+   },
+   {
+    "t": "2025-Q4",
+    "v": 26.75
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.5
+   },
+   {
+    "t": "2026-Q2",
+    "v": 27.15
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:st-johns",
+  "label": "Job vacancy rate, Avalon Peninsula, Newfoundland and Labrador",
+  "unit": "percent",
+  "placeId": "st-johns",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "1010",
+   "name": "Avalon Peninsula, Newfoundland and Labrador",
+   "dguid": "2021S05001010",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 3.3
+   },
+   {
+    "t": "2022-Q4",
+    "v": 3.0
+   },
+   {
+    "t": "2023-Q1",
+    "v": 2.6
+   },
+   {
+    "t": "2023-Q2",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q3",
+    "v": 2.8
+   },
+   {
+    "t": "2023-Q4",
+    "v": 2.6
+   },
+   {
+    "t": "2024-Q1",
+    "v": 2.1
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.0
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.6
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.6
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.1
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.0
+   },
+   {
+    "t": "2025-Q4",
+    "v": 1.8
+   },
+   {
+    "t": "2026-Q1",
+    "v": 1.7
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.9
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:st-johns",
+  "label": "Average offered hourly wage, Avalon Peninsula, Newfoundland and Labrador",
+  "unit": "CAD_hour",
+  "placeId": "st-johns",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "1010",
+   "name": "Avalon Peninsula, Newfoundland and Labrador",
+   "dguid": "2021S05001010",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 22.4
+   },
+   {
+    "t": "2022-Q4",
+    "v": 22.85
+   },
+   {
+    "t": "2023-Q1",
+    "v": 23.65
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.55
+   },
+   {
+    "t": "2023-Q3",
+    "v": 23.85
+   },
+   {
+    "t": "2023-Q4",
+    "v": 24.5
+   },
+   {
+    "t": "2024-Q1",
+    "v": 22.75
+   },
+   {
+    "t": "2024-Q2",
+    "v": 23.7
+   },
+   {
+    "t": "2024-Q3",
+    "v": 25.3
+   },
+   {
+    "t": "2024-Q4",
+    "v": 24.85
+   },
+   {
+    "t": "2025-Q1",
+    "v": 27.55
+   },
+   {
+    "t": "2025-Q2",
+    "v": 25.45
+   },
+   {
+    "t": "2025-Q3",
+    "v": 24.9
+   },
+   {
+    "t": "2025-Q4",
+    "v": 26.1
+   },
+   {
+    "t": "2026-Q1",
+    "v": 26.25
+   },
+   {
+    "t": "2026-Q2",
+    "v": 25.65
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:windsor",
+  "label": "Job vacancy rate, Windsor-Sarnia, Ontario",
+  "unit": "percent",
+  "placeId": "windsor",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "3570",
+   "name": "Windsor-Sarnia, Ontario",
+   "dguid": "2021S05003570",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 4.6
+   },
+   {
+    "t": "2022-Q4",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q1",
+    "v": 3.4
+   },
+   {
+    "t": "2023-Q2",
+    "v": 3.5
+   },
+   {
+    "t": "2023-Q3",
+    "v": 2.8
+   },
+   {
+    "t": "2023-Q4",
+    "v": 2.4
+   },
+   {
+    "t": "2024-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2024-Q2",
+    "v": 2.3
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.2
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.0
+   },
+   {
+    "t": "2025-Q1",
+    "v": 1.9
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.3
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.1
+   },
+   {
+    "t": "2025-Q4",
+    "v": 1.8
+   },
+   {
+    "t": "2026-Q1",
+    "v": 1.9
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.4
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:windsor",
+  "label": "Average offered hourly wage, Windsor-Sarnia, Ontario",
+  "unit": "CAD_hour",
+  "placeId": "windsor",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "3570",
+   "name": "Windsor-Sarnia, Ontario",
+   "dguid": "2021S05003570",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 25.5
+   },
+   {
+    "t": "2022-Q4",
+    "v": 23.1
+   },
+   {
+    "t": "2023-Q1",
+    "v": 23.2
+   },
+   {
+    "t": "2023-Q2",
+    "v": 22.8
+   },
+   {
+    "t": "2023-Q3",
+    "v": 23.05
+   },
+   {
+    "t": "2023-Q4",
+    "v": 24.0
+   },
+   {
+    "t": "2024-Q1",
+    "v": 25.0
+   },
+   {
+    "t": "2024-Q2",
+    "v": 23.75
+   },
+   {
+    "t": "2024-Q3",
+    "v": 24.85
+   },
+   {
+    "t": "2024-Q4",
+    "v": 24.95
+   },
+   {
+    "t": "2025-Q1",
+    "v": 26.3
+   },
+   {
+    "t": "2025-Q2",
+    "v": 25.25
+   },
+   {
+    "t": "2025-Q3",
+    "v": 26.3
+   },
+   {
+    "t": "2025-Q4",
+    "v": 26.9
+   },
+   {
+    "t": "2026-Q1",
+    "v": 26.95
+   },
+   {
+    "t": "2026-Q2",
+    "v": 26.2
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:kelowna",
+  "label": "Job vacancy rate, Thompson-Okanagan, British Columbia",
+  "unit": "percent",
+  "placeId": "kelowna",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "5930",
+   "name": "Thompson-Okanagan, British Columbia",
+   "dguid": "2021S05005930",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 7.8
+   },
+   {
+    "t": "2022-Q4",
+    "v": 6.6
+   },
+   {
+    "t": "2023-Q1",
+    "v": 6.3
+   },
+   {
+    "t": "2023-Q2",
+    "v": 6.6
+   },
+   {
+    "t": "2023-Q3",
+    "v": 5.4
+   },
+   {
+    "t": "2023-Q4",
+    "v": 4.8
+   },
+   {
+    "t": "2024-Q1",
+    "v": 4.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 5.3
+   },
+   {
+    "t": "2024-Q3",
+    "v": 4.4
+   },
+   {
+    "t": "2024-Q4",
+    "v": 4.0
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.6
+   },
+   {
+    "t": "2025-Q2",
+    "v": 4.6
+   },
+   {
+    "t": "2025-Q3",
+    "v": 4.1
+   },
+   {
+    "t": "2025-Q4",
+    "v": 3.4
+   },
+   {
+    "t": "2026-Q1",
+    "v": 3.6
+   },
+   {
+    "t": "2026-Q2",
+    "v": 4.7
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:kelowna",
+  "label": "Average offered hourly wage, Thompson-Okanagan, British Columbia",
+  "unit": "CAD_hour",
+  "placeId": "kelowna",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "5930",
+   "name": "Thompson-Okanagan, British Columbia",
+   "dguid": "2021S05005930",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 22.75
+   },
+   {
+    "t": "2022-Q4",
+    "v": 24.05
+   },
+   {
+    "t": "2023-Q1",
+    "v": 24.2
+   },
+   {
+    "t": "2023-Q2",
+    "v": 24.55
+   },
+   {
+    "t": "2023-Q3",
+    "v": 26.55
+   },
+   {
+    "t": "2023-Q4",
+    "v": 26.0
+   },
+   {
+    "t": "2024-Q1",
+    "v": 27.35
+   },
+   {
+    "t": "2024-Q2",
+    "v": 26.15
+   },
+   {
+    "t": "2024-Q3",
+    "v": 26.85
+   },
+   {
+    "t": "2024-Q4",
+    "v": 27.25
+   },
+   {
+    "t": "2025-Q1",
+    "v": 26.9
+   },
+   {
+    "t": "2025-Q2",
+    "v": 26.3
+   },
+   {
+    "t": "2025-Q3",
+    "v": 25.7
+   },
+   {
+    "t": "2025-Q4",
+    "v": 27.25
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.3
+   },
+   {
+    "t": "2026-Q2",
+    "v": 26.8
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:abbotsford-mission",
+  "label": "Job vacancy rate, Lower Mainland-Southwest, British Columbia",
+  "unit": "percent",
+  "placeId": "abbotsford-mission",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "5920",
+   "name": "Lower Mainland-Southwest, British Columbia",
+   "dguid": "2021S05005920",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.9
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.9
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.6
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.8
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.3
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.9
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.9
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.8
+   },
+   {
+    "t": "2024-Q4",
+    "v": 3.2
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.7
+   },
+   {
+    "t": "2026-Q1",
+    "v": 3.0
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.2
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:abbotsford-mission",
+  "label": "Average offered hourly wage, Lower Mainland-Southwest, British Columbia",
+  "unit": "CAD_hour",
+  "placeId": "abbotsford-mission",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "5920",
+   "name": "Lower Mainland-Southwest, British Columbia",
+   "dguid": "2021S05005920",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 26.55
+   },
+   {
+    "t": "2022-Q4",
+    "v": 27.5
+   },
+   {
+    "t": "2023-Q1",
+    "v": 27.25
+   },
+   {
+    "t": "2023-Q2",
+    "v": 26.25
+   },
+   {
+    "t": "2023-Q3",
+    "v": 27.45
+   },
+   {
+    "t": "2023-Q4",
+    "v": 27.45
+   },
+   {
+    "t": "2024-Q1",
+    "v": 29.0
+   },
+   {
+    "t": "2024-Q2",
+    "v": 28.9
+   },
+   {
+    "t": "2024-Q3",
+    "v": 29.65
+   },
+   {
+    "t": "2024-Q4",
+    "v": 30.85
+   },
+   {
+    "t": "2025-Q1",
+    "v": 31.75
+   },
+   {
+    "t": "2025-Q2",
+    "v": 29.9
+   },
+   {
+    "t": "2025-Q3",
+    "v": 31.25
+   },
+   {
+    "t": "2025-Q4",
+    "v": 31.85
+   },
+   {
+    "t": "2026-Q1",
+    "v": 31.7
+   },
+   {
+    "t": "2026-Q2",
+    "v": 30.95
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:moncton",
+  "label": "Job vacancy rate, Moncton-Richibucto, New Brunswick",
+  "unit": "percent",
+  "placeId": "moncton",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "1320",
+   "name": "Moncton-Richibucto, New Brunswick",
+   "dguid": "2021S05001320",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.5
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.2
+   },
+   {
+    "t": "2023-Q1",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.0
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.4
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.7
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.1
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.6
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.7
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.5
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.1
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.6
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.5
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.4
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:moncton",
+  "label": "Average offered hourly wage, Moncton-Richibucto, New Brunswick",
+  "unit": "CAD_hour",
+  "placeId": "moncton",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "1320",
+   "name": "Moncton-Richibucto, New Brunswick",
+   "dguid": "2021S05001320",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 21.4
+   },
+   {
+    "t": "2022-Q4",
+    "v": 20.5
+   },
+   {
+    "t": "2023-Q1",
+    "v": 22.65
+   },
+   {
+    "t": "2023-Q2",
+    "v": 22.9
+   },
+   {
+    "t": "2023-Q3",
+    "v": 24.6
+   },
+   {
+    "t": "2023-Q4",
+    "v": 24.2
+   },
+   {
+    "t": "2024-Q1",
+    "v": 25.6
+   },
+   {
+    "t": "2024-Q2",
+    "v": 24.35
+   },
+   {
+    "t": "2024-Q3",
+    "v": 25.05
+   },
+   {
+    "t": "2024-Q4",
+    "v": 25.75
+   },
+   {
+    "t": "2025-Q1",
+    "v": 25.0
+   },
+   {
+    "t": "2025-Q2",
+    "v": 23.65
+   },
+   {
+    "t": "2025-Q3",
+    "v": 25.55
+   },
+   {
+    "t": "2025-Q4",
+    "v": 26.85
+   },
+   {
+    "t": "2026-Q1",
+    "v": 27.85
+   },
+   {
+    "t": "2026-Q2",
+    "v": 26.3
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:saint-john",
+  "label": "Job vacancy rate, Saint John-St. Stephen, New Brunswick",
+  "unit": "percent",
+  "placeId": "saint-john",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "1330",
+   "name": "Saint John-St. Stephen, New Brunswick",
+   "dguid": "2021S05001330",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 4.4
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.1
+   },
+   {
+    "t": "2023-Q1",
+    "v": 3.8
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.5
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.3
+   },
+   {
+    "t": "2023-Q4",
+    "v": 2.9
+   },
+   {
+    "t": "2024-Q1",
+    "v": 2.9
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.1
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.6
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.4
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.7
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.2
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.0
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.9
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.9
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.4
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:saint-john",
+  "label": "Average offered hourly wage, Saint John-St. Stephen, New Brunswick",
+  "unit": "CAD_hour",
+  "placeId": "saint-john",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "1330",
+   "name": "Saint John-St. Stephen, New Brunswick",
+   "dguid": "2021S05001330",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 19.8
+   },
+   {
+    "t": "2022-Q4",
+    "v": 20.15
+   },
+   {
+    "t": "2023-Q1",
+    "v": 21.05
+   },
+   {
+    "t": "2023-Q2",
+    "v": 21.45
+   },
+   {
+    "t": "2023-Q3",
+    "v": 21.0
+   },
+   {
+    "t": "2023-Q4",
+    "v": 22.95
+   },
+   {
+    "t": "2024-Q1",
+    "v": 23.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 23.35
+   },
+   {
+    "t": "2024-Q3",
+    "v": 23.45
+   },
+   {
+    "t": "2024-Q4",
+    "v": 24.4
+   },
+   {
+    "t": "2025-Q1",
+    "v": 23.9
+   },
+   {
+    "t": "2025-Q2",
+    "v": 24.8
+   },
+   {
+    "t": "2025-Q3",
+    "v": 25.45
+   },
+   {
+    "t": "2025-Q4",
+    "v": 26.7
+   },
+   {
+    "t": "2026-Q1",
+    "v": 26.85
+   },
+   {
+    "t": "2026-Q2",
+    "v": 23.6
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:fredericton",
+  "label": "Job vacancy rate, Fredericton-Oromocto, New Brunswick",
+  "unit": "percent",
+  "placeId": "fredericton",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "1340",
+   "name": "Fredericton-Oromocto, New Brunswick",
+   "dguid": "2021S05001340",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 3.9
+   },
+   {
+    "t": "2022-Q4",
+    "v": 3.6
+   },
+   {
+    "t": "2023-Q1",
+    "v": 3.7
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.8
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.0
+   },
+   {
+    "t": "2023-Q4",
+    "v": 4.0
+   },
+   {
+    "t": "2024-Q1",
+    "v": 2.3
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.5
+   },
+   {
+    "t": "2024-Q3",
+    "v": 2.9
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.9
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.4
+   },
+   {
+    "t": "2025-Q2",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.4
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.0
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.7
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:fredericton",
+  "label": "Average offered hourly wage, Fredericton-Oromocto, New Brunswick",
+  "unit": "CAD_hour",
+  "placeId": "fredericton",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "1340",
+   "name": "Fredericton-Oromocto, New Brunswick",
+   "dguid": "2021S05001340",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 21.2
+   },
+   {
+    "t": "2022-Q4",
+    "v": 22.2
+   },
+   {
+    "t": "2023-Q1",
+    "v": 23.05
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.05
+   },
+   {
+    "t": "2023-Q3",
+    "v": 21.75
+   },
+   {
+    "t": "2023-Q4",
+    "v": 25.05
+   },
+   {
+    "t": "2024-Q1",
+    "v": 25.35
+   },
+   {
+    "t": "2024-Q2",
+    "v": 24.45
+   },
+   {
+    "t": "2024-Q3",
+    "v": 25.5
+   },
+   {
+    "t": "2024-Q4",
+    "v": 25.8
+   },
+   {
+    "t": "2025-Q1",
+    "v": 26.9
+   },
+   {
+    "t": "2025-Q2",
+    "v": 24.0
+   },
+   {
+    "t": "2025-Q3",
+    "v": 25.25
+   },
+   {
+    "t": "2025-Q4",
+    "v": 26.85
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.6
+   },
+   {
+    "t": "2026-Q2",
+    "v": 25.25
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:sherbrooke",
+  "label": "Job vacancy rate, Estrie, Quebec",
+  "unit": "percent",
+  "placeId": "sherbrooke",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "2430",
+   "name": "Estrie, Quebec",
+   "dguid": "2021S05002430",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 7.1
+   },
+   {
+    "t": "2022-Q4",
+    "v": 5.3
+   },
+   {
+    "t": "2023-Q1",
+    "v": 5.7
+   },
+   {
+    "t": "2023-Q2",
+    "v": 6.0
+   },
+   {
+    "t": "2023-Q3",
+    "v": 6.3
+   },
+   {
+    "t": "2023-Q4",
+    "v": 5.8
+   },
+   {
+    "t": "2024-Q1",
+    "v": 5.5
+   },
+   {
+    "t": "2024-Q2",
+    "v": 5.5
+   },
+   {
+    "t": "2024-Q3",
+    "v": 5.4
+   },
+   {
+    "t": "2024-Q4",
+    "v": 5.1
+   },
+   {
+    "t": "2025-Q1",
+    "v": 4.6
+   },
+   {
+    "t": "2025-Q2",
+    "v": 4.6
+   },
+   {
+    "t": "2025-Q3",
+    "v": 4.3
+   },
+   {
+    "t": "2025-Q4",
+    "v": 4.1
+   },
+   {
+    "t": "2026-Q1",
+    "v": 4.2
+   },
+   {
+    "t": "2026-Q2",
+    "v": 4.5
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:sherbrooke",
+  "label": "Average offered hourly wage, Estrie, Quebec",
+  "unit": "CAD_hour",
+  "placeId": "sherbrooke",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "2430",
+   "name": "Estrie, Quebec",
+   "dguid": "2021S05002430",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 22.75
+   },
+   {
+    "t": "2022-Q4",
+    "v": 22.4
+   },
+   {
+    "t": "2023-Q1",
+    "v": 24.55
+   },
+   {
+    "t": "2023-Q2",
+    "v": 23.7
+   },
+   {
+    "t": "2023-Q3",
+    "v": 25.3
+   },
+   {
+    "t": "2023-Q4",
+    "v": 24.9
+   },
+   {
+    "t": "2024-Q1",
+    "v": 25.6
+   },
+   {
+    "t": "2024-Q2",
+    "v": 25.55
+   },
+   {
+    "t": "2024-Q3",
+    "v": 27.35
+   },
+   {
+    "t": "2024-Q4",
+    "v": 27.65
+   },
+   {
+    "t": "2025-Q1",
+    "v": 27.8
+   },
+   {
+    "t": "2025-Q2",
+    "v": 27.6
+   },
+   {
+    "t": "2025-Q3",
+    "v": 27.95
+   },
+   {
+    "t": "2025-Q4",
+    "v": 27.1
+   },
+   {
+    "t": "2026-Q1",
+    "v": 28.2
+   },
+   {
+    "t": "2026-Q2",
+    "v": 26.7
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:sudbury",
+  "label": "Job vacancy rate, Northeast, Ontario",
+  "unit": "percent",
+  "placeId": "sudbury",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "3590",
+   "name": "Northeast, Ontario",
+   "dguid": "2021S05003590",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 6.1
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.7
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.9
+   },
+   {
+    "t": "2023-Q2",
+    "v": 5.2
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.7
+   },
+   {
+    "t": "2023-Q4",
+    "v": 4.0
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.5
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.9
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.6
+   },
+   {
+    "t": "2024-Q4",
+    "v": 3.4
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.9
+   },
+   {
+    "t": "2025-Q2",
+    "v": 4.2
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.5
+   },
+   {
+    "t": "2025-Q4",
+    "v": 3.1
+   },
+   {
+    "t": "2026-Q1",
+    "v": 3.4
+   },
+   {
+    "t": "2026-Q2",
+    "v": 4.0
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:sudbury",
+  "label": "Average offered hourly wage, Northeast, Ontario",
+  "unit": "CAD_hour",
+  "placeId": "sudbury",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "3590",
+   "name": "Northeast, Ontario",
+   "dguid": "2021S05003590",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 23.1
+   },
+   {
+    "t": "2022-Q4",
+    "v": 25.35
+   },
+   {
+    "t": "2023-Q1",
+    "v": 25.7
+   },
+   {
+    "t": "2023-Q2",
+    "v": 24.4
+   },
+   {
+    "t": "2023-Q3",
+    "v": 25.7
+   },
+   {
+    "t": "2023-Q4",
+    "v": 27.15
+   },
+   {
+    "t": "2024-Q1",
+    "v": 28.35
+   },
+   {
+    "t": "2024-Q2",
+    "v": 27.5
+   },
+   {
+    "t": "2024-Q3",
+    "v": 27.85
+   },
+   {
+    "t": "2024-Q4",
+    "v": 28.7
+   },
+   {
+    "t": "2025-Q1",
+    "v": 30.6
+   },
+   {
+    "t": "2025-Q2",
+    "v": 27.45
+   },
+   {
+    "t": "2025-Q3",
+    "v": 30.1
+   },
+   {
+    "t": "2025-Q4",
+    "v": 29.85
+   },
+   {
+    "t": "2026-Q1",
+    "v": 29.8
+   },
+   {
+    "t": "2026-Q2",
+    "v": 29.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:thunder-bay",
+  "label": "Job vacancy rate, Northwest, Ontario",
+  "unit": "percent",
+  "placeId": "thunder-bay",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "3595",
+   "name": "Northwest, Ontario",
+   "dguid": "2021S05003595",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 6.5
+   },
+   {
+    "t": "2022-Q4",
+    "v": 6.0
+   },
+   {
+    "t": "2023-Q1",
+    "v": 5.6
+   },
+   {
+    "t": "2023-Q2",
+    "v": 5.6
+   },
+   {
+    "t": "2023-Q3",
+    "v": 5.1
+   },
+   {
+    "t": "2023-Q4",
+    "v": 5.0
+   },
+   {
+    "t": "2024-Q1",
+    "v": 4.4
+   },
+   {
+    "t": "2024-Q2",
+    "v": 5.4
+   },
+   {
+    "t": "2024-Q3",
+    "v": 4.9
+   },
+   {
+    "t": "2024-Q4",
+    "v": 4.5
+   },
+   {
+    "t": "2025-Q1",
+    "v": 4.9
+   },
+   {
+    "t": "2025-Q2",
+    "v": 5.2
+   },
+   {
+    "t": "2025-Q3",
+    "v": 5.1
+   },
+   {
+    "t": "2025-Q4",
+    "v": 4.7
+   },
+   {
+    "t": "2026-Q1",
+    "v": 4.9
+   },
+   {
+    "t": "2026-Q2",
+    "v": 5.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:thunder-bay",
+  "label": "Average offered hourly wage, Northwest, Ontario",
+  "unit": "CAD_hour",
+  "placeId": "thunder-bay",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "3595",
+   "name": "Northwest, Ontario",
+   "dguid": "2021S05003595",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 24.0
+   },
+   {
+    "t": "2022-Q4",
+    "v": 24.55
+   },
+   {
+    "t": "2023-Q1",
+    "v": 24.65
+   },
+   {
+    "t": "2023-Q2",
+    "v": 25.85
+   },
+   {
+    "t": "2023-Q3",
+    "v": 26.4
+   },
+   {
+    "t": "2023-Q4",
+    "v": 26.9
+   },
+   {
+    "t": "2024-Q1",
+    "v": 27.0
+   },
+   {
+    "t": "2024-Q2",
+    "v": 26.4
+   },
+   {
+    "t": "2024-Q3",
+    "v": 27.0
+   },
+   {
+    "t": "2024-Q4",
+    "v": 27.15
+   },
+   {
+    "t": "2025-Q1",
+    "v": 28.1
+   },
+   {
+    "t": "2025-Q2",
+    "v": 28.35
+   },
+   {
+    "t": "2025-Q3",
+    "v": 28.65
+   },
+   {
+    "t": "2025-Q4",
+    "v": 28.75
+   },
+   {
+    "t": "2026-Q1",
+    "v": 29.35
+   },
+   {
+    "t": "2026-Q2",
+    "v": 28.6
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:charlottetown",
+  "label": "Job vacancy rate, Prince Edward Island",
+  "unit": "percent",
+  "placeId": "charlottetown",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "1110",
+   "name": "Prince Edward Island",
+   "dguid": "2021S05001110",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 5.4
+   },
+   {
+    "t": "2022-Q4",
+    "v": 4.6
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.5
+   },
+   {
+    "t": "2023-Q2",
+    "v": 5.7
+   },
+   {
+    "t": "2023-Q3",
+    "v": 4.2
+   },
+   {
+    "t": "2023-Q4",
+    "v": 2.8
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.7
+   },
+   {
+    "t": "2024-Q2",
+    "v": 4.4
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.4
+   },
+   {
+    "t": "2024-Q4",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.1
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.5
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.4
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.7
+   },
+   {
+    "t": "2026-Q1",
+    "v": 3.1
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.7
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:charlottetown",
+  "label": "Average offered hourly wage, Prince Edward Island",
+  "unit": "CAD_hour",
+  "placeId": "charlottetown",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "1110",
+   "name": "Prince Edward Island",
+   "dguid": "2021S05001110",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 19.45
+   },
+   {
+    "t": "2022-Q4",
+    "v": 20.7
+   },
+   {
+    "t": "2023-Q1",
+    "v": 22.2
+   },
+   {
+    "t": "2023-Q2",
+    "v": 21.75
+   },
+   {
+    "t": "2023-Q3",
+    "v": 22.15
+   },
+   {
+    "t": "2023-Q4",
+    "v": 23.4
+   },
+   {
+    "t": "2024-Q1",
+    "v": 24.95
+   },
+   {
+    "t": "2024-Q2",
+    "v": 23.6
+   },
+   {
+    "t": "2024-Q3",
+    "v": 24.05
+   },
+   {
+    "t": "2024-Q4",
+    "v": 25.9
+   },
+   {
+    "t": "2025-Q1",
+    "v": 27.8
+   },
+   {
+    "t": "2025-Q2",
+    "v": 26.7
+   },
+   {
+    "t": "2025-Q3",
+    "v": 26.45
+   },
+   {
+    "t": "2025-Q4",
+    "v": 27.9
+   },
+   {
+    "t": "2026-Q1",
+    "v": 29.1
+   },
+   {
+    "t": "2026-Q2",
+    "v": 26.45
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:brandon",
+  "label": "Job vacancy rate, Southwest, Manitoba",
+  "unit": "percent",
+  "placeId": "brandon",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "4630",
+   "name": "Southwest, Manitoba",
+   "dguid": "2021S05004630",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 4.2
+   },
+   {
+    "t": "2022-Q4",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q1",
+    "v": 4.2
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.1
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.7
+   },
+   {
+    "t": "2024-Q1",
+    "v": 4.0
+   },
+   {
+    "t": "2024-Q2",
+    "v": 4.8
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.6
+   },
+   {
+    "t": "2024-Q4",
+    "v": 3.7
+   },
+   {
+    "t": "2025-Q1",
+    "v": 2.9
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.4
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.3
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.9
+   },
+   {
+    "t": "2026-Q1",
+    "v": 3.3
+   },
+   {
+    "t": "2026-Q2",
+    "v": 3.3
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:brandon",
+  "label": "Average offered hourly wage, Southwest, Manitoba",
+  "unit": "CAD_hour",
+  "placeId": "brandon",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "4630",
+   "name": "Southwest, Manitoba",
+   "dguid": "2021S05004630",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 20.6
+   },
+   {
+    "t": "2022-Q4",
+    "v": 20.05
+   },
+   {
+    "t": "2023-Q1",
+    "v": 19.85
+   },
+   {
+    "t": "2023-Q2",
+    "v": 21.35
+   },
+   {
+    "t": "2023-Q3",
+    "v": 20.3
+   },
+   {
+    "t": "2023-Q4",
+    "v": 21.9
+   },
+   {
+    "t": "2024-Q1",
+    "v": 21.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 23.1
+   },
+   {
+    "t": "2024-Q3",
+    "v": 21.9
+   },
+   {
+    "t": "2024-Q4",
+    "v": 25.5
+   },
+   {
+    "t": "2025-Q1",
+    "v": 24.9
+   },
+   {
+    "t": "2025-Q2",
+    "v": 23.7
+   },
+   {
+    "t": "2025-Q3",
+    "v": 23.25
+   },
+   {
+    "t": "2025-Q4",
+    "v": 24.8
+   },
+   {
+    "t": "2026-Q1",
+    "v": 23.85
+   },
+   {
+    "t": "2026-Q2",
+    "v": 24.65
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:whitehorse",
+  "label": "Job vacancy rate, Yukon",
+  "unit": "percent",
+  "placeId": "whitehorse",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "6010",
+   "name": "Yukon",
+   "dguid": "2021S05006010",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 8.1
+   },
+   {
+    "t": "2022-Q4",
+    "v": 6.3
+   },
+   {
+    "t": "2023-Q1",
+    "v": 6.1
+   },
+   {
+    "t": "2023-Q2",
+    "v": 6.7
+   },
+   {
+    "t": "2023-Q3",
+    "v": 5.5
+   },
+   {
+    "t": "2023-Q4",
+    "v": 4.4
+   },
+   {
+    "t": "2024-Q1",
+    "v": 5.2
+   },
+   {
+    "t": "2024-Q2",
+    "v": 5.5
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.8
+   },
+   {
+    "t": "2024-Q4",
+    "v": 3.3
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.3
+   },
+   {
+    "t": "2025-Q2",
+    "v": 4.6
+   },
+   {
+    "t": "2025-Q3",
+    "v": 3.5
+   },
+   {
+    "t": "2025-Q4",
+    "v": 2.9
+   },
+   {
+    "t": "2026-Q1",
+    "v": 4.1
+   },
+   {
+    "t": "2026-Q2",
+    "v": 4.5
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:whitehorse",
+  "label": "Average offered hourly wage, Yukon",
+  "unit": "CAD_hour",
+  "placeId": "whitehorse",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "6010",
+   "name": "Yukon",
+   "dguid": "2021S05006010",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 26.2
+   },
+   {
+    "t": "2022-Q4",
+    "v": 28.35
+   },
+   {
+    "t": "2023-Q1",
+    "v": 28.8
+   },
+   {
+    "t": "2023-Q2",
+    "v": 28.65
+   },
+   {
+    "t": "2023-Q3",
+    "v": 28.35
+   },
+   {
+    "t": "2023-Q4",
+    "v": 28.25
+   },
+   {
+    "t": "2024-Q1",
+    "v": 28.3
+   },
+   {
+    "t": "2024-Q2",
+    "v": 29.45
+   },
+   {
+    "t": "2024-Q3",
+    "v": 31.1
+   },
+   {
+    "t": "2024-Q4",
+    "v": 34.3
+   },
+   {
+    "t": "2025-Q1",
+    "v": 32.1
+   },
+   {
+    "t": "2025-Q2",
+    "v": 31.25
+   },
+   {
+    "t": "2025-Q3",
+    "v": 33.9
+   },
+   {
+    "t": "2025-Q4",
+    "v": 34.35
+   },
+   {
+    "t": "2026-Q1",
+    "v": 34.1
+   },
+   {
+    "t": "2026-Q2",
+    "v": 31.4
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:yellowknife",
+  "label": "Job vacancy rate, Northwest Territories",
+  "unit": "percent",
+  "placeId": "yellowknife",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "6110",
+   "name": "Northwest Territories",
+   "dguid": "2021S05006110",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 7.7
+   },
+   {
+    "t": "2022-Q4",
+    "v": 6.5
+   },
+   {
+    "t": "2023-Q1",
+    "v": 6.0
+   },
+   {
+    "t": "2023-Q2",
+    "v": 5.8
+   },
+   {
+    "t": "2023-Q3",
+    "v": 5.0
+   },
+   {
+    "t": "2023-Q4",
+    "v": 4.9
+   },
+   {
+    "t": "2024-Q1",
+    "v": 5.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 6.3
+   },
+   {
+    "t": "2024-Q3",
+    "v": 4.9
+   },
+   {
+    "t": "2024-Q4",
+    "v": 4.2
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.5
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.9
+   },
+   {
+    "t": "2025-Q3",
+    "v": 4.2
+   },
+   {
+    "t": "2025-Q4",
+    "v": 3.7
+   },
+   {
+    "t": "2026-Q1",
+    "v": 3.9
+   },
+   {
+    "t": "2026-Q2",
+    "v": 5.1
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:yellowknife",
+  "label": "Average offered hourly wage, Northwest Territories",
+  "unit": "CAD_hour",
+  "placeId": "yellowknife",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "6110",
+   "name": "Northwest Territories",
+   "dguid": "2021S05006110",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 31.1
+   },
+   {
+    "t": "2022-Q4",
+    "v": 32.7
+   },
+   {
+    "t": "2023-Q1",
+    "v": 36.45
+   },
+   {
+    "t": "2023-Q2",
+    "v": 34.75
+   },
+   {
+    "t": "2023-Q3",
+    "v": 35.7
+   },
+   {
+    "t": "2023-Q4",
+    "v": 34.55
+   },
+   {
+    "t": "2024-Q1",
+    "v": 39.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 33.85
+   },
+   {
+    "t": "2024-Q3",
+    "v": 33.25
+   },
+   {
+    "t": "2024-Q4",
+    "v": 36.25
+   },
+   {
+    "t": "2025-Q1",
+    "v": 37.1
+   },
+   {
+    "t": "2025-Q2",
+    "v": 36.35
+   },
+   {
+    "t": "2025-Q3",
+    "v": 38.65
+   },
+   {
+    "t": "2025-Q4",
+    "v": 36.15
+   },
+   {
+    "t": "2026-Q1",
+    "v": 37.55
+   },
+   {
+    "t": "2026-Q2",
+    "v": 36.85
+   }
+  ]
+ },
+ {
+  "id": "jvws_vacancy_rate:iqaluit",
+  "label": "Job vacancy rate, Nunavut",
+  "unit": "percent",
+  "placeId": "iqaluit",
+  "metricId": "jvws_vacancy_rate",
+  "geo": {
+   "level": "economic_region",
+   "id": "6210",
+   "name": "Nunavut",
+   "dguid": "2021S05006210",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 2.6
+   },
+   {
+    "t": "2022-Q4",
+    "v": 3.2
+   },
+   {
+    "t": "2023-Q1",
+    "v": 3.9
+   },
+   {
+    "t": "2023-Q2",
+    "v": 4.2
+   },
+   {
+    "t": "2023-Q3",
+    "v": 3.5
+   },
+   {
+    "t": "2023-Q4",
+    "v": 3.0
+   },
+   {
+    "t": "2024-Q1",
+    "v": 3.3
+   },
+   {
+    "t": "2024-Q2",
+    "v": 3.4
+   },
+   {
+    "t": "2024-Q3",
+    "v": 3.1
+   },
+   {
+    "t": "2024-Q4",
+    "v": 2.5
+   },
+   {
+    "t": "2025-Q1",
+    "v": 3.3
+   },
+   {
+    "t": "2025-Q2",
+    "v": 3.6
+   },
+   {
+    "t": "2025-Q3",
+    "v": 2.8
+   },
+   {
+    "t": "2025-Q4",
+    "v": 1.9
+   },
+   {
+    "t": "2026-Q1",
+    "v": 2.5
+   },
+   {
+    "t": "2026-Q2",
+    "v": 2.2
+   }
+  ]
+ },
+ {
+  "id": "jvws_offered_wage:iqaluit",
+  "label": "Average offered hourly wage, Nunavut",
+  "unit": "CAD_hour",
+  "placeId": "iqaluit",
+  "metricId": "jvws_offered_wage",
+  "geo": {
+   "level": "economic_region",
+   "id": "6210",
+   "name": "Nunavut",
+   "dguid": "2021S05006210",
+   "vintage": "ER 2021"
+  },
+  "sourceId": "statcan-14-10-0441-01",
+  "seasonalAdjustment": "unadjusted",
+  "points": [
+   {
+    "t": "2022-Q3",
+    "v": 35.1
+   },
+   {
+    "t": "2022-Q4",
+    "v": 34.25
+   },
+   {
+    "t": "2023-Q1",
+    "v": 32.2
+   },
+   {
+    "t": "2023-Q2",
+    "v": 30.05
+   },
+   {
+    "t": "2023-Q3",
+    "v": 31.3
+   },
+   {
+    "t": "2023-Q4",
+    "v": 33.75
+   },
+   {
+    "t": "2024-Q1",
+    "v": 33.8
+   },
+   {
+    "t": "2024-Q2",
+    "v": 30.95
+   },
+   {
+    "t": "2024-Q3",
+    "v": 34.35
+   },
+   {
+    "t": "2024-Q4",
+    "v": 33.95
+   },
+   {
+    "t": "2025-Q1",
+    "v": 29.25
+   },
+   {
+    "t": "2025-Q2",
+    "v": 33.3
+   },
+   {
+    "t": "2025-Q3",
+    "v": 33.15
+   },
+   {
+    "t": "2025-Q4",
+    "v": 40.4
+   },
+   {
+    "t": "2026-Q1",
+    "v": 36.05
+   },
+   {
+    "t": "2026-Q2",
+    "v": 38.9
+   }
+  ]
  }
 ]

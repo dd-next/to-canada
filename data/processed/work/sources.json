@@ -133,5 +133,61 @@
    "ER name check against our places: all names match"
   ],
   "status": "ok"
+ },
+ {
+  "id": "statcan-14-10-0441-01",
+  "title": "Job vacancies, payroll employees, job vacancy rate, and average offered hourly wage by economic regions, quarterly, unadjusted for seasonality",
+  "publisher": "Statistics Canada",
+  "tableId": "14-10-0441-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410044101",
+  "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/14100441-eng.zip",
+  "releaseDate": "2026-09-15",
+  "retrievedAt": "2026-12-10T06:56:15+00:00",
+  "referencePeriod": "2022-Q3 to 2026-Q2 (quarterly)",
+  "licence": "Statistics Canada Open Licence",
+  "attribution": "Source: Statistics Canada, Table 14-10-0441-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
+  "transformations": [
+   "Selected the economic region of every place plus its province; kept 16 quarters (2022-Q3 to 2026-Q2) of job vacancies, payroll employees, job vacancy rate and average offered hourly wage with their quality indicators.",
+   "Placed each value on the place whose primary economic region it describes (flag regional_value); the survey does not publish cities."
+  ],
+  "notes": [
+   "Quarterly, not seasonally adjusted (the survey publishes seasonally adjusted regional series separately; we use the unadjusted table because it is the one with offered wages). Reference quarter label: Q2 = April to June (StatCan REF_DATE 2026-04).",
+   "A job is vacant if it is vacant on the reference date (or will become vacant during the month), has tasks to be carried out, and the employer is actively seeking a worker outside the organization.",
+   "Quality indicators A (excellent) to E (use with caution) are kept; F (too unreliable to publish), suppressed (x) and not available (..) cells are stored as missing, never 0.",
+   "Data for the second and third quarters of 2020 are unavailable (pandemic suspension); not part of the window shown here.",
+   "Statistics Canada combines some small economic regions in the survey for reliability; places in a combined region would show the combined estimate. None of our places is in one.",
+   "The job vacancy rate is Statistics Canada's own: vacancies / (vacancies + payroll employees)."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "statcan-14-10-0444-01",
+  "title": "Job vacancies and average offered hourly wage by occupation (unit group), quarterly, unadjusted for seasonality",
+  "publisher": "Statistics Canada",
+  "tableId": "14-10-0444-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410044401",
+  "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/14100444-eng.zip",
+  "releaseDate": "2026-09-15",
+  "retrievedAt": "2026-12-10T06:56:23+00:00",
+  "referencePeriod": "2026-Q2 (latest quarter used)",
+  "licence": "Statistics Canada Open Licence",
+  "attribution": "Source: Statistics Canada, Table 14-10-0444-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
+  "transformations": [
+   "Kept the latest quarter for the economic region of every place and its province, for every NOC 2021 level (unit group up to broad occupational category).",
+   "For each NOC 2021 unit group in occupations.json chose the most detailed level with a published value: the unit group itself, else its parent minor group, sub-major group, major group or broad category; at each level the economic region is used before the province. The level and geography used are stored with every value and shown in the app.",
+   "The vacancy count and the offered wage are each resolved on their own, because Statistics Canada often publishes the offered wage for a unit group whose vacancy count is too unreliable (and the other way round)."
+  ],
+  "notes": [
+   "Quarterly, not seasonally adjusted (the survey publishes seasonally adjusted regional series separately; we use the unadjusted table because it is the one with offered wages). Reference quarter label: Q2 = April to June (StatCan REF_DATE 2026-04).",
+   "A job is vacant if it is vacant on the reference date (or will become vacant during the month), has tasks to be carried out, and the employer is actively seeking a worker outside the organization.",
+   "Quality indicators A (excellent) to E (use with caution) are kept; F (too unreliable to publish), suppressed (x) and not available (..) cells are stored as missing, never 0.",
+   "Data for the second and third quarters of 2020 are unavailable (pandemic suspension); not part of the window shown here.",
+   "Statistics Canada combines some small economic regions in the survey for reliability; places in a combined region would show the combined estimate. None of our places is in one.",
+   "Occupation-by-region combinations: 15,480. Vacancy count levels used: unit group 5,280, minor group 4,565, sub-major group 2,121, broad occupational category 1,567, major group 1,264. Offered wage levels used: unit group 8,203, minor group 4,046, sub-major group 1,312, broad occupational category 756, major group 616. Neither published at any level for 480 combinations (shown as missing).",
+   "8,373 vacancy counts and 6,533 offered wages are province-wide because the economic region has no published value at that level.",
+   "Only an average offered wage is published; there is no median offered wage and no occupation-level job vacancy rate or payroll count, so none is shown.",
+   "Occupations are coded from employers' write-in job titles; incomplete descriptions can affect accuracy at the most detailed levels (Statistics Canada footnote)."
+  ],
+  "status": "ok"
  }
 ]

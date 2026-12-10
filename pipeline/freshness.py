@@ -5,7 +5,8 @@ Usage (from repo root):
     python3 -I pipeline/freshness.py --strict   # exit 1 when any source has newer official data
 
 Checks (all read-only, through common.fetch: cached, honest User-Agent, no bot-protection bypass):
-  * StatCan tables: WDS getCubeMetadata -> cubeEndDate / releaseTime vs our referencePeriod / releaseDate.
+  * StatCan tables (including the Job Vacancy and Wage Survey tables 14-10-0441-01 and 14-10-0444-01, released quarterly):
+    WDS getCubeMetadata -> cubeEndDate / releaseTime vs our referencePeriod / releaseDate.
   * open.canada.ca datasets (Job Bank wages and 3-year employment outlooks, IRCC PR admissions): CKAN package_show ->
     metadata_modified and resource names/last_modified (a newer yearly edition shows up as a new resource).
   * CMHC Rental Market Survey: does the next edition's workbook URL (pattern in housing/cmhc.py) exist?

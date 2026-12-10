@@ -82,5 +82,62 @@
    "statcan-14-10-0462-01"
   ],
   "comparabilityNote": "CMA and Ottawa/Gatineau part values: Statistics Canada LFS, three-month moving average, seasonally adjusted (Table 14-10-0459-01). Whitehorse, Yellowknife and Iqaluit show territory-wide values (14-10-0292-01, SA series; Nunavut's published SA values equal its unadjusted values in every month since 2019, and the Northwest Territories' in about a third of months). Charlottetown shows Prince Edward Island (province-wide, same table). Brandon shows the Southwest economic region, unadjusted 3-month moving average (14-10-0462-01) because no seasonally adjusted series exists below the province: do not rank it strictly against the SA values. LFS estimates for small areas carry large sampling variability."
+ },
+ {
+  "category": "work",
+  "geoLevel": "economic_region",
+  "periodType": "quarter",
+  "seasonalAdjustment": "unadjusted",
+  "sourceIds": [
+   "statcan-14-10-0441-01"
+  ],
+  "id": "jvws_vacancy_rate",
+  "label": "Job vacancy rate (JVWS, economic region, all occupations)",
+  "shortLabel": "Job vacancy rate",
+  "unit": "percent",
+  "decimals": 1,
+  "higherIs": "neutral",
+  "mapLayer": true,
+  "description": "Vacant positions as a percentage of all positions (vacancies plus payroll employees) in the economic region, all occupations. A job is vacant when the employer is actively recruiting from outside the organization. A higher rate means employers report more unfilled positions relative to jobs.",
+  "basis": "vacancies / (vacancies + payroll employees), economic region, all occupations, quarterly, not seasonally adjusted",
+  "comparabilityNote": "Statistics Canada Job Vacancy and Wage Survey (Table 14-10-0441-01), quarterly, not seasonally adjusted: compare places in the same quarter, or the same quarter in different years. Values are for the place's economic region (Statistics Canada does not publish JVWS estimates for cities); several places can share a region. Where a few small regions were combined for reliability, the combined estimate is shown only if a place sits in one of them. Quality letters A-E come from Statistics Canada; F (too unreliable) is withheld."
+ },
+ {
+  "category": "work",
+  "geoLevel": "economic_region",
+  "periodType": "quarter",
+  "seasonalAdjustment": "unadjusted",
+  "sourceIds": [
+   "statcan-14-10-0441-01"
+  ],
+  "id": "jvws_offered_wage",
+  "label": "Average offered hourly wage (JVWS, economic region, all occupations)",
+  "shortLabel": "Average offered wage",
+  "unit": "CAD_hour",
+  "decimals": 2,
+  "higherIs": "neutral",
+  "mapLayer": true,
+  "description": "Average hourly wage employers offer for vacant positions in the economic region, all occupations. This is advertised pay for open jobs, not what people employed today earn; it also depends on the mix of occupations employers are hiring for.",
+  "basis": "average offered wage for job vacancies, gross hourly, economic region, all occupations, quarterly, not seasonally adjusted",
+  "comparabilityNote": "Statistics Canada Job Vacancy and Wage Survey (Table 14-10-0441-01), quarterly, not seasonally adjusted: compare places in the same quarter, or the same quarter in different years. Values are for the place's economic region (Statistics Canada does not publish JVWS estimates for cities); several places can share a region. Where a few small regions were combined for reliability, the combined estimate is shown only if a place sits in one of them. Quality letters A-E come from Statistics Canada; F (too unreliable) is withheld. The average reflects each region's mix of vacant jobs, so a higher figure can come from hiring in higher-paid occupations rather than higher pay for the same job."
+ },
+ {
+  "category": "work",
+  "geoLevel": "economic_region",
+  "periodType": "quarter",
+  "seasonalAdjustment": "unadjusted",
+  "sourceIds": [
+   "statcan-14-10-0441-01"
+  ],
+  "id": "jvws_job_vacancies",
+  "label": "Job vacancies (JVWS, economic region, all occupations)",
+  "shortLabel": "Job vacancies",
+  "unit": "count",
+  "decimals": 0,
+  "higherIs": "neutral",
+  "mapLayer": false,
+  "description": "Number of vacant positions in the economic region, all occupations (Statistics Canada rounds the published count).",
+  "basis": "count of vacant positions, economic region, all occupations, quarterly, not seasonally adjusted",
+  "comparabilityNote": "Statistics Canada Job Vacancy and Wage Survey (Table 14-10-0441-01), quarterly, not seasonally adjusted: compare places in the same quarter, or the same quarter in different years. Values are for the place's economic region (Statistics Canada does not publish JVWS estimates for cities); several places can share a region. Where a few small regions were combined for reliability, the combined estimate is shown only if a place sits in one of them. Quality letters A-E come from Statistics Canada; F (too unreliable) is withheld. Counts scale with region size; use the rate to compare regions."
  }
 ]

@@ -259,6 +259,26 @@ def build() -> int:
                 if not isinstance(rating, int) or isinstance(rating, bool) or not 0 <= rating <= top:
                     errors.append(f"outlook {noc}/{key} rating {rating!r} is outside the published scale")
         dump("outlooks.json", outlooks, files, records=len(outlooks.get("byNoc", {})))
+    vacancies = read("work", "vacancies")
+    if vacancies is not None:
+        for sid in (vacancies.get("sourceId"), vacancies.get("occupationSourceId")):
+            if sid not in sources:
+                errors.append(f"vacancies cite unknown source {sid}")
+        n = len(vacancies.get("periods", []))
+        for key, entry in vacancies.get("region", {}).items():
+            if key not in vacancies.get("geos", {}):
+                errors.append(f"vacancy region {key} missing from geos")
+            for stat in ("vacancies", "employees", "rate", "wage"):
+                if len(entry.get(stat, [])) != n or len(entry.get(stat + "Q", "")) != n:
+                    errors.append(f"vacancy region {key} {stat} does not line up with periods")
+        for noc, cells in vacancies.get("byNoc", {}).items():
+            for key, parts in cells.items():
+                if key not in vacancies.get("geos", {}):
+                    errors.append(f"vacancy cell {noc}/{key} geography missing from geos")
+                for part in parts:
+                    if part is not None and (part[1] is None or part[3] not in (0, 1) or not noc.startswith(part[0])):
+                        errors.append(f"vacancy cell {noc}/{key} part {part!r} is not a published value of the occupation or a parent group")
+        dump("vacancies.json", vacancies, files, records=len(vacancies.get("byNoc", {})))
     job_search = read("work", "job_search")
     if job_search is not None:
         dump("job_search.json", job_search, files, records=len(job_search.get("boards", [])))
@@ -333,6 +353,8 @@ def build() -> int:
          (wages or {}).get("edition", (wages or {}).get("referencePeriod")), None),
         ("jobbank-outlooks", "Job Bank 3-year employment outlooks", "outlooks", outlook_sids,
          (outlooks or {}).get("edition"), None),
+        ("jvws", "Job Vacancy and Wage Survey (quarterly)", "JVWS", ["statcan-14-10-0441-01", "statcan-14-10-0444-01"],
+         (vacancies or {}).get("latest"), None),
         ("ircc-admissions", "IRCC permanent-resident admissions (monthly update)", "IRCC", ["ircc-pr-cma"], ref_end_month("ircc-pr-cma"), None),
         ("mbm", "Market Basket Measure thresholds", "MBM", ["statcan-11-10-0066-01"], latest_obs_period(["statcan-11-10-0066-01"]), None),
         ("population-estimates", "Population estimates (July 1)", "population", ["statcan-17-10-0148-01"], f"{pe}-07-01" if pe and len(pe) == 4 else pe, None),
