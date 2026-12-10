@@ -176,6 +176,28 @@
   "lastSuccessfulCheckAt": null
  },
  {
+  "sourceId": "ircc-dli",
+  "title": "Designated learning institutions list",
+  "ourPeriod": "2026-11-23",
+  "latestPeriod": "2026-11-23",
+  "latestRelease": "2026-11-23",
+  "status": "current",
+  "note": "IRCC directory and table read. Page modified 2026-11-23.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T20:23:00+00:00"
+ },
+ {
+  "sourceId": "ircc-dli-institution-types",
+  "title": "Canada - Post-Secondary by P/T of Designated Learning Institution, DLI name, Institution Type and Year in which permit(s) became effective",
+  "ourPeriod": "2026-09",
+  "latestPeriod": "2026-09",
+  "latestRelease": "2026-11-17",
+  "status": "current",
+  "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": "2026-12-10T20:23:00+00:00"
+ },
+ {
   "sourceId": "ircc-doctors",
   "title": "Live and work as a medical doctor in Canada",
   "ourPeriod": "Page(s) read on 2026-11-04",
@@ -341,6 +363,83 @@
   "lastSuccessfulCheckAt": null
  },
  {
+  "sourceId": "ircc-study-policy-attestation",
+  "title": "Study permit — Provincial or territorial attestation letter",
+  "ourPeriod": "2026-09-02",
+  "latestPeriod": null,
+  "latestRelease": "2026-09-02",
+  "status": "manual_update_required",
+  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ircc-study-policy-dli",
+  "title": "Designated learning institutions list",
+  "ourPeriod": "2026-11-23",
+  "latestPeriod": null,
+  "latestRelease": "2026-11-23",
+  "status": "manual_update_required",
+  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ircc-study-policy-eligibility",
+  "title": "Post-graduation work permit — Who can apply",
+  "ourPeriod": "2026-06-24",
+  "latestPeriod": null,
+  "latestRelease": "2026-06-24",
+  "status": "manual_update_required",
+  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ircc-study-policy-fees",
+  "title": "Citizenship and immigration application fees — Fee list",
+  "ourPeriod": "2026-12-01",
+  "latestPeriod": null,
+  "latestRelease": "2026-12-01",
+  "status": "manual_update_required",
+  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ircc-study-policy-fields",
+  "title": "Post-graduation work permit — Field of study requirement",
+  "ourPeriod": "2026-03-09",
+  "latestPeriod": null,
+  "latestRelease": "2026-03-09",
+  "status": "manual_update_required",
+  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ircc-study-policy-funds",
+  "title": "Study permit — Proof of financial support",
+  "ourPeriod": "2026-08-28",
+  "latestPeriod": null,
+  "latestRelease": "2026-08-28",
+  "status": "manual_update_required",
+  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ircc-study-policy-work",
+  "title": "Work off campus as an international student",
+  "ourPeriod": "2026-04-15",
+  "latestPeriod": null,
+  "latestRelease": "2026-04-15",
+  "status": "manual_update_required",
+  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
   "sourceId": "jobbank-wages-2026",
   "title": "Wages (Job Bank), 2026 edition",
   "ourPeriod": "2026 edition",
@@ -350,6 +449,17 @@
   "note": "2026 is the newest edition listed on open.canada.ca (dataset modified 2026-11-20). Editions are annual, usually Nov-Dec.",
   "checkedAt": "2026-12-08T00:07:00+00:00",
   "lastSuccessfulCheckAt": "2026-12-08T00:07:00+00:00"
+ },
+ {
+  "sourceId": "nrcan-cgn-study",
+  "title": "Canadian Geographical Names – CGN",
+  "ourPeriod": "Localities reviewed on 2026-12-10 against 2021 Census boundaries",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
+  "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "prog-ab",
@@ -590,7 +700,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -601,7 +711,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "checkedAt": "2026-12-10T20:23:00+00:00",
   "lastSuccessfulCheckAt": null
  },
  {

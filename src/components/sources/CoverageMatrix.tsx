@@ -4,7 +4,7 @@ import type { Flag, MetricCategory } from '../../types/contract';
 import { CATEGORY_LABELS } from '../../lib/layers';
 import { provinceAbbr } from '../../lib/places';
 
-const DOMAINS: MetricCategory[] = ['housing', 'work', 'cost', 'climate', 'people', 'immigration'];
+const DOMAINS: MetricCategory[] = ['housing', 'work', 'cost', 'climate', 'people', 'immigration', 'study'];
 const REGIONAL: Flag[] = ['regional_value', 'provincial_value', 'national_value'];
 type Status = 'filled' | 'partial' | 'regional' | 'missing';
 

@@ -1,0 +1,92 @@
+{
+  "data": [
+    {
+      "Province": "Alberta",
+      "Institution": "Alberta Bible College",
+      "DLI #": "O122912253227",
+      "City": "Calgary",
+      "Campus": "Calgary",
+      "Grad Program": "No",
+      "PGWP": "Details",
+      "HTML": "<a href='/content/canadasite/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list/alberta-bible-college.html' target='_blank'>Details<span class='wb-inv'> forAlberta Bible College, opens in a new tab</span></a>",
+      "Public/Private": "Private institution"
+    },
+    {
+      "Province": "British Columbia",
+      "Institution": "Kwantlen Polytechnic University",
+      "DLI #": "O19350676872",
+      "City": "Cloverdale, Langley, Richmond,Surrey",
+      "Campus": "",
+      "Grad Program": "No",
+      "PGWP": "Yes",
+      "HTML": "Yes",
+      "Public/Private": "Public institution"
+    },
+    {
+      "Province": "Ontario",
+      "Institution": "Conestoga College",
+      "DLI #": "O19376158572",
+      "City": "Milton",
+      "Campus": "Milton Campus",
+      "Grad Program": "No",
+      "PGWP": "Yes",
+      "HTML": "Yes",
+      "Public/Private": "Public institution"
+    },
+    {
+      "Province": "Ontario",
+      "Institution": "Conestoga College",
+      "DLI #": "O19376158572",
+      "City": "Kitchener",
+      "Campus": "Kitchener Campus, Doon Campus",
+      "Grad Program": "No",
+      "PGWP": "Yes",
+      "HTML": "Yes",
+      "Public/Private": "Public institution"
+    },
+    {
+      "Province": "Ontario",
+      "Institution": "Herzing College",
+      "DLI #": "O19397544252",
+      "City": "Ottawa",
+      "Campus": "Ottawa Campus",
+      "Grad Program": "No",
+      "PGWP": "No",
+      "HTML": "No",
+      "Public/Private": "Private institution"
+    },
+    {
+      "Province": "Ontario",
+      "Institution": "Herzing College",
+      "DLI #": "O19397544252",
+      "City": "Toronto",
+      "Campus": "Toronto Campus",
+      "Grad Program": "No",
+      "PGWP": "Yes",
+      "HTML": "Yes",
+      "Public/Private": "Private institution"
+    },
+    {
+      "Province": "Ontario",
+      "Institution": "Southeast College",
+      "DLI #": "O145024872092",
+      "City": "Weyburn Estevan",
+      "Campus": "Weyburn Estevan",
+      "Grad Program": "No",
+      "PGWP": "Yes",
+      "HTML": "Yes",
+      "Public/Private": "Public institution"
+    },
+    {
+      "Province": "Saskatchewan",
+      "Institution": "Southeast College",
+      "DLI #": "O145024872092",
+      "City": "Weyburn, Estevan, Assiniboia, Indian Head, Moosomin, Whitewood",
+      "Campus": "Weyburn, Estevan, Assiniboia, Indian Head, Moosomin, Whitewood",
+      "Grad Program": "No",
+      "PGWP": "Yes",
+      "HTML": "Yes",
+      "Public/Private": "Public institution"
+    }
+  ]
+}

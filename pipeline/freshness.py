@@ -197,8 +197,48 @@ def check_regulation(s: dict) -> dict:
     return result(s, "manual_update_required", None, None, note)
 
 
+def check_study_workbook(s: dict, kind: str) -> dict:
+    from openpyxl import load_workbook
+    from study.dli import PACKAGE_API, PACKAGE_ID, PACKAGE_URL, official_url, select_resource, workbook_period
+    response = json.loads(fetch(PACKAGE_API, params={"id": PACKAGE_ID}, max_age_days=0).read_text())
+    pkg = response["result"]
+    if not response["success"] or pkg["id"] != PACKAGE_ID:
+        raise ValueError("Wrong IRCC study permit dataset")
+    resource = select_resource(pkg, kind)
+    url = official_url(resource["url"], PACKAGE_URL)
+    book = load_workbook(fetch(url, max_age_days=0), read_only=True, data_only=True)
+    try:
+        _, latest = workbook_period(book.active["A1"].value)
+    finally:
+        book.close()
+    modified = pkg["metadata_modified"]
+    ours = s.get("latestMonth")
+    previous = s.get("datasetModified")
+    if not previous or not ours or not day(modified) or latest < ours or modified < previous:
+        return result(s, "unknown", latest, day(modified), "IRCC workbook and snapshot versions cannot be reconciled.")
+    newer = latest > ours or modified > previous or url != s.get("downloadUrl")
+    return result(s, "newer_available" if newer else "current", latest, day(modified),
+                  f"Current English workbook ends {latest}. The open-data catalogue was modified {day(modified)}.", ours)
+
+
 def check(s: dict) -> dict:
     sid = s["id"]
+    if sid == "ircc-dli":
+        from study.dli import read_directory
+        try:
+            latest = read_directory(max_age_days=0)[0]
+        except (RuntimeError, ValueError, KeyError, OSError) as exc:
+            return result(s, "failed", None, None, f"Could not verify the official DLI directory ({type(exc).__name__}).")
+        ours = day(s.get("releaseDate"))
+        if not ours or latest < ours:
+            return result(s, "unknown", latest, latest, "The current directory cannot be reconciled with the stored edition.")
+        return result(s, "newer_available" if latest > ours else "current", latest, latest,
+                      f"IRCC directory and table read. Page modified {latest}.")
+    if sid.startswith("ircc-study-policy-"):
+        return result(s, "manual_update_required", None, s.get("releaseDate"),
+                      f"Review due {s.get('reviewDue')}. Verify each claim against the current IRCC page.")
+    if sid == "ircc-dli-institution-types":
+        return check_study_workbook(s, "institution")
     if sid.startswith("reg-"):
         return check_regulation(s)
     for pre, note in STATIC_NOTES.items():
@@ -222,7 +262,9 @@ def main() -> int:
     previous_path = PROCESSED / "freshness.json"
     previous = {r["sourceId"]: r for r in json.loads(previous_path.read_text())} if previous_path.exists() else {}
     out = []
-    for s in sorted(load_sources(), key=lambda x: x["id"]):
+    study_only = "--study-only" in sys.argv
+    sources = json.loads((PROCESSED / "study/sources.json").read_text()) if study_only else load_sources()
+    for s in sorted(sources, key=lambda x: x["id"]):
         try:
             out.append(check(s))
         except Exception as e:  # a failed probe must not hide the other sources
@@ -232,18 +274,20 @@ def main() -> int:
         row["checkedAt"] = checked_at
         old = previous.get(row["sourceId"], {})
         row["lastSuccessfulCheckAt"] = checked_at if row["status"] in ("current", "newer_available") else old.get("lastSuccessfulCheckAt")
+    combined = {**(previous if study_only else {}), **{r["sourceId"]: r for r in out}}
+    body = json.dumps([combined[k] for k in sorted(combined)], ensure_ascii=False, indent=1) + "\n"
     p = PROCESSED / "freshness.json"
-    p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    p.write_text(body, encoding="utf-8")
 
     app = Path(os.environ.get("NORTHWARD_APP_DATA", ROOT / "public" / "data"))
     if app.exists():
         target = app / "freshness-checks.json"
         temp = target.with_suffix(".json.tmp")
-        temp.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        temp.write_text(body, encoding="utf-8")
         temp.replace(target)
 
     print(f"Data freshness as of {datetime.now(timezone.utc).date()} (wrote data/processed/freshness.json)\n")
-    for status in ("newer_available", "current", "static", "unknown", "manual_update_required"):
+    for status in ("newer_available", "current", "static", "unknown", "failed", "manual_update_required"):
         rows = [r for r in out if r["status"] == status]
         if not rows:
             continue
@@ -259,7 +303,7 @@ def main() -> int:
             print(f"      {r['note']}")
     newer = [r["sourceId"] for r in out if r["status"] == "newer_available"]
     print("\nNewer official data available for:", ", ".join(newer) if newer else "nothing")
-    if any(r["status"] == "unknown" for r in out):
+    if any(r["status"] in ("unknown", "failed") for r in out):
         return 2
     return 1 if (strict and newer) else 0
 

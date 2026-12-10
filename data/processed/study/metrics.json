@@ -1,0 +1,46 @@
+[
+ {
+  "category": "study",
+  "higherIs": "neutral",
+  "unit": "count",
+  "decimals": 0,
+  "geoLevel": "cma",
+  "periodType": "period",
+  "sourceIds": [
+   "ircc-dli",
+   "statcan-98-10-0003-01",
+   "statcan-98-10-0002-01",
+   "nrcan-cgn-study",
+   "statcan-cbf-2021"
+  ],
+  "basis": "Distinct IRCC DLI numbers with a published campus city in the measured geography",
+  "comparabilityNote": "Ottawa and Gatineau use their respective provincial CMA parts. Iqaluit uses its city (census subdivision). Some published city names have unresolved locations.",
+  "id": "study_dli_count",
+  "label": "Designated learning institutions",
+  "shortLabel": "DLIs",
+  "description": "Post-secondary institutions listed by IRCC with a campus city in this area.",
+  "mapLayer": false
+ },
+ {
+  "category": "study",
+  "higherIs": "neutral",
+  "unit": "count",
+  "decimals": 0,
+  "geoLevel": "cma",
+  "periodType": "period",
+  "sourceIds": [
+   "ircc-dli",
+   "statcan-98-10-0003-01",
+   "statcan-98-10-0002-01",
+   "nrcan-cgn-study",
+   "statcan-cbf-2021"
+  ],
+  "basis": "Distinct IRCC DLI numbers with a published campus city in the measured geography",
+  "comparabilityNote": "Ottawa and Gatineau use their respective provincial CMA parts. Iqaluit uses its city (census subdivision). Some published city names have unresolved locations.",
+  "id": "study_dli_pgwp_count",
+  "label": "DLIs listed as offering PGWP-eligible programs",
+  "shortLabel": "DLIs with listed PGWP programs",
+  "description": "Institutions with a campus city in this area on IRCC’s PGWP list. Check the individual program against the official requirements.",
+  "mapLayer": true
+ }
+]

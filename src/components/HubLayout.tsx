@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { IMMIGRATION_NAV, SERVICES_NAV } from '../nav';
+import { IMMIGRATION_NAV, SERVICES_NAV, STUDY_NAV } from '../nav';
 import '../styles/hub.css';
 
 /** Compatibility links keep all public query/hash state without persisting answers. */
@@ -9,9 +9,15 @@ export function LegacyRedirect({ to }: { to: string }) {
   return <Navigate to={{ pathname: to, search, hash }} replace />;
 }
 
-export default function HubLayout({ section }: { section: 'immigration' | 'services' }) {
+const hubs = {
+  immigration: { links: IMMIGRATION_NAV, label: 'Immigration sections' },
+  services: { links: SERVICES_NAV, label: 'Services sections' },
+  study: { links: STUDY_NAV, label: 'Study sections' },
+};
+
+export default function HubLayout({ section }: { section: keyof typeof hubs }) {
   const { pathname, hash } = useLocation();
-  const links = section === 'immigration' ? IMMIGRATION_NAV : SERVICES_NAV;
+  const { links, label } = hubs[section];
   const navList = useRef<HTMLUListElement>(null);
   useEffect(() => {
     const list = navList.current;
@@ -40,7 +46,7 @@ export default function HubLayout({ section }: { section: 'immigration' | 'servi
   }, [pathname, hash]);
   return (
     <div className={`hub hub--${section}`}>
-      <nav className="hub-nav" aria-label={section === 'immigration' ? 'Immigration sections' : 'Services sections'}>
+      <nav className="hub-nav" aria-label={label}>
         <ul ref={navList}>
           {links.map((link) => <li key={link.to}><NavLink end to={link.to}>{link.label}</NavLink></li>)}
         </ul>

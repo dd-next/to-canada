@@ -35,7 +35,7 @@ export function FreshnessTable({ entries }: { entries: FreshnessEntry[] }) {
 
 /** Check times describe publisher probes, never the age of the values themselves. */
 export function SourceChecks({ entries, refresh }: { entries: import('../../types/contract').SourceCheck[]; refresh?: import('../../types/contract').RefreshStatus }) {
-  const labels = { current: 'No newer release found', newer_available: 'New release available', static: 'Fixed reference vintage', unknown: 'Could not check source', manual_update_required: 'Manual review required' };
+  const labels = { current: 'No newer release found', newer_available: 'New release available', static: 'Fixed reference vintage', unknown: 'Could not check source', failed: 'Source check failed', manual_update_required: 'Manual review required' };
   const issues = entries.filter((entry) => !['current', 'static'].includes(entry.status));
   return (
     <div className="source-checks">
@@ -44,7 +44,7 @@ export function SourceChecks({ entries, refresh }: { entries: import('../../type
       {refresh?.status === 'error' && <p role="status">The update attempted on {formatDate(refresh.finishedAt)} failed. The previous validated snapshot is retained. {refresh.errors.map((error) => error.step).join(', ')}</p>}
       {refresh?.lastSuccessfulUpdateAt && <p>Last successful snapshot update: {formatDate(refresh.lastSuccessfulUpdateAt)}. {refresh.status === 'no_changes' ? 'No statistical changes were found.' : ''}</p>}
       {refresh?.freshnessCheckFailed && <p role="status">Some publishers could not be checked. The snapshot update does not establish that every source is current.</p>}
-      <details open={issues.some((entry) => entry.status === 'unknown' || entry.status === 'newer_available')}>
+      <details open={issues.some((entry) => ['unknown', 'failed', 'newer_available'].includes(entry.status))}>
         <summary>{issues.length} sources need attention · {entries.length} source checks</summary>
         <ul className="source-checks__list">
           {[...entries].sort((a, b) => Number(['current', 'static'].includes(a.status)) - Number(['current', 'static'].includes(b.status))).map((entry) => (
