@@ -23,7 +23,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common.contract import geo, load_places, obs, PROCESSED  # noqa: E402
-from common.statcan import read_table, source_record, cube_metadata  # noqa: E402
+from common.statcan import read_table, source_record, cube_metadata, table_zip  # noqa: E402
 from wages import PRUID  # noqa: E402
 
 T_ER, T_OCC = "14-10-0441-01", "14-10-0444-01"
@@ -61,7 +61,7 @@ def parse_cell(value, status) -> tuple[float | None, str]:
         return None, code if code in NO_VALUE - {""} else ".."
     if code in NO_VALUE - {""}:
         return None, code
-    return float(value), code or "A"
+    return float(value), code or "-"  # "-" = StatCan gave no quality letter; never assumed to be A
 
 
 def quality_char(code: str) -> str:
@@ -116,8 +116,8 @@ def build_region(df: pd.DataFrame, keys: dict[str, dict]):
             entry[stat + "Q"] = "".join(quality_char(c) for _, c in cells)
         region[key] = entry
         first = sub.iloc[0]
-        # JVWS labels economic regions "Halifax, Nova Scotia"; the province is carried by the place, so keep the region's own name.
-        name = first.GEO.rsplit(", ", 1)[0] if key.isdigit() else first.GEO
+        # One canonical English name per region: the place list's (en dash), not StatCan's "Halifax, Nova Scotia" or Job Bank's short form.
+        name = keys[key]["name"].split(" / ")[0].replace("--", "\u2013").strip() if key.isdigit() else first.GEO
         geos[key] = geo("economic_region" if key.isdigit() else "province", key if key.isdigit() else PRUID[key], name, first.DGUID,
                         "ER 2021" if key.isdigit() else None)
     return [quarter_label(p) for p in periods], periods, region, geos
@@ -156,16 +156,24 @@ def resolve_measure(noc: str, er_key: str, prov_key: str | None, cells: dict, me
     return None
 
 
+def missing_status(noc: str, er_key: str, cells: dict, measure: str) -> str | None:
+    """Why a measure is missing: StatCan's status of the occupation's own unit-group cell in the region ('F' too unreliable, 'x' suppressed), else None."""
+    code = ((cells.get((dguid_of(er_key), noc)) or {}).get(measure) or (None, ".."))[1]
+    return ("x" if code in ("x", "X") else code) if code in ("F", "x", "X") else None
+
+
 def resolve_cell(noc: str, er_key: str, prov_key: str | None, cells: dict):
     """[vacancies part, wage part] for an occupation; each part is resolved on its own because StatCan often publishes the offered
-    wage for a unit group whose vacancy count is too unreliable (and the other way round). None when neither exists anywhere."""
-    vac = resolve_measure(noc, er_key, prov_key, cells, "vac")
-    wage = resolve_measure(noc, er_key, prov_key, cells, "wage")
-    return None if vac is None and wage is None else [vac, wage]
+    wage for a unit group whose vacancy count is too unreliable (and the other way round). A part nobody published is the unit
+    group's status code ('F' or 'x', kept so the page can say why) or null. None when neither measure exists anywhere and no status is known."""
+    parts = []
+    for measure in ("vac", "wage"):
+        parts.append(resolve_measure(noc, er_key, prov_key, cells, measure) or missing_status(noc, er_key, cells, measure))
+    return None if all(p is None for p in parts) else parts
 
 
 def build_occupations(cells: dict, titles: dict, keys: dict[str, dict], nocs: list[str], whole_province: set[str]):
-    """{noc: {er_key: [[code, vacancies, q, scope] | None, [code, wage, q, scope] | None]}} for each place region, plus stats and class titles."""
+    """{noc: {er_key: [part | 'F' | 'x' | None, part | 'F' | 'x' | None]}} for each place region, plus stats and class titles."""
     by_noc: dict[str, dict] = {}
     used_titles: dict[str, str] = {}
     stats = {"combos": 0, "none": 0, "vac": {}, "wage": {}, "vacProvince": 0, "wageProvince": 0, "perRegion": {}}
@@ -181,7 +189,7 @@ def build_occupations(cells: dict, titles: dict, keys: dict[str, dict], nocs: li
                 continue
             by_noc.setdefault(noc, {})[er] = hit
             for name, part in zip(("vac", "wage"), hit):
-                if part is None:
+                if not isinstance(part, list):
                     continue
                 stats[name][level_name(part[0])] = stats[name].get(level_name(part[0]), 0) + 1
                 stats[name + "Province"] += part[3]
@@ -261,6 +269,8 @@ def build(places=None, nocs: list[str] | None = None):
         nocs = [o["noc"] for o in json.loads((PROCESSED / "work" / "occupations.json").read_text(encoding="utf-8"))]
     keys = region_keys(places)
     df_er = read_table(T_ER)
+    if set(df_er.SCALAR_FACTOR) != {"units"}:
+        raise ValueError(f"JVWS scalar factor is {sorted(set(df_er.SCALAR_FACTOR))}, expected units only; manual review required")
     needed = {dguid_of(k) for k in keys} | {dguid_of(v["province"]) for v in keys.values()}
     period_labels, raw_periods, region, geos = build_region(df_er, keys)
     # ERs equal to their whole province or territory (PE, Yukon, NWT, Nunavut): a province lookup would be the same cell.
@@ -272,7 +282,7 @@ def build(places=None, nocs: list[str] | None = None):
     cells, titles = cells_by_geo(df_occ, occ_period)
     by_noc, classes, stats = build_occupations(cells, titles, keys, nocs, whole_province)
     observations, series = build_observations(places, region, geos, period_labels, whole_province)
-    meta = cube_metadata(T_ER)
+    meta = release_meta()
     table = {
         "sourceId": SRC_ER,
         "occupationSourceId": SRC_OCC,
@@ -280,7 +290,7 @@ def build(places=None, nocs: list[str] | None = None):
         "seasonalAdjustment": "unadjusted",
         "latest": period_labels[-1],
         "occupationPeriod": quarter_label(occ_period),
-        "released": (meta.get("releaseTime") or "")[:10] or None,
+        "released": meta,
         "periods": period_labels,
         "geos": dict(sorted(geos.items())),
         "region": dict(sorted(region.items())),
@@ -288,6 +298,22 @@ def build(places=None, nocs: list[str] | None = None):
         "byNoc": by_noc,
     }
     return table, observations, series, stats
+
+
+def release_meta() -> str | None:
+    """Release date of the region table: WDS cube metadata, else the Last-Modified / retrieval date of the downloaded zip."""
+    try:
+        released = (cube_metadata(T_ER).get("releaseTime") or "")[:10]
+        if released:
+            return released
+    except Exception:  # noqa: BLE001 - WDS metadata is best effort (503s happen); the download itself is intact
+        pass
+    from email.utils import parsedate_to_datetime
+    _, fm = table_zip(T_ER)
+    try:
+        return parsedate_to_datetime(fm["lastModified"]).date().isoformat()
+    except (KeyError, TypeError, ValueError):
+        return (fm.get("retrievedAt") or "")[:10] or None
 
 
 def write(table: dict) -> Path:

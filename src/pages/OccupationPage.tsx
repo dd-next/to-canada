@@ -56,7 +56,7 @@ export default function OccupationPage() {
   const known = !!occupation;
   const outlooks = useJSON<OutlookTable>(known ? 'outlooks.json' : null);
   const wages = useJSON<WageTable>(known ? 'wages.json' : null);
-  const vacancies = useJSON<VacancyTable>(known ? 'vacancies.json' : null);
+  const vacancies = useJSON<VacancyTable>(known && place ? 'vacancies.json' : null);
   const jobs = useJSON<JobSearchConfig>(known ? 'job_search.json' : null);
   usePageTitle(occupation ? `${occupation.title} — occupation profile — ${PRODUCT.name}` : `Occupation profile — ${PRODUCT.name}`);
 

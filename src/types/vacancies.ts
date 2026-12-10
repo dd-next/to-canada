@@ -11,7 +11,8 @@ import type { GeoRef } from './contract';
 export type VacancyPart = [code: string, value: number, quality: string, scope: 0 | 1];
 
 /** [vacancy count part, average offered wage part]. Each is resolved on its own; null = not published at any level. */
-export type VacancyCell = [VacancyPart | null, VacancyPart | null];
+/** A part nobody published is null, or Statistics Canada's status for the unit group: 'F' too unreliable to publish, 'x' suppressed. */
+export type VacancyCell = [VacancyPart | 'F' | 'x' | null, VacancyPart | 'F' | 'x' | null];
 
 /** One geography's all-occupation series, aligned with VacancyTable.periods (oldest first). */
 export interface VacancyRegion {

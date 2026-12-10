@@ -144,15 +144,15 @@ bad_region = []
 for key, e in jv.get("region", {}).items():
     for stat in ("vacancies", "employees", "rate", "wage"):
         vals, q = e.get(stat, []), e.get(stat + "Q", "")
-        if len(vals) != n_periods or len(q) != n_periods or any((v is None) == (c in "ABCDE") for v, c in zip(vals, q)) or any(v is not None and v <= 0 for v in vals):
+        if len(vals) != n_periods or len(q) != n_periods or any((v is None) != (c in "Fx.") for v, c in zip(vals, q)) or any(v is not None and v <= 0 for v in vals):
             bad_region.append((key, stat))
 check(bool(jv.get("region")) and not bad_region, f"JVWS region series: aligned, letters match values, no zero-filled missing ({bad_region[:3]})")
 check(all(0 < v < 40 for e in jv["region"].values() for v in e["rate"] if v is not None), "JVWS vacancy rates are plausible percentages")
 primary_ers = {p["geo"]["economicRegions"][0]["id"] for p in places.values()}
 check(primary_ers <= set(jv.get("region", {})) and primary_ers <= set(jv.get("geos", {})), f"JVWS covers every place's primary economic region (missing {sorted(primary_ers - set(jv.get('region', {})))})")
-parts = [(noc, key, i, part) for noc, cells in jv.get("byNoc", {}).items() for key, pair in cells.items() for i, part in enumerate(pair) if part is not None]
+parts = [(noc, key, i, part) for noc, cells in jv.get("byNoc", {}).items() for key, pair in cells.items() for i, part in enumerate(pair) if isinstance(part, list)]
 # A vacancy count can be a published 0 (Statistics Canada rounds counts to the nearest 5); an offered wage can never be 0.
-check(bool(parts) and all(noc.startswith(part[0]) and 1 <= len(part[0]) <= 5 and part[1] is not None and part[1] >= (0 if i == 0 else 0.01) and part[2] in "ABCDE" and part[3] in (0, 1) for noc, _, i, part in parts),
+check(bool(parts) and all(noc.startswith(part[0]) and 1 <= len(part[0]) <= 5 and part[1] is not None and part[1] >= (0 if i == 0 else 0.01) and part[2] in "ABCDE-" and part[3] in (0, 1) for noc, _, i, part in parts),
       "JVWS occupation values are published values of the unit group or a parent group, with a quality letter; no null, no zero wage")
 check(all(key in jv["geos"] for cells in jv["byNoc"].values() for key in cells), "JVWS occupation cells point at described geographies")
 check(all(c in jv["classes"] for _, _, _, p in parts for c in [p[0]] if len(c) < 5), "JVWS parent groups used have a title")
@@ -218,10 +218,20 @@ if VERIFY_SOURCES:
     jv_obs = value("vancouver", "jvws_vacancy_rate")
     check(bool(jv_rows) and jv_obs is not None and jv_obs["period"] == "2026-Q2" and abs(float(jv_rows[0]["VALUE"]) - jv_obs["value"]) < 0.05,
           f"Vancouver JVWS vacancy rate: app {jv_obs and jv_obs['value']} vs StatCan {[r['VALUE'] for r in jv_rows[:1]]}")
-    jv_occ = statcan_row("14100444", lambda r: r["REF_DATE"] == "2026-04" and r["DGUID"] == "2021S05005920" and r["National Occupational Classification"].endswith("[42202]") and r["Statistics"] == "Job vacancies")
-    cell = jv["byNoc"].get("42202", {}).get("5920")
-    check(bool(jv_occ) and bool(cell) and cell[0] is not None and cell[0][0] == "42202" and abs(float(jv_occ[0]["VALUE"]) - cell[0][1]) < 0.5,
-          f"JVWS early-childhood educators, Lower Mainland unit-group vacancies: app {cell and cell[0]} vs StatCan {[r['VALUE'] for r in jv_occ[:1]]}") if jv_occ and jv_occ[0]["VALUE"] else None
+    # Concrete occupation cells, each re-read from the raw table; a missing raw row or app cell fails (never silently skipped).
+    def raw_occ(dguid: str, noc: str, stat: str):
+        rows = statcan_row("14100444", lambda r: r["REF_DATE"] == "2026-04" and r["DGUID"] == dguid and r["National Occupational Classification"].endswith(f"[{noc}]") and r["Statistics"] == stat)
+        return rows[0]["VALUE"] if rows else None
+
+    toronto = jv["byNoc"].get("64100", {}).get("3530")
+    raw = raw_occ("2021S05003530", "64100", "Job vacancies")
+    check(raw is not None and bool(toronto) and isinstance(toronto[0], list) and toronto[0][:1] == ["64100"] and toronto[0][3] == 0 and float(raw) == toronto[0][1] == 2395,
+          f"JVWS retail salespersons (64100), Toronto ER unit-group vacancies: app {toronto and toronto[0]} vs StatCan {raw}")
+    van = jv["byNoc"].get("42202", {}).get("5920")
+    raw_er, raw_bc = raw_occ("2021S05005920", "42202", "Job vacancies"), raw_occ("2021A000259", "42202", "Job vacancies")
+    check(raw_er == "" and raw_bc == "790" and bool(van) and isinstance(van[0], list) and van[0][0] == "42202" and van[0][3] == 1 and van[0][1] == 790
+          and jv["geos"].get("BC", {}).get("level") == "province",
+          f"JVWS early childhood educators (42202), Vancouver: ER count withheld (raw {raw_er!r}), falls back to the British Columbia unit group = {raw_bc} (app {van and van[0]})")
 
     wages = json.loads((D / "wages.json").read_text())
     er = places["calgary"]["geo"]["economicRegions"][0]["id"]

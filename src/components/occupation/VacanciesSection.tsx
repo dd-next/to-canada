@@ -5,7 +5,7 @@ import type { Loadable } from '../../data/useJSON';
 import { ChartRenderer } from '../../charts';
 import { englishGeoName, formatPeriod } from '../../lib/format';
 import { lookupWage } from '../../lib/layers';
-import { latestOf, lookupVacancy, missingFlag, partHeading, partWhere, qualityText, type ResolvedPart } from '../../lib/vacancies';
+import { latestOf, lookupVacancy, missingFlag, partHeading, partWhere, qualityText, statusText, type ResolvedPart } from '../../lib/vacancies';
 import { Badge } from '../ui/Badge';
 import { ButtonLink } from '../ui/Button';
 import { MissingValue } from '../ui/EmptyState';
@@ -35,16 +35,16 @@ const MEASURES: Record<Measure, { label: string; unit: Unit; title: string; deci
  */
 export function VacanciesSection({ occupation, place, vacancies, wages }: VacanciesSectionProps) {
   const [measure, setMeasure] = useState<Measure>('rate');
-  if (vacancies.error) return <MissingValue label="Vacancy data could not be loaded" reason={vacancies.error.message} />;
-  const table = vacancies.data;
-  if (!table) return <p className="app-status" role="status">Loading vacancy data…</p>;
   if (!place)
     return (
       <div className="ppanel ppanel--quiet">
         <p className="ppanel__text">Choose a place above to see job vacancies and advertised pay for {occupation.title.toLowerCase()} in its economic region.</p>
       </div>
     );
-  const { vacancies: vac, wage, info } = lookupVacancy(table, occupation, place);
+  if (vacancies.error) return <MissingValue label="Vacancy data could not be loaded" reason={vacancies.error.message} />;
+  const table = vacancies.data;
+  if (!table) return <p className="app-status" role="status">Loading vacancy data…</p>;
+  const { vacancies: vac, wage, info, status } = lookupVacancy(table, occupation, place);
   if (!info)
     return (
       <MissingValue label="No vacancy data for this place" reason={`Statistics Canada’s Job Vacancy and Wage Survey has no estimate for the economic region ${place.name} sits in.`} />
@@ -84,7 +84,7 @@ export function VacanciesSection({ occupation, place, vacancies, wages }: Vacanc
     <div className="occ-vac">
       <div className="ppanel occ-vac__occ">
         <p className="ppanel__title">{occupation.title} in {place.name}</p>
-        <OccupationVacancies occupation={occupation} vac={vac} where={regionWhere} period={table.occupationPeriod} />
+        <OccupationVacancies occupation={occupation} vac={vac} where={info.wholeProvince ? regionWhere : 'this region or its province'} status={status.vacancies} period={table.occupationPeriod} />
         <p className="ppanel__note">
           Statistics Canada publishes vacancies by occupation but no vacancy rate: a rate needs the number of employees in the occupation, which this survey does not report by occupation. The rate beside this is for all occupations.
         </p>
@@ -158,7 +158,7 @@ export function VacanciesSection({ occupation, place, vacancies, wages }: Vacanc
             periodType="quarter"
             qualifier={wage ? partWhere(wage) : null}
             flags={wage?.flags ?? ['not_available']}
-            missingReason={wage ? null : `Statistics Canada publishes no average offered wage for this occupation, or any group containing it, in ${regionWhere}${info.wholeProvince ? '' : ' or its province'}.`}
+            missingReason={wage ? null : `Statistics Canada publishes no average offered wage for this occupation, or any group containing it, in ${info.wholeProvince ? regionWhere : 'this region or its province'}.${statusText(status.wage) ? ` ${statusText(status.wage)}.` : ''}`}
           >
             {wage && <PartLevel part={wage} occupation={occupation} what="wage" />}
           </Stat>
@@ -169,7 +169,7 @@ export function VacanciesSection({ occupation, place, vacancies, wages }: Vacanc
             unit={jbAnnual ? 'CAD_year' : 'CAD_hour'}
             period={jobBank ? (jobBank.referencePeriod ?? 'Not recorded') : null}
             periodType="period"
-            qualifier={jobBank ? (jobBank.fallback === 'province' ? `Province-wide value (${geoName(jobBank.geo.name)})` : `Economic region: ${geoName(jobBank.geo.name)}`) : null}
+            qualifier={jobBank ? (jobBank.fallback === 'province' ? `Province-wide value (${geoName(jobBank.geo.name)})` : `Economic region: ${erName}`) : null}
             flags={jobBank ? [jobBank.fallback === 'province' ? 'provincial_value' : 'regional_value'] : ['not_available']}
             missingReason={wages.error ? wages.error.message : jobBank ? null : wages.data ? noWageReason(place) : 'Loading wages…'}
           >
@@ -202,7 +202,7 @@ function PartLevel({ part, occupation, what }: { part: ResolvedPart; occupation:
   );
 }
 
-function OccupationVacancies({ occupation, vac, where, period }: { occupation: Occupation; vac: ResolvedPart | null; where: string; period: string }) {
+function OccupationVacancies({ occupation, vac, where, period, status }: { occupation: Occupation; vac: ResolvedPart | null; where: string; period: string; status: 'F' | 'x' | null }) {
   return (
     <Stat
       size="lg"
@@ -213,11 +213,11 @@ function OccupationVacancies({ occupation, vac, where, period }: { occupation: O
       periodType="quarter"
       qualifier={vac ? partWhere(vac) : null}
       flags={vac?.flags ?? ['not_available']}
-      missingReason={vac ? null : `Statistics Canada publishes no job vacancy count for ${occupation.title.toLowerCase()}, or any group containing it, in ${where}. Counts are withheld when the estimate is too unreliable or too few employers reported.`}
+      missingReason={vac ? null : `Statistics Canada publishes no job vacancy count for ${occupation.title.toLowerCase()}, or any group containing it, in ${where}.${statusText(status) ? ` ${statusText(status)}.` : ''} Counts are withheld when the estimate is too unreliable or too few employers reported.`}
     >
       {vac && <PartLevel part={vac} occupation={occupation} what="count" />}
       {vac && vac.value === 0 && (
-        <p className="occ-vac__level">Counts are rounded to the nearest 5; a published 0 means Statistics Canada’s estimate rounds to zero, not that no employer was hiring.</p>
+        <p className="occ-vac__level">Counts are rounded to the nearest 5; a published 0 means Statistics Canada’s estimate rounds to zero; an estimate of zero does not prove that no employer was hiring.</p>
       )}
     </Stat>
   );

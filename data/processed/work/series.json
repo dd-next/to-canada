@@ -24997,14 +24997,14 @@
  },
  {
   "id": "jvws_vacancy_rate:vancouver",
-  "label": "Job vacancy rate, Lower Mainland-Southwest",
+  "label": "Job vacancy rate, Lower Mainland–Southwest",
   "unit": "percent",
   "placeId": "vancouver",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest",
+   "name": "Lower Mainland–Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -25079,14 +25079,14 @@
  },
  {
   "id": "jvws_offered_wage:vancouver",
-  "label": "Average offered hourly wage, Lower Mainland-Southwest",
+  "label": "Average offered hourly wage, Lower Mainland–Southwest",
   "unit": "CAD_hour",
   "placeId": "vancouver",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest",
+   "name": "Lower Mainland–Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -26145,14 +26145,14 @@
  },
  {
   "id": "jvws_vacancy_rate:hamilton",
-  "label": "Job vacancy rate, Hamilton-Niagara Peninsula",
+  "label": "Job vacancy rate, Hamilton–Niagara Peninsula",
   "unit": "percent",
   "placeId": "hamilton",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "3550",
-   "name": "Hamilton-Niagara Peninsula",
+   "name": "Hamilton–Niagara Peninsula",
    "dguid": "2021S05003550",
    "vintage": "ER 2021"
   },
@@ -26227,14 +26227,14 @@
  },
  {
   "id": "jvws_offered_wage:hamilton",
-  "label": "Average offered hourly wage, Hamilton-Niagara Peninsula",
+  "label": "Average offered hourly wage, Hamilton–Niagara Peninsula",
   "unit": "CAD_hour",
   "placeId": "hamilton",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "3550",
-   "name": "Hamilton-Niagara Peninsula",
+   "name": "Hamilton–Niagara Peninsula",
    "dguid": "2021S05003550",
    "vintage": "ER 2021"
   },
@@ -26309,14 +26309,14 @@
  },
  {
   "id": "jvws_vacancy_rate:kitchener-waterloo",
-  "label": "Job vacancy rate, Kitchener-Waterloo-Barrie",
+  "label": "Job vacancy rate, Kitchener–Waterloo–Barrie",
   "unit": "percent",
   "placeId": "kitchener-waterloo",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "3540",
-   "name": "Kitchener-Waterloo-Barrie",
+   "name": "Kitchener–Waterloo–Barrie",
    "dguid": "2021S05003540",
    "vintage": "ER 2021"
   },
@@ -26391,14 +26391,14 @@
  },
  {
   "id": "jvws_offered_wage:kitchener-waterloo",
-  "label": "Average offered hourly wage, Kitchener-Waterloo-Barrie",
+  "label": "Average offered hourly wage, Kitchener–Waterloo–Barrie",
   "unit": "CAD_hour",
   "placeId": "kitchener-waterloo",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "3540",
-   "name": "Kitchener-Waterloo-Barrie",
+   "name": "Kitchener–Waterloo–Barrie",
    "dguid": "2021S05003540",
    "vintage": "ER 2021"
   },
@@ -26965,14 +26965,14 @@
  },
  {
   "id": "jvws_vacancy_rate:saskatoon",
-  "label": "Job vacancy rate, Saskatoon-Biggar",
+  "label": "Job vacancy rate, Saskatoon–Biggar",
   "unit": "percent",
   "placeId": "saskatoon",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "4730",
-   "name": "Saskatoon-Biggar",
+   "name": "Saskatoon–Biggar",
    "dguid": "2021S05004730",
    "vintage": "ER 2021"
   },
@@ -27047,14 +27047,14 @@
  },
  {
   "id": "jvws_offered_wage:saskatoon",
-  "label": "Average offered hourly wage, Saskatoon-Biggar",
+  "label": "Average offered hourly wage, Saskatoon–Biggar",
   "unit": "CAD_hour",
   "placeId": "saskatoon",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "4730",
-   "name": "Saskatoon-Biggar",
+   "name": "Saskatoon–Biggar",
    "dguid": "2021S05004730",
    "vintage": "ER 2021"
   },
@@ -27129,14 +27129,14 @@
  },
  {
   "id": "jvws_vacancy_rate:regina",
-  "label": "Job vacancy rate, Regina-Moose Mountain",
+  "label": "Job vacancy rate, Regina–Moose Mountain",
   "unit": "percent",
   "placeId": "regina",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "4710",
-   "name": "Regina-Moose Mountain",
+   "name": "Regina–Moose Mountain",
    "dguid": "2021S05004710",
    "vintage": "ER 2021"
   },
@@ -27211,14 +27211,14 @@
  },
  {
   "id": "jvws_offered_wage:regina",
-  "label": "Average offered hourly wage, Regina-Moose Mountain",
+  "label": "Average offered hourly wage, Regina–Moose Mountain",
   "unit": "CAD_hour",
   "placeId": "regina",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "4710",
-   "name": "Regina-Moose Mountain",
+   "name": "Regina–Moose Mountain",
    "dguid": "2021S05004710",
    "vintage": "ER 2021"
   },
@@ -27457,14 +27457,14 @@
  },
  {
   "id": "jvws_vacancy_rate:windsor",
-  "label": "Job vacancy rate, Windsor-Sarnia",
+  "label": "Job vacancy rate, Windsor–Sarnia",
   "unit": "percent",
   "placeId": "windsor",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "3570",
-   "name": "Windsor-Sarnia",
+   "name": "Windsor–Sarnia",
    "dguid": "2021S05003570",
    "vintage": "ER 2021"
   },
@@ -27539,14 +27539,14 @@
  },
  {
   "id": "jvws_offered_wage:windsor",
-  "label": "Average offered hourly wage, Windsor-Sarnia",
+  "label": "Average offered hourly wage, Windsor–Sarnia",
   "unit": "CAD_hour",
   "placeId": "windsor",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "3570",
-   "name": "Windsor-Sarnia",
+   "name": "Windsor–Sarnia",
    "dguid": "2021S05003570",
    "vintage": "ER 2021"
   },
@@ -27621,14 +27621,14 @@
  },
  {
   "id": "jvws_vacancy_rate:kelowna",
-  "label": "Job vacancy rate, Thompson-Okanagan",
+  "label": "Job vacancy rate, Thompson–Okanagan",
   "unit": "percent",
   "placeId": "kelowna",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "5930",
-   "name": "Thompson-Okanagan",
+   "name": "Thompson–Okanagan",
    "dguid": "2021S05005930",
    "vintage": "ER 2021"
   },
@@ -27703,14 +27703,14 @@
  },
  {
   "id": "jvws_offered_wage:kelowna",
-  "label": "Average offered hourly wage, Thompson-Okanagan",
+  "label": "Average offered hourly wage, Thompson–Okanagan",
   "unit": "CAD_hour",
   "placeId": "kelowna",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "5930",
-   "name": "Thompson-Okanagan",
+   "name": "Thompson–Okanagan",
    "dguid": "2021S05005930",
    "vintage": "ER 2021"
   },
@@ -27785,14 +27785,14 @@
  },
  {
   "id": "jvws_vacancy_rate:abbotsford-mission",
-  "label": "Job vacancy rate, Lower Mainland-Southwest",
+  "label": "Job vacancy rate, Lower Mainland–Southwest",
   "unit": "percent",
   "placeId": "abbotsford-mission",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest",
+   "name": "Lower Mainland–Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -27867,14 +27867,14 @@
  },
  {
   "id": "jvws_offered_wage:abbotsford-mission",
-  "label": "Average offered hourly wage, Lower Mainland-Southwest",
+  "label": "Average offered hourly wage, Lower Mainland–Southwest",
   "unit": "CAD_hour",
   "placeId": "abbotsford-mission",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "5920",
-   "name": "Lower Mainland-Southwest",
+   "name": "Lower Mainland–Southwest",
    "dguid": "2021S05005920",
    "vintage": "ER 2021"
   },
@@ -27949,14 +27949,14 @@
  },
  {
   "id": "jvws_vacancy_rate:moncton",
-  "label": "Job vacancy rate, Moncton-Richibucto",
+  "label": "Job vacancy rate, Moncton–Richibucto",
   "unit": "percent",
   "placeId": "moncton",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "1320",
-   "name": "Moncton-Richibucto",
+   "name": "Moncton–Richibucto",
    "dguid": "2021S05001320",
    "vintage": "ER 2021"
   },
@@ -28031,14 +28031,14 @@
  },
  {
   "id": "jvws_offered_wage:moncton",
-  "label": "Average offered hourly wage, Moncton-Richibucto",
+  "label": "Average offered hourly wage, Moncton–Richibucto",
   "unit": "CAD_hour",
   "placeId": "moncton",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "1320",
-   "name": "Moncton-Richibucto",
+   "name": "Moncton–Richibucto",
    "dguid": "2021S05001320",
    "vintage": "ER 2021"
   },
@@ -28113,14 +28113,14 @@
  },
  {
   "id": "jvws_vacancy_rate:saint-john",
-  "label": "Job vacancy rate, Saint John-St. Stephen",
+  "label": "Job vacancy rate, Saint John–St. Stephen",
   "unit": "percent",
   "placeId": "saint-john",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "1330",
-   "name": "Saint John-St. Stephen",
+   "name": "Saint John–St. Stephen",
    "dguid": "2021S05001330",
    "vintage": "ER 2021"
   },
@@ -28195,14 +28195,14 @@
  },
  {
   "id": "jvws_offered_wage:saint-john",
-  "label": "Average offered hourly wage, Saint John-St. Stephen",
+  "label": "Average offered hourly wage, Saint John–St. Stephen",
   "unit": "CAD_hour",
   "placeId": "saint-john",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "1330",
-   "name": "Saint John-St. Stephen",
+   "name": "Saint John–St. Stephen",
    "dguid": "2021S05001330",
    "vintage": "ER 2021"
   },
@@ -28277,14 +28277,14 @@
  },
  {
   "id": "jvws_vacancy_rate:fredericton",
-  "label": "Job vacancy rate, Fredericton-Oromocto",
+  "label": "Job vacancy rate, Fredericton–Oromocto",
   "unit": "percent",
   "placeId": "fredericton",
   "metricId": "jvws_vacancy_rate",
   "geo": {
    "level": "economic_region",
    "id": "1340",
-   "name": "Fredericton-Oromocto",
+   "name": "Fredericton–Oromocto",
    "dguid": "2021S05001340",
    "vintage": "ER 2021"
   },
@@ -28359,14 +28359,14 @@
  },
  {
   "id": "jvws_offered_wage:fredericton",
-  "label": "Average offered hourly wage, Fredericton-Oromocto",
+  "label": "Average offered hourly wage, Fredericton–Oromocto",
   "unit": "CAD_hour",
   "placeId": "fredericton",
   "metricId": "jvws_offered_wage",
   "geo": {
    "level": "economic_region",
    "id": "1340",
-   "name": "Fredericton-Oromocto",
+   "name": "Fredericton–Oromocto",
    "dguid": "2021S05001340",
    "vintage": "ER 2021"
   },

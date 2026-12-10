@@ -276,7 +276,9 @@ def build() -> int:
                 if key not in vacancies.get("geos", {}):
                     errors.append(f"vacancy cell {noc}/{key} geography missing from geos")
                 for part in parts:
-                    if part is not None and (part[1] is None or part[3] not in (0, 1) or not noc.startswith(part[0])):
+                    if part in (None, "F", "x"):
+                        continue
+                    if (part[1] is None or part[3] not in (0, 1) or not noc.startswith(part[0])):
                         errors.append(f"vacancy cell {noc}/{key} part {part!r} is not a published value of the occupation or a parent group")
         dump("vacancies.json", vacancies, files, records=len(vacancies.get("byNoc", {})))
     job_search = read("work", "job_search")

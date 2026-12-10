@@ -45,6 +45,7 @@ class Parsing(unittest.TestCase):
         self.assertEqual(v.parse_cell(float('nan'), '..'), (None, '..'))
         self.assertEqual(v.parse_cell(5.0, 'F'), (None, 'F'))  # too unreliable to publish: withheld even if a number is present
         self.assertEqual(v.parse_cell(None, ''), (None, '..'))
+        self.assertEqual(v.parse_cell(4.0, ''), (4.0, '-'))  # no quality letter given is not assumed to be A
 
     def test_flags_follow_the_contract(self):
         self.assertEqual(v.flags_for('E'), ['use_with_caution'])
@@ -95,6 +96,10 @@ class OccupationLevels(unittest.TestCase):
         self.assertEqual(vac, ['1311', 575.0, 'D', 0])
         self.assertEqual(wage, ['13110', 22.6, 'C', 0])
 
+    def test_missing_status_is_kept_so_the_page_can_say_why(self):
+        cells = {(self.ER, '42202'): {'vac': (None, 'F'), 'wage': (None, 'x')}}
+        self.assertEqual(v.resolve_cell('42202', VAN, 'BC', cells), ['F', 'x'])
+
     def test_nothing_published_is_none_not_zero(self):
         cells = {(self.ER, '42202'): {'vac': (None, '..'), 'wage': (None, '..')}}
         self.assertIsNone(v.resolve_cell('42202', VAN, 'BC', cells))
@@ -103,7 +108,7 @@ class OccupationLevels(unittest.TestCase):
         cells = {(self.ER, '00011'): {'vac': (0.0, 'D'), 'wage': (None, 'F')}}
         vac, wage = v.resolve_cell('00011', VAN, 'BC', cells)
         self.assertEqual(vac, ['00011', 0.0, 'D', 0])
-        self.assertIsNone(wage)
+        self.assertEqual(wage, 'F')
 
     def test_latest_period_only_and_titles_of_parent_groups(self):
         df = pd.DataFrame([
@@ -122,7 +127,7 @@ class OccupationLevels(unittest.TestCase):
 
     def test_build_occupations_records_levels_and_titles(self):
         cells = {(self.ER, '4220'): {'vac': (900.0, 'C'), 'wage': (30.0, 'B')}, (self.ER, '42202'): {'vac': (None, 'F'), 'wage': (23.85, 'A')}}
-        by_noc, classes, stats = v.build_occupations(cells, {'4220': 'Paraprofessional occupations'}, {VAN: {'name': 'x', 'province': 'BC'}}, ['42202', '99999'], set())
+        by_noc, classes, stats = v.build_occupations(cells, {'4220': 'Paraprofessional occupations'}, {VAN: {'name': 'Lower Mainland--Southwest / Lower Mainland--Sud-ouest', 'province': 'BC'}}, ['42202', '99999'], set())
         self.assertEqual(by_noc['42202'][VAN], [['4220', 900.0, 'C', 0], ['42202', 23.85, 'A', 0]])
         self.assertNotIn('99999', by_noc)
         self.assertEqual(classes, {'4220': 'Paraprofessional occupations'})
@@ -143,17 +148,17 @@ class RegionSeries(unittest.TestCase):
         return frame(rows)
 
     def test_history_window_is_the_last_sixteen_quarters_and_latest_is_selected(self):
-        labels, raw, region, geos = v.build_region(self.table(), {VAN: {'name': 'x', 'province': 'BC'}})
+        labels, raw, region, geos = v.build_region(self.table(), {VAN: {'name': 'Lower Mainland--Southwest / Lower Mainland--Sud-ouest', 'province': 'BC'}})
         self.assertEqual(len(labels), v.HISTORY_QUARTERS)
         self.assertEqual((labels[0], labels[-1], raw[-1]), ('2022-Q3', '2026-Q2', '2026-04'))
         self.assertEqual(geos[VAN]['level'], 'economic_region')
-        self.assertEqual(geos[VAN]['name'], 'Lower Mainland-Southwest')  # province suffix of the StatCan label dropped
+        self.assertEqual(geos[VAN]['name'], 'Lower Mainland\u2013Southwest')  # one canonical English name, en dash
         self.assertEqual(geos['BC']['name'], 'British Columbia')
         self.assertEqual(geos['BC']['level'], 'province')
         self.assertEqual(region[VAN]['rateQ'], 'E' * 16)
 
     def test_f_quality_is_null_with_its_letter_and_never_zero(self):
-        _, _, region, _ = v.build_region(self.table(), {VAN: {'name': 'x', 'province': 'BC'}})
+        _, _, region, _ = v.build_region(self.table(), {VAN: {'name': 'Lower Mainland--Southwest / Lower Mainland--Sud-ouest', 'province': 'BC'}})
         self.assertIsNone(region[VAN]['wage'][-1])
         self.assertEqual(region[VAN]['wageQ'][-1], 'F')
         self.assertEqual(region[VAN]['wageQ'][:3], 'AAA')
@@ -163,7 +168,7 @@ class RegionSeries(unittest.TestCase):
             v.build_region(self.table(), {'9999': {'name': 'x', 'province': 'BC'}})
 
     def test_observations_are_regional_flagged_and_keep_caution_and_missing(self):
-        labels, _, region, geos = v.build_region(self.table(), {VAN: {'name': 'x', 'province': 'BC'}})
+        labels, _, region, geos = v.build_region(self.table(), {VAN: {'name': 'Lower Mainland--Southwest / Lower Mainland--Sud-ouest', 'province': 'BC'}})
         obs, series = v.build_observations([PLACES[0]], region, geos, labels, set())
         by = {o['metricId']: o for o in obs}
         self.assertEqual(by['jvws_vacancy_rate']['value'], 2.0)
