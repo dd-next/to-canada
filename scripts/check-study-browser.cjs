@@ -119,8 +119,10 @@ async function main() {
     await page.locator('.study-credential').first().waitFor();
     await page.getByText(/87,020 people/).first().waitFor();
     const list = page.locator('.study-credential').first().locator('.study-series details').first();
+    assert.match(await list.locator('summary').innerText(), /186 six-digit IRCC codes.*across credential levels/);
     await list.locator('summary').press('Enter');
     await list.getByRole('link').first().waitFor();
+    await list.getByText(/Ask the school to confirm the credential and six-digit CIP code/).waitFor();
     await go('/study/fields?noc=33102');
     await page.getByText(/85,890 people/).first().waitFor();
     await go('/study/fields?noc=00011');
@@ -129,6 +131,28 @@ async function main() {
     await page.getByRole('link', { name: 'Explore fields for NOC 31301' }).click();
     await page.getByRole('heading', { name: 'Fields of study for a PGWP' }).waitFor();
     assert.equal(new URL(page.url()).searchParams.get('noc'), '31301');
+    const failedDirectory = await browser.newPage();
+    try {
+      await failedDirectory.route('**/data/study/pgwp-fields.json', route => route.fulfill({ status: 503, body: 'Temporarily unavailable' }));
+      await failedDirectory.goto(base + '/study/fields?noc=31301');
+      await failedDirectory.getByText('IRCC field list could not be loaded').waitFor();
+      const official = failedDirectory.locator('a[href*="/after-graduation/eligibility/field-of-study.html"]');
+      await official.first().waitFor();
+      await failedDirectory.getByText(/87,020 people/).first().waitFor();
+    } finally { await failedDirectory.close(); }
+
+    const slowDirectory = await browser.newPage();
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    try {
+      await slowDirectory.route('**/data/study/pgwp-fields.json', async route => { await pending; await route.continue(); });
+      await slowDirectory.goto(base + '/study/fields?noc=31301', { waitUntil: 'domcontentloaded' });
+      await slowDirectory.getByText(/87,020 people/).first().waitFor();
+      await slowDirectory.getByText('Loading IRCC codes for these fields…').waitFor();
+      assert.equal(await slowDirectory.getByText(/IRCC field list is unavailable/).count(), 0);
+      release();
+      await slowDirectory.getByRole('heading', { name: '1,096 distinct codes · 1,107 rows' }).waitFor();
+    } finally { release(); await slowDirectory.close(); }
     assert.deepEqual(errors, []);
     console.log('School filters and campus links, field searches and date windows, Census source values, keyboard NOC selection and occupation deep links passed. Clean Chromium console.');
   } finally { await browser.close(); }

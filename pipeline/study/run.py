@@ -94,11 +94,14 @@ def census_snapshot(rebuild):
         census = json.loads(path.read_text(encoding="utf-8"))
         required = {"statcan-98-10-0447-01", "statcan-cip-2021-alternative"}
         records = [s for s in json.loads(source_path.read_text(encoding="utf-8")) if s["id"] in required]
-        if {s["id"] for s in records} == required and census.get("byNoc") and census.get("period") == "2021":
+        if {s["id"] for s in records} == required and census.get("period") == "2021":
+            occupation_fields.validate_noc_inventory(census, json.loads((PROCESSED / "work/occupations.json").read_text()))
             return census, records
     if not rebuild and os.environ.get("NORTHWARD_REFRESH") == "1":
         raise ValueError("The static Census slice needs rebuilding with npm run study:refresh:census before weekly refresh.")
-    return occupation_fields.build()
+    census, records = occupation_fields.build()
+    occupation_fields.validate_noc_inventory(census, json.loads((PROCESSED / "work/occupations.json").read_text()))
+    return census, records
 
 
 def build(rebuild_census=False):

@@ -92,6 +92,7 @@ def validate(directory, places, metrics, observations, manifest):
 def validate_fields(directory, fields, census, report, sources):
     import re
     from collections import Counter
+    from study import fields as ircc, occupation_fields
 
     rows = fields["rows"]
     codes = {r["cip"] for r in rows}
@@ -99,6 +100,9 @@ def validate_fields(directory, fields, census, report, sources):
     require(fields["geo"]["level"] == "country" and fields["period"] == fields["sourceUpdated"],
             "IRCC list lacks its national geography or edition")
     require(report["sourceRows"] == len(rows) and report["uniqueCodes"] == len(codes), "IRCC field totals differ from matching report")
+    digest = ircc.verify_inventory(fields["sourceUpdated"], rows, ircc.previous_snapshot())
+    require(fields.get("membershipSha256") == report.get("membershipSha256") == digest,
+            "IRCC membership digest differs from the field list or matching report")
     unknown = {r["cip"] for r in rows if r["series"] is None or r["subseries"] is None}
     require(unknown == set(report["unclassifiedCodes"]), "Unclassified CIP codes differ from matching report")
     require(Counter(r["category"] for r in rows) == report["rowsByCategory"], "Incorrect IRCC field category counts")
@@ -113,10 +117,10 @@ def validate_fields(directory, fields, census, report, sources):
             for window in r[windows_key] or []:
                 date.fromisoformat(window["date"])
                 require(window["relation"] in ("before", "after"), "Unexpected IRCC date window")
-    nocs = {o["noc"] for o in json.loads((directory / "occupations.json").read_text())}
+    nocs = json.loads((directory / "occupations.json").read_text())
     require(census["sourceId"] in sources and str(census["period"]) == "2021" and census["geo"]["level"] == "country",
             "Census slice lacks its Canadian geography, period or source")
-    require(census["byNoc"] and set(census["byNoc"]) <= nocs, "Census occupation keys exceed the NOC directory")
+    occupation_fields.validate_noc_inventory(census, nocs)
     for noc, groups in census["byNoc"].items():
         for credential in ("college", "bachelors"):
             group = groups[credential]

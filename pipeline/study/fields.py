@@ -3,11 +3,14 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 import csv
-from datetime import datetime
+from datetime import date, datetime
+import hashlib
 from html.parser import HTMLParser
+import json
+from pathlib import Path
 import re
 
-from common.contract import geo
+from common.contract import PROCESSED, geo
 from common.fetch import fetch, meta_for
 from common.statcan import LICENCE
 from study.dli import PUBLISHER, parse_source_date
@@ -22,6 +25,7 @@ CIP_TITLE = "Classification of Instructional Programs (CIP) Canada 2021 Version 
 HEADINGS = ["Category", "CIP Code", "CIP Title", "Study permit eligibility", "PGWP eligibility"]
 CLASS = re.compile(r"[0-9]{2}\.[0-9]{4}")
 WINDOW = re.compile(r"(Before|After) ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})")
+INVENTORY = Path(__file__).with_name("fixtures") / "field-memberships.json"
 
 
 class FieldTable(HTMLParser):
@@ -119,6 +123,71 @@ def date_windows(text: str, application: str) -> list[dict] | None:
     return windows
 
 
+def memberships(rows) -> set[tuple[str, str]]:
+    pairs = set()
+    for row in rows:
+        pair = row["category"], row["cip"]
+        if not pair[0] or not CLASS.fullmatch(pair[1]) or pair in pairs:
+            raise ValueError(f"Invalid or duplicate IRCC category/CIP membership {pair}")
+        pairs.add(pair)
+    if not pairs:
+        raise ValueError("Empty IRCC field inventory")
+    return pairs
+
+
+def membership_digest(pairs) -> str:
+    text = json.dumps(sorted(pairs), ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def reviewed_inventory():
+    reviewed = json.loads(INVENTORY.read_text(encoding="utf-8"))
+    edition = date.fromisoformat(reviewed["sourceUpdated"]).isoformat()
+    if reviewed["url"] != URL or date.fromisoformat(reviewed["verifiedOn"]).isoformat() < edition:
+        raise ValueError("Invalid reviewed IRCC field inventory provenance")
+    pairs = memberships({"category": category, "cip": code} for category, codes in reviewed["categories"].items()
+                        for code in codes)
+    return edition, pairs
+
+
+def previous_snapshot():
+    previous = PROCESSED / "study/pgwp-fields.json"
+    return json.loads(previous.read_text(encoding="utf-8")) if previous.is_file() else None
+
+
+def verify_inventory(edition: str, rows, previous=None) -> str:
+    """An independently reviewed complete edition or a superset of the validated previous edition."""
+    current = memberships(rows)
+    reviewed_date, reviewed = reviewed_inventory()
+    previous_date = None
+    if previous is not None:
+        if previous["sourceId"] != SOURCE_ID:
+            raise ValueError("Unexpected source for the prior IRCC field inventory")
+        previous_date = date.fromisoformat(previous["sourceUpdated"]).isoformat()
+    if edition < reviewed_date or (previous_date and edition < previous_date):
+        raise ValueError("IRCC field edition predates the verified inventory")
+    if edition == reviewed_date:
+        # A later human-reviewed baseline can document removals or reclassifications.
+        if current != reviewed:
+            raise ValueError("IRCC category/CIP memberships differ from the reviewed edition")
+    else:
+        floor = reviewed
+        if previous_date and previous_date >= reviewed_date:
+            prior = memberships(previous["rows"])
+            if previous_date == reviewed_date:
+                valid = prior == reviewed
+            else:
+                valid = reviewed <= prior and previous.get("membershipSha256") == membership_digest(prior)
+            if not valid:
+                raise ValueError("The prior IRCC category/CIP inventory cannot be verified")
+            floor = prior
+        missing = floor - current
+        if missing:
+            raise ValueError(f"IRCC omitted {len(missing)} verified category/CIP memberships, including "
+                             f"{sorted(missing)[:3]}. Review the complete new edition in {INVENTORY.name}.")
+    return membership_digest(current)
+
+
 def parse_page(html: str) -> tuple[str, list[dict]]:
     updated = parse_source_date(html)
     table = FieldTable()
@@ -130,10 +199,7 @@ def parse_page(html: str) -> tuple[str, list[dict]]:
              "studyPermitEligibility": study, "pgwpEligibility": pgwp,
              "studyPermitWindows": date_windows(study, "study permit"), "pgwpWindows": date_windows(pgwp, "PGWP")}
             for category, cip, title, study, pgwp in table.rows]
-    # IRCC publishes the full table inline, without a separate row count. The reviewed
-    # edition provides an additional completeness check even on syntactically closed HTML.
-    if updated == "2026-03-09" and (len(rows), len({r["cip"] for r in rows})) != (1107, 1096):
-        raise ValueError("IRCC CIP inventory differs from the reviewed March 2026 edition")
+    verify_inventory(updated, rows, previous_snapshot())
     return updated, rows
 
 
@@ -208,6 +274,7 @@ def build() -> tuple[dict, list[dict], dict]:
         raise ValueError(f"Incomplete CIP Canada 2021 Version 1.0 classification: {dict(counts)}")
     rows, report = classify_rows(raw_rows, hierarchy)
     meta = {"sourceId": SOURCE_ID, "classificationSourceId": CIP_ID, "sourceUpdated": updated, "period": updated,
+            "membershipSha256": membership_digest(memberships(rows)),
             "geo": geo("country", "11124", "Canada"), "retrievedAt": meta_for(path)["retrievedAt"]}
     sources = [
         {"id": SOURCE_ID, "title": "Post-graduation work permit — Field of study requirement", "publisher": PUBLISHER,

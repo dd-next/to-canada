@@ -1,4 +1,4 @@
-import type { GeoRef, ProvinceCode } from './contract';
+import type { Flag, GeoRef, ProvinceCode } from './contract';
 
 export interface ProgramListing {
   text: string;
@@ -89,6 +89,8 @@ export interface CensusFieldSeries {
 export interface CredentialFields {
   total: number | null;
   series: CensusFieldSeries[];
+  flags?: Flag[];
+  unavailableSeries?: Record<string, Flag[]>;
 }
 
 export interface OccupationFields {

@@ -17,6 +17,7 @@ import '../styles/study.css';
 const pageSize = 20;
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 const statement2026 = 'For 2026, we won’t add or remove any eligible fields of study.';
+const officialFieldUrl = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html';
 
 function Condition({ text, windows }: { text: string; windows: FieldWindow[] | null }) {
   if (!windows?.length) return <>{text}</>;
@@ -37,7 +38,7 @@ export default function StudyFieldsPage() {
   const noc = params.get('noc') ?? '';
   const occupation = occupations.data?.find(o => o.noc === noc);
   const claim = policies.data?.find(p => p.id === 'field');
-  const source = directory.data && sourceById.get(directory.data.sourceId);
+  const fieldUrl = sourceById.get(directory.data?.sourceId ?? 'ircc-pgwp-fields')?.url ?? officialFieldUrl;
   const reviewed = claim && !claim.needsReview && directory.data?.sourceUpdated === claim.sourceUpdated;
   const rows = useMemo(() => {
     const q = normalize(query);
@@ -64,17 +65,17 @@ export default function StudyFieldsPage() {
       {claim.quotes.includes(statement2026) && <p>IRCC states, “{statement2026}”</p>}
       <p className="study-version"><a href={claim.url}>IRCC field requirement</a> · Page updated {formatDate(claim.sourceUpdated)} · Guidance checked {formatDate(claim.checkedAt)}</p>
     </aside>}
-    {!reviewed && (policies.error || (policies.data && directory.data)) && <p className="study-note">Check the current field requirement and application dates with <a href={source?.url ?? claim?.url ?? 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html'}>IRCC</a>.</p>}
+    {!reviewed && (policies.error || (policies.data && directory.data)) && <p className="study-note">Check the current field requirement and application dates with <a href={fieldUrl}>IRCC</a>.</p>}
     <section id="by-occupation" className="study-block" aria-labelledby="by-occupation-h">
       <h2 className="h2" id="by-occupation-h">By occupation</h2>
       <OccupationFinder occupations={occupations.data} loading={occupations.loading} error={occupations.error} selectedNoc={noc}
         label="Find an occupation" hint="See which fields people in this occupation studied in the 2021 Census." onChange={v => update({ noc: v })} />
       {noc && occupations.data && !occupation && <EmptyState title="Occupation code unavailable">Choose a five-digit NOC from the list.</EmptyState>}
-      {occupation && <OccupationStudy occupation={occupation} fields={directory.data?.rows} />}
+      {occupation && <OccupationStudy occupation={occupation} directory={directory} />}
     </section>
     <section id="fields-table" className="study-block" aria-labelledby="fields-table-h">
       <h2 className="h2" id="fields-table-h">IRCC field list</h2>
-      {source && directory.data && <p className="study-version"><a href={source.url}>IRCC field table</a> · Updated {formatDate(directory.data.sourceUpdated)}. The application columns give the dates IRCC uses to assess the PGWP field requirement. A code can appear in more than one category.</p>}
+      <p className="study-version"><a href={fieldUrl}>IRCC field table</a>{directory.data && <> · Updated {formatDate(directory.data.sourceUpdated)}. The application columns give the dates IRCC uses to assess the PGWP field requirement. A code can appear in more than one category.</>}</p>
       <div className="study-filters">
         <label className="field"><span className="field__label label">Search fields</span>
           <input type="search" value={query} placeholder="CIP code, title or category" onChange={e => update({ q: e.target.value || null, page: null }, { replace: true })} /></label>

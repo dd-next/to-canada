@@ -27,6 +27,31 @@ CREDENTIALS = {"college": "College, CEGEP or other non-university certificate or
                "bachelors": "Bachelor's degree or higher[7]"}
 MIN_COUNT = 25
 MIN_SHARE = 1
+# Table 98-10-0447-01, footnote 19: one Census-only aggregate represents these five NOC unit groups.
+MANAGER_AGGREGATE = "00018"
+MANAGER_NOCS = ("00011", "00012", "00013", "00014", "00015")
+
+
+def validate_noc_inventory(bundle: dict, occupation_directory: list[dict]) -> None:
+    """A static snapshot must cover every individual unit group in the app's NOC directory."""
+    official = {r["noc"] for r in occupation_directory}
+    exceptions = set(MANAGER_NOCS)
+    if (len(official) != len(occupation_directory) or not all(re.fullmatch(r"[0-9]{5}", n) for n in official)
+            or not exceptions <= official or MANAGER_AGGREGATE in official):
+        raise ValueError("The NOC directory cannot be reconciled with the 2021 Census")
+    coverage = bundle["coverage"]
+    combines = coverage["excludedOccupationAggregates"]
+    if (len(combines) != 1 or combines[0]["code"] != MANAGER_AGGREGATE
+            or sorted(combines[0]["includes"]) != list(MANAGER_NOCS)):
+        raise ValueError("The static Census manager exception differs from table footnote 19")
+    expected = official - exceptions
+    actual = set(bundle["byNoc"])
+    if actual != expected or coverage["unitGroups"] != len(expected):
+        raise ValueError(f"Incomplete static Census NOC inventory. Expected {len(expected)} unit groups, "
+                         f"found {len(actual)}. Missing {sorted(expected - actual)[:5]}, extra {sorted(actual - expected)[:5]}.")
+    for noc, groups in bundle["byNoc"].items():
+        if any(key not in groups or not {"total", "series"} <= groups[key].keys() for key in CREDENTIALS):
+            raise ValueError(f"Incomplete static Census credential groups for NOC {noc}")
 
 
 def alternative_groups(lines, standard_classes) -> dict:
@@ -101,12 +126,12 @@ def census_members(metadata, groups):
         code = label.partition(" ")[0]
         if not re.fullmatch(r"[0-9]{5}", code):
             continue
-        if code == "00018":
+        if code == MANAGER_AGGREGATE:
             note = notes[occupations["dimensionPositionId"], row["memberId"]]
             if "includes codes 00011-00015" not in note:
                 raise ValueError("The Census senior-manager aggregate definition changed")
             excluded_nocs.append({"code": code, "title": label.split(" ", 1)[1],
-                                  "includes": ["00011", "00012", "00013", "00014", "00015"], "note": note})
+                                  "includes": list(MANAGER_NOCS), "note": note})
         else:
             nocs[label] = code
     selected = {s["code"] for s in series.values()}
@@ -162,7 +187,7 @@ def read_slice(stream, nocs: dict, series: dict) -> dict:
             raise ValueError("Unexpected Canadian Census geography, age or gender in selected row")
         if occupation not in nocs:
             code = occupation.partition(" ")[0]
-            if re.fullmatch(r"[0-9]{5}", code) and code != "00018":
+            if re.fullmatch(r"[0-9]{5}", code) and code != MANAGER_AGGREGATE:
                 raise ValueError(f"Unrecognized five-digit Census occupation {occupation}")
             continue
         if field != ALL_FIELDS and field not in series:

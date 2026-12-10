@@ -3,12 +3,13 @@
  "classificationSourceId": "statcan-cip-2021",
  "sourceUpdated": "2026-03-09",
  "period": "2026-03-09",
+ "membershipSha256": "b4f98a78d6d279ab307ed29507404f2542543c296fb76fa00a77cfefa5963459",
  "geo": {
   "level": "country",
   "id": "11124",
   "name": "Canada"
  },
- "retrievedAt": "2026-12-10T20:40:50+00:00",
+ "retrievedAt": "2026-12-10T20:41:05+00:00",
  "rows": [
   {
    "category": "Agriculture and agri-food",

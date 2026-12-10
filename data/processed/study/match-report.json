@@ -1,7 +1,7 @@
 {
  "sourceId": "ircc-dli",
  "sourceUpdated": "2026-11-23",
- "retrievedAt": "2026-12-10T20:40:44+00:00",
+ "retrievedAt": "2026-12-10T20:41:01+00:00",
  "institutionTypeSourceId": "ircc-dli-institution-types",
  "summary": {
   "sourceRows": 1415,
@@ -55,12 +55,13 @@
   "classificationSourceId": "statcan-cip-2021",
   "sourceUpdated": "2026-03-09",
   "period": "2026-03-09",
+  "membershipSha256": "b4f98a78d6d279ab307ed29507404f2542543c296fb76fa00a77cfefa5963459",
   "geo": {
    "level": "country",
    "id": "11124",
    "name": "Canada"
   },
-  "retrievedAt": "2026-12-10T20:40:50+00:00",
+  "retrievedAt": "2026-12-10T20:41:05+00:00",
   "sourceRows": 1107,
   "uniqueCodes": 1096,
   "classifiedCodes": 1095,
