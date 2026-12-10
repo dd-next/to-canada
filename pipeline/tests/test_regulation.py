@@ -1,0 +1,80 @@
+"""Schema and integrity checks for the regulated-professions dataset (offline)."""
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'pipeline'))
+sys.path.insert(0, str(ROOT / 'pipeline' / 'regulation'))
+import run as regulation_run  # noqa: E402
+
+JURISDICTIONS = {'BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU'}
+DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+OUT = ROOT / 'data' / 'processed' / 'regulation'
+
+
+class RegulationData(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.doc, cls.sources = regulation_run.build(verify=False)
+        cls.nocs = {o['noc'] for o in json.loads((ROOT / 'data' / 'processed' / 'work' / 'occupations.json').read_text())}
+        cls.source_ids = {s['id'] for s in cls.sources}
+
+    def test_statuses_and_requirements(self):
+        for r in self.doc['records']:
+            self.assertIn(r['status'], regulation_run.STATUSES, r)
+            if r['requirement'] is not None:
+                self.assertIn(r['requirement'], regulation_run.REQUIREMENTS, r)
+            if r['status'] == 'not_regulated':
+                self.assertTrue(r.get('notes'), 'not_regulated must say which official source/list shows it')
+
+    def test_citation_and_date(self):
+        for r in self.doc['records']:
+            self.assertTrue(r['sourceUrl'].startswith('http'), r)
+            self.assertRegex(r['lastChecked'], DATE)
+            self.assertIn(r['sourceId'], self.source_ids)
+
+    def test_regulated_have_regulator(self):
+        for r in self.doc['records']:
+            if r['status'] == 'regulated':
+                self.assertTrue(r.get('regulator', {}).get('name'), r)
+                self.assertTrue(r['regulator'].get('url', '').startswith('http'), r)
+                self.assertTrue(r.get('requirement'), r)
+
+    def test_no_duplicate_keys(self):
+        keys = [(r['noc'], r['jurisdiction'], r.get('variant', '')) for r in self.doc['records']]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_nocs_and_jurisdictions_valid(self):
+        for r in self.doc['records']:
+            self.assertIn(r['noc'], self.nocs)
+            self.assertIn(r['jurisdiction'], JURISDICTIONS)
+        for o in self.doc['occupations']:
+            self.assertIn(o['noc'], self.nocs)
+            self.assertTrue(o['group'])
+            self.assertTrue(set(o['jurisdictionsCovered']) | set(o['jurisdictionsNotResearched']) == JURISDICTIONS)
+
+    def test_sources_are_source_records(self):
+        for s in self.sources:
+            for k in ('id', 'title', 'publisher', 'url', 'retrievedAt', 'licence'):
+                self.assertTrue(s.get(k), (k, s))
+            self.assertIn(s['status'], ('ok', 'stale_snapshot', 'partial', 'failed'))
+        self.assertEqual(len(self.source_ids), len(self.sources))
+
+    def test_engineering_coverage(self):
+        eng = {r['noc'] for r in self.doc['records'] if r['groupId'] == 'engineers'}
+        self.assertEqual(len(eng), 12)
+        for noc in eng:
+            self.assertEqual({r['jurisdiction'] for r in self.doc['records'] if r['noc'] == noc and r['groupId'] == 'engineers'}, JURISDICTIONS)
+
+    def test_committed_output_matches_builder(self):
+        if not (OUT / 'regulation.json').exists():
+            self.skipTest('output not built')
+        self.assertEqual(json.loads((OUT / 'regulation.json').read_text()), json.loads(json.dumps(self.doc)))
+        self.assertEqual(json.loads((OUT / 'sources.json').read_text()), json.loads(json.dumps(self.sources)))
+
+
+if __name__ == '__main__':
+    unittest.main()

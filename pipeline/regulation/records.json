@@ -1,0 +1,858 @@
+{
+ "asOf": "2026-12-10",
+ "sources": [
+  {
+   "id": "eng-canada-regulators",
+   "title": "Engineering regulators (list of provincial and territorial regulators)",
+   "publisher": "Engineers Canada",
+   "url": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-canada-title",
+   "title": "Use of professional title and designations",
+   "publisher": "Engineers Canada",
+   "url": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-canada-intl",
+   "title": "Information for Internationally Trained Engineers (points to EngineerHere.ca)",
+   "publisher": "Engineers Canada",
+   "url": "https://engineerscanada.ca/become-an-engineer/for-internationally-trained-engineers",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-apega",
+   "title": "Applying to Become an APEGA Member",
+   "publisher": "Association of Professional Engineers and Geoscientists of Alberta",
+   "url": "https://www.apega.ca/apply/membership",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-apegs",
+   "title": "About Registration for Individuals",
+   "publisher": "Association of Professional Engineers and Geoscientists of Saskatchewan",
+   "url": "https://www.apegs.ca/apply/about-registration-for-individuals",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-egm",
+   "title": "For Internationally Educated Professionals",
+   "publisher": "Engineers Geoscientists Manitoba",
+   "url": "https://www.enggeomb.ca/IEP.html",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-oiq",
+   "title": "International graduates",
+   "publisher": "Ordre des ingenieurs du Quebec",
+   "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-apegnb",
+   "title": "Internationally Trained Applicant",
+   "publisher": "Engineers and Geoscientists New Brunswick (APEGNB)",
+   "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-ens",
+   "title": "Registration (How to Apply)",
+   "publisher": "Engineers Nova Scotia",
+   "url": "https://engineersnovascotia.ca/registration/",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-epei",
+   "title": "Information for Internationally Trained Engineers",
+   "publisher": "Engineers PEI",
+   "url": "https://www.engineerspei.com/node/403",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-pegnl",
+   "title": "Applicants",
+   "publisher": "Professional Engineers and Geoscientists Newfoundland and Labrador",
+   "url": "https://pegnl.ca/applicants/",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "eng-peo",
+   "title": "Professional Engineers Ontario (home page, as listed by Engineers Canada)",
+   "publisher": "Professional Engineers Ontario",
+   "url": "http://www.peo.on.ca/",
+   "automatedAccess": "refused",
+   "note": "Automated request refused (HTTP 403); regulator identity taken from the Engineers Canada list only."
+  },
+  {
+   "id": "eng-egbc",
+   "title": "Engineers and Geoscientists British Columbia (home page, as listed by Engineers Canada)",
+   "publisher": "Engineers and Geoscientists British Columbia",
+   "url": "https://www.egbc.ca",
+   "automatedAccess": "refused",
+   "note": "Automated request refused (HTTP 403); regulator identity taken from the Engineers Canada list only."
+  },
+  {
+   "id": "eng-engineerhere",
+   "title": "EngineerHere.ca: information for international engineering graduates",
+   "publisher": "Engineers Canada",
+   "url": "https://engineerhere.ca/",
+   "automatedAccess": "unchecked",
+   "note": "Linked from the Engineers Canada page; not fetched."
+  },
+  {
+   "id": "ece-bc",
+   "title": "Become an Early Childhood Educator",
+   "publisher": "Government of British Columbia",
+   "url": "https://www2.gov.bc.ca/gov/content/education-training/early-learning/teach/training-and-professional-development/become-an-early-childhood-educator",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-ab",
+   "title": "Apply for ECE certification",
+   "publisher": "Government of Alberta",
+   "url": "https://www.alberta.ca/early-childhood-educator-certification",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-sk",
+   "title": "Early Childhood Educators (ECEs) in Saskatchewan",
+   "publisher": "Government of Saskatchewan",
+   "url": "https://www.saskatchewan.ca/en/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-mb",
+   "title": "Child Care Assistant and Early Childhood Educator Classification",
+   "publisher": "Government of Manitoba",
+   "url": "https://gov.mb.ca/education/childcare/students_workforce/classification.html",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-mb-ieq",
+   "title": "Internationally Educated Applicants (child care classification)",
+   "publisher": "Government of Manitoba",
+   "url": "https://gov.mb.ca/education/childcare/students_workforce/ieq/print,index.html",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-on",
+   "title": "Become a registered early childhood educator",
+   "publisher": "Government of Ontario",
+   "url": "https://www.ontario.ca/page/become-registered-early-childhood-educator",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-on-college",
+   "title": "Applicants",
+   "publisher": "College of Early Childhood Educators (Ontario)",
+   "url": "https://college-ece.ca/applicants/",
+   "automatedAccess": "ok",
+   "note": "The College's deeper pages (for example Who Is Required to Be a Member, Individual Assessment) refused automated requests (HTTP 403); only this applicants page was read."
+  },
+  {
+   "id": "ece-qc",
+   "title": "Obtenir une certification d'educatrice ou educateur (French-language page)",
+   "publisher": "Gouvernement du Quebec",
+   "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-qc-career",
+   "title": "A propos du metier d'educatrice ou educateur (French-language page)",
+   "publisher": "Gouvernement du Quebec",
+   "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/a-propos-metier-educateur",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-nb",
+   "title": "International Early Childhood Educators (ECEs)",
+   "publisher": "Government of New Brunswick",
+   "url": "https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-nl",
+   "title": "Early Learning Gateway: ECE frequently asked questions",
+   "publisher": "Government of Newfoundland and Labrador",
+   "url": "https://www.gov.nl.ca/earlylearninggateway/early-childhood-educator-ece/frequently-asked-questions/",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-nt",
+   "title": "Certification for centre-based employees",
+   "publisher": "Government of the Northwest Territories (Education, Culture and Employment)",
+   "url": "https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ece-ns",
+   "title": "Early Learning and Child Care: Classification, Training and Professional Development",
+   "publisher": "Government of Nova Scotia",
+   "url": "https://www.ednet.ns.ca/earlyyears/pd",
+   "automatedAccess": "ok",
+   "note": "The page read is a navigation page that lists 'Apply for ECE Classification in NS'; the classification policy PDFs could not be text-extracted."
+  },
+  {
+   "id": "ece-pei",
+   "title": "Join a Profession (Early Years PEI)",
+   "publisher": "Government of Prince Edward Island",
+   "url": "https://earlyyearspei.princeedwardisland.ca/join-profession",
+   "automatedAccess": "refused",
+   "note": "Automated request refused (HTTP 403)."
+  },
+  {
+   "id": "ece-yt",
+   "title": "Apply for early childhood educator certification",
+   "publisher": "Government of Yukon",
+   "url": "https://yukon.ca/en/apply-early-childhood-educator-certification",
+   "automatedAccess": "refused",
+   "note": "Automated request refused (HTTP 403)."
+  },
+  {
+   "id": "ece-nu",
+   "title": "Early Learning and Child Care",
+   "publisher": "Government of Nunavut",
+   "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
+   "automatedAccess": "refused",
+   "note": "Automated request refused (HTTP 403)."
+  },
+  {
+   "id": "can-on",
+   "title": "Educational requirements (cannabis retail)",
+   "publisher": "Alcohol and Gaming Commission of Ontario",
+   "url": "https://agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "can-on-cannsell",
+   "title": "CannSell: AGCO-approved cannabis retail training",
+   "publisher": "CannSell",
+   "url": "https://www.cannsell.ca",
+   "automatedAccess": "ok",
+   "note": "Training provider page, used only to confirm CannSell describes itself as AGCO-approved."
+  },
+  {
+   "id": "can-ab",
+   "title": "Requirements for retail staff",
+   "publisher": "Alberta Gaming, Liquor and Cannabis (AGLC)",
+   "url": "https://aglc.ca/cannabis/working-cannabis-industry/requirements-retail-staff",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "can-sk",
+   "title": "Cannabis Regulatory Policy Manual (June 2023)",
+   "publisher": "Saskatchewan Liquor and Gaming Authority",
+   "url": "https://www.slga.com/-/media/slga/files/permits-and-licences/cannabis/cannabis-regulatory-policy-manual-june-23.pdf",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "can-mb",
+   "title": "Smart Choices Certification",
+   "publisher": "Liquor, Gaming and Cannabis Authority of Manitoba",
+   "url": "https://lgcamb.ca/social-responsibility/smart-choices-certification/",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "can-bc",
+   "title": "Province removing security verification requirements for cannabis workers (news release 2021PSSG0051-001120)",
+   "publisher": "Government of British Columbia",
+   "url": "https://news.gov.bc.ca/releases/2021PSSG0051-001120",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ba-on-health",
+   "title": "Regulated health professions: Applied behaviour analysis",
+   "publisher": "Government of Ontario",
+   "url": "https://www.ontario.ca/page/regulated-health-professions",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "ba-on-college",
+   "title": "College of Psychologists and Behaviour Analysts of Ontario",
+   "publisher": "College of Psychologists and Behaviour Analysts of Ontario",
+   "url": "https://cpbao.ca/",
+   "automatedAccess": "ok"
+  },
+  {
+   "id": "cicic-dop",
+   "title": "Directory of Occupational Profiles (search form; not queried)",
+   "publisher": "Canadian Information Centre for International Credentials (CICIC)",
+   "url": "https://www.cicic.ca/934/search_the_directory_of_occupational_profiles.canada",
+   "automatedAccess": "unchecked",
+   "note": "Dynamic search form; not queried in this pass. Listed as the pan-Canadian reference for future verification."
+  }
+ ],
+ "recordSets": [
+  {
+   "id": "engineers",
+   "group": "Engineers",
+   "nocs": [
+    "21300",
+    "21301",
+    "21310",
+    "21311",
+    "21320",
+    "21321",
+    "21322",
+    "21330",
+    "21331",
+    "21332",
+    "21390",
+    "21399"
+   ],
+   "status": "regulated",
+   "requirement": "licence",
+   "protectedTitles": [
+    "engineer",
+    "Professional Engineer",
+    "P.Eng."
+   ],
+   "commonNotes": "Regulation attaches to the practice of engineering and to the title 'engineer', not to NOC codes; mapping each NOC unit group to the regulated profession is Northward's. Source for regulator identity: Engineers Canada's list of regulators (all 12 regulators; NAPEG covers NT and NU). Source for title protection: Engineers Canada.",
+   "titleSourceId": "eng-canada-title",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "eng-egbc",
+     "regulator": {
+      "name": "Engineers and Geoscientists British Columbia",
+      "url": "https://www.egbc.ca"
+     },
+     "internationalRoute": {
+      "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
+      "url": "https://engineerhere.ca/"
+     },
+     "notes": "Regulator page refused automated access (HTTP 403)."
+    },
+    "AB": {
+     "sourceId": "eng-apega",
+     "regulator": {
+      "name": "Association of Professional Engineers and Geoscientists of Alberta (APEGA)",
+      "url": "https://www.apega.ca/"
+     },
+     "internationalRoute": {
+      "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
+      "url": "https://www.apega.ca/apply/membership"
+     }
+    },
+    "SK": {
+     "sourceId": "eng-apegs",
+     "regulator": {
+      "name": "Association of Professional Engineers and Geoscientists of Saskatchewan (APEGS)",
+      "url": "https://www.apegs.ca"
+     },
+     "internationalRoute": {
+      "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
+      "url": "https://www.apegs.ca/apply/how-to-apply"
+     },
+     "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer."
+    },
+    "MB": {
+     "sourceId": "eng-egm",
+     "regulator": {
+      "name": "Engineers Geoscientists Manitoba",
+      "url": "https://www.enggeomb.ca/"
+     },
+     "internationalRoute": {
+      "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
+      "url": "https://www.enggeomb.ca/IEP.html"
+     }
+    },
+    "ON": {
+     "sourceId": "eng-peo",
+     "regulator": {
+      "name": "Professional Engineers Ontario (PEO)",
+      "url": "http://www.peo.on.ca/"
+     },
+     "internationalRoute": {
+      "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
+      "url": "https://engineerhere.ca/"
+     },
+     "notes": "Regulator page refused automated access (HTTP 403)."
+    },
+    "QC": {
+     "sourceId": "eng-oiq",
+     "regulator": {
+      "name": "Ordre des ingenieurs du Quebec (OIQ)",
+      "url": "https://www.oiq.qc.ca/en/"
+     },
+     "internationalRoute": {
+      "summary": "Degrees earned outside Canada must be recognized as equivalent by the OIQ. French proficiency adequate for practice is required by law for long-term practice in Quebec. Engineering experience, if requested, must be validated by sponsors. The OIQ offers a Preadmission Guide that compares a profile with previously analysed ones, by country of study.",
+      "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
+     }
+    },
+    "NB": {
+     "sourceId": "eng-apegnb",
+     "regulator": {
+      "name": "Engineers and Geoscientists New Brunswick",
+      "url": "https://www.apegnb.com/"
+     },
+     "internationalRoute": {
+      "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
+      "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
+     }
+    },
+    "NS": {
+     "sourceId": "eng-ens",
+     "regulator": {
+      "name": "Engineers Nova Scotia",
+      "url": "https://engineersnovascotia.ca/"
+     },
+     "internationalRoute": {
+      "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
+      "url": "https://engineersnovascotia.ca/registration/"
+     }
+    },
+    "PE": {
+     "sourceId": "eng-epei",
+     "regulator": {
+      "name": "Engineers PEI",
+      "url": "https://www.engineerspei.com/"
+     },
+     "internationalRoute": {
+      "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
+      "url": "https://www.engineerspei.com/node/403"
+     }
+    },
+    "NL": {
+     "sourceId": "eng-pegnl",
+     "regulator": {
+      "name": "Professional Engineers and Geoscientists of Newfoundland and Labrador (PEGNL)",
+      "url": "https://www.pegnl.ca/"
+     },
+     "internationalRoute": {
+      "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
+      "url": "https://pegnl.ca/applicants/"
+     }
+    },
+    "YT": {
+     "sourceId": "eng-canada-regulators",
+     "regulator": {
+      "name": "Engineers Yukon",
+      "url": "https://www.engineersyukon.ca/"
+     },
+     "internationalRoute": {
+      "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
+      "url": "https://engineerhere.ca/"
+     },
+     "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route."
+    },
+    "NT": {
+     "sourceId": "eng-canada-regulators",
+     "regulator": {
+      "name": "Northwest Territories and Nunavut Association of Professional Engineers and Geoscientists (NAPEG)",
+      "url": "http://www.napeg.nt.ca/"
+     },
+     "internationalRoute": {
+      "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
+      "url": "https://engineerhere.ca/"
+     },
+     "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut."
+    },
+    "NU": {
+     "sourceId": "eng-canada-regulators",
+     "regulator": {
+      "name": "Northwest Territories and Nunavut Association of Professional Engineers and Geoscientists (NAPEG)",
+      "url": "http://www.napeg.nt.ca/"
+     },
+     "internationalRoute": {
+      "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
+      "url": "https://engineerhere.ca/"
+     },
+     "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut."
+    }
+   }
+  },
+  {
+   "id": "software-engineers",
+   "group": "Engineers",
+   "nocs": [
+    "21231"
+   ],
+   "status": "varies",
+   "requirement": "title_protection",
+   "protectedTitles": [
+    "engineer",
+    "Professional Engineer",
+    "P.Eng."
+   ],
+   "commonNotes": "Software engineers and designers (NOC 21231) are not an engineering-regulated unit group by themselves; the title 'engineer' and engineering practice are what the regulators protect.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Engineers and Geoscientists British Columbia",
+      "url": "https://www.egbc.ca"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "AB": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Association of Professional Engineers and Geoscientists of Alberta (APEGA)",
+      "url": "https://www.apega.ca/"
+     },
+     "notes": "Engineers Canada reports that in 2023 Alberta amended its Engineering and Geoscience Professions Act so technology companies and workers can use the title 'software engineer' (or similar) without an APEGA professional engineering licence. Licensing still applies to the practice of engineering."
+    },
+    "SK": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Association of Professional Engineers and Geoscientists of Saskatchewan (APEGS)",
+      "url": "https://www.apegs.ca"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "MB": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Engineers Geoscientists Manitoba",
+      "url": "https://www.enggeomb.ca/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "ON": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Professional Engineers Ontario (PEO)",
+      "url": "http://www.peo.on.ca/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "QC": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Ordre des ingenieurs du Quebec (OIQ)",
+      "url": "https://www.oiq.qc.ca/en/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "NB": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Engineers and Geoscientists New Brunswick",
+      "url": "https://www.apegnb.com/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "NS": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Engineers Nova Scotia",
+      "url": "https://engineersnovascotia.ca/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "PE": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Engineers PEI",
+      "url": "https://www.engineerspei.com/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "NL": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Professional Engineers and Geoscientists of Newfoundland and Labrador (PEGNL)",
+      "url": "https://www.pegnl.ca/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "YT": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Engineers Yukon",
+      "url": "https://www.engineersyukon.ca/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "NT": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Northwest Territories and Nunavut Association of Professional Engineers and Geoscientists (NAPEG)",
+      "url": "http://www.napeg.nt.ca/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    },
+    "NU": {
+     "sourceId": "eng-canada-title",
+     "regulator": {
+      "name": "Northwest Territories and Nunavut Association of Professional Engineers and Geoscientists (NAPEG)",
+      "url": "http://www.napeg.nt.ca/"
+     },
+     "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
+    }
+   }
+  },
+  {
+   "id": "ece",
+   "group": "Early childhood educators",
+   "nocs": [
+    "42202"
+   ],
+   "byJurisdiction": {
+    "BC": {
+     "status": "regulated",
+     "requirement": "certification",
+     "sourceId": "ece-bc",
+     "notes": "To work as an ECE or ECE Assistant in a licensed child care facility in B.C. you must be certified by the ECE Registry (page last updated 23 Sept 2026).",
+     "regulator": {
+      "name": "ECE Registry (Government of British Columbia)",
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/early-learning/teach/training-and-professional-development/become-an-early-childhood-educator"
+     },
+     "internationalRoute": {
+      "summary": "The province has separate application pathways depending on where the early childhood education program was completed.",
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/early-learning/teach/training-and-professional-development/become-an-early-childhood-educator/pathways"
+     }
+    },
+    "AB": {
+     "status": "regulated",
+     "requirement": "certification",
+     "sourceId": "ece-ab",
+     "notes": "Certification as an ECE is required to work in a licensed daycare, preschool program, family day home under a licensed agency or out-of-school care; staff must be certified within 6 months of employment. Levels 1 to 3 depend on education.",
+     "regulator": {
+      "name": "Government of Alberta, Childcare Staff Certification Office",
+      "url": "https://www.alberta.ca/early-childhood-educator-certification"
+     },
+     "internationalRoute": {
+      "summary": "If education was completed outside Canada, the Certification Guide says whether a language proficiency assessment or other documents are needed; credentials from outside Alberta may be referred to another body for equivalency assessment.",
+      "url": "https://www.alberta.ca/early-childhood-educator-certification"
+     }
+    },
+    "SK": {
+     "status": "regulated",
+     "requirement": "certification",
+     "sourceId": "ece-sk",
+     "notes": "Saskatchewan requires educators working in child care centres to hold ECE certification from the Ministry of Education (levels I, II and III). Under The Child Care Regulations, 2015, people working fewer than 65 hours per month in a centre are not required to have ECE training.",
+     "regulator": {
+      "name": "Government of Saskatchewan, Ministry of Education",
+      "url": "https://www.saskatchewan.ca/en/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan"
+     }
+    },
+    "MB": {
+     "status": "regulated",
+     "requirement": "classification",
+     "sourceId": "ece-mb",
+     "notes": "To work as an employee in a licensed child care facility you must hold a classification certificate issued by the government. Levels are Child Care Assistant, ECE II and ECE III, based on completed post-secondary education; a 40-hour course is part of the CCA pathway.",
+     "regulator": {
+      "name": "Manitoba Education and Early Childhood Learning, Early Learning and Child Care",
+      "url": "https://gov.mb.ca/education/childcare/students_workforce/classification.html"
+     },
+     "internationalRoute": {
+      "summary": "A dedicated page covers internationally educated applicants and how to become classified.",
+      "url": "https://gov.mb.ca/education/childcare/students_workforce/ieq/print,index.html"
+     }
+    },
+    "ON": {
+     "status": "regulated",
+     "requirement": "registration",
+     "sourceId": "ece-on",
+     "notes": "To work as an early childhood educator you must be registered with the College of Early Childhood Educators. A diploma or equivalent education is needed first; one-time application and annual fees apply (see Ontario.ca for current amounts).",
+     "regulator": {
+      "name": "College of Early Childhood Educators",
+      "url": "https://college-ece.ca/"
+     },
+     "internationalRoute": {
+      "summary": "The College assesses other qualifications through an Individual Assessment of Educational Qualifications and lists a pathway for internationally trained applicants; certified ECEs from other provinces and territories can register under labour mobility. The College pages describing this refused automated access, so details are not paraphrased here.",
+      "url": "https://www.college-ece.ca/applicants/individual-assessment-of-educational-qualifications/"
+     },
+     "protectedTitles": [
+      "early childhood educator",
+      "ECE",
+      "registered early childhood educator",
+      "RECE"
+     ]
+    },
+    "QC": {
+     "status": "varies",
+     "requirement": "qualification",
+     "sourceId": "ece-qc",
+     "notes": "Qualified educators hold a college diploma (DEC) in early childhood education techniques or a recognized equivalent. The government page says a person can work as non-qualified educator staff and obtain qualification while employed. Certification is an official recognition issued by the Service quebecois de certification.",
+     "regulator": {
+      "name": "Ministere de la Famille (Service quebecois de certification du personnel educateur de la petite enfance)",
+      "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur"
+     },
+     "internationalRoute": {
+      "summary": "For a diploma obtained outside Canada, the application needs the comparative evaluation of studies issued by Quebec's immigration ministry plus the transcript. Page is in French.",
+      "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur"
+     }
+    },
+    "NT": {
+     "status": "regulated",
+     "requirement": "certification",
+     "sourceId": "ece-nt",
+     "notes": "Staff in licensed centre-based facilities are certified (levels A, 1 to 4 plus a 4-month provisional certification for new hires; educators must become certified before it ends). No application fee is stated. Non-residents with a job offer from a licensed centre are eligible, with certificates issued on arrival.",
+     "regulator": {
+      "name": "Government of the Northwest Territories, Early Learning and Child Care (Recognition of Qualifications)",
+      "url": "https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees"
+     }
+    },
+    "NB": {
+     "status": "unknown",
+     "requirement": null,
+     "sourceId": "ece-nb",
+     "notes": "The page read describes credential evaluation (IQAS) and validation for internationally trained ECEs, a validated credential affecting the wage rate, and says applicants without validated credentials can still apply for entry-level jobs with on-the-job training. It does not state a mandatory certification, so status is left unknown.",
+     "regulator": {
+      "name": "Government of New Brunswick, Department of Education and Early Childhood Development",
+      "url": "https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html"
+     }
+    },
+    "NL": {
+     "status": "unknown",
+     "requirement": null,
+     "sourceId": "ece-nl",
+     "notes": "The Early Learning Gateway FAQ describes a Child Care Services Certification reviewed by AECENL. The page read does not say whether it is mandatory for all staff, so status is left unknown.",
+     "regulator": {
+      "name": "Association of Early Childhood Educators of Newfoundland and Labrador (AECENL), Child Care Services Certification",
+      "url": "https://www.gov.nl.ca/earlylearninggateway/early-childhood-educator-ece/frequently-asked-questions/"
+     }
+    },
+    "NS": {
+     "status": "unknown",
+     "requirement": null,
+     "sourceId": "ece-ns",
+     "notes": "Nova Scotia runs an ECE classification system ('Apply for ECE Classification in NS'). The page read is a navigation page; whether and for whom classification is mandatory was not confirmed from a readable page, so status is left unknown.",
+     "regulator": {
+      "name": "Government of Nova Scotia, Early Learning and Child Care",
+      "url": "https://www.ednet.ns.ca/earlyyears/pd"
+     }
+    },
+    "PE": {
+     "status": "regulated",
+     "requirement": "certification",
+     "sourceId": "ece-pei",
+     "notes": "Provincial 'Join a Profession' page states that working as an early childhood educator requires staff certification from the Early Learning and Child Care Board. The page refused automated access (HTTP 403); this statement comes from the page's search-engine snippet and was not re-read in full.",
+     "regulator": {
+      "name": "Early Learning and Child Care Board (Government of Prince Edward Island)",
+      "url": "https://earlyyearspei.princeedwardisland.ca/join-profession"
+     }
+    },
+    "YT": {
+     "status": "unknown",
+     "requirement": null,
+     "sourceId": "ece-yt",
+     "notes": "Yukon has an ECE certification application. Page refused automated access (HTTP 403); whether it is mandatory was not confirmed.",
+     "regulator": {
+      "name": "Government of Yukon, Early Learning and Child Care",
+      "url": "https://yukon.ca/en/apply-early-childhood-educator-certification"
+     }
+    },
+    "NU": {
+     "status": "unknown",
+     "requirement": null,
+     "sourceId": "ece-nu",
+     "notes": "Page refused automated access (HTTP 403); certification requirement not confirmed.",
+     "regulator": {
+      "name": "Government of Nunavut, Department of Education, Early Learning and Child Care",
+      "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0"
+     }
+    }
+   }
+  },
+  {
+   "id": "cannabis-retail",
+   "group": "Cannabis retail",
+   "nocs": [
+    "64100"
+   ],
+   "variant": "cannabis-retail-store-worker",
+   "commonNotes": "Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. Provinces with no record (QC, NB, NS, PE, NL, YT, NT, NU) were not researched in this pass.",
+   "byJurisdiction": {
+    "ON": {
+     "status": "regulated",
+     "requirement": "mandatory_training",
+     "regulator": {
+      "name": "Alcohol and Gaming Commission of Ontario (AGCO)",
+      "url": "https://www.agco.ca/en/cannabis"
+     },
+     "sourceId": "can-on",
+     "notes": "All cannabis retail employees, managers and store authorization holders must complete an AGCO Board-approved cannabis retail employee training program before their first day of work; this includes deliveries and security services. CannSell describes itself as AGCO-approved."
+    },
+    "AB": {
+     "status": "regulated",
+     "requirement": "mandatory_training",
+     "regulator": {
+      "name": "Alberta Gaming, Liquor and Cannabis (AGLC)",
+      "url": "https://aglc.ca/cannabis"
+     },
+     "sourceId": "can-ab",
+     "notes": "Employees of licensed cannabis stores (owners, managers, supervisors, retailers, cashiers and some security staff) require AGLC SellSafe certification, an online program. Alberta's ProServe (liquor) is a separate program."
+    },
+    "SK": {
+     "status": "regulated",
+     "requirement": "mandatory_training",
+     "regulator": {
+      "name": "Saskatchewan Liquor and Gaming Authority (SLGA)",
+      "url": "https://www.slga.com/"
+     },
+     "sourceId": "can-sk",
+     "notes": "SLGA's policy manual says staff in a cannabis retail store must complete the CannaSell SK Responsible Cannabis Sales training before selling or providing services related to cannabis."
+    },
+    "MB": {
+     "status": "regulated",
+     "requirement": "mandatory_training",
+     "regulator": {
+      "name": "Liquor, Gaming and Cannabis Authority of Manitoba (LGCA)",
+      "url": "https://lgcamb.ca/"
+     },
+     "sourceId": "can-mb",
+     "notes": "LGCA states Smart Choices is its certification program required for hospitality and cannabis industry employees. The cannabis retail section was not read in detail."
+    },
+    "BC": {
+     "status": "unknown",
+     "requirement": null,
+     "regulator": {
+      "name": "BC Liquor and Cannabis Regulation Branch",
+      "url": "https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing"
+     },
+     "sourceId": "can-bc",
+     "notes": "A 2021 provincial news release announced removal of security verification requirements for cannabis retail workers (licensees and their associates remain screened). No other worker-level training or licence requirement was confirmed, so status is unknown rather than 'not regulated'."
+    }
+   }
+  },
+  {
+   "id": "behaviour-analysts",
+   "group": "Behaviour analysts",
+   "nocs": [
+    "41301"
+   ],
+   "variant": "behaviour-analyst",
+   "commonNotes": "NOC 2021 examples for 41301 (Therapists in counselling and related specialized therapies) do not list behaviour analysts; the mapping to 41301 is Northward's assumption and is flagged for review. Other provinces were not researched in this pass.",
+   "byJurisdiction": {
+    "ON": {
+     "status": "regulated",
+     "requirement": "registration",
+     "sourceId": "ba-on-health",
+     "regulator": {
+      "name": "College of Psychologists and Behaviour Analysts of Ontario",
+      "url": "https://cpbao.ca/"
+     },
+     "protectedTitles": [
+      "Behaviour Analyst"
+     ],
+     "internationalRoute": {
+      "summary": "The College's applicant menu lists an Entry Level Route (supervised practice) and an examination for behaviour analysts; transitional routes were time-limited, so applicants should confirm current routes with the College.",
+      "url": "https://cpbao.ca/"
+     },
+     "notes": "Ontario regulates applied behaviour analysis under the Psychology and Applied Behaviour Analysis Act, 2021 (Ontario.ca lists it among regulated health professions with protected titles). The title 'Behaviour Analyst' being restricted to registered members since 1 July 2024 comes from a College FAQ snippet; the College page was not re-read in full."
+    }
+   }
+  }
+ ],
+ "jurisdictions": [
+  "BC",
+  "AB",
+  "SK",
+  "MB",
+  "ON",
+  "QC",
+  "NB",
+  "NS",
+  "PE",
+  "NL",
+  "YT",
+  "NT",
+  "NU"
+ ]
+}
