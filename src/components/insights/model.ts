@@ -27,6 +27,7 @@ export const TOPIC_LABELS: Record<InsightTopic, string> = {
   work: 'Work',
   immigrant_income: 'Immigrant income',
   settlement: 'Settlement',
+  study: 'Study',
   language_life: 'Language & life',
   climate: 'Climate',
 };
@@ -36,6 +37,7 @@ export const TOPIC_GROUPS: { id: string; label: string; dek: string; topics: Ins
   { id: 'money', label: 'Home & money', dek: 'What a first lease costs and how long savings last.', topics: ['housing', 'budget'] },
   { id: 'work', label: 'Work & pay', dek: 'Wages of people already in the job, and how tight local job markets are.', topics: ['work'] },
   { id: 'settling', label: 'Settling in', dek: 'Where new permanent residents go, who stays, and how incomes develop.', topics: ['settlement', 'immigrant_income'] },
+  { id: 'study', label: 'Study in Canada', dek: 'Where postsecondary study permits took effect and how the counts changed.', topics: ['study'] },
   { id: 'life', label: 'Everyday life', dek: 'Language, commuting, households and weather.', topics: ['language_life', 'climate'] },
 ];
 

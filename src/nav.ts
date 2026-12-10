@@ -29,6 +29,7 @@ export const STUDY_NAV = [
   { to: '/study', label: 'Overview' },
   { to: '/study/schools', label: 'Schools' },
   { to: '/study/fields', label: 'Fields of study' },
+  { to: '/study/students', label: 'Students' },
 ] as const;
 
 export const FOOTER_NAV = [

@@ -11,9 +11,11 @@ const routes = [
   ['overview', '/study', 'Study in Canada'],
   ['schools', '/study/schools', 'Designated learning institutions'],
   ['fields', '/study/fields', 'Fields of study for a PGWP'],
+  ['students', '/study/students', 'International students by place'],
   ['registered-nurses', '/jobs/occupation/31301', 'Registered nurses and registered psychiatric nurses'],
   ['immigration-study', '/immigration/study', 'Study & PGWP'],
   ['map-schools', '/?metric=study_dli_pgwp_count'],
+  ['map-permits', '/?metric=study_permits_per_1000'],
   ['toronto-study', '/place/toronto#study'],
   ['gatineau', '/place/gatineau'],
   ['whitehorse', '/place/whitehorse'],
@@ -36,6 +38,10 @@ async function main() {
       await page.locator('main h1').first().waitFor({ state: 'attached' });
       await page.waitForLoadState('networkidle');
     }
+    const flows = JSON.parse(fs.readFileSync('public/data/study/permits.json', 'utf8'));
+    const partialPlaces = Object.values(flows.byPlace).filter(p => p.wideRange && p.per1000.low !== null).length;
+    const unavailablePlaces = Object.values(flows.byPlace).filter(p => p.per1000.low === null).length;
+    const populationYears = [...new Set(Object.values(flows.byPlace).map(p => p.population?.period).filter(Boolean))];
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
       for (const [name, route, heading] of routes) {
@@ -44,7 +50,28 @@ async function main() {
         if (route.startsWith('/?metric=')) {
           const current = width === 390 ? page.locator('.xp__filters-current') : page.locator('.map-title__h');
           await current.waitFor();
-          assert.match(await current.innerText(), /PGWP/i);
+          assert.match(await current.innerText(), name === 'map-schools' ? /PGWP/i : /permit/i);
+          if (name === 'map-permits') {
+            const partial = page.locator('.map-marker:not(.is-missing) .map-marker__dot[data-partial="true"]');
+            const hollow = page.locator('.map-marker.is-missing .map-marker__dot');
+            assert.equal(await partial.count(), partialPlaces);
+            assert.equal(await hollow.count(), unavailablePlaces);
+            assert.ok(await partial.evaluateAll(nodes => nodes.every(n => n.style.fill && n.style.strokeDasharray)));
+            const legend = page.getByRole('region', { name: 'Map legend' });
+            const partialKey = legend.locator('[data-marker-key="partial"]');
+            const hollowKey = legend.locator('[data-marker-key="hollow"]');
+            assert.ok(await partialKey.isVisible() && await hollowKey.isVisible());
+            assert.equal(await partialKey.locator('.legend__count').innerText(), '(' + partialPlaces + ')');
+            assert.equal((await hollowKey.locator('.legend__count').innerText()).trim(), '(' + unavailablePlaces + ')');
+            const partialStyle = await partialKey.locator('.legend__partial').evaluate(el => [
+              getComputedStyle(el).backgroundColor, getComputedStyle(el).borderTopStyle]);
+            const hollowColor = await hollowKey.locator('.legend__missing').evaluate(el => getComputedStyle(el).backgroundColor);
+            assert.notEqual(partialStyle[0], hollowColor);
+            assert.equal(partialStyle[1], 'dashed');
+            const measurement = await legend.locator('.legend__measurement').innerText();
+            assert.ok(measurement.includes(flows.directoryDate) && measurement.includes('all years'));
+            for (const year of populationYears) assert.ok(measurement.includes(year));
+          }
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `${route} overflow at ${width}`);
         if (route.startsWith('/place/')) await page.locator('#study').waitFor({ state: 'attached' });
@@ -94,7 +121,8 @@ async function main() {
     await page.getByText('No schools match these filters').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('province'), 'NU');
     await go('/place/toronto#study');
-    const group = page.locator('#study details summary').first();
+    const group = page.locator('#study .study-group').filter({ hasNot: page.locator('.study-campus-flows') })
+      .locator('summary').filter({ hasNotText: 'Schools with campuses in several areas' }).first();
     await group.press('Enter');
     await page.locator('#study details[open] article').first().waitFor();
     await page.getByRole('link', { name: 'Browse the school directory for Toronto' }).click();
@@ -153,6 +181,86 @@ async function main() {
       release();
       await slowDirectory.getByRole('heading', { name: '1,096 distinct codes · 1,107 rows' }).waitFor();
     } finally { release(); await slowDirectory.close(); }
+
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
+      await go('/study/students?place=toronto');
+      const rankingNote = await page.locator('#permit-ranking .study-note').innerText();
+      assert.ok(rankingNote.includes(flows.directoryDate) && rankingNote.includes('all years'));
+      for (const year of populationYears) assert.ok(rankingNote.includes(year));
+      await page.getByLabel('Time series').selectOption('monthly');
+      await page.getByRole('heading', { name: 'Monthly study permit flows' }).waitFor();
+      assert.equal(await page.locator('.ct-event').count(), flows.annotations.length);
+      assert.ok(await page.locator('.chart__event-links a').evaluateAll(links => links.every(a => a.href.startsWith('https://www.canada.ca/'))));
+      await page.locator('.study-permits .chart').getByRole('button', { name: 'View data', exact: true }).press('Enter');
+      await page.locator('.study-permits .chart__table .chart__notes').filter({ hasText: flows.directoryDate }).waitFor();
+      const downloading = page.waitForEvent('download');
+      await page.getByRole('button', { name: 'Download chart data (CSV)' }).click();
+      const download = await downloading;
+      assert.equal(download.suggestedFilename(), 'toronto-study-permits-monthly.csv');
+      const csv = fs.readFileSync(await download.path(), 'utf8');
+      assert.ok(csv.includes(flows.directoryDate) && csv.includes('2016-01') && csv.includes(flows.latestMonth));
+      assert.ok(csv.includes('suppressed_cells') && csv.includes('www.ircc.canada.ca') && csv.includes(flows.annotations[0].url));
+      for (const [id, series] of Object.entries(flows.byPlace)) {
+        if (series.wideRange) assert.equal(await page.locator('.study-rank-table a[href$="/' + id + '#study"]').count(), 0);
+      }
+      if (width === 390) {
+        await go('/study/students?place=brandon&permitSeries=monthly');
+        const chart = page.locator('.study-permits .chart');
+        await chart.getByRole('button', { name: 'View data', exact: true }).click();
+        const viewport = chart.locator('.chart-table__scroll');
+        await viewport.waitFor({ state: 'visible' });
+        const sizes = await viewport.evaluate(el => {
+          el.scrollLeft = el.scrollWidth;
+          return { document: document.documentElement.scrollWidth, viewport: innerWidth, content: el.scrollWidth,
+            container: el.clientWidth, at: el.scrollLeft };
+        });
+        assert.equal(sizes.document, sizes.viewport, 'Expanded chart table widens the Brandon page');
+        assert.ok(sizes.content > sizes.container, 'Expected horizontal scrolling inside the mobile table');
+        assert.ok(Math.abs(sizes.at - (sizes.content - sizes.container)) <= 1, 'Cannot reach the rightmost table column');
+      }
+      for (const series of ['monthly', 'province']) {
+        await go('/study/students?place=whitehorse&permitSeries=' + series);
+        const chart = page.locator('.study-permits .chart');
+        await chart.getByRole('button', { name: 'View data', exact: true }).click();
+        const january = chart.locator('.chart__table tbody tr').filter({ has: page.getByRole('rowheader', { name: /^Jan(?:uary)? 2016$/ }) });
+        const cells = await january.getByRole('cell').allTextContents();
+        assert.deepEqual(cells.slice(0, 2), ['0', '5']);
+        for (const note of ['Use with caution', 'suppressed source count', 'Preliminary', 'Rounded by the source']) {
+          assert.ok(cells[2].includes(note), series + ' table omits ' + note);
+        }
+        const event = page.waitForEvent('download');
+        await page.getByRole('button', { name: 'Download chart data (CSV)' }).click();
+        const saved = await event;
+        const lines = fs.readFileSync(await saved.path(), 'utf8').split(/\r?\n/);
+        assert.ok(lines[0].includes('quality_flags'));
+        const januaryCsv = lines.find(row => row.startsWith('"2016-01"'));
+        for (const flag of ['rounded', 'preliminary', 'suppressed', 'use_with_caution']) assert.ok(januaryCsv.includes(flag));
+      }
+      await page.getByLabel('Time series').selectOption('province');
+      await page.getByRole('heading', { name: 'Provincial monthly permit holders' }).waitFor();
+      await page.getByLabel('Choose a place').selectOption('iqaluit');
+      await page.getByText('Population estimate unavailable for this geography', { exact: true }).waitFor();
+      await go('/insights/international-students');
+      assert.equal(await page.locator('main h1').first().innerText(),
+        JSON.parse(fs.readFileSync('public/data/insights/international-students.json', 'utf8')).title);
+    }
+    const retained = await browser.newPage();
+    try {
+      const id = 'study-seneca-governance';
+      const source = JSON.parse(fs.readFileSync('public/data/sources.json', 'utf8')).find(s => s.id === id);
+      await retained.route('**/data/refresh-status.json', route => route.fulfill({
+        json: { status: 'error', finishedAt: '2026-12-10T12:00:00Z', domains: ['study'],
+          errors: [{ step: 'study', sourceFailures: [{ sourceId: id, reason: 'Official source unavailable (HTTP 503).',
+            url: 'https://example.invalid/unverified' }] }, { step: 'publish', error: 'Publication unavailable' }] },
+      }));
+      await retained.goto(base + '/sources');
+      const status = retained.getByRole('status').filter({ hasText: 'previous validated snapshot is retained' });
+      const official = status.getByRole('link', { name: new RegExp(id) });
+      await official.waitFor();
+      assert.equal(await official.getAttribute('href'), source.url);
+      assert.ok((await status.innerText()).includes('HTTP 503') && (await status.innerText()).includes('Publication unavailable'));
+    } finally { await retained.close(); }
     assert.deepEqual(errors, []);
     console.log('School filters and campus links, field searches and date windows, Census source values, keyboard NOC selection and occupation deep links passed. Clean Chromium console.');
   } finally { await browser.close(); }

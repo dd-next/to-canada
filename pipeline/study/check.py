@@ -80,6 +80,14 @@ def validate(directory, places, metrics, observations, manifest):
     require(metrics["study_dli_pgwp_count"].get("mapLayer"), "Missing DLI map layer")
     require(all(listed[pid] <= totals[pid] for pid in places), "Listed campus count exceeds all DLIs")
     validate_fields(directory, read("pgwp-fields"), read("occupation-fields"), report["fields"], sources)
+    from study import permit_checks
+    permits = read("permits")
+    permit_checks.validate(permits, bundle["sourceUpdated"], places, metrics, observations, sources,
+                           json.loads((directory / "insights/international-students.json").read_text()))
+    require(report["permits"].get("coverage") == permits["coverage"], "Public permit matching report differs from permit coverage")
+    history = permits["historicalCoverage"]
+    require(history == report["permits"]["historicalCoverage"] and history["firstMonth"] == permits["months"][0]
+            and history["lastMonth"] == permits["months"][-1], "Historical permit coverage period or matching report differs")
     policies = read("policies")
     require(bool(policies) and len({claim["id"] for claim in policies}) == len(policies), "Duplicate or empty policy claims")
     for claim in policies:
@@ -194,6 +202,9 @@ def verify_sources(directory):
     require(ids == {s["dliNumber"] for s in schools}, "DLI numbers differ from official table rows")
     require(listed == {s["dliNumber"] for s in schools if s["pgwpListed"]}, "PGWP directory differs from the official rows")
     verify_field_sources(directory, sources)
+    from study import permit_checks
+    permit_checks.verify_sources(json.loads((directory / "study/permits.json").read_text()), {s["id"]: s for s in sources},
+                                 json.loads((directory / "study/match-report.json").read_text())["permits"])
     print(f"Official IRCC table reconciled: {len(rows)} rows, {len(ids)} distinct DLI numbers, {len(listed)} with listed programs")
 
 

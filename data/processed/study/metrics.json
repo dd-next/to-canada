@@ -42,5 +42,66 @@
   "shortLabel": "DLIs with listed PGWP programs",
   "description": "Institutions with a campus city in this area on IRCC’s PGWP list. Check the individual program against the official requirements.",
   "mapLayer": true
+ },
+ {
+  "category": "study",
+  "higherIs": "neutral",
+  "geoLevel": "cma",
+  "periodType": "period",
+  "seasonalAdjustment": "unadjusted",
+  "sourceIds": [
+   "ircc-study-permits-dli",
+   "ircc-dli"
+  ],
+  "basis": "Lower bound for matched post-secondary study permits effective at listed school locations",
+  "comparabilityNote": "Use the same dated school directory for all years. Residents can study elsewhere. Exclude open ranges and ranges wider than 25% of the upper bound from place rankings.",
+  "id": "study_permits_12m",
+  "label": "Post-secondary study permits over 12 months",
+  "shortLabel": "Study permits",
+  "description": "Lower bound of the latest 12 monthly counts of holders whose permits took effect at schools with a campus in the area. Renewals are included.",
+  "unit": "count",
+  "decimals": 0,
+  "mapLayer": false
+ },
+ {
+  "category": "study",
+  "higherIs": "neutral",
+  "geoLevel": "cma",
+  "periodType": "period",
+  "seasonalAdjustment": "unadjusted",
+  "sourceIds": [
+   "ircc-study-permits-dli",
+   "ircc-dli",
+   "statcan-17-10-0148-01"
+  ],
+  "basis": "Lower bound for matched post-secondary study permits effective at listed school locations",
+  "comparabilityNote": "Use the same dated school directory for all years. Residents can study elsewhere. Exclude open ranges and ranges wider than 25% of the upper bound from place rankings.",
+  "id": "study_permits_per_1000",
+  "label": "Study permits per 1,000 residents (lower bound)",
+  "shortLabel": "Permits per 1,000",
+  "description": "Latest 12 months of post-secondary permit holders at matched schools, divided by the July 1 population estimate for the same area.",
+  "unit": "per_1000",
+  "decimals": 2,
+  "mapLayer": true
+ },
+ {
+  "category": "study",
+  "higherIs": "neutral",
+  "geoLevel": "cma",
+  "periodType": "period",
+  "seasonalAdjustment": "unadjusted",
+  "sourceIds": [
+   "ircc-study-permits-dli",
+   "ircc-dli"
+  ],
+  "basis": "Lower bound for matched post-secondary study permits effective at listed school locations",
+  "comparabilityNote": "Use the same dated school directory for all years. Residents can study elsewhere. Exclude open ranges and ranges wider than 25% of the upper bound from place rankings.",
+  "id": "study_permits_change",
+  "label": "Change in study permits since calendar 2023 (lower bound)",
+  "shortLabel": "Study permit change",
+  "description": "Percent change in the latest 12 monthly counts relative to the published 2023 calendar total. The interval allows for shared campuses in both periods.",
+  "unit": "percent",
+  "decimals": 1,
+  "mapLayer": false
  }
 ]

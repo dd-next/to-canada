@@ -225,6 +225,8 @@ export function formatPeriodText(text: string | null | undefined): string {
 export function formatPeriod(period: string | null | undefined, periodType?: MetricDef['periodType']): string {
   if (!period) return DASH;
   const p = period.trim();
+  const months = /^(\d{4}-\d{2}) to (\d{4}-\d{2})$/.exec(p);
+  if (months) return formatPeriod(months[1]) + ' – ' + formatPeriod(months[2]);
   let m = /^(\d{4})-Q([1-4])$/.exec(p);
   if (m) return `Q${m[2]} ${m[1]}`;
   m = /^(\d{4})-(\d{2})$/.exec(p);
@@ -350,6 +352,7 @@ export function qualityNotes(flags: Flag[] | undefined): string[] {
   const out: string[] = [];
   for (const f of flags ?? []) {
     if (f === 'use_with_caution') out.push('Use with caution (lower-quality estimate)');
+    else if (f === 'partial_coverage') out.push('Partial coverage: wide or open school-location range');
     else if (f === 'preliminary') out.push('Preliminary');
     else if (f === 'revised') out.push('Revised');
     else if (f === 'small_sample') out.push('Small sample');

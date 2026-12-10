@@ -386,6 +386,10 @@
 }
 
 /* ---- footer */
+.chart__foot,
+.chart__table {
+  min-width: 0;
+}
 .chart__foot {
   display: grid;
   gap: 6px;
@@ -492,3 +496,7 @@
 .dark-band .chart-tip {
   color: var(--ink);
 }
+
+.ct-event { stroke: var(--ink-2); stroke-dasharray: 3 4; stroke-width: 1; }
+.ct-event-dot { fill: var(--ink-2); }
+.chart__event-links { padding-left: 1.25em; font-size: var(--fs-xs); }

@@ -226,12 +226,20 @@ export interface LayerData {
   /** The period most places share (ties -> latest). Only these values are ranked. */
   primaryPeriod: string | null;
   periods: { period: string; count: number }[];
-  counts: { ok: number; otherPeriod: number; notComparable: number; missing: number; total: number; ranked: number };
+  counts: { ok: number; otherPeriod: number; notComparable: number; missing: number; total: number; ranked: number; partial: number; hollow: number };
   sourceIds: string[];
   /** Extra caveat for the legend (e.g. annual wages on an hourly layer). */
   caveat?: string;
   /** Derived layer: the legend and drawer label it CALCULATION and show this assumption. */
   calculation?: string;
+  /** Measurement dates shown alongside rate comparisons. */
+  measurementNote?: string;
+}
+
+/** A partial school-location flow has a measured lower bound, displayed with a dashed outline. */
+export function mapValue(datum?: LayerDatum): number | null {
+  if (datum?.flags.includes('partial_coverage')) return datum.shown;
+  return datum?.value ?? null;
 }
 
 /** Default "best-first" order: lowest first when higher is worse, otherwise highest first. */
@@ -266,8 +274,10 @@ function finalize(metric: MetricDef, data: Map<string, LayerDatum>, caveat?: str
     d.rank = rank;
     prev = d.value;
   });
-  const counts = { ok: 0, otherPeriod: 0, notComparable: 0, missing: 0, total: data.size, ranked: ranked.length };
+  const counts = { ok: 0, otherPeriod: 0, notComparable: 0, missing: 0, total: data.size, ranked: ranked.length, partial: 0, hollow: 0 };
   for (const d of data.values()) {
+    if (mapValue(d) === null) counts.hollow++;
+    else if (d.flags.includes('partial_coverage')) counts.partial++;
     if (d.status === 'ok') counts.ok++;
     else if (d.status === 'other_period') counts.otherPeriod++;
     else if (d.status === 'not_comparable') counts.notComparable++;
@@ -292,15 +302,33 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
       obs: o,
       value: hasValue && !reason ? o!.value : null,
       shown: hasValue ? o!.value : null,
+      range: o?.bounds ? [o.bounds.low, o.bounds.high] : undefined,
       shownUnit: metric.unit,
       status: hasValue ? reason ? 'not_comparable' : 'ok' : 'missing',
       period: o?.period ?? null,
-      qualifier: geoQualifier(o),
+      qualifier: flags.includes('partial_coverage') ? ['Partial school-location coverage', geoQualifier(o)].filter(Boolean).join(' · ') : geoQualifier(o),
       reason: hasValue ? reason : o ? missingReason(flags, o.note) : 'No observation for this place in the current snapshot',
       flags,
     });
   }
-  return finalize(metric, data);
+  const layer = finalize(metric, data);
+  if (metric.id === 'study_permits_per_1000') {
+    const populationYears = new Set<string>();
+    const directoryDates = new Set<string>();
+    for (const d of data.values()) {
+      const o = d.obs;
+      if (o?.population?.value != null && o.population.period) populationYears.add(o.population.period);
+      if (o?.directoryDate) directoryDates.add(o.directoryDate);
+    }
+    const years = [...populationYears].sort().join(', ');
+    const dates = [...directoryDates].sort().join(', ');
+    layer.measurementNote = [
+      years && `Population estimates for July 1, ${years}.`,
+      dates && `Campus locations from the DLI directory dated ${dates} are applied to all years.`,
+    ].filter(Boolean).join(' ');
+    layer.caveat = 'Colour shows the lower bound at matched schools. Dashed coloured markers show partial ranges, which are excluded from the ranking.';
+  }
+  return layer;
 }
 
 // ------------------------------------------------------------------ profession wages

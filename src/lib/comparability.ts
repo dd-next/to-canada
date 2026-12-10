@@ -7,6 +7,7 @@ import type { MetricDef, Observation, Place } from '../types/contract';
  * regional_value, and places that share a region share a value.
  */
 export function cityRankingReason(o: Observation, place: Place, metric?: Pick<MetricDef, 'geoLevel'>): string | null {
+  if (o.flags?.includes('partial_coverage')) return 'Wide or open school-location range; shown outside the city ranking';
   const er = place.geo.economicRegions[0];
   if (metric?.geoLevel === 'economic_region') {
     return o.geo.level === 'economic_region' && er && String(o.geo.id) === String(er.id) ? null : 'Different geographic coverage — shown as context, not ranked as a city value';

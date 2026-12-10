@@ -30,7 +30,6 @@ export function MapLegend({ metric, layer, scale, title, compact, pending, class
   const compactNum = scale ? compactForUnit(metric.unit, scale.domain[1]) : false;
   const n = scale?.colors.length ?? 0;
   const periods = layer?.periods ?? [];
-  const missing = layer ? layer.counts.missing + layer.counts.notComparable : 0;
   const hasNotes = !!layer && (layer.counts.otherPeriod > 0 || !!layer.caveat || !!metric.comparabilityNote);
   return (
     <section className={['legend', compact && 'legend--compact', notes && 'is-open', className].filter(Boolean).join(' ')} aria-label="Map legend">
@@ -42,7 +41,7 @@ export function MapLegend({ metric, layer, scale, title, compact, pending, class
           <Icon name={notes ? 'chevronUp' : 'chevronDown'} size={12} />
         </button>
       </div>
-      {!compact && (
+      {(!compact || layer?.measurementNote) && (
         <p className="legend__unit">
           {unitLabel(metric.unit)}
           {periods.length > 0 && (
@@ -59,6 +58,7 @@ export function MapLegend({ metric, layer, scale, title, compact, pending, class
           )}
         </p>
       )}
+      {layer?.measurementNote && <p className="legend__measurement">{layer.measurementNote}</p>}
       {layer?.calculation && (
         <p className="legend__calc">
           <Badge variant="estimate">Calculation</Badge>
@@ -96,10 +96,15 @@ export function MapLegend({ metric, layer, scale, title, compact, pending, class
       )}
 
       <p className="legend__summary">
-        <span className="legend__missing" aria-hidden="true" />
-        <span>
-          {MISSING_LABEL}
-          {layer && <span className="legend__count"> ({missing})</span>}
+        {layer && layer.counts.partial > 0 && (
+          <span className="legend__key" data-marker-key="partial">
+            <span className="legend__partial" style={{ backgroundColor: scale?.colors[Math.floor(n / 2)] }} aria-hidden="true" />
+            Partial school-location range <span className="legend__count">({layer.counts.partial})</span>
+          </span>
+        )}
+        <span className="legend__key" data-marker-key="hollow">
+          <span className="legend__missing" aria-hidden="true" />
+          {MISSING_LABEL}{layer && <span className="legend__count"> ({layer.counts.hollow})</span>}
         </span>
         <span className="legend__fixed">Scale fixed across all {layer ? plural(layer.counts.total, 'place') : 'places'}</span>
       </p>
@@ -115,7 +120,7 @@ export function MapLegend({ metric, layer, scale, title, compact, pending, class
           {scale && <li>{scaleReading(metric, scale)}.</li>}
           {layer && layer.counts.otherPeriod > 0 && (
             <li>
-              {plural(layer.counts.otherPeriod, 'place')} {layer.counts.otherPeriod === 1 ? 'reports' : 'report'} an older period — coloured, not ranked.
+              {plural(layer.counts.otherPeriod, 'place')} {layer.counts.otherPeriod === 1 ? 'reports' : 'report'} a different period and appears outside the ranking.
             </li>
           )}
           <li className="legend__size-note">

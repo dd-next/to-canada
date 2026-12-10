@@ -208,11 +208,15 @@ export function ChartRenderer({
         <div className="chart__foot">
           {note && <p className="chart__missing">{note}</p>}
           {spec.notes && <p className="chart__notes">{spec.notes}</p>}
+          {!!spec.annotations?.length && <ul className="chart__event-links" aria-label="Dates marked on the chart">
+            {spec.annotations.map(event => <li key={event.date}><a href={event.url}><time dateTime={event.date}>{event.date}</time> · {event.label}</a></li>)}
+          </ul>}
           {footer}
           {showSource && spec.sourceIds.length > 0 && <SourceNote sourceId={spec.sourceIds} />}
           {showTable && !empty && (
             <Disclosure summary={<span className="chart__tabletoggle">View data</span>} variant="plain" className="chart__table">
               <div className="chart-table__scroll">
+                {spec.dataNote && <p className="chart__notes">{spec.dataNote}</p>}
                 <ChartDataTable spec={spec} ctx={ctx} periodType={periodType} />
               </div>
             </Disclosure>

@@ -248,11 +248,23 @@ def check(s: dict) -> dict:
             return result(s, "unknown", latest, latest, "The field list edition cannot be reconciled.")
         return result(s, "newer_available" if latest > ours else "current", latest, latest,
                       f"Read {len(rows)} rows in the IRCC table dated {latest}; its policy wording has a separate manual review.")
+    if sid.startswith("study-"):
+        from study.permits import REVIEWED, verify_institution_source
+        references = json.loads(REVIEWED.read_text(encoding="utf-8"))["sources"]
+        evidence = next((r for r in references if r["id"] == sid), None)
+        if evidence:
+            _, error = verify_institution_source(evidence, max_age_days=0)
+            if error:
+                status = "failed" if s.get("permitJoinRequired", True) else "manual_update_required"
+                return result(s, status, None, None, f"{s['publisher']} source verification failed. {error}")
+            return result(s, "current", s.get("referencePeriod"), None, "Verified the reviewed institutional evidence.")
     if sid.startswith("ircc-study-policy-"):
         return result(s, "manual_update_required", None, s.get("releaseDate"),
                       f"Review due {s.get('reviewDue')}. Verify each claim against the current IRCC page.")
-    if sid == "ircc-dli-institution-types":
-        return check_study_workbook(s, "institution")
+    study_workbooks = {"ircc-dli-institution-types": "institution", "ircc-study-permits-dli": "administrative",
+                       "ircc-study-permits-province": "province"}
+    if sid in study_workbooks:
+        return check_study_workbook(s, study_workbooks[sid])
     if sid.startswith("reg-"):
         return check_regulation(s)
     for pre, note in STATIC_NOTES.items():
