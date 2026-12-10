@@ -17,7 +17,7 @@ try {
     export { mbmScale, mbmMonthly } from './src/model/budget';
   `, resolveDir: process.cwd(), loader: 'ts' }, outfile: join(out, 'checks.mjs'),
   bundle: true, format: 'esm', platform: 'node', define: { 'import.meta.env': '{}' }, logLevel: 'error' });
-  const { DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, mbmInfo,
+  const { DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, mbmInfo,
     mbmScale, buildMetricLayer, buildWageLayer, buildRentShareLayer, bestWorst, withNavigationContext } = await import(join(out, 'checks.mjs'));
   const recipient = { ...DEFAULT_SCENARIO, income: 9000, savings: 100000, noc: '21231',
     rent: { key: 'toronto|1 bedroom', value: 999 }, mbm: { food: 700 }, user: { childcare: 2000 }, oneTime: { travel: 4000 } };
@@ -48,6 +48,26 @@ try {
   assert.match(withNavigationContext('/budget?place=toronto', navigation), /unit=studio/);
   assert.doesNotMatch(withNavigationContext('/compare', navigation), /income|savings/);
   ok('ordinary navigation preserves public context without importing a complete scenario');
+
+  const student = { ...sender, student: true, income: 4321, savings: 65000,
+    study: { ...DEFAULT_SCENARIO.study, level: 'graduate', biometrics: 'family', reserve: false, familySize: 8,
+      tuition: { province: 'ON', placeId: 'toronto', level: 'graduate', value: 23456 }, books: 123 } };
+  const studentNav = publicBudgetParams(student);
+  assert.equal(studentNav.get('student'), '1');
+  assert.equal(hasSharedNumbers(studentNav), false);
+  assert.doesNotMatch(studentNav.toString(), /4321|65000|23456|123|st_|hh=/);
+  assert.deepEqual(decodeScenario(studentNav, student), student);
+  assert.equal(decodeScenario(studentNav, recipient).savings, recipient.savings);
+  const complete = encodeScenario(student);
+  assert.deepEqual(decodeScenario(complete, recipient), student);
+  assert.deepEqual(decodeScenario(encodeScenario(sender), student), sender);
+  assert.doesNotMatch(withNavigationContext('/budget', complete), /st_|income|savings|hh=/);
+  stripSharedNumbers(complete);
+  assert.equal(complete.get('student'), '1');
+  assert.equal(hasSharedNumbers(complete), false);
+  assert.deepEqual(sanitizeScenario({}).study, DEFAULT_SCENARIO.study);
+  assert.equal(decodeScenario(new URLSearchParams('student=1&st_geo=NS&st_tuition=99&st_tuition_level=nonsense'), recipient).study.tuition, null);
+  ok('student modes navigate privately, preserve legacy scenarios and round-trip only through explicit Share');
 
   const places = JSON.parse(readFileSync('public/data/places.json', 'utf8'));
   const chosen = ['toronto', 'vancouver', 'calgary', 'whitehorse'].map((id) => places.find((p) => p.id === id));

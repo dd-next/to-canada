@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
 const out = mkdtempSync(join(tmpdir(), 'nw-model-'));
-for (const f of ['budget', 'pay'])
+for (const f of ['budget', 'pay', 'student'])
   buildSync({ entryPoints: [`src/model/${f}.ts`], outfile: join(out, `${f}.mjs`), format: 'esm', platform: 'node', logLevel: 'error' });
 const { computeBudget, mbmScale, mbmMonthly } = await import(join(out, 'budget.mjs'));
 const { grossMonthly, rentShareOfPay } = await import(join(out, 'pay.mjs'));
@@ -48,4 +48,43 @@ assert.equal(mbmMonthly(null, 2), null); ok('MBM equivalence scale');
 // 8. Pay: $30/h × 37.5 × 52 / 12 = $4,875/month; annual cell 60,000 → 5,000; rent share
 assert.equal(grossMonthly(30, false), 4875); assert.equal(grossMonthly(60000, true), 5000); assert.equal(grossMonthly(null, false), null);
 assert.equal(rentShareOfPay(1500, 5000), 0.3); assert.equal(rentShareOfPay(null, 5000), null); assert.equal(rentShareOfPay(1500, null), null); ok('pay conversions');
+const { studentCosts, livingMinimum, fundsDifference, DEFAULT_STUDENT } = await import(join(out, 'student.mjs'));
+const rates = { tuition: { value: 31057 }, permit: { value: 150 }, individual: { value: 85 }, family: { value: 170 },
+  familyMinimums: [23448, 29192, 35888, 43572, 49419, 55736, 62054], additionalPerson: 6318 };
+const school = { ...DEFAULT_STUDENT, biometrics: 'individual', tuition: { province: 'NS', placeId: 'halifax', level: 'undergraduate', value: 24000 } };
+let study = studentCosts(school, 'NS', 1, rates, 'halifax');
+assert.equal(study.tuition.amount, 24000);
+assert.equal(study.tuition.origin, 'user');
+assert.equal(study.recurring[0].amount, 2000);
+let arrival = computeBudget({ savings: 50000, takeHomeMonthly: 0, recurring: [L('rent', 1000), ...study.recurring], oneTime: study.oneTime });
+assert.equal(arrival.oneTimeTotal, 24235);
+assert.equal(arrival.savingsAfterArrival, 25765);
+assert.equal(fundsDifference(arrival.savingsAfterArrival, study.minimum), 2317);
+assert.equal(studentCosts(school, 'ON', 1, rates, 'ottawa').tuition.amount, 31057);
+assert.equal(studentCosts(school, 'NS', 1, rates, 'another-city').tuition.amount, 31057);
+assert.equal(studentCosts({ ...school, level: 'graduate' }, 'NS', 1, rates, 'halifax').tuition.amount, 31057);
+ok('first-year provincial override, permit, biometrics, monthly reserve and available funds');
+
+study = studentCosts({ ...DEFAULT_STUDENT, familySize: 8, biometrics: 'family', books: 45, reserve: false }, 'MB', 2, rates);
+assert.equal(study.people, 8);
+assert.equal(study.minimum, 68372);
+assert.equal(study.biometrics.amount, 170);
+assert.deepEqual(study.recurring.map(l => [l.id, l.amount]), [['study_books', 45]]);
+assert.equal(studentCosts({ ...DEFAULT_STUDENT, biometrics: 'family' }, 'MB', 1, rates).biometrics.amount, null);
+assert.equal(studentCosts({ ...DEFAULT_STUDENT, biometrics: 'none' }, 'MB', 1, rates).biometrics.amount, 0);
+assert.equal(livingMinimum('QC', 1, rates.familyMinimums, 6318), null);
+assert.equal(livingMinimum(null, 1, rates.familyMinimums, 6318), null);
+assert.equal(livingMinimum('NS', 2, [], null), null);
+ok('family cap, family size above seven, optional books and reserve, Quebec and missing official amount');
+
+study = studentCosts(DEFAULT_STUDENT, 'YT', 1, { ...rates, tuition: { value: null } });
+arrival = computeBudget({ savings: 50000, takeHomeMonthly: 2000, recurring: [L('rent', 900), ...study.recurring], oneTime: study.oneTime });
+assert.equal(arrival.oneTimeTotal, null);
+assert.equal(arrival.monthlyBalance, null);
+assert.equal(arrival.savingsAfterArrival, null);
+assert.deepEqual(arrival.missingOneTime, ['First-year tuition', 'Biometrics fee']);
+assert.equal(arrival.runwayNoIncome.kind, 'unknown');
+assert.ok(!arrival.runwayNoIncome.missing.includes('savings'));
+assert.equal(fundsDifference(arrival.savingsAfterArrival, study.minimum), null);
+ok('unknown tuition and undecided biometrics prevent incomplete totals, runways and proof-of-funds comparisons');
 console.log(`${n} model checks passed`);

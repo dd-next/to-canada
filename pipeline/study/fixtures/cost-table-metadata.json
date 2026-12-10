@@ -1,0 +1,312 @@
+{
+ "37100045": {
+  "productId": "37100045",
+  "releaseTime": "2026-09-16T08:30",
+  "cubeTitleEn": "Canadian and international tuition fees by level of study (current dollars)",
+  "cubeStartDate": "2006-01-01",
+  "cubeEndDate": "2026-01-01",
+  "nbDatapointsCube": 72,
+  "nbSeriesCube": 4,
+  "dimension": [
+   {
+    "dimensionPositionId": 1,
+    "dimensionNameEn": "Geography",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "Canada",
+      "classificationCode": "11124"
+     },
+     {
+      "memberId": 7,
+      "parentMemberId": 1,
+      "memberNameEn": "Ontario",
+      "classificationCode": "35"
+     },
+     {
+      "memberId": 12,
+      "parentMemberId": 1,
+      "memberNameEn": "Yukon",
+      "classificationCode": "60"
+     }
+    ]
+   },
+   {
+    "dimensionPositionId": 2,
+    "dimensionNameEn": "Level of study",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "Canadian undergraduate",
+      "classificationCode": null
+     },
+     {
+      "memberId": 2,
+      "parentMemberId": null,
+      "memberNameEn": "Canadian graduate",
+      "classificationCode": null
+     },
+     {
+      "memberId": 3,
+      "parentMemberId": null,
+      "memberNameEn": "International undergraduate",
+      "classificationCode": null
+     },
+     {
+      "memberId": 4,
+      "parentMemberId": null,
+      "memberNameEn": "International graduate",
+      "classificationCode": null
+     }
+    ]
+   }
+  ],
+  "footnote": [
+   {
+    "footnoteId": 1,
+    "footnotesEn": "Data for 2026/2027 are preliminary.",
+    "footnotesFr": "Les données de 2026-2027 sont provisoires.",
+    "link": {
+     "footnoteId": 1,
+     "dimensionPositionId": 0,
+     "memberId": 0
+    }
+   }
+  ]
+ },
+ "37100281": {
+  "productId": "37100281",
+  "releaseTime": "2026-06-24T08:30",
+  "cubeTitleEn": "Characteristics and median employment income of postsecondary graduates two years after graduation, by educational qualification and field of study (alternative primary groupings)",
+  "cubeStartDate": "2010-01-01",
+  "cubeEndDate": "2022-01-01",
+  "nbDatapointsCube": 19,
+  "nbSeriesCube": 18,
+  "dimension": [
+   {
+    "dimensionPositionId": 1,
+    "dimensionNameEn": "Geography",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "Canada",
+      "classificationCode": "11124"
+     },
+     {
+      "memberId": 7,
+      "parentMemberId": 1,
+      "memberNameEn": "Ontario",
+      "classificationCode": "35"
+     },
+     {
+      "memberId": 12,
+      "parentMemberId": 1,
+      "memberNameEn": "Territories",
+      "classificationCode": "6"
+     }
+    ]
+   },
+   {
+    "dimensionPositionId": 2,
+    "dimensionNameEn": "Educational qualification",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "Total, educational qualification",
+      "classificationCode": null
+     },
+     {
+      "memberId": 7,
+      "parentMemberId": 1,
+      "memberNameEn": "Undergraduate degree",
+      "classificationCode": null
+     },
+     {
+      "memberId": 9,
+      "parentMemberId": 1,
+      "memberNameEn": "Professional degree",
+      "classificationCode": null
+     }
+    ]
+   },
+   {
+    "dimensionPositionId": 3,
+    "dimensionNameEn": "Field of study",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "Total, field of study",
+      "classificationCode": null
+     },
+     {
+      "memberId": 2,
+      "parentMemberId": 1,
+      "memberNameEn": "Education",
+      "classificationCode": "1"
+     },
+     {
+      "memberId": 3,
+      "parentMemberId": 2,
+      "memberNameEn": "Education",
+      "classificationCode": "13"
+     },
+     {
+      "memberId": 39,
+      "parentMemberId": 1,
+      "memberNameEn": "Architecture, engineering, and related trades",
+      "classificationCode": "8"
+     },
+     {
+      "memberId": 43,
+      "parentMemberId": 39,
+      "memberNameEn": "Historic preservation and conservation",
+      "classificationCode": "30.12"
+     }
+    ]
+   },
+   {
+    "dimensionPositionId": 4,
+    "dimensionNameEn": "Gender",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "Total, gender",
+      "classificationCode": null
+     },
+     {
+      "memberId": 2,
+      "parentMemberId": 1,
+      "memberNameEn": "Man",
+      "classificationCode": null
+     },
+     {
+      "memberId": 3,
+      "parentMemberId": 1,
+      "memberNameEn": "Woman",
+      "classificationCode": null
+     }
+    ]
+   },
+   {
+    "dimensionPositionId": 5,
+    "dimensionNameEn": "Age group",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "15 to 64 years",
+      "classificationCode": null
+     },
+     {
+      "memberId": 2,
+      "parentMemberId": 1,
+      "memberNameEn": "15 to 34 years",
+      "classificationCode": null
+     },
+     {
+      "memberId": 3,
+      "parentMemberId": 1,
+      "memberNameEn": "35 to 64 years",
+      "classificationCode": null
+     }
+    ]
+   },
+   {
+    "dimensionPositionId": 6,
+    "dimensionNameEn": "Status of student in Canada",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "Canadian and international students",
+      "classificationCode": null
+     },
+     {
+      "memberId": 2,
+      "parentMemberId": 1,
+      "memberNameEn": "Canadian students",
+      "classificationCode": null
+     },
+     {
+      "memberId": 3,
+      "parentMemberId": 1,
+      "memberNameEn": "International students",
+      "classificationCode": null
+     }
+    ]
+   },
+   {
+    "dimensionPositionId": 7,
+    "dimensionNameEn": "Characteristics after graduation",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "All graduates",
+      "classificationCode": null
+     },
+     {
+      "memberId": 2,
+      "parentMemberId": 1,
+      "memberNameEn": "Graduates with no income information",
+      "classificationCode": null
+     },
+     {
+      "memberId": 3,
+      "parentMemberId": 1,
+      "memberNameEn": "Full-time students",
+      "classificationCode": null
+     },
+     {
+      "memberId": 4,
+      "parentMemberId": 1,
+      "memberNameEn": "Graduates reporting employment income",
+      "classificationCode": null
+     },
+     {
+      "memberId": 5,
+      "parentMemberId": 4,
+      "memberNameEn": "Graduates reporting wages, salaries and commissions only",
+      "classificationCode": null
+     }
+    ]
+   },
+   {
+    "dimensionPositionId": 8,
+    "dimensionNameEn": "Graduate statistics",
+    "member": [
+     {
+      "memberId": 1,
+      "parentMemberId": null,
+      "memberNameEn": "Number of graduates",
+      "classificationCode": null
+     },
+     {
+      "memberId": 2,
+      "parentMemberId": null,
+      "memberNameEn": "Median employment income",
+      "classificationCode": null
+     }
+    ]
+   }
+  ],
+  "footnote": [
+   {
+    "footnoteId": 10,
+    "footnotesEn": "Includes \"Undergraduate degree\" and \"Post-baccalaureate non-graduate degree\" programs in the following fields of study (based on CIP Canada 2021, 6-digit classes): 22.0101 Law (LLB, JD, BCL); 51.1201 Medicine (MD); 51.0401 Dentistry (DDS, DMD); 01.8001 Veterinary medicine (DVM); 51.1701 Optometry (OD); 51.2001 Pharmacy (PharmD, BS, BSc, BPharm).",
+    "footnotesFr": "Comprend les « Grades de premier cycle » et les « Grades de premier cycle post-baccalauréat » dans les domaines d'études suivants (selon la CPE Canada 2021, codes à 6 chiffres): 22.0101 Droit (LL.B., J.D., B.C.L.); 51.1201 Médecine (M.D.); 51.0401 Dentisterie (D.D.S., D.M.D.); 01.8001 Médecine vétérinaire (D.M.V.); 51.1701 Optométrie (O.D.); 51.2001 Pharmacie (Pharm.D., B.S., B.Sc., B.Pharm.).",
+    "link": {
+     "footnoteId": 10,
+     "dimensionPositionId": 2,
+     "memberId": 9
+    }
+   }
+  ]
+ }
+}

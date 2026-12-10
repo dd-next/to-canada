@@ -23,6 +23,8 @@ export interface BudgetLine {
   note?: string;
   sourceId?: string;
   period?: string;
+  /** Missing required costs prevent completed totals and runway calculations. */
+  required?: boolean;
 }
 
 export interface BudgetInputs {
@@ -47,7 +49,9 @@ export interface BudgetResult {
   monthlySpending: number;
   /** Recurring lines with no amount — the total is incomplete while this is non-empty. */
   missingRecurring: string[];
-  oneTimeTotal: number;
+  missingRequiredRecurring: string[];
+  missingOneTime: string[];
+  oneTimeTotal: number | null;
   /** Savings left after one-time costs (may be negative). null if savings not entered. */
   savingsAfterArrival: number | null;
   /** takeHomeMonthly − monthlySpending. null if income not entered. */
@@ -63,8 +67,8 @@ const clean = (v: number | null | undefined): number | null =>
   v === null || v === undefined || !Number.isFinite(v) ? null : Math.max(0, v);
 
 function runway(savingsAfter: number | null, monthlyDraw: number, missing: string[]): Runway {
-  if (savingsAfter === null) return { kind: 'unknown', missing: ['savings', ...missing] };
   if (missing.length) return { kind: 'unknown', missing };
+  if (savingsAfter === null) return { kind: 'unknown', missing: ['savings'] };
   if (monthlyDraw <= 0) return { kind: 'not_drawn' };
   if (savingsAfter <= 0) return { kind: 'exhausted' };
   return { kind: 'months', months: savingsAfter / monthlyDraw };
@@ -75,19 +79,18 @@ export function computeBudget(inputs: BudgetInputs): BudgetResult {
   const savings = clean(inputs.savings);
   const missingRecurring = inputs.recurring.filter((l) => clean(l.amount) === null).map((l) => l.label);
   const monthlySpending = inputs.recurring.reduce((s, l) => s + (clean(l.amount) ?? 0), 0);
-  const oneTimeTotal = inputs.oneTime.reduce((s, l) => s + (clean(l.amount) ?? 0), 0);
-  const savingsAfterArrival = savings === null ? null : savings - oneTimeTotal;
-  const monthlyBalance = income === null ? null : income - monthlySpending;
-
-  // A missing rent makes every runway unknown; other missing lines are reported
-  // as incomplete but do not block the calculation (they are treated as not entered).
-  const rentLine = inputs.recurring.find((l) => l.id === 'rent');
-  const rentMissing = rentLine && clean(rentLine.amount) === null ? [rentLine.label] : [];
-  const runwayNoIncome = runway(savingsAfterArrival, monthlySpending, rentMissing);
+  const missingRequiredRecurring = inputs.recurring
+    .filter(l => (l.required || l.id === 'rent') && clean(l.amount) === null).map(l => l.label);
+  const missingOneTime = inputs.oneTime.filter(l => l.required && clean(l.amount) === null).map(l => l.label);
+  const oneTimeTotal = missingOneTime.length ? null : inputs.oneTime.reduce((sum, l) => sum + (clean(l.amount) ?? 0), 0);
+  const savingsAfterArrival = savings === null || oneTimeTotal === null ? null : savings - oneTimeTotal;
+  const monthlyBalance = income === null || missingRequiredRecurring.length ? null : income - monthlySpending;
+  const missing = [...(savings === null ? ['savings'] : []), ...missingOneTime, ...missingRequiredRecurring];
+  const runwayNoIncome = runway(savingsAfterArrival, monthlySpending, missing);
   const runwayWithIncome =
     income === null
       ? { kind: 'unknown' as const, missing: ['take-home income'] }
-      : runway(savingsAfterArrival, monthlySpending - income, rentMissing);
+      : runway(savingsAfterArrival, monthlySpending - income, missing);
 
   const total = monthlySpending || 1;
   const breakdown = inputs.recurring
@@ -98,6 +101,8 @@ export function computeBudget(inputs: BudgetInputs): BudgetResult {
   return {
     monthlySpending,
     missingRecurring,
+    missingRequiredRecurring,
+    missingOneTime,
     oneTimeTotal,
     savingsAfterArrival,
     monthlyBalance,

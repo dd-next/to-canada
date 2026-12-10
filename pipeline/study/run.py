@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.contract import PROCESSED, load_places, obs, validate, write_processed
 from common.statcan import table_zip
 from geo.places import T_CSD_ALL, T_CSD_HIER
-from study import dli, fields, matching, occupation_fields, permits, policy
+from study import dli, fields, matching, occupation_fields, outcomes, permits, policy, tuition
 
 DLI_ID = "ircc-dli"
 TOTAL = "study_dli_count"
@@ -129,14 +129,18 @@ def build(rebuild_census=False):
                   if o["metricId"] == "pop_estimate"]
     flows = permits.build(schools, updated, places, population, institution_inventory=(workbook, type_source),
                           geography=geography)
+    fees = tuition.build(directory)
+    earnings = outcomes.build(directory)
     return {"pgwp-fields": directory, "occupation-fields": occupations, "schools": {**meta, "schools": schools},
+            "tuition": fees["bundle"], "student-budget": fees["budget"], "outcomes": earnings["bundle"],
             "permits": flows["bundle"], "insights": flows["insights"],
             "match-report": {**meta, "institutionTypeSourceId": dli.TYPE_ID, "summary": summary,
-                             "fields": field_report, "permits": flows["report"], **report},
+                             "fields": field_report, "permits": flows["report"],
+                             "tuition": fees["report"], "outcomes": earnings["report"], **report},
             "policies": records, "metrics": [*metrics(), *flows["metrics"]],
             "observations": [*observations_by_place, *flows["observations"]],
             "sources": [*sources(updated, retrieved, data_url, type_source, aliases["geographySourceRecord"]),
-                        *policy_sources, *field_sources, *census_sources, *flows["sources"]]}
+                        *policy_sources, *field_sources, *census_sources, *flows["sources"], *fees["sources"], *earnings["sources"]]}
 
 
 def main():

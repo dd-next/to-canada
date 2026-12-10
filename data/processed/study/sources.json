@@ -6,7 +6,7 @@
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
   "downloadUrl": "https://www.canada.ca/content/dam/ircc/documents/json/dli/dli-full-list.json",
   "releaseDate": "2026-11-23",
-  "retrievedAt": "2026-12-10T21:27:58+00:00",
+  "retrievedAt": "2026-12-10T22:22:48+00:00",
   "referencePeriod": "2026-11-23",
   "licence": "Government of Canada website terms and conditions",
   "attribution": "Source: Immigration, Refugees and Citizenship Canada, Designated learning institutions list.",
@@ -32,7 +32,7 @@
   "referencePeriod": "2016-01 to 2026-09",
   "latestMonth": "2026-09",
   "sourceDate": "2026-09-30",
-  "retrievedAt": "2026-12-10T21:28:01+00:00",
+  "retrievedAt": "2026-12-10T22:22:56+00:00",
   "licence": "Open Government Licence - Canada",
   "attribution": "Contains information licensed under the Open Government Licence – Canada. Source: IRCC.",
   "transformations": [
@@ -105,7 +105,7 @@
   "publisher": "Immigration, Refugees and Citizenship Canada",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
   "licence": "Government of Canada website terms and conditions",
-  "retrievedAt": "2026-12-10T21:27:58+00:00",
+  "retrievedAt": "2026-12-10T22:22:48+00:00",
   "releaseDate": "2026-11-23",
   "referencePeriod": "2026-11-23",
   "reviewDue": "2027-03-10",
@@ -135,7 +135,7 @@
   "publisher": "Immigration, Refugees and Citizenship Canada",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html",
   "licence": "Government of Canada website terms and conditions",
-  "retrievedAt": "2026-12-10T21:28:02+00:00",
+  "retrievedAt": "2026-12-10T22:22:58+00:00",
   "releaseDate": "2026-03-09",
   "referencePeriod": "2026-03-09",
   "reviewDue": "2027-03-10",
@@ -211,7 +211,7 @@
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html",
   "releaseDate": "2026-03-09",
   "referencePeriod": "2026-03-09",
-  "retrievedAt": "2026-12-10T21:28:02+00:00",
+  "retrievedAt": "2026-12-10T22:22:58+00:00",
   "licence": "Government of Canada website terms and conditions",
   "status": "ok",
   "transformations": [
@@ -284,7 +284,7 @@
   "latestMonth": "2026-09",
   "sourceDate": "2026-09-30",
   "referencePeriod": "2016-01 to 2026-09",
-  "retrievedAt": "2026-12-10T21:28:03+00:00",
+  "retrievedAt": "2026-12-10T22:23:00+00:00",
   "licence": "Open Government Licence - Canada",
   "attribution": "Contains information licensed under the Open Government Licence – Canada. Source: Immigration, Refugees and Citizenship Canada.",
   "transformations": [
@@ -305,7 +305,7 @@
   "latestMonth": "2026-09",
   "sourceDate": "2026-09-30",
   "referencePeriod": "2015-01 to 2026-09",
-  "retrievedAt": "2026-12-10T21:28:05+00:00",
+  "retrievedAt": "2026-12-10T22:23:02+00:00",
   "licence": "Open Government Licence - Canada",
   "attribution": "Contains information licensed under the Open Government Licence – Canada. Source: Immigration, Refugees and Citizenship Canada.",
   "transformations": [
@@ -347,7 +347,7 @@
   "publisher": "Seneca Polytechnic",
   "title": "Governance",
   "url": "https://www.senecapolytechnic.ca/about/governance.html",
-  "retrievedAt": "2026-12-10T21:00:48+00:00",
+  "retrievedAt": "2026-12-10T22:23:11+00:00",
   "referencePeriod": "2026-12-10",
   "licence": "No open-data licence identified in this institutional reference",
   "transformations": [
@@ -364,7 +364,7 @@
   "publisher": "Sheridan College",
   "title": "Privacy and Legal Statement",
   "url": "https://www.sheridancollege.ca/privacy-legal",
-  "retrievedAt": "2026-12-10T20:51:30+00:00",
+  "retrievedAt": "2026-12-10T22:23:12+00:00",
   "referencePeriod": "2026-12-10",
   "licence": "No open-data licence identified in this institutional reference",
   "transformations": [
@@ -381,7 +381,7 @@
   "publisher": "Mohawk College",
   "title": "By-law No. 1 (General Matters)",
   "url": "https://www.mohawkcollege.ca/sites/default/files/Board%20of%20Governors/Policies%20and%20Bylaws/Bylaw-No-1.pdf",
-  "retrievedAt": "2026-12-10T21:12:32+00:00",
+  "retrievedAt": "2026-12-10T22:23:09+00:00",
   "referencePeriod": "2026-12-10",
   "licence": "No open-data licence identified in this institutional reference",
   "transformations": [
@@ -398,7 +398,7 @@
   "publisher": "Durham College",
   "title": "2025–2026 Annual Report and financial statements",
   "url": "https://durhamcollege.ca/wp-content/uploads/annual-report-2026-final.pdf",
-  "retrievedAt": "2026-12-10T21:12:35+00:00",
+  "retrievedAt": "2026-12-10T22:23:08+00:00",
   "referencePeriod": "2026-12-10",
   "licence": "No open-data licence identified in this institutional reference",
   "transformations": [
@@ -415,7 +415,7 @@
   "publisher": "Loyalist College",
   "title": "Privacy, legal and EDI data",
   "url": "https://loyalistcollege.com/about/privacy-legal-and-edi-data/",
-  "retrievedAt": "2026-12-10T21:11:17+00:00",
+  "retrievedAt": "2026-12-10T22:23:08+00:00",
   "referencePeriod": "2026-12-10",
   "licence": "No open-data licence identified in this institutional reference",
   "transformations": [
@@ -432,7 +432,7 @@
   "publisher": "Nova Scotia Community College",
   "title": "Our campuses and locations across Nova Scotia",
   "url": "https://www.nscc.ca/campuses/index.asp",
-  "retrievedAt": "2026-12-10T21:10:28+00:00",
+  "retrievedAt": "2026-12-10T22:23:11+00:00",
   "referencePeriod": "2026-12-10",
   "licence": "No open-data licence identified in this institutional reference",
   "transformations": [
@@ -443,5 +443,174 @@
   ],
   "permitJoinRequired": true,
   "status": "ok"
+ },
+ {
+  "id": "statcan-37-10-0045-01",
+  "title": "Canadian and international tuition fees by level of study (current dollars)",
+  "publisher": "Statistics Canada",
+  "tableId": "37-10-0045-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710004501",
+  "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/37100045-eng.zip",
+  "releaseDate": "2026-09-16",
+  "retrievedAt": "2026-12-10T20:00:02+00:00",
+  "referencePeriod": "2016/2017 to 2026/2027",
+  "licence": "Statistics Canada Open Licence",
+  "status": "ok",
+  "attribution": "Source: Statistics Canada, Table 37-10-0045-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
+  "transformations": [
+   "Read each published tuition coordinate in current Canadian dollars from 2016/2017. Retain the publisher's cell statuses, vectors and preliminary-period footnotes."
+  ],
+  "notes": [
+   "Data for 2026/2027 are preliminary.",
+   "The national and provincial tuition fee averages are weighted with the latest enrolment data (2023/2024 Postsecondary Student Information System). If the number of enrolments is unknown for a given program, that program is excluded from the averages. The same enrolment data are used for the weighting of both years, 2025/2026 and 2026/2027, thereby permitting the comparison of changes in the tuition fees only.",
+   "As the distribution of enrolment varies from period to period, caution must be exercised when making long-term historical comparisons.",
+   "For Quebec (since 1998/1999), Nova Scotia (since 2007/2008), and Newfoundland and Labrador (since 2018/2019), the weighted averages take into account the different fees paid by \"in province\" and \"out of province\" Canadian students.",
+   "It is important to note that tuition fee increases are generally regulated by provincial policies. However, some programs may be exempted from these policies resulting in possible increases that exceed provincial limits.",
+   "Data in this release do not take into account financial assistance or tax rebates provided to students.",
+   "Since 2010/2011, Regular and Executive MBA (master of business administration programs) have been excluded from the national and provincial weighted averages due to their high costs and their effect on the overall tuition fee average. Dental, medical and veterinary residency programs offered in teaching hospitals and similar locations that may lead to advanced professional certification have also been excluded.",
+   "Graduate tuition fee averages reflect combinations of 8- and 12-month reporting periods."
+  ]
+ },
+ {
+  "id": "statcan-37-10-0005-01",
+  "title": "International undergraduate tuition fees by field of study (current dollars)",
+  "publisher": "Statistics Canada",
+  "tableId": "37-10-0005-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000501",
+  "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/37100005-eng.zip",
+  "releaseDate": "2026-09-16",
+  "retrievedAt": "2026-12-10T20:00:02+00:00",
+  "referencePeriod": "2016/2017 to 2026/2027",
+  "licence": "Statistics Canada Open Licence",
+  "status": "ok",
+  "attribution": "Source: Statistics Canada, Table 37-10-0005-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
+  "transformations": [
+   "Read each published tuition coordinate in current Canadian dollars from 2016/2017. Retain the publisher's cell statuses, vectors and preliminary-period footnotes."
+  ],
+  "notes": [
+   "Data for 2026/2027 are preliminary.",
+   "The national and provincial tuition fee averages are weighted with the latest enrolment data (2023/2024 Postsecondary Student Information System). If the number of enrolments is unknown for a given program, that program is excluded from the averages. The same enrolment data are used for the weighting of both years, 2025/2026 and 2026/2027, thereby permitting the comparison of changes in the tuition fees only.",
+   "As the distribution of enrolment varies from period to period, caution must be exercised when making long-term historical comparisons.",
+   "It is important to note that tuition fee increases are generally regulated by provincial policies. However, some programs may be exempted from these policies resulting in possible increases that exceed provincial limits.",
+   "Data in this release do not take into account financial assistance or tax rebates provided to students.",
+   "The fields of study are adapted from the 2021 Classification of Instructional Programs (CIP), Statistics Canada's standard for the classification of instructional programs."
+  ]
+ },
+ {
+  "id": "statcan-37-10-0006-01",
+  "title": "International graduate tuition fees by field of study (current dollars)",
+  "publisher": "Statistics Canada",
+  "tableId": "37-10-0006-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000601",
+  "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/37100006-eng.zip",
+  "releaseDate": "2026-09-16",
+  "retrievedAt": "2026-12-10T20:00:03+00:00",
+  "referencePeriod": "2016/2017 to 2026/2027",
+  "licence": "Statistics Canada Open Licence",
+  "status": "ok",
+  "attribution": "Source: Statistics Canada, Table 37-10-0006-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
+  "transformations": [
+   "Read each published tuition coordinate in current Canadian dollars from 2016/2017. Retain the publisher's cell statuses, vectors and preliminary-period footnotes."
+  ],
+  "notes": [
+   "Data for 2026/2027 are preliminary.",
+   "The national and provincial tuition fee averages are weighted with the latest enrolment data (2023/2024 Postsecondary Student Information System). If the number of enrolments is unknown for a given program, that program is excluded from the averages. The same enrolment data are used for the weighting of both years, 2025/2026 and 2026/2027, thereby permitting the comparison of changes in the tuition fees only.",
+   "As the distribution of enrolment varies from period to period, caution must be exercised when making long-term historical comparisons.",
+   "Since 2010/2011, Regular and Executive MBA (master of business administration programs) have been excluded from the national and provincial weighted averages due to their high costs and their effect on the overall tuition fee average. Dental, medical and veterinary residency programs offered in teaching hospitals and similar locations that may lead to advanced professional certification have also been excluded.",
+   "It is important to note that tuition fee increases are generally regulated by provincial policies. However, some programs may be exempted from these policies resulting in possible increases that exceed provincial limits.",
+   "Data in this release do not take into account financial assistance or tax rebates provided to students.",
+   "Graduate tuition fee averages reflect combinations of 8- and 12-month reporting periods.",
+   "The fields of study are adapted from the 2021 Classification of Instructional Programs (CIP), Statistics Canada's standard for the classification of instructional programs."
+  ]
+ },
+ {
+  "id": "statcan-tlac-guide",
+  "title": "Tuition and Living Accommodation Costs (TLAC) 2026/2027 — Respondent Guide",
+  "publisher": "Statistics Canada",
+  "url": "https://www.statcan.gc.ca/en/statistical-programs/document/3123_D1_V16",
+  "licence": "Statistics Canada Open Licence",
+  "status": "ok",
+  "releaseDate": "2026-02-18",
+  "retrievedAt": "2026-12-10T21:31:49+00:00",
+  "referencePeriod": "2026/2027",
+  "transformations": [
+   "Follow SDDS 3123 to its reporting guide. Use Appendix A subseries and classes, the undergraduate and graduate reporting lists and the instructions on professional programs."
+  ]
+ },
+ {
+  "id": "ircc-study-biometrics",
+  "title": "Find out if you need to give biometrics",
+  "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+  "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/biometrics/need-biometrics.html",
+  "licence": "Government of Canada website terms and conditions",
+  "releaseDate": "2026-11-19",
+  "retrievedAt": "2026-12-10T21:32:57+00:00",
+  "status": "ok",
+  "notes": [
+   "Personal biometric requirements and fee exemptions depend on the applicant."
+  ]
+ },
+ {
+  "id": "ircc-study-quebec-referral",
+  "title": "Quebec financial requirements — IRCC referral to MIFI",
+  "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+  "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+  "licence": "Government of Canada website terms and conditions",
+  "releaseDate": "2026-08-28",
+  "retrievedAt": "2026-12-10T19:32:16+00:00",
+  "status": "partial",
+  "notes": [
+   "IRCC directs Quebec applicants to https://www.quebec.ca/en/education/study-quebec/required-conditions/costs-studies. On December 10, 2026 the MIFI page returned HTTP 405. Its numerical thresholds and revision date were unavailable."
+  ]
+ },
+ {
+  "id": "statcan-37-10-0281-01",
+  "title": "Characteristics and median employment income of postsecondary graduates two years after graduation, by educational qualification and field of study (alternative primary groupings)",
+  "publisher": "Statistics Canada",
+  "tableId": "37-10-0281-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710028101",
+  "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/37100281-eng.zip",
+  "releaseDate": "2026-06-24",
+  "retrievedAt": "2026-12-10T20:00:25+00:00",
+  "referencePeriod": "2022 graduating class, 2024 earnings, 2024 constant dollars",
+  "licence": "Statistics Canada Open Licence",
+  "status": "ok",
+  "attribution": "Source: Statistics Canada, Table 37-10-0281-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
+  "transformations": [
+   "Read the latest 2-year cross-section for both international and combined Canadian/international graduates. Select total gender, ages 15 to 64 and graduates reporting employment income. Pair counts and medians on the seven source dimensions."
+  ],
+  "notes": [
+   "Geography identifies the public institution of graduation. A graduate can earn income elsewhere. The Territories combine Yukon, the Northwest Territories and Nunavut.",
+   "The two- and five-year estimates are separate cross-sections of different graduating classes. Each earnings year equals that class's graduation year plus the horizon.",
+   "Student status and age refer to the year of graduation. International status includes multiple visa categories and international students studying from outside Canada.",
+   "The selected population reported employment income and had usable tax information. Full-time students in the earnings year and graduates without tax information are excluded, including many who left Canada.",
+   "Employment income includes wages and net self-employment income. Counts include people reporting zero earnings. The median excludes them. Counts are randomly rounded and incomes are rounded to the nearest $100.",
+   "Small medians can be suppressed. Statistics Canada omits medians for total educational qualification and other educational qualifications. Missing combinations have no published estimate."
+  ]
+ },
+ {
+  "id": "statcan-37-10-0279-01",
+  "title": "Characteristics and median employment income of postsecondary graduates five years after graduation, by educational qualification and field of study (alternative primary groupings)",
+  "publisher": "Statistics Canada",
+  "tableId": "37-10-0279-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710027901",
+  "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/37100279-eng.zip",
+  "releaseDate": "2026-06-24",
+  "retrievedAt": "2026-12-10T20:00:42+00:00",
+  "referencePeriod": "2019 graduating class, 2024 earnings, 2024 constant dollars",
+  "licence": "Statistics Canada Open Licence",
+  "status": "ok",
+  "attribution": "Source: Statistics Canada, Table 37-10-0279-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
+  "transformations": [
+   "Read the latest 5-year cross-section for both international and combined Canadian/international graduates. Select total gender, ages 15 to 64 and graduates reporting employment income. Pair counts and medians on the seven source dimensions."
+  ],
+  "notes": [
+   "Geography identifies the public institution of graduation. A graduate can earn income elsewhere. The Territories combine Yukon, the Northwest Territories and Nunavut.",
+   "The two- and five-year estimates are separate cross-sections of different graduating classes. Each earnings year equals that class's graduation year plus the horizon.",
+   "Student status and age refer to the year of graduation. International status includes multiple visa categories and international students studying from outside Canada.",
+   "The selected population reported employment income and had usable tax information. Full-time students in the earnings year and graduates without tax information are excluded, including many who left Canada.",
+   "Employment income includes wages and net self-employment income. Counts include people reporting zero earnings. The median excludes them. Counts are randomly rounded and incomes are rounded to the nearest $100.",
+   "Small medians can be suppressed. Statistics Canada omits medians for total educational qualification and other educational qualifications. Missing combinations have no published estimate."
+  ]
  }
 ]

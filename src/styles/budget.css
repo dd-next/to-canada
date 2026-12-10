@@ -446,3 +446,20 @@
     padding: 0 4px;
   }
 }
+
+.study-budget {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.study-budget p { margin: 0; }
+.study-budget .field { min-width: 0; }
+.study-budget input[type="number"] {
+  width: 100%;
+  min-height: 40px;
+  padding-inline: var(--s-3);
+  border: var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper-hi);
+  color: var(--ink);
+}

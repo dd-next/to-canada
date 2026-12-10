@@ -2,13 +2,14 @@
  * The user's arrival-budget scenario: what they typed on the Budget page.
  *
  * Privacy: the scenario lives ONLY in this browser's localStorage (STORAGE.budget).
- * Personal amounts enter a URL only through explicit scenario sharing or
- * Compare's "Edit on Budget" action (see encodeScenario).
+ * Personal amounts enter a URL only through explicit scenario sharing.
  */
 import { useCallback, useSyncExternalStore } from 'react';
 import { STORAGE } from '../../config';
 import type { Observation, Place } from '../../types/contract';
 import { computeBudget, mbmMonthly, type BudgetInputs, type BudgetLine, type BudgetResult } from '../../model/budget';
+import { studentRates } from './studentRates';
+import { DEFAULT_STUDENT, studentCosts, type StudentInputs, type TuitionLevel, type StudentRates } from '../../model/student';
 import type { CoreData } from '../../data/core';
 import { cleanGeoName, geoQualifier, missingReason } from '../../lib/format';
 import { unitTypeSlug } from '../../lib/layers';
@@ -49,6 +50,8 @@ export const ONE_TIME_LINES = [
 ] as const;
 
 export interface Scenario {
+  student: boolean;
+  study: StudentInputs;
   placeId: string | null;
   household: number;
   unit: UnitType;
@@ -65,6 +68,8 @@ export interface Scenario {
 }
 
 export const DEFAULT_SCENARIO: Scenario = {
+  student: false,
+  study: DEFAULT_STUDENT,
   placeId: null,
   household: 1,
   unit: '1 bedroom',
@@ -106,13 +111,37 @@ const numRecord = (v: unknown): Record<string, number> => {
   return out;
 };
 
+const tuitionLevel = (v: unknown): TuitionLevel => v === 'graduate' || v === 'other' ? v : 'undergraduate';
+
+function sanitizeStudent(raw: unknown, placeId: string | null): StudentInputs {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_STUDENT };
+  const s = raw as Partial<StudentInputs>;
+  const over = s.tuition;
+  const validProvince = typeof over?.province === 'string' && /^(NL|PE|NS|NB|QC|ON|MB|SK|AB|BC|YT|NT|NU)$/.test(over.province);
+  const city = over?.placeId ?? placeId;
+  const value = num(over?.value);
+  const level = tuitionLevel(s.level);
+  return {
+    level,
+    tuition: over && validProvince && typeof city === 'string' && /^[a-z0-9-]{1,40}$/.test(city) && value !== null && ['undergraduate', 'graduate', 'other'].includes(over.level)
+      ? { province: over.province, placeId: city, level: over.level, value } : null,
+    biometrics: s.biometrics === 'none' || s.biometrics === 'individual' || s.biometrics === 'family' ? s.biometrics : 'unknown',
+    reserve: s.reserve !== false,
+    books: num(s.books),
+    familySize: typeof s.familySize === 'number' && Number.isSafeInteger(s.familySize) && s.familySize > 0 ? s.familySize : null,
+  };
+}
+
 export function sanitizeScenario(raw: unknown): Scenario {
   if (!raw || typeof raw !== 'object') return { ...DEFAULT_SCENARIO };
   const r = raw as Record<string, unknown>;
   const rent = r.rent as { key?: unknown; value?: unknown } | null | undefined;
   const rentVal = rent ? num(rent.value) : null;
+  const placeId = typeof r.placeId === 'string' && /^[a-z0-9-]{1,40}$/.test(r.placeId) ? r.placeId : null;
   return {
-    placeId: typeof r.placeId === 'string' && /^[a-z0-9-]{1,40}$/.test(r.placeId) ? r.placeId : null,
+    student: r.student === true,
+    study: sanitizeStudent(r.study, placeId),
+    placeId,
     household: Number.isInteger(r.household) && (r.household as number) >= 1 && (r.household as number) <= MAX_HOUSEHOLD ? (r.household as number) : 1,
     unit: (UNIT_TYPES as readonly unknown[]).includes(r.unit) ? (r.unit as UnitType) : '1 bedroom',
     income: num(r.income),
@@ -173,23 +202,46 @@ export function useScenario(): [Scenario, (fn: (s: Scenario) => Scenario) => voi
 // ------------------------------------------------------------------ share links
 
 const SHARE_KEYS = ['scenario', 'hh', 'income', 'savings', 'rent'];
-export const hasSharedNumbers = (p: URLSearchParams) => SHARE_KEYS.some((k) => p.has(k)) || [...p.keys()].some((k) => /^(m|u|o)_/.test(k));
+export const hasSharedNumbers = (p: URLSearchParams) => SHARE_KEYS.some((k) => p.has(k)) || [...p.keys()].some((k) => /^(m|u|o|st)_/.test(k));
 
 /** Remove every personal-number key (used after a shared link has been read). */
 export const stripSharedNumbers = (p: URLSearchParams) => {
-  for (const k of [...p.keys()]) if (SHARE_KEYS.includes(k) || /^(m|u|o)_/.test(k)) p.delete(k);
+  for (const k of [...p.keys()]) if (SHARE_KEYS.includes(k) || /^(m|u|o|st)_/.test(k)) p.delete(k);
 };
 
-/** Explicitly encode the scenario into URL search params (only used when the person asks to share). */
-export function encodeScenario(s: Scenario, opts: { lines?: boolean } = { lines: true }): URLSearchParams {
+/** Public context for ordinary navigation, including editing a Compare scenario locally. */
+export function publicBudgetParams(s: Scenario): URLSearchParams {
   const p = new URLSearchParams();
-  p.set('scenario', '1');
   if (s.placeId) p.set('place', s.placeId);
-  p.set('hh', String(s.household));
+  if (s.student) p.set('student', '1');
   p.set('unit', unitTypeSlug(s.unit));
+  if (s.noc) p.set('noc', s.noc);
+  return p;
+}
+
+/** Complete scenario for an explicitly requested share link. */
+export function encodeScenario(s: Scenario, opts: { lines?: boolean } = { lines: true }): URLSearchParams {
+  const p = publicBudgetParams(s);
+  p.set('scenario', '1');
+  if (s.student) {
+    const st = s.study;
+    p.set('st_level', st.level);
+    p.set('st_bio', st.biometrics);
+    if (!st.reserve) p.set('st_reserve', '0');
+    if (st.familySize !== null) p.set('st_family', String(st.familySize));
+    if (opts.lines !== false) {
+      if (st.books !== null) p.set('st_books', String(st.books));
+      if (st.tuition) {
+        p.set('st_tuition', String(st.tuition.value));
+        p.set('st_geo', st.tuition.province);
+        p.set('st_place', st.tuition.placeId);
+        p.set('st_tuition_level', st.tuition.level);
+      }
+    }
+  }
+  p.set('hh', String(s.household));
   if (s.income !== null) p.set('income', String(s.income));
   if (s.savings !== null) p.set('savings', String(s.savings));
-  if (s.noc) p.set('noc', s.noc);
   if (opts.lines !== false) {
     if (s.rent && s.rent.key === rentKey(s.placeId, s.unit)) p.set('rent', String(s.rent.value));
     for (const [k, v] of Object.entries(s.mbm)) p.set(`m_${k}`, String(v));
@@ -205,7 +257,8 @@ const slugToUnit = (slug: string | null): UnitType | null => UNIT_TYPES.find((u)
  * defaults. Ordinary place/unit/NOC navigation keeps this browser's scenario.
  */
 export function decodeScenario(p: URLSearchParams, base: Scenario): Scenario {
-  if (hasSharedNumbers(p)) base = DEFAULT_SCENARIO;
+  const shared = hasSharedNumbers(p);
+  if (shared) base = DEFAULT_SCENARIO;
   const n = (k: string) => {
     const v = p.get(k);
     return v === null || v.trim() === '' ? null : num(Number(v));
@@ -225,6 +278,12 @@ export function decodeScenario(p: URLSearchParams, base: Scenario): Scenario {
   const rent = n('rent');
   return sanitizeScenario({
     ...base,
+    student: p.has('student') ? p.get('student') === '1' : base.student,
+    study: shared ? {
+      level: p.get('st_level'), biometrics: p.get('st_bio'), reserve: p.get('st_reserve') !== '0',
+      familySize: n('st_family'), books: n('st_books'),
+      tuition: { province: p.get('st_geo'), placeId: p.get('st_place') ?? place, level: p.get('st_tuition_level'), value: n('st_tuition') },
+    } : base.study,
     placeId: place,
     household: Number.isInteger(hh) && hh >= 1 && hh <= MAX_HOUSEHOLD ? hh : base.household,
     unit,
@@ -305,10 +364,11 @@ export interface ScenarioModel {
   result: BudgetResult;
   rent: RentInfo;
   mbm: MbmInfo[];
+  study: ReturnType<typeof studentCosts> | null;
 }
 
 /** Turn a scenario into model inputs for one place. `useOverrides=false` = official-benchmark lines only (used by Compare). */
-export function buildModel(core: CoreData, place: Place | null, s: Scenario, opts: { overrides?: boolean } = {}): ScenarioModel {
+export function buildModel(core: CoreData, place: Place | null, s: Scenario, opts: { overrides?: boolean; studyRates?: StudentRates } = {}): ScenarioModel {
   const useOverrides = opts.overrides !== false;
   const rent = rentInfo(core, place, s, useOverrides);
   const mbm = mbmInfo(core, place, s.household);
@@ -338,8 +398,13 @@ export function buildModel(core: CoreData, place: Place | null, s: Scenario, opt
     if (v !== undefined) recurring.push({ id: `user_${u.id}`, label: u.label, amount: v, origin: 'user' });
   }
   const oneTime: BudgetLine[] = ONE_TIME_LINES.flatMap((l) => (s.oneTime[l.id] !== undefined ? [{ id: l.id, label: l.label, amount: s.oneTime[l.id], origin: 'user' as const }] : []));
+  const study = s.student ? studentCosts(s.study, place?.province ?? null, s.household, opts.studyRates ?? studentRates(undefined, place?.province, s.study.level), place?.id ?? null) : null;
+  if (study) {
+    recurring.push(...study.recurring);
+    oneTime.push(...study.oneTime);
+  }
   const inputs: BudgetInputs = { takeHomeMonthly: s.income, savings: s.savings, recurring, oneTime };
-  return { inputs, result: computeBudget(inputs), rent, mbm };
+  return { inputs, result: computeBudget(inputs), rent, mbm, study };
 }
 
 /** Qualifier for an observation's geography (adds the MBM basket region). */

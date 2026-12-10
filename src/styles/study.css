@@ -66,3 +66,17 @@
 .study-campus-flows small { display: block; }
 .study-rank-table { width: 100%; margin-block: var(--s-3) var(--s-5); }
 .study-rank-table th, .study-rank-table td { white-space: normal; text-align: left; }
+
+.study-cost-filters, .study-cost-pair { display: grid; gap: var(--s-5); margin-block: var(--s-5); }
+.study-cost-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); align-items: start; }
+.study-cost-filters .field, .study-cost-result, .study-cost-result .chart { min-width: 0; }
+.study-cost-filters select { text-overflow: ellipsis; }
+.study-cost-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.study-cost-result { border-top: var(--rule); padding-block: var(--s-4); }
+.study-cost-result p { margin-block: var(--s-2); }
+.study-cost-result .study-price { font-size: var(--fs-2xl); font-weight: 650; font-variant-numeric: tabular-nums; }
+.study-horizon { border-top: var(--rule); padding-top: var(--s-3); margin-block: var(--s-4); }
+.study-earnings-table { width: 100%; table-layout: fixed; }
+.study-earnings-table th, .study-earnings-table td { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.study-earnings-table small { display: block; }
+@media (max-width: 840px) { .study-cost-pair { grid-template-columns: minmax(0, 1fr); } }
