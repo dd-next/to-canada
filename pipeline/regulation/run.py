@@ -99,7 +99,8 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
         "notes": [by_id["cicic-dop"]["note"]], "status": "partial"})
     for r in records:
         r["sourceId"] = f"reg-{r['sourceId']}"
-    doc = {"schemaVersion": 1, "asOf": as_of, "jurisdictions": juris, "occupations": occ, "records": records}
+    doc = {"schemaVersion": 1, "asOf": as_of, "jurisdictions": juris,
+           "requirementTypes": src["requirementTypes"], "statusTypes": src["statusTypes"], "occupations": occ, "records": records}
     return doc, sources
 
 

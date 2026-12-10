@@ -1,13 +1,13 @@
 [
  {
-  "id": "reg-ba-on-health",
-  "title": "Regulated health professions: Applied behaviour analysis",
-  "publisher": "Government of Ontario",
-  "url": "https://www.ontario.ca/page/regulated-health-professions",
+  "id": "reg-ba-on-college-faq",
+  "title": "Reflection questions for any employer of behavioural services to consider (College guidance on the restricted title)",
+  "publisher": "College of Psychologists and Behaviour Analysts of Ontario",
+  "url": "https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Government of Ontario, https://www.ontario.ca/page/regulated-health-professions",
+  "attribution": "Source: College of Psychologists and Behaviour Analysts of Ontario, https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -60,6 +60,84 @@
   "status": "ok"
  },
  {
+  "id": "reg-can-nb",
+  "title": "Cannabis NB (home page: stores and authorized private retailers)",
+  "publisher": "Cannabis NB",
+  "url": "https://www.cannabis-nb.com/",
+  "retrievedAt": "2026-12-10",
+  "referencePeriod": "Page read on 2026-12-10",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Cannabis NB, https://www.cannabis-nb.com/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-can-nl",
+  "title": "Purchasing Legal Cannabis",
+  "publisher": "Government of Newfoundland and Labrador",
+  "url": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/",
+  "retrievedAt": "2026-12-10",
+  "referencePeriod": "Page read on 2026-12-10",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Newfoundland and Labrador, https://www.gov.nl.ca/cannabis/purchasing-cannabis/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-can-ns",
+  "title": "Cannabis laws in Nova Scotia",
+  "publisher": "Government of Nova Scotia",
+  "url": "https://novascotia.ca/cannabis/laws/",
+  "retrievedAt": "2026-12-10",
+  "referencePeriod": "Page read on 2026-12-10",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Nova Scotia, https://novascotia.ca/cannabis/laws/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-can-nt",
+  "title": "Cannabis Server Training: The CannSell Online Program",
+  "publisher": "Government of the Northwest Territories (Finance; site marked no longer updated)",
+  "url": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program",
+  "retrievedAt": "2026-12-10",
+  "referencePeriod": "Page read on 2026-12-10",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of the Northwest Territories (Finance; site marked no longer updated), https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-can-nu",
+  "title": "Cannabis (Nunavut Department of Finance)",
+  "publisher": "Government of Nunavut",
+  "url": "https://gov.nu.ca/en/finance/cannabis",
+  "retrievedAt": "2026-12-10",
+  "referencePeriod": "Page read on 2026-12-10",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Nunavut, https://gov.nu.ca/en/finance/cannabis",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "Automated request refused (HTTP 403).",
+   "Page refused automated access; not worked around."
+  ],
+  "status": "partial"
+ },
+ {
   "id": "reg-can-on",
   "title": "Educational requirements (cannabis retail)",
   "publisher": "Alcohol and Gaming Commission of Ontario",
@@ -68,6 +146,39 @@
   "referencePeriod": "Page read on 2026-12-10",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: Alcohol and Gaming Commission of Ontario, https://agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-can-pei",
+  "title": "Selling cannabis",
+  "publisher": "Government of Prince Edward Island",
+  "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis",
+  "retrievedAt": "2026-12-10",
+  "referencePeriod": "Page read on 2026-12-10",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Prince Edward Island, https://www.princeedwardisland.ca/en/information/selling-cannabis",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "Automated request refused (HTTP 403).",
+   "Page refused automated access; not worked around."
+  ],
+  "status": "partial"
+ },
+ {
+  "id": "reg-can-qc",
+  "title": "The legislation on cannabis in brief",
+  "publisher": "Gouvernement du Quebec",
+  "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
+  "retrievedAt": "2026-12-10",
+  "referencePeriod": "Page read on 2026-12-10",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Gouvernement du Quebec, https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -88,6 +199,24 @@
   ],
   "notes": [],
   "status": "ok"
+ },
+ {
+  "id": "reg-can-yt",
+  "title": "Learn about Yukon's cannabis retail policies",
+  "publisher": "Government of Yukon",
+  "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
+  "retrievedAt": "2026-12-10",
+  "referencePeriod": "Page read on 2026-12-10",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Yukon, https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "Automated request refused (HTTP 403).",
+   "Page refused automated access; not worked around."
+  ],
+  "status": "partial"
  },
  {
   "id": "reg-ece-ab",
@@ -135,14 +264,14 @@
   "status": "ok"
  },
  {
-  "id": "reg-ece-nb",
-  "title": "International Early Childhood Educators (ECEs)",
-  "publisher": "Government of New Brunswick",
-  "url": "https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html",
+  "id": "reg-ece-nb-reg",
+  "title": "Licensing Regulation 2018-11 under the Early Childhood Services Act, section 11",
+  "publisher": "Government of New Brunswick (laws.gnb.ca)",
+  "url": "https://laws.gnb.ca/en/document/cr/2018-11",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Government of New Brunswick, https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html",
+  "attribution": "Source: Government of New Brunswick (laws.gnb.ca), https://laws.gnb.ca/en/document/cr/2018-11",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -150,14 +279,14 @@
   "status": "ok"
  },
  {
-  "id": "reg-ece-nl",
-  "title": "Early Learning Gateway: ECE frequently asked questions",
-  "publisher": "Government of Newfoundland and Labrador",
-  "url": "https://www.gov.nl.ca/earlylearninggateway/early-childhood-educator-ece/frequently-asked-questions/",
+  "id": "reg-ece-nl-reg",
+  "title": "Child Care Regulations, NLR 39/17 (Part II Certification)",
+  "publisher": "Government of Newfoundland and Labrador (House of Assembly, official regulations)",
+  "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Government of Newfoundland and Labrador, https://www.gov.nl.ca/earlylearninggateway/early-childhood-educator-ece/frequently-asked-questions/",
+  "attribution": "Source: Government of Newfoundland and Labrador (House of Assembly, official regulations), https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -165,19 +294,19 @@
   "status": "ok"
  },
  {
-  "id": "reg-ece-ns",
-  "title": "Early Learning and Child Care: Classification, Training and Professional Development",
-  "publisher": "Government of Nova Scotia",
-  "url": "https://www.ednet.ns.ca/earlyyears/pd",
+  "id": "reg-ece-ns-reg",
+  "title": "Day Care and Child Care Regulations, Early Learning and Child Care Act (unofficial consolidation)",
+  "publisher": "Government of Nova Scotia (Office of the Registrar of Regulations)",
+  "url": "https://novascotia.ca/just/regulations/regs/elcc.htm",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Government of Nova Scotia, https://www.ednet.ns.ca/earlyyears/pd",
+  "attribution": "Source: Government of Nova Scotia (Office of the Registrar of Regulations), https://novascotia.ca/just/regulations/regs/elcc.htm",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "The page read is a navigation page that lists 'Apply for ECE Classification in NS'; the classification policy PDFs could not be text-extracted."
+   "Consolidation is marked unofficial and for reference only by the publisher."
   ],
   "status": "ok"
  },

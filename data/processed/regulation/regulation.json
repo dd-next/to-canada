@@ -16,6 +16,71 @@
   "NT",
   "NU"
  ],
+ "requirementTypes": [
+  {
+   "id": "licence",
+   "label": "Licence",
+   "meaning": "A regulator must grant a licence before you may practise or use the protected title."
+  },
+  {
+   "id": "registration",
+   "label": "Registration",
+   "meaning": "You must be registered with the profession's regulator (a college or order) to practise."
+  },
+  {
+   "id": "certification",
+   "label": "Certification",
+   "meaning": "A government or regulator-issued certificate is required for this work."
+  },
+  {
+   "id": "classification",
+   "label": "Classification",
+   "meaning": "A government classification level (for example child care staff levels) is required or counted toward staffing rules."
+  },
+  {
+   "id": "qualification",
+   "label": "Qualification rule",
+   "meaning": "The employer must meet staffing rules on qualified staff; individual workers may not need a personal certificate."
+  },
+  {
+   "id": "compulsory_trade",
+   "label": "Compulsory trade",
+   "meaning": "Working in the trade requires trade certification or apprenticeship status."
+  },
+  {
+   "id": "mandatory_training",
+   "label": "Mandatory training",
+   "meaning": "A specific approved training course must be completed before you work."
+  },
+  {
+   "id": "title_protection",
+   "label": "Protected title",
+   "meaning": "Only registered members may use the title; the work itself may not be restricted."
+  },
+  {
+   "id": "none",
+   "label": "None",
+   "meaning": "No requirement, stated by an official source."
+  }
+ ],
+ "statusTypes": [
+  {
+   "id": "regulated",
+   "meaning": "An official page says a licence, registration, certificate, classification or mandatory training applies."
+  },
+  {
+   "id": "varies",
+   "meaning": "Rules depend on the role or employer, or only part of the work or workforce is covered."
+  },
+  {
+   "id": "not_regulated",
+   "meaning": "An official source says there is no requirement (none recorded yet)."
+  },
+  {
+   "id": "unknown",
+   "meaning": "Not confirmed from an official page we could read."
+  }
+ ],
  "occupations": [
   {
    "noc": "21300",
@@ -336,9 +401,7 @@
     "AB",
     "SK",
     "MB",
-    "ON"
-   ],
-   "jurisdictionsNotResearched": [
+    "ON",
     "QC",
     "NB",
     "NS",
@@ -347,7 +410,8 @@
     "YT",
     "NT",
     "NU"
-   ]
+   ],
+   "jurisdictionsNotResearched": []
   },
   {
    "noc": "41301",
@@ -4513,58 +4577,62 @@
   {
    "noc": "42202",
    "jurisdiction": "NB",
-   "status": "unknown",
-   "requirement": null,
+   "status": "varies",
+   "requirement": "qualification",
    "regulator": {
     "name": "Government of New Brunswick, Department of Education and Early Childhood Development",
     "url": "https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html"
    },
-   "notes": "The page read describes credential evaluation (IQAS) and validation for internationally trained ECEs, a validated credential affecting the wage rate, and says applicants without validated credentials can still apply for entry-level jobs with on-the-job training. It does not state a mandatory certification, so status is left unknown.",
-   "sourceId": "reg-ece-nb",
-   "sourceUrl": "https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html",
+   "internationalRoute": {
+    "summary": "Internationally trained ECEs have credentials evaluated (IQAS) and then validated by the province; a validated credential can affect the wage rate, and applicants without validated credentials can still apply for entry-level jobs with on-the-job training.",
+    "url": "https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html"
+   },
+   "notes": "Licensing Regulation 2018-11 (s. 11): administrators and educators must hold valid first aid and CPR certificates; an educator without a one-year Early Childhood Education Certificate (or Minister-accepted equivalent) must have completed the Introduction to Early Childhood Education course; in full- and part-time centres an administrator or at least 25% of educators, and since 1 July 2020 at least 50% of educators and the administrator, must hold the one-year certificate or equivalent. No individual licence or registry applies.",
+   "sourceId": "reg-ece-nb-reg",
+   "sourceUrl": "https://laws.gnb.ca/en/document/cr/2018-11",
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
   {
    "noc": "42202",
    "jurisdiction": "NL",
-   "status": "unknown",
-   "requirement": null,
+   "status": "regulated",
+   "requirement": "certification",
    "regulator": {
-    "name": "Association of Early Childhood Educators of Newfoundland and Labrador (AECENL), Child Care Services Certification",
-    "url": "https://www.gov.nl.ca/earlylearninggateway/early-childhood-educator-ece/frequently-asked-questions/"
+    "name": "Government of Newfoundland and Labrador, Department of Education (child care certification under the Child Care Regulations)",
+    "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm"
    },
-   "notes": "The Early Learning Gateway FAQ describes a Child Care Services Certification reviewed by AECENL. The page read does not say whether it is mandatory for all staff, so status is left unknown.",
-   "sourceId": "reg-ece-nl",
-   "sourceUrl": "https://www.gov.nl.ca/earlylearninggateway/early-childhood-educator-ece/frequently-asked-questions/",
+   "notes": "The Child Care Regulations (NLR 39/17) set out certification: trainee certification (valid one year) and levels based on early childhood education diplomas, each requiring an orientation course; other certification is valid up to 3 years. Section 17 lets the minister waive a certification requirement for a caregiver in a specific service for up to one year, which presupposes certification is required. The Early Learning Gateway shows certification reviewed by AECENL.",
+   "sourceId": "reg-ece-nl-reg",
+   "sourceUrl": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm",
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
   {
    "noc": "42202",
    "jurisdiction": "NS",
-   "status": "unknown",
-   "requirement": null,
+   "status": "varies",
+   "requirement": "classification",
    "regulator": {
-    "name": "Government of Nova Scotia, Early Learning and Child Care",
+    "name": "Government of Nova Scotia, Department of Education and Early Childhood Development (Early Childhood Classification Services)",
     "url": "https://www.ednet.ns.ca/earlyyears/pd"
    },
-   "notes": "Nova Scotia runs an ECE classification system ('Apply for ECE Classification in NS'). The page read is a navigation page; whether and for whom classification is mandatory was not confirmed from a readable page, so status is left unknown.",
-   "sourceId": "reg-ece-ns",
-   "sourceUrl": "https://www.ednet.ns.ca/earlyyears/pd",
+   "notes": "Under the regulations, at least two-thirds of staff working directly with children in a full-day or part-day program must hold a level 1, 2 or 3 classification (school-age programs may also count school-age training approval). Classifications are issued by the Minister. The consolidation read is unofficial.",
+   "sourceId": "reg-ece-ns-reg",
+   "sourceUrl": "https://novascotia.ca/just/regulations/regs/elcc.htm",
    "lastChecked": "2026-12-10",
    "groupId": "ece"
   },
   {
    "noc": "42202",
    "jurisdiction": "PE",
-   "status": "regulated",
-   "requirement": "certification",
+   "status": "unknown",
+   "requirement": null,
    "regulator": {
     "name": "Early Learning and Child Care Board (Government of Prince Edward Island)",
     "url": "https://earlyyearspei.princeedwardisland.ca/join-profession"
    },
-   "notes": "Provincial 'Join a Profession' page states that working as an early childhood educator requires staff certification from the Early Learning and Child Care Board. The page refused automated access (HTTP 403); this statement comes from the page's search-engine snippet and was not re-read in full.",
+   "notes": "PEI pages and legislation PDFs refused automated access (HTTP 403) so no statement could be read directly: official page refused automated access; check the regulator. The regulator link is kept.",
    "sourceId": "reg-ece-pei",
    "sourceUrl": "https://earlyyearspei.princeedwardisland.ca/join-profession",
    "lastChecked": "2026-12-10",
@@ -4576,10 +4644,10 @@
    "status": "unknown",
    "requirement": null,
    "regulator": {
-    "name": "Government of Yukon, Early Learning and Child Care",
+    "name": "Government of Yukon, Early Learning and Child Care Branch",
     "url": "https://yukon.ca/en/apply-early-childhood-educator-certification"
    },
-   "notes": "Yukon has an ECE certification application. Page refused automated access (HTTP 403); whether it is mandatory was not confirmed.",
+   "notes": "Yukon pages (certification application, guide, guidelines) and legislation refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
    "sourceId": "reg-ece-yt",
    "sourceUrl": "https://yukon.ca/en/apply-early-childhood-educator-certification",
    "lastChecked": "2026-12-10",
@@ -4594,7 +4662,7 @@
     "name": "Government of Nunavut, Department of Education, Early Learning and Child Care",
     "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0"
    },
-   "notes": "Page refused automated access (HTTP 403); certification requirement not confirmed.",
+   "notes": "Nunavut pages and the nunavutlegislation.ca regulation downloads refused automated access (HTTP 403): official page refused automated access; check the regulator. ",
    "sourceId": "reg-ece-nu",
    "sourceUrl": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
    "lastChecked": "2026-12-10",
@@ -4610,7 +4678,7 @@
     "name": "Alcohol and Gaming Commission of Ontario (AGCO)",
     "url": "https://www.agco.ca/en/cannabis"
    },
-   "notes": "All cannabis retail employees, managers and store authorization holders must complete an AGCO Board-approved cannabis retail employee training program before their first day of work; this includes deliveries and security services. CannSell describes itself as AGCO-approved. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. Provinces with no record (QC, NB, NS, PE, NL, YT, NT, NU) were not researched in this pass.",
+   "notes": "All cannabis retail employees, managers and store authorization holders must complete an AGCO Board-approved cannabis retail employee training program before their first day of work; this includes deliveries and security services. CannSell describes itself as AGCO-approved. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
    "sourceId": "reg-can-on",
    "sourceUrl": "https://agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
    "lastChecked": "2026-12-10",
@@ -4626,7 +4694,7 @@
     "name": "Alberta Gaming, Liquor and Cannabis (AGLC)",
     "url": "https://aglc.ca/cannabis"
    },
-   "notes": "Employees of licensed cannabis stores (owners, managers, supervisors, retailers, cashiers and some security staff) require AGLC SellSafe certification, an online program. Alberta's ProServe (liquor) is a separate program. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. Provinces with no record (QC, NB, NS, PE, NL, YT, NT, NU) were not researched in this pass.",
+   "notes": "Employees of licensed cannabis stores (owners, managers, supervisors, retailers, cashiers and some security staff) require AGLC SellSafe certification, an online program. Alberta's ProServe (liquor) is a separate program. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
    "sourceId": "reg-can-ab",
    "sourceUrl": "https://aglc.ca/cannabis/working-cannabis-industry/requirements-retail-staff",
    "lastChecked": "2026-12-10",
@@ -4642,7 +4710,7 @@
     "name": "Saskatchewan Liquor and Gaming Authority (SLGA)",
     "url": "https://www.slga.com/"
    },
-   "notes": "SLGA's policy manual says staff in a cannabis retail store must complete the CannaSell SK Responsible Cannabis Sales training before selling or providing services related to cannabis. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. Provinces with no record (QC, NB, NS, PE, NL, YT, NT, NU) were not researched in this pass.",
+   "notes": "SLGA's policy manual says staff in a cannabis retail store must complete the CannaSell SK Responsible Cannabis Sales training before selling or providing services related to cannabis. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
    "sourceId": "reg-can-sk",
    "sourceUrl": "https://www.slga.com/-/media/slga/files/permits-and-licences/cannabis/cannabis-regulatory-policy-manual-june-23.pdf",
    "lastChecked": "2026-12-10",
@@ -4658,7 +4726,7 @@
     "name": "Liquor, Gaming and Cannabis Authority of Manitoba (LGCA)",
     "url": "https://lgcamb.ca/"
    },
-   "notes": "LGCA states Smart Choices is its certification program required for hospitality and cannabis industry employees. The cannabis retail section was not read in detail. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. Provinces with no record (QC, NB, NS, PE, NL, YT, NT, NU) were not researched in this pass.",
+   "notes": "LGCA states Smart Choices is its certification program required for hospitality and cannabis industry employees. The cannabis retail section was not read in detail. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
    "sourceId": "reg-can-mb",
    "sourceUrl": "https://lgcamb.ca/social-responsibility/smart-choices-certification/",
    "lastChecked": "2026-12-10",
@@ -4674,9 +4742,137 @@
     "name": "BC Liquor and Cannabis Regulation Branch",
     "url": "https://www2.gov.bc.ca/gov/content/employment-business/business/liquor-regulation-licensing"
    },
-   "notes": "A 2021 provincial news release announced removal of security verification requirements for cannabis retail workers (licensees and their associates remain screened). No other worker-level training or licence requirement was confirmed, so status is unknown rather than 'not regulated'. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. Provinces with no record (QC, NB, NS, PE, NL, YT, NT, NU) were not researched in this pass.",
+   "notes": "A 2021 provincial news release announced removal of security verification requirements for cannabis retail workers (licensees and their associates remain screened). No other worker-level training or licence requirement was confirmed, so status is unknown rather than 'not regulated'. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
    "sourceId": "reg-can-bc",
    "sourceUrl": "https://news.gov.bc.ca/releases/2021PSSG0051-001120",
+   "lastChecked": "2026-12-10",
+   "groupId": "cannabis-retail"
+  },
+  {
+   "noc": "64100",
+   "jurisdiction": "QC",
+   "status": "unknown",
+   "requirement": null,
+   "variant": "cannabis-retail-store-worker",
+   "regulator": {
+    "name": "Societe quebecoise du cannabis (SQDC) / Gouvernement du Quebec",
+    "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief"
+   },
+   "notes": "Only the SQDC is authorized to sell cannabis at retail in Quebec; staff are its employees. The page does not describe any separate worker licence or training requirement, and absence from the page is not treated as proof, so status stays unknown. Persons under 21 may not enter a retail outlet, with an exception for certain SQDC employees aged 18 to 20. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "sourceId": "reg-can-qc",
+   "sourceUrl": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
+   "lastChecked": "2026-12-10",
+   "groupId": "cannabis-retail"
+  },
+  {
+   "noc": "64100",
+   "jurisdiction": "NS",
+   "status": "unknown",
+   "requirement": null,
+   "variant": "cannabis-retail-store-worker",
+   "regulator": {
+    "name": "Nova Scotia Liquor Corporation (NSLC)",
+    "url": "https://novascotia.ca/cannabis/laws/"
+   },
+   "notes": "The NSLC is the only authorized retailer of recreational cannabis in Nova Scotia (provincial page); staff are NSLC employees. No separate worker licence or training requirement was found on the pages read. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "sourceId": "reg-can-ns",
+   "sourceUrl": "https://novascotia.ca/cannabis/laws/",
+   "lastChecked": "2026-12-10",
+   "groupId": "cannabis-retail"
+  },
+  {
+   "noc": "64100",
+   "jurisdiction": "NL",
+   "status": "unknown",
+   "requirement": null,
+   "variant": "cannabis-retail-store-worker",
+   "regulator": {
+    "name": "Newfoundland and Labrador Liquor Corporation (NLC)",
+    "url": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/"
+   },
+   "notes": "Cannabis is sold by NLC-licensed private retailers. The licence conditions in the Cannabis Retail Licensing Regulations bind retailers and their employees (pricing, no gifts, no inducements) but no worker training or personal licence provision was found in the sections read, which is not proof that none exists. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "sourceId": "reg-can-nl",
+   "sourceUrl": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/",
+   "lastChecked": "2026-12-10",
+   "groupId": "cannabis-retail"
+  },
+  {
+   "noc": "64100",
+   "jurisdiction": "NB",
+   "status": "unknown",
+   "requirement": null,
+   "variant": "cannabis-retail-store-worker",
+   "regulator": {
+    "name": "Cannabis NB (Crown) and authorized private retailers",
+    "url": "https://www.cannabis-nb.com/"
+   },
+   "notes": "Cannabis NB's site lists its own stores and authorized private retailers. No official page stating a worker licence or training rule was found. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "sourceId": "reg-can-nb",
+   "sourceUrl": "https://www.cannabis-nb.com/",
+   "lastChecked": "2026-12-10",
+   "groupId": "cannabis-retail"
+  },
+  {
+   "noc": "64100",
+   "jurisdiction": "NT",
+   "status": "unknown",
+   "requirement": null,
+   "variant": "cannabis-retail-store-worker",
+   "regulator": {
+    "name": "NWT Liquor and Cannabis Commission (NTLCC)",
+    "url": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program"
+   },
+   "notes": "The NTLCC offers the free CannSell online training for cannabis retail owners, managers and employees. The page says completion will eventually become a requirement for all retail vendors and staff under the Cannabis Retail Vendor Handbook; it does not say it is mandatory now, and the site is marked as no longer updated. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "sourceId": "reg-can-nt",
+   "sourceUrl": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program",
+   "lastChecked": "2026-12-10",
+   "groupId": "cannabis-retail"
+  },
+  {
+   "noc": "64100",
+   "jurisdiction": "PE",
+   "status": "unknown",
+   "requirement": null,
+   "variant": "cannabis-retail-store-worker",
+   "regulator": {
+    "name": "PEI Cannabis Management Corporation",
+    "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis"
+   },
+   "notes": "PEI page refused automated access (HTTP 403): official page refused automated access; check the regulator.  Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "sourceId": "reg-can-pei",
+   "sourceUrl": "https://www.princeedwardisland.ca/en/information/selling-cannabis",
+   "lastChecked": "2026-12-10",
+   "groupId": "cannabis-retail"
+  },
+  {
+   "noc": "64100",
+   "jurisdiction": "YT",
+   "status": "unknown",
+   "requirement": null,
+   "variant": "cannabis-retail-store-worker",
+   "regulator": {
+    "name": "Yukon Liquor Corporation / Cannabis Licensing Board",
+    "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies"
+   },
+   "notes": "Yukon pages refused automated access (HTTP 403): official page refused automated access; check the regulator. Retail is by licensed private retailers. Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "sourceId": "reg-can-yt",
+   "sourceUrl": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
+   "lastChecked": "2026-12-10",
+   "groupId": "cannabis-retail"
+  },
+  {
+   "noc": "64100",
+   "jurisdiction": "NU",
+   "status": "unknown",
+   "requirement": null,
+   "variant": "cannabis-retail-store-worker",
+   "regulator": {
+    "name": "Government of Nunavut, Department of Finance (Nunavut Liquor and Cannabis Commission)",
+    "url": "https://gov.nu.ca/en/finance/cannabis"
+   },
+   "notes": "Nunavut page refused automated access (HTTP 403): official page refused automated access; check the regulator.  Applies to workers in licensed cannabis retail stores only; general retail salespersons (64100) are not covered by these rules. 'unknown' means the official page read did not state a worker rule or could not be read.",
+   "sourceId": "reg-can-nu",
+   "sourceUrl": "https://gov.nu.ca/en/finance/cannabis",
    "lastChecked": "2026-12-10",
    "groupId": "cannabis-retail"
   },
@@ -4684,7 +4880,7 @@
    "noc": "41301",
    "jurisdiction": "ON",
    "status": "regulated",
-   "requirement": "registration",
+   "requirement": "title_protection",
    "variant": "behaviour-analyst",
    "regulator": {
     "name": "College of Psychologists and Behaviour Analysts of Ontario",
@@ -4697,9 +4893,9 @@
     "summary": "The College's applicant menu lists an Entry Level Route (supervised practice) and an examination for behaviour analysts; transitional routes were time-limited, so applicants should confirm current routes with the College.",
     "url": "https://cpbao.ca/"
    },
-   "notes": "Ontario regulates applied behaviour analysis under the Psychology and Applied Behaviour Analysis Act, 2021 (Ontario.ca lists it among regulated health professions with protected titles). The title 'Behaviour Analyst' being restricted to registered members since 1 July 2024 comes from a College FAQ snippet; the College page was not re-read in full. NOC 2021 examples for 41301 (Therapists in counselling and related specialized therapies) do not list behaviour analysts; the mapping to 41301 is Northward's assumption and is flagged for review. Other provinces were not researched in this pass.",
-   "sourceId": "reg-ba-on-health",
-   "sourceUrl": "https://www.ontario.ca/page/regulated-health-professions",
+   "notes": "Since the Psychology and Applied Behaviour Analysis Act, 2021 was proclaimed on 1 July 2024, 'Behaviour Analyst' is a restricted title in Ontario, limited to people registered with the College as Behaviour Analysts (College guidance, read). Behaviour analysts are not authorized to perform controlled acts, and the Act does not restrict competent registered professionals from practising ABA techniques, so the practice itself is not restricted; the title is. Ontario.ca lists applied behaviour analysis among regulated health professions. NOC 2021 examples for 41301 (Therapists in counselling and related specialized therapies) do not list behaviour analysts; the mapping to 41301 is Northward's assumption and is flagged for review. Other provinces were not researched in this pass.",
+   "sourceId": "reg-ba-on-college-faq",
+   "sourceUrl": "https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services",
    "lastChecked": "2026-12-10",
    "groupId": "behaviour-analysts"
   }

@@ -69,6 +69,17 @@ class RegulationData(unittest.TestCase):
         for noc in eng:
             self.assertEqual({r['jurisdiction'] for r in self.doc['records'] if r['noc'] == noc and r['groupId'] == 'engineers'}, JURISDICTIONS)
 
+    def test_requirement_and_status_types_documented(self):
+        self.assertEqual({d['id'] for d in self.doc['requirementTypes']}, set(regulation_run.REQUIREMENTS))
+        self.assertEqual({d['id'] for d in self.doc['statusTypes']}, set(regulation_run.STATUSES))
+        for d in self.doc['requirementTypes'] + self.doc['statusTypes']:
+            self.assertTrue(d['meaning'])
+
+    def test_unknown_records_explain_why(self):
+        for r in self.doc['records']:
+            if r['status'] == 'unknown':
+                self.assertTrue(r.get('notes'), r)
+
     def test_committed_output_matches_builder(self):
         if not (OUT / 'regulation.json').exists():
             self.skipTest('output not built')
