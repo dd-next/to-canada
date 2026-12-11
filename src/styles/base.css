@@ -115,31 +115,30 @@ a:hover {
 /* ---- typography roles */
 .display {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: var(--stretch-semi);
+  font-weight: var(--weight-heading);
   font-size: var(--fs-display);
   line-height: var(--lh-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-title);
 }
 .h1,
 .h2,
 .h3 {
   font-family: var(--font-display);
-  font-weight: 850;
-  font-stretch: var(--stretch-semi);
-  letter-spacing: -0.012em;
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
   line-height: var(--lh-snug);
 }
 .h1 {
-  font-size: clamp(2.25rem, 1.6rem + 3vw, 4rem);
-  line-height: 0.98;
+  font-size: var(--fs-title);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-title);
 }
 .h2 {
-  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  font-size: var(--fs-section);
 }
 .h3 {
   font-size: var(--fs-lg);
-  font-weight: 800;
+  font-weight: var(--weight-heading);
 }
 .label {
   font-family: var(--font-label);
@@ -155,6 +154,7 @@ a:hover {
   font-size: var(--fs-serif);
   line-height: var(--lh-serif);
   font-weight: 400;
+  color: var(--ink-2);
 }
 .prose > * + * {
   margin-top: 0.85em;
@@ -165,13 +165,14 @@ a:hover {
 .prose h2,
 .prose h3 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: var(--stretch-semi);
+  font-weight: var(--weight-heading);
   line-height: var(--lh-snug);
   margin-top: 1.6em;
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink);
 }
 .prose h2 {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-section);
 }
 .prose h3 {
   font-size: var(--fs-lg);
@@ -196,10 +197,10 @@ a:hover {
 }
 .dek {
   font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
-  line-height: 1.45;
+  font-size: var(--fs-serif);
+  line-height: var(--lh-serif);
   color: var(--ink-2);
-  max-width: 60ch;
+  max-width: var(--measure);
 }
 .num,
 .tabular {
@@ -256,6 +257,7 @@ a:hover {
   max-width: var(--page-max);
   margin: 0 auto;
   padding: var(--s-7) var(--gutter) var(--s-8);
+  min-width: 0;
 }
 .page-header {
   display: grid;
@@ -290,7 +292,7 @@ a:hover {
   }
 }
 .panel {
-  background: var(--paper-2);
+  background: var(--paper-hi);
   border: var(--rule);
   padding: var(--s-5);
 }
@@ -330,11 +332,12 @@ a:hover {
   vertical-align: baseline;
 }
 .data-table thead th {
-  font-weight: 600;
+  font-weight: var(--weight-label);
   font-size: var(--fs-2xs);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   border-bottom: var(--rule);
+  font-family: var(--font-label);
 }
 .data-table td.n,
 .data-table th.n {
@@ -393,10 +396,20 @@ a:hover {
 }
 .stub h1 {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: var(--stretch-semi);
-  font-size: var(--fs-3xl);
-  line-height: 1;
+  font-weight: var(--weight-heading);
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
   padding-bottom: var(--s-4);
   border-bottom: var(--rule-strong);
+  letter-spacing: var(--tracking-title);
 }
+:where(button:not(.chart__hit), summary, select) {
+  min-block-size: var(--control-h-sm);
+}
+:where(button:not(.chart__hit)) {
+  min-inline-size: var(--control-h-sm);
+}
+:where(p, li, dd) > a:focus-visible { outline-offset: var(--s-0); }
+:where(input, select, textarea) { accent-color: var(--charcoal); }
+:where(h1, h2, h3, h4) { font-weight: var(--weight-heading); }
+:where(.dark-band, .on-dark) .serif { color: var(--on-dark-2); }
