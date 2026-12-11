@@ -6,15 +6,15 @@
   margin-top: var(--s-5);
   padding: var(--s-4);
   background: var(--paper-2);
-  border-left: 4px solid var(--blue);
+  border-left: var(--rule-accent);
   max-width: 80ch;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-note);
   line-height: 1.5;
 }
 .imm__disclaimer svg {
   flex: none;
   margin-top: 2px;
-  color: var(--blue);
+  color: var(--accent);
 }
 .imm__filters {
   display: grid;
@@ -22,6 +22,9 @@
   gap: var(--s-4);
   margin-top: var(--s-5);
   align-items: start;
+  background: var(--paper-hi);
+  border: var(--rule);
+  padding: var(--s-5);
 }
 @media (max-width: 1099.98px) {
   .imm__filters {
@@ -51,9 +54,9 @@
   height: var(--control-h);
   padding: 0 12px 0 34px;
   border: var(--rule);
-  background: var(--paper-hi);
-  font-size: var(--fs-sm);
-  font-weight: 500;
+  background: var(--paper);
+  font-size: var(--fs-base);
+  font-weight: var(--weight-label);
 }
 .imm__count {
   display: flex;
@@ -65,7 +68,7 @@
   font-family: var(--font-label);
   font-size: var(--fs-xs);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-label);
 }
 .imm__state {
   margin-top: var(--s-5);
@@ -91,9 +94,11 @@
   color: var(--ink-3);
 }
 .imm__lede {
-  max-width: 70ch;
-  font-size: var(--fs-sm);
+  max-width: var(--measure);
+  font-size: var(--fs-md);
   color: var(--ink-2);
+  font-family: var(--font-serif);
+  line-height: var(--lh-serif);
 }
 .imm__cards {
   display: grid;
@@ -117,10 +122,10 @@
 .prog__name {
   margin-top: var(--s-2);
   font-family: var(--font-display);
-  font-weight: 850;
-  font-stretch: var(--stretch-semi);
+  font-weight: var(--weight-heading);
   font-size: var(--fs-lg);
   line-height: 1.1;
+  letter-spacing: var(--tracking-heading);
 }
 .prog__op {
   font-size: var(--fs-xs);
@@ -141,7 +146,8 @@
 .prog__purpose {
   font-family: var(--font-serif);
   font-size: var(--fs-md);
-  line-height: 1.45;
+  line-height: var(--lh-serif);
+  color: var(--ink-2);
 }
 .prog__dl {
   display: grid;

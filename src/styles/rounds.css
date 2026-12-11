@@ -1,7 +1,7 @@
 .rounds .section-header { gap: var(--s-5); padding-bottom: var(--s-5); }
 .rounds .section-header__text { gap: var(--s-3); }
-.rounds__source { display: grid; justify-items: start; gap: var(--s-2); border-left: var(--rule-hair); padding-left: var(--s-4); font-size: var(--fs-xs); color: var(--ink-2); }
-.rounds__source a { margin-bottom: var(--s-1); color: var(--ink); font-size: var(--fs-sm); font-weight: 650; }
+.rounds__source { display: grid; justify-items: start; gap: var(--s-2); border-left: var(--rule-accent); padding-left: var(--s-4); font-size: var(--fs-note); color: var(--ink-2); }
+.rounds__source a { margin-bottom: var(--s-1); color: var(--accent); font-size: var(--fs-sm); font-weight: var(--weight-heading); }
 .rounds__external { display: inline-flex; align-items: center; gap: 3px; }
 .rounds__message, .rounds__warning { padding: var(--s-3) var(--s-4); margin-bottom: var(--s-4); background: var(--paper-2); font-size: var(--fs-sm); line-height: 1.5; }
 .rounds__warning { border-left: 3px solid var(--caution); }
@@ -13,21 +13,21 @@
 .rounds__filters select { text-overflow: ellipsis; }
 .rounds__filters .btn { align-self: end; height: var(--control-h); }
 .rounds__overview { display: grid; align-items: stretch; grid-template-columns: minmax(0, 2.4fr) minmax(240px, 1fr); gap: var(--s-5); }
-.rounds__chart { align-content: start; border: var(--rule-hair); background: var(--paper-hi); padding: var(--s-5); }
+.rounds__chart { align-content: start; border: var(--rule); background: var(--paper-hi); padding: var(--s-5); }
 .rounds__chart .chart__legend { align-items: start; }
 .rounds__chart .chart__legend li { min-width: 0; overflow-wrap: anywhere; }
 .rounds__chart-hits { position: absolute; inset: 0; }
 /* Overlapping rounds use the nearest dot for pointers and individual buttons for keyboard navigation. */
 .rounds__chart-hits .chart__hit { pointer-events: none; }
 .rounds__latest { display: flex; flex-direction: column; justify-content: space-between; align-items: start; gap: var(--s-4); background: var(--charcoal); color: var(--on-dark); padding: var(--s-5); }
-.rounds__latest h2 { color: var(--accent-on-dark); }
+.rounds__latest h2 { color: var(--on-dark-2); }
 .rounds__latest h3 { overflow-wrap: anywhere; }
 .rounds__latest time { display: inline-block; margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--on-dark-2); }
 .rounds__latest a { font-size: var(--fs-sm); }
 .rounds__latest a:hover, .rounds__latest a:focus-visible { color: var(--accent-on-dark); }
 .rounds__numbers { display: flex; gap: var(--s-4) var(--s-5); flex-wrap: wrap; width: 100%; border-top: 1px solid var(--hair-dark); padding-top: var(--s-4); }
 .rounds__numbers .stat__label { color: var(--on-dark-2); }
-.rounds__numbers .stat__value { font-size: clamp(1.8rem, 3vw, 2.7rem); }
+.rounds__numbers .stat__value { font-size: clamp(1.8rem, 3vw, 2.7rem); letter-spacing: var(--tracking-title); }
 .rounds__note { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.5; margin-top: var(--s-3); }
 
 .rounds__archive { margin-top: var(--s-6); }
@@ -35,11 +35,11 @@
 .rounds__archive-head p, .rounds__more p { font-size: var(--fs-xs); color: var(--ink-2); }
 .rounds__table { line-height: 1.45; }
 .rounds__table th, .rounds__table td { padding: var(--s-3); }
-.rounds__table thead th { background: var(--paper-2); font-family: var(--font-label); }
-.rounds__table tbody th { font-weight: 650; }
+.rounds__table thead th { background: var(--paper-hi); font-family: var(--font-label); }
+.rounds__table tbody th { font-weight: var(--weight-heading); }
 .rounds__table time { display: block; font-size: var(--fs-xs); font-weight: 450; color: var(--ink-2); margin-top: 2px; }
 .rounds__table tbody tr:hover { background: var(--paper-hi); }
-.rounds__cutoff { font-weight: 750; }
+.rounds__cutoff { font-weight: var(--weight-heading); }
 .rounds__category-col { max-width: 50ch; overflow-wrap: anywhere; }
 .rounds__mobile-category { display: none; }
 .rounds__more { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: var(--s-3) var(--s-4); padding-top: var(--s-5); }
