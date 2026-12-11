@@ -110,7 +110,7 @@ export default function AboutPage() {
       <section className="principles dark-band" aria-labelledby="about-principles">
         <div className="principles__inner">
           <Kicker>Data principles</Kicker>
-          <h2 id="about-principles" className="h2" style={{ marginTop: 12 }}>
+          <h2 id="about-principles" className="h2">
             Four rules every number follows.
           </h2>
           <ol className="principles__grid">
