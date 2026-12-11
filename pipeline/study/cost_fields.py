@@ -3,6 +3,8 @@ from collections import defaultdict
 import csv
 from html import unescape
 from html.parser import HTMLParser
+import json
+from pathlib import Path
 import re
 
 from common.fetch import fetch, meta_for
@@ -12,8 +14,9 @@ from study.dli import parse_source_date
 from study.occupation_fields import ALT_ID, ALT_URL, verify_class_inventory
 from study.source_receipts import source_error, source_input
 
-GUIDE_ID = "statcan-tlac-guide"
-SURVEY_URL = "https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=3123"
+TLAC_SOURCE = json.loads(Path(__file__).with_name("tlac-source.json").read_text(encoding="utf-8"))
+GUIDE_ID = TLAC_SOURCE["id"]
+SURVEY_URL = TLAC_SOURCE["surveyUrl"]
 MBA_REASON = ("Business administration can be a non-MBA degree, an executive MBA or a regular MBA. "
               "The graduate program determines the applicable fee group.")
 UNCLASSIFIED = "This IRCC code has no verified class in CIP Canada 2021."
@@ -143,8 +146,7 @@ def load_guide(period):
     instruments = single_official_link(survey, r"https://www23\.statcan\.gc\.ca/imdb/p3Instr\.pl\?"
                                                r"Function=getInstrumentList&Item_Id=\d+&UL=1V&?")
     listing = fetch(instruments, max_age_days=7).read_text(encoding="utf-8-sig")
-    url = single_official_link(listing, r"https://www\.statcan\.gc\.ca/en/statistical-programs/document/"
-                                        r"3123_D1_V\d+")
+    url = single_official_link(listing, re.escape(TLAC_SOURCE["guideUrlPrefix"]) + r"[0-9]+")
     with source_input(GUIDE_ID, url, "The TLAC guide edition, Appendix A or reporting instructions could not be verified."):
         path = fetch(url, max_age_days=7)
         html = path.read_text(encoding="utf-8-sig")

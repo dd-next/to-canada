@@ -288,19 +288,32 @@ async function main() {
     for (const width of [1440, 390]) await checkCityStudyLoading(browser, width);
     const retained = await browser.newPage();
     try {
-      const id = 'study-seneca-governance';
-      const source = JSON.parse(fs.readFileSync('public/data/sources.json', 'utf8')).find(s => s.id === id);
+      const sources = new Map(JSON.parse(fs.readFileSync('public/data/sources.json', 'utf8')).map(s => [s.id, s]));
+      const seneca = sources.get('study-seneca-governance');
+      const guide = sources.get('statcan-tlac-guide');
+      const surveyUrl = 'https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=3123';
+      const reason = 'Official source unavailable (HTTP 503).';
       await retained.route('**/data/refresh-status.json', route => route.fulfill({
         json: { status: 'error', finishedAt: '2026-12-10T12:00:00Z', domains: ['study'],
-          errors: [{ step: 'study', sourceFailures: [{ sourceId: id, reason: 'Official source unavailable (HTTP 503).',
-            url: 'https://example.invalid/unverified' }] }, { step: 'publish', error: 'Publication unavailable' }] },
+          errors: [{ step: 'study', sourceFailures: [
+            { sourceId: seneca.id, reason, url: 'https://example.invalid/unverified' },
+            { sourceId: guide.id, reason, url: surveyUrl },
+          ] }, { step: 'publish', error: 'Publication unavailable' }] },
       }));
-      await retained.goto(base + '/sources');
-      const status = retained.getByRole('status').filter({ hasText: 'previous validated snapshot is retained' });
-      const official = status.getByRole('link', { name: new RegExp(id) });
-      await official.waitFor();
-      assert.equal(await official.getAttribute('href'), source.url);
-      assert.ok((await status.innerText()).includes('HTTP 503') && (await status.innerText()).includes('Publication unavailable'));
+      for (const width of [1440, 390]) {
+        await retained.setViewportSize({ width, height: width === 390 ? 844 : 950 });
+        await retained.goto(base + '/sources');
+        const status = retained.getByRole('status').filter({ hasText: 'previous validated snapshot is retained' });
+        const senecaLink = status.getByRole('link', { name: `${seneca.publisher} (${seneca.id})`, exact: true });
+        const surveyLink = status.getByRole('link', { name: `${guide.publisher} (${guide.id})`, exact: true });
+        assert.equal(await senecaLink.getAttribute('href'), seneca.url);
+        assert.equal(await surveyLink.getAttribute('href'), surveyUrl);
+        assert.equal(await retained.locator('#statcan-tlac-guide h4 a').getAttribute('href'), guide.url);
+        assert.notEqual(guide.url, surveyUrl);
+        await surveyLink.focus();
+        assert.ok(await surveyLink.evaluate(link => link === document.activeElement));
+        assert.ok((await status.innerText()).includes('HTTP 503') && (await status.innerText()).includes('Publication unavailable'));
+      }
     } finally { await retained.close(); }
     assert.deepEqual(errors, []);
     console.log('School filters and campus links, field searches and date windows, Census source values, keyboard NOC selection and occupation deep links passed. Clean Chromium console.');
