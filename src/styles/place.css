@@ -54,7 +54,7 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--s-2);
 }
 .phero__actions {
   display: flex;
@@ -69,14 +69,14 @@
 }
 .phero__map {
   display: grid;
-  gap: 6px;
+  gap: var(--s-2);
   align-self: stretch;
   min-height: 220px;
 }
 .phero__coords {
   justify-self: end;
   color: var(--ink-3);
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
 }
 .locator {
   position: relative;
@@ -202,7 +202,7 @@
 .psec__titles {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 2px var(--s-3);
+  gap: var(--s-0) var(--s-3);
   align-items: baseline;
 }
 .psec__num {
@@ -299,7 +299,7 @@ ul.ppanel__text {
 .pdl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: 6px var(--s-3);
+  gap: var(--s-2) var(--s-3);
   font-size: var(--fs-sm);
 }
 .pdl dt {
@@ -308,7 +308,7 @@ ul.ppanel__text {
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--ink-2);
-  padding-top: 2px;
+  padding-top: var(--s-0);
 }
 
 /* ---- key facts */
@@ -331,7 +331,7 @@ ul.ppanel__text {
   padding-top: var(--s-4);
 }
 .pfacts .stat__value {
-  font-size: 2.6rem;
+  font-size: var(--fs-2xl);
 }
 .pfacts__extra {
   font-size: var(--fs-xs);
@@ -349,12 +349,12 @@ ul.ppanel__text {
   max-width: 30ch;
 }
 .pfacts__pair {
-  gap: 0 8px;
+  gap: 0 var(--s-2);
 }
 .pfacts__temp {
   display: inline-flex;
   align-items: baseline;
-  gap: 0 3px;
+  gap: 0 var(--s-1);
 }
 .pfacts__sep {
   color: var(--ink-3);
@@ -390,7 +390,7 @@ ul.ppanel__text {
 .trade__text {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px var(--s-3);
+  gap: var(--s-0) var(--s-3);
   align-items: baseline;
 }
 .trade__label {
@@ -400,7 +400,7 @@ ul.ppanel__text {
 .trade__value {
   font-family: var(--font-display);
   font-weight: var(--weight-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-section);
   line-height: 1;
   white-space: nowrap;
 }
@@ -414,7 +414,7 @@ ul.ppanel__text {
 .trade__rank {
   grid-column: 1 / -1;
   color: var(--ink-3);
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
 }
 .trade__map {
   color: var(--accent);
@@ -436,14 +436,14 @@ ul.ppanel__text {
 }
 .tradeoffs__missing {
   display: flex;
-  gap: 10px;
+  gap: var(--s-3);
   align-items: flex-start;
   font-size: var(--fs-sm);
   line-height: 1.45;
   color: var(--ink-2);
 }
 .tradeoffs__missing .missing__mark {
-  margin-top: 1px;
+  margin-top: var(--rule-w);
 }
 .tradeoffs__note {
   font-size: var(--fs-xs);
@@ -498,14 +498,14 @@ ul.ppanel__text {
 
 /* ---- wages */
 .pwage__head .stat__value {
-  font-size: 3.25rem;
+  font-size: var(--fs-title);
 }
 .pwage__basis {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
-  margin-top: 2px;
+  gap: var(--s-2) var(--s-2);
+  margin-top: var(--s-0);
   font-size: var(--fs-xs);
   color: var(--ink-2);
 }
@@ -527,7 +527,7 @@ ul.ppanel__text {
 .pwage__monthly {
   font-family: var(--font-display);
   font-weight: var(--weight-heading);
-  font-size: 2.25rem;
+  font-size: var(--fs-2xl);
   line-height: 1;
 }
 .pwage__assume {
@@ -547,7 +547,7 @@ ul.ppanel__text {
   border-top: var(--rule-hair);
 }
 .pwage__share .btn {
-  margin-left: -10px;
+  margin-left: calc(-1 * var(--s-3));
 }
 
 /* ---- job search */
@@ -557,7 +557,7 @@ ul.ppanel__text {
 }
 .pjobs li {
   display: grid;
-  gap: 3px;
+  gap: var(--s-1);
   padding: var(--s-3) 0;
   border-top: var(--rule-hair);
 }
@@ -568,7 +568,7 @@ ul.ppanel__text {
 .pjobs__link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s-2);
   justify-self: start;
   font-weight: var(--weight-heading);
   font-size: var(--fs-base);
@@ -587,13 +587,13 @@ ul.ppanel__text {
 }
 .pjobs__meta {
   color: var(--ink-3);
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
 }
 .pjobs__more .disclosure__summary {
   font-size: var(--fs-sm);
-  padding: 4px 0;
+  padding: var(--s-1) 0;
   justify-content: flex-start;
-  gap: 6px;
+  gap: var(--s-2);
 }
 .pjobs__feed {
   font-size: var(--fs-sm);
@@ -612,13 +612,13 @@ ul.ppanel__text {
 }
 .pcost__controls .label {
   color: var(--ink-2);
-  margin-bottom: 6px;
+  margin-bottom: var(--s-2);
 }
 .pcost__badges {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--s-2);
   font-size: var(--fs-xs);
   color: var(--ink-2);
 }
@@ -633,10 +633,10 @@ ul.ppanel__text {
   color: var(--ink-2);
 }
 .pcost__total {
-  margin-top: 4px;
+  margin-top: var(--s-1);
   font-family: var(--font-display);
   font-weight: var(--weight-heading);
-  font-size: 2rem;
+  font-size: var(--fs-stat);
   line-height: 1;
 }
 .pcost__total--muted {
@@ -663,7 +663,7 @@ ul.ppanel__text {
 }
 .pprog li {
   display: grid;
-  gap: 4px;
+  gap: var(--s-1);
   padding: var(--s-3) 0;
   border-top: var(--rule-hair);
 }
@@ -674,12 +674,12 @@ ul.ppanel__text {
 .pprog__head {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--s-1);
 }
 .pprog__name {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s-2);
   justify-self: start;
   font-weight: var(--weight-heading);
   font-size: var(--fs-base);
@@ -700,7 +700,7 @@ ul.ppanel__text {
 }
 .pprog__meta {
   color: var(--ink-3);
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
   overflow-wrap: anywhere;
 }
 
@@ -713,7 +713,7 @@ ul.ppanel__text {
 }
 .pfind__link {
   display: grid;
-  gap: 6px;
+  gap: var(--s-2);
   padding: var(--s-3) 0 var(--s-4);
   border-top: var(--rule);
   text-decoration: none;
@@ -722,7 +722,7 @@ ul.ppanel__text {
 .pfind__meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--s-2);
 }
 .pfind__meta .label {
   color: var(--ink-2);
@@ -736,7 +736,7 @@ ul.ppanel__text {
 .pfind__from {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--s-1);
   font-size: var(--fs-xs);
   color: var(--ink-2);
 }
@@ -756,7 +756,7 @@ ul.ppanel__text {
 }
 .psources__list li {
   display: grid;
-  gap: 3px;
+  gap: var(--s-1);
   padding: var(--s-3) 0;
   border-bottom: var(--rule-hair);
 }
@@ -766,7 +766,7 @@ ul.ppanel__text {
 }
 .psources__dates {
   color: var(--ink-3);
-  font-size: 0.6875rem;
+  font-size: var(--fs-2xs);
 }
 .psources__how {
   position: sticky;
@@ -797,9 +797,9 @@ ul.ppanel__text {
 .pmissing__list a {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: var(--s-1) var(--s-3);
   align-items: baseline;
-  padding: 10px 0;
+  padding: var(--s-3) 0;
   border-bottom: var(--rule-hair);
   text-decoration: none;
 }
@@ -844,7 +844,7 @@ ul.ppanel__text {
     padding-top: var(--s-4);
   }
   .pfacts .stat__value {
-    font-size: 2rem;
+    font-size: var(--fs-stat);
   }
   .trade {
     grid-template-columns: minmax(0, 1fr);
@@ -877,7 +877,7 @@ ul.ppanel__text {
     padding-top: var(--s-4);
   }
   .pfacts .stat__value {
-    font-size: 1.75rem;
+    font-size: var(--fs-xl);
   }
   .pstats--3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -886,7 +886,7 @@ ul.ppanel__text {
     grid-template-columns: minmax(0, 1fr);
   }
   .pwage__head .stat__value {
-    font-size: 2.5rem;
+    font-size: var(--fs-2xl);
   }
 }
 .pfacts :is(.stat__label, .stat__unit, .stat__meta, .stat__extra, .stat__caution,
@@ -896,3 +896,11 @@ ul.ppanel__text {
 .pfacts .source-note__panel { color: var(--ink); }
 .pfacts .link, .pfacts .linkbtn { color: var(--accent-on-dark); }
 .pfacts :focus-visible { outline-color: var(--on-dark); }
+
+/* Plots use their column width to choose ticks and fit labels. Give them the full panel. */
+.ppanel > .chart {
+  margin-inline: calc(-1 * (var(--s-4) + var(--rule-w)));
+}
+.ppanel > .chart > :not(.chart__body) {
+  margin-inline: var(--s-4);
+}

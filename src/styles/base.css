@@ -226,7 +226,7 @@ a:hover {
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
+  margin: calc(-1 * var(--rule-w));
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
@@ -372,7 +372,7 @@ a:hover {
   text-transform: none;
   letter-spacing: 0;
   background: var(--paper-2);
-  padding: 0 4px;
+  padding: 0 var(--s-1);
 }
 @keyframes nw-progress {
   from {
@@ -413,3 +413,8 @@ a:hover {
 :where(input, select, textarea) { accent-color: var(--charcoal); }
 :where(h1, h2, h3, h4) { font-weight: var(--weight-heading); }
 :where(.dark-band, .on-dark) .serif { color: var(--on-dark-2); }
+
+/* On small screens the frame is part of the page gutter, including for responsive plots. */
+@media (max-width: 819.98px) {
+  .page { padding-inline: calc(var(--gutter) - var(--rule-w)); }
+}

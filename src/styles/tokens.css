@@ -41,11 +41,20 @@
   --caution: #8a5a12;
 
   /* ---- data */
+  --plot-base: #544d46;
+  --plot-context: #cdbfb0;
+  --plot-context-line: #ad9f90;
+  --plot-muted-line: #8a7f73;
+  --plot-range: #c3b4a3;
+  --plot-connector: #b4a697;
+  --plot-snow: #8fa9c2;
+  --neighbourhood-ramp-light: hsl(174 30% 94%);
+  --neighbourhood-ramp-dark: hsl(174 30% 28%);
   --compare-1: #b5442f;
   --compare-2: #2d5f8b;
   --compare-3: #c8952c;
   /* Budget breakdown swatches on the charcoal summary, in table order. */
-  --budget-rent: var(--bar-on-dark);
+  --budget-line-1: var(--bar-on-dark);
   --budget-line-2: #87a9c5;
   --budget-line-3: #85b2a4;
   --budget-line-4: #d5c280;
@@ -66,6 +75,13 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   /* small uppercase labels, nav, kickers, legend titles, axis labels */
   --font-label: var(--font-mono);
+  /* Plot labels are fitted to measured boxes. Preserve their metrics and the visible data. */
+  --font-plot: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --plot-label: 600 12px var(--font-plot);
+  --plot-label-strong: 800 12px var(--font-plot);
+  --plot-value: 700 12px var(--font-plot);
+  --plot-tick: 400 10px var(--font-mono);
+  --tracking-plot: 0.04em;
 
   --fs-2xs: 0.6875rem; /* 11px labels */
   --fs-xs: 0.75rem; /* 12px */
@@ -73,6 +89,10 @@
   --fs-base: 1rem; /* 16px controls and body */
   --fs-md: 1.0625rem; /* 17px */
   --fs-serif: 1.1875rem; /* 19px editorial body */
+  --fs-stat: 2rem;
+  --fs-initial: 3.4em;
+  --fs-inline-code: 0.9em;
+  --fs-notfound: clamp(8rem, 5rem + 16vw, 20rem);
   --fs-note: 0.9375rem;
   --fs-brand: 1.25rem;
   --fs-section: 1.5rem;
@@ -82,6 +102,7 @@
   --fs-3xl: 3.5rem; /* 56px */
   --fs-title: clamp(2.5rem, 4vw, var(--fs-3xl));
   --fs-display: clamp(2.75rem, 6vw, 4.5rem);
+  --fs-card-figure: clamp(var(--fs-section), 2.7vw, var(--fs-2xl));
   --fs-figure: clamp(2rem, 3vw, 3.5rem);
   --fs-unit: 0.5em;
   --weight-heading: 600;
@@ -132,6 +153,7 @@
   --step-size: var(--s-5-5);
   --header-h: 56px;
   --panel-w: clamp(360px, 28vw, 400px);
+  --sheet-clearance: 210px; /* room for the selected place sheet */
   --drawer-w: 380px;
   --control-h: 44px;
   --control-h-sm: 36px;

@@ -83,4 +83,5 @@
 .study-kpis dt { font: var(--weight-label) var(--fs-2xs)/var(--lh-ui) var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .study-kpis dt, .study-kpis small { color: var(--on-dark-2); }
 .study-kpis a:focus-visible { outline-color: var(--on-dark); }
-.study-rank-table .n, .study-earnings-table .n { text-align: right; font-variant-numeric: tabular-nums; }
+.study-rank-table :is(th, td):not(:nth-child(2)),
+.study-earnings-table :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }

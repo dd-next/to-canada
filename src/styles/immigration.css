@@ -13,7 +13,7 @@
 }
 .imm__disclaimer svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: var(--s-0);
   color: var(--accent);
 }
 .imm__filters {
@@ -52,7 +52,7 @@
 .imm__searchbox input {
   width: 100%;
   height: var(--control-h);
-  padding: 0 12px 0 34px;
+  padding: 0 var(--s-3) 0 var(--control-h-sm);
   border: var(--rule);
   background: var(--paper);
   font-size: var(--fs-base);
@@ -117,7 +117,7 @@
 .prog__badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--s-1);
 }
 .prog__name {
   margin-top: var(--s-2);
@@ -130,7 +130,7 @@
 .prog__op {
   font-size: var(--fs-xs);
   color: var(--ink-2);
-  margin-top: 2px;
+  margin-top: var(--s-0);
 }
 .prog__status {
   padding: var(--s-2) var(--s-3);
@@ -158,13 +158,13 @@
   color: var(--ink-3);
 }
 .prog__dl dd {
-  margin: 2px 0 0;
+  margin: var(--s-0) 0 0;
 }
 .prog__cond {
   padding-left: 1.1em;
   font-size: var(--fs-sm);
   display: grid;
-  gap: 4px;
+  gap: var(--s-1);
 }
 .prog__foot {
   display: flex;
@@ -183,3 +183,6 @@
   font-size: var(--fs-2xs);
   color: var(--ink-3);
 }
+
+.prog { grid-template-columns: minmax(0, 1fr); }
+.prog__badges .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

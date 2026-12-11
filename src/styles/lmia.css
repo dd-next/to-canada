@@ -1,5 +1,5 @@
 .lmia__disclaimer { display: flex; gap: var(--s-3); max-width: 90ch; margin-top: var(--s-5); padding: var(--s-4); background: var(--paper-2); border-left: var(--rule-accent); font-size: var(--fs-note); line-height: 1.6; }
-.lmia__disclaimer svg { flex: none; margin-top: 3px; color: var(--accent); }
+.lmia__disclaimer svg { flex: none; margin-top: var(--s-1); color: var(--accent); }
 .lmia__coverage { margin-top: var(--s-6); }
 .lmia__partial-label { font-family: var(--font-label); font-size: var(--fs-xs); color: var(--caution); text-transform: uppercase; letter-spacing: var(--tracking-label); margin-bottom: var(--s-3); }
 .lmia__coverage-summary { display: grid; grid-template-columns: 1.6fr .7fr .8fr 1fr; gap: var(--s-4); padding: var(--s-4) 0 var(--s-5); border-top: var(--rule-strong); }
@@ -24,13 +24,13 @@
 .lmia__release-list ul { padding-left: 1.2em; }
 .lmia__provenance { margin-top: var(--s-2); }
 .lmia__provenance summary { cursor: pointer; }
-.lmia code { font-size: .9em; overflow-wrap: anywhere; }
+.lmia code { font-size: var(--fs-inline-code); overflow-wrap: anywhere; }
 .lmia__filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); align-items: start; margin-top: var(--s-6); background: var(--paper-hi); border: var(--rule); padding: var(--s-5); }
 .lmia__search { grid-column: span 2; }
 .lmia__searchbox { display: flex; position: relative; align-items: center; }
 .lmia__searchbox svg { position: absolute; left: 11px; color: var(--ink-2); }
 .lmia__searchbox input, .lmia__input { width: 100%; min-width: 0; height: var(--control-h); border: var(--rule); background: var(--paper); padding: 0 var(--s-3); font-size: var(--fs-base); font-weight: var(--weight-label); }
-.lmia__searchbox input { padding-left: 34px; }
+.lmia__searchbox input { padding-left: var(--control-h-sm); }
 .lmia__filters .select { min-width: 0; }
 .lmia__filters select { text-overflow: ellipsis; }
 .lmia__history { display: flex; align-items: start; justify-content: space-between; gap: var(--s-4); padding: var(--s-4); margin-top: var(--s-5); border: var(--rule); background: var(--paper-2); }
@@ -42,7 +42,7 @@
 .lmia__results-heading { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); justify-content: space-between; border-top: var(--rule-strong); border-bottom: var(--rule); padding: var(--s-3) 0; margin-top: var(--s-6); }
 .lmia__results-heading h2 { scroll-margin-top: calc(var(--header-h) + 96px); }
 .lmia__totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); padding: var(--s-5) 0; border-bottom: var(--rule-hair); }
-.lmia__totals dd { font-size: clamp(1.3rem, 2vw, 1.9rem); font-weight: var(--weight-heading); margin-top: var(--s-2); }
+.lmia__totals dd { font-size: var(--fs-xl); font-weight: var(--weight-heading); margin-top: var(--s-2); }
 .lmia__totals p { color: var(--ink-2); font-size: var(--fs-xs); line-height: 1.5; margin-top: var(--s-1); }
 .lmia__version-note { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.5; margin-top: var(--s-3); }
 .lmia-record { display: grid; grid-template-columns: 145px minmax(0, 1fr) 145px; gap: var(--s-5); padding: var(--s-5) 0; border-bottom: var(--rule-hair); }
@@ -52,7 +52,7 @@
 .lmia-record__body { min-width: 0; }
 .lmia-record__badges { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-bottom: var(--s-2); }
 .lmia-record__badges .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-.lmia-record__name { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: var(--weight-heading); line-height: 1.2; overflow-wrap: anywhere; }
+.lmia-record__name { font-family: var(--font-display); font-size: var(--fs-section); font-weight: var(--weight-heading); line-height: 1.2; overflow-wrap: anywhere; }
 .lmia-record__address { margin-top: var(--s-2); font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
 .lmia-record__occupation { display: flex; flex-direction: column; gap: var(--s-1); margin-top: var(--s-3); font-size: var(--fs-sm); line-height: 1.4; overflow-wrap: anywhere; }
 .lmia-record__occupation > span { font-family: var(--font-mono); color: var(--ink-2); font-size: var(--fs-2xs); }

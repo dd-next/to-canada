@@ -23,7 +23,7 @@
 .updates__filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--s-4); margin-top: var(--s-5); background: var(--paper-hi); border: var(--rule); padding: var(--s-5); }
 .updates__searchbox { position: relative; display: flex; align-items: center; }
 .updates__searchbox svg { position: absolute; left: 11px; color: var(--ink-2); }
-.updates__searchbox input { width: 100%; min-width: 0; height: var(--control-h); padding: 0 var(--s-3) 0 34px; border: var(--rule); background: var(--paper); font-size: var(--fs-base); font-weight: var(--weight-label); }
+.updates__searchbox input { width: 100%; min-width: 0; height: var(--control-h); padding: 0 var(--s-3) 0 var(--control-h-sm); border: var(--rule); background: var(--paper); font-size: var(--fs-base); font-weight: var(--weight-label); }
 .updates__count { margin-top: var(--s-5); padding: var(--s-3) 0; border-top: var(--rule-strong); border-bottom: var(--rule); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); justify-content: space-between; font-family: var(--font-label); font-size: var(--fs-xs); }
 .update { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--s-5); padding: var(--s-6) 0; border-bottom: var(--rule-hair); }
 .update__date { display: flex; flex-direction: column; gap: var(--s-1); font-family: var(--font-label); font-size: var(--fs-xs); }

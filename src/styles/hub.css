@@ -37,6 +37,7 @@
 }
 .hub-nav a:hover { color: var(--ink); background: var(--paper-2); }
 .hub-nav a.active { color: var(--on-dark); background: var(--charcoal); }
+.hub-nav a.active:focus-visible { outline-color: var(--on-dark); }
 .hub-nav a:focus-visible { outline-offset: -4px; }
 .hub .page [id] { scroll-margin-top: calc(var(--hub-nav-h) + var(--s-4)); }
 @media (max-width: 559.98px) {

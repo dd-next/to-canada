@@ -27,7 +27,7 @@
 .crs__details { font-size: var(--fs-sm); line-height: 1.55; }
 .crs__details summary { cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .crs__details[open] > :not(summary) { margin-top: var(--s-3); }
-.crs__details ul { padding-left: 20px; display: grid; gap: var(--s-2); }
+.crs__details ul { padding-left: var(--s-4-5); display: grid; gap: var(--s-2); }
 .crs__results { position: sticky; top: calc(var(--header-h) + var(--s-4)); max-height: calc(100dvh - var(--header-h) - var(--s-6)); overflow-y: auto; border: var(--rule-strong); background: var(--paper-hi); }
 .crs__total { padding: var(--s-5); background: var(--charcoal); color: var(--on-dark); }
 .crs__total h2 { color: var(--on-dark-2); }

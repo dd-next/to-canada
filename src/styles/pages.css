@@ -135,7 +135,7 @@
 .notfound__code {
   font-family: var(--font-display);
   font-weight: var(--weight-heading);
-  font-size: clamp(8rem, 5rem + 16vw, 20rem);
+  font-size: var(--fs-notfound);
   line-height: 0.78;
   letter-spacing: -0.03em;
   color: var(--ink);

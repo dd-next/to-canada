@@ -6,7 +6,7 @@ import { formatValue, formatPeriod } from '../../lib/format';
 import { useElementSize } from '../../lib/hooks';
 import type { Measure } from './measures';
 
-function Marker({ shape, x, y, r, fill, stroke = '#fbf6f1', dashed }: { shape: CompareShape; x: number; y: number; r: number; fill: string; stroke?: string; dashed?: boolean }) {
+function Marker({ shape, x, y, r, fill, stroke = 'var(--paper-hi)', dashed }: { shape: CompareShape; x: number; y: number; r: number; fill: string; stroke?: string; dashed?: boolean }) {
   const common = { fill, stroke, strokeWidth: 1.5, strokeDasharray: dashed ? '2.5 2' : undefined };
   if (shape === 'square') return <rect x={x - r} y={y - r} width={2 * r} height={2 * r} {...common} />;
   if (shape === 'diamond') return <path d={`M${x} ${y - r * 1.3}L${x + r * 1.3} ${y}L${x} ${y + r * 1.3}L${x - r * 1.3} ${y}Z`} {...common} />;

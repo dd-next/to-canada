@@ -3,7 +3,7 @@ import { formatCAD, formatNumber, formatPercent } from '../../lib/format';
 import { OriginBadge } from './Provenance';
 
 const LINE_COLORS = [
-  'var(--budget-rent)', 'var(--budget-line-2)', 'var(--budget-line-3)', 'var(--budget-line-4)',
+  'var(--budget-line-1)', 'var(--budget-line-2)', 'var(--budget-line-3)', 'var(--budget-line-4)',
   'var(--budget-line-5)', 'var(--budget-line-6)', 'var(--budget-line-7)', 'var(--budget-line-8)',
   'var(--budget-line-9)', 'var(--budget-line-10)', 'var(--budget-line-11)',
 ];

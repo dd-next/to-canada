@@ -180,7 +180,7 @@
   line-height: 1.5;
 }
 .budget__assume .badge {
-  margin-right: 4px;
+  margin-right: var(--s-1);
   vertical-align: 1px;
 }
 .budget__lines {
@@ -196,7 +196,7 @@
 }
 .budget__line {
   display: grid;
-  gap: 4px;
+  gap: var(--s-1);
 }
 .budget__reset {
   font-size: var(--fs-xs);
@@ -213,7 +213,7 @@
   font-size: var(--fs-sm);
   color: var(--ink-2);
   display: grid;
-  gap: 6px;
+  gap: var(--s-2);
 }
 
 /* ---- rent line */
@@ -271,7 +271,7 @@
   letter-spacing: var(--tracking-title);
 }
 .bres__num.is-long {
-  font-size: 1.25rem;
+  font-size: var(--fs-brand);
 }
 .bres__stat.is-bad .bres__num {
   color: var(--accent-on-dark);
@@ -290,7 +290,7 @@
 }
 .bres__runway {
   display: grid;
-  gap: 4px;
+  gap: var(--s-1);
 }
 .bres__sentence {
   font-family: var(--font-serif);
@@ -336,7 +336,7 @@
   display: inline-block;
   width: 10px;
   height: 10px;
-  margin-right: 8px;
+  margin-right: var(--s-2);
 }
 
 /* ---- share */
@@ -364,7 +364,7 @@
   flex: 1;
   min-width: 0;
   height: var(--control-h);
-  padding: 0 10px;
+  padding: 0 var(--s-3);
   border: var(--rule);
   background: var(--paper);
   font-family: var(--font-mono);
@@ -416,7 +416,7 @@
   gap: var(--s-4) var(--s-6);
 }
 .bench__dl dd {
-  margin: 4px 0 0;
+  margin: var(--s-1) 0 0;
 }
 .bench__num {
   font-family: var(--font-display);
@@ -445,7 +445,7 @@
 @media (max-width: 639.98px) {
   .bbar__table .badge {
     font-size: var(--fs-2xs);
-    padding: 0 4px;
+    padding: 0 var(--s-1);
   }
 }
 

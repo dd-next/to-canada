@@ -54,9 +54,9 @@
 }
 .prose code {
   font-family: var(--font-mono);
-  font-size: 0.82em;
+  font-size: var(--fs-inline-code);
   background: var(--paper-2);
-  padding: 1px 4px;
+  padding: var(--rule-w) var(--s-1);
 }
 
 /* ---- registry */
@@ -109,7 +109,7 @@
   color: var(--ink-3);
 }
 .src__dl dd {
-  margin: 2px 0 0;
+  margin: var(--s-0) 0 0;
   overflow-wrap: anywhere;
 }
 .src__more {
@@ -121,7 +121,7 @@
 .src__more ul {
   padding-left: 1.1em;
   display: grid;
-  gap: 4px;
+  gap: var(--s-1);
 }
 .src__attr {
   color: var(--ink-2);
@@ -143,7 +143,7 @@
 .cov__legend li {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s-2);
 }
 .cov__scroll {
   overflow-x: auto;
@@ -160,7 +160,7 @@
 }
 .cov th,
 .cov td {
-  padding: 6px var(--s-3);
+  padding: var(--s-2) var(--s-3);
   border-bottom: var(--rule-hair);
   text-align: left;
 }

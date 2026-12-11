@@ -94,7 +94,7 @@ export function SlopeChart({ spec, width, ctx }: SlopeProps) {
   };
   const la = relax('a');
   const lb = relax('b');
-  const color = (it: Item) => (it.slot >= 0 ? compareColor(it.slot) : anyHi ? CHART_CONTEXT_LINE : many ? '#8a7f73' : seriesColor(it.i));
+  const color = (it: Item) => (it.slot >= 0 ? compareColor(it.slot) : anyHi ? CHART_CONTEXT_LINE : many ? 'var(--plot-muted-line)' : seriesColor(it.i));
 
   const targets: HitTarget[] = items.map((it) => {
     const ly = lb.get(it.key) ?? la.get(it.key) ?? top;

@@ -1,14 +1,12 @@
 /** Text measurement for chart layout (labels never get clipped by guesswork). */
 import { useEffect, useState } from 'react';
 
-// Canvas does not resolve CSS custom properties in font shorthands.
+// Canvas needs the resolved font shorthand to agree with the SVG labels it measures.
 const styles = typeof document === 'undefined' ? null : getComputedStyle(document.documentElement);
-const uiFamily = styles?.getPropertyValue('--font-display').trim() || 'sans-serif';
-const monoFamily = styles?.getPropertyValue('--font-mono').trim() || 'monospace';
-export const FONT_LABEL = `600 12px ${uiFamily}`;
-export const FONT_LABEL_STRONG = `600 12px ${uiFamily}`;
-export const FONT_VALUE = `600 12px ${uiFamily}`;
-export const FONT_TICK = `500 11px ${monoFamily}`;
+export const FONT_LABEL = styles?.getPropertyValue('--plot-label').trim() || '600 12px sans-serif';
+export const FONT_LABEL_STRONG = styles?.getPropertyValue('--plot-label-strong').trim() || '800 12px sans-serif';
+export const FONT_VALUE = styles?.getPropertyValue('--plot-value').trim() || '700 12px sans-serif';
+export const FONT_TICK = styles?.getPropertyValue('--plot-tick').trim() || '400 10px monospace';
 
 let ctx: CanvasRenderingContext2D | null | undefined;
 const cache = new Map<string, number>();
@@ -33,8 +31,8 @@ export function textWidth(text: string, font: string = FONT_LABEL): number {
     const size = Number(/(\d+(?:\.\d+)?)px/.exec(font)?.[1] ?? 12);
     w = text.length * size * (font.includes('Mono') ? 0.6 : 0.56);
   }
-  // Uppercase tick labels carry letter-spacing in CSS; include the tracking used on the SVG tick labels.
-  if (font === FONT_TICK) w += text.length * 11 * 0.12;
+  // Uppercase tick labels carry letter-spacing in CSS; mono ticks are 10px with 0.04em.
+  if (font === FONT_TICK) w += text.length * 0.4;
   cache.set(key, w);
   return w;
 }
@@ -52,10 +50,11 @@ export function fitText(text: string, max: number, font: string = FONT_LABEL): s
   return lo <= 0 ? '…' : `${text.slice(0, lo).trimEnd()}…`;
 }
 
-let fontsReady = typeof document === 'undefined' || !('fonts' in document) || document.fonts.status === 'loaded';
+const plotFonts = [FONT_LABEL, FONT_LABEL_STRONG, FONT_VALUE, FONT_TICK];
+let fontsReady = typeof document === 'undefined' || !('fonts' in document) || plotFonts.every((font) => document.fonts.check(font));
 const waiters = new Set<() => void>();
 if (!fontsReady && typeof document !== 'undefined' && 'fonts' in document) {
-  document.fonts.ready.then(() => {
+  Promise.allSettled(plotFonts.map((font) => document.fonts.load(font))).then(() => {
     fontsReady = true;
     cache.clear();
     waiters.forEach((w) => w());
