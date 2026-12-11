@@ -7,7 +7,6 @@ from dataclasses import dataclass
 from datetime import datetime
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 
@@ -17,6 +16,7 @@ from common.contract import obs
 from common.fetch import FetchError, fetch, meta_for
 from study import dli, matching
 from study.policy import PageText
+from study.source_receipts import record_failures, source_input
 
 SOURCE = "ircc-study-permits-dli"
 PROV_SOURCE = "ircc-study-permits-province"
@@ -242,25 +242,30 @@ def parse_province(source_rows):
 
 
 def read_workbook(package, kind, parser, source_id):
-    resource = dli.select_resource(package, kind)
-    url = dli.official_url(resource["url"], dli.PACKAGE_URL)
-    path = fetch(url)
-    workbook = load_workbook(path, read_only=True, data_only=True)
-    try:
-        table = parser(workbook.active.values)
-    finally:
-        workbook.close()
-    first, last = table.columns.months[0], table.columns.months[-1]
+    name = "administrative-DLI" if kind == "administrative" else "intended-destination"
+    with source_input(source_id, dli.PACKAGE_URL, f"The IRCC {name} workbook could not be read and validated."):
+        resource = dli.select_resource(package, kind)
+        url = dli.official_url(resource["url"], dli.PACKAGE_URL)
+        path = fetch(url)
+        workbook = load_workbook(path, read_only=True, data_only=True)
+        try:
+            table = parser(workbook.active.values)
+        finally:
+            workbook.close()
+        first, last = table.columns.months[0], table.columns.months[-1]
+        retrieved = meta_for(path)["retrievedAt"]
+        title, resource_id = resource["name"], resource["id"]
+        modified, licence = package["metadata_modified"], package["license_title"]
     description = (
         "Read institution detail once in provincial administrative blocks. Match names to a DLI within its province. "
         "Sum monthly cells for rolling periods and use published institution totals for full calendar years."
         if kind == "administrative" else
         "Select the published Post Secondary row for each province or territory of intended destination.")
-    record = {"id": source_id, "title": resource["name"], "publisher": dli.PUBLISHER, "tableId": resource["id"],
-              "url": dli.PACKAGE_URL, "downloadUrl": url, "releaseDate": package["metadata_modified"][:10],
-              "datasetModified": package["metadata_modified"], "latestMonth": last, "sourceDate": table.source_date,
-              "referencePeriod": f"{first} to {last}", "retrievedAt": meta_for(path)["retrievedAt"],
-              "licence": package["license_title"], "attribution": "Contains information licensed under the Open "
+    record = {"id": source_id, "title": title, "publisher": dli.PUBLISHER, "tableId": resource_id,
+              "url": dli.PACKAGE_URL, "downloadUrl": url, "releaseDate": modified[:10],
+              "datasetModified": modified, "latestMonth": last, "sourceDate": table.source_date,
+              "referencePeriod": f"{first} to {last}", "retrievedAt": retrieved,
+              "licence": licence, "attribution": "Contains information licensed under the Open "
               "Government Licence – Canada. Source: Immigration, Refugees and Citizenship Canada.",
               "transformations": [description, "Preserve an explicit zero. Bound each suppressed cell at zero to five. "
                                   "Keep missing cells open. All source counts are rounded and preliminary."], "status": "ok"}
@@ -270,18 +275,20 @@ def read_workbook(package, kind, parser, source_id):
 def policy_annotations():
     result, sources = [], []
     for date, label, url, quote in ANNOTATIONS:
-        path = fetch(url, max_age_days=7)
-        page = PageText()
-        page.feed(path.read_text(encoding="utf-8-sig"))
-        body = " ".join(" ".join(page.words).split())
         written_date = datetime.fromisoformat(date).strftime("%B %d, %Y")
-        if written_date not in body or quote not in body:
-            raise ValueError(f"The announcement for {date} requires review")
         source_id = f"ircc-study-announcement-{date}"
+        with source_input(source_id, url, "The dated IRCC announcement or its reviewed policy wording could not be verified."):
+            path = fetch(url, max_age_days=7)
+            page = PageText()
+            page.feed(path.read_text(encoding="utf-8-sig"))
+            body = " ".join(" ".join(page.words).split())
+            if written_date not in body or quote not in body:
+                raise ValueError(f"The announcement for {date} requires review")
+            retrieved = meta_for(path)["retrievedAt"]
         result.append({"date": date, "label": label, "url": url, "sourceId": source_id})
         sources.append({"id": source_id, "title": label, "publisher": dli.PUBLISHER, "url": url,
                         "licence": "Government of Canada website terms and conditions", "releaseDate": date,
-                        "referencePeriod": date, "retrievedAt": meta_for(path)["retrievedAt"],
+                        "referencePeriod": date, "retrievedAt": retrieved,
                         "transformations": ["Verified the published announcement date and wording of the study permit "
                                             "intake decision for a dated chart annotation."], "status": "ok"})
     return result, sources
@@ -308,8 +315,8 @@ def verify_institution_source(source, max_age_days=None):
             body = " ".join(" ".join(page.words).split())
             if not all(quote in body for quote in source["quotes"]):
                 return retrieved, "The official page no longer contains the reviewed evidence."
-    except (FetchError, OSError, UnicodeError) as error:
-        status = re.search(r"HTTP ([0-9]{3})", str(error))
+    except (FetchError, OSError, ValueError) as error:
+        status = re.search(r"\bHTTP ([45]\d\d)\b", str(error)) if isinstance(error, FetchError) else None
         reason = f"Official source unavailable (HTTP {status[1]})." if status else "The official source could not be read."
         return retrieved, reason
     return retrieved, None
@@ -334,14 +341,10 @@ def institution_sources(reviews, required=()):
                         "transformations": [source["transformation"]], "notes": [note], "permitJoinRequired": used,
                         "status": "partial" if error else "ok"})
     if failures:
-        receipt = os.environ.get("NORTHWARD_SOURCE_FAILURE_REPORT")
-        if receipt:
-            destination = Path(receipt)
-            temporary = destination.with_suffix(".tmp")
-            temporary.write_text(json.dumps(failures), encoding="utf-8")
-            temporary.replace(destination)
         details = " | ".join(f"{f['sourceId']} ({f['url']}): {f['reason']}" for f in failures)
-        raise PermitEvidenceError("Study permit join evidence failed. " + details)
+        error = PermitEvidenceError("Study permit join evidence failed. " + details)
+        record_failures(error, failures)
+        raise error
     return records
 
 
@@ -668,20 +671,25 @@ def verify_name_inventory(admin, inventory):
 
 
 def build(schools, directory_date, places, population_observations, *, institution_inventory=None, geography=None):
-    metadata = fetch(dli.PACKAGE_API, params={"id": dli.PACKAGE_ID})
-    response = json.loads(metadata.read_text(encoding="utf-8"))
-    if not response["success"] or response["result"]["id"] != dli.PACKAGE_ID:
-        raise ValueError("Unexpected IRCC study permit CKAN package")
-    package = response["result"]
+    with source_input((SOURCE, PROV_SOURCE), dli.PACKAGE_URL, "The catalogue metadata for the two IRCC permit workbooks could not be verified."):
+        metadata = fetch(dli.PACKAGE_API, params={"id": dli.PACKAGE_ID})
+        response = json.loads(metadata.read_text(encoding="utf-8"))
+        if not response["success"] or response["result"]["id"] != dli.PACKAGE_ID:
+            raise ValueError("Unexpected IRCC study permit CKAN package")
+        package = response["result"]
     admin, admin_source = read_workbook(package, "administrative", parse_admin, SOURCE)
     provinces, provincial_source = read_workbook(package, "province", parse_province, PROV_SOURCE)
     periods = admin.columns
-    if (periods.months[0] != "2016-01" or len(periods.months) < 12 or BASELINE not in periods.years
-            or admin.source_date != provinces.source_date or periods.months != provinces.columns.months[-len(periods.months):]):
-        raise ValueError("The DLI and provincial editions cannot be aligned from January 2016 to their latest month")
+    with source_input(SOURCE, dli.PACKAGE_URL, "The administrative-DLI workbook is missing required months or the 2023 baseline."):
+        if periods.months[0] != "2016-01" or len(periods.months) < 12 or BASELINE not in periods.years:
+            raise ValueError("The administrative DLI workbook lacks required periods")
+    with source_input((SOURCE, PROV_SOURCE), dli.PACKAGE_URL, "The two IRCC permit workbooks disagree on their edition or monthly coverage."):
+        if admin.source_date != provinces.source_date or periods.months != provinces.columns.months[-len(periods.months):]:
+            raise ValueError("The DLI and provincial editions cannot be aligned from January 2016 to their latest month")
 
     inventory = dli.read_types() if institution_inventory is None else institution_inventory
-    verify_name_inventory(admin, inventory)
+    with source_input((SOURCE, dli.TYPE_ID), dli.PACKAGE_URL, "The two IRCC school workbooks disagree on their edition or institution names."):
+        verify_name_inventory(admin, inventory)
 
     reviewed = json.loads(REVIEWED.read_text(encoding="utf-8"))
     directory_aliases = matching.read_aliases()

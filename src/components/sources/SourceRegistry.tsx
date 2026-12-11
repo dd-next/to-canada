@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import type { SourceRecord } from '../../types/contract';
-import { formatDate, formatPeriod, plural } from '../../lib/format';
+import { formatDate, formatPeriodText, plural } from '../../lib/format';
 import { Badge } from '../ui/Badge';
 import { Disclosure } from '../ui/Disclosure';
 
@@ -8,7 +8,7 @@ import { Disclosure } from '../ui/Disclosure';
 const groupKey = (s: SourceRecord) => s.publisher.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
 const STATUS: Record<NonNullable<SourceRecord['status']>, string> = {
-  ok: 'Up to date',
+  ok: 'Source read',
   stale_snapshot: 'Older snapshot',
   partial: 'Partial download',
   failed: 'Download failed',
@@ -18,15 +18,18 @@ function SourceItem({ s }: { s: SourceRecord }) {
   const status = s.status ?? 'ok';
   const extra = (s.transformations?.length ?? 0) + (s.notes?.length ?? 0) > 0 || !!s.attribution;
   return (
-    <article className="src" id={s.id}>
+    <article className="src" id={s.id} tabIndex={-1}>
       <header className="src__head">
         <h4 className="src__title">
           <a href={s.url} target="_blank" rel="noopener noreferrer" className="link">
             {s.title}
           </a>
         </h4>
-        {status !== 'ok' ? <Badge variant="caution">{STATUS[status]}</Badge> : <Badge variant="sourced">Up to date</Badge>}
+        <Badge variant={status === 'ok' ? 'sourced' : 'caution'} title={STATUS[status]}>{STATUS[status]}</Badge>
       </header>
+      {s.referral?.url.startsWith('https://') && (
+        <p><a href={s.referral.url} target="_blank" rel="noopener noreferrer" className="link">{s.referral.label}</a></p>
+      )}
       <dl className="src__dl">
         {s.tableId && (
           <div>
@@ -41,7 +44,7 @@ function SourceItem({ s }: { s: SourceRecord }) {
         {s.referencePeriod && (
           <div>
             <dt className="label">Reference period</dt>
-            <dd>{formatPeriod(s.referencePeriod)}</dd>
+            <dd>{formatPeriodText(s.referencePeriod)}</dd>
           </div>
         )}
         {s.releaseDate && (

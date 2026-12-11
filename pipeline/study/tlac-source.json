@@ -1,0 +1,5 @@
+{
+  "id": "statcan-tlac-guide",
+  "surveyUrl": "https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=3123",
+  "guideUrlPrefix": "https://www.statcan.gc.ca/en/statistical-programs/document/3123_D1_V"
+}

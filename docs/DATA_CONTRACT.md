@@ -36,6 +36,8 @@ from common.contract import obs, geo, load_places, write_processed
 Domain extras: geo → `places.json` (`Place[]`, verified), `canada.topo.json`;
 work → `occupations.json` (`Occupation[]`), `wages.json` (`WageTable`), `outlooks.json` (`OutlookTable`), `vacancies.json` (`VacancyTable`);
 immigration → `programs.json` (`ProgramRecord[]`).
+The [Study contract](#study) covers the nine detail files used by school,
+occupation, permit, cost and student-budget views.
 
 ## Rules
 
@@ -90,12 +92,18 @@ are reset to defaults, including custom MBM, monthly and one-time expenses.
 Legacy links containing household/personal fields are treated the same way.
 Plain city, occupation and housing navigation is not a complete scenario and
 can retain this browser's budget. Compatible public context is carried between
-Explore, Compare and Budget. Only explicit sharing writes private amounts into a URL. Compare’s “Edit on
-Budget” transfers the scenario through the browser’s local budget store. The
-public `student=1` parameter selects the study budget. Complete share links
-can also carry a tuition override, application settings and other student costs.
-A school quote is scoped to its place and program level. Budget shares carry
-only the active quote. Compare shares carry a quote only when its place is in
+Explore, Compare and Budget. The public `student=1` parameter selects the study
+budget, for example `/budget?place=halifax&student=1` or
+`/compare?compare=toronto,halifax,winnipeg&student=1`. Compare’s “Edit on
+Budget” transfers the scenario through the browser’s local budget store and
+opens a public address.
+
+Budget’s “Share these numbers” generates a complete link. In Compare, selecting
+“Include the complete budget scenario in this page’s link” puts it in the page
+address. Both actions let a recipient read the amounts, including income,
+savings, rent, expenses, application settings and any applicable tuition quote.
+The source application stores ordinary edits locally. Budget shares carry only
+the active school quote. Compare shares carry a quote only when its place is in
 the selected comparison and its program level matches the scenario.
 
 ## Immigration publication feed
@@ -261,19 +269,35 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
 
 ## Study
 
-The Study domain publishes its directory and policy guidance under `study/`. The school directory identifies institutions by trimmed DLI number. Each campus carries the province, source city, resolved CSD and Northward place where available. Its own PGWP listing and official program details determine local counts. A school-level listing covers at least one published campus. `study_dli_count` and `study_dli_pgwp_count` count distinct numbers with mapped campuses in each place, including the separate provincial parts of Ottawa–Gatineau.
+The shared build merges the domain’s `sources.json`, `metrics.json`, `observations.json` and `insights.json` into application data. The five Study metrics have neutral polarity and refer to the actual measured CMA, provincial CMA part, CA or CSD. The manifest lists the nine additional files under `public/data/study/`. Pages request the details they use. Budget, Compare and city profiles read the provincial or territorial international tuition mean, where published, from the compact `student-budget.json`. The `international-students` insight publishes each finding’s source IDs and calculation. [Study types](../src/types/study.ts) · [Cost types](../src/types/study-costs.ts) · [Sources and coverage](STUDY.md)
 
-`study/policies.json` records a human review date, source page date, supporting quotes and a review due date 90 days later. A changed page can require a new review before Northward displays a previous interpretation. `study/match-report.json` documents the campus and institution joins. See the [source audit](STUDY.md).
+City profiles request the school and permit files when the Study section approaches the viewport, when a visitor activates its loading control or when a link opens the profile at `#study`.
+
+### Schools and policy
+
+`schools.json` identifies institutions by trimmed `dliNumber` from `ircc-dli`. Each record preserves `name`, all published `names`, the `provinces` array and the publisher’s `publicPrivate` label. A school listed under multiple provinces has a null singular `province`. Exact province/name matches in `ircc-dli-institution-types` supply `institutionType` when all listed provinces yield one stated type. Otherwise it is null.
+
+Each campus keeps its `institutionName`, `province`, original `sourceCity` and `campus` string. A multi-city row can yield several `city` components. Each carries `matchStatus`, nullable `csdId` and nullable Northward `placeId`. The campus’s own `pgwpListed` and `pgwpPrograms` (official text and a nullable details URL) determine local counts. A school-level listing covers at least one published campus. Retain the edition `sourceUpdated` and retrieval time alongside the listing. IRCC evaluates the specific program and application.
+
+`study_dli_count` and the map layer `study_dli_pgwp_count` count distinct DLI numbers within each place, including the separate provincial parts of Ottawa–Gatineau. Where an unresolved label could add a school, an observed count carries `use_with_caution`, and an otherwise unobserved count is null with `not_available`. Iqaluit has a verified zero for both school counts in this edition. `match-report.json` distinguishes matched, outside-coverage, ambiguous and unresolved city labels and records unmatched institution types. `/study/schools` and `/immigration/study` accept `q`, `province`, `place`, `sector`, `type`, `pgwp` and `page`. The Immigration entry selects the listed-program filter by default.
+
+`policies.json` records each claim’s `sourceId`, IRCC URL, supporting quotes, source page date, human review date (`checkedAt`), `reviewDue` 90 days later and `needsReview`. The eight claims in this edition were reviewed December 10, 2026, with review due March 10, 2027. The `ircc-study-policy-*` source IDs distinguish manual interpretations from automated directory checks. The official link remains available when a changed edition requires review.
+
+### Fields and education by occupation
 
 `study/pgwp-fields.json` preserves every row in IRCC’s five-column field table, including repeated codes across categories and distinct application-date conditions. CIP identifiers are strings. A missing class in the 2021 hierarchy has null parents. Parsed date windows retain their before/after boundary. The `fields` section of the matching report distinguishes official rows, unique classes and unclassified codes.
+
+Join on the six-digit `cip` (printed `NN.NNNN`) for the program class and on `category` plus `cip` for an IRCC row. `ircc-pgwp-fields` supplies the title and verbatim `studyPermitEligibility` and `pgwpEligibility` cells. The corresponding `*Windows` field is null when no unambiguous date list was parsed. Read the original cell in that case. `statcan-cip-2021` provides each class’s two-digit `series` and four-digit `subseries` with their official titles.
 
 `study/occupation-fields.json` holds Canada-wide estimates from the 2021 Census for ages 25–64. `byNoc` separates college/CEGEP or other non-university credentials from bachelor’s degrees or higher. Each series has a count, a share of all fields for that occupation and credential, confidence bounds for the count, and verified CIP prefixes for its membership. The published minimum is 25 people and 1%. IRCC’s dated list and the Census describe separate populations. The UI links exact codes within a series, including the published split members of series 30. On a weekly refresh the pipeline reuses the static Census slice. `npm run study:refresh:census` rebuilds it from the original archive.
 
 `/study/fields` accepts `?noc=`, `?q=`, `?category=` and `?page=`. `/jobs/occupation/:noc#study-routes` links to the selected occupation’s national fields.
 
-The reviewed IRCC field-list memberships are stored in `pipeline/study/fixtures/field-memberships.json` with the source edition and verification date. A refresh of that edition requires the same set of category/CIP pairs. A later edition can add memberships while retaining the verified previous list. To publish a genuine removal or change of category, independently reconcile the complete new official table, update the fixture’s edition, verification date and exact memberships in a reviewed change, and run `npm run study:refresh`. A suspect inventory leaves the last published snapshot in place. Weekly Census reuse checks every NOC against the current occupation directory and the source’s documented aggregate exclusions.
+The source is `statcan-98-10-0447-01`. `byNoc[noc].college` and `.bachelors` each have a nullable `total` and a list of retained field estimates. `countFlags` records source rounding. `unavailableSeries` identifies source-missing counts independently of the display thresholds. A missing confidence limit is null with its own flags. `cipPrefixes` selects only classified IRCC members nested within that Census group. The official alternative classification supplies the boundaries for split fields. The Census groups NOCs 00011–00015 into 00018, precluding an individual breakdown for those five occupations. The crosswalk gives broad educational context across credentials. The school can confirm the actual qualification and program code.
 
-`study/permits.json` holds monthly post-secondary permit flows from January 2016. `months` indexes each place's `monthly` and `rolling12` arrays and each province's intended-destination series. The first eleven rolling points are null. `annual` uses IRCC's separately published institution totals for complete calendar years. All historical school-location estimates use the campus directory identified by `directoryDate`.
+### School-location permit flows
+
+`study/permits.json` holds monthly post-secondary permit flows from January 2016. `ircc-study-permits-dli` measures holders whose permit took effect, including renewals, by the institution’s province. The monthly sum can count one person more than once. Student residence and enrolment cannot be recovered from this workbook. `months` indexes each place's `monthly` and `rolling12` arrays and each province's intended-destination series (`ircc-study-permits-province`). The first eleven rolling points are null. `annual` uses IRCC's separately published institution totals for complete calendar years. All historical school-location estimates use the campus directory identified by `directoryDate`.
 
 For a place, `low` is the visible count from exclusively local schools. `exclusiveHigh` adds their suppressed cells at five each. `inclusiveLow` includes visible counts from schools with a shared or uncertain footprint, and `high` includes all their possible suppressed counts. The limits describe the matched schools. The upper limits for different cities can overlap. `multiCampus` lists each contributing institution and its whole-school volume. A missing source cell leaves its affected endpoint open. A place without matched school rows has null endpoints. `suppressedCells` and `missingCells` retain the distinction.
 
@@ -281,6 +305,32 @@ The observations `study_permits_12m`, `study_permits_per_1000` and `study_permit
 
 The permit section of `study/match-report.json` identifies unmatched workbook names and their volume. Coverage divides matched school rows (with a suppression interval) by the sum of published national monthly totals over the latest twelve months. IRCC rounds each cell separately. National flow and the sum of school details can therefore differ. Provincial context comes from a separate IRCC file grouped by intended destination.
 
-The permit series conveys quality at the individual period as well as in the latest observations. A published zero retains its rounded and preliminary status. A cell suppressed by IRCC contributes a bounded interval and is identified in the accessible data and download. The map distinguishes a coloured, dashed lower-bound marker from a hollow marker with no measured rate. Its comparison context and the Study ranking report the population reference years and the campus edition applied to historical periods.
+An explicit workbook zero stays zero. Each `--` contributes the interval 0–5. A blank makes the affected aggregate unknown. Values and flags travel together into the table and CSV. Per-1,000 rates multiply each flow endpoint by 1,000 and divide by the latest positive July 1 estimate from `statcan-17-10-0148-01` for the same geography and vintage. Change uses `100 × (latest.low / baseline.high − 1)` through `100 × (latest.high / baseline.low − 1)` and requires a positive lower baseline and complete bounds. The map distinguishes a coloured, dashed lower-bound marker from a hollow marker with no measured rate.
 
 The reviewed legal-name and campus evidence used to attribute permit flows is part of the source contract. If a required supporting document becomes unavailable or changes so its recorded evidence cannot be verified, the refresh reports that source and retains the last valid Study snapshot.
+
+### Tuition and graduate income
+
+`tuition.json` stores series by `geo`, `level`, `studentStatus` and `fieldId`, with the source ID, WDS coordinate and vector. Points align with the academic years in `periods`. The source tables are `statcan-37-10-0045-01` for Canadian and international overall means (`fieldId: null`), `statcan-37-10-0005-01` for international undergraduate fields and `statcan-37-10-0006-01` for international graduate fields. Each point keeps `value`, original `status` and `symbol`, and normalized `flags`. A missing coordinate for a series/year is null with `status: "not_published"` and `not_available`. Official `..` or `...` means unavailable, `x` means suppressed and `F` means too unreliable. Preliminary and revised flags can accompany numeric values.
+
+Amounts are enrolment-weighted, current-dollar means for full-time degree programs at publicly funded degree-granting institutions. Each table’s period, release, retrieval time and preliminary years travel in `tables`. The published geography is Canada or a province/territory. The series runs from 2016/17 through preliminary 2026/27. Yukon’s latest international means are unavailable. NT and NU have no geographic member. Graduate programs mix eight- and twelve-month fees. The overall graduate mean excludes regular and executive MBAs, and TLAC excludes hospital residency programs.
+
+`tuition.byCip[cip]` gives arrays of published tuition field IDs separately for undergraduate and graduate levels. The correspondence uses the most specific verified Appendix A entries in `statcan-tlac-guide`, qualified by the official CIP class and program wording. `matchedPrefixes`, optional `credentialEvidence` and `reason` explain the result. Preserve an empty array or multiple possible members when the program details do not determine a single field. The published fee describes the whole reporting group. `match-report.tuition` provides coverage by level and geography, plus unallocated classes and reasons.
+
+`outcomes.json` uses the most recent cross-section at each horizon. Table `statcan-37-10-0281-01` measures the 2022 class after two years and `statcan-37-10-0279-01` measures the separate 2019 class after five. Both measure 2024 income in 2024 constant dollars. Geography identifies the public institution of graduation. `TE` means the three Territories combined. The population is ages 15–64 at graduation, total gender, reporting employment income in linked Canadian tax data and outside full-time study in the earnings year.
+
+Look up `horizons["2"|"5"].cells["geo.qualificationId.fieldId.studentStatus"]`, for example `ON.7.1.international`. Status `all` means Canadian and international graduates together. Each pair keeps its shared seven-member coordinate, separate count/median vectors when published, statuses, flags and any symbols. `coordinateMembers` identifies the final WDS statistic member for each measure. Counts are randomly rounded and include zero earners. Medians exclude zero earners and are rounded to $100. A published zero remains numeric. A suppressed median is null with `x`/`suppressed`. A statistic absent from a published pair is null with `not_published`/`not_available`. An absent pair has no estimate.
+
+`outcomes.byCip[cip].fieldIds` uses `statcan-cip-2021-alternative` to identify broad and narrow WDS members by code and parent. For example the “Education” members have WDS IDs 2 and 3 and classification codes 1 and 13 respectively. Follow `professionalQualificationId` and its footnote where published. Missing mappings carry a reason in the record and appear in `match-report.outcomes`. The cost explorer retains the selected province, qualification and field in its URL, and labels each horizon, population and actual geography.
+
+### Student budget and publication
+
+`student-budget.json` contains the latest international overall tuition point for each published province/territory and level in `byProvince`, with its academic year, price basis and flags. An actual school quote may override the fee for its place and program level. For other credentials or unavailable provincial means, the fee stays unknown until the user enters a quote.
+
+When a tuition reserve is enabled and the fee is unknown, the monthly total and balance are unavailable. The breakdown shows a known monthly subtotal, names the missing tuition input and calculates each line’s share against that subtotal.
+
+`permitFee` models one student application. Biometrics depend on the user’s selection (unknown, none, individual or eligible family applying together). First-year tuition, the permit and applicable biometrics enter one-time costs. The optional monthly reserve is next year’s tuition provision at one twelfth of the selected fee. The living-expense comparison uses savings after entered one-time costs, the accompanying family size including the applicant, `familyMinimums[people − 1]` for one through seven and `additionalPerson` for each further person. The table is annual, excludes tuition and transportation, and applies outside Quebec from `effectiveFrom`. Quebec uses a separate MIFI referral with no numeric minimum. Fee, funds and work references carry the IRCC edition, review due date and status. Fees or funds marked for review leave the corresponding comparison unavailable. [Complete scenarios and navigation](#complete-scenarios-and-navigation)
+
+In `sources.json`, a source may carry a labelled HTTPS `referral` with its own `url`. For `ircc-study-quebec-referral`, the primary URL, release and retrieval date belong to the verified IRCC page. The secondary URL opens the MIFI schedule. The budget keeps the provincial `sourceUpdated` and `retrievedAt` null while that schedule is unverified.
+
+Use `manifest.json` for observation periods, `sources.json` for publisher, terms, release, retrieval and transformations, and `freshness-checks.json` for machine or manual check status. A domain or validation failure in staged publication retains the previous data and writes a separate `refresh-status.json`. For an official input failure, `errors[].sourceFailures` records the source ID, canonical URL and reason. The incident survives a later successful publisher probe. [Study runbook and recovery](../pipeline/study/README.md)

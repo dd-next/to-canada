@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useJSON } from '../../data/useJSON';
 import { EmptyState } from '../ui/EmptyState';
 import { formatDate } from '../../lib/format';
@@ -20,6 +20,33 @@ function SchoolGroup({ label, entries }: { label: string; entries: { school: Stu
 }
 
 export default function PlaceStudy({ place }: { place: Place }) {
+  const section = useRef<HTMLDivElement>(null);
+  const { hash } = useLocation();
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (hash !== '#study') return;
+    setVisible(true);
+    const frame = requestAnimationFrame(() => section.current?.closest('section')?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
+  useEffect(() => {
+    if (visible || !section.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) setVisible(true);
+    }, { rootMargin: '350px 0px' });
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, [visible]);
+  return <div ref={section} tabIndex={-1}>
+    {visible || hash === '#study' ? <PlaceStudyDetails place={place} /> :
+      <button type="button" className="linkbtn" onClick={() => {
+        setVisible(true);
+        section.current?.focus({ preventScroll: true });
+      }}>Load Study details for {place.name}</button>}
+  </div>;
+}
+
+function PlaceStudyDetails({ place }: { place: Place }) {
   const feed = useJSON<SchoolDirectory>('study/schools.json');
   const groups = new Map<string, { school: StudySchool; campuses: Campus[] }[]>();
   for (const school of feed.data?.schools ?? []) {

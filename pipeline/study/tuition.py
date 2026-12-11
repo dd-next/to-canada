@@ -8,9 +8,10 @@ from common.statcan import table_url
 from study import applicant_costs, cost_fields, fields
 from study.cost_tables import (check_geography, dimensions, geography_members, missing_point,
                                open_table, read_point, source_record)
+from study.source_receipts import source_error
 
 MAIN = "37-10-0045-01"
-BY_LEVEL = {"undergraduate": "37-10-0005-01", "graduate": "37-10-0006-01"}
+BY_LEVEL = cost_fields.TUITION_TABLES
 PRICE = "Current dollars"
 FIRST_YEAR = 2016
 NOTES = [
@@ -112,7 +113,11 @@ def build(field_directory):
         per_geo = {}
         for geo, member in parsed["geographies"].items():
             if geo in geographies and member != geographies[geo]:
-                raise ValueError(f"Inconsistent tuition geography identity for {geo} in {table}")
+                first_table = next(number for number in data if geo in data[number]["geographies"])
+                raise source_error("The tuition tables publish inconsistent geography identifiers.",
+                                   (f"statcan-{first_table}", table_url(first_table)),
+                                   (f"statcan-{table}", table_url(table)),
+                                   detail=f"Inconsistent tuition geography identity for {geo} in {table}")
             geographies[geo] = member
             per_geo[geo] = {"latestPublished": 0, "latestNumeric": 0}
         for row in parsed["series"]:
@@ -128,11 +133,12 @@ def build(field_directory):
                                       "byGeography": per_geo}
     expected_provinces = main["geographies"].keys() - {"CA"}
     if by_province.keys() != expected_provinces or any(set(p) != BY_LEVEL.keys() for p in by_province.values()):
-        raise ValueError("Missing an international provincial level in the main tuition table")
+        raise source_error("Missing an international provincial level in the main tuition table.",
+                           (f"statcan-{MAIN}", table_url(MAIN)))
 
     groups, guide_source = cost_fields.load_guide(latest)
     sources.append(guide_source)
-    crosswalk = cost_fields.tuition_crosswalk(codes, standard, groups, members)
+    crosswalk = cost_fields.tuition_crosswalk(codes, standard, groups, members, guide_source["url"])
     source_id = f"statcan-{MAIN}"
     base = {"sourceId": source_id, "sourceUpdated": tables[source_id]["sourceUpdated"],
             "retrievedAt": tables[source_id]["retrievedAt"], "priceBasis": PRICE}
@@ -155,7 +161,8 @@ def build(field_directory):
         if len(owners) > 1:
             overlaps[prefix] = {"groupIds": owners, "listedByIrcc": prefix in crosswalk}
             if prefix in standard:
-                overlaps[prefix]["tuition"] = cost_fields.tuition_crosswalk([prefix], standard, groups, members)[prefix]
+                overlaps[prefix]["tuition"] = cost_fields.tuition_crosswalk(
+                    [prefix], standard, groups, members, guide_source["url"])[prefix]
     guide_report = {"sourceId": guide_source["id"], "sourceUpdated": guide_source["releaseDate"], "period": latest,
                     "groups": {g: {"label": v["label"], "cipPrefixes": sorted(v["prefixes"])} for g, v in groups.items()},
                     "overlappingPrefixes": overlaps}

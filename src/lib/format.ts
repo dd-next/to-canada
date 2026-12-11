@@ -214,6 +214,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 /** Free-text periods ('2019-Q1 to 2026-Q2 (quarterly)'): format each recognisable token, keep the rest. */
 export function formatPeriodText(text: string | null | undefined): string {
   if (!text) return DASH;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return formatDate(text);
   return text
     .replace(/\b(\d{4})-Q([1-4])\b/g, 'Q$2 $1')
     .replace(/\b(\d{4})-(\d{2})(?!-\d)\b/g, (m, y: string, mm: string) => {

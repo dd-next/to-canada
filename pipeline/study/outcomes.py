@@ -3,9 +3,11 @@ from collections import Counter
 import csv
 import re
 
+from common.statcan import table_url
 from study import cost_fields, fields
 from study.cost_tables import check_geography, dimensions, geography_members, open_table, read_point, source_record
 from study.occupation_fields import ALT_ID
+from study.source_receipts import source_error
 
 TABLES = {"2": "37-10-0281-01", "5": "37-10-0279-01"}
 DIMS = ["Geography", "Educational qualification", "Field of study", "Gender", "Age group",
@@ -139,11 +141,12 @@ def build(field_directory):
     for years, table in TABLES.items():
         with open_table(table) as (meta, download, stream):
             horizon, geos, qualifications, members, statuses, counts[years] = read_horizon(years, meta, stream)
-        crosswalk = cost_fields.outcome_crosswalk(codes, standard, members, qualifications, meta)
+            crosswalk = cost_fields.outcome_crosswalk(codes, standard, members, qualifications, meta, table)
         inventory = {"geographies": geos, "qualifications": list(qualifications.values()),
                      "fields": list(members.values()), "studentStatuses": statuses, "byCip": crosswalk}
         if shared and shared != inventory:
-            raise ValueError("Graduate cross-sections no longer share the same published classifications")
+            raise source_error("Graduate cross-sections no longer share the same published classifications.",
+                               *((f"statcan-{number}", table_url(number)) for number in TABLES.values()))
         shared = inventory
         source = source_record(table, meta, download, f"{horizon['cohort']} graduating class, "
                                f"{horizon['earningsYear']} earnings, {horizon['priceBasis']}", [

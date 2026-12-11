@@ -9,6 +9,7 @@ from urllib.parse import urljoin, urlsplit
 from common.fetch import fetch, meta_for
 from study.dli import PUBLISHER, parse_source_date
 from study.policy import RECORDS
+from study.source_receipts import source_input
 
 FEE_ID = "ircc-study-policy-fees"
 FUNDS_ID = "ircc-study-policy-funds"
@@ -171,10 +172,12 @@ def parse_work_hours(page):
 
 
 def policy_reference(source, html, path, due, today):
-    updated = parse_source_date(html)
+    with source_input(source["id"], source["url"], "The official applicant guidance date or retrieval receipt could not be verified."):
+        updated = parse_source_date(html)
+        retrieved = meta_for(path)["retrievedAt"]
     review = updated != source["modified"] or today >= due
     return {"sourceId": source["id"], "url": source["url"], "sourceUpdated": updated,
-            "retrievedAt": meta_for(path)["retrievedAt"], "status": "partial" if review else "ok",
+            "retrievedAt": retrieved, "status": "partial" if review else "ok",
             "needsReview": review, "reviewDue": due.isoformat()}
 
 
@@ -186,20 +189,27 @@ def build():
     refs, pages = {}, {}
     for key, source_id in (("fees", FEE_ID), ("funds", FUNDS_ID), ("work", WORK_ID)):
         source = sources[source_id]
-        path = fetch(source["url"], max_age_days=7)
-        html = path.read_text(encoding="utf-8-sig")
-        pages[key] = ApplicantPage(html)
+        with source_input(source_id, source["url"], "The official applicant guidance or its modification date could not be verified."):
+            path = fetch(source["url"], max_age_days=7)
+            html = path.read_text(encoding="utf-8-sig")
+            pages[key] = ApplicantPage(html)
         refs[key] = policy_reference(source, html, path, due, today)
-    amounts = {**parse_fees(pages["fees"]), **parse_funds(pages["funds"], today),
-               "workHours": parse_work_hours(pages["work"])}
-    biometric = unique_link(pages["fees"], refs["fees"]["url"], "www.canada.ca", "/biometrics/need-biometrics.html")
-    path = fetch(biometric, max_age_days=7)
-    html = path.read_text(encoding="utf-8-sig")
-    if "Find out if you need to give biometrics" not in normalized(ApplicantPage(html).words):
-        raise ValueError("IRCC biometric eligibility page changed")
-    refs["biometrics"] = {"sourceId": BIOMETRICS_ID, "url": biometric, "sourceUpdated": parse_source_date(html),
-                          "retrievedAt": meta_for(path)["retrievedAt"], "status": "ok"}
-    quebec = unique_link(pages["funds"], refs["funds"]["url"], "www.quebec.ca", "/required-conditions/costs-studies")
+    with source_input(FEE_ID, refs["fees"]["url"], "The permit or biometrics fee schedule and its official referral could not be verified."):
+        amounts = parse_fees(pages["fees"])
+        biometric = unique_link(pages["fees"], refs["fees"]["url"], "www.canada.ca", "/biometrics/need-biometrics.html")
+    with source_input(FUNDS_ID, refs["funds"]["url"], "The applicable IRCC living-expense schedule and family-size amounts could not be verified."):
+        amounts.update(parse_funds(pages["funds"], today))
+    with source_input(WORK_ID, refs["work"]["url"], "The IRCC work-hours guidance for regular terms and scheduled breaks could not be verified."):
+        amounts["workHours"] = parse_work_hours(pages["work"])
+    with source_input(BIOMETRICS_ID, biometric, "The IRCC biometrics requirements page or its modification date could not be verified."):
+        path = fetch(biometric, max_age_days=7)
+        html = path.read_text(encoding="utf-8-sig")
+        if "Find out if you need to give biometrics" not in normalized(ApplicantPage(html).words):
+            raise ValueError("IRCC biometric eligibility page changed")
+        refs["biometrics"] = {"sourceId": BIOMETRICS_ID, "url": biometric, "sourceUpdated": parse_source_date(html),
+                              "retrievedAt": meta_for(path)["retrievedAt"], "status": "ok"}
+    with source_input(QUEBEC_ID, refs["funds"]["url"], "The IRCC referral to Quebec's financial requirements could not be verified."):
+        quebec = unique_link(pages["funds"], refs["funds"]["url"], "www.quebec.ca", "/required-conditions/costs-studies")
     refs["quebec"] = {"sourceId": QUEBEC_ID, "url": quebec, "sourceUpdated": None, "retrievedAt": None,
                       "status": "partial", "referralUrl": refs["funds"]["url"],
                       "referralUpdated": refs["funds"]["sourceUpdated"], "referralRetrievedAt": refs["funds"]["retrievedAt"]}
@@ -212,7 +222,9 @@ def build():
         {"id": QUEBEC_ID, "title": "Quebec financial requirements — IRCC referral to MIFI", "publisher": PUBLISHER,
          "url": refs["funds"]["url"], "licence": LICENCE, "releaseDate": refs["funds"]["sourceUpdated"],
          "retrievedAt": refs["funds"]["retrievedAt"], "status": "partial",
-         "notes": [f"IRCC directs Quebec applicants to {quebec}. On December 10, 2026 the MIFI page "
-                   "returned HTTP 405. Its numerical thresholds and revision date were unavailable."]},
+         "referral": {"label": "Quebec financial requirements (MIFI)", "url": quebec},
+         "notes": ["The release and retrieval dates refer to the IRCC page that links to Quebec. "
+                   "On December 10, 2026 the MIFI page returned HTTP 405. Its numerical thresholds "
+                   "and revision date were unavailable."]},
     ]
     return {**amounts, "sources": refs}, records

@@ -80,6 +80,17 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       const fee = page.getByRole('textbox', { name: 'First-year tuition', exact: true });
       await page.waitForFunction(v => [...document.querySelectorAll('input')].some(input => input.value === v),
         data.byProvince.NS.undergraduate.value.toLocaleString('en-CA'));
+      const programLevel = page.getByLabel('Program level for tuition');
+      await programLevel.selectOption('other');
+      const breakdown = page.getByRole('region', { name: 'Where the monthly money goes' });
+      await breakdown.getByText(/monthly tuition reserve/i).first().waitFor();
+      const footer = await breakdown.locator('tfoot').innerText();
+      assert.match(footer, /known|subtotal|incomplete/i);
+      assert.doesNotMatch(footer, /^total\b/i);
+      assert.match(await breakdown.getByRole('img').getAttribute('aria-label'), /known|subtotal|incomplete/i);
+      await programLevel.selectOption('undergraduate');
+      await page.waitForFunction(v => [...document.querySelectorAll('input')].some(input => input.value === v),
+        data.byProvince.NS.undergraduate.value.toLocaleString('en-CA'));
       await fee.fill('24001');
       await fee.press('Tab');
       await page.getByLabel('Biometrics for this application').selectOption('individual');

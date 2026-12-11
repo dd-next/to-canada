@@ -24,6 +24,41 @@ const routes = [
   ['whitehorse', '/place/whitehorse'],
 ];
 
+async function checkCityStudyLoading(browser, width) {
+  const viewport = { width, height: width === 390 ? 844 : 950 };
+  for (const [route, city] of [['/place/gatineau', 'Gatineau'], ['/place/toronto#study', 'Toronto']]) {
+    const page = await browser.newPage({ viewport });
+    const downloads = [];
+    const errors = [];
+    page.on('pageerror', err => errors.push(err.message));
+    page.on('request', request => {
+      const file = new URL(request.url()).pathname.match(/\/data\/study\/(schools|permits)\.json$/);
+      if (file) downloads.push(file[1]);
+    });
+    try {
+      await page.goto(base + route);
+      await page.getByRole('heading', { name: city, exact: true, level: 1 }).waitFor();
+      const section = page.locator('#study');
+      await section.waitFor({ state: 'attached' });
+      await page.waitForLoadState('networkidle');
+      if (city === 'Gatineau') {
+        assert.ok((await section.boundingBox()).y > viewport.height);
+        assert.deepEqual(downloads, [], 'A cold city visit downloaded below-fold Study details');
+        await section.scrollIntoViewIfNeeded();
+      }
+      await section.getByRole('heading', { name: 'Study permits in ' + city, exact: true }).waitFor();
+      await section.locator('details.study-group').first().waitFor();
+      assert.deepEqual(downloads.sort(), ['permits', 'schools']);
+      if (city === 'Toronto') {
+        const { y } = await section.boundingBox();
+        assert.ok(y >= 0 && y < viewport.height / 2, 'Direct #study missed the city section');
+      }
+      assert.deepEqual(errors, []);
+    } finally { await page.close(); }
+  }
+  console.log(width + 'px cold city defers school and permit files; scrolling and direct #study load both');
+}
+
 async function main() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
     args: ['--no-sandbox', '--disable-dev-shm-usage'] });
@@ -249,21 +284,36 @@ async function main() {
         JSON.parse(fs.readFileSync('public/data/insights/international-students.json', 'utf8')).title);
     }
     await require('./check-study-costs-browser.cjs')(browser, base, JSON.parse(fs.readFileSync('public/data/study/student-budget.json', 'utf8')));
+    await require('./check-study-sources-browser.cjs')(page, go);
+    for (const width of [1440, 390]) await checkCityStudyLoading(browser, width);
     const retained = await browser.newPage();
     try {
-      const id = 'study-seneca-governance';
-      const source = JSON.parse(fs.readFileSync('public/data/sources.json', 'utf8')).find(s => s.id === id);
+      const sources = new Map(JSON.parse(fs.readFileSync('public/data/sources.json', 'utf8')).map(s => [s.id, s]));
+      const seneca = sources.get('study-seneca-governance');
+      const guide = sources.get('statcan-tlac-guide');
+      const surveyUrl = 'https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=3123';
+      const reason = 'Official source unavailable (HTTP 503).';
       await retained.route('**/data/refresh-status.json', route => route.fulfill({
         json: { status: 'error', finishedAt: '2026-12-10T12:00:00Z', domains: ['study'],
-          errors: [{ step: 'study', sourceFailures: [{ sourceId: id, reason: 'Official source unavailable (HTTP 503).',
-            url: 'https://example.invalid/unverified' }] }, { step: 'publish', error: 'Publication unavailable' }] },
+          errors: [{ step: 'study', sourceFailures: [
+            { sourceId: seneca.id, reason, url: 'https://example.invalid/unverified' },
+            { sourceId: guide.id, reason, url: surveyUrl },
+          ] }, { step: 'publish', error: 'Publication unavailable' }] },
       }));
-      await retained.goto(base + '/sources');
-      const status = retained.getByRole('status').filter({ hasText: 'previous validated snapshot is retained' });
-      const official = status.getByRole('link', { name: new RegExp(id) });
-      await official.waitFor();
-      assert.equal(await official.getAttribute('href'), source.url);
-      assert.ok((await status.innerText()).includes('HTTP 503') && (await status.innerText()).includes('Publication unavailable'));
+      for (const width of [1440, 390]) {
+        await retained.setViewportSize({ width, height: width === 390 ? 844 : 950 });
+        await retained.goto(base + '/sources');
+        const status = retained.getByRole('status').filter({ hasText: 'previous validated snapshot is retained' });
+        const senecaLink = status.getByRole('link', { name: `${seneca.publisher} (${seneca.id})`, exact: true });
+        const surveyLink = status.getByRole('link', { name: `${guide.publisher} (${guide.id})`, exact: true });
+        assert.equal(await senecaLink.getAttribute('href'), seneca.url);
+        assert.equal(await surveyLink.getAttribute('href'), surveyUrl);
+        assert.equal(await retained.locator('#statcan-tlac-guide h4 a').getAttribute('href'), guide.url);
+        assert.notEqual(guide.url, surveyUrl);
+        await surveyLink.focus();
+        assert.ok(await surveyLink.evaluate(link => link === document.activeElement));
+        assert.ok((await status.innerText()).includes('HTTP 503') && (await status.innerText()).includes('Publication unavailable'));
+      }
     } finally { await retained.close(); }
     assert.deepEqual(errors, []);
     console.log('School filters and campus links, field searches and date windows, Census source values, keyboard NOC selection and occupation deep links passed. Clean Chromium console.');

@@ -303,6 +303,8 @@ export interface SourceRecord {
   tableId?: string;
   /** Human landing page. */
   url: string;
+  /** Official destination linked by a source. Retrieval dates belong to the source above. */
+  referral?: { label: string; url: string };
   /** Machine endpoint actually used. */
   downloadUrl?: string;
   /** Source release / last-updated date as published. */

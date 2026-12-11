@@ -1,6 +1,7 @@
-import type { FreshnessEntry, RefreshStatus, SourceCheck } from '../../types/contract';
+import type { FreshnessEntry, RefreshStatus, SourceCheck, SourceRecord } from '../../types/contract';
 import { useCore } from '../../data/core';
 import { formatDate, formatPeriod, formatPopulationPeriod } from '../../lib/format';
+import tlac from '../../../pipeline/study/tlac-source.json';
 
 /** One row per data family: newest period in the snapshot, the publisher's release date and when we retrieved it. */
 export function FreshnessTable({ entries }: { entries: FreshnessEntry[] }) {
@@ -20,7 +21,7 @@ export function FreshnessTable({ entries }: { entries: FreshnessEntry[] }) {
             </a>
           </span>
           <span className="fresh__period num" role="cell" data-label="Latest period">
-            {/^\d{4}-\d{2}-\d{2}$/.test(f.latestPeriod) ? formatPopulationPeriod(f.latestPeriod) : formatPeriod(f.latestPeriod, f.periodType)}
+            {f.id === 'population-estimates' ? formatPopulationPeriod(f.latestPeriod) : formatPeriod(f.latestPeriod, f.periodType)}
           </span>
           <span role="cell" data-label="Released">
             {f.releaseDate ? formatDate(f.releaseDate) : 'Not published / unknown'}
@@ -32,6 +33,16 @@ export function FreshnessTable({ entries }: { entries: FreshnessEntry[] }) {
       ))}
     </div>
   );
+}
+
+function incidentLink(source: SourceRecord, url?: string): string | undefined {
+  if (source.id === tlac.id && url) {
+    if (url === tlac.surveyUrl) return tlac.surveyUrl;
+    // The guide reader accepts only this official document series with a numeric version.
+    if (url.startsWith(tlac.guideUrlPrefix) && /^\d+$/.test(url.slice(tlac.guideUrlPrefix.length))) return url;
+  }
+  if (url === source.downloadUrl && url?.startsWith('https://')) return source.downloadUrl;
+  return source.url.startsWith('https://') ? source.url : undefined;
 }
 
 /** Check times describe publisher probes, never the age of the values themselves. */
@@ -49,8 +60,9 @@ export function SourceChecks({ entries, refresh }: { entries: SourceCheck[]; ref
           {error.step}{error.error && ' · ' + error.error}
           {error.sourceFailures?.map(failure => {
             const source = sourceById.get(failure.sourceId);
+            const href = source && incidentLink(source, failure.url);
             return <div key={failure.sourceId}>
-              {source?.url.startsWith('https://') ? <a className="link" href={source.url}>{source.publisher} ({source.id})</a>
+              {source && href ? <a className="link" href={href}>{source.publisher} ({source.id})</a>
                 : failure.sourceId}{' · '}{failure.reason}
             </div>;
           })}
