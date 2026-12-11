@@ -35,3 +35,11 @@ The reviewer confirmed that the DLI outage retained 215 JSON files and kept its 
 ### Second correction
 
 The TLAC reader and Sources now share the official SDDS 3123 survey address and the versioned guide URL used by that survey. An incident can open the verified discovery page or the exact relevant guide edition. The registry keeps its published edition. An unrecognized address falls back to the registered source. The original implementer exercised the actual 503 receipt with keyboard activation at both widths and reproduced the existing V16 source record from the guide’s 22 Appendix A categories. The published data did not require regeneration.
+
+## Final independent verdict — PASS
+
+The third pass verified `14503562d3ffff675df2639650199007b6866116` against feature base `a174cc1c2bbb0439ca72de96f760db5eb6458e45` and integration base `b636c2dfa5c87a762cff7ef2b1727fb0b30b06c1`. Two Major and four Minor findings were resolved across three passes. The open inventory is zero at every severity.
+
+The reviewer caused the actual guide reader to receive an HTTP 503 during a staged refresh. The 215 checked JSON files retained their bytes. Keyboard activation opened the exact official survey URL at 1440 and 390 pixels. Seven incident-link cases passed at each width, including an unknown source or unverified address. The registry preserved the V16 guide, its February 18 release, December 10 retrieval and 2026/27 reference period. The original 69,616-byte guide reproduced all 22 Appendix A groups.
+
+All 24 workflow checks, 61 Study tests, 85 application-wide original-source checks and the production build passed. Direct comparisons reconciled 5,620 tuition values, 944 graduate measures and 1,677 provincial permit cells. The optional LMIA run reproduced 448,552 rows and 40 periods. All 14 routes rendered at both widths with clean consoles and no horizontal overflow. The nine public Study details, 28 screenshots and generated LMIA README block matched the second candidate byte for byte. The previous five fixes, private share round trips and ordinary navigation all passed again.
