@@ -319,6 +319,8 @@
   }
 }
 @media (max-width: 359.98px) {
+  .topbar__brand { padding-inline: var(--s-2); }
+  .tray__btn { padding-inline: var(--s-2); }
   .topbar__menu-btn { flex-direction: column; justify-content: center; gap: var(--s-0); }
 }
 
