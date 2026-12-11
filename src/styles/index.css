@@ -1,10 +1,10 @@
 /*
- * Northward styles. Fonts are bundled from @fontsource (no external hosts):
- *  - Archivo Variable (wght + wdth) for display and UI
+ * Site styles. Fonts are bundled from @fontsource (no external hosts):
+ *  - Inter Tight Variable (wght) for display and UI
  *  - Newsreader Variable (wght + opsz) for editorial explanations
  *  - IBM Plex Mono for compact data labels
  */
-@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/inter-tight';
 @import '@fontsource-variable/newsreader/standard.css';
 @import '@fontsource-variable/newsreader/standard-italic.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
