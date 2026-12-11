@@ -1,3 +1,4 @@
+import { PRODUCT } from '../config';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useCore } from '../data/core';
@@ -35,7 +36,7 @@ export default function SourcesPage() {
         level={1}
         kicker="Sources and methods"
         title="Where the numbers come from"
-        dek="Every figure in Northward is read from an official open dataset and keeps its source, period and geography. This page lists the sources, shows what is covered, and explains the rules we follow."
+        dek={`Every figure in ${PRODUCT.name} is read from an official open dataset and keeps its source, period and geography. This page lists the sources, shows what is covered, and explains the rules we follow.`}
       />
       <nav className="srcpage__toc" aria-label="On this page">
         <a href="#freshness">Data freshness</a>

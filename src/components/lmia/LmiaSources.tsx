@@ -1,3 +1,4 @@
+import { PRODUCT } from '../../config';
 import type { LmiaMetadata } from '../../types/lmia';
 import { Disclosure } from '../ui/Disclosure';
 import { formatDate, formatNumber } from '../../lib/format';
@@ -44,7 +45,7 @@ export default function LmiaSources({ metadata }: { metadata: LmiaMetadata }) {
           <details className="lmia__provenance"><summary>Resource identity</summary><p>Catalogue resource: <code>{resource.id}</code></p>{resource.sha256 && <p>SHA-256: <code>{resource.sha256}</code></p>}</details>
         </li>)}</ul></details>}
         {metadata.excludedResources.length > 0 && <details className="lmia__release-details"><summary>Alternative or excluded files ({metadata.excludedResources.length})</summary><ul className="lmia__release-list">{metadata.excludedResources.map((resource, index) => <li key={`${resource.id}-${index}`}><a className="link" href={safeSourceUrl(resource.url)} target="_blank" rel="noopener noreferrer">{resource.name}</a><p>{resource.reason}</p></li>)}</ul></details>}
-        <p className="lmia__licence-note">Contains information licensed under the Open Government Licence – Canada. Northward is independent of the Government of Canada.</p>
+        <p className="lmia__licence-note">Contains information licensed under the Open Government Licence – Canada. {PRODUCT.name} is independent of the Government of Canada.</p>
       </Disclosure>
     </section>
   );
