@@ -21,3 +21,13 @@ All 24 workflow checks, production build, direct Study and 85 application-wide o
 - With Halifax college tuition unspecified and the reserve enabled, the breakdown labelled $3,406 as the known monthly subtotal, explained the missing reserve and labelled percentages as shares of known spending. The accessible chart used the same subtotal.
 - The partial Quebec source kept federal retrieval provenance and gained a labelled MIFI link. Direct and in-page Sources fragments reached the requested record and its keyboard-accessible referral at both viewport sizes.
 - All nine Study payloads matched the first candidate’s statistical values and coverage. The refreshed source registry added the provincial referral. The complete Census rebuild, 85 application-wide source checks, full workflow and 14-route Chromium run passed on the corrected output.
+
+## Second independent verdict — FAIL on `1c7a19d`
+
+The same reviewer closed both Major and all three Minor findings from the first review. One new Minor remained. There were zero open Blocker, Major or Nit findings.
+
+| Severity | Candidate location | Reproduction and requested correction |
+| --- | --- | --- |
+| Minor | `src/components/sources/FreshnessTable.tsx:53` | When Statistics Canada’s TLAC survey discovery page returned HTTP 503, the receipt identified that page. The incident link opened the last published respondent guide instead, at both viewport sizes. Open the verified official URL from the incident, keep its publisher label and preserve the published guide entry in the registry. |
+
+The reviewer confirmed that the DLI outage retained 215 JSON files and kept its incident after recovery, nested failures identified the right publisher and three local errors had no publisher attribution. Cold Gatineau visits requested zero detail bytes. Scrolling, a keyboard fallback without an observer and the Toronto fragment loaded each file once. For Halifax, specifying $14,400 in annual tuition changed a $3,406 known subtotal to a $4,606 complete total. Both Quebec links were reachable and its provincial dates remained unknown. The direct source checks, 61 Study tests, all 24 workflow commands, build, private sharing and all 14 routes at both widths passed. The reviewer independently reproduced original values for schools, permits, tuition and both graduate cohorts.
