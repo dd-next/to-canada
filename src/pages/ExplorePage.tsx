@@ -375,7 +375,8 @@ export default function ExplorePage() {
       <aside className="xp" aria-label="Explorer controls and place list">
         <div className="xp__intro">
           <p className="xp__kicker">
-            {plural(core.places.length, 'Canadian city', 'Canadian cities')} on one honest scale — every number traced to the official table it came from.
+            <span className="xp__intro-title">{plural(core.places.length, 'Canadian city', 'Canadian cities')}</span>{' '}
+            on one honest scale — every number traced to the official table it came from.
           </p>
         </div>
 

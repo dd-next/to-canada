@@ -39,7 +39,7 @@
   transition: fill var(--t-fast) var(--ease);
 }
 .map__province:hover {
-  fill: #e1d8c7;
+  fill: var(--paper-3);
 }
 .map__borders {
   fill: none;
@@ -184,7 +184,7 @@
   transition: right var(--t-med) var(--ease);
 }
 .map__controls .icon-btn + .icon-btn {
-  margin-top: -1.5px;
+  margin-top: calc(-1 * var(--rule-w));
 }
 .map__hint {
   position: absolute;
@@ -229,44 +229,48 @@
   left: 0;
   z-index: var(--z-map-overlay);
   max-width: min(48%, 560px);
-  padding: var(--s-4) var(--s-5) var(--s-3);
-  background: rgb(246 236 227 / 0.9);
-  border-right: var(--rule-hair);
-  border-bottom: var(--rule-hair);
+  padding: var(--s-5) var(--s-5-5);
+  background: var(--paper);
+  border-right: var(--rule);
+  border-bottom: var(--rule);
   pointer-events: none;
 }
 .map-title .label {
   color: var(--ink-2);
 }
 .map-title__h {
-  margin-top: 6px;
+  margin-top: var(--s-2);
   font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 78%;
-  font-size: clamp(2rem, 1.2rem + 2.2vw, 3.4rem);
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-weight: var(--weight-heading);
+  font-size: var(--fs-title);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-title);
   color: var(--ink);
 }
 .map-title__sub {
-  display: block;
-  font-size: 0.5em;
-  font-weight: 800;
-  font-stretch: 90%;
-  letter-spacing: 0;
+  display: inline;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
   color: var(--accent);
-  margin-top: 4px;
   text-transform: none;
-  line-height: 1.05;
+  line-height: inherit;
+  margin-inline-start: 0.2em;
 }
 .map-title__sub--long {
-  font-size: 0.4em;
+  font-size: var(--fs-lg);
   line-height: 1.15;
+  display: block;
+  margin-inline-start: 0;
+  margin-top: var(--s-2);
+  letter-spacing: var(--tracking-heading);
 }
 .map-title__period {
-  margin-top: 8px;
+  margin-top: var(--s-2);
   color: var(--ink-2);
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  line-height: var(--lh-serif);
 }
 .map.has-banner .map-title {
   top: 44px;
@@ -294,7 +298,7 @@
   border-left: 6px solid var(--accent);
 }
 .map-banner strong {
-  font-weight: 750;
+  font-weight: var(--weight-heading);
 }
 .map-banner__text {
   min-width: 0;
@@ -345,8 +349,7 @@
 }
 .tip__name {
   font-family: var(--font-display);
-  font-weight: 850;
-  font-stretch: 90%;
+  font-weight: var(--weight-heading);
   font-size: var(--fs-lg);
   line-height: 1;
 }
@@ -368,8 +371,7 @@
 }
 .tip__value {
   font-family: var(--font-display);
-  font-weight: 850;
-  font-stretch: 85%;
+  font-weight: var(--weight-heading);
   font-size: 1.75rem;
   line-height: 1.05;
 }
@@ -378,7 +380,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 2px;
-  font-weight: 750;
+  font-weight: var(--weight-heading);
   font-size: var(--fs-sm);
 }
 .tip__missing-mark {
@@ -396,7 +398,7 @@
   margin-top: 3px;
   font-family: var(--font-label);
   font-size: 0.625rem;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--ochre-ink);
 }
@@ -422,35 +424,35 @@
   width: 300px;
   transition: right var(--t-med) var(--ease);
   max-width: calc(100% - 32px);
-  padding: 12px 14px 12px;
+  padding: var(--s-4);
   background: var(--paper-hi);
   border: var(--rule);
 }
 .legend__head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--s-2);
 }
 .legend__title {
   font-family: var(--font-label);
-  font-weight: 600;
+  font-weight: var(--weight-label);
   font-size: var(--fs-2xs);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   line-height: 1.35;
 }
 .legend__toggle {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--s-1);
   flex: none;
-  height: 22px;
-  padding: 0 4px 0 6px;
+  height: var(--control-h-sm);
+  padding: 0 var(--s-2);
   border: var(--rule);
   font-family: var(--font-label);
-  font-size: 0.625rem;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   position: relative;
 }
@@ -495,7 +497,7 @@
   flex: 1 1 0;
 }
 .legend__swatch + .legend__swatch {
-  border-left: 1px solid rgb(31 29 26 / 0.35);
+  border-left: var(--rule-w) solid var(--hair-2);
 }
 .legend__ticks {
   position: relative;
@@ -633,7 +635,7 @@
 }
 .legend--compact {
   width: 248px;
-  padding: 9px 11px 9px;
+  padding: var(--s-4);
 }
 .legend--compact .legend__ticks span {
   font-size: 0.59375rem;
