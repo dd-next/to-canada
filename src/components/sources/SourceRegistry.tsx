@@ -18,7 +18,7 @@ function SourceItem({ s }: { s: SourceRecord }) {
   const status = s.status ?? 'ok';
   const extra = (s.transformations?.length ?? 0) + (s.notes?.length ?? 0) > 0 || !!s.attribution;
   return (
-    <article className="src" id={s.id}>
+    <article className="src" id={s.id} tabIndex={-1}>
       <header className="src__head">
         <h4 className="src__title">
           <a href={s.url} target="_blank" rel="noopener noreferrer" className="link">
@@ -27,6 +27,9 @@ function SourceItem({ s }: { s: SourceRecord }) {
         </h4>
         <Badge variant={status === 'ok' ? 'sourced' : 'caution'} title={STATUS[status]}>{STATUS[status]}</Badge>
       </header>
+      {s.referral?.url.startsWith('https://') && (
+        <p><a href={s.referral.url} target="_blank" rel="noopener noreferrer" className="link">{s.referral.label}</a></p>
+      )}
       <dl className="src__dl">
         {s.tableId && (
           <div>

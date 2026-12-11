@@ -68,7 +68,10 @@ export function BudgetResults({ result, income, savings, placeName, rentMissing 
   const nothing = r.monthlySpending === 0 && !rentMissing && r.breakdown.length === 0;
   const balance = r.monthlyBalance;
   const required = r.missingRequiredRecurring;
-  const missingMonthly = required.length ? `Enter ${list(required.map(x => x.toLowerCase()))} to complete the total.` : undefined;
+  const missingLabels = required.map(label => label === 'Monthly tuition reserve' ? 'first-year tuition for the monthly tuition reserve' : label.toLowerCase());
+  const missingMonthly = required.length ? `Enter ${list(missingLabels)} to complete the total.` : undefined;
+  const incomplete = r.missingRecurring.length > 0;
+  const subtotalNote = incomplete ? `Percentages are shares of known monthly spending. ${missingMonthly ?? `Missing amounts include ${list(r.missingRecurring.map(label => label.toLowerCase()))}.`}` : undefined;
   const missingArrival = r.missingOneTime.length ? `Complete ${list(r.missingOneTime.map(x => x.toLowerCase()))} to see the total.` : undefined;
   const shortfall = r.savingsAfterArrival !== null && r.savingsAfterArrival < 0;
   return (
@@ -76,7 +79,7 @@ export function BudgetResults({ result, income, savings, placeName, rentMissing 
       <div className="bres__live" aria-live="polite" aria-atomic="false">
         <div className="bres__grid">
           <Big
-            label="Monthly spending"
+            label={incomplete && !missingMonthly ? 'Known monthly subtotal' : 'Monthly spending'}
             value={missingMonthly ? '—' : formatCAD(r.monthlySpending)}
             hint={missingMonthly ?? (r.missingRecurring.length ? `Incomplete — no amount for ${list(r.missingRecurring.map((m) => m.toLowerCase()))}.` : nothing ? 'Nothing entered yet.' : undefined)}
           />
@@ -115,17 +118,18 @@ export function BudgetResults({ result, income, savings, placeName, rentMissing 
 
       <section className="bres__breakdown" aria-label="Where the monthly money goes">
         <h3 className="label">Where each month goes{placeName ? ` in ${placeName}` : ''}</h3>
+        {subtotalNote && <p className="bres__note">{subtotalNote}</p>}
         {r.breakdown.length === 0 ? (
           <p className="bres__empty">Monthly lines will appear here as you enter them.</p>
         ) : (
           <>
-            <div className="bbar" role="img" aria-label={`Monthly spending of ${formatCAD(r.monthlySpending)}: ${r.breakdown.slice(0, 4).map((b) => `${b.label} ${formatPercent(b.share * 100, 0)}`).join(', ')}${r.breakdown.length > 4 ? ' and others' : ''}`}>
+            <div className="bbar" role="img" aria-label={`${incomplete ? 'Known monthly subtotal' : 'Monthly spending'} of ${formatCAD(r.monthlySpending)}. ${r.breakdown.slice(0, 4).map((b) => `${b.label} ${formatPercent(b.share * 100, 0)}`).join(', ')}${r.breakdown.length > 4 ? ' and others' : ''}. ${subtotalNote ?? ''}`}>
               {r.breakdown.map((b, i) => (
                 <span key={b.id} className="bbar__seg" style={{ width: `${Math.max(b.share * 100, 0.4)}%`, background: LINE_COLORS[i % LINE_COLORS.length] }} title={`${b.label}: ${formatCAD(b.amount)}`} />
               ))}
             </div>
             <table className="data-table bbar__table">
-              <caption className="sr-only">Monthly spending by line</caption>
+              <caption className="sr-only">{incomplete ? 'Known monthly spending by line' : 'Monthly spending by line'}</caption>
               <thead>
                 <tr>
                   <th scope="col">Line</th>
@@ -133,7 +137,7 @@ export function BudgetResults({ result, income, savings, placeName, rentMissing 
                     Per month
                   </th>
                   <th scope="col" className="n">
-                    Share
+                    {incomplete ? 'Share of known subtotal' : 'Share'}
                   </th>
                   <th scope="col">Basis</th>
                 </tr>
@@ -155,7 +159,7 @@ export function BudgetResults({ result, income, savings, placeName, rentMissing 
               </tbody>
               <tfoot>
                 <tr>
-                  <th scope="row">{rentMissing ? 'Total without rent' : 'Total'}</th>
+                  <th scope="row">{incomplete ? 'Known monthly subtotal' : 'Total'}</th>
                   <td className="n">{formatCAD(r.monthlySpending)}</td>
                   <td className="n">100%</td>
                   <td />

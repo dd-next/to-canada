@@ -5,10 +5,20 @@ const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const day = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const sourceDate = iso => day.format(new Date(iso.slice(0, 10) + 'T00:00:00Z'));
 
+async function checkRegistryLanding(page, id) {
+  await page.waitForFunction(id => {
+    const link = document.getElementById(id)?.querySelector('h4 a');
+    const box = link?.getClientRects()[0];
+    if (!box || box.top < 0 || box.bottom > window.innerHeight) return false;
+    return link.contains(document.elementFromPoint(box.left + 4, box.top + box.height / 2));
+  }, id);
+}
+
 module.exports = async function checkStudySources(page, go) {
   const records = read('data/processed/study/sources.json');
   const checks = new Map(read('public/data/freshness-checks.json').map(s => [s.sourceId, s]));
   const observations = read('public/data/observations.json');
+  const funds = read('public/data/study/student-budget.json').sources.quebec;
   const sourceStatus = { ok: 'Source read', partial: 'Partial download', failed: 'Download failed', stale_snapshot: 'Older snapshot' };
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
@@ -35,9 +45,23 @@ module.exports = async function checkStudySources(page, go) {
       const row = families.locator('a[href="#' + id + '"]').locator('../..');
       assert.equal(await row.getByRole('cell').nth(1).innerText(), sourceDate(records.find(s => s.id === id).releaseDate));
     }
-    const quebec = registry.locator('#ircc-study-quebec-referral');
+    const id = 'ircc-study-quebec-referral';
+    await publisher.locator('a[href="#' + id + '"]').press('Enter');
+    await checkRegistryLanding(page, id);
+    const direct = await page.context().browser().newPage({ viewport: page.viewportSize() });
+    try {
+      await direct.goto(page.url());
+      await direct.waitForLoadState('networkidle');
+      await checkRegistryLanding(direct, id);
+    } finally { await direct.close(); }
+    const quebec = registry.locator('#' + id);
     await quebec.getByRole('button', { name: 'What we did with it' }).press('Enter');
     await quebec.getByRole('listitem').filter({ hasText: /MIFI page returned HTTP 405/ }).waitFor();
+    const referral = quebec.getByRole('link', { name: /MIFI|Quebec financial requirements/i }).filter({ hasNotText: /IRCC referral/i });
+    assert.equal(await referral.getAttribute('href'), funds.url);
+    assert.equal(await quebec.locator('h4 a').getAttribute('href'), funds.referralUrl);
+    await referral.focus();
+    assert.equal(await referral.evaluate(link => document.activeElement === link), true);
     const matrix = page.getByRole('region', { name: 'Coverage by place and domain' }).getByRole('table');
     const names = await matrix.getByRole('columnheader').allTextContents();
     const study = names.findIndex(name => name.startsWith('Study'));

@@ -12,6 +12,7 @@ from openpyxl import load_workbook
 
 from common.fetch import fetch, meta_for
 from immigration.common_i import PROV_NAME
+from study.source_receipts import source_input
 
 DLI_URL = ("https://www.canada.ca/en/immigration-refugees-citizenship/services/"
            "study-canada/study-permit/prepare/designated-learning-institutions-list.html")
@@ -216,6 +217,7 @@ def parse_rows(payload: dict, html_inventory: Counter) -> list[dict]:
     return result
 
 
+@source_input("ircc-dli", DLI_URL, "The IRCC directory and its campus rows could not be read and reconciled.")
 def read_directory(max_age_days: float | None = None) -> tuple[str, str, list[dict], str]:
     page = fetch(DLI_URL, max_age_days=max_age_days)
     updated, url, inventory = parse_page(page.read_text(encoding="utf-8"))
@@ -290,6 +292,7 @@ def parse_type_sheet(rows) -> tuple[list[tuple], str, str, str]:
     return result, first, last, source_date.isoformat()
 
 
+@source_input(TYPE_ID, PACKAGE_URL, "The IRCC institution-type workbook or its catalogue metadata could not be verified.")
 def read_types() -> tuple[list[tuple], dict]:
     metadata = fetch(PACKAGE_API, params={"id": PACKAGE_ID})
     response = json.loads(metadata.read_text(encoding="utf-8"))

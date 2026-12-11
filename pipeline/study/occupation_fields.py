@@ -10,6 +10,7 @@ from common.contract import geo
 from common.fetch import fetch
 from common.statcan import LICENCE, STATUS_FLAGS, SYMBOL_FLAGS, cube_metadata, table_url, table_zip
 from study import fields
+from study.source_receipts import source_error, source_input
 
 TABLE = "98-10-0447-01"
 SOURCE_ID = f"statcan-{TABLE}"
@@ -54,6 +55,14 @@ def validate_noc_inventory(bundle: dict, occupation_directory: list[dict]) -> No
             raise ValueError(f"Incomplete static Census credential groups for NOC {noc}")
 
 
+def verify_class_inventory(classes, standard):
+    if len(classes) != len(standard):
+        raise ValueError("Incomplete alternative CIP class inventory")
+    if classes.keys() != set(standard):
+        raise source_error("Alternative and standard CIP class inventories disagree.",
+                           (ALT_ID, fields.CIP_INDEX), (fields.CIP_ID, fields.CIP_INDEX))
+
+
 def alternative_groups(lines, standard_classes) -> dict:
     """Verify each joining prefix against all the classes in the official alternative hierarchy."""
     groups, parents, classes = {}, {}, {}
@@ -72,8 +81,7 @@ def alternative_groups(lines, standard_classes) -> dict:
         if code in target or not value:
             raise ValueError(f"Invalid alternative CIP {kind} {code}")
         target[code] = value
-    if classes.keys() != set(standard_classes):
-        raise ValueError("Alternative and standard CIP class inventories disagree")
+    verify_class_inventory(classes, standard_classes)
     result, owners = {}, {}
     for raw, title in groups.items():
         code = raw.rstrip(".")
@@ -108,12 +116,18 @@ def census_members(metadata, groups):
             continue
         token, title = label.split(" ", 1)
         code = token.rstrip(".")
+        if code not in groups:
+            raise source_error("A published Census field is missing from the alternative CIP groupings.",
+                               (SOURCE_ID, table_url(TABLE)), (ALT_ID, fields.CIP_INDEX),
+                               detail=f"Missing alternative CIP grouping for Census field {code}")
         group = groups[code]
         if re.fullmatch(r"30[A-D]", code):
             note = notes[dimension["dimensionPositionId"], row["memberId"]]
             prefixes = sorted(re.findall(r"'(30\.[0-9]{2}) ", note))
             if prefixes != group["cipPrefixes"]:
-                raise ValueError(f"Alternative CIP and Census footnote memberships disagree for {code}")
+                raise source_error("Alternative CIP and Census footnote memberships disagree.",
+                                   (ALT_ID, fields.CIP_INDEX), (SOURCE_ID, table_url(TABLE)),
+                                   detail=f"Alternative CIP and Census footnote memberships disagree for {code}")
         series[label] = {**group, "title": title}
     if ALL_FIELDS not in {r["memberNameEn"] for r in members} or not series:
         raise ValueError("Missing Census all-fields denominator or coded field members")
@@ -236,26 +250,35 @@ def read_slice(stream, nocs: dict, series: dict) -> dict:
 
 
 def build() -> tuple[dict, list[dict]]:
-    metadata = cube_metadata(TABLE)
-    if str(metadata["productId"]) != "98100447" or metadata["cubeStartDate"][:4] != "2021":
-        raise ValueError("Unexpected Census occupation table or reference period")
-    alternative = fetch(ALT_URL)
-    with fetch(fields.CIP_URL).open(encoding="utf-8-sig", newline="") as standard:
-        hierarchy, _ = fields.parse_structure(standard)
-    with alternative.open(encoding="utf-8-sig", newline="") as source:
-        groups = alternative_groups(source, hierarchy)
-    nocs, series, coverage = census_members(metadata, groups)
-    archive, download = table_zip(TABLE, max_age_days=None)
-    with zipfile.ZipFile(archive) as z, z.open("98100447.csv") as member, io.BufferedReader(member, 1 << 20) as stream:
-        by_noc = read_slice(stream, nocs, series)
-    release = metadata["releaseTime"][:10]
+    with source_input(SOURCE_ID, table_url(TABLE), "The Census occupation table metadata could not be verified."):
+        metadata = cube_metadata(TABLE)
+        if str(metadata["productId"]) != "98100447" or metadata["cubeStartDate"][:4] != "2021":
+            raise ValueError("Unexpected Census occupation table or reference period")
+        release = metadata["releaseTime"][:10]
+        title = metadata["cubeTitleEn"]
+    with source_input(fields.CIP_ID, fields.CIP_INDEX, "The standard CIP Canada 2021 structure could not be verified."):
+        with fetch(fields.CIP_URL).open(encoding="utf-8-sig", newline="") as standard:
+            hierarchy, counts = fields.parse_structure(standard)
+        if counts != fields.CIP_COUNTS:
+            raise ValueError("Incomplete official CIP Canada 2021 Version 1.0 structure")
+    with source_input(ALT_ID, fields.CIP_INDEX, "The alternative CIP Canada 2021 groupings could not be verified."):
+        alternative = fetch(ALT_URL)
+        with alternative.open(encoding="utf-8-sig", newline="") as source:
+            groups = alternative_groups(source, hierarchy)
+    with source_input(SOURCE_ID, table_url(TABLE), "The Census occupation members, counts or confidence bounds could not be verified."):
+        nocs, series, coverage = census_members(metadata, groups)
+        archive, download = table_zip(TABLE, max_age_days=None)
+        retrieved = download["retrievedAt"]
+        url = download["zipUrl"]
+        with zipfile.ZipFile(archive) as z, z.open("98100447.csv") as member, io.BufferedReader(member, 1 << 20) as stream:
+            by_noc = read_slice(stream, nocs, series)
     bundle = {"sourceId": SOURCE_ID, "classificationSourceIds": [fields.CIP_ID, ALT_ID],
-              "sourceUpdated": release, "retrievedAt": download["retrievedAt"], "period": "2021",
+              "sourceUpdated": release, "retrievedAt": retrieved, "period": "2021",
               "geo": geo("country", "11124", "Canada", DGUID, "2021"), "age": AGE, "gender": GENDER,
               "countFlags": ["rounded"], "coverage": coverage, "byNoc": by_noc}
-    census = {"id": SOURCE_ID, "title": metadata["cubeTitleEn"], "publisher": "Statistics Canada",
-              "url": table_url(TABLE), "downloadUrl": download["zipUrl"], "tableId": TABLE,
-              "releaseDate": release, "retrievedAt": download["retrievedAt"],
+    census = {"id": SOURCE_ID, "title": title, "publisher": "Statistics Canada",
+              "url": table_url(TABLE), "downloadUrl": url, "tableId": TABLE,
+              "releaseDate": release, "retrievedAt": retrieved,
               "referencePeriod": "2021 Census", "licence": LICENCE, "status": "ok",
               "attribution": f"Source: Statistics Canada, Table {TABLE}. Reproduced and distributed on an "
                              "'as is' basis with the permission of Statistics Canada.",

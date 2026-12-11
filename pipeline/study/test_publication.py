@@ -16,6 +16,17 @@ def read(path):
 
 
 class StudyPublicationTests(unittest.TestCase):
+    def test_partial_quebec_referral_dates_the_federal_source_that_was_read(self):
+        budget = read(PUBLIC / "study/student-budget.json")["sources"]["quebec"]
+        source = next(s for s in read(PUBLIC / "sources.json") if s["id"] == budget["sourceId"])
+        self.assertEqual((source["status"], source["url"], source["releaseDate"], source["retrievedAt"]),
+                         ("partial", budget["referralUrl"], budget["referralUpdated"], budget["referralRetrievedAt"]))
+        self.assertTrue(source["referral"]["label"])
+        self.assertEqual(source["referral"]["url"], budget["url"])
+        self.assertTrue(budget["url"].startswith("https://www.quebec.ca/"))
+        self.assertIsNone(budget["sourceUpdated"])
+        self.assertIsNone(budget["retrievedAt"])
+
     def test_study_sources_and_checks_reach_the_public_registry(self):
         original = read(PROCESSED / "study/sources.json")
         published = {s["id"]: s for s in read(PUBLIC / "sources.json")}

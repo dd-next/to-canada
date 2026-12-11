@@ -9,8 +9,10 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-from common.statcan import full_table_csv
-from geo.places import PRCODE, T_CSD_ALL, csd_hierarchy
+from common.statcan import full_table_csv, table_url
+from geo.places import PRCODE, T_CSD_ALL, T_CSD_HIER, csd_hierarchy
+from study.dli import DLI_URL
+from study.source_receipts import source_error, source_input
 
 ALIASES = Path(__file__).with_name("aliases.json")
 
@@ -105,7 +107,10 @@ class Geography:
         members = defaultdict(set)
         for csd_id, cma_dguid in hierarchy:
             if csd_id not in self.province:
-                raise ValueError(f"CMA hierarchy contains an unrecognized CSD: {csd_id}")
+                raise source_error("The CMA hierarchy contains an unrecognized CSD.",
+                                   (f"statcan-{T_CSD_HIER}", table_url(T_CSD_HIER)),
+                                   (f"statcan-{T_CSD_ALL}", table_url(T_CSD_ALL)),
+                                   detail=f"CMA hierarchy contains an unrecognized CSD: {csd_id}")
             members[cma_dguid].add(csd_id)
         for place in places:
             geo, province = place["geo"], place["province"]
@@ -160,11 +165,15 @@ class Geography:
 
 
 def read_geography(places: list[dict], aliases: dict) -> Geography:
-    path, _, _ = full_table_csv(T_CSD_ALL)
-    with path.open(encoding="utf-8-sig", newline="") as handle:
-        rows = [(r["DGUID"][-7:], r["GEO"]) for r in csv.DictReader(handle)
-                if re.fullmatch(r"2021A0005\d{7}", r["DGUID"])]
-    hierarchy = csd_hierarchy()[["csduid", "cma_dguid"]].itertuples(index=False, name=None)
+    with source_input(f"statcan-{T_CSD_ALL}", table_url(T_CSD_ALL), "The Census subdivision names and codes could not be verified."):
+        path, _, _ = full_table_csv(T_CSD_ALL)
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            rows = [(r["DGUID"][-7:], r["GEO"]) for r in csv.DictReader(handle)
+                    if re.fullmatch(r"2021A0005\d{7}", r["DGUID"])]
+        if not rows or any(csd[:2] not in PRCODE or not name for csd, name in rows):
+            raise ValueError("Missing or invalid census subdivisions in the official table")
+    with source_input(f"statcan-{T_CSD_HIER}", table_url(T_CSD_HIER), "The Census metropolitan area hierarchy could not be verified."):
+        hierarchy = csd_hierarchy()[["csduid", "cma_dguid"]].itertuples(index=False, name=None)
     return Geography(rows, hierarchy, places, aliases["geography"], aliases["cityComponents"])
 
 
@@ -185,7 +194,8 @@ def catalogue(rows: list[dict], geography: Geography, updated: str, retrieved: s
         provinces = sorted({e["province"] for e in entries})
         ownership = {e["publicPrivate"] for e in entries}
         if len(ownership) != 1:
-            raise ValueError(f"Conflicting public/private status for {number}: {ownership}")
+            raise source_error("The IRCC directory contains conflicting public/private status for a DLI.",
+                               ("ircc-dli", DLI_URL), detail=f"Conflicting public/private status for {number}: {ownership}")
         programs = []
         campuses = []
         for entry in entries:

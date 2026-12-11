@@ -71,9 +71,12 @@ sources requiring manual review.
 
 ## Recover a failed refresh
 
-Read `public/data/refresh-status.json` for the failed step and any
-`errors[].sourceFailures`, then find that source in `freshness-checks.json`
-and `sources.json`. Compare the publisher’s original URL, latest period, source
+Read `public/data/refresh-status.json` for the failed step. Each entry in
+`errors[].sourceFailures` names the affected official source, its canonical
+URL and a reason, including an HTTP code when the source returned one.
+An inconsistency between two official inputs can name both. Local configuration
+and validation errors are reported against the build step. Find the relevant
+source IDs in `freshness-checks.json` and `sources.json`. Compare the original URL, latest period, source
 edition and raw-cache receipt. The shared fetcher keeps the previous bytes and
 retrieval metadata when a requested download fails. A source or validation
 failure during the staged build retains the last valid statistics. The refresh

@@ -192,7 +192,8 @@ class CostFieldTests(unittest.TestCase):
                                                   ("50", "1", "10"), ("53", "50", "51")]}
         with patch.object(cost_fields, "fetch", return_value=path):
             links = cost_fields.outcome_crosswalk(sorted(codes | {"60.0299"}), codes, field_members,
-                                                  {"9": {"id": "9", "label": "Professional degree"}}, METADATA["37100281"])
+                                                  {"9": {"id": "9", "label": "Professional degree"}},
+                                                  METADATA["37100281"], outcomes.TABLES["2"])
         self.assertEqual(links["13.1202"]["fieldIds"], ["2", "3"])
         self.assertEqual(links["30.1001"]["fieldIds"], ["28", "31"])
         self.assertEqual(links["51.1201"]["professionalQualificationId"], "9")

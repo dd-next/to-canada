@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { CoverageMatrix } from '../components/sources/CoverageMatrix';
 import { FreshnessTable, SourceChecks } from '../components/sources/FreshnessTable';
@@ -15,6 +17,18 @@ export default function SourcesPage() {
   const built = core.manifest.builtAt;
   const checks = useJSON<SourceCheck[]>('freshness-checks.json');
   const refresh = useJSON<RefreshStatus>('refresh-status.json');
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    let id: string;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      target?.scrollIntoView({ block: 'start' });
+      if (target?.matches('article.src')) target.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
   return (
     <div className="page srcpage">
       <SectionHeader

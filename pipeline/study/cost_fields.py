@@ -6,10 +6,11 @@ from html.parser import HTMLParser
 import re
 
 from common.fetch import fetch, meta_for
-from common.statcan import LICENCE
+from common.statcan import LICENCE, table_url
 from study import fields
 from study.dli import parse_source_date
-from study.occupation_fields import ALT_URL
+from study.occupation_fields import ALT_ID, ALT_URL, verify_class_inventory
+from study.source_receipts import source_error, source_input
 
 GUIDE_ID = "statcan-tlac-guide"
 SURVEY_URL = "https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=3123"
@@ -17,6 +18,7 @@ MBA_REASON = ("Business administration can be a non-MBA degree, an executive MBA
               "The graduate program determines the applicable fee group.")
 UNCLASSIFIED = "This IRCC code has no verified class in CIP Canada 2021."
 LEVELS = ("undergraduate", "graduate")
+TUITION_TABLES = {"undergraduate": "37-10-0005-01", "graduate": "37-10-0006-01"}
 DEGREES = {"undergraduate": {"BA", "BS", "BSc", "BArch", "BSLA", "BLA", "BSN", "BScN", "BPharm", "BPH"},
            "graduate": {"MA", "MS", "MSc", "MSN", "MScN", "MSLA", "MLA", "MArch", "DArch", "PhD", "MPH", "DPH"}}
 PROFESSIONAL = {"DC", "DO", "DPM", "DDS", "DMD", "DVM", "OD", "PharmD", "RD", "ND", "NMD"}
@@ -31,14 +33,15 @@ def directory_codes(directory):
     codes = {row["cip"] for row in rows}
     if not codes or not all(fields.CLASS.fullmatch(code) for code in codes):
         raise ValueError("A six-digit IRCC directory is required for the study cost crosswalk")
-    with fetch(fields.CIP_URL).open(encoding="utf-8-sig", newline="") as source:
-        standard, counts = fields.parse_structure(source)
-        source.seek(0)
-        for row in csv.DictReader(source):
-            if row["Hierarchical structure"] == "Class":
-                standard[row["Code"]]["classTitle"] = row["Class title"]
-    if counts != {"Series": 50, "Subseries": 454, "Class": 2119}:
-        raise ValueError("Incomplete official CIP Canada 2021 Version 1.0 structure")
+    with source_input(fields.CIP_ID, fields.CIP_INDEX, "The CIP Canada 2021 structure or class titles could not be verified."):
+        with fetch(fields.CIP_URL).open(encoding="utf-8-sig", newline="") as source:
+            standard, counts = fields.parse_structure(source)
+            source.seek(0)
+            for row in csv.DictReader(source):
+                if row["Hierarchical structure"] == "Class":
+                    standard[row["Code"]]["classTitle"] = row["Class title"]
+        if counts != fields.CIP_COUNTS:
+            raise ValueError("Incomplete official CIP Canada 2021 Version 1.0 structure")
     for row in rows:
         expected = standard.get(row["cip"], {"series": None, "subseries": None})
         if any(row[key] != expected[key] for key in ("series", "subseries")):
@@ -134,6 +137,7 @@ def single_official_link(html, pattern):
     return links.pop()
 
 
+@source_input(GUIDE_ID, SURVEY_URL, "The current TLAC respondent guide or its tuition reporting instructions could not be verified.")
 def load_guide(period):
     survey = fetch(SURVEY_URL, max_age_days=7).read_text(encoding="utf-8-sig")
     instruments = single_official_link(survey, r"https://www23\.statcan\.gc\.ca/imdb/p3Instr\.pl\?"
@@ -141,12 +145,15 @@ def load_guide(period):
     listing = fetch(instruments, max_age_days=7).read_text(encoding="utf-8-sig")
     url = single_official_link(listing, r"https://www\.statcan\.gc\.ca/en/statistical-programs/document/"
                                         r"3123_D1_V\d+")
-    path = fetch(url, max_age_days=7)
-    html = path.read_text(encoding="utf-8-sig")
-    groups = parse_guide(html, period)
+    with source_input(GUIDE_ID, url, "The TLAC guide edition, Appendix A or reporting instructions could not be verified."):
+        path = fetch(url, max_age_days=7)
+        html = path.read_text(encoding="utf-8-sig")
+        groups = parse_guide(html, period)
+        release = parse_source_date(html)
+        retrieved = meta_for(path)["retrievedAt"]
     source = {"id": GUIDE_ID, "title": f"Tuition and Living Accommodation Costs (TLAC) {period} — Respondent Guide",
               "publisher": "Statistics Canada", "url": url, "licence": LICENCE, "status": "ok",
-              "releaseDate": parse_source_date(html), "retrievedAt": meta_for(path)["retrievedAt"],
+              "releaseDate": release, "retrievedAt": retrieved,
               "referencePeriod": period, "transformations": [
                   "Follow SDDS 3123 to its reporting guide. Use Appendix A subseries and classes, the "
                   "undergraduate and graduate reporting lists and the instructions on professional programs."]}
@@ -193,7 +200,7 @@ def program_levels(code, standard, group, prefix, levels):
     return allowed, evidence, context
 
 
-def tuition_crosswalk(codes, standard, groups, members):
+def tuition_crosswalk(codes, standard, groups, members, guide_url=SURVEY_URL):
     # Match the publisher's names. Guide ordinals are not WDS member IDs.
     by_prefix = defaultdict(set)
     group_fields = {}
@@ -208,7 +215,10 @@ def tuition_crosswalk(codes, standard, groups, members):
         for level in levels:
             matches = [m["id"] for m in members[level] if m["label"].casefold() == label]
             if len(matches) != 1:
-                raise ValueError(f"TLAC guide group {item['label']} cannot be linked to {level} WDS fields")
+                table = TUITION_TABLES[level]
+                raise source_error(f"The TLAC guide group cannot be linked to its {level} WDS field.",
+                                   (GUIDE_ID, guide_url), (f"statcan-{table}", table_url(table)),
+                                   detail=f"TLAC guide group {item['label']} cannot be linked to {level} WDS fields")
             group_fields[group][level] = matches[0]
         for prefix in item["prefixes"]:
             by_prefix[prefix].add(group)
@@ -234,7 +244,7 @@ def tuition_crosswalk(codes, standard, groups, members):
         result["matchedPrefixes"] = [code if code in by_prefix else prefix]
         if code == "52.0201":
             if matches != {"20", "21"} or by_prefix.get(prefix) != {"06"}:
-                raise ValueError("The TLAC MBA correspondence changed")
+                raise source_error("The TLAC MBA correspondence changed.", (GUIDE_ID, guide_url))
             matches = matches | by_prefix[prefix]
             result["matchedPrefixes"].append(prefix)
             result["reason"] = MBA_REASON
@@ -290,8 +300,9 @@ def alternative_class_parents(lines, standard):
         if not value or code in target:
             raise ValueError(f"Invalid alternative CIP {kind} {code}")
         target[code] = value
-    if classes.keys() != set(standard) or set(groups.values()) - broad.keys() or set(parents.values()) - groups.keys():
-        raise ValueError("Alternative and standard CIP class inventories or parents disagree")
+    verify_class_inventory(classes, standard)
+    if set(groups.values()) - broad.keys() or set(parents.values()) - groups.keys():
+        raise ValueError("Alternative CIP grouping parents disagree")
     result = {}
     for code, parent in classes.items():
         subgroup = parent if parent in groups else parents[parent]
@@ -299,9 +310,10 @@ def alternative_class_parents(lines, standard):
     return result
 
 
-def outcome_crosswalk(codes, standard, field_members, qualification_members, metadata):
-    with fetch(ALT_URL).open(encoding="utf-8-sig", newline="") as f:
-        parents = alternative_class_parents(f, standard)
+def outcome_crosswalk(codes, standard, field_members, qualification_members, metadata, table):
+    with source_input(ALT_ID, fields.CIP_INDEX, "The alternative CIP Canada 2021 class parents could not be verified."):
+        with fetch(ALT_URL).open(encoding="utf-8-sig", newline="") as f:
+            parents = alternative_class_parents(f, standard)
     roots = [row["id"] for row in field_members.values() if row["parentId"] is None]
     if len(roots) != 1:
         raise ValueError("Missing outcomes all-fields member")
@@ -317,14 +329,20 @@ def outcome_crosswalk(codes, standard, field_members, qualification_members, met
             raise ValueError(f"Duplicate outcomes alternative classification {key}")
         links[key] = [parent["id"], member["id"]]
     if not links.keys() <= set(parents.values()):
-        raise ValueError("Unknown outcomes alternative classification codes")
+        raise source_error("The graduate table's field codes disagree with the alternative CIP groupings.",
+                           (f"statcan-{table}", table_url(table)), (ALT_ID, fields.CIP_INDEX),
+                           detail="Unknown outcomes alternative classification codes")
     professional = next(m["id"] for m in qualification_members.values() if m["label"] == "Professional degree")
     note = next(n["footnotesEn"] for n in metadata["footnote"]
                 if n["link"]["dimensionPositionId"] == 2 and str(n["link"]["memberId"]) == professional
                 and "6-digit classes" in n["footnotesEn"])
     professional_codes = set(re.findall(r"\b\d{2}\.\d{4}\b", note))
-    if not professional_codes or not professional_codes <= parents.keys():
+    if not professional_codes:
         raise ValueError("Invalid professional-degree CIP footnote")
+    if not professional_codes <= parents.keys():
+        raise source_error("The graduate table's professional-degree footnote names an unverified CIP class.",
+                           (f"statcan-{table}", table_url(table)), (ALT_ID, fields.CIP_INDEX),
+                           detail="Invalid professional-degree CIP footnote")
     output = {}
     for code in codes:
         ids = links.get(parents.get(code), [])

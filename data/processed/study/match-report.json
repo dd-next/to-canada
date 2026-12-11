@@ -1,7 +1,7 @@
 {
  "sourceId": "ircc-dli",
  "sourceUpdated": "2026-11-23",
- "retrievedAt": "2026-12-10T23:08:40+00:00",
+ "retrievedAt": "2026-12-10T23:26:34+00:00",
  "institutionTypeSourceId": "ircc-dli-institution-types",
  "summary": {
   "sourceRows": 1415,
@@ -61,7 +61,7 @@
    "id": "11124",
    "name": "Canada"
   },
-  "retrievedAt": "2026-12-10T23:08:49+00:00",
+  "retrievedAt": "2026-12-10T23:26:39+00:00",
   "sourceRows": 1107,
   "uniqueCodes": 1096,
   "classifiedCodes": 1095,

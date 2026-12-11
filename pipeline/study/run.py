@@ -9,9 +9,10 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.contract import PROCESSED, load_places, obs, validate, write_processed
-from common.statcan import table_zip
+from common.statcan import table_url, table_zip
 from geo.places import T_CSD_ALL, T_CSD_HIER
 from study import dli, fields, matching, occupation_fields, outcomes, permits, policy, tuition
+from study.source_receipts import source_input
 
 DLI_ID = "ircc-dli"
 TOTAL = "study_dli_count"
@@ -81,9 +82,10 @@ def sources(updated, retrieved, url, type_source, alias_source):
     for table, method in ((T_CSD_ALL, "Index 2021 CSD names by province, including municipalities outside CMAs/CAs."),
                           (T_CSD_HIER, "Assign each campus CSD to its 2021 CMA/CA or provincial part.")):
         record = census[f"statcan-{table}"]
-        _, meta = table_zip(table)
-        result.append({**record, "retrievedAt": meta["retrievedAt"],
-                       "transformations": [*record["transformations"], method]})
+        with source_input(f"statcan-{table}", table_url(table), "The Census table download could not be verified."):
+            _, meta = table_zip(table)
+            retrieved_at = meta["retrievedAt"]
+        result.append({**record, "retrievedAt": retrieved_at, "transformations": [*record["transformations"], method]})
     return result
 
 

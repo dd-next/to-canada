@@ -1,23 +1,20 @@
 """Shared readers for the five Statistics Canada tuition and graduate tables."""
 from contextlib import contextmanager
-import csv
 from datetime import date
 import io
-import json
-import os
-from pathlib import Path
 import re
 import zipfile
 
 from common.statcan import LICENCE, STATUS_FLAGS, SYMBOL_FLAGS, cube_metadata, pid_of, table_url, table_zip
 from study.dli import PROVINCES
+from study.source_receipts import source_input
 
 GEO_CODES = {**PROVINCES, "Canada": "CA", "Territories": "TE"}
 
 
 @contextmanager
 def open_table(table):
-    try:
+    with source_input(f"statcan-{table}", table_url(table), "The original table or its metadata could not be read and validated."):
         metadata = cube_metadata(table)
         pid = pid_of(table)
         if str(metadata["productId"]) != pid:
@@ -27,18 +24,6 @@ def open_table(table):
         with zipfile.ZipFile(path) as archive, archive.open(f"{pid}.csv") as member:
             with io.BufferedReader(member, 1 << 20) as stream:
                 yield metadata, download, stream
-    except (ValueError, KeyError, OSError, RuntimeError, csv.Error, zipfile.BadZipFile) as error:
-        receipt = os.environ.get("NORTHWARD_SOURCE_FAILURE_REPORT")
-        if receipt:
-            destination = Path(receipt)
-            temporary = destination.with_suffix(".tmp")
-            status = re.search(r"HTTP (\d{3})", str(error))
-            reason = (f"Statistics Canada returned HTTP {status[1]}." if status else
-                      "The original table or its metadata could not be read and validated.")
-            failure = {"sourceId": f"statcan-{table}", "url": table_url(table), "reason": reason}
-            temporary.write_text(json.dumps([failure]), encoding="utf-8")
-            temporary.replace(destination)
-        raise
 
 
 def dimensions(metadata, names):
@@ -82,13 +67,14 @@ def check_geography(geographies, member, row):
 
 
 def source_record(table, metadata, download, reference, transformations, notes):
-    return {"id": f"statcan-{table}", "title": metadata["cubeTitleEn"], "publisher": "Statistics Canada",
-            "tableId": table, "url": table_url(table), "downloadUrl": download["zipUrl"],
-            "releaseDate": metadata["releaseTime"][:10], "retrievedAt": download["retrievedAt"],
-            "referencePeriod": reference, "licence": LICENCE, "status": "ok",
-            "attribution": f"Source: Statistics Canada, Table {table}. Reproduced and distributed on an "
-                           "'as is' basis with the permission of Statistics Canada.",
-            "transformations": transformations, "notes": notes}
+    with source_input(f"statcan-{table}", table_url(table), "The official table release or download receipt could not be verified."):
+        return {"id": f"statcan-{table}", "title": metadata["cubeTitleEn"], "publisher": "Statistics Canada",
+                "tableId": table, "url": table_url(table), "downloadUrl": download["zipUrl"],
+                "releaseDate": metadata["releaseTime"][:10], "retrievedAt": download["retrievedAt"],
+                "referencePeriod": reference, "licence": LICENCE, "status": "ok",
+                "attribution": f"Source: Statistics Canada, Table {table}. Reproduced and distributed on an "
+                               "'as is' basis with the permission of Statistics Canada.",
+                "transformations": transformations, "notes": notes}
 
 
 def missing_point():

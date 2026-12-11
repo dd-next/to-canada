@@ -24,6 +24,41 @@ const routes = [
   ['whitehorse', '/place/whitehorse'],
 ];
 
+async function checkCityStudyLoading(browser, width) {
+  const viewport = { width, height: width === 390 ? 844 : 950 };
+  for (const [route, city] of [['/place/gatineau', 'Gatineau'], ['/place/toronto#study', 'Toronto']]) {
+    const page = await browser.newPage({ viewport });
+    const downloads = [];
+    const errors = [];
+    page.on('pageerror', err => errors.push(err.message));
+    page.on('request', request => {
+      const file = new URL(request.url()).pathname.match(/\/data\/study\/(schools|permits)\.json$/);
+      if (file) downloads.push(file[1]);
+    });
+    try {
+      await page.goto(base + route);
+      await page.getByRole('heading', { name: city, exact: true, level: 1 }).waitFor();
+      const section = page.locator('#study');
+      await section.waitFor({ state: 'attached' });
+      await page.waitForLoadState('networkidle');
+      if (city === 'Gatineau') {
+        assert.ok((await section.boundingBox()).y > viewport.height);
+        assert.deepEqual(downloads, [], 'A cold city visit downloaded below-fold Study details');
+        await section.scrollIntoViewIfNeeded();
+      }
+      await section.getByRole('heading', { name: 'Study permits in ' + city, exact: true }).waitFor();
+      await section.locator('details.study-group').first().waitFor();
+      assert.deepEqual(downloads.sort(), ['permits', 'schools']);
+      if (city === 'Toronto') {
+        const { y } = await section.boundingBox();
+        assert.ok(y >= 0 && y < viewport.height / 2, 'Direct #study missed the city section');
+      }
+      assert.deepEqual(errors, []);
+    } finally { await page.close(); }
+  }
+  console.log(width + 'px cold city defers school and permit files; scrolling and direct #study load both');
+}
+
 async function main() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
     args: ['--no-sandbox', '--disable-dev-shm-usage'] });
@@ -250,6 +285,7 @@ async function main() {
     }
     await require('./check-study-costs-browser.cjs')(browser, base, JSON.parse(fs.readFileSync('public/data/study/student-budget.json', 'utf8')));
     await require('./check-study-sources-browser.cjs')(page, go);
+    for (const width of [1440, 390]) await checkCityStudyLoading(browser, width);
     const retained = await browser.newPage();
     try {
       const id = 'study-seneca-governance';

@@ -14,6 +14,7 @@ from common.contract import PROCESSED, geo
 from common.fetch import fetch, meta_for
 from common.statcan import LICENCE
 from study.dli import PUBLISHER, parse_source_date
+from study.source_receipts import source_input
 
 SOURCE_ID = "ircc-pgwp-fields"
 CIP_ID = "statcan-cip-2021"
@@ -22,6 +23,7 @@ URL = ("https://www.canada.ca/en/immigration-refugees-citizenship/services/"
 CIP_INDEX = "https://www.statcan.gc.ca/en/subjects/standard/cip/2021/index"
 CIP_URL = "https://www.statcan.gc.ca/en/statistical-programs/document/cip-cpe-2021-structure-v1-eng.csv"
 CIP_TITLE = "Classification of Instructional Programs (CIP) Canada 2021 Version 1.0"
+CIP_COUNTS = {"Series": 50, "Subseries": 454, "Class": 2119}
 HEADINGS = ["Category", "CIP Code", "CIP Title", "Study permit eligibility", "PGWP eligibility"]
 CLASS = re.compile(r"[0-9]{2}\.[0-9]{4}")
 WINDOW = re.compile(r"(Before|After) ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})")
@@ -157,48 +159,47 @@ def previous_snapshot():
 
 def verify_inventory(edition: str, rows, previous=None) -> str:
     """An independently reviewed complete edition or a superset of the validated previous edition."""
-    current = memberships(rows)
     reviewed_date, reviewed = reviewed_inventory()
     previous_date = None
     if previous is not None:
         if previous["sourceId"] != SOURCE_ID:
             raise ValueError("Unexpected source for the prior IRCC field inventory")
         previous_date = date.fromisoformat(previous["sourceUpdated"]).isoformat()
-    if edition < reviewed_date or (previous_date and edition < previous_date):
-        raise ValueError("IRCC field edition predates the verified inventory")
-    if edition == reviewed_date:
+    floor = reviewed
+    if edition > reviewed_date and previous_date and previous_date >= reviewed_date:
+        prior = memberships(previous["rows"])
+        if previous_date == reviewed_date:
+            valid = prior == reviewed
+        else:
+            valid = reviewed <= prior and previous.get("membershipSha256") == membership_digest(prior)
+        if not valid:
+            raise ValueError("The prior IRCC category/CIP inventory cannot be verified")
+        floor = prior
+    with source_input(SOURCE_ID, URL, "The official IRCC field table could not be reconciled with the reviewed memberships."):
+        current = memberships(rows)
+        if edition < reviewed_date or (previous_date and edition < previous_date):
+            raise ValueError("IRCC field edition predates the verified inventory")
         # A later human-reviewed baseline can document removals or reclassifications.
-        if current != reviewed:
+        if edition == reviewed_date and current != reviewed:
             raise ValueError("IRCC category/CIP memberships differ from the reviewed edition")
-    else:
-        floor = reviewed
-        if previous_date and previous_date >= reviewed_date:
-            prior = memberships(previous["rows"])
-            if previous_date == reviewed_date:
-                valid = prior == reviewed
-            else:
-                valid = reviewed <= prior and previous.get("membershipSha256") == membership_digest(prior)
-            if not valid:
-                raise ValueError("The prior IRCC category/CIP inventory cannot be verified")
-            floor = prior
-        missing = floor - current
-        if missing:
+        if missing := floor - current:
             raise ValueError(f"IRCC omitted {len(missing)} verified category/CIP memberships, including "
                              f"{sorted(missing)[:3]}. Review the complete new edition in {INVENTORY.name}.")
     return membership_digest(current)
 
 
 def parse_page(html: str) -> tuple[str, list[dict]]:
-    updated = parse_source_date(html)
-    table = FieldTable()
-    table.feed(html)
-    table.close()
-    if not table.complete:
-        raise ValueError("Missing or truncated IRCC CIP table")
-    rows = [{"category": category, "cip": cip, "title": title,
-             "studyPermitEligibility": study, "pgwpEligibility": pgwp,
-             "studyPermitWindows": date_windows(study, "study permit"), "pgwpWindows": date_windows(pgwp, "PGWP")}
-            for category, cip, title, study, pgwp in table.rows]
+    with source_input(SOURCE_ID, URL, "The IRCC field table or its modification date could not be verified."):
+        updated = parse_source_date(html)
+        table = FieldTable()
+        table.feed(html)
+        table.close()
+        if not table.complete:
+            raise ValueError("Missing or truncated IRCC CIP table")
+        rows = [{"category": category, "cip": cip, "title": title,
+                 "studyPermitEligibility": study, "pgwpEligibility": pgwp,
+                 "studyPermitWindows": date_windows(study, "study permit"), "pgwpWindows": date_windows(pgwp, "PGWP")}
+                for category, cip, title, study, pgwp in table.rows]
     verify_inventory(updated, rows, previous_snapshot())
     return updated, rows
 
@@ -236,14 +237,17 @@ def parse_structure(lines) -> tuple[dict, Counter]:
 
 def cip_source(source_id: str, title: str, path, transformations: list[str]) -> dict:
     """The publisher's index dates the release and links both versioned CSVs."""
-    page = fetch(CIP_INDEX).read_text(encoding="utf-8-sig")
-    meta = meta_for(path)
-    release = re.search(r"Release date:</strong>\s*([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})", page)
-    if not release or f'href="{meta["url"].removeprefix("https://www.statcan.gc.ca")}"' not in page:
-        raise ValueError(f"Unable to verify the CIP release and official file link for {source_id}")
+    with source_input(source_id, CIP_INDEX, "The CIP classification release and its published download link could not be verified."):
+        page = fetch(CIP_INDEX).read_text(encoding="utf-8-sig")
+        meta = meta_for(path)
+        release = re.search(r"Release date:</strong>\s*([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})", page)
+        if not release or f'href="{meta["url"].removeprefix("https://www.statcan.gc.ca")}"' not in page:
+            raise ValueError(f"Unable to verify the CIP release and official file link for {source_id}")
+        release_date = datetime.strptime(release[1], "%B %d, %Y").date().isoformat()
+        retrieved = meta["retrievedAt"]
     return {"id": source_id, "title": title, "publisher": "Statistics Canada",
-            "url": CIP_INDEX, "downloadUrl": meta["url"], "retrievedAt": meta["retrievedAt"],
-            "releaseDate": datetime.strptime(release[1], "%B %d, %Y").date().isoformat(),
+            "url": CIP_INDEX, "downloadUrl": meta["url"], "retrievedAt": retrieved,
+            "releaseDate": release_date,
             "referencePeriod": "CIP Canada 2021 Version 1.0", "licence": LICENCE, "status": "ok",
             "attribution": f"Source: Statistics Canada, {title}.",
             "transformations": transformations}
@@ -265,17 +269,21 @@ def classify_rows(raw_rows: list[dict], hierarchy: dict) -> tuple[list[dict], di
 
 
 def build() -> tuple[dict, list[dict], dict]:
-    path = fetch(URL, max_age_days=7)
-    updated, raw_rows = parse_page(path.read_text(encoding="utf-8-sig"))
-    structure = fetch(CIP_URL)
-    with structure.open(encoding="utf-8-sig", newline="") as source:
-        hierarchy, counts = parse_structure(source)
-    if counts != {"Series": 50, "Subseries": 454, "Class": 2119}:
-        raise ValueError(f"Incomplete CIP Canada 2021 Version 1.0 classification: {dict(counts)}")
+    with source_input(SOURCE_ID, URL, "The IRCC field table could not be read."):
+        path = fetch(URL, max_age_days=7)
+        html = path.read_text(encoding="utf-8-sig")
+        retrieved = meta_for(path)["retrievedAt"]
+    updated, raw_rows = parse_page(html)
+    with source_input(CIP_ID, CIP_INDEX, "The official CIP Canada 2021 structure could not be read and verified."):
+        structure = fetch(CIP_URL)
+        with structure.open(encoding="utf-8-sig", newline="") as source:
+            hierarchy, counts = parse_structure(source)
+        if counts != CIP_COUNTS:
+            raise ValueError(f"Incomplete CIP Canada 2021 Version 1.0 classification: {dict(counts)}")
     rows, report = classify_rows(raw_rows, hierarchy)
     meta = {"sourceId": SOURCE_ID, "classificationSourceId": CIP_ID, "sourceUpdated": updated, "period": updated,
             "membershipSha256": membership_digest(memberships(rows)),
-            "geo": geo("country", "11124", "Canada"), "retrievedAt": meta_for(path)["retrievedAt"]}
+            "geo": geo("country", "11124", "Canada"), "retrievedAt": retrieved}
     sources = [
         {"id": SOURCE_ID, "title": "Post-graduation work permit — Field of study requirement", "publisher": PUBLISHER,
          "url": URL, "releaseDate": updated, "referencePeriod": updated, "retrievedAt": meta["retrievedAt"],

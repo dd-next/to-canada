@@ -80,6 +80,7 @@
 }
 .src {
   display: grid;
+  scroll-margin-top: calc(var(--header-h) + var(--s-4));
   gap: var(--s-2);
   padding: var(--s-4) 0;
   border-bottom: var(--rule-hair);
