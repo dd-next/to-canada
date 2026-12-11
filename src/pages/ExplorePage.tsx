@@ -54,7 +54,7 @@ import {
 import { boxAround, PROVINCES, REGION_BY_CODE, regionLabel, provinceName } from '../lib/places';
 import { parseIdList, useCompareTray, useFavourites, useUrlState, type ParamPatch } from '../lib/state';
 
-const PENDING_FILL = '#d9cbbb';
+const PENDING_FILL = 'var(--hair)';
 const DRAWER_W = 380;
 const SHEET_PEEK = 196;
 /** Height reserved for the legend docked at the top of the map on phones. */

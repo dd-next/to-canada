@@ -252,6 +252,10 @@
   fill: var(--accent-tint);
   fill-opacity: 0.55;
 }
+.chart-key rect[rx],
+.ct-mark[rx] {
+  rx: var(--radius);
+}
 .ct-mark {
   transition:
     fill var(--t-med) var(--ease),
