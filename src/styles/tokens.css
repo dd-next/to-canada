@@ -44,6 +44,18 @@
   --compare-1: #b5442f;
   --compare-2: #2d5f8b;
   --compare-3: #c8952c;
+  /* Budget breakdown swatches on the charcoal summary, in table order. */
+  --budget-rent: var(--bar-on-dark);
+  --budget-line-2: #87a9c5;
+  --budget-line-3: #85b2a4;
+  --budget-line-4: #d5c280;
+  --budget-line-5: #b79cca;
+  --budget-line-6: #bc9e87;
+  --budget-line-7: #a9a7a4;
+  --budget-line-8: #cf98a5;
+  --budget-line-9: #9fb88f;
+  --budget-line-10: #c4bb79;
+  --budget-line-11: #7eafc5;
   --missing-fill: var(--paper);
   --missing-stroke: var(--ink);
 

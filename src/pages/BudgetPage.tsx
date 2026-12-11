@@ -133,7 +133,7 @@ export default function BudgetPage() {
       <div className="budget__layout">
         <section className="budget__sit panel" aria-labelledby="sit-h">
           <h2 id="sit-h" className="h3">
-            1 · Where and who
+            <span className="step-number">1</span> · Where and who
           </h2>
           <div className="budget__fields">
             <Combobox
@@ -191,7 +191,7 @@ export default function BudgetPage() {
 
         <section className="budget__rec panel" aria-labelledby="rec-h">
           <h2 id="rec-h" className="h3">
-            2 · Monthly costs
+            <span className="step-number">2</span> · Monthly costs
           </h2>
           <RentLine
             info={rent}
@@ -253,7 +253,7 @@ export default function BudgetPage() {
 
         <section className="budget__one panel" aria-labelledby="one-h">
           <h2 id="one-h" className="h3">
-            3 · One-time arrival costs
+            <span className="step-number">3</span> · One-time arrival costs
           </h2>
           <p className="field__hint">Paid once. These come out of your savings before the monthly runway starts.</p>
           {model.study && <StudentArrival settings={s.study} edit={editStudy} data={studentData.data} place={place} calculation={model.study} household={s.household} />}
