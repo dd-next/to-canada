@@ -34,11 +34,13 @@
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
   gap: var(--s-2);
-  padding: 9px 0;
+  padding: var(--s-2) 0;
   font-family: var(--font-serif);
   font-size: var(--fs-md);
-  line-height: 1.35;
+  line-height: var(--lh-serif);
   text-decoration: none;
+  color: var(--accent);
+  min-height: var(--control-h-sm);
 }
 .ins-hero__toc a:hover span:last-child {
   text-decoration: underline;
@@ -54,26 +56,27 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-bottom: var(--rule-hair);
+  background: var(--charcoal);
+  color: var(--on-dark);
 }
 .ins-index__facts li {
   display: grid;
   gap: 4px;
-  padding: var(--s-3) var(--s-3) var(--s-3) 0;
+  padding: var(--s-4) var(--s-5);
 }
 .ins-index__facts li + li {
-  padding-left: var(--s-3);
-  border-left: var(--rule-hair);
+  padding-left: var(--s-5);
+  border-left: var(--rule-w) solid var(--hair-dark);
 }
 .ins-index__facts .label {
-  color: var(--ink-2);
+  color: var(--on-dark-2);
 }
 .ins-index__fact {
   font-family: var(--font-display);
-  font-weight: 850;
-  font-stretch: 84%;
+  font-weight: var(--weight-heading);
   font-size: 2.25rem;
   line-height: 1;
+  letter-spacing: var(--tracking-title);
 }
 .ins-index__fact--date {
   font-size: 1.375rem;
@@ -97,12 +100,13 @@
   align-self: start;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: var(--step-size);
+  height: var(--step-size);
   margin-top: 4px;
   background: var(--ink);
   color: var(--paper);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
+  font-family: var(--font-label);
 }
 .ins-group__head .h2 {
   grid-area: title;
@@ -178,11 +182,10 @@
 }
 .ins-card__title {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: var(--stretch-semi);
-  font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.55rem);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-weight: var(--weight-heading);
+  font-size: var(--fs-section);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-heading);
   transition: color var(--t-fast) var(--ease);
   max-width: 34ch;
 }
@@ -197,7 +200,7 @@
 .ins-card__q {
   font-style: normal;
   font-family: var(--font-display);
-  font-weight: 850;
+  font-weight: var(--weight-heading);
   color: var(--accent);
 }
 .ins-card__dek {
@@ -238,7 +241,7 @@
 }
 .ins-card--featured .ins-card__title {
   font-size: clamp(1.5rem, 1.25rem + 1vw, 2.15rem);
-  font-weight: 850;
+  font-weight: var(--weight-heading);
   max-width: 28ch;
 }
 
@@ -249,11 +252,10 @@
 }
 .ins-stat__value {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 78%;
+  font-weight: var(--weight-heading);
   font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
   line-height: 0.88;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--tracking-title);
   font-variant-numeric: lining-nums;
   font-feature-settings: 'lnum' 1;
 }
@@ -299,8 +301,7 @@
 }
 .ins-how__title {
   font-family: var(--font-display);
-  font-weight: 850;
-  font-stretch: 88%;
+  font-weight: var(--weight-heading);
   font-size: var(--fs-lg);
   line-height: 1.05;
 }
@@ -379,8 +380,10 @@
 }
 .ins-head__title {
   max-width: 30ch;
-  font-size: clamp(1.9rem, 1.35rem + 2vw, 3rem);
-  line-height: 1.04;
+  font-size: var(--fs-title);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-title);
+  font-weight: var(--weight-heading);
 }
 .ins-head__grid {
   display: grid;
@@ -393,7 +396,7 @@
   display: grid;
   gap: var(--s-2);
   padding: var(--s-3) 0 var(--s-3) var(--s-4);
-  border-left: 4px solid var(--accent);
+  border-left: var(--rule-accent);
 }
 .ins-question .label {
   color: var(--accent);
@@ -401,8 +404,9 @@
 .ins-question__text {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem);
-  line-height: 1.35;
+  font-size: var(--fs-serif);
+  line-height: var(--lh-serif);
+  color: var(--ink-2);
 }
 .ins-head__dek {
   display: grid;
@@ -445,7 +449,7 @@
 .ins-toc a {
   display: block;
   padding: 5px 0;
-  font-weight: 650;
+  font-weight: var(--weight-heading);
   font-size: var(--fs-sm);
   text-decoration: none;
   color: var(--ink-2);
@@ -472,8 +476,7 @@
 }
 .ins-sec__h {
   font-family: var(--font-display);
-  font-weight: 850;
-  font-stretch: var(--stretch-semi);
+  font-weight: var(--weight-heading);
   font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
   line-height: 1.05;
   padding-bottom: var(--s-2);
@@ -524,8 +527,7 @@
 }
 .finding__num {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 75%;
+  font-weight: var(--weight-heading);
   font-size: 2.75rem;
   line-height: 0.85;
   color: var(--accent);
@@ -538,11 +540,11 @@
 }
 .finding__headline {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: var(--stretch-semi);
-  font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
-  line-height: 1.15;
+  font-weight: var(--weight-heading);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
   max-width: 40ch;
+  letter-spacing: var(--tracking-heading);
 }
 .finding__detail {
   font-family: var(--font-serif);
@@ -611,7 +613,7 @@
 .ins-interp > p:first-child::first-letter {
   float: left;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: var(--weight-heading);
   font-size: 3.4em;
   line-height: 0.8;
   padding: 0.08em 0.1em 0 0;
@@ -642,7 +644,7 @@
   gap: 2px;
 }
 .ins-sources__title {
-  font-weight: 700;
+  font-weight: var(--weight-heading);
   font-size: var(--fs-sm);
 }
 
@@ -681,8 +683,7 @@
 }
 .ins-pager__q {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: var(--stretch-semi);
+  font-weight: var(--weight-heading);
   font-size: var(--fs-lg);
   line-height: 1.15;
   max-width: 36ch;
