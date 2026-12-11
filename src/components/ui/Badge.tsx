@@ -1,3 +1,4 @@
+import { PRODUCT } from '../../config';
 import type { ReactNode } from 'react';
 import type { Flag } from '../../types/contract';
 
@@ -15,7 +16,7 @@ const LABELS: Record<BadgeVariant, string> = {
 
 const TITLES: Partial<Record<BadgeVariant, string>> = {
   sourced: 'Read directly from an official source',
-  estimate: 'Calculated by Northward from official inputs; see the method',
+  estimate: `Calculated by ${PRODUCT.name} from official inputs; see the method`,
   user: 'Entered by you; stays in this browser',
   regional: 'Measured for a broader area than this place',
   missing: 'The source publishes no comparable value',

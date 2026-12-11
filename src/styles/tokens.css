@@ -1,7 +1,7 @@
 /*
- * Northward design tokens.
+ * Refined visual system.
  * Warm paper, charcoal ink, one muted brick accent. Square corners, strong rules,
- * heavy display type, editorial serif for explanations, tabular numerals for data.
+ * sentence-case display type, editorial serif for explanations, tabular numerals for data.
  * Breakpoints (not expressible as custom properties): 820px (explorer mobile), 1100px (wide).
  */
 :root {
@@ -18,63 +18,109 @@
 
   /* ---- ink */
   --ink: #272727;
-  --ink-2: #474747; /* secondary text, 8:1 on paper */
-  --ink-3: #646464; /* tertiary text, >=4.6:1 on paper and paper-2 (not on linen) */
-  --hair: rgb(39 39 39 / 0.16); /* hairline rules */
-  --hair-2: rgb(39 39 39 / 0.3);
-  --on-dark: #f6ece3;
+  --ink-2: #4a433e;
+  --ink-3: #5e5650;
+  --hair: #d9cbbe; /* quiet dividers */
+  --hair-2: #81766c; /* interactive boundaries */
+  --on-dark: var(--paper);
   --on-dark-2: #b0b0b0;
+  --bar-on-dark: #e2ae72;
   --hair-dark: rgb(246 236 227 / 0.2);
 
   /* ---- accent (muted brick) + restrained secondaries */
-  --accent: #a63d2a; /* 5.4:1 on paper */
-  --accent-hover: #86301f;
-  --accent-ink: #f8f4ec; /* text on accent */
+  --accent: #a8432a;
+  --accent-hover: #7e2f1c;
+  --accent-ink: var(--paper-hi);
   --accent-tint: #f4dacf;
   --accent-on-dark: #e8977d; /* 5.9:1 on charcoal */
   --pine: #2d6862;
+  --positive-tint: #e2e6d9;
   --blue: #2d5f8b;
   --ochre: #c8952c;
   --ochre-ink: #7a5a14; /* ochre for text, 5:1 on paper */
   --caution: #8a5a12;
 
   /* ---- data */
+  --plot-base: #544d46;
+  --plot-context: #cdbfb0;
+  --plot-context-line: #ad9f90;
+  --plot-muted-line: #8a7f73;
+  --plot-range: #c3b4a3;
+  --plot-connector: #b4a697;
+  --plot-snow: #8fa9c2;
+  --neighbourhood-ramp-light: hsl(174 30% 94%);
+  --neighbourhood-ramp-dark: hsl(174 30% 28%);
   --compare-1: #b5442f;
   --compare-2: #2d5f8b;
   --compare-3: #c8952c;
+  /* Budget breakdown swatches on the charcoal summary, in table order. */
+  --budget-line-1: var(--bar-on-dark);
+  --budget-line-2: #87a9c5;
+  --budget-line-3: #85b2a4;
+  --budget-line-4: #d5c280;
+  --budget-line-5: #b79cca;
+  --budget-line-6: #bc9e87;
+  --budget-line-7: #a9a7a4;
+  --budget-line-8: #cf98a5;
+  --budget-line-9: #9fb88f;
+  --budget-line-10: #c4bb79;
+  --budget-line-11: #7eafc5;
   --missing-fill: var(--paper);
   --missing-stroke: var(--ink);
 
   /* ---- type */
-  --font-display: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-display: 'Inter Tight Variable', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --font-ui: var(--font-display);
   --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   /* small uppercase labels, nav, kickers, legend titles, axis labels */
   --font-label: var(--font-mono);
+  /* Plot labels are fitted to measured boxes. Preserve their metrics and the visible data. */
+  --font-plot: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --plot-label: 600 12px var(--font-plot);
+  --plot-label-strong: 800 12px var(--font-plot);
+  --plot-value: 700 12px var(--font-plot);
+  --plot-tick: 400 10px var(--font-mono);
+  --tracking-plot: 0.04em;
 
   --fs-2xs: 0.6875rem; /* 11px labels */
   --fs-xs: 0.75rem; /* 12px */
   --fs-sm: 0.8125rem; /* 13px */
-  --fs-base: 0.9375rem; /* 15px UI */
+  --fs-base: 1rem; /* 16px controls and body */
   --fs-md: 1.0625rem; /* 17px */
   --fs-serif: 1.1875rem; /* 19px editorial body */
+  --fs-stat: 2rem;
+  --fs-initial: 3.4em;
+  --fs-inline-code: 0.9em;
+  --fs-notfound: clamp(8rem, 5rem + 16vw, 20rem);
+  --fs-note: 0.9375rem;
+  --fs-brand: 1.25rem;
+  --fs-section: 1.5rem;
   --fs-lg: 1.375rem; /* 22px */
   --fs-xl: 1.75rem; /* 28px */
   --fs-2xl: 2.5rem; /* 40px */
   --fs-3xl: 3.5rem; /* 56px */
-  --fs-display: clamp(2.5rem, 6vw, 4.5rem);
+  --fs-title: clamp(2.5rem, 4vw, var(--fs-3xl));
+  --fs-display: clamp(2.75rem, 6vw, 4.5rem);
+  --fs-card-figure: clamp(var(--fs-section), 2.7vw, var(--fs-2xl));
+  --fs-figure: clamp(2rem, 3vw, 3.5rem);
+  --fs-unit: 0.5em;
+  --weight-heading: 600;
+  --weight-label: 500;
 
-  --lh-tight: 0.92;
+  --lh-tight: 0.96;
   --lh-snug: 1.1;
   --lh-ui: 1.35;
-  --lh-serif: 1.55;
+  --lh-serif: 1.5;
 
   --tracking-label: 0.12em;
-  --tracking-wordmark: 0.14em;
-  --stretch-condensed: 82%;
-  --stretch-semi: 90%;
-  --stretch-expanded: 118%;
+  --tracking-nav: 0.14em;
+  --tracking-title: -0.04em;
+  --tracking-heading: -0.02em;
+  --tracking-wordmark: var(--tracking-heading);
+  --stretch-condensed: normal;
+  --stretch-semi: normal;
+  --stretch-expanded: normal;
 
   /* ---- space (4px base) */
   --s-0: 2px;
@@ -82,8 +128,11 @@
   --s-2: 8px;
   --s-3: 12px;
   --s-4: 16px;
+  --s-4-5: 20px;
   --s-5: 24px;
+  --s-5-5: 28px;
   --s-6: 32px;
+  --s-6-5: 40px;
   --s-7: 48px;
   --s-8: 64px;
   --s-9: 96px;
@@ -95,15 +144,19 @@
   --rule-w: 1px; /* structural hairlines */
   --rule-w-strong: 2px; /* emphasis only */
   --rule: var(--rule-w) solid var(--ink);
-  --rule-strong: var(--rule-w-strong) solid var(--ink);
-  --rule-hair: 1px solid var(--hair);
+  --rule-strong: var(--rule);
+  --rule-accent: var(--rule-w-strong) solid var(--accent);
+  --rule-hair: var(--rule-w) solid var(--hair);
   --radius: 0;
-  --radius-sm: 2px;
+  --radius-sm: var(--radius);
+  --frame-space: var(--s-3);
+  --step-size: var(--s-5-5);
   --header-h: 56px;
-  --panel-w: clamp(360px, 28vw, 412px);
+  --panel-w: clamp(360px, 28vw, 400px);
+  --sheet-clearance: 210px; /* room for the selected place sheet */
   --drawer-w: 380px;
-  --control-h: 36px;
-  --control-h-sm: 30px;
+  --control-h: 44px;
+  --control-h-sm: 36px;
 
   /* ---- motion */
   --t-fast: 120ms;
@@ -132,7 +185,13 @@
 
 @media (max-width: 819.98px) {
   :root {
-    --header-h: 52px;
+    --frame-space: 0px;
     --fs-serif: 1.125rem;
+  }
+}
+
+@media (pointer: coarse), (max-width: 819.98px) {
+  :root {
+    --control-h-sm: var(--control-h);
   }
 }

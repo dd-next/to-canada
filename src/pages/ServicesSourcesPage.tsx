@@ -22,7 +22,7 @@ export default function ServicesSourcesPage() {
     {feed.loading && <p className="app-status" role="status">Loading source version and dates…</p>}
     {feed.error && <EmptyState title="Snapshot details could not be loaded"><p>The source links above remain available. Reload to try again.</p></EmptyState>}
     {meta && <>
-      <section className="services__source-section" aria-labelledby="services-snapshot"><h2 className="h2" id="services-snapshot">The snapshot in Northward</h2>
+      <section className="services__source-section" aria-labelledby="services-snapshot"><h2 className="h2" id="services-snapshot">The snapshot in {PRODUCT.name}</h2>
         <dl className="services__facts">
           <div><dt>Last accepted source snapshot</dt><dd>{formatNumber(meta.counts.input)} input records accounted for</dd></div>
           <div><dt>Currently listed</dt><dd>{formatNumber(meta.counts.current)} entries across {formatNumber(meta.counts.categories)} categories and {formatNumber(meta.counts.jurisdictions)} source jurisdictions</dd></div>
@@ -36,12 +36,12 @@ export default function ServicesSourcesPage() {
         </dl>
         {meta.status === 'failed' && meta.error && <p className="services__notice"><strong>Latest check failed; the prior valid snapshot is retained.</strong> {meta.error}</p>}
         {meta.warnings.length > 0 && <Disclosure summary={`Source and coverage notes (${meta.warnings.length})`}><ul className="services__notes">{meta.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul></Disclosure>}
-        <p className="services__fine">The catalogue is served from Northward’s validated snapshot. Browsing does not call GitHub or the source author’s maintenance service. <Link className="link" to="/services/updates">See checks and content history</Link>.</p>
+        <p className="services__fine">The catalogue is served from {PRODUCT.name}’s validated snapshot. Browsing does not call GitHub or the source author’s maintenance service. <Link className="link" to="/services/updates">See checks and content history</Link>.</p>
       </section>
       <section className="services__source-section" aria-labelledby="services-license"><h2 className="h2" id="services-license">Licence and attribution</h2>
         <p>The Awesome Canada catalogue is shared under the {meta.license.name}. {meta.license.copyright}. The full notice is preserved with our copy.</p>
         <p><a className="link" href={`${PRODUCT.dataBase}services/LICENSE.txt`}>Read the full MIT licence and copyright notice</a> · <a className="link" href="https://github.com/wra-sol/awesome-canada/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Upstream licence</a></p>
-        <p>Linked websites, services and their datasets retain their own terms. A listing does not imply endorsement by Northward, Awesome Canada or the Government of Canada.</p>
+        <p>Linked websites, services and their datasets retain their own terms. A listing does not imply endorsement by {PRODUCT.name}, Awesome Canada or the Government of Canada.</p>
       </section>
     </>}
     <section className="services__source-section" aria-labelledby="services-meaning"><h2 className="h2" id="services-meaning">What a listing tells you</h2>
@@ -49,7 +49,7 @@ export default function ServicesSourcesPage() {
         <li>Names, descriptions, categories, tags, level and jurisdiction come from Awesome Canada. English and French names remain as supplied; we do not generate translations.</li>
         <li>Coverage labels are a navigation aid based on source classification. Municipal coverage is distinct from a metropolitan area; regional and agency coverage may have their own limits. Unknown classifications stay reachable.</li>
         <li>Upstream “date added,” our first import, content changes and successful checks are separate dates. None is a verification of current eligibility, cost, language or availability.</li>
-        <li>Northward does not independently check every destination’s reachability. A reachable page would not establish that its information or eligibility rules are current.</li>
+        <li>{PRODUCT.name} does not independently check every destination’s reachability. A reachable page would not establish that its information or eligibility rules are current.</li>
         <li>Daily checks and manual refreshes validate complete snapshots before recording removals. Failed or suspicious checks retain the last valid catalogue; retired records remain available through their stable links and catalogue-status filter.</li>
       </ul>
       <p>For a specific service, follow its original destination and confirm the details with that provider.</p>

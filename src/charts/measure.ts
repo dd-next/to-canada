@@ -1,10 +1,12 @@
 /** Text measurement for chart layout (labels never get clipped by guesswork). */
 import { useEffect, useState } from 'react';
 
-export const FONT_LABEL = '600 12px "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif';
-export const FONT_LABEL_STRONG = '800 12px "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif';
-export const FONT_VALUE = '700 12px "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif';
-export const FONT_TICK = '400 10px "IBM Plex Mono", ui-monospace, Menlo, monospace';
+// Canvas needs the resolved font shorthand to agree with the SVG labels it measures.
+const styles = typeof document === 'undefined' ? null : getComputedStyle(document.documentElement);
+export const FONT_LABEL = styles?.getPropertyValue('--plot-label').trim() || '600 12px sans-serif';
+export const FONT_LABEL_STRONG = styles?.getPropertyValue('--plot-label-strong').trim() || '800 12px sans-serif';
+export const FONT_VALUE = styles?.getPropertyValue('--plot-value').trim() || '700 12px sans-serif';
+export const FONT_TICK = styles?.getPropertyValue('--plot-tick').trim() || '400 10px monospace';
 
 let ctx: CanvasRenderingContext2D | null | undefined;
 const cache = new Map<string, number>();
@@ -48,10 +50,11 @@ export function fitText(text: string, max: number, font: string = FONT_LABEL): s
   return lo <= 0 ? '…' : `${text.slice(0, lo).trimEnd()}…`;
 }
 
-let fontsReady = typeof document === 'undefined' || !('fonts' in document) || document.fonts.status === 'loaded';
+const plotFonts = [FONT_LABEL, FONT_LABEL_STRONG, FONT_VALUE, FONT_TICK];
+let fontsReady = typeof document === 'undefined' || !('fonts' in document) || plotFonts.every((font) => document.fonts.check(font));
 const waiters = new Set<() => void>();
 if (!fontsReady && typeof document !== 'undefined' && 'fonts' in document) {
-  document.fonts.ready.then(() => {
+  Promise.allSettled(plotFonts.map((font) => document.fonts.load(font))).then(() => {
     fontsReady = true;
     cache.clear();
     waiters.forEach((w) => w());

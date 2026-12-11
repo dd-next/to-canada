@@ -54,7 +54,7 @@ import {
 import { boxAround, PROVINCES, REGION_BY_CODE, regionLabel, provinceName } from '../lib/places';
 import { parseIdList, useCompareTray, useFavourites, useUrlState, type ParamPatch } from '../lib/state';
 
-const PENDING_FILL = '#d9cbbb';
+const PENDING_FILL = 'var(--hair)';
 const DRAWER_W = 380;
 const SHEET_PEEK = 196;
 /** Height reserved for the legend docked at the top of the map on phones. */
@@ -375,7 +375,8 @@ export default function ExplorePage() {
       <aside className="xp" aria-label="Explorer controls and place list">
         <div className="xp__intro">
           <p className="xp__kicker">
-            {plural(core.places.length, 'Canadian city', 'Canadian cities')} on one honest scale — every number traced to the official table it came from.
+            <span className="xp__intro-title">{plural(core.places.length, 'Canadian city', 'Canadian cities')}</span>{' '}
+            on one honest scale — every number traced to the official table it came from.
           </p>
         </div>
 

@@ -13,18 +13,18 @@
  */
 import { COMPARE_COLORS } from '../lib/colors';
 
-export const CHART_INK = '#272727';
+export const CHART_INK = 'var(--ink)';
 /** Single-series marks when nothing is highlighted. */
-export const CHART_BASE = '#544d46';
+export const CHART_BASE = 'var(--plot-base)';
 /** De-emphasised bars/areas while other marks are highlighted. */
-export const CHART_CONTEXT = '#cdbfb0';
+export const CHART_CONTEXT = 'var(--plot-context)';
 /** De-emphasised lines (a step darker than CONTEXT so thin strokes stay visible). */
-export const CHART_CONTEXT_LINE = '#ad9f90';
+export const CHART_CONTEXT_LINE = 'var(--plot-context-line)';
 /** Range bars (low–high) when not highlighted. */
-export const CHART_RANGE = '#c3b4a3';
+export const CHART_RANGE = 'var(--plot-range)';
 /** Connector between dots in a dot plot. */
-export const CHART_CONNECTOR = '#b4a697';
-export const CHART_SURFACE = '#f6ece3';
+export const CHART_CONNECTOR = 'var(--plot-connector)';
+export const CHART_SURFACE = 'var(--paper)';
 
 /** Fixed categorical order for non-place series. */
 export const SERIES_COLORS = [COMPARE_COLORS[0], COMPARE_COLORS[1], COMPARE_COLORS[2], '#6b4c9a', '#2d6862', '#5d544b'] as const;
@@ -37,10 +37,10 @@ export const seriesShape = (i: number): MarkShape => SERIES_SHAPES[((i % SERIES_
 
 /** Climate panel colours. */
 export const CLIMATE = {
-  band: 'rgb(181 68 47 / 0.16)',
-  bandStroke: 'rgb(181 68 47 / 0.55)',
-  mean: '#a63d2a',
-  precip: '#2d5f8b',
-  snow: '#8fa9c2',
-  zero: '#2d5f8b',
+  band: 'color-mix(in srgb, var(--accent) 16%, transparent)',
+  bandStroke: 'color-mix(in srgb, var(--accent) 55%, transparent)',
+  mean: 'var(--accent)',
+  precip: 'var(--blue)',
+  snow: 'var(--plot-snow)',
+  zero: 'var(--blue)',
 } as const;

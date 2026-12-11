@@ -1,3 +1,4 @@
+import { PRODUCT } from '../config';
 import { Link } from 'react-router-dom';
 import { useJSON } from '../data/useJSON';
 import { useUrlState } from '../lib/state';
@@ -51,7 +52,7 @@ export default function ServicesUpdatesPage() {
         {!selected ? <EmptyState title="This update was not found"><p>Choose an update from the full log.</p></EmptyState> : <>
           <h2 className="h2">{selected.type === 'initial_import' ? 'Initial catalogue import' : 'Catalogue changed'}</h2>
           <p><time dateTime={selected.at}>{serviceTimestamp(selected.at)}</time> · <ChangeCounts counts={selected.counts} /></p>
-          {selected.type === 'initial_import' && <p className="services__fine">These entries were first imported into Northward together. Their original upstream addition dates may be earlier; no earlier Northward changes are implied.</p>}
+          {selected.type === 'initial_import' && <p className="services__fine">These entries were first imported into {PRODUCT.name} together. Their original upstream addition dates may be earlier; no earlier {PRODUCT.name} changes are implied.</p>}
           <p className="services__fine">Compared source: <a className="link" href={`https://github.com/wra-sol/awesome-canada/commit/${encodeURIComponent(selected.sourceCommit)}`} target="_blank" rel="noopener noreferrer">{selected.sourceCommit.slice(0, 12)}</a></p>
           {selected.runUrl && safeServiceUrl(selected.runUrl) && <p className="services__fine"><a className="link" href={safeServiceUrl(selected.runUrl)!} target="_blank" rel="noopener noreferrer">Operational run details</a></p>}
           <div className="services__change-filter"><Select label="Change type" value={changeType} onChange={(value) => update({ change: value || null, historyPage: null })} options={[{ value: '', label: 'All changes' }, ...Object.entries(CHANGE_LABEL).map(([value, label]) => ({ value, label }))]} /><p role="status">{formatNumber(changes.length)} affected {changes.length === 1 ? 'entry' : 'entries'}</p></div>

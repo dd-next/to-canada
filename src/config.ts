@@ -1,7 +1,7 @@
 /** Product-level configuration. The product name is a working title and can be
  * changed at build time with VITE_PRODUCT_NAME=... */
 export const PRODUCT = {
-  name: (import.meta.env.VITE_PRODUCT_NAME as string | undefined) ?? 'Northward',
+  name: (import.meta.env.VITE_PRODUCT_NAME as string | undefined) ?? 'to Canada',
   tagline: 'Where in Canada could you build a life?',
   description:
     'An independent explorer of Canadian cities built on official open data: rents, wages by occupation, labour markets, climate and immigration reference.',

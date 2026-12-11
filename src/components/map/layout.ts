@@ -106,7 +106,8 @@ export function measure(text: string, size: number, weight: number): number {
   try {
     if (!ctx && typeof document !== 'undefined') ctx = document.createElement('canvas').getContext('2d');
     if (ctx) {
-      ctx.font = `${weight} ${size}px "Archivo Variable", Archivo, Arial, sans-serif`;
+      const family = getComputedStyle(document.documentElement).getPropertyValue('--font-display');
+      ctx.font = `${weight} ${size}px ${family.trim() || 'sans-serif'}`;
       w = ctx.measureText(text).width;
     }
   } catch {

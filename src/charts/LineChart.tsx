@@ -37,7 +37,7 @@ export function styleLineSeries(spec: ChartSpec, ctx: ChartCtx) {
     const placeId = seriesPlace(s);
     const slot = ctx.slotOf(placeId);
     if (anyHi) return { color: slot >= 0 ? compareColor(slot) : CHART_CONTEXT_LINE, width: slot >= 0 ? 2.5 : 1.5, emphasis: (slot >= 0 ? 'hi' : 'context') as Styled['emphasis'], slot };
-    if (many) return { color: '#8a7f73', width: 1.75, emphasis: 'normal' as const, slot: -1 };
+    if (many) return { color: 'var(--plot-muted-line)', width: 1.75, emphasis: 'normal' as const, slot: -1 };
     return { color: spec.series.length === 1 ? CHART_BASE : seriesColor(i), width: 2.25, emphasis: 'normal' as const, slot: -1 };
   });
 }

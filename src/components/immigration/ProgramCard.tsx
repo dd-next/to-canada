@@ -1,3 +1,4 @@
+import { PRODUCT } from '../../config';
 import type { ProgramCategory, ProgramRecord } from '../../types/contract';
 import { formatDate } from '../../lib/format';
 import { provinceName } from '../../lib/places';
@@ -66,7 +67,7 @@ export function ProgramCard({ p, parentName, placeNames }: { p: ProgramRecord; p
           <dt className="label">Where</dt>
           <dd>
             {p.geography}
-            {placeNames.length > 0 && <> Places in Northward: {placeNames.join(', ')}.</>}
+            {placeNames.length > 0 && <> Places in {PRODUCT.name}: {placeNames.join(', ')}.</>}
           </dd>
         </div>
       </dl>

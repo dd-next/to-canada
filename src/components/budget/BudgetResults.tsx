@@ -2,7 +2,11 @@ import type { BudgetResult, Runway } from '../../model/budget';
 import { formatCAD, formatNumber, formatPercent } from '../../lib/format';
 import { OriginBadge } from './Provenance';
 
-export const LINE_COLORS = ['#a63d2a', '#2d5f8b', '#2d6862', '#c8952c', '#7a5f93', '#8a6f5a', '#4f4f4f', '#b97b8a', '#5b8a5a', '#9a8c3a', '#3c7f9e'];
+const LINE_COLORS = [
+  'var(--budget-line-1)', 'var(--budget-line-2)', 'var(--budget-line-3)', 'var(--budget-line-4)',
+  'var(--budget-line-5)', 'var(--budget-line-6)', 'var(--budget-line-7)', 'var(--budget-line-8)',
+  'var(--budget-line-9)', 'var(--budget-line-10)', 'var(--budget-line-11)',
+];
 
 export function formatMonths(m: number): string {
   if (m >= 120) return 'more than 10 years';

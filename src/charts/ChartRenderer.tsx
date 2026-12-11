@@ -276,7 +276,7 @@ function Legend({ spec, ctx, toggleable, onToggle, onReset }: { spec: ChartSpec;
           {spec.series.map((s, i) => {
             const pid = seriesPlace(s);
             const slot = ctx.slotOf(pid);
-            const color = styles ? styles[i].color : slot >= 0 ? compareColor(slot) : anyHi ? '#ad9f90' : seriesColor(i);
+            const color = styles ? styles[i].color : slot >= 0 ? compareColor(slot) : anyHi ? 'var(--plot-context-line)' : seriesColor(i);
             if (toggleable && pid)
               return (
                 <li key={s.id}>

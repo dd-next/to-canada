@@ -81,7 +81,7 @@ export function RangeChart({ spec, width, ctx }: RangeProps) {
   });
 
   const act = active !== null ? rows[active] : null;
-  const color = (r: Row) => (r.slot >= 0 ? compareColor(r.slot) : anyHi ? '#8a7f73' : CHART_BASE);
+  const color = (r: Row) => (r.slot >= 0 ? compareColor(r.slot) : anyHi ? 'var(--plot-muted-line)' : CHART_BASE);
 
   return (
     <Plot
