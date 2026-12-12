@@ -37,15 +37,17 @@ jobs:
           npm run neighbourhoods:check
           python3 -I -m unittest discover -s pipeline/neighbourhoods -p 'test_*.py'
           python3 -I pipeline/test_pipeline.py
-          python3 -I pipeline/tests/test_lfs.py
-          python3 -I pipeline/tests/test_wage_editions.py
-          python3 -I pipeline/tests/test_outlooks.py
-          python3 -I pipeline/tests/test_vacancies.py
-          python3 -I pipeline/tests/test_regulation.py
+          python3 -I -m unittest discover -s pipeline/tests -p 'test_*.py'
+          # These optional snapshots use standalone checks instead of unittest.
+          for topic in environment safety; do
+            script="pipeline/tests/test_municipal_${topic}.py"
+            if [[ -f "$script" || -f "src/data/municipal-${topic}.json" ]]; then
+              python3 -I "$script"
+            fi
+          done
           python3 -I -m unittest discover -s pipeline/study -p 'test_*.py'
           npm run check:regulation
-          python3 -I pipeline/tests/test_freshness.py
-          python3 -I pipeline/immigration/test_periods.py
+          python3 -I -m unittest discover -s pipeline/immigration -p 'test_*.py'
           npm run updates:check
           python3 -I -m unittest discover -s pipeline/updates -p 'test_*.py'
           npm run jobs:check
@@ -56,7 +58,6 @@ jobs:
           npm run lmia:docs:check
           python3 -I -m unittest discover -s pipeline/lmia -p 'test_*.py'
           npm run check:directories
-          python3 -I pipeline/tests/test_standalone_publication.py
       - run: npm run build
 
   official-lmia-sources:
