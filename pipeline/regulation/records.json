@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-10",
+ "asOf": "2026-12-12",
  "sources": [
   {
    "id": "eng-canada-regulators",
@@ -378,6 +378,70 @@
    "url": "https://gov.nu.ca/en/finance/cannabis",
    "automatedAccess": "refused",
    "note": "Automated request refused (HTTP 403); not worked around."
+  },
+  {
+   "id": "bc-trades",
+   "title": "Skilled Trades Certification (Compulsory Trades)",
+   "publisher": "SkilledTradesBC",
+   "url": "https://skilledtradesbc.ca/skilledtradescertification",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
+  },
+  {
+   "id": "bc-challenge",
+   "title": "Experienced Workers in STC Trades",
+   "publisher": "SkilledTradesBC",
+   "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
+  },
+  {
+   "id": "bc-exams",
+   "title": "Exam Rewrites – Challenge Pathway",
+   "publisher": "SkilledTradesBC",
+   "url": "https://skilledtradesbc.ca/exam-rewrites",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
+  },
+  {
+   "id": "ab-trades",
+   "title": "Compulsory Certification Trades",
+   "publisher": "Government of Alberta, Tradesecrets",
+   "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
+  },
+  {
+   "id": "ab-qualifier",
+   "title": "Trades Qualifier – Work Experience Program",
+   "publisher": "Government of Alberta, Tradesecrets",
+   "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
+  },
+  {
+   "id": "ab-details",
+   "title": "Trades Qualifier – Work Experience Program Details",
+   "publisher": "Government of Alberta, Tradesecrets",
+   "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
+  },
+  {
+   "id": "ab-exams",
+   "title": "Trades Qualifier Exams",
+   "publisher": "Government of Alberta, Tradesecrets",
+   "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
+  },
+  {
+   "id": "ab-practical",
+   "title": "Trades with Practical Exams and Fees",
+   "publisher": "Government of Alberta, Tradesecrets",
+   "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
   }
  ],
  "recordSets": [
@@ -1075,7 +1139,7 @@
   {
    "id": "compulsory_trade",
    "label": "Compulsory trade",
-   "meaning": "Working in the trade requires trade certification or apprenticeship status."
+   "meaning": "The province restricts who can perform specified work in this trade."
   },
   {
    "id": "mandatory_training",
@@ -1109,6 +1173,160 @@
   {
    "id": "unknown",
    "meaning": "Not confirmed from an official page we could read."
+  }
+ ],
+ "defaultChecked": "2026-12-10",
+ "tradeRoutes": {
+  "BC": {
+   "sourceId": "bc-trades",
+   "rule": "Work as a supervised registered apprentice, a certified journeyperson or a Trade Qualifier or Uncertified Experienced Worker designated by SkilledTradesBC. Trade Qualifier approval gives you temporary authorization to continue working for 24 months.",
+   "recognition": "SkilledTradesBC checks overseas work against the trade’s required hours and tasks. Submit an employer or statutory declaration in English for each period and provide references reachable by phone.",
+   "exams": "Pass the certification exam with at least 70% within 24 months of approval. Trade Qualifiers have up to four attempts.",
+   "fees": "CAD 120 to apply for the first attempt. The second attempt is free. The third and fourth cost CAD 100 each and have additional conditions.",
+   "timing": "SkilledTradesBC estimates 6–8 weeks for application review. Work outside Canada can take longer. No separate international estimate was verified.",
+   "evidence": [
+    "bc-challenge",
+    "bc-exams"
+   ]
+  },
+  "AB": {
+   "sourceId": "ab-trades",
+   "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+   "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+   "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+   "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking.",
+   "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+   "evidence": [
+    "ab-qualifier",
+    "ab-details",
+    "ab-exams",
+    "ab-practical"
+   ]
+  }
+ },
+ "trades": [
+  {
+   "noc": "72102",
+   "trade": "Sheet metal worker",
+   "jurisdictions": [
+    "BC",
+    "AB"
+   ],
+   "practicalFeeAB": "Two practical exams cost CAD 110 each."
+  },
+  {
+   "noc": "72200",
+   "trade": "Construction electrician",
+   "jurisdictions": [
+    "BC",
+    "AB"
+   ]
+  },
+  {
+   "noc": "72201",
+   "trade": "Industrial electrician",
+   "jurisdictions": [
+    "BC"
+   ]
+  },
+  {
+   "noc": "72203",
+   "trade": "Powerline technician",
+   "jurisdictions": [
+    "BC"
+   ]
+  },
+  {
+   "noc": "72301",
+   "trade": "Steamfitter/pipefitter",
+   "jurisdictions": [
+    "BC",
+    "AB"
+   ]
+  },
+  {
+   "noc": "72302",
+   "trade": "Gasfitter (Class A or B)",
+   "jurisdictions": [
+    "BC",
+    "AB"
+   ]
+  },
+  {
+   "noc": "72402",
+   "trade": "Refrigeration and air conditioning mechanic",
+   "jurisdictions": [
+    "BC",
+    "AB"
+   ]
+  },
+  {
+   "noc": "63210",
+   "trade": "Hairstylist",
+   "jurisdictions": [
+    "AB"
+   ],
+   "practicalFeeAB": "The practical exam costs CAD 75. Bring your own mannequins."
+  },
+  {
+   "noc": "72103",
+   "trade": "Boilermaker",
+   "jurisdictions": [
+    "AB"
+   ],
+   "practicalFeeAB": "The practical exam costs CAD 300."
+  },
+  {
+   "noc": "72106",
+   "trade": "Welder",
+   "jurisdictions": [
+    "AB"
+   ],
+   "practicalFeeAB": "The practical exam costs CAD 160."
+  },
+  {
+   "noc": "72300",
+   "trade": "Plumber",
+   "jurisdictions": [
+    "AB"
+   ]
+  },
+  {
+   "noc": "72401",
+   "trade": "Heavy duty equipment mechanic (off road)",
+   "jurisdictions": [
+    "AB"
+   ]
+  },
+  {
+   "noc": "72410",
+   "trade": "Automotive service technician",
+   "jurisdictions": [
+    "AB"
+   ]
+  },
+  {
+   "noc": "72411",
+   "trade": "Auto body technician",
+   "jurisdictions": [
+    "AB"
+   ],
+   "practicalFeeAB": "Practical exam A costs CAD 78 and exam B costs CAD 108."
+  },
+  {
+   "noc": "72423",
+   "trade": "Motorcycle mechanic",
+   "jurisdictions": [
+    "AB"
+   ]
+  },
+  {
+   "noc": "72500",
+   "trade": "Mobile crane operator",
+   "jurisdictions": [
+    "AB"
+   ],
+   "practicalFeeAB": "The practical exam costs CAD 310. You must supply a certified crane."
   }
  ]
 }

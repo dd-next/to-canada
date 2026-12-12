@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-12-10",
+ "asOf": "2026-12-12",
  "jurisdictions": [
   "BC",
   "AB",
@@ -45,7 +45,7 @@
   {
    "id": "compulsory_trade",
    "label": "Compulsory trade",
-   "meaning": "Working in the trade requires trade certification or apprenticeship status."
+   "meaning": "The province restricts who can perform specified work in this trade."
   },
   {
    "id": "mandatory_training",
@@ -445,6 +445,422 @@
     "AB",
     "SK",
     "MB",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72102",
+   "title": "Sheet metal workers",
+   "group": "Sheet metal worker",
+   "groupId": "trade-72102",
+   "variant": "trade-72102",
+   "variantLabel": "Sheet metal worker",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "BC",
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72200",
+   "title": "Electricians (except industrial and power system)",
+   "group": "Construction electrician",
+   "groupId": "trade-72200",
+   "variant": "trade-72200",
+   "variantLabel": "Construction electrician",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "BC",
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72201",
+   "title": "Industrial electricians",
+   "group": "Industrial electrician",
+   "groupId": "trade-72201",
+   "variant": "trade-72201",
+   "variantLabel": "Industrial electrician",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "BC"
+   ],
+   "jurisdictionsNotResearched": [
+    "AB",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72203",
+   "title": "Electrical power line and cable workers",
+   "group": "Powerline technician",
+   "groupId": "trade-72203",
+   "variant": "trade-72203",
+   "variantLabel": "Powerline technician",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "BC"
+   ],
+   "jurisdictionsNotResearched": [
+    "AB",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72301",
+   "title": "Steamfitters, pipefitters and sprinkler system installers",
+   "group": "Steamfitter/pipefitter",
+   "groupId": "trade-72301",
+   "variant": "trade-72301",
+   "variantLabel": "Steamfitter/pipefitter",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "BC",
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72302",
+   "title": "Gas fitters",
+   "group": "Gasfitter (Class A or B)",
+   "groupId": "trade-72302",
+   "variant": "trade-72302",
+   "variantLabel": "Gasfitter (Class A or B)",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "BC",
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72402",
+   "title": "Heating, refrigeration and air conditioning mechanics",
+   "group": "Refrigeration and air conditioning mechanic",
+   "groupId": "trade-72402",
+   "variant": "trade-72402",
+   "variantLabel": "Refrigeration and air conditioning mechanic",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "BC",
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "63210",
+   "title": "Hairstylists and barbers",
+   "group": "Hairstylist",
+   "groupId": "trade-63210",
+   "variant": "trade-63210",
+   "variantLabel": "Hairstylist",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "BC",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72103",
+   "title": "Boilermakers",
+   "group": "Boilermaker",
+   "groupId": "trade-72103",
+   "variant": "trade-72103",
+   "variantLabel": "Boilermaker",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "BC",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72106",
+   "title": "Welders and related machine operators",
+   "group": "Welder",
+   "groupId": "trade-72106",
+   "variant": "trade-72106",
+   "variantLabel": "Welder",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "BC",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72300",
+   "title": "Plumbers",
+   "group": "Plumber",
+   "groupId": "trade-72300",
+   "variant": "trade-72300",
+   "variantLabel": "Plumber",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "BC",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72401",
+   "title": "Heavy-duty equipment mechanics",
+   "group": "Heavy duty equipment mechanic (off road)",
+   "groupId": "trade-72401",
+   "variant": "trade-72401",
+   "variantLabel": "Heavy duty equipment mechanic (off road)",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "BC",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72410",
+   "title": "Automotive service technicians, truck and bus mechanics and mechanical repairers",
+   "group": "Automotive service technician",
+   "groupId": "trade-72410",
+   "variant": "trade-72410",
+   "variantLabel": "Automotive service technician",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "BC",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72411",
+   "title": "Auto body collision, refinishing and glass technicians and damage repair estimators",
+   "group": "Auto body technician",
+   "groupId": "trade-72411",
+   "variant": "trade-72411",
+   "variantLabel": "Auto body technician",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "BC",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72423",
+   "title": "Motorcycle, all-terrain vehicle and other related mechanics",
+   "group": "Motorcycle mechanic",
+   "groupId": "trade-72423",
+   "variant": "trade-72423",
+   "variantLabel": "Motorcycle mechanic",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "BC",
+    "SK",
+    "MB",
+    "ON",
+    "QC",
+    "NB",
+    "NS",
+    "PE",
+    "NL",
+    "YT",
+    "NT",
+    "NU"
+   ]
+  },
+  {
+   "noc": "72500",
+   "title": "Crane operators",
+   "group": "Mobile crane operator",
+   "groupId": "trade-72500",
+   "variant": "trade-72500",
+   "variantLabel": "Mobile crane operator",
+   "note": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+   "jurisdictionsCovered": [
+    "AB"
+   ],
+   "jurisdictionsNotResearched": [
+    "BC",
+    "SK",
+    "MB",
+    "ON",
     "QC",
     "NB",
     "NS",
@@ -5047,6 +5463,951 @@
    "sourceRead": true,
    "lastChecked": "2026-12-10",
    "groupId": "behaviour-analysts"
+  },
+  {
+   "noc": "72102",
+   "jurisdiction": "BC",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72102",
+   "regulator": {
+    "name": "SkilledTradesBC",
+    "url": "https://skilledtradesbc.ca/skilledtradescertification"
+   },
+   "tradeRoute": {
+    "rule": "Work as a supervised registered apprentice, a certified journeyperson or a Trade Qualifier or Uncertified Experienced Worker designated by SkilledTradesBC. Trade Qualifier approval gives you temporary authorization to continue working for 24 months.",
+    "recognition": "SkilledTradesBC checks overseas work against the trade’s required hours and tasks. Submit an employer or statutory declaration in English for each period and provide references reachable by phone.",
+    "exams": "Pass the certification exam with at least 70% within 24 months of approval. Trade Qualifiers have up to four attempts.",
+    "fees": "CAD 120 to apply for the first attempt. The second attempt is free. The third and fourth cost CAD 100 each and have additional conditions.",
+    "timing": "SkilledTradesBC estimates 6–8 weeks for application review. Work outside Canada can take longer. No separate international estimate was verified.",
+    "sources": [
+     {
+      "id": "reg-bc-challenge",
+      "title": "Experienced Workers in STC Trades",
+      "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-bc-exams",
+      "title": "Exam Rewrites – Challenge Pathway",
+      "url": "https://skilledtradesbc.ca/exam-rewrites",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-bc-trades",
+   "sourceUrl": "https://skilledtradesbc.ca/skilledtradescertification",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72102"
+  },
+  {
+   "noc": "72102",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72102",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Two practical exams cost CAD 110 each.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72102"
+  },
+  {
+   "noc": "72200",
+   "jurisdiction": "BC",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72200",
+   "regulator": {
+    "name": "SkilledTradesBC",
+    "url": "https://skilledtradesbc.ca/skilledtradescertification"
+   },
+   "tradeRoute": {
+    "rule": "Work as a supervised registered apprentice, a certified journeyperson or a Trade Qualifier or Uncertified Experienced Worker designated by SkilledTradesBC. Trade Qualifier approval gives you temporary authorization to continue working for 24 months.",
+    "recognition": "SkilledTradesBC checks overseas work against the trade’s required hours and tasks. Submit an employer or statutory declaration in English for each period and provide references reachable by phone.",
+    "exams": "Pass the certification exam with at least 70% within 24 months of approval. Trade Qualifiers have up to four attempts.",
+    "fees": "CAD 120 to apply for the first attempt. The second attempt is free. The third and fourth cost CAD 100 each and have additional conditions.",
+    "timing": "SkilledTradesBC estimates 6–8 weeks for application review. Work outside Canada can take longer. No separate international estimate was verified.",
+    "sources": [
+     {
+      "id": "reg-bc-challenge",
+      "title": "Experienced Workers in STC Trades",
+      "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-bc-exams",
+      "title": "Exam Rewrites – Challenge Pathway",
+      "url": "https://skilledtradesbc.ca/exam-rewrites",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-bc-trades",
+   "sourceUrl": "https://skilledtradesbc.ca/skilledtradescertification",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72200"
+  },
+  {
+   "noc": "72200",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72200",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Confirm any additional practical assessment costs.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72200"
+  },
+  {
+   "noc": "72201",
+   "jurisdiction": "BC",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72201",
+   "regulator": {
+    "name": "SkilledTradesBC",
+    "url": "https://skilledtradesbc.ca/skilledtradescertification"
+   },
+   "tradeRoute": {
+    "rule": "Work as a supervised registered apprentice, a certified journeyperson or a Trade Qualifier or Uncertified Experienced Worker designated by SkilledTradesBC. Trade Qualifier approval gives you temporary authorization to continue working for 24 months.",
+    "recognition": "SkilledTradesBC checks overseas work against the trade’s required hours and tasks. Submit an employer or statutory declaration in English for each period and provide references reachable by phone.",
+    "exams": "Pass the certification exam with at least 70% within 24 months of approval. Trade Qualifiers have up to four attempts.",
+    "fees": "CAD 120 to apply for the first attempt. The second attempt is free. The third and fourth cost CAD 100 each and have additional conditions.",
+    "timing": "SkilledTradesBC estimates 6–8 weeks for application review. Work outside Canada can take longer. No separate international estimate was verified.",
+    "sources": [
+     {
+      "id": "reg-bc-challenge",
+      "title": "Experienced Workers in STC Trades",
+      "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-bc-exams",
+      "title": "Exam Rewrites – Challenge Pathway",
+      "url": "https://skilledtradesbc.ca/exam-rewrites",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-bc-trades",
+   "sourceUrl": "https://skilledtradesbc.ca/skilledtradescertification",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72201"
+  },
+  {
+   "noc": "72203",
+   "jurisdiction": "BC",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72203",
+   "regulator": {
+    "name": "SkilledTradesBC",
+    "url": "https://skilledtradesbc.ca/skilledtradescertification"
+   },
+   "tradeRoute": {
+    "rule": "Work as a supervised registered apprentice, a certified journeyperson or a Trade Qualifier or Uncertified Experienced Worker designated by SkilledTradesBC. Trade Qualifier approval gives you temporary authorization to continue working for 24 months.",
+    "recognition": "SkilledTradesBC checks overseas work against the trade’s required hours and tasks. Submit an employer or statutory declaration in English for each period and provide references reachable by phone.",
+    "exams": "Pass the certification exam with at least 70% within 24 months of approval. Trade Qualifiers have up to four attempts.",
+    "fees": "CAD 120 to apply for the first attempt. The second attempt is free. The third and fourth cost CAD 100 each and have additional conditions.",
+    "timing": "SkilledTradesBC estimates 6–8 weeks for application review. Work outside Canada can take longer. No separate international estimate was verified.",
+    "sources": [
+     {
+      "id": "reg-bc-challenge",
+      "title": "Experienced Workers in STC Trades",
+      "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-bc-exams",
+      "title": "Exam Rewrites – Challenge Pathway",
+      "url": "https://skilledtradesbc.ca/exam-rewrites",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-bc-trades",
+   "sourceUrl": "https://skilledtradesbc.ca/skilledtradescertification",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72203"
+  },
+  {
+   "noc": "72301",
+   "jurisdiction": "BC",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72301",
+   "regulator": {
+    "name": "SkilledTradesBC",
+    "url": "https://skilledtradesbc.ca/skilledtradescertification"
+   },
+   "tradeRoute": {
+    "rule": "Work as a supervised registered apprentice, a certified journeyperson or a Trade Qualifier or Uncertified Experienced Worker designated by SkilledTradesBC. Trade Qualifier approval gives you temporary authorization to continue working for 24 months.",
+    "recognition": "SkilledTradesBC checks overseas work against the trade’s required hours and tasks. Submit an employer or statutory declaration in English for each period and provide references reachable by phone.",
+    "exams": "Pass the certification exam with at least 70% within 24 months of approval. Trade Qualifiers have up to four attempts.",
+    "fees": "CAD 120 to apply for the first attempt. The second attempt is free. The third and fourth cost CAD 100 each and have additional conditions.",
+    "timing": "SkilledTradesBC estimates 6–8 weeks for application review. Work outside Canada can take longer. No separate international estimate was verified.",
+    "sources": [
+     {
+      "id": "reg-bc-challenge",
+      "title": "Experienced Workers in STC Trades",
+      "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-bc-exams",
+      "title": "Exam Rewrites – Challenge Pathway",
+      "url": "https://skilledtradesbc.ca/exam-rewrites",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-bc-trades",
+   "sourceUrl": "https://skilledtradesbc.ca/skilledtradescertification",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72301"
+  },
+  {
+   "noc": "72301",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72301",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Confirm any additional practical assessment costs.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72301"
+  },
+  {
+   "noc": "72302",
+   "jurisdiction": "BC",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72302",
+   "regulator": {
+    "name": "SkilledTradesBC",
+    "url": "https://skilledtradesbc.ca/skilledtradescertification"
+   },
+   "tradeRoute": {
+    "rule": "Work as a supervised registered apprentice, a certified journeyperson or a Trade Qualifier or Uncertified Experienced Worker designated by SkilledTradesBC. Trade Qualifier approval gives you temporary authorization to continue working for 24 months.",
+    "recognition": "SkilledTradesBC checks overseas work against the trade’s required hours and tasks. Submit an employer or statutory declaration in English for each period and provide references reachable by phone.",
+    "exams": "Pass the certification exam with at least 70% within 24 months of approval. Trade Qualifiers have up to four attempts.",
+    "fees": "CAD 120 to apply for the first attempt. The second attempt is free. The third and fourth cost CAD 100 each and have additional conditions.",
+    "timing": "SkilledTradesBC estimates 6–8 weeks for application review. Work outside Canada can take longer. No separate international estimate was verified.",
+    "sources": [
+     {
+      "id": "reg-bc-challenge",
+      "title": "Experienced Workers in STC Trades",
+      "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-bc-exams",
+      "title": "Exam Rewrites – Challenge Pathway",
+      "url": "https://skilledtradesbc.ca/exam-rewrites",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-bc-trades",
+   "sourceUrl": "https://skilledtradesbc.ca/skilledtradescertification",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72302"
+  },
+  {
+   "noc": "72302",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72302",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Confirm any additional practical assessment costs.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72302"
+  },
+  {
+   "noc": "72402",
+   "jurisdiction": "BC",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72402",
+   "regulator": {
+    "name": "SkilledTradesBC",
+    "url": "https://skilledtradesbc.ca/skilledtradescertification"
+   },
+   "tradeRoute": {
+    "rule": "Work as a supervised registered apprentice, a certified journeyperson or a Trade Qualifier or Uncertified Experienced Worker designated by SkilledTradesBC. Trade Qualifier approval gives you temporary authorization to continue working for 24 months.",
+    "recognition": "SkilledTradesBC checks overseas work against the trade’s required hours and tasks. Submit an employer or statutory declaration in English for each period and provide references reachable by phone.",
+    "exams": "Pass the certification exam with at least 70% within 24 months of approval. Trade Qualifiers have up to four attempts.",
+    "fees": "CAD 120 to apply for the first attempt. The second attempt is free. The third and fourth cost CAD 100 each and have additional conditions.",
+    "timing": "SkilledTradesBC estimates 6–8 weeks for application review. Work outside Canada can take longer. No separate international estimate was verified.",
+    "sources": [
+     {
+      "id": "reg-bc-challenge",
+      "title": "Experienced Workers in STC Trades",
+      "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-bc-exams",
+      "title": "Exam Rewrites – Challenge Pathway",
+      "url": "https://skilledtradesbc.ca/exam-rewrites",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-bc-trades",
+   "sourceUrl": "https://skilledtradesbc.ca/skilledtradescertification",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72402"
+  },
+  {
+   "noc": "72402",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72402",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Confirm any additional practical assessment costs.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72402"
+  },
+  {
+   "noc": "63210",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-63210",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. The practical exam costs CAD 75. Bring your own mannequins.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-63210"
+  },
+  {
+   "noc": "72103",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72103",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. The practical exam costs CAD 300.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72103"
+  },
+  {
+   "noc": "72106",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72106",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. The practical exam costs CAD 160.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72106"
+  },
+  {
+   "noc": "72300",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72300",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Confirm any additional practical assessment costs.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72300"
+  },
+  {
+   "noc": "72401",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72401",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Confirm any additional practical assessment costs.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72401"
+  },
+  {
+   "noc": "72410",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72410",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Confirm any additional practical assessment costs.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72410"
+  },
+  {
+   "noc": "72411",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72411",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Practical exam A costs CAD 78 and exam B costs CAD 108.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72411"
+  },
+  {
+   "noc": "72423",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72423",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. Confirm any additional practical assessment costs.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72423"
+  },
+  {
+   "noc": "72500",
+   "jurisdiction": "AB",
+   "status": "regulated",
+   "requirement": "compulsory_trade",
+   "variant": "trade-72500",
+   "regulator": {
+    "name": "Government of Alberta, Tradesecrets",
+    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
+   },
+   "tradeRoute": {
+    "rule": "Restricted activities generally require a supervised registered apprenticeship, journeyperson certification or a recognized certificate. Work Experience applicants may begin restricted activities after submitting their application as long as Alberta has not rejected it. You still need legal authorization to work in Canada.",
+    "recognition": "If you lack a recognized certificate, check the Work Experience program. Meet the trade’s minimum months and hours and provide employer contacts to verify overseas work. Be ready to live and work in Alberta with an eligible employer as needed. Complete the requirements there.",
+    "exams": "Pass a theory exam with at least 70%. Depending on the trade, demonstrate practical skills through an exam, workplace verification or an employer declaration. Confirm the requirements in your trade profile.",
+    "fees": "The non-refundable CAD 450 application fee includes the first theory attempt. Check any rewrite fees before booking. The practical exam costs CAD 310. You must supply a certified crane.",
+    "timing": "Alberta estimates 10–12 weeks for applications with foreign experience and 4–6 weeks for domestic applications. Complete all requirements within 18 months of approval.",
+    "sources": [
+     {
+      "id": "reg-ab-qualifier",
+      "title": "Trades Qualifier – Work Experience Program",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-details",
+      "title": "Trades Qualifier – Work Experience Program Details",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-exams",
+      "title": "Trades Qualifier Exams",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+      "lastChecked": "2026-12-12"
+     },
+     {
+      "id": "reg-ab-practical",
+      "title": "Trades with Practical Exams and Fees",
+      "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+      "lastChecked": "2026-12-12"
+     }
+    ]
+   },
+   "sourceId": "reg-ab-trades",
+   "sourceUrl": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+   "sourceRead": true,
+   "lastChecked": "2026-12-12",
+   "groupId": "trade-72500"
   }
  ]
 }
