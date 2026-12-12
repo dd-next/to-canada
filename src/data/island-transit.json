@@ -1,0 +1,309 @@
+{
+  "nanaimo": {
+    "origin": "Downtown Nanaimo Exchange",
+    "destination": "Departure Bay Ferry Terminal",
+    "routes": [
+      "20",
+      "20A",
+      "25"
+    ],
+    "stops": {
+      "104177": "Bay A at Downtown Nanaimo Exch",
+      "104178": "Bay B at Downtown Nanaimo Exch",
+      "104179": "Bay C at Downtown Nanaimo Exch",
+      "104180": "Bay D at Downtown Nanaimo Exch",
+      "104181": "Bay E at Downtown Nanaimo Exch",
+      "104182": "Bay F at Downtown Nanaimo Exch",
+      "104183": "Bay G at Downtown Nanaimo Exch",
+      "109873": "Bay H at Downtown Nanaimo Exch",
+      "109880": "Departure Bay Ferry Terminal"
+    },
+    "feed": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=41",
+    "version": "202612120/20261211 21:00:00/20261212 04:00:00",
+    "sha256": "d82650eba8dd439b1e1a7983e1f15e294459e7b7e423adc704938cc317de8408",
+    "departures": {
+      "20261216": [
+        "06:40",
+        "07:00",
+        "07:25",
+        "07:55",
+        "08:13",
+        "08:25",
+        "09:00",
+        "09:25",
+        "09:45",
+        "10:20",
+        "10:50",
+        "11:15",
+        "11:20",
+        "11:50",
+        "12:20",
+        "12:50",
+        "12:54",
+        "13:20",
+        "13:45",
+        "14:17",
+        "14:45",
+        "15:15",
+        "15:25",
+        "15:45",
+        "16:25",
+        "16:45",
+        "17:25",
+        "17:45",
+        "18:25",
+        "18:45",
+        "19:15",
+        "19:45",
+        "20:05",
+        "20:45",
+        "21:45",
+        "22:45",
+        "23:45"
+      ],
+      "20261219": [
+        "07:15",
+        "08:13",
+        "08:15",
+        "08:45",
+        "09:25",
+        "09:45",
+        "10:25",
+        "10:45",
+        "11:15",
+        "11:25",
+        "11:45",
+        "12:25",
+        "12:45",
+        "13:25",
+        "13:45",
+        "14:25",
+        "14:45",
+        "15:15",
+        "15:25",
+        "15:45",
+        "16:25",
+        "16:45",
+        "17:15",
+        "17:25",
+        "17:45",
+        "18:25",
+        "18:45",
+        "19:15",
+        "19:45",
+        "20:45",
+        "21:45",
+        "22:45",
+        "23:45"
+      ],
+      "20261220": [
+        "07:45",
+        "08:13",
+        "08:45",
+        "09:45",
+        "10:45",
+        "11:15",
+        "11:45",
+        "12:45",
+        "13:45",
+        "14:45",
+        "15:15",
+        "15:46",
+        "16:45",
+        "17:15",
+        "17:45",
+        "18:45",
+        "19:15",
+        "20:45"
+      ]
+    }
+  },
+  "courtenay": {
+    "origin": "Downtown Courtenay",
+    "destination": "Little River Ferry Terminal",
+    "routes": [
+      "11"
+    ],
+    "stops": {
+      "111486": "Downtown Courtenay Bay A",
+      "110530": "Downtown Courtenay Bay C",
+      "111270": "Downtown Courtenay Bay B",
+      "111449": "Little River Ferry Terminal"
+    },
+    "feed": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=45",
+    "version": "202612120/20261211 21:00:00/20261212 04:00:00",
+    "sha256": "7346f85c282d869982d2c658920c3b7b3b25967a63706ebbe7757cd1531ccc05",
+    "departures": {
+      "20261216": [
+        "09:24",
+        "10:41",
+        "13:17",
+        "14:37",
+        "18:40",
+        "22:11"
+      ],
+      "20261219": [
+        "09:24",
+        "10:41",
+        "14:38",
+        "18:40",
+        "22:11"
+      ],
+      "20261220": []
+    }
+  },
+  "campbell-river": {
+    "origin": "16th & Willow",
+    "destination": "Campbell River Hospital",
+    "routes": [
+      "7"
+    ],
+    "stops": {
+      "112097": "16th & Willow",
+      "112084": "Campbell River Hospital",
+      "112085": "Campbell River Hospital"
+    },
+    "feed": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=12",
+    "version": "202612120/20261211 21:00:00/20261212 04:00:00",
+    "sha256": "0bba304dadf34a99b69443b8128d51e386d133c55ac572f2b53e66116aa9bd3c",
+    "departures": {
+      "20261216": [
+        "06:58",
+        "08:10",
+        "09:30",
+        "10:29",
+        "11:40",
+        "12:55",
+        "15:10",
+        "16:23",
+        "17:40",
+        "18:40",
+        "19:50"
+      ],
+      "20261219": [
+        "09:17",
+        "10:30",
+        "11:40",
+        "12:50",
+        "15:10",
+        "16:20",
+        "17:30",
+        "18:40",
+        "19:50"
+      ],
+      "20261220": [
+        "09:20",
+        "10:30",
+        "11:40",
+        "12:50",
+        "15:10",
+        "16:23",
+        "17:36"
+      ]
+    }
+  },
+  "tofino": {
+    "origin": "Campbell at First",
+    "destination": "Ucluelet Community Centre",
+    "routes": [
+      "1"
+    ],
+    "stops": {
+      "119025": "Campbell at First",
+      "119007": "Ucluelet Comm Ctr at Matterson & Victori"
+    },
+    "feed": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=51",
+    "version": "202612120/20261211 21:00:00/20261212 04:00:00",
+    "sha256": "3a8ea10ab187eac93d707ddc8f72f66c1f9be18b7f6d6134a322666e9a502b6b",
+    "departures": {
+      "20261216": [
+        "08:35",
+        "09:35",
+        "10:55",
+        "11:25",
+        "11:55",
+        "14:15",
+        "16:35",
+        "17:45",
+        "20:05",
+        "22:25"
+      ],
+      "20261219": [
+        "08:35",
+        "09:35",
+        "10:55",
+        "11:25",
+        "11:55",
+        "14:15",
+        "16:35",
+        "17:45",
+        "20:05",
+        "22:25"
+      ],
+      "20261220": [
+        "08:35",
+        "09:35",
+        "10:55",
+        "11:25",
+        "11:55",
+        "14:15",
+        "16:35",
+        "17:45",
+        "20:05",
+        "22:25"
+      ]
+    }
+  },
+  "ucluelet": {
+    "origin": "Ucluelet Community Centre",
+    "destination": "Campbell at First in Tofino",
+    "routes": [
+      "1"
+    ],
+    "stops": {
+      "119007": "Ucluelet Comm Ctr at Matterson & Victori",
+      "119025": "Campbell at First"
+    },
+    "feed": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=51",
+    "version": "202612120/20261211 21:00:00/20261212 04:00:00",
+    "sha256": "3a8ea10ab187eac93d707ddc8f72f66c1f9be18b7f6d6134a322666e9a502b6b",
+    "departures": {
+      "20261216": [
+        "07:30",
+        "08:30",
+        "09:50",
+        "10:20",
+        "10:50",
+        "13:10",
+        "15:30",
+        "16:40",
+        "19:00",
+        "21:20"
+      ],
+      "20261219": [
+        "07:30",
+        "08:30",
+        "09:50",
+        "10:20",
+        "10:50",
+        "13:10",
+        "15:30",
+        "16:40",
+        "19:00",
+        "21:20"
+      ],
+      "20261220": [
+        "07:30",
+        "08:30",
+        "09:50",
+        "10:20",
+        "10:50",
+        "13:10",
+        "15:30",
+        "16:40",
+        "19:00",
+        "21:20"
+      ]
+    }
+  }
+}
