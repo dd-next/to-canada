@@ -13,6 +13,7 @@ import { INDEX_PATH, useInsightFiles, type InsightSummary } from '../components/
 import { useScrollReset } from '../components/insights/scroll';
 import { ClimateSection, hasClimateData } from '../components/place/ClimateSection';
 import { MunicipalEnvironment } from '../components/place/MunicipalEnvironment';
+import { MunicipalSafety } from '../components/place/MunicipalSafety';
 import { CostSection } from '../components/place/CostSection';
 import { HousingSection } from '../components/place/HousingSection';
 import { NeighbourhoodSection } from '../components/place/NeighbourhoodSection';
@@ -257,6 +258,7 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
       <IslandTransit placeId={place.id} />
       <FamilyServices place={place} num={Object.hasOwn(islandRoutes, place.id) ? "02" : "01"} />
       <MunicipalEnvironment place={place} />
+      <MunicipalSafety place={place} />
     </div>
   );
 }
