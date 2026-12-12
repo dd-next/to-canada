@@ -69,8 +69,8 @@ function Directory({ bundle }: { bundle: NeighbourhoodBundle }) {
       <div className="hood-hero__aside"><strong>{bundle.neighbourhoods.length}</strong><span>mapped areas</span><CityLinks /></div>
     </header>
     <p className="hood-coverage">{bundle.boundaryNote}{bundle.coverageNote && <> {bundle.coverageNote}</>}</p>
-    <NeighbourhoodComparison bundle={bundle} />
     {requested && requested !== layer && <p className="hood-coverage" role="status">The requested map layer is unavailable for {bundle.cityName}. Showing {mapLabel(bundle, layer)}.</p>}
+    <NeighbourhoodComparison bundle={bundle} />
     <div className="hood-explorer">
       <div className="hood-explorer__map">
         <label className="hood-field">Map layer<select value={layer} onChange={e => set('layer', e.target.value)}>{layerOptions.map(key => <option key={key} value={key}>{mapLabel(bundle, key)}</option>)}</select></label>
@@ -111,14 +111,14 @@ function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }
   const outsideMetrics = ['parkland', 'parks', 'rail', 'busStops', 'tramStops', 'libraries', 'communityCentres'];
   const overviewLayer = mapLayers(bundle)[0] ?? Object.keys(bundle.definitions)[0];
   return <>
-    <header className="hood-hero hood-hero--detail"><div><p className="kicker">{areaType} / {bundle.cityName}</p><h1>{n.name}</h1><p className="dek">A closer look at life here, from the households to the public spaces around them.</p></div><div className="hood-actions">
-      <ButtonLink to={pathFor(bundle.placeId)}>All {areaType}s</ButtonLink>
-      <ButtonLink to={`${pathFor(bundle.placeId)}?areaA=${encodeURIComponent(n.id)}`} variant="primary">Compare areas</ButtonLink>
-    </div></header>
+    <header className="hood-hero hood-hero--detail"><div><p className="kicker">{areaType} / {bundle.cityName}</p><h1>{n.name}</h1><p className="dek">A closer look at life here, from the households to the public spaces around them.</p></div><ButtonLink to={pathFor(bundle.placeId)} variant="outline">All {areaType}s</ButtonLink></header>
     <p className="hood-coverage">{bundle.boundaryNote}{bundle.coverageNote && <> {bundle.coverageNote}</>}</p>
     <div className="hood-overview">
       <NeighbourhoodMap bundle={bundle} layer={overviewLayer} focus={n.id} />
       <div className="hood-facts">{['population', 'households', 'householdSize', 'children', 'livingAlone'].map(metric => <Metric key={metric} bundle={bundle} n={n} metric={metric} />)}</div>
+    </div>
+    <div className="hood-actions">
+      <ButtonLink to={`${pathFor(bundle.placeId)}?areaA=${encodeURIComponent(n.id)}`} variant="primary">Compare areas</ButtonLink>
     </div>
     {n.description && <section className="hood-description" aria-labelledby="hood-description-title"><p className="kicker">Local guide</p><h2 id="hood-description-title">Living in {n.name}</h2><p className="hood-note">Sources verified {n.description.verifiedAt.slice(0, 10)}. Editorial observations interpret the cited evidence; they are not a survey of residents.</p><div className="hood-description__sections">{n.description.sections.map((section, i) => <article key={i}><span className="hood-description__kind">{section.kind === 'measured' ? 'Source facts' : 'Editorial interpretation'}</span><h3>{section.heading}</h3><p>{section.text}</p><div className="hood-description__citations">{section.sourceIds.map(id => <a key={id} href={`#source-${id}`}>{bundle.sources.find(source => source.id === id)?.title ?? id}</a>)}</div></article>)}</div></section>}
     {censusFlagged(n) && <p className="hood-coverage">The publisher flags census data quality for this area. Check the original census tables before relying on small differences.</p>}
