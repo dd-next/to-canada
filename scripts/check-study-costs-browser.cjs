@@ -46,8 +46,12 @@ module.exports = async function checkStudyCosts(browser, base, data, pagesOnly =
       assert.notEqual(await field.getAttribute('aria-activedescendant'), first);
       await field.press('ArrowUp');
       assert.equal(await field.getAttribute('aria-activedescendant'), first);
+      await field.fill('no-such-field-123456');
+      assert.equal(await options.count(), 0);
+      assert.equal(await field.getAttribute('aria-activedescendant'), null);
       await field.press('Escape');
       assert.equal(await field.getAttribute('aria-expanded'), 'false');
+      assert.match(await field.inputValue(), /^45\.0701 .*Geography/);
       assert.equal(new URL(page.url()).searchParams.get('field'), '45.0701');
       await field.fill('Econometrics');
       assert.equal(await options.count(), 1);

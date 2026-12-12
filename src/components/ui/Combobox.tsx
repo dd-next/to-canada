@@ -26,7 +26,7 @@ export interface ComboboxProps<T> {
   clearOnSelect?: boolean;
   /** Open the browse list on focus (otherwise on typing or ArrowDown). */
   openOnFocus?: boolean;
-  /** Let typing replace the current selection immediately. */
+  /** Let typing replace the current selection immediately and Escape restore it. */
   selectOnFocus?: boolean;
   emptyMessage?: (query: string) => ReactNode;
   hint?: ReactNode;
@@ -138,6 +138,7 @@ export function Combobox<T>({
           e.preventDefault();
           setOpen(false);
           setActive(-1);
+          if (selectOnFocus) setEditing(false);
         } else if (text) {
           e.preventDefault();
           setEditing(true);
@@ -173,7 +174,7 @@ export function Combobox<T>({
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={open && active >= 0 ? `${baseId}-opt-${active}` : undefined}
+          aria-activedescendant={open && options[active] ? `${baseId}-opt-${active}` : undefined}
           aria-describedby={hintId}
           autoComplete="off"
           autoCorrect="off"
