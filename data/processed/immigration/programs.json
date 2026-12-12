@@ -10,15 +10,20 @@
   "geography": "Canada outside Quebec (Quebec selects its own skilled workers).",
   "majorConditions": [
    "Manages three programs: Canadian Experience Class, Federal Skilled Worker Program, Federal Skilled Trades Program.",
-   "Candidates create a profile and enter the pool; IRCC invites the candidates with the most points in rounds.",
-   "A provincial nomination adds 600 points to an Express Entry profile (per IRCC's PNP page)."
+   "IRCC ranks eligible candidates within each round. When candidates tie at the cutoff, the earlier Express Entry profile submission takes priority.",
+   "An Express Entry nomination adds 600 CRS points. You must qualify for both the provincial stream and a federal Express Entry program."
   ],
   "jobOfferRequired": "varies",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-express-entry",
   "shortName": "Express Entry",
   "placeIds": [],
+  "status": {
+   "value": "intake_rounds",
+   "note": "IRCC holds general, program-specific and category-based rounds. Check which programs and categories each round covers.",
+   "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html"
+  },
   "links": [
    {
     "label": "Who can apply",
@@ -46,7 +51,7 @@
   ],
   "jobOfferRequired": "no",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply.html",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-express-entry",
   "shortName": "CEC",
   "parentId": "express-entry",
@@ -69,7 +74,7 @@
   ],
   "jobOfferRequired": "no",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply.html",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-express-entry",
   "shortName": "FSWP",
   "parentId": "express-entry",
@@ -110,7 +115,7 @@
   "geography": "All provinces and territories except Quebec and Nunavut (which have no PNP per IRCC).",
   "majorConditions": [
    "Each province or territory sets its own streams and requirements and its own annual nomination numbers.",
-   "Two ways to apply: through Express Entry (nomination adds 600 points) or the non-Express Entry process; the province says which applies.",
+   "Check which process the province uses. Express Entry requires both provincial and federal program eligibility and adds 600 points for a nomination. Other streams use a separate federal application.",
    "IRCC makes the final permanent residence decision after the nomination."
   ],
   "jobOfferRequired": "varies",
@@ -119,11 +124,6 @@
   "sourceId": "ircc-pnp",
   "shortName": "PNP",
   "placeIds": [],
-  "status": {
-   "value": "open",
-   "note": "IRCC's 'Non-Express Entry process' page shows 'Status Open' (page dated 2026-06-05).",
-   "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees/non-express-entry.html"
-  },
   "links": [
    {
     "label": "Express Entry process",
@@ -585,15 +585,19 @@
   "majorConditions": [
    "Four streams for workers (Tourism and Hospitality, Alberta Opportunity, Alberta Express Entry, Rural Renewal) and four for entrepreneurs (Rural Entrepreneur, Graduate Entrepreneur, Farm, Foreign Graduate Entrepreneur).",
    "Nominees must have skills to fill job shortages or plan to buy or start a business, and be able to provide for their families.",
-   "Most worker streams must meet Alberta job offer and employer requirements; IRCC makes the final decision."
+   "Alberta draws from worker expressions of interest as needed. Selection depends on provincial priorities as well as the score. Check the job offer rules for your stream."
   ],
   "jobOfferRequired": "varies",
   "officialUrl": "https://www.alberta.ca/alberta-advantage-immigration-program",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "prog-ab",
   "shortName": "AAIP",
   "placeIds": [],
   "links": [
+   {
+    "label": "Worker draws and processing",
+    "url": "https://www.alberta.ca/aaip-processing-information"
+   },
    {
     "label": "Application streams",
     "url": "https://www.alberta.ca/aaip-application-streams"
@@ -619,10 +623,15 @@
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://www.alberta.ca/aaip-application-streams",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "prog-ab",
   "parentId": "ab-aaip",
-  "placeIds": []
+  "placeIds": [],
+  "status": {
+   "value": "intake_rounds",
+   "note": "Alberta issued 480 invitations in its draw on December 1, 2026. The lowest invited Worker Expression of Interest score was 57. Other selection factors apply.",
+   "sourceUrl": "https://www.alberta.ca/aaip-processing-information"
+  }
  },
  {
   "id": "ab-aaip-tourism",
@@ -639,10 +648,15 @@
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://www.alberta.ca/aaip-application-streams",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "prog-ab",
   "parentId": "ab-aaip",
-  "placeIds": []
+  "placeIds": [],
+  "status": {
+   "value": "intake_rounds",
+   "note": "Alberta issued 20 invitations in its draw on November 9, 2026. The lowest invited Worker Expression of Interest score was 72. Other selection factors apply.",
+   "sourceUrl": "https://www.alberta.ca/aaip-processing-information"
+  }
  },
  {
   "id": "ab-aaip-express-entry",
@@ -654,15 +668,27 @@
   "audience": "Candidates with profiles in the Express Entry pool.",
   "geography": "Alberta.",
   "majorConditions": [
-   "Express Entry profile aligned with minimum requirements and provincial economic, sector and occupational priorities.",
-   "Selected candidates are invited to apply; dedicated pathways exist for health care professionals, technology workers and police occupations."
+   "At application and assessment, have an active federal Express Entry profile, qualify for a federal program and have at least 300 CRS points. Alberta scores worker expressions of interest separately.",
+   "Your primary occupation must match a pathway or provincial priority. Check the ineligible occupations list. You must intend and be able to live and work permanently in Alberta.",
+   "The health care, accelerated tech and law enforcement pathways have specific job offer rules. Check the criteria for your selection pathway."
   ],
-  "jobOfferRequired": "unknown",
-  "officialUrl": "https://www.alberta.ca/aaip-application-streams",
-  "lastChecked": "2026-11-04",
+  "jobOfferRequired": "varies",
+  "officialUrl": "https://www.alberta.ca/aaip-alberta-express-entry-stream",
+  "lastChecked": "2026-12-12",
   "sourceId": "prog-ab",
   "parentId": "ab-aaip",
-  "placeIds": []
+  "placeIds": [],
+  "status": {
+   "value": "intake_rounds",
+   "note": "Alberta issued 437 invitations in its Priority Sectors (General) draw on November 24, 2026. The lowest invited Worker Expression of Interest score was 60. Other selection factors apply.",
+   "sourceUrl": "https://www.alberta.ca/aaip-processing-information"
+  },
+  "links": [
+   {
+    "label": "Pathway eligibility",
+    "url": "https://www.alberta.ca/aaip-alberta-express-entry-stream-eligibility"
+   }
+  ]
  },
  {
   "id": "ab-aaip-rural-renewal",
@@ -671,18 +697,23 @@
   "operator": "AAIP",
   "category": "provincial_nominee",
   "purpose": "Community-driven stream: communities apply to be designated, then endorse candidates.",
-  "audience": "Temporary workers with a job offer in a designated Alberta community.",
+  "audience": "Workers with a job offer in a designated Alberta community.",
   "geography": "Designated rural Alberta communities.",
   "majorConditions": [
-   "Community must be designated before recruiting and endorsing candidates.",
-   "Candidate needs a job offer from an Alberta employer in the designated community and an endorsement letter from the community."
+   "Plan to live and work in the designated community. Applicants in Canada need a valid work permit.",
+   "Obtain a qualifying job offer and a community endorsement before submitting a Worker Expression of Interest. The endorsement is valid for one year and must still be valid at assessment."
   ],
   "jobOfferRequired": "yes",
-  "officialUrl": "https://www.alberta.ca/aaip-application-streams",
-  "lastChecked": "2026-11-04",
+  "officialUrl": "https://www.alberta.ca/aaip-rural-renewal-stream-eligibility",
+  "lastChecked": "2026-12-12",
   "sourceId": "prog-ab",
   "parentId": "ab-aaip",
-  "placeIds": []
+  "placeIds": [],
+  "status": {
+   "value": "intake_rounds",
+   "note": "Alberta issued 113 invitations in its draw on November 6, 2026. The lowest invited Worker Expression of Interest score was 51. Other selection factors apply.",
+   "sourceUrl": "https://www.alberta.ca/aaip-processing-information"
+  }
  },
  {
   "id": "bc-pnp",
@@ -695,18 +726,18 @@
   "geography": "British Columbia.",
   "majorConditions": [
    "Two main pathways: Skills Immigration (workers) and Entrepreneur Immigration.",
-   "Candidates register and are invited to apply in periodic rounds; invitation targets include priority groups such as health care and childcare.",
+   "Check whether your stream requires registration. Invited Skills Immigration registrants have up to 30 calendar days from invitation to submit a complete application.",
    "Application fee for workers: $1,750 CAD (registration has no fee), per the BC PNP page."
   ],
   "jobOfferRequired": "varies",
   "officialUrl": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/the-bc-provincial-nominee-program",
-  "lastChecked": "2026-11-05",
+  "lastChecked": "2026-12-12",
   "sourceId": "prog-bc",
   "shortName": "BC PNP",
   "placeIds": [],
   "status": {
    "value": "intake_rounds",
-   "note": "BC PNP 'Invitations to apply' page (last updated October 29, 2026): 'Periodically, the BC PNP invites candidates in its registration pool to apply to the program.'",
+   "note": "On December 10, 2026, B.C. issued 395 High Economic Impact invitations with a minimum score of 123. Another 332 invitations used wage and occupation criteria, including at least $47 per hour and $92,000 per year.",
    "sourceUrl": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/invitations-to-apply"
   },
   "links": [
@@ -733,11 +764,11 @@
    "Full-time, indeterminate job offer from an eligible B.C. employer, supported by an Employer Declaration Form.",
    "Minimum two years full-time-equivalent work experience; meet occupation education and licensing credentials.",
    "Canadian Language Benchmark level 4; meet minimum wage and income requirements.",
-   "Certain occupations (e.g. administrative assistants, retail sales supervisors) are listed as ineligible."
+   "Check the ineligible occupations and exceptions in the Skills Immigration Program Guide. The Express Entry BC option requires a federal Express Entry profile."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://www.welcomebc.ca/immigrate-to-b-c/for-workers",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "prog-bc",
   "parentId": "bc-pnp",
   "placeIds": []
@@ -753,11 +784,11 @@
   "geography": "British Columbia.",
   "majorConditions": [
    "Full-time, indeterminate job offer from a B.C. health authority employer, with an Employer Declaration Form.",
-   "Meet work experience and education required by the BC PNP and the health authority; CLB level 4."
+   "Meet experience, education, wage and income requirements and CLB 4. Check the program guide for exceptions. Confirm support from authorized health authority personnel before applying."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://www.welcomebc.ca/immigrate-to-b-c/for-workers",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "prog-bc",
   "parentId": "bc-pnp",
   "placeIds": []
@@ -1855,17 +1886,24 @@
   "operator": "IRCC",
   "category": "pre_arrival",
   "purpose": "Free online services to prepare for the move and adapt to life in Canada while still in the home country; once in Canada they connect newcomers to local organizations.",
-  "audience": "Prospective and approved immigrants, before arriving in Canada.",
+  "audience": "People outside Canada whose permanent residence application IRCC has approved.",
   "geography": "Canada (delivered online).",
   "majorConditions": [
-   "Free of charge, per IRCC."
+   "Have one of the documents listed by IRCC, such as a confirmation of permanent residence or a letter confirming pre-arrival eligibility.",
+   "Visitors, international students and workers coming temporarily cannot use this service."
   ],
   "jobOfferRequired": "not_applicable",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/pre-arrival-services.html",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-pre-arrival",
   "shortName": "Pre-arrival services",
-  "placeIds": []
+  "placeIds": [],
+  "links": [
+   {
+    "label": "Eligibility and accepted documents",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/pre-arrival-services/eligibility.html"
+   }
+  ]
  },
  {
   "id": "ircc-newcomer-services",
@@ -1878,15 +1916,21 @@
   "geography": "Canada outside Quebec (the finder does not include Quebec providers).",
   "majorConditions": [
    "Eligible groups include permanent residents (including resettled refugees), successful PR applicants approved in principle, protected persons, and temporary residents in certain programs (e.g. the AIP).",
-   "IRCC notice: starting April 1, 2026, economic class permanent residents can access newcomer services for a limited time.",
+   "For economic class residents, check the date you became a permanent resident on your confirmation document. Access ended April 1, 2026 for those who became permanent residents on or before April 1, 2020.",
+   "IRCC allows up to six years from permanent residence for dates from April 2, 2020 through March 31, 2027, and five years for dates from April 1, 2027. These limits cover economic class applicants and family members on the same application.",
+   "These time limits do not apply to other classes of permanent residents. Access ends on Canadian citizenship. Ask a provider to confirm your end date.",
    "In Quebec, use Quebec's integration support services instead."
   ],
   "jobOfferRequired": "not_applicable",
   "officialUrl": "https://ircc.canada.ca/english/newcomers/services/index.asp",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-newcomer-services",
   "placeIds": [],
   "links": [
+   {
+    "label": "Eligibility dates and examples",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/newcomer-services/eligibility.html"
+   },
    {
     "label": "Integration support in Quebec",
     "url": "https://www.quebec.ca/en/immigration/settle-and-integrate-in-quebec"

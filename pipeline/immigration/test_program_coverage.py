@@ -52,6 +52,42 @@ class ProgramCoverage(unittest.TestCase):
             self.assertIn("exemption", text, key)
             self.assertIn("NCLC 5 in each ability" if pilot == "fcip" else "6 for TEER 0–1", text, key)
 
+    def test_draw_status_is_scoped_to_the_published_round(self):
+        for suffix, date, count, score in (
+            ("opportunity", "December 1", 480, 57),
+            ("express-entry", "November 24", 437, 60),
+            ("tourism", "November 9", 20, 72),
+            ("rural-renewal", "November 6", 113, 51),
+        ):
+            record = self.records["ab-aaip-" + suffix]
+            self.assertEqual(record["lastChecked"], "2026-12-12")
+            status = record["status"]
+            self.assertEqual(status["value"], "intake_rounds")
+            self.assertEqual(status["sourceUrl"], "https://www.alberta.ca/aaip-processing-information")
+            self.assertIn(date + ", 2026", status["note"])
+            self.assertIn(f"{count} invitations", status["note"])
+            self.assertIn(f"Worker Expression of Interest score was {score}", status["note"])
+        alberta = self.records["ab-aaip-express-entry"]
+        self.assertIn("Priority Sectors (General)", alberta["status"]["note"])
+        self.assertIn("300 CRS", " ".join(alberta["majorConditions"]))
+        bc = self.records["bc-pnp"]["status"]["note"]
+        for phrase in ("December 10, 2026", "395", "123", "332", "wage and occupation", "$47", "$92,000"):
+            self.assertIn(phrase, bc)
+        for key in ("pnp-overview", "ab-aaip", "bc-pnp-health-authority", "express-entry-cec"):
+            self.assertNotIn("status", self.records[key])
+        self.assertEqual(self.records["express-entry"]["status"]["value"], "intake_rounds")
+
+    def test_settlement_support_distinguishes_stage_and_class(self):
+        pre = self.records["ircc-pre-arrival"]
+        self.assertIn("outside Canada", pre["audience"])
+        self.assertIn("approved", pre["audience"])
+        local = self.records["ircc-newcomer-services"]
+        rules = " ".join(local["majorConditions"])
+        for phrase in ("economic class", "April 2, 2020", "April 1, 2027", "six years", "five years", "citizenship"):
+            self.assertIn(phrase, rules)
+        for entry in (pre, local):
+            self.assertTrue(entry["links"][0]["url"].endswith("/eligibility.html"))
+
     def test_reviewed_source_dates_match_published_periods(self):
         data = HERE.parents[1] / "public/data"
         registry = {r["id"]: r for r in json.loads((data / "sources.json").read_text())}
