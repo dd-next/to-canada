@@ -255,9 +255,8 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
       <PlaceHero place={place} places={places} />
       <h2 className="h2">What you can compare</h2>
       <p className="dek">
-        Compare population and shelter costs within 2021 municipal boundaries.
-        Rental surveys use the areas shown below. Current household costs and job demand remain unverified.
-        Provincial wage estimates may be available when you choose an occupation.
+        Compare population, commuting and housing within 2021 municipal boundaries.
+        Rental surveys and budget benchmarks use the areas shown. Job outlooks and wages cover broader regions where available.
       </p>
       <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
       <ButtonLink to={'/jobs?area=' + place.id} variant="outline">Check local postings</ButtonLink>

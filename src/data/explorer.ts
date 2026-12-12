@@ -1,3 +1,4 @@
+import { economicRegion, municipalTransit, municipalCommute, regionalBasket } from './planning';
 import { useMemo } from 'react';
 import { PROVINCES } from '../lib/places';
 import type { GeoRef, MetricDef, Observation, Place, ProvinceCode } from '../types/contract';
@@ -23,7 +24,7 @@ export const municipalPlaces = new Map(municipalities.map(({ id, name, province,
   const place: Place = {
     id, name, province: code, region, lat, lon, tier: 'extended', statLabel: 'Municipality · CSD ' + csduid,
     geo: {
-      principalCsd: csd, economicRegions: [],
+      principalCsd: csd, economicRegions: economicRegion(csduid),
       province: { level: 'province', id: pr, name: provinceName, vintage: '2021', dguid: '2021A0002' + pr },
     },
     population: { value: population, period: '2021', geo: csd, sourceId },
@@ -67,12 +68,14 @@ export function withMunicipalities(core: CoreData) {
   for (const place of places) {
     const geo = place.geo.principalCsd;
     if (!geo) continue;
+    observations.push(...municipalCommute(place));
+    if (municipalPlaces.has(place.id)) observations.push(...regionalBasket(core, place));
     const value = municipalPlaces.get(place.id)?.population?.value ?? counts[geo.id];
     if (value != null) observations.push({
       placeId: place.id, metricId: municipalPopulation.id, value, period: '2021', geo, sourceId,
     });
   }
-  return index(core.manifest, places, [...core.metrics, municipalPopulation], [...core.observations, ...observations], core.sources);
+  return index(core.manifest, places, [...core.metrics, municipalPopulation, municipalTransit], [...core.observations, ...observations], core.sources);
 }
 
 export function useExplorer() {

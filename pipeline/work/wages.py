@@ -57,6 +57,12 @@ def place_ers(places):
         ers = p.get("economicRegions") or p.get("geo", {}).get("economicRegions") or []
         for e in ers:
             out[str(e["id"])] = (e["name"], p["province"])
+    # Include verified regional lookups for the additional municipal profiles on refresh.
+    geography = Path(__file__).resolve().parents[2] / "src/data/planning-geography.json"
+    regions = json.loads(geography.read_text())["economicRegions"]
+    provinces = {uid: code for code, uid in PRUID.items()}
+    for er, name in regions["names"].items():
+        out.setdefault(er, (name, provinces[er[:2]]))
     return out
 
 
