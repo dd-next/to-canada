@@ -1,0 +1,44 @@
+.municipal-rents {
+  margin-top: var(--s-7);
+}
+.municipal-rents .psec__titles {
+  display: block;
+}
+.municipal-rents__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--s-4);
+}
+.municipal-rents__columns .ppanel + .ppanel {
+  margin-top: 0;
+}
+.municipal-rents dl {
+  display: grid;
+  gap: var(--s-2) var(--s-3);
+  grid-template-columns: minmax(0, 1fr) minmax(6rem, auto);
+  font-size: var(--fs-sm);
+}
+.municipal-rents dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.municipal-rents dd strong {
+  display: block;
+  font-size: var(--fs-xs);
+}
+.municipal-rents > .ppanel__note,
+.municipal-rents dl + dl {
+  margin-top: var(--s-3);
+}
+@media (min-width: 800px) {
+  .municipal-rents__columns .ppanel:only-child:has(.municipal-rents__prices) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-7);
+  }
+  .municipal-rents__columns .ppanel:only-child .ppanel__title {
+    grid-column: 1 / -1;
+  }
+  .municipal-rents__columns .ppanel:only-child .municipal-rents__prices {
+    grid-area: 2 / 2 / span 3;
+  }
+}
