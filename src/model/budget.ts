@@ -66,11 +66,18 @@ export interface BudgetResult {
 const clean = (v: number | null | undefined): number | null =>
   v === null || v === undefined || !Number.isFinite(v) ? null : Math.max(0, v);
 
+// Keep derived lines (MBM, tuition / 12) precise until they are added.
+// Compare amounts in cents so $0.10 + $0.20 cannot create a deficit at $0.30.
+const costCents = (lines: BudgetLine[]) => lines.reduce((sum, line) => sum + (clean(line.amount) ?? 0) * 100, 0);
+const difference = (a: number, b: number) => (Math.round(a * 100) - Math.round(b * 100)) / 100;
+
 function runway(savingsAfter: number | null, monthlyDraw: number, missing: string[]): Runway {
   if (missing.length) return { kind: 'unknown', missing };
   if (savingsAfter === null) return { kind: 'unknown', missing: ['savings'] };
+  // A future monthly surplus cannot fund a shortfall due on arrival.
+  if (savingsAfter < 0) return { kind: 'exhausted' };
   if (monthlyDraw <= 0) return { kind: 'not_drawn' };
-  if (savingsAfter <= 0) return { kind: 'exhausted' };
+  if (savingsAfter === 0) return { kind: 'exhausted' };
   return { kind: 'months', months: savingsAfter / monthlyDraw };
 }
 
@@ -78,21 +85,22 @@ export function computeBudget(inputs: BudgetInputs): BudgetResult {
   const income = clean(inputs.takeHomeMonthly);
   const savings = clean(inputs.savings);
   const missingRecurring = inputs.recurring.filter((l) => clean(l.amount) === null).map((l) => l.label);
-  const monthlySpending = inputs.recurring.reduce((s, l) => s + (clean(l.amount) ?? 0), 0);
+  const monthlyCents = costCents(inputs.recurring);
+  const monthlySpending = Math.round(monthlyCents) / 100;
   const missingRequiredRecurring = inputs.recurring
     .filter(l => (l.required || l.id === 'rent') && clean(l.amount) === null).map(l => l.label);
   const missingOneTime = inputs.oneTime.filter(l => l.required && clean(l.amount) === null).map(l => l.label);
-  const oneTimeTotal = missingOneTime.length ? null : inputs.oneTime.reduce((sum, l) => sum + (clean(l.amount) ?? 0), 0);
-  const savingsAfterArrival = savings === null || oneTimeTotal === null ? null : savings - oneTimeTotal;
-  const monthlyBalance = income === null || missingRequiredRecurring.length ? null : income - monthlySpending;
+  const oneTimeTotal = missingOneTime.length ? null : Math.round(costCents(inputs.oneTime)) / 100;
+  const savingsAfterArrival = savings === null || oneTimeTotal === null ? null : difference(savings, oneTimeTotal);
+  const monthlyBalance = income === null || missingRequiredRecurring.length ? null : difference(income, monthlySpending);
   const missing = [...(savings === null ? ['savings'] : []), ...missingOneTime, ...missingRequiredRecurring];
   const runwayNoIncome = runway(savingsAfterArrival, monthlySpending, missing);
   const runwayWithIncome =
     income === null
       ? { kind: 'unknown' as const, missing: ['take-home income'] }
-      : runway(savingsAfterArrival, monthlySpending - income, missing);
+      : runway(savingsAfterArrival, difference(monthlySpending, income), missing);
 
-  const total = monthlySpending || 1;
+  const total = monthlyCents / 100 || 1;
   const breakdown = inputs.recurring
     .filter((l) => (clean(l.amount) ?? 0) > 0)
     .map((l) => ({ id: l.id, label: l.label, amount: clean(l.amount)!, share: clean(l.amount)! / total, origin: l.origin }))

@@ -48,7 +48,7 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810000501",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100005-eng.zip",
   "releaseDate": "2022-02-09",
-  "retrievedAt": "2026-11-04T17:53:37+00:00",
+  "retrievedAt": "2026-12-12T05:27:12+00:00",
   "referencePeriod": "2021 Census (May 2021)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 98-10-0005-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
@@ -70,7 +70,7 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810003001",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100030-eng.zip",
   "releaseDate": "2022-04-27",
-  "retrievedAt": "2026-11-04T17:55:33+00:00",
+  "retrievedAt": "2026-12-12T05:27:11+00:00",
   "referencePeriod": "2021 Census (May 2021)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 98-10-0030-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
@@ -92,7 +92,7 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810000201",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100002-eng.zip",
   "releaseDate": "2022-02-09",
-  "retrievedAt": "2026-11-04T17:57:26+00:00",
+  "retrievedAt": "2026-12-12T05:27:13+00:00",
   "referencePeriod": "2021 Census (May 2021)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 98-10-0002-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
@@ -114,7 +114,7 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810003801",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100038-eng.zip",
   "releaseDate": "2022-04-27",
-  "retrievedAt": "2026-11-04T18:29:39+00:00",
+  "retrievedAt": "2026-12-12T05:27:10+00:00",
   "referencePeriod": "2021 Census (May 2021)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 98-10-0038-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
@@ -136,7 +136,7 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810030801",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100308-eng.zip",
   "releaseDate": "2022-10-26",
-  "retrievedAt": "2026-11-04T18:29:41+00:00",
+  "retrievedAt": "2026-12-12T05:27:12+00:00",
   "referencePeriod": "2021 Census (May 2021)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 98-10-0308-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
@@ -158,15 +158,15 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810017501",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100175-eng.zip",
   "releaseDate": "2022-08-17",
-  "retrievedAt": "2026-11-04T17:54:33+00:00",
+  "retrievedAt": "2026-12-12T05:27:10+00:00",
   "referencePeriod": "2021 Census (May 2021)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 98-10-0175-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
   "transformations": [
-   "French knowledge = (French only + English and French) / Total; bilingual = English and French / Total."
+   "English knowledge = (English only + English and French) / Total. French knowledge = (French only + English and French) / Total; bilingual = English and French / Total."
   ],
   "notes": [
-   "25% sample; rows: total gender, total age, total mother tongue.",
+   "100% data excluding institutional residents. Total gender, age and mother tongue.",
    "Census of Population 2021 (reference day 11 May 2021).",
    "Counts from the long-form (25% sample) tables are randomly rounded (typically to a multiple of 5); percentages are computed from rounded counts."
   ],
@@ -180,7 +180,7 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810022701",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100227-eng.zip",
   "releaseDate": "2022-08-17",
-  "retrievedAt": "2026-11-04T17:54:38+00:00",
+  "retrievedAt": "2026-12-12T05:27:09+00:00",
   "referencePeriod": "2021 Census (May 2021)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 98-10-0227-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
@@ -188,7 +188,7 @@
    "Share = 'Non-official language' / Total."
   ],
   "notes": [
-   "25% sample; total age; single-response non-official language.",
+   "100% data excluding institutional residents. Total age, single-response non-official language.",
    "Census of Population 2021 (reference day 11 May 2021).",
    "Counts from the long-form (25% sample) tables are randomly rounded (typically to a multiple of 5); percentages are computed from rounded counts."
   ],
@@ -202,15 +202,15 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810045701",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100457-eng.zip",
   "releaseDate": "2022-11-30",
-  "retrievedAt": "2026-11-04T17:54:45+00:00",
+  "retrievedAt": "2026-12-12T05:27:17+00:00",
   "referencePeriod": "2021 Census (May 2021)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 98-10-0457-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
   "transformations": [
-   "Shares computed from main mode rows; 45+ minutes = 45 to 59 + 60 minutes and over."
+   "Average minutes from the all-modes Count row for all departure times, ages and genders. Shares computed from main mode rows; 45+ minutes = 45 to 59 + 60 minutes and over."
   ],
   "notes": [
-   "25% sample; total time leaving, total age, total gender, count.",
+   "25% sample of employed people aged 15+ in private households with a usual place of work or no fixed workplace address.",
    "Census of Population 2021 (reference day 11 May 2021).",
    "Counts from the long-form (25% sample) tables are randomly rounded (typically to a multiple of 5); percentages are computed from rounded counts."
   ],
@@ -245,15 +245,36 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/17100148-eng.zip",
   "releaseDate": "2026-01-14",
-  "retrievedAt": "2026-12-07T23:54:15+00:00",
+  "retrievedAt": "2026-12-12T05:27:09+00:00",
   "referencePeriod": "July 1, 2001 to 2025 (annual); 2025 used",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 17-10-0148-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
   "transformations": [
-   "Kept Gender='Total - gender' and Age group='All ages'; matched each place by DGUID to its CMA/CA (Ottawa and Gatineau by their Ontario/Quebec part).",
-   "Latest reference year in the table (2025, July 1) shown as the place's headline population; the 2021 Census count stays available as pop_2021."
+   "All ages and genders. Matched by 2021 DGUID, using the provincial parts of Ottawa–Gatineau."
   ],
-  "notes": [],
+  "notes": [
+   "The 2025 estimates are preliminary."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "statcan-17-10-0155-01",
+  "title": "Population estimates, July 1, by census subdivision, 2021 boundaries",
+  "publisher": "Statistics Canada",
+  "tableId": "17-10-0155-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710015501",
+  "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/17100155-eng.zip",
+  "releaseDate": "2026-01-14",
+  "retrievedAt": "2026-12-12T05:27:05+00:00",
+  "referencePeriod": "July 1, 2001 to 2025 (annual); 2025 used",
+  "licence": "Statistics Canada Open Licence",
+  "attribution": "Source: Statistics Canada, Table 17-10-0155-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
+  "transformations": [
+   "Matched each principal census subdivision by its 2021 DGUID. Used as headline only outside CMAs and CAs."
+  ],
+  "notes": [
+   "The 2025 estimates are preliminary."
+  ],
   "status": "ok"
  }
 ]

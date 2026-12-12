@@ -5,7 +5,7 @@ import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
 import type { Neighbourhood, NeighbourhoodBundle, NeighbourhoodDefinition } from '../types/neighbourhoods';
 import { NeighbourhoodMap } from '../components/neighbourhoods/NeighbourhoodMap';
-import { hasProfile, mapLayers } from '../components/neighbourhoods/coverage';
+import { censusFlagged, directoryRows, hasProfile, mapLabel, mapLayers } from '../components/neighbourhoods/coverage';
 import { ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Icon } from '../components/ui/Icon';
 import { ProfileSection } from '../components/place/ProfileSection';
@@ -13,11 +13,10 @@ import '../styles/place.css';
 import '../styles/neighbourhoods.css';
 
 const pathFor = (city: string, id?: string) => `/place/${city}/neighbourhoods${id ? `/${id}` : ''}`;
-const normalise = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[\p{Punctuation}\p{Symbol}]+/gu, ' ').replace(/\s+/g, ' ').trim();
 
 function format(value: number | null | undefined, definition: NeighbourhoodDefinition) {
   if (value == null) return 'Not available';
-  const n = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 1 }).format(value);
+  const n = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 2 }).format(value);
   return definition.unit === 'percent' ? `${n}%` : definition.unit === 'CAD_month' ? `$${n}/mo` : n;
 }
 
@@ -65,7 +64,8 @@ function Directory({ bundle }: { bundle: NeighbourhoodBundle }) {
   const requested = params.get('layer') ?? '';
   const layer = layerOptions.includes(requested) ? requested : layerOptions[0] ?? Object.keys(bundle.definitions)[0];
   const [selected, setSelected] = useState<string>();
-  const rows = useMemo(() => bundle.neighbourhoods.filter(n => normalise(n.name).includes(normalise(query.trim()))), [bundle, query]);
+  const rows = useMemo(() => directoryRows(bundle, query), [bundle, query]);
+  const measured = rows.filter(n => n.metrics[layer]?.value != null).length;
   const visibleIds = useMemo(() => new Set(rows.map(n => n.id)), [rows]);
   const set = (key: string, value: string) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); return next; }, { replace: true });
   return <>
@@ -74,18 +74,21 @@ function Directory({ bundle }: { bundle: NeighbourhoodBundle }) {
       <div className="hood-hero__aside"><strong>{bundle.neighbourhoods.length}</strong><span>mapped areas</span><CityLinks /></div>
     </header>
     <p className="hood-coverage">{bundle.boundaryNote}{bundle.coverageNote && <> {bundle.coverageNote}</>}</p>
+    {requested && requested !== layer && <p className="hood-coverage" role="status">The requested map layer is unavailable for {bundle.cityName}. Showing {mapLabel(bundle, layer)}.</p>}
     <div className="hood-explorer">
       <div className="hood-explorer__map">
-        <label className="hood-field">Map layer<select value={layer} onChange={e => set('layer', e.target.value)}>{layerOptions.map(key => <option key={key} value={key}>{bundle.definitions[key].label}</option>)}</select></label>
-        <NeighbourhoodMap bundle={bundle} layer={layer} selected={selected} visibleIds={visibleIds} />
-        <p className="hood-note">{bundle.definitions[layer].period} · {bundle.definitions[layer].note}</p>
+        <label className="hood-field">Map layer<select value={layer} onChange={e => set('layer', e.target.value)}>{layerOptions.map(key => <option key={key} value={key}>{mapLabel(bundle, key)}</option>)}</select></label>
+        <NeighbourhoodMap bundle={bundle} layer={layer} selected={selected && visibleIds.has(selected) ? selected : undefined} visibleIds={visibleIds} />
+        <p className="hood-note">{bundle.definitions[layer].note}</p>
       </div>
       <div className="hood-directory">
         <label className="hood-field">Find a {areaType}<input type="search" value={query} onChange={e => set('q', e.target.value)} placeholder={`Search ${bundle.cityName} areas`} /></label>
-        <p className="hood-result-count" role="status">{rows.length} of {bundle.neighbourhoods.length} areas · A–Z</p>
+        <p className="hood-result-count" role="status">{rows.length} of {bundle.neighbourhoods.length} areas · A–Z
+          {rows.length > 0 && <><br />{mapLabel(bundle, layer)} · {measured} of {rows.length} results with data</>}
+        </p>
         <ul className="hood-results">
           {rows.map(n => <li key={n.id}>{hasProfile(n) ? <Link to={pathFor(bundle.placeId, n.id)} onMouseEnter={() => setSelected(n.id)} onFocus={() => setSelected(n.id)}>
-            <span><strong>{n.name}</strong><small>{n.metrics.population?.value == null ? 'Population unavailable' : `${bundle.definitions.population.label}: ${format(n.metrics.population.value, bundle.definitions.population)} · ${bundle.definitions.population.period}`}{n.description && ' · Local guide'}</small></span>
+            <span><strong>{n.name}</strong><small>{n.metrics.population?.value == null ? 'Population unavailable' : `${bundle.definitions.population.label}: ${format(n.metrics.population.value, bundle.definitions.population)} · ${bundle.definitions.population.period}`}{censusFlagged(n) && ' · Census quality flag'}{n.description && ' · Local guide'}</small></span>
             <span className="hood-results__value">{format(n.metrics[layer]?.value, bundle.definitions[layer])}<span aria-hidden="true"> ↗</span></span>
           </Link> : <div className="hood-results__unavailable" tabIndex={0} onFocus={() => setSelected(n.id)}><strong>{n.name}</strong><small>Mapped boundary only. Profile data unavailable.</small></div>}</li>)}
         </ul>
@@ -119,7 +122,7 @@ function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }
       <div className="hood-facts">{['population', 'households', 'householdSize', 'children', 'livingAlone'].map(metric => <Metric key={metric} bundle={bundle} n={n} metric={metric} />)}</div>
     </div>
     {n.description && <section className="hood-description" aria-labelledby="hood-description-title"><p className="kicker">Local guide</p><h2 id="hood-description-title">Living in {n.name}</h2><p className="hood-note">Sources verified {n.description.verifiedAt.slice(0, 10)}. Editorial observations interpret the cited evidence; they are not a survey of residents.</p><div className="hood-description__sections">{n.description.sections.map((section, i) => <article key={i}><span className="hood-description__kind">{section.kind === 'measured' ? 'Source facts' : 'Editorial interpretation'}</span><h3>{section.heading}</h3><p>{section.text}</p><div className="hood-description__citations">{section.sourceIds.map(id => <a key={id} href={`#source-${id}`}>{bundle.sources.find(source => source.id === id)?.title ?? id}</a>)}</div></article>)}</div></section>}
-    {n.quality && ['incomplete_enumeration_flag', 'short_form_data_quality_flag', 'long_form_data_quality_flag', 'long_form_income_data_quality', 'dataQualityFlag'].some(key => n.quality?.[key] != null && Number(n.quality[key]) !== 0) && <p className="hood-coverage">The publisher flags census data quality for this area. Check the original census tables before relying on small differences.</p>}
+    {censusFlagged(n) && <p className="hood-coverage">The publisher flags census data quality for this area. Check the original census tables before relying on small differences.</p>}
     <ProfileSection id="homes" num="01" title="Homes & getting around" dek={hasHousing ? 'A historical picture of the housing mix and journeys to work.' : 'More detail in the city’s community profile.'}>
       {hasHousing ? <div className="hood-metrics">{housingMetrics.map(metric => <Metric key={metric} bundle={bundle} n={n} metric={metric} />)}</div>
         : <p className="hood-note">Housing and commuting statistics have not been collected at this geography in this release. Check the official community profiles below.</p>}

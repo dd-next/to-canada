@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { JOB_LABEL } from '../immigration/ProgramCard';
+import { programMatchesPlace } from '../immigration/programGroups';
 import type { ChartSpec, Place, ProgramRecord, Series } from '../../types/contract';
 import type { CoreData } from '../../data/core';
 import type { Loadable } from '../../data/useJSON';
@@ -35,10 +37,11 @@ export const hasImmigrationData = (core: CoreData) => core.metrics.some((m) => m
 /** Programs that apply to a place: its province's nominee program (or Quebec's system), community pilots naming it, the Atlantic program. */
 export function programsFor(programs: ProgramRecord[], place: Place): ProgramRecord[] {
   const out = programs.filter(
-    (p) =>
-      (p.placeIds ?? []).includes(place.id) ||
+    (p) => programMatchesPlace(p, place) && (
+      p.placeIds?.includes(place.id) ||
       (!p.parentId && p.jurisdiction === place.province && (p.category === 'provincial_nominee' || p.category === 'quebec')) ||
-      (p.category === 'atlantic' && place.region === 'atlantic'),
+      p.category === 'atlantic'
+    ),
   );
   const rank = (p: ProgramRecord) => ((p.placeIds ?? []).includes(place.id) ? 0 : p.jurisdiction === place.province ? 1 : 2);
   return out.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
@@ -96,7 +99,7 @@ export function ImmigrationSection({ core, place, series, programs }: { core: Co
           {programs.loading && <p className="ppanel__text">Loading programs…</p>}
           {programs.error && <MissingValue compact label="Programs could not be loaded" reason={programs.error.message} />}
           {programs.data && list.length === 0 && (
-            <p className="ppanel__text">No province-, territory- or community-specific program in the directory names this place. Federal programs apply everywhere.</p>
+            <p className="ppanel__text">No province-, territory- or community-specific program in the directory names this place. Check each federal program’s destination requirements.</p>
           )}
           <ul className="pprog">
             {list.map((p) => (
@@ -136,4 +139,3 @@ export function ImmigrationSection({ core, place, series, programs }: { core: Co
     </div>
   );
 }
-import { JOB_LABEL } from '../immigration/ProgramCard';

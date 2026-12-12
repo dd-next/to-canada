@@ -30,10 +30,11 @@ class PageText(HTMLParser):
             self.words.append(data)
 
 
-def build():
+def build(as_of=None):
     rules = json.loads(RECORDS.read_text(encoding="utf-8"))
     reviewed = rules["reviewedOn"]
     due = (date.fromisoformat(reviewed) + timedelta(days=90)).isoformat()
+    overdue = (as_of or date.today()).isoformat() >= due
     records, sources = [], []
     for source in rules["sources"]:
         with source_input(source["id"], source["url"], "The official IRCC policy page or its modification date could not be verified."):
@@ -52,14 +53,14 @@ def build():
                                    (source["id"], source["url"]), detail=f"{source['id']}: reviewed evidence missing for {claim['id']}")
             records.append({**claim, "sourceId": source["id"], "url": source["url"],
                             "sourceUpdated": source["modified"], "checkedAt": reviewed,
-                            "reviewDue": due, "needsReview": changed})
+                            "reviewDue": due, "needsReview": changed or overdue})
         sources.append({
             "id": source["id"], "title": source["title"],
             "publisher": "Immigration, Refugees and Citizenship Canada", "url": source["url"],
             "licence": "Government of Canada website terms and conditions",
             "retrievedAt": retrieved, "releaseDate": version,
             "referencePeriod": source["modified"], "reviewDue": due,
-            "status": "partial" if changed else "ok",
+            "status": "partial" if changed or overdue else "ok",
             "notes": [f"Policy wording reviewed against the {source['modified']} page on {reviewed}. Review due {due}."],
         })
     return records, sources

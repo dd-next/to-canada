@@ -25,13 +25,13 @@
     "sourceIds": [
      "statcan-46-10-0092-01"
     ],
-    "calc": "Table 46-10-0092-01, 'Apartment - 1 bedroom', 'Average asking rent', REF_DATE 2026-04 (2026-Q2); sorted ascending over places with a published value; median over 24 places."
+    "calc": "Table 46-10-0092-01, 'Apartment - 1 bedroom', 'Average asking rent', REF_DATE 2026-04 (2026-Q2); sorted ascending over full CMAs with a published value; median over 24 places."
    },
    {
     "id": "asking-1br-change-1y",
     "kind": "calculation",
-    "headline": "Over the past year 1-bedroom asking rents fell in 12 of 22 places, led by Calgary, Abbotsford–Mission, Kitchener–Waterloo",
-    "detail": "Change in the 1-bedroom average asking rent, 2026-Q2 vs 2025-Q2: median -1.3%. Largest falls: Calgary -6.1%, Abbotsford–Mission -4.9%, Kitchener–Waterloo -4.4%, London -4.3%. Largest rises: Fredericton +5.1%, Halifax +4.4%, Winnipeg +3.9%, Saskatoon +3.9%. Direction agrees with the change vs 2025-Q1 in 21 of 22 places. CAUTION: StatCan marks 2025-Q2 estimates as modelled (one listing platform was unavailable), so treat the year-on-year figure as indicative. These are advertised-price changes, not changes in what sitting tenants pay.",
+    "headline": "From 2025-Q2 to 2026-Q2, 1-bedroom asking rents fell in 12 of 22 CMAs",
+    "detail": "Change in the 1-bedroom average asking rent, 2026-Q2 vs 2025-Q2: median -1.3%. Lowest changes: Calgary -6.1%, Abbotsford–Mission -4.9%, Kitchener–Waterloo -4.4%, London -4.3%. Highest changes: Fredericton +5.1%, Halifax +4.4%, Winnipeg +3.9%, Saskatoon +3.9%. Direction agrees with the change vs 2025-Q1 in 21 of 22 places. Comparisons involving 2025-Q2 or 2025-Q3 require caution because a listing platform was unavailable. These are advertised-price changes, not changes in what sitting tenants pay.",
     "stat": {
      "value": -1.3,
      "unit": "percent",
@@ -80,7 +80,7 @@
    {
     "id": "asking-vs-cmhc-2br",
     "kind": "calculation",
-    "headline": "Advertised 2-bedroom rents sit a median 17% above CMHC's average rent; the gap ranges from -1% to +43%",
+    "headline": "In 2025-Q4, the median gap between advertised and CMHC average two-bedroom rents was +17% across 24 CMAs",
     "detail": "Asking rent for 2-bedroom apartments in 2025-Q4 (StatCan) vs CMHC's Oct-25 average rent for purpose-built apartments, 24 places. Largest gaps: Montréal +43% (asking $1,920 vs $1,346), Hamilton +32% (asking $2,190 vs $1,656), Vancouver +31% (asking $3,090 vs $2,363), Toronto +30% (asking $2,670 vs $2,046); smallest: Saskatoon -1%, Calgary +1%, Edmonton +1%. The gap is not 'overpricing': the two measure different things - units advertised for rent during a quarter on listing platforms (new leases, any building type) vs a survey of the average rent across all units in purpose-built rental structures of 3+ units, including long-standing tenancies. For a newcomer, the asking rent is the better guide to what a new lease costs.",
     "stat": {
      "value": 17.4,
@@ -95,12 +95,11 @@
      "saskatoon",
      "calgary"
     ],
-    "metricId": "rent_cmhc_avg_2br",
     "sourceIds": [
      "statcan-46-10-0092-01",
-     "cmhc-rms-2025"
+     "cmhc-rms-2026"
     ],
-    "calc": "(asking 2-bedroom apartment rent, REF_DATE 2025-10 / CMHC table 1.1.2 average rent 2-bedroom Oct-25 - 1) x 100; Ottawa/Gatineau use provincial parts; places in both sources."
+    "calc": "(asking 2-bedroom apartment rent, REF_DATE 2025-10 / CMHC table 1.1.2 average rent 2-bedroom Oct-25 - 1) x 100; full CMAs with both values, excluding provincial parts."
    },
    {
     "id": "cpi-rent-1y",
@@ -1977,34 +1976,34 @@
       ]
      }
     ],
-    "notes": "Different populations: listings of units for rent in a quarter (all rental dwelling types in CMA) vs the stock average of purpose-built rental apartments (3+ units).",
+    "notes": "Different populations: two-bedroom apartments listed in a quarter vs the stock average of purpose-built rental apartments (3+ units).",
     "sourceIds": [
      "statcan-46-10-0092-01",
-     "cmhc-rms-2025"
+     "cmhc-rms-2026"
     ]
    }
   ],
   "interpretation": [
-   "For a first apartment, the asking rent is the number to budget with: it reflects units a newcomer can actually apply for today. The lowest asking rents here are in Quebec (Sherbrooke, Québec City), parts of the Prairies (Regina, Edmonton) and some Atlantic cities (Saint John), while Halifax is among the higher-rent places; the ranking is only about price, not wages, job availability or vacancy.",
+   "The quarterly average describes past listings. Check current listings and included utilities before budgeting. The lowest asking rents here are in Quebec (Sherbrooke, Québec City), parts of the Prairies (Regina, Edmonton) and some Atlantic cities (Saint John), while Halifax is among the higher-rent places; the ranking is only about price, not wages, job availability or vacancy.",
    "The CMHC average covers all units in purpose-built rental buildings, including long-standing tenancies whose rent only changes at renewal (and, in some provinces, within increase limits), so it describes a different, slower-moving part of the market than new listings; the CPI rent index likewise tracks rents of the existing rental stock.",
    "A fall in asking rents over a year does not mean cheap housing is easy to find: check vacancy rates (CMHC) alongside, and view listings directly."
   ],
   "methodology": [
    "Asking rents: StatCan table 46-10-0092-01 (experimental Quarterly Rent Statistics), average asking rent for apartments by bedroom count in each CMA, rounded to $10 by StatCan; Ottawa and Gatineau use the Ontario and Quebec parts of the CMA.",
    "Change since 2019 compares the latest quarter with the mean of the four 2019 quarters; 1-year change compares with the same quarter a year earlier.",
-   "CMHC: Rental Market Survey, Oct-25, average rent by bedroom type for private apartments in structures of 3+ units, per centre (CMA/CA); the asking-vs-CMHC comparison uses asking rent for 2025-Q4 (the quarter containing the October survey) to match timing.",
+   "CMHC: 2026 Rental Market Survey workbook, Oct-25 column, average rent by bedroom type for private apartments in structures of 3+ units, per centre (CMA/CA); the asking-vs-CMHC comparison uses asking rent for 2025-Q4 (the quarter containing the October survey) to match timing.",
    "CPI: 12-month change in 'rented accommodation' (the rent sub-index published at city level), table 18-10-0004-01, latest month."
   ],
   "limitations": [
    "Asking rents are advertised prices from online platforms, not signed leases; they exclude subsidised units, lease transfers and short-term rentals, and coverage varies by city and size of rental market.",
-   "StatCan flags 2025-Q2 and Q3 estimates as modelled (one platform unavailable); year-on-year changes use 2025-Q2 as the comparison quarter and are indicative.",
+   "StatCan flags 2025-Q2 and Q3 estimates as modelled (one platform unavailable); comparisons involving those quarters require caution.",
    "Experimental series starting 2019: early-2019 estimates may be less well-covered; percentage rises since 2019 are nominal.",
    "CMHC covers purpose-built rental structures of 3+ units only; asking rents cover all listed rental apartments in the CMA. The two are not the same population and the gap is not an error measure.",
-   "Not covered by StatCan asking rents: Charlottetown, Brandon, Whitehorse, Yellowknife, Iqaluit (CMHC covers Charlottetown and Yellowknife only). CPI is a price-change measure and is published for only some cities."
+   "Not covered by StatCan asking rents: Charlottetown, Brandon, Whitehorse, Yellowknife, Iqaluit (this CMHC import covers Charlottetown and Yellowknife among these five). CPI is a price-change measure and is published for only some cities."
   ],
   "sourceIds": [
    "statcan-46-10-0092-01",
-   "cmhc-rms-2025",
+   "cmhc-rms-2026",
    "statcan-18-10-0004-01"
   ],
   "relatedPlaceIds": [
@@ -2024,7 +2023,7 @@
    "vancouver",
    "winnipeg"
   ],
-  "computedAt": "2026-12-07"
+  "computedAt": "2026-12-12"
  },
  {
   "id": "arrival-budget",
@@ -2540,6 +2539,6 @@
    "toronto",
    "vancouver"
   ],
-  "computedAt": "2026-12-07"
+  "computedAt": "2026-12-12"
  }
 ]

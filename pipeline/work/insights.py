@@ -5,6 +5,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.contract import load_places, PROCESSED  # noqa: E402
@@ -130,7 +131,7 @@ def build():
             ch[p["id"]] = (o["value"], float(m.group(1)) if m else None)
     lo, hi = ur[0], ur[-1]
     n_units = len(ur)
-    median_ur = sorted(v for v, _ in ur)[n_units // 2]
+    median_ur = median(v for v, _ in ur)
     emp_hi, emp_lo = max(er_.items(), key=lambda kv: kv[1]), min(er_.items(), key=lambda kv: kv[1])
     l1 = {"id": "labour-rate-spread", "kind": "observation",
           "headline": f"Unemployment ranges from {lo[0]:.1f}% in {pname[lo[1]]} to {hi[0]:.1f}% in {pname[hi[1]]} (three months to {period})",
@@ -189,11 +190,11 @@ def build():
         ],
         "limitations": [
             "The LFS is a sample survey; estimates for small metros are volatile and Statistics Canada rounds to one decimal. Levels and changes are not forecasts.",
-            "Rates describe all residents 15+, including students, retirees and people outside the labour force, and say little about opportunities for a specific occupation or for people who are not yet in Canada.",
+            "The unemployment rate uses the labour force aged 15 and over as its denominator. The employment and participation rates use the population aged 15 and over. None measures job prospects for a specific occupation or for people who are still abroad.",
             "For Nunavut the published seasonally adjusted values equal the unadjusted values in every month since 2019 (and in about a third of months for the Northwest Territories), so the SA label is largely nominal there.",
         ],
         "sourceIds": LSRCS,
-        "relatedPlaceIds": sorted({lo[1], hi[1], "toronto", "montreal", "vancouver", "calgary", "ottawa", "gatineau", "london", "kelowna"}),
+        "relatedPlaceIds": sorted({*sel, *l1["placeIds"], *l2["placeIds"], *(pid for _, pid in ur)}),
         "computedAt": now_iso(),
     }
     return [wages_ins, labour_ins]

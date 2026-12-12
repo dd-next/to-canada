@@ -11,7 +11,7 @@ Modules: `ircc.py` (PR admissions), `pop.py` (population denominators), `taxfile
 ## Sources
 | id | what | period / release |
 |---|---|---|
-| `ircc-pr-cma` | IRCC PR admissions by province/territory and CMA of intended destination (XLSX; open.canada.ca dataset f7e5498e-...) | Jan 2015 - Aug 2026, released 2026-10-20; latest complete year 2025, YTD Jan-Aug 2026 |
+| `ircc-pr-cma` | IRCC PR admissions by province/territory and CMA of intended destination (XLSX; open.canada.ca dataset f7e5498e-...) | Jan 2015 – Sep 2026, released 2026-11-17. Latest complete year 2025, YTD Jan–Sep 2026 |
 | `statcan-17-10-0148-01` | Population estimates, July 1, CMA/CA, 2021 boundaries (denominator for per-1,000) | 2001-2025, released 2026-01-14 |
 | `statcan-43-10-0030-01` | Immigrant taxfilers by economic outcomes, 2023 constant dollars (IMDB) | tax years 2009-2023, released 2025-12-08 |
 | `statcan-43-10-0022-01` | Mobility of immigrant taxfilers (retention in intended province/CMA) | tax years 2007-2023, released 2025-12-19 |
@@ -48,7 +48,8 @@ Federal (Express Entry + 3 programs, PNP overview, AIP, RCIP, FCIP, physicians p
 * novascotiaimmigration.com now redirects to liveinnovascotia.com (re-read 2026-11-05): the NSNP landing page, fee update and 2026-priorities news items are recorded; individual stream pages were not read, so stream conditions are not recorded.
 * gotothunderbay.ca returned a bot-verification page (alternative city URL tried 2026-11-05 returned 404; not bypassed). economicdevelopmentbrandon.com (also www.) fails TLS certificate verification from our fetcher (certificate chain not verifiable; not bypassed) -> Thunder Bay and Brandon records use IRCC's pilot-wide conditions and link to the community URLs listed by IRCC. Other community sites (e.g. nbrcip.ca) were not read; their records carry pilot-wide conditions only.
 * Quebec PEQ: no English quebec.ca page exists (HTTP 410/404); the French page and its selection-conditions page were read 2026-11-05 (`qc-peq`, status closed as stated); the stream-specific condition pages were not read. The PSTQ's four stream definitions were not read; SK program categories and NL categories are listed from overview pages without per-category conditions; Alberta/BC entrepreneur streams and Quebec orderlies/AI pilots are mentioned only briefly.
-* The NWT page states "has closed its 2025 intake"; re-read 2026-11-05, wording unchanged; recorded as read, with that caveat in the note.
+* The NWT page still reported a closed 2025 intake when checked on 2026-11-05. The record keeps that historical detail in the conditions and leaves current program status unspecified.
+* Place filters use explicit community mappings and their parent pilot tags. Unmapped streams remain available in the full directory. Quebec has its own economic selection system and settlement provider links. The federal PNP overview excludes Quebec and Nunavut. The Atlantic program covers NB, NS, PE and NL.
 
 ## Limitations
 * Admissions are intended destination, rounded to 5; year-over-year changes for small places are imprecise.

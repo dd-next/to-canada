@@ -1,57 +1,95 @@
-"""StatCan 17-10-0148-01: population estimates, July 1, CMA/CA (2021 boundaries) -> metric pop_estimate.
-
-One observation per place for the latest year in the table (Ottawa and Gatineau use their provincial parts, matched by
-DGUID). Iqaluit is a single municipality, not a CMA/CA, so the table does not cover it: it stays on the 2021 Census count.
-"""
+"""July 1 estimates for the statistical area and, separately, its principal municipality."""
 from __future__ import annotations
 
+import re
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.contract import obs  # noqa: E402
-from common.statcan import flags_for, read_table, source_record  # noqa: E402
+from common.statcan import clean_value, flags_for, pid_of, read_table, source_record, table_zip  # noqa: E402
 
 TABLE = "17-10-0148-01"
+CSD_TABLE = "17-10-0155-01"
 SID = f"statcan-{TABLE}"
+CSD_SID = f"statcan-{CSD_TABLE}"
 METRIC = {
     "id": "pop_estimate", "label": "Population estimate, July 1", "shortLabel": "Population (July 1 est.)",
     "category": "people", "unit": "persons", "decimals": 0, "higherIs": "neutral",
-    "description": "Statistics Canada's annual postcensal population estimate for July 1 for the place's census metropolitan area / agglomeration (provincial part for Ottawa and Gatineau), on 2021 boundaries.",
-    "basis": "Postcensal estimate based on the 2021 Census adjusted for net undercoverage, plus births, deaths and migration; all ages, both genders",
+    "description": "July 1 population of the metropolitan area or agglomeration, the provincial part for Ottawa and Gatineau, or the municipality for Iqaluit.",
+    "basis": "Population estimate on 2021 boundaries, adjusted for net census undercoverage. All ages.",
     "geoLevel": "cma", "periodType": "year", "mapLayer": False, "seasonalAdjustment": "not_applicable",
-    "sourceIds": [SID],
-    "comparabilityNote": "Compares CMA/CA populations (not city-proper). Estimates are adjusted for census undercoverage, so they are higher than the 2021 Census counts. Iqaluit is not a CMA/CA and is not covered.",
+    "sourceIds": [SID, CSD_SID],
+    "comparabilityNote": "Iqaluit is a municipality outside a CMA or CA. Estimates and raw census counts use different methods and dates.",
+}
+CSD_METRIC = {
+    **METRIC, "id": "pop_municipality", "label": "Principal municipality population estimate, July 1",
+    "shortLabel": "Municipality population (July 1 est.)", "geoLevel": "csd", "mapLayer": True,
+    "description": "Population of the principal municipality (census subdivision) alone, even when the place represents a larger metro area.",
+    "comparabilityNote": "Municipal boundaries vary. For example, Kitchener excludes Waterloo and Cambridge. Use the area population for metro-wide rates.",
+    "sourceIds": [CSD_SID],
 }
 
 
-def main(places: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
-    keep = {p["population"]["geo"]["dguid"]: p for p in places if p["geo"].get("cma")}
-    df = read_table(TABLE, usecols=["REF_DATE", "GEO", "DGUID", "Gender", "Age group", "VALUE", "STATUS", "SYMBOL"],
-                    row_filter=lambda c: c[c["DGUID"].isin(keep.keys()) & c["Gender"].eq("Total - gender") & c["Age group"].eq("All ages")])
-    df = df[df["VALUE_NUM"].notna()]
-    year = str(max(int(y) for y in df["REF_DATE"]))
-    out = []
-    for dguid, p in keep.items():
-        sub = df[(df["DGUID"] == dguid) & (df["REF_DATE"] == year)]
-        if sub.empty:
-            out.append(obs(p["id"], "pop_estimate", None, year, p["population"]["geo"], SID, note=f"No July 1, {year} estimate for this geography in {TABLE}."))
-            continue
-        r = sub.iloc[0]
-        out.append(obs(p["id"], "pop_estimate", float(r["VALUE_NUM"]), year, p["population"]["geo"], SID, flags=flags_for(r["STATUS"], r["SYMBOL"]),
-                       note=f"July 1, {year} estimate, {r['GEO']}"))
+def preliminary_years(table: str) -> set[str]:
+    # The publisher flags entire years in the notes even when SYMBOL is empty.
+    path, _ = table_zip(table)
+    with zipfile.ZipFile(path) as archive:
+        notes = archive.read(f"{pid_of(table)}_MetaData.csv").decode("utf-8-sig")
+    return set(re.findall(r"preliminary postcensal for (\d{4})", notes, flags=re.I))
+
+
+def estimates(places: list[dict], table: str) -> tuple[list[dict], dict]:
+    municipal = table == CSD_TABLE
+    metric = CSD_METRIC if municipal else METRIC
+    keep = {}
     for p in places:
-        if not p["geo"].get("cma"):
-            out.append(obs(p["id"], "pop_estimate", None, year, p["population"]["geo"], SID, flags=["not_available"],
-                           note=f"{TABLE} covers CMAs/CAs only; {p['name']} is a single municipality, so the 2021 Census count is used."))
-    src = source_record(TABLE, reference_period=f"July 1, 2001 to {year} (annual); {year} used",
-                        transformations=["Kept Gender='Total - gender' and Age group='All ages'; matched each place by DGUID to its CMA/CA (Ottawa and Gatineau by their Ontario/Quebec part).",
-                                         f"Latest reference year in the table ({year}, July 1) shown as the place's headline population; the 2021 Census count stays available as pop_2021."])
-    return [METRIC], out, [src]
+        g = p["geo"]
+        area = g["principalCsd"] if municipal else g.get("cmaPart") or g.get("cma")
+        if area:
+            keep[p["id"]] = area
+    dguids = {g["dguid"] for g in keep.values()}
+    cols = ["REF_DATE", "GEO", "DGUID", "VALUE", "STATUS", "SYMBOL", "UOM", "SCALAR_FACTOR"]
+
+    def selected(chunk):
+        mask = chunk["DGUID"].isin(dguids)
+        if not municipal:
+            mask &= chunk["Gender"].eq("Total - gender") & chunk["Age group"].eq("All ages")
+        return chunk[mask]
+
+    df = read_table(table, usecols=cols + ([] if municipal else ["Gender", "Age group"]), row_filter=selected)
+    year = str(max(int(y) for y in df["REF_DATE"]))
+    latest = df[df["REF_DATE"] == year].set_index("DGUID", verify_integrity=True)
+    if not latest["UOM"].eq("Persons").all() or not latest["SCALAR_FACTOR"].eq("units").all():
+        raise ValueError(f"{table}: unexpected population units")
+    preliminary = year in preliminary_years(table)
+    out = []
+    for pid, area in keep.items():
+        dguid = area["dguid"]
+        if dguid not in latest.index:
+            out.append(obs(pid, metric["id"], None, year, area, f"statcan-{table}",
+                           note=f"No July 1, {year} estimate for this geography in {table}."))
+            continue
+        r = latest.loc[dguid]
+        value = clean_value(r["VALUE_NUM"], r["STATUS"])
+        flags = flags_for(r["STATUS"], r["SYMBOL"])
+        if preliminary and value is not None:
+            flags.append("preliminary")
+        out.append(obs(pid, metric["id"], value, year, area, f"statcan-{table}", flags=flags,
+                       note=f"July 1, {year} estimate, {r['GEO']}"))
+    if not any(o["value"] is not None for o in out):
+        raise ValueError(f"{table}: no matched population values")
+    method = ("Matched each principal census subdivision by its 2021 DGUID. Used as headline only outside CMAs and CAs."
+              if municipal else "All ages and genders. Matched by 2021 DGUID, using the provincial parts of Ottawa–Gatineau.")
+    src = source_record(table, reference_period=f"July 1, {min(df['REF_DATE'])} to {year} (annual); {year} used",
+                        transformations=[method], notes=[f"The {year} estimates are preliminary."] if preliminary else [])
+    return out, src
 
 
-if __name__ == "__main__":
-    import json
-    pl = json.loads((Path(__file__).resolve().parents[2] / "data/processed/geo/places.json").read_text())
-    m, o, s = main(pl)
-    print(len(o), sum(1 for x in o if x["value"] is not None), o[0])
+def main(places: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    metro, source = estimates(places, TABLE)
+    cities, city_source = estimates(places, CSD_TABLE)
+    standalone = {p["id"] for p in places if not p["geo"].get("cma")}
+    metro.extend({**o, "metricId": "pop_estimate"} for o in cities if o["placeId"] in standalone)
+    return [METRIC, CSD_METRIC], metro + cities, [source, city_source]

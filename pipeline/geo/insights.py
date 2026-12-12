@@ -48,13 +48,13 @@ def main(places: list[dict], observations: list[dict], series: list[dict]) -> li
                      f"Share who know both official languages is lower: {short[qc_bi_s[0][0]]} {qc_bi_s[0][1]:.0f}% to {short[qc_bi_s[-1][0]]} {qc_bi_s[-1][1]:.0f}% (the Quebec part of Ottawa–Gatineau is the most bilingual of the Quebec places)."),
           "stat": {"value": round(qc_bi_s[0][1], 1), "unit": "percent", "label": f"{short[qc_bi_s[0][0]]}: knows English and French", "period": "2021"},
           "placeIds": quebec, "metricId": "lang_bilingual", "sourceIds": CENSUS_SRC,
-          "calc": "lang_bilingual = 'English and French' / total population in private households (98-10-0175-01, total mother tongue, total age and gender); lang_french_knowledge = ('French only' + 'English and French') / total."}
+          "calc": "lang_bilingual = 'English and French' / total population excluding institutional residents (98-10-0175-01, total mother tongue, total age and gender); lang_french_knowledge = ('French only' + 'English and French') / total."}
     f2 = {"id": "bilingual-outside-quebec", "kind": "calculation",
-          "headline": f"Outside Quebec, {short[top_out[0][0]]} ({top_out[0][1]:.0f}%), {short[top_out[1][0]]} ({top_out[1][1]:.0f}%) and {short[top_out[2][0]]} ({top_out[2][1]:.0f}%) have the most bilingual residents; the lowest is {short[low_out[0][0]]} at {low_out[0][1]:.0f}%",
+          "headline": f"Outside Quebec, {short[top_out[0][0]]} ({top_out[0][1]:.0f}%), {short[top_out[1][0]]} ({top_out[1][1]:.0f}%) and {short[top_out[2][0]]} ({top_out[2][1]:.0f}%) have the largest bilingual shares; the lowest is {short[low_out[0][0]]} at {low_out[0][1]:.0f}%",
           "detail": (f"Median share knowing both official languages across the {len(outside)} places outside Quebec is "
                      f"{__import__('statistics').median(x for _, x in ranked('lang_bilingual', outside)):.1f}%. Ottawa (Ontario part) is {v('ottawa', 'lang_bilingual'):.0f}% and Gatineau (Quebec part) {v('gatineau', 'lang_bilingual'):.0f}% - the two parts of one CMA differ sharply. "
                      "French knowledge here is self-reported conversational ability for all ages, including children in French-immersion schooling."),
-          "placeIds": [i for i, _ in top_out] + ["ottawa", "gatineau"], "metricId": "lang_french_knowledge", "sourceIds": CENSUS_SRC,
+          "placeIds": [i for i, _ in top_out] + ["ottawa", "gatineau"], "metricId": "lang_bilingual", "sourceIds": CENSUS_SRC,
           "calc": "Same as above, restricted to places whose province is not QC; ranked descending on lang_bilingual."}
     tr = ranked("commute_transit_share")
     car = ranked("commute_car_share", reverse=False)
@@ -62,12 +62,12 @@ def main(places: list[dict], observations: list[dict], series: list[dict]) -> li
     long_ = ranked("commute_45min_share")
     f3 = {"id": "commute-modes", "kind": "calculation",
           "headline": f"Transit carries {tr[2][1]:.0f}–{tr[0][1]:.0f}% of commuters in {short[tr[0][0]]}, {short[tr[1][0]]} and {short[tr[2][0]]}; no other place exceeds {tr[3][1]:.0f}%, and cars carry {car[0][1]:.0f}–{car[-1][1]:.0f}% of commuters across the {len(car)} places",
-          "detail": (f"Among workers with a usual place of work in May 2021 (pandemic conditions), car/truck/van was the main mode for {car[0][1]:.0f}% in {short[car[0][0]]} up to {car[-1][1]:.0f}% in {short[car[-1][0]]}. "
+          "detail": (f"Among workers with a usual place of work or no fixed workplace address in May 2021 (pandemic conditions), car/truck/van was the main mode for {car[0][1]:.0f}% in {short[car[0][0]]} up to {car[-1][1]:.0f}% in {short[car[-1][0]]}. "
                      f"Walking or cycling peaks in {short[act[0][0]]} ({act[0][1]:.0f}%), {short[act[1][0]]} ({act[1][1]:.0f}%) and {short[act[2][0]]} ({act[2][1]:.0f}%). "
                      f"{short[long_[0][0]]} has the largest share of commutes of 45 minutes or more ({long_[0][1]:.0f}%), then {short[long_[1][0]]} ({long_[1][1]:.0f}%) and {short[long_[2][0]]} ({long_[2][1]:.0f}%)."),
           "stat": {"value": round(tr[0][1], 1), "unit": "percent", "label": f"{short[tr[0][0]]}: commute mainly by transit", "period": "2021"},
           "placeIds": [tr[0][0], tr[1][0], tr[2][0], act[0][0], long_[0][0]], "metricId": "commute_transit_share", "sourceIds": ["statcan-98-10-0457-01"],
-          "calc": "Shares = main-mode count / total commuters with a usual place of work (98-10-0457-01; total time leaving, age, gender; statistic Count). Active = walked + bicycle. 45+ min = (45 to 59 + 60 minutes and over) / total."}
+          "calc": "Shares = main-mode count / total commuters with a usual place of work or no fixed workplace address (98-10-0457-01; total time leaving, age, gender; statistic Count). Active = walked + bicycle. 45+ min = (45 to 59 + 60 minutes and over) / total."}
     hh = ranked("hh_avg_size")
     f4 = {"id": "household-size", "kind": "calculation",
           "headline": f"Average household size ranges from {hh[-1][1]:.1f} persons ({short[hh[-1][0]]}) to {hh[0][1]:.1f} ({short[hh[0][0]]})",
@@ -77,43 +77,43 @@ def main(places: list[dict], observations: list[dict], series: list[dict]) -> li
     # dot_compare commute modes ordered by transit share
     order = [p for p, _ in tr]
     dots = lambda m, label: {"id": m, "label": label, "points": [{"x": short[p], "y": round(v(p, m), 1), "placeId": p} for p in order]}
-    chart_lang = bar("lang-french-ranked", "Residents who can speak French", "lang_french_knowledge", "percent", "Share of population in private households, 2021 Census (25% sample)", srcs=CENSUS_SRC,
+    chart_lang = bar("lang-french-ranked", "Residents who can speak French", "lang_french_knowledge", "percent", "All ages excluding institutional residents, 2021 Census (100% data)", srcs=CENSUS_SRC,
                      notes="CMA/CA values (Ottawa and Gatineau: Ontario and Quebec parts). Self-reported conversation ability, all ages.")
-    chart_bi = {"id": "lang-french-vs-bilingual", "type": "dot_compare", "title": "French knowledge versus English-and-French bilingualism", "subtitle": "Share of population, 2021 Census (25% sample)",
+    chart_bi = {"id": "lang-french-vs-bilingual", "type": "dot_compare", "title": "French knowledge versus English-and-French bilingualism", "subtitle": "All ages excluding institutional residents, 2021 Census (100% data)",
                 "unit": "percent", "series": [{"id": "lang_french_knowledge", "label": "Can speak French", "points": [{"x": short[p], "y": round(x, 1), "placeId": p} for p, x in fr]},
                                               {"id": "lang_bilingual", "label": "Can speak English and French", "points": [{"x": short[p], "y": round(v(p, "lang_bilingual"), 1), "placeId": p} for p, _ in fr]}],
                 "sourceIds": CENSUS_SRC}
-    chart_com = {"id": "commute-modes", "type": "dot_compare", "title": "How people commute", "subtitle": "Main mode, % of workers with a usual place of work, May 2021 (25% sample)", "unit": "percent",
+    chart_com = {"id": "commute-modes", "type": "dot_compare", "title": "How people commute", "subtitle": "Main mode, % of workers with a usual place of work or no fixed workplace address, May 2021 (25% sample)", "unit": "percent",
                  "series": [dots("commute_transit_share", "Public transit"), dots("commute_active_share", "Walk or bicycle"), dots("commute_car_share", "Car, truck or van")],
                  "notes": "Census day was in May 2021, during COVID-19 restrictions; people working from home are excluded from the universe.", "sourceIds": ["statcan-98-10-0457-01"]}
     mode_ids = [p for p in order if all(v(p, m) is not None for m in ("commute_car_share", "commute_transit_share", "commute_active_share"))]
     seg = lambda sid, label, f: {"id": sid, "label": label, "points": [{"x": short[p], "y": round(f(p), 1), "placeId": p} for p in mode_ids]}
-    chart_stack = {"id": "commute-modes-stacked", "type": "stacked_bar", "title": "How people get to work", "subtitle": "Main commuting mode, % of workers with a usual place of work, May 2021 (25% sample)", "unit": "percent",
+    chart_stack = {"id": "commute-modes-stacked", "type": "stacked_bar", "title": "How people get to work", "subtitle": "Main commuting mode, % of workers with a usual place of work or no fixed workplace address, May 2021 (25% sample)", "unit": "percent",
                    "series": [seg("commute_car_share", "Car, truck or van", lambda p: v(p, "commute_car_share")),
                               seg("commute_transit_share", "Public transit", lambda p: v(p, "commute_transit_share")),
                               seg("commute_active_share", "Walk or bicycle", lambda p: v(p, "commute_active_share")),
                               seg("commute_other", "Other", lambda p: max(0.0, 100 - v(p, "commute_car_share") - v(p, "commute_transit_share") - v(p, "commute_active_share")))],
-                   "notes": "Universe: employed labour force aged 15+ with a usual place of work (excludes people working at home or with no fixed workplace). Census day was in May 2021, during COVID-19 restrictions. Other = 100% minus car, transit and walk/bicycle (motorcycle, taxi and other methods). Places ordered by transit share; places missing any share are omitted.",
+                   "notes": "Universe: employed labour force aged 15+ with a usual place of work or no fixed workplace address (excludes people working at home). Census day was in May 2021, during COVID-19 restrictions. Other = 100% minus car, transit and walk/bicycle (motorcycle, taxi and other methods). Places ordered by transit share; places missing any share are omitted.",
                    "sourceIds": ["statcan-98-10-0457-01"]}
     insights.append({
         "id": "language-life", "topic": "language_life",
         "title": "Language and daily life: French reach, commutes and household size",
         "question": "Which official language will I need day to day, and how do people get around?",
-        "dek": "2021 Census figures for each place's metropolitan area or agglomeration show where French is the working language, where both languages are common, and how commuting differs.",
+        "dek": "2021 Census figures for each place's metropolitan area or agglomeration show how many residents report speaking French or both official languages, and how commuting differs.",
         "findings": [f1, f2, f3, f4], "charts": [chart_lang, chart_bi, chart_com, chart_stack],
         "interpretation": [
-            "If you do not speak French, the Quebec places are the hardest to navigate in everyday settings, even though bilingualism is common in Montréal and the Gatineau part of Ottawa-Gatineau; outside Quebec, Moncton, Sudbury and Ottawa are the places where French is most usable in daily life.",
+            "The language figures describe self-reported conversational ability. Check the working language with an employer and service availability with local providers.",
             "Commute patterns reflect urban form: transit commuting is concentrated in the three largest metros, while in most other places the car dominates and long commutes are uncommon. Use this with rent data to judge whether living near work is affordable.",
             "These are area-wide shares (metropolitan area or agglomeration). Neighbourhood patterns within a metro, for example downtown versus suburbs, can differ sharply."],
         "methodology": [
-            "Statistics Canada 2021 Census tables 98-10-0175-01 (knowledge of official languages), 98-10-0227-01 (language most often at home), 98-10-0457-01 (main mode and duration of commuting), 98-10-0308-01 (immigrant status) and 98-10-0038-01 (household size), each filtered to the place's CMA/CA DGUID (Ottawa and Gatineau: Ontario and Quebec parts).",
-            "Percentages are computed from published counts using the totals for all ages and genders; long-form counts are randomly rounded by Statistics Canada, so small differences (about one percentage point) should not be over-read."],
+            "Statistics Canada 2021 Census tables 98-10-0175-01 (knowledge of official languages), 98-10-0457-01 (main mode and duration of commuting), and 98-10-0038-01 (household size), each filtered to the place's CMA/CA DGUID (Ottawa and Gatineau: Ontario and Quebec parts).",
+            "Shares use the published total for each population. Random rounding can affect small differences."],
         "limitations": [
-            "Long-form census data come from a 25% sample (household size and population from 100% data).",
+            "Language and household measures use 100% census data. Language measures exclude institutional residents. Commuting measures use the 25% long-form sample.",
             "Language knowledge is self-reported and covers all ages, including young children; it is not a measure of fluency at work.",
-            "Commuting universe: employed labour force aged 15+ with a usual place of work (excludes those working at home or with no fixed workplace). The census was taken in May 2021 under COVID-19 restrictions, which depressed transit use.",
+            "Commuting universe: employed labour force aged 15+ with a usual place of work or no fixed workplace address (excludes those working at home). The census was taken in May 2021 under COVID-19 restrictions, which depressed transit use.",
             "Iqaluit is a single municipality outside any CMA/CA and has no value for these metrics in this version."],
-        "sourceIds": sorted({"statcan-98-10-0175-01", "statcan-98-10-0227-01", "statcan-98-10-0457-01", "statcan-98-10-0038-01"}),
+        "sourceIds": sorted({"statcan-98-10-0175-01", "statcan-98-10-0457-01", "statcan-98-10-0038-01"}),
         "relatedPlaceIds": [p["id"] for p in places], "computedAt": today})
 
     # ------------------------------------------------------------------ climate

@@ -26,7 +26,7 @@ from common.contract import obs, geo, load_places, write_processed
 
 | file | type | notes |
 |---|---|---|
-| `sources.json` | `SourceRecord[]` | one per table/file actually used; ids like `statcan-46-10-0092-01`, `cmhc-rms-2025`, `jobbank-wages-2025` |
+| `sources.json` | `SourceRecord[]` | one per table/file actually used; ids like `statcan-46-10-0092-01`, `cmhc-rms-2026`, `jobbank-wages-2026` |
 | `metrics.json` | `MetricDef[]` | ids are `snake_case`, prefixed by domain (`rent_`, `wage_`, `lfs_`, `imm_`, `clim_`, `pop_`, `lang_`, `commute_`, `cost_`) |
 | `observations.json` | `Observation[]` | latest value per place × metric (plus a few comparison periods if useful). One row per `(placeId, metricId, period)`. |
 | `series.json` | `Series[]` | time series / monthly normals for profiles and charts |
@@ -59,7 +59,9 @@ occupation, permit, cost and student-budget views.
   The app uses `src/lib/comparability.ts`: only observations matching a place's
   CMA, CA, CMA part or municipality can enter a city ranking. Broader regional,
   provincial, station-proxy and MBM-region values remain labelled context.
-  Geography levels, units, periods and methodology/source cohorts are not mixed.
+  Dedicated station, province and economic-region layers compare their own
+  geographies and label them explicitly. Places sharing a geography share the value.
+  Geography levels, units, periods and methodology/source cohorts stay separate.
 * **Findings are computed, not written from memory.** Each `Finding` cites
   `sourceIds`, `placeIds`, and a `calc` string precise enough to reproduce.
 * **Never invent fallback statistics.** If a source fails, keep the previously
@@ -143,7 +145,7 @@ report; the lead applies it.
 
 * **Metric families.** Variants of one measure share `dims.family`; the
   housing-type control switches `dims.unitType` within a family. Unit types use
-  Canadian terms: `Studio`, `1 bedroom`, `2 bedroom`, `3 bedroom+`.
+  Canadian terms: `Room`, `Studio`, `1 bedroom`, `2 bedroom`, `3 bedroom+`.
   e.g. `rent_asking_1br` → `dims: { family: 'rent_asking', unitType: '1 bedroom' }`.
 * **Map layers** are metrics with `mapLayer: true`, grouped by `category`.
   The profession layer is virtual: the UI reads `wages.json` for the chosen
@@ -260,7 +262,7 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
 
 ## Explorer URL parameters
 
-`/?metric=<metricId>|noc_wage|noc_outlook|rent_share&unit=Studio|1 bedroom|2 bedroom|3 bedroom+&noc=<NOC>&month=01..12&region=<RegionCode>&province=<code>&place=<placeId>&compare=a,b,c&highlight=a,b,c&from=<finding headline>`
+`/?metric=<metricId>|noc_wage|noc_outlook|rent_share&unit=room|studio|1br|2br|3br&noc=<NOC>&month=01..12&region=<RegionCode>&province=<code>&place=<placeId>&compare=a,b,c&highlight=a,b,c&from=<finding headline>`
 
 * `noc_wage` — virtual layer: Job Bank median wage for `noc` in each place's primary economic region.
 * `noc_outlook` — virtual layer: ESDC employment-outlook rating for `noc` in each place's primary economic region.

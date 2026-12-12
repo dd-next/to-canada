@@ -1,3 +1,4 @@
+import { studyReviewCurrent } from '../lib/studyReview';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useJSON } from '../data/useJSON';
 import { OfficialLink, StudentArrival, StudentMinimum, StudentRecurring } from '../components/budget/StudentBudget';
@@ -17,6 +18,7 @@ import {
   hasSharedNumbers,
   MBM_LINES,
   mbmAssumption,
+  mbmCaveat,
   mbmRegionName,
   ONE_TIME_LINES,
   rentKey,
@@ -35,8 +37,7 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { SourceNote } from '../components/ui/SourceNote';
 import { Badge } from '../components/ui/Badge';
-import { formatPeriod } from '../lib/format';
-import { unitTypeButton, unitTypeSlug } from '../lib/layers';
+import { ROOM_NOTE, unitTypeButton, unitTypeSlug } from '../lib/layers';
 import { describeMatch, provinceName, searchPlaces } from '../lib/places';
 import { useUrlState } from '../lib/state';
 import type { Place } from '../types/contract';
@@ -96,6 +97,7 @@ export default function BudgetPage() {
   };
 
   const region = mbmRegionName(mbm);
+  const caveat = mbmCaveat(mbm, place);
   const mbmPeriod = mbm.find((m) => m.obs)?.obs?.period;
   const setRecord = (field: 'mbm' | 'user' | 'oneTime', id: string, v: number | null) =>
     setScenario((x) => {
@@ -167,7 +169,10 @@ export default function BudgetPage() {
                 onChange={(v) => { patch({ unit: v as UnitType }); updateUrl({ unit: unitTypeSlug(v) }, { replace: true }); }}
                 block
               />
-              <p className="field__hint">{s.unit === 'Studio' ? 'Studio / bachelor' : s.unit}</p>
+              <p className="field__hint">
+                {s.unit === 'Room' ? ROOM_NOTE : s.unit === 'Studio' ? 'Studio / bachelor apartment' : s.unit}
+                {s.unit === 'Room' && s.household > 1 && ' The rent covers one room. Enter the total rent your household expects to pay.'}
+              </p>
             </div>
             <div className="study-budget">
               <h3 className="h3">Coming to study</h3>
@@ -184,8 +189,13 @@ export default function BudgetPage() {
               onChange={(v) => patch({ income: v })}
               hint="What reaches your bank account each month, for everyone in the household. Leave empty if you have no income yet."
             />
-            {s.student && s.income !== null && studentData.data && <p className="field__hint">{studentData.data.sources.work.status === 'ok' ? <>Eligible students can work off campus up to {studentData.data.workHours} hours per week during regular academic sessions. Separate conditions apply during scheduled breaks.</> : 'Check the current off-campus work limits for your application.'} <OfficialLink source={studentData.data.sources.work}>IRCC off-campus work rules</OfficialLink></p>}
-            <NumberField label="Savings on arrival" value={s.savings} onChange={(v) => patch({ savings: v })} hint="Money you can spend after you land." />
+            <p className="field__hint">
+              To estimate deductions from gross wages, use the{' '}
+              <a className="link" href="https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/payroll-deductions-online-calculator.html">CRA Payroll Deductions Online Calculator</a>.
+              For Quebec provincial deductions, use the WebRAS link on that page.
+            </p>
+            {s.student && s.income !== null && studentData.data && <p className="field__hint">{studyReviewCurrent(studentData.data.sources.work) ? <>Eligible students can work off campus up to {studentData.data.workHours} hours per week during regular academic sessions. Separate conditions apply during scheduled breaks.</> : 'Check the current off-campus work limits for your application.'} <OfficialLink source={studentData.data.sources.work}>IRCC off-campus work rules</OfficialLink></p>}
+            <NumberField label="Savings on arrival" value={s.savings} onChange={(v) => patch({ savings: v })} hint="Available savings before the one-time costs in step 3. Count each expense only once." />
           </div>
         </section>
 
@@ -207,10 +217,11 @@ export default function BudgetPage() {
 
           <div className="budget__sub">
             <h3 className="label">Everyday costs, estimated</h3>
-            <p className="budget__assume">
+            {region && <p className="budget__assume">
               <Badge variant="estimate" /> {mbmAssumption(region, s.household, mbm.find((m) => m.obs)?.obs?.referenceHouseholdSize ?? (place?.province === 'NU' ? 5 : 4), mbmPeriod)}{' '}
-              {mbmPeriod && <>Basket year: {formatPeriod(mbmPeriod)}. </>}It is a benchmark for a modest basket of goods and services, not a forecast of what you will spend — change any line.
-            </p>
+              Edit the amounts to match your household. Your edits apply across places until reset.
+            </p>}
+            {caveat && <p className="field__hint">{caveat}</p>}
             {!place && <p className="field__hint">Choose a place to load estimates, or type your own amounts.</p>}
             {place && mbm.every((m) => m.estimate === null) && <p className="field__hint">No basket values for {place.name} in this snapshot — enter your own amounts.</p>}
             <div className="budget__lines">
@@ -225,7 +236,7 @@ export default function BudgetPage() {
                       value={eff}
                       roundDisplay={over === undefined}
                       onChange={(v) => setRecord('mbm', l.id, v)}
-                      badge={<OriginBadge origin={over !== undefined ? 'user' : 'estimate'} />}
+                      badge={eff === null ? <Badge variant="missing">Required</Badge> : <OriginBadge origin={over !== undefined ? 'user' : 'estimate'} />}
                     />
                     {over !== undefined && info.estimate !== null && (
                       <button type="button" className="linkbtn budget__reset" onClick={() => setRecord('mbm', l.id, null)}>
@@ -242,7 +253,10 @@ export default function BudgetPage() {
           {model.study && <StudentRecurring settings={s.study} edit={editStudy} calculation={model.study} />}
           <div className="budget__sub">
             <h3 className="label">Your other monthly costs</h3>
-            <p className="field__hint">Optional. Leave empty if they do not apply — empty lines are left out, not counted as zero.</p>
+            <p className="field__hint">
+              Optional. The budget excludes the shelter basket. Add heat, electricity and water if you pay them separately.
+              Check the <a className="link" href="https://www.canada.ca/en/financial-consumer-agency/services/renting-first-apartment.html">Financial Consumer Agency of Canada’s renting guide</a> for other expenses.
+            </p>
             <div className="budget__lines">
               {USER_LINES.map((l) => (
                 <NumberField key={l.id} label={l.label} value={s.user[l.id] ?? null} onChange={(v) => setRecord('user', l.id, v)} badge={s.user[l.id] !== undefined ? <OriginBadge origin="user" /> : undefined} />

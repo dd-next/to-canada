@@ -16,6 +16,8 @@ async function checkRegistryLanding(page, id) {
 
 module.exports = async function checkStudySources(page, go) {
   const records = read('data/processed/study/sources.json');
+  // The registry displays the most recent retrieval of a shared census table.
+  const geography = new Map(read('data/processed/geo/sources.json').map(r => [r.id, r]));
   const checks = new Map(read('public/data/freshness-checks.json').map(s => [s.sourceId, s]));
   const observations = read('public/data/observations.json');
   const funds = read('public/data/study/student-budget.json').sources.quebec;
@@ -32,7 +34,8 @@ module.exports = async function checkStudySources(page, go) {
       assert.equal(await link.getAttribute('href'), source.url, source.id);
       assert.equal(await article.locator('.badge').textContent(), sourceStatus[source.status || 'ok']);
       const date = article.locator('dt').filter({ hasText: /^Retrieved$/ }).locator('..').locator('dd');
-      assert.equal(await date.textContent(), sourceDate(source.retrievedAt));
+      const latest = [source.retrievedAt, geography.get(source.id)?.retrievedAt].filter(Boolean).sort().at(-1);
+      assert.equal(await date.textContent(), sourceDate(latest), source.id);
       const check = publisher.locator('a[href="#' + source.id + '"]').locator('..');
       assert.ok((await check.innerText()).includes(checks.get(source.id).note));
       if (source.id.startsWith('statcan-37-10-')) {
@@ -65,7 +68,10 @@ module.exports = async function checkStudySources(page, go) {
     const matrix = page.getByRole('region', { name: 'Coverage by place and domain' }).getByRole('table');
     const names = await matrix.getByRole('columnheader').allTextContents();
     const study = names.findIndex(name => name.startsWith('Study'));
-    assert.ok(study > 0);
+    const cost = names.findIndex(name => name.startsWith('Cost'));
+    assert.ok(study > 0 && cost > 0);
+    const gatineau = matrix.getByRole('row').filter({ has: page.getByRole('rowheader', { name: /^Gatineau/ }) });
+    assert.match(await gatineau.getByRole('cell').nth(cost - 1).innerText(), /^Context/, 'Shared MBM region counted as local');
     for (const place of ['Toronto', 'Winnipeg']) {
       const cell = matrix.getByRole('row').filter({ has: page.getByRole('rowheader', { name: new RegExp('^' + place) }) }).getByRole('cell').nth(study - 1);
       const limited = observations.filter(o => o.placeId === place.toLowerCase() && o.metricId.startsWith('study_') && o.value !== null && o.flags?.includes('partial_coverage')).length;

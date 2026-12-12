@@ -20,23 +20,25 @@ from common.statcan import source_record  # noqa: E402
 import asking, cmhc, cpi, mbm, insights  # noqa: E402
 
 
-def main() -> None:
-    today = date.today().isoformat()
-    # ---- StatCan asking / paid rents
-    a_obs, a_series, a_cov, a_ctx = asking.build()
-    src_asking = source_record(
+def rent_source(a_obs):
+    return source_record(
         asking.TABLE, reference_period=f"{min(o['period'] for o in a_obs)} to {max(o['period'] for o in a_obs)} (latest observations; quarterly)",
         transformations=[
-            "Kept apartment rows only: Studio = 'Apartment - No bedroom', 3 bedroom+ = 'Apartment - 3 or more bedrooms'; houses and rooms not used.",
+            "Separate asking rents for rooms, apartments by bedroom count and houses (2 or 3+ bedrooms). Studio means a no-bedroom apartment.",
             "REF_DATE 'YYYY-MM' (first month of quarter) relabelled 'YYYY-Qn' (2026-04 -> 2026-Q2).",
             "Values are StatCan's published dollars (rounded to $10); '..' -> null + not_available, E -> use_with_caution.",
-            "1-year change = value(t) / value(t-4 quarters) - 1, computed by us from published values and flagged use_with_caution because the comparison quarter (2025-Q2) is modelled by StatCan.",
+            "1-year change = value(t) / value(t-4 quarters) - 1, computed by us from published values with quality flags from both quarters and a caution for comparisons involving 2025-Q2 or Q3.",
             "Ottawa and Gatineau use the published Ontario part (2021S050535505) and Quebec part (2021S050524505) of CMA 505."],
         notes=[
             "Experimental Quarterly Rent Statistics: asking rents of units advertised on major rental platforms (Rentals.ca Network, Zumper and others) at any point in the quarter; excludes subsidised units, lease transfers, short-term rentals.",
             "StatCan: 2025-Q2 and 2025-Q3 estimates should be used with caution (one platform unavailable; modelled/interpolated); some Calgary values for those quarters are not available.",
-            "Average paid rent (moving average of the last three quarters) is published for a subset of CMAs only (2026-Q2: 5 CMAs for 1-bedroom, 17 for 2-bedroom, 2 for 3+ bedroom; none for studios); we keep 1- and 2-bedroom. Added with the 2026-09-09 release.",
+            "Average paid rent (moving average of the last three quarters) is published for a subset of CMAs only for apartments with one or more bedrooms.",
             "Table covers CMAs only: Charlottetown, Brandon, Whitehorse, Yellowknife and Iqaluit are not in it."])
+
+def main() -> None:
+    today = date.today().isoformat()
+    a_obs, a_series, a_cov, a_ctx = asking.build()
+    src_asking = rent_source(a_obs)
     # ---- CMHC
     c_obs, c_ctx, c_cov, c_prov = cmhc.build()
     src_cmhc = {
@@ -52,8 +54,8 @@ def main() -> None:
                             "Ottawa and Gatineau are separate CMHC centres (Ontario part, Quebec part of CMA 505); Quebec-city value read from the 'Québec CMA' row of the Québec workbook."],
         "notes": ["Universe: privately initiated apartment structures of three units and over (purpose-built rentals); rents are those charged for all units in the stock (sitting tenants and new leases), not asking rents.",
                   "Edition and release date discovered from the official CMHC catalog; an unrecognized catalog or workbook fails with an explicit manual-review error.",
-                  "Brandon, Whitehorse and Iqaluit have no CMHC Rental Market Survey data table; Charlottetown and Yellowknife are covered as CAs.",
-                  "Per-centre workbooks: " + "; ".join(f"{k}: {v['url']}" for k, v in sorted(c_prov.items()))[:4000]],
+                  "No centre workbook mapped for Brandon, Whitehorse or Iqaluit. Charlottetown and Yellowknife are covered as CAs.",
+                  "Per-centre workbooks: " + "; ".join(f"{k}: {v['url']}" for k, v in sorted(c_prov.items()))],
         "status": "ok"}
     # ---- CPI
     p_obs, p_series, p_cov, p_ctx = cpi.build()

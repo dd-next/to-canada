@@ -291,8 +291,9 @@ def build() -> list[dict]:
           ["Yukon's page could not be read (HTTP 403 from the host), so no conditions are recorded."], "unknown", "https://yukon.ca/en/immigration/apply-immigrate-yukon/immigrate-yukon", "ircc-pnp"))
     NT = "https://www.immigratenwt.ca"
     A(rec("nt-nwtnp", "Northwest Territories Nominee Program (NTNP)", "NT", "Government of the Northwest Territories", "provincial_nominee", "Nominates people to move to the NWT for employer-supported jobs or to open, purchase or invest in a business.", "Workers with an NWT job offer; business people; Francophone applicants.", "Northwest Territories.",
-          ["Streams: Employer-Driven Stream, Business Stream, Francophone Stream.", "Employer-Driven Stream: job offer from an NWT employer, who applies on the worker's behalf."], "varies", NT + "/immigrate-here", "prog-nt", short="NWTNP",
-          status=st("closed", "NWT page: 'The Northwest Territories Nominee Program has closed its 2025 intake. The program has received enough applications to fill its nomination cap of 300.' (page re-read 2026-11-05; wording unchanged; the page does not say whether or when intake will reopen)", NT + "/immigrate-here")))
+          ["Streams: Employer-Driven Stream, Business Stream, Francophone Stream.", "Employer-Driven Stream: job offer from an NWT employer, who applies on the worker's behalf.",
+           "The territory reported that its 2025 intake closed after receiving enough applications for its 300 nominations. The page did not confirm the status of later intakes."],
+          "varies", NT + "/immigrate-here", "prog-nt", short="NWTNP"))
     # ------------------------------------------------------------ RCIP/FCIP communities
     R_COMM = [("pictou", "Pictou County", "NS", [], "https://pictoucountypartnership.com/program/rural-community-immigration-pilot-rcip/"), ("north-bay", "North Bay and Area", "ON", [], "https://nbrcip.ca/"),
               ("sudbury", "Greater Sudbury", "ON", ["sudbury"], "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/"), ("timmins", "Timmins", "ON", [], "https://timminsedc.com/immigration/"),
@@ -308,7 +309,8 @@ def build() -> list[dict]:
         if cid == "sudbury":
             src = "comm-sudbury"
             extra = ["Sudbury's page: delivered by the City of Greater Sudbury Economic Development; employers are expected to look locally before recruiting foreign nationals; approved candidates can apply for PR and an LMIA-exempt work permit."]
-        A(rec(f"rcip-{cid}", f"RCIP - {nm}", pr, f"{nm} community organization (RCIP)", "community_pilot", f"Community recommendation and employer designation for the Rural Community Immigration Pilot in {nm}.", "Skilled workers with a job offer from a designated employer in the community.", f"{nm} and area (boundary map on IRCC's page).",
+        area = nm if nm.lower().endswith(" and area") else nm + " and area"
+        A(rec(f"rcip-{cid}", f"RCIP - {nm}", pr, f"{nm} community organization (RCIP)", "community_pilot", f"Community recommendation and employer designation for the Rural Community Immigration Pilot in {nm}.", "Skilled workers with a job offer from a designated employer in the community.", f"{area} (boundary map on IRCC's page).",
               ["Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds."] + extra + ["Community-specific requirements are published on the community's own website."],
               "yes", url, src, parent="rcip", placeIds=pl, links=[("IRCC participating communities", IC + "/rural-franco-pilots.html")]))
     F_COMM = [("acadian-peninsula", "Acadian Peninsula", "NB", [], "https://inspirepeninsuleacadienne.ca/programme-pilote-immigration-communautes-francophones/"),
@@ -329,13 +331,14 @@ def build() -> list[dict]:
     # ------------------------------------------------------------ newcomer support
     A(rec("ircc-pre-arrival", "IRCC free pre-arrival services", "federal", I, "pre_arrival", "Free online services to prepare for the move and adapt to life in Canada while still in the home country; once in Canada they connect newcomers to local organizations.", "Prospective and approved immigrants, before arriving in Canada.", "Canada (delivered online).",
           ["Free of charge, per IRCC."], "not_applicable", C + "/settle-canada/pre-arrival-services.html", "ircc-pre-arrival", short="Pre-arrival services"))
+    quebec_support = ("Integration support in Quebec", "https://www.quebec.ca/en/immigration/settle-and-integrate-in-quebec")
     A(rec("ircc-newcomer-services", "Find free newcomer services near you (IRCC service finder)", "federal", I, "settlement_support", "Search tool for IRCC-funded settlement services (language, employment, community connections) by postal code, city or province.", "Eligible permanent residents, approved PR applicants, protected persons and certain temporary residents.", "Canada outside Quebec (the finder does not include Quebec providers).",
           ["Eligible groups include permanent residents (including resettled refugees), successful PR applicants approved in principle, protected persons, and temporary residents in certain programs (e.g. the AIP).",
            "IRCC notice: starting April 1, 2026, economic class permanent residents can access newcomer services for a limited time.", "In Quebec, use Quebec's integration support services instead."], "not_applicable", "https://ircc.canada.ca/english/newcomers/services/index.asp", "ircc-newcomer-services",
-          links=[("Integration support in Quebec", "https://www.quebec.ca/en/immigration/settle-and-integrate-in-quebec")]))
+          links=[quebec_support]))
     A(rec("ircc-settling-in-canada", "Settling in Canada (IRCC guide, incl. Choose a city)", "federal", I, "settlement_support", "IRCC information hub for newcomers: choosing a city, preparing financially, provinces and territories, credentials, job search, language and driving.", "Newcomers and prospective newcomers.", "Canada.",
           ["Includes a 'Choose a city' page on city size, community diversity and francophone communities."], "not_applicable", C + "/settle-canada.html", "ircc-settling",
-          links=[("Choose a city", C + "/settle-canada/choose-city.html")]))
+          links=[("Choose a city", C + "/settle-canada/choose-city.html"), quebec_support]))
     for r in R:
         if r["id"] in ("qc-peq", "nt-nwtnp", "ns-nsnp", "start-up-visa", "self-employed-persons", "pnp-overview", "aip", "rcip", "fcip", "bc-pnp", "on-oinp-workforce-priority", "on-oinp-previous-streams", "nb-pnp"):
             r["lastChecked"] = "2026-11-05"

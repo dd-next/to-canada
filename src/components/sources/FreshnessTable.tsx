@@ -49,11 +49,18 @@ function incidentLink(source: SourceRecord, url?: string): string | undefined {
 export function SourceChecks({ entries, refresh }: { entries: SourceCheck[]; refresh?: RefreshStatus }) {
   const { sourceById } = useCore();
   const labels = { current: 'No newer release found', newer_available: 'New release available', static: 'Fixed reference vintage', unknown: 'Could not check source', failed: 'Source check failed', manual_update_required: 'Manual review required' };
-  const issues = entries.filter((entry) => !['current', 'static'].includes(entry.status));
+  const issues = entries.filter((entry) => !['current', 'static', 'manual_update_required'].includes(entry.status));
+  const manual = entries.filter((entry) => entry.status === 'manual_update_required').length;
+  const reported = new Set(entries.map((entry) => entry.sourceId));
+  const missing = [...sourceById.values()].filter((source) => !reported.has(source.id));
   return (
     <div className="source-checks">
       <h3 className="h3">Publisher checks and update issues</h3>
-      <p>Checked dates describe attempts to contact publishers. They do not change the observation period or the original retrieval date.</p>
+      <p>Automatic checks compare supported releases. For manual and fixed sources the date records classification only. See the registry for the original retrieval date.</p>
+      {missing.length > 0 && <details>
+        <summary>{missing.length} registered sources have no check record</summary>
+        <ul>{missing.map((source) => <li key={source.id}><a className="link" href={`#${source.id}`}>{source.title}</a></li>)}</ul>
+      </details>}
       {refresh?.status === 'error' && <div role="status">
         <p>The update attempted on {formatDate(refresh.finishedAt)} failed. The previous validated snapshot is retained.</p>
         <ul>{refresh.errors.map((error, i) => <li key={error.step + i}>
@@ -71,12 +78,12 @@ export function SourceChecks({ entries, refresh }: { entries: SourceCheck[]; ref
       {refresh?.lastSuccessfulUpdateAt && <p>Last successful snapshot update: {formatDate(refresh.lastSuccessfulUpdateAt)}. {refresh.status === 'no_changes' ? 'No statistical changes were found.' : ''}</p>}
       {refresh?.freshnessCheckFailed && <p role="status">Some publishers could not be checked. The snapshot update does not establish that every source is current.</p>}
       <details open={issues.some((entry) => ['unknown', 'failed', 'newer_available'].includes(entry.status))}>
-        <summary>{issues.length} sources need attention · {entries.length} source checks</summary>
+        <summary>{issues.length} release alerts or check failures · {manual} manual reviews · {entries.length} source records</summary>
         <ul className="source-checks__list">
           {[...entries].sort((a, b) => Number(['current', 'static'].includes(a.status)) - Number(['current', 'static'].includes(b.status))).map((entry) => (
             <li key={entry.sourceId}>
               <a href={`#${entry.sourceId}`} className="link">{entry.title || entry.sourceId}</a>
-              <p><strong>{labels[entry.status]}</strong> · Last checked {entry.checkedAt ? formatDate(entry.checkedAt) : 'not recorded'}{entry.lastSuccessfulCheckAt ? ` · Last successful check ${formatDate(entry.lastSuccessfulCheckAt)}` : ''}</p>
+              <p><strong>{labels[entry.status]}</strong> · {['manual_update_required', 'static'].includes(entry.status) ? 'Classified' : 'Last checked'} {entry.checkedAt ? formatDate(entry.checkedAt) : 'not recorded'}{entry.lastSuccessfulCheckAt ? ` · Last successful check ${formatDate(entry.lastSuccessfulCheckAt)}` : ''}</p>
               <p>{entry.note}</p>
             </li>
           ))}

@@ -95,5 +95,6 @@ export interface StudentBudgetData {
   effectiveFrom: string;
   workHours: number;
   fundsRegion: string;
-  sources: Record<'tuition' | 'fees' | 'funds' | 'biometrics' | 'quebec' | 'work', CostReference>;
+  sources: Record<'tuition' | 'biometrics' | 'quebec', CostReference> &
+    Record<'fees' | 'funds' | 'work', CostReference & { reviewDue: string; needsReview: boolean }>;
 }

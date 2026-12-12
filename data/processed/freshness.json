@@ -6,8 +6,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -17,8 +17,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -28,8 +28,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -39,20 +39,20 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
-  "sourceId": "cmhc-rms-2025",
-  "title": "Rental Market Survey Data Tables, 2025 edition (October survey)",
-  "ourPeriod": "2025-10 (October survey)",
-  "latestPeriod": "October 2025",
+  "sourceId": "cmhc-rms-2026",
+  "title": "Rental Market Survey Data Tables, 2026 edition (October survey)",
+  "ourPeriod": "2026-10 (October survey)",
+  "latestPeriod": "October 2026",
   "latestRelease": null,
   "status": "current",
-  "note": "Newest workbook edition linked by the official CMHC catalog: 2025; stored edition: 2025.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
-  "lastSuccessfulCheckAt": "2026-12-08T00:07:00+00:00"
+  "note": "Newest workbook edition linked by the official CMHC catalog: 2026; stored edition: 2026.",
+  "checkedAt": "2026-12-12T05:36:47+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:36:47+00:00"
  },
  {
   "sourceId": "comm-kelowna",
@@ -61,8 +61,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -72,8 +72,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -94,8 +94,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -105,8 +105,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -116,8 +116,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -127,8 +127,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -138,8 +138,85 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "halifax-bus-stops",
+  "title": "Bus Stops",
+  "ourPeriod": "Dataset updated 2026-11-01",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "halifax-census-2021-profile",
+  "title": "Census Profile, 2021: Census Metropolitan Areas, Tracted Census Agglomerations and Census Tracts",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "halifax-census-tracts-2021",
+  "title": "Census 2021 Census Tracts",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "halifax-community-facilities",
+  "title": "Building Symbols",
+  "ourPeriod": "Dataset updated 2026-11-01",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "halifax-community-locators",
+  "title": "Community Boundaries",
+  "ourPeriod": "Dataset updated 2026-11-01",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "halifax-municipal-boundary-2021",
+  "title": "Census 2021 Census Subdivisions",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "halifax-parks",
+  "title": "HRM Parks",
+  "ourPeriod": "Dataset updated 2026-11-01",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -149,8 +226,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -160,8 +237,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -171,8 +248,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -204,8 +281,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -215,8 +292,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -226,8 +303,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -237,8 +314,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -248,8 +325,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -259,8 +336,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -281,8 +358,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -292,8 +369,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -314,8 +391,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -325,8 +402,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -336,8 +413,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -347,8 +424,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -358,8 +435,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -369,8 +446,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -380,8 +457,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -391,8 +468,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -402,8 +479,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -436,7 +513,7 @@
   "latestRelease": "2026-09-02",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -447,7 +524,7 @@
   "latestRelease": "2026-11-23",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -458,7 +535,7 @@
   "latestRelease": "2026-06-24",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -469,7 +546,7 @@
   "latestRelease": "2026-12-01",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -480,7 +557,7 @@
   "latestRelease": "2026-03-09",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -491,7 +568,7 @@
   "latestRelease": "2026-08-28",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -502,7 +579,7 @@
   "latestRelease": "2026-04-15",
   "status": "manual_update_required",
   "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -512,9 +589,20 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:22+00:00",
   "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "jobbank-outlooks-2025-2027",
+  "title": "3-Year Employment Outlooks, 2025-2027 edition (NOC 2021)",
+  "ourPeriod": "2025-2027",
+  "latestPeriod": "2025-2027",
+  "latestRelease": "2025-12-15",
+  "status": "current",
+  "note": "2025-2027 is the newest edition on open.canada.ca and its file is unchanged since 2025-12-15 (dataset modified 2025-12-15). Outlooks are annual, usually published Nov-Dec.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:29:23+00:00"
  },
  {
   "sourceId": "jobbank-wages-2026",
@@ -534,8 +622,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -545,8 +633,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -556,8 +644,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -567,8 +655,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -578,8 +666,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -589,8 +677,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -600,8 +688,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -611,8 +699,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -622,8 +710,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -633,8 +721,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -644,8 +732,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -655,8 +743,899 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-boundary-bylaws",
+  "title": "R.R.V.Q. D-8 neighbourhood boundaries and amendments R.V.Q.2301 / R.V.Q.3519",
+  "ourPeriod": "June 2020 definitions; April 2026 naming amendment",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-lieux-publics",
+  "title": "Lieux publics — library and community-centre points",
+  "ourPeriod": "2026-11-06",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-1-1",
+  "title": "Quartier 1-1 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-1-2",
+  "title": "Quartier 1-2 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-1-3",
+  "title": "Quartier 1-3 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-1-4",
+  "title": "Quartier 1-4 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-1-5",
+  "title": "Quartier 1-5 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-1-6",
+  "title": "Quartier 1-6 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-1-7",
+  "title": "Quartier 1-7 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-1-8",
+  "title": "Quartier 1-8 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-1-9",
+  "title": "Quartier 1-9 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-2-1",
+  "title": "Quartier 2-1 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-2-2",
+  "title": "Quartier 2-2 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-2-3",
+  "title": "Quartier 2-3 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-3-1",
+  "title": "Quartier 3-1 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-3-2",
+  "title": "Quartier 3-2 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-3-3",
+  "title": "Quartier 3-3 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-3-4",
+  "title": "Quartier 3-4 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-3-5",
+  "title": "Quartier 3-5 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-3-6",
+  "title": "Quartier 3-6 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-3-7",
+  "title": "Quartier 3-7 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-4-1",
+  "title": "Quartier 4-1 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-4-2",
+  "title": "Quartier 4-2 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-4-3",
+  "title": "Quartier 4-3 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-4-4",
+  "title": "Quartier 4-4 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-4-5",
+  "title": "Quartier 4-5 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-4-6",
+  "title": "Quartier 4-6 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-5-1",
+  "title": "Quartier 5-1 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-5-2",
+  "title": "Quartier 5-2 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-5-3",
+  "title": "Quartier 5-3 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-5-4",
+  "title": "Quartier 5-4 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-5-5",
+  "title": "Quartier 5-5 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-6-1",
+  "title": "Quartier 6-1 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-6-2",
+  "title": "Quartier 6-2 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-6-3",
+  "title": "Quartier 6-3 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-6-4",
+  "title": "Quartier 6-4 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profile-6-5",
+  "title": "Quartier 6-5 — portrait sociodémographique, October 2026",
+  "ourPeriod": "2021 Census; June 2020 neighbourhood definition",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-profiles-2021",
+  "title": "Portraits sociodémographiques des 35 quartiers — October 2026 editions",
+  "ourPeriod": "2021 Census; published October 2026",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-quartiers",
+  "title": "Quartiers — official neighbourhood boundaries",
+  "ourPeriod": "Polygon extract 2026-11-01; June 2020 administrative definitions",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-rtc-gtfs",
+  "title": "RTC GTFS — bus-stop inventory",
+  "ourPeriod": "2026-11-06 to 2027-03-19",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "quebec-city-selected-park-sites",
+  "title": "Lieux publics — school, dog and linear park sites only",
+  "ourPeriod": "2026-11-06",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ba-on-college-faq",
+  "title": "Reflection questions for any employer of behavioural services to consider (College guidance on the restricted title)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-ab",
+  "title": "Requirements for retail staff",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-bc",
+  "title": "Province removing security verification requirements for cannabis workers (news release 2021PSSG0051-001120)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-mb",
+  "title": "Smart Choices Certification",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-nb",
+  "title": "Cannabis NB (home page: stores and authorized private retailers)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-nl",
+  "title": "Purchasing Legal Cannabis",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-ns",
+  "title": "Cannabis laws in Nova Scotia",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-nt",
+  "title": "Cannabis Server Training: The CannSell Online Program",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-nu",
+  "title": "Cannabis (Nunavut Department of Finance)",
+  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-on",
+  "title": "Educational requirements (cannabis retail)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-pei",
+  "title": "Selling cannabis",
+  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-qc",
+  "title": "The legislation on cannabis in brief",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-sk",
+  "title": "Cannabis Regulatory Policy Manual (June 2023)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-can-yt",
+  "title": "Learn about Yukon's cannabis retail policies",
+  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cicic-dop",
+  "title": "Directory of Occupational Profiles (search form; not queried)",
+  "ourPeriod": "Not queried",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-ab",
+  "title": "Apply for ECE certification",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-bc",
+  "title": "Become an Early Childhood Educator",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-mb",
+  "title": "Child Care Assistant and Early Childhood Educator Classification",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-nb-reg",
+  "title": "Licensing Regulation 2018-11 under the Early Childhood Services Act, section 11",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-nl-reg",
+  "title": "Child Care Regulations, NLR 39/17 (s. 16 and Part II Certification)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-ns-reg",
+  "title": "Early Learning and Child Care Regulations, Early Learning and Child Care Act (unofficial consolidation)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-nt",
+  "title": "Certification for centre-based employees",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-nu",
+  "title": "Early Learning and Child Care",
+  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-on",
+  "title": "Become a registered early childhood educator",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-pei",
+  "title": "Join a Profession (Early Years PEI)",
+  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-qc",
+  "title": "Obtenir une certification d'éducatrice ou éducateur (French-language page)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-sk",
+  "title": "Early Childhood Educators (ECEs) in Saskatchewan",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ece-yt",
+  "title": "Apply for early childhood educator certification",
+  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-apega",
+  "title": "Applying to Become an APEGA Member",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-apegnb",
+  "title": "Internationally Trained Applicant",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-apegs",
+  "title": "About Registration for Individuals",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-canada-regulators",
+  "title": "Engineering regulators (list of provincial and territorial regulators)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-canada-title",
+  "title": "Use of professional title and designations",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-egbc",
+  "title": "Engineers and Geoscientists British Columbia (home page, as listed by Engineers Canada)",
+  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-egm",
+  "title": "For Internationally Educated Professionals",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-ens",
+  "title": "Registration (How to Apply)",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-epei",
+  "title": "Information for Internationally Trained Engineers",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-oiq",
+  "title": "International graduates",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-pegnl",
+  "title": "Applicants",
+  "ourPeriod": "Page read on 2026-12-10",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-eng-peo",
+  "title": "Professional Engineers Ontario (home page, as listed by Engineers Canada)",
+  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -667,8 +1646,8 @@
   "latestRelease": "2026-04-29",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-04-29); cube ends 2025-01-01.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
-  "lastSuccessfulCheckAt": "2026-12-08T00:07:00+00:00"
+  "checkedAt": "2026-12-12T05:36:48+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:36:48+00:00"
  },
  {
   "sourceId": "statcan-11-10-0104-01",
@@ -678,8 +1657,8 @@
   "latestRelease": "2026-04-29",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-04-29); cube ends 2025-01-01.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
-  "lastSuccessfulCheckAt": "2026-12-08T00:07:00+00:00"
+  "checkedAt": "2026-12-12T05:36:48+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:36:48+00:00"
  },
  {
   "sourceId": "statcan-14-10-0292-01",
@@ -691,6 +1670,28 @@
   "note": "Matches StatCan's latest release (2026-12-04); cube ends 2026-11-01.",
   "checkedAt": "2026-12-08T00:07:00+00:00",
   "lastSuccessfulCheckAt": "2026-12-08T00:07:00+00:00"
+ },
+ {
+  "sourceId": "statcan-14-10-0441-01",
+  "title": "Job vacancies, payroll employees, job vacancy rate, and average offered hourly wage by economic regions, quarterly, unadjusted for seasonality",
+  "ourPeriod": "2022-Q3 to 2026-Q2 (quarterly)",
+  "latestPeriod": "2026-04-01",
+  "latestRelease": "2026-09-15",
+  "status": "current",
+  "note": "Matches StatCan's latest release (2026-09-15); cube ends 2026-04-01.",
+  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:29:23+00:00"
+ },
+ {
+  "sourceId": "statcan-14-10-0444-01",
+  "title": "Job vacancies and average offered hourly wage by occupation (unit group), quarterly, unadjusted for seasonality",
+  "ourPeriod": "2026-Q2 (latest quarter used)",
+  "latestPeriod": "2026-04-01",
+  "latestRelease": "2026-09-15",
+  "status": "current",
+  "note": "Matches StatCan's latest release (2026-09-15); cube ends 2026-04-01.",
+  "checkedAt": "2026-12-12T05:29:24+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:29:24+00:00"
  },
  {
   "sourceId": "statcan-14-10-0459-01",
@@ -722,8 +1723,19 @@
   "latestRelease": "2026-01-14",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-01-14); cube ends 2025-01-01.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
-  "lastSuccessfulCheckAt": "2026-12-08T00:07:00+00:00"
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:29:25+00:00"
+ },
+ {
+  "sourceId": "statcan-17-10-0155-01",
+  "title": "Population estimates, July 1, by census subdivision, 2021 boundaries",
+  "ourPeriod": "July 1, 2001 to 2025 (annual); 2025 used",
+  "latestPeriod": "2025-01-01",
+  "latestRelease": "2026-01-14",
+  "status": "current",
+  "note": "Matches StatCan's latest release (2026-01-14); cube ends 2025-01-01.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:29:25+00:00"
  },
  {
   "sourceId": "statcan-18-10-0004-01",
@@ -733,8 +1745,8 @@
   "latestRelease": "2026-11-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-11-16); cube ends 2026-10-01.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
-  "lastSuccessfulCheckAt": "2026-12-08T00:07:00+00:00"
+  "checkedAt": "2026-12-12T05:36:49+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:36:49+00:00"
  },
  {
   "sourceId": "statcan-37-10-0005-01",
@@ -821,8 +1833,8 @@
   "latestRelease": "2026-09-09",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-09); cube ends 2026-04-01.",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
-  "lastSuccessfulCheckAt": "2026-12-08T00:07:00+00:00"
+  "checkedAt": "2026-12-12T05:36:49+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T05:36:49+00:00"
  },
  {
   "sourceId": "statcan-98-10-0002-01",
@@ -832,7 +1844,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -843,7 +1855,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -854,7 +1866,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -865,7 +1877,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -876,7 +1888,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -887,7 +1899,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -898,7 +1910,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -909,7 +1921,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -920,7 +1932,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -931,7 +1943,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-08T00:07:00+00:00",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -985,8 +1997,8 @@
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.",
-  "checkedAt": "2026-12-10T23:53:27+00:00",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1054,5 +2066,390 @@
   "note": "Verified the reviewed institutional evidence.",
   "checkedAt": "2026-12-10T23:53:27+00:00",
   "lastSuccessfulCheckAt": "2026-12-10T23:53:27+00:00"
+ },
+ {
+  "sourceId": "toronto-158-neighbourhoods",
+  "title": "Neighbourhoods — Neighbourhoods - 4326.geojson",
+  "ourPeriod": "158-neighbourhood model introduced April 2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "toronto-2021-neighbourhood-profiles",
+  "title": "Neighbourhood Profiles — neighbourhood-profiles-2021-158-model",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "toronto-green-spaces",
+  "title": "Green Spaces — Green Spaces - 4326.geojson",
+  "ourPeriod": "Inventory updated 2026-11-03",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "toronto-library-branches",
+  "title": "Library Branch General Information — tpl-branch-general-information - 4326.geojson",
+  "ourPeriod": "Inventory updated 2026-09-22",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "toronto-recreation-facilities",
+  "title": "Parks and Recreation Facilities — Parks and Recreation Facilities - 4326.geojson",
+  "ourPeriod": "Inventory updated 2026-11-01",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "toronto-ttc-merged-gtfs",
+  "title": "Merged GTFS - TTC Routes and Schedules — Complete GTFS",
+  "ourPeriod": "2026-11-01 to 2026-12-19",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-downtown",
+  "title": "Downtown — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-fairview",
+  "title": "Fairview — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-grandview-woodland",
+  "title": "Grandview-Woodland — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-hastings-sunrise",
+  "title": "Hastings-Sunrise — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-kensington-cedar-cottage",
+  "title": "Kensington-Cedar Cottage — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-kitsilano",
+  "title": "Kitsilano — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-marpole",
+  "title": "Marpole — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-mount-pleasant",
+  "title": "Mount Pleasant — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-renfrew-collingwood",
+  "title": "Renfrew-Collingwood — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-area-guide-west-end",
+  "title": "West End — City area guide",
+  "ourPeriod": "Undated area guide; description reviewed 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-census-local-area-profiles-2016",
+  "title": "Census local area profiles 2016",
+  "ourPeriod": "2016",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-community-centres",
+  "title": "Community centres",
+  "ourPeriod": "Dataset modified 2020-11-19",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-libraries",
+  "title": "Libraries",
+  "ourPeriod": "Dataset modified 2020-11-19",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-local-area-boundary",
+  "title": "Local area boundary",
+  "ourPeriod": "Dataset modified 2023-06-24",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-parks-polygon-representation",
+  "title": "Parks - polygon representation",
+  "ourPeriod": "Dataset modified 2026-09-28",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "vancouver-rapid-transit-stations",
+  "title": "Rapid transit stations",
+  "ourPeriod": "Dataset modified 2023-02-22",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "victoria-bc-transit-stops",
+  "title": "Victoria Regional Transit System static GTFS: bus stops",
+  "ourPeriod": "Feed 2026-11-05 to 2027-01-03",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "victoria-boundary-decisions-2022",
+  "title": "Neighbourhood Boundaries: Council decisions effective June 9, 2022",
+  "ourPeriod": "2022-06-09",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "victoria-census-2021-long",
+  "title": "2021 Long Form Census (25% Sample) broken down by neighbourhood",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "victoria-census-2021-short",
+  "title": "2021 Short Form Census (100% Sample) broken down by neighbourhood",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "victoria-community-facilities",
+  "title": "City and Neighbourhood Facilities",
+  "ourPeriod": "Snapshot retrieved 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "victoria-neighbourhood-boundaries",
+  "title": "Neighbourhood Boundaries",
+  "ourPeriod": "Snapshot retrieved 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "victoria-parks-open-spaces",
+  "title": "Parks and Open Spaces",
+  "ourPeriod": "Snapshot retrieved 2026-11-07",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "winnipeg-bmi4-vvs2",
+  "title": "Recreation Complex",
+  "ourPeriod": "Dataset updated 2026-11-01",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "winnipeg-bt47-pkkm",
+  "title": "Library",
+  "ourPeriod": "Dataset updated 2026-11-01",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "winnipeg-ckim-fid6",
+  "title": "Census Values",
+  "ourPeriod": "2016",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "winnipeg-re9d-6c9j",
+  "title": "Census Boundaries",
+  "ourPeriod": "2016 census boundaries",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "winnipeg-transit-gtfs",
+  "title": "Winnipeg Transit GTFS schedule and bus stops",
+  "ourPeriod": "2026-09-06 to 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "winnipeg-tx3d-pfxq",
+  "title": "Parks and Open Space",
+  "ourPeriod": "Dataset updated 2026-11-02",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T05:29:25+00:00",
+  "lastSuccessfulCheckAt": null
  }
 ]

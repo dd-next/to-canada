@@ -221,7 +221,7 @@ def main(places: list[dict]):
             if rr:
                 v = val(rr[0][12]); cd = rr[0][13]
                 observations.append(obs(p["id"], metric, v, PERIOD, sg, SRC_ID, flags + (["use_with_caution"] if cd in ("E", "F", "G") else []),
-                                        f"{st['name']} (climate ID {th['CLIMATE_ID']}); normals code {cd}"))
+                                        f"{st['name']} (climate ID {th['CLIMATE_ID']}); normals code {cd}" if v is not None else "Not published for this station"))
             else:
                 observations.append(obs(p["id"], metric, None, PERIOD, sg, SRC_ID, ["not_available"] + flags, "Not published for this station"))
         for key, (lab, unit, title) in ELEMENTS.items():

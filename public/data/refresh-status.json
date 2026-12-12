@@ -1,14 +1,1 @@
-{
- "startedAt": "2026-12-07T23:54:06+00:00",
- "domains": [
-  "geo",
-  "housing",
-  "work",
-  "immigration"
- ],
- "lastSuccessfulCheckAt": "2026-12-08T00:07:04+00:00",
- "lastSuccessfulUpdateAt": "2026-12-08T00:07:04+00:00",
- "status": "updated",
- "errors": [],
- "finishedAt": "2026-12-08T00:07:04+00:00"
-}
+{"startedAt":"2026-12-07T23:54:06+00:00","domains":["geo","housing","work","immigration"],"lastSuccessfulCheckAt":"2026-12-08T00:07:04+00:00","lastSuccessfulUpdateAt":"2026-12-08T00:07:04+00:00","status":"updated","errors":[],"finishedAt":"2026-12-08T00:07:04+00:00"}

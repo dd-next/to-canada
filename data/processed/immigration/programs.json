@@ -1089,19 +1089,15 @@
   "geography": "Northwest Territories.",
   "majorConditions": [
    "Streams: Employer-Driven Stream, Business Stream, Francophone Stream.",
-   "Employer-Driven Stream: job offer from an NWT employer, who applies on the worker's behalf."
+   "Employer-Driven Stream: job offer from an NWT employer, who applies on the worker's behalf.",
+   "The territory reported that its 2025 intake closed after receiving enough applications for its 300 nominations. The page did not confirm the status of later intakes."
   ],
   "jobOfferRequired": "varies",
   "officialUrl": "https://www.immigratenwt.ca/immigrate-here",
   "lastChecked": "2026-11-05",
   "sourceId": "prog-nt",
   "shortName": "NWTNP",
-  "placeIds": [],
-  "status": {
-   "value": "closed",
-   "note": "NWT page: 'The Northwest Territories Nominee Program has closed its 2025 intake. The program has received enough applications to fill its nomination cap of 300.' (page re-read 2026-11-05; wording unchanged; the page does not say whether or when intake will reopen)",
-   "sourceUrl": "https://www.immigratenwt.ca/immigrate-here"
-  }
+  "placeIds": []
  },
  {
   "id": "rcip-pictou",
@@ -1137,7 +1133,7 @@
   "category": "community_pilot",
   "purpose": "Community recommendation and employer designation for the Rural Community Immigration Pilot in North Bay and Area.",
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
-  "geography": "North Bay and Area and area (boundary map on IRCC's page).",
+  "geography": "North Bay and Area (boundary map on IRCC's page).",
   "majorConditions": [
    "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
    "Community-specific requirements are published on the community's own website."
@@ -1703,6 +1699,10 @@
    {
     "label": "Choose a city",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/choose-city.html"
+   },
+   {
+    "label": "Integration support in Quebec",
+    "url": "https://www.quebec.ca/en/immigration/settle-and-integrate-in-quebec"
    }
   ]
  }

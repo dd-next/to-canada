@@ -39,6 +39,9 @@
 .rounds__table tbody th { font-weight: var(--weight-heading); }
 .rounds__table time { display: block; font-size: var(--fs-xs); font-weight: 450; color: var(--ink-2); margin-top: var(--s-0); }
 .rounds__table tbody tr:hover { background: var(--paper-hi); }
+.rounds__tie { display: block; font-size: var(--fs-xs); font-weight: 450; line-height: 1.45; }
+.rounds__table .rounds__tie { color: var(--ink-2); margin-top: var(--s-1); white-space: normal; }
+.rounds__latest .rounds__tie { grid-column: 1 / -1; color: var(--on-dark-2); }
 .rounds__cutoff { font-weight: var(--weight-heading); }
 .rounds__category-col { max-width: 50ch; overflow-wrap: anywhere; }
 .rounds__mobile-category { display: none; }

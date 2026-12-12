@@ -11,7 +11,71 @@
   "sourceIds": [
    "statcan-46-10-0092-01"
   ],
-  "comparabilityNote": "Experimental StatCan estimates built from online listings (asking rent) for apartments in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "id": "rent_asking_house_2br",
+  "label": "Average asking rent, House - 2 bedrooms",
+  "shortLabel": "Asking rent, house - 2 bedrooms",
+  "description": "Average advertised monthly rent for house - 2 bedrooms listings in the quarter. Houses are reported separately from apartments.",
+  "basis": "asking rent, houses, CMA",
+  "mapLayer": true
+ },
+ {
+  "category": "housing",
+  "unit": "CAD_month",
+  "decimals": 0,
+  "higherIs": "worse",
+  "geoLevel": "cma",
+  "periodType": "quarter",
+  "seasonalAdjustment": "unadjusted",
+  "priceBasis": "current_dollars",
+  "sourceIds": [
+   "statcan-46-10-0092-01"
+  ],
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "id": "rent_asking_house_3br",
+  "label": "Average asking rent, House - 3 or more bedrooms",
+  "shortLabel": "Asking rent, house - 3+ beds",
+  "description": "Average advertised monthly rent for house - 3 or more bedrooms listings in the quarter. Houses are reported separately from apartments.",
+  "basis": "asking rent, houses, CMA",
+  "mapLayer": true
+ },
+ {
+  "category": "housing",
+  "unit": "CAD_month",
+  "decimals": 0,
+  "higherIs": "worse",
+  "geoLevel": "cma",
+  "periodType": "quarter",
+  "seasonalAdjustment": "unadjusted",
+  "priceBasis": "current_dollars",
+  "sourceIds": [
+   "statcan-46-10-0092-01"
+  ],
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "id": "rent_asking_room",
+  "label": "Average asking rent, a room in shared housing",
+  "shortLabel": "Asking rent, Room",
+  "description": "Average advertised monthly rent for a room in shared housing listings in the quarter (new listings, not rents currently paid by sitting tenants). Rounded to the nearest $10 by StatCan.",
+  "basis": "asking (advertised) rent, room, CMA",
+  "mapLayer": true,
+  "dims": {
+   "family": "rent_asking",
+   "unitType": "Room"
+  }
+ },
+ {
+  "category": "housing",
+  "unit": "CAD_month",
+  "decimals": 0,
+  "higherIs": "worse",
+  "geoLevel": "cma",
+  "periodType": "quarter",
+  "seasonalAdjustment": "unadjusted",
+  "priceBasis": "current_dollars",
+  "sourceIds": [
+   "statcan-46-10-0092-01"
+  ],
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
   "id": "rent_asking_studio",
   "label": "Average asking rent, studio (no-bedroom) apartment",
   "shortLabel": "Asking rent, Studio",
@@ -35,7 +99,7 @@
   "sourceIds": [
    "statcan-46-10-0092-01"
   ],
-  "comparabilityNote": "Experimental StatCan estimates built from online listings (asking rent) for apartments in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
   "id": "rent_asking_1br",
   "label": "Average asking rent, 1-bedroom apartment",
   "shortLabel": "Asking rent, 1 bed",
@@ -59,7 +123,7 @@
   "sourceIds": [
    "statcan-46-10-0092-01"
   ],
-  "comparabilityNote": "Experimental StatCan estimates built from online listings (asking rent) for apartments in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
   "id": "rent_asking_2br",
   "label": "Average asking rent, 2-bedroom apartment",
   "shortLabel": "Asking rent, 2 bed",
@@ -83,7 +147,7 @@
   "sourceIds": [
    "statcan-46-10-0092-01"
   ],
-  "comparabilityNote": "Experimental StatCan estimates built from online listings (asking rent) for apartments in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
   "id": "rent_asking_3br",
   "label": "Average asking rent, apartment with 3 or more bedrooms",
   "shortLabel": "Asking rent, 3 bed+",
@@ -107,11 +171,11 @@
   "sourceIds": [
    "statcan-46-10-0092-01"
   ],
-  "comparabilityNote": "Experimental StatCan estimates built from online listings (asking rent) for apartments in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
   "id": "rent_asking_1br_change_1y",
   "label": "Change in average asking rent, 1-bedroom, vs a year earlier",
   "shortLabel": "Asking rent 1 bed, 1y change",
-  "description": "Percentage change in the 1-bedroom apartment average asking rent from the same quarter a year earlier. A change in advertised prices, not a price level. Caution: StatCan flags 2025-Q2 estimates (the comparison quarter) as modelled because one listing platform was unavailable.",
+  "description": "Percentage change in the 1-bedroom apartment average asking rent from the same quarter a year earlier. Changes involving 2025-Q2 or 2025-Q3 require caution due to missing platform data.",
   "basis": "asking (advertised) rent, computed from published values",
   "mapLayer": true,
   "dims": {
@@ -131,11 +195,11 @@
   "sourceIds": [
    "statcan-46-10-0092-01"
   ],
-  "comparabilityNote": "Experimental StatCan estimates built from online listings (asking rent) for apartments in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
   "id": "rent_paid_1br",
   "label": "Average paid rent, 1-bedroom apartment",
   "shortLabel": "Paid rent, 1 bed",
-  "description": "StatCan experimental estimate of the average rent paid for occupied private rental apartments, as a moving average of the last three quarters. Published for only a subset of CMAs (a handful for 1-bedroom apartments, about 17 for 2-bedroom in 2026-Q2) and not for studios.",
+  "description": "StatCan experimental estimate of the average rent paid for occupied private rental apartments, as a moving average of the last three quarters. Published for only a subset of CMAs. No paid-rent series for rooms or studios.",
   "basis": "paid rent, 3-quarter moving average, apartments, CMA",
   "mapLayer": false,
   "dims": {
@@ -155,11 +219,11 @@
   "sourceIds": [
    "statcan-46-10-0092-01"
   ],
-  "comparabilityNote": "Experimental StatCan estimates built from online listings (asking rent) for apartments in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
   "id": "rent_paid_2br",
   "label": "Average paid rent, 2-bedroom apartment",
   "shortLabel": "Paid rent, 2 bed",
-  "description": "StatCan experimental estimate of the average rent paid for occupied private rental apartments, as a moving average of the last three quarters. Published for only a subset of CMAs (a handful for 1-bedroom apartments, about 17 for 2-bedroom in 2026-Q2) and not for studios.",
+  "description": "StatCan experimental estimate of the average rent paid for occupied private rental apartments, as a moving average of the last three quarters. Published for only a subset of CMAs. No paid-rent series for rooms or studios.",
   "basis": "paid rent, 3-quarter moving average, apartments, CMA",
   "mapLayer": false,
   "dims": {
@@ -173,17 +237,41 @@
   "decimals": 0,
   "higherIs": "worse",
   "geoLevel": "cma",
+  "periodType": "quarter",
+  "seasonalAdjustment": "unadjusted",
+  "priceBasis": "current_dollars",
+  "sourceIds": [
+   "statcan-46-10-0092-01"
+  ],
+  "comparabilityNote": "Experimental StatCan estimates built from online listings in CMAs; not comparable to CMHC survey rents (paid by sitting tenants in purpose-built rentals) or to census rents.",
+  "id": "rent_paid_3br",
+  "label": "Average paid rent, apartment with 3 or more bedrooms",
+  "shortLabel": "Paid rent, 3 bed+",
+  "description": "StatCan experimental estimate of the average rent paid for occupied private rental apartments, as a moving average of the last three quarters. Published for only a subset of CMAs. No paid-rent series for rooms or studios.",
+  "basis": "paid rent, 3-quarter moving average, apartments, CMA",
+  "mapLayer": false,
+  "dims": {
+   "family": "rent_paid",
+   "unitType": "3 bedroom+"
+  }
+ },
+ {
+  "category": "housing",
+  "unit": "CAD_month",
+  "decimals": 0,
+  "higherIs": "worse",
+  "geoLevel": "cma",
   "periodType": "month",
   "seasonalAdjustment": "not_applicable",
   "priceBasis": "current_dollars",
   "sourceIds": [
-   "cmhc-rms-2025"
+   "cmhc-rms-2026"
   ],
   "comparabilityNote": "CMHC surveys purpose-built rental apartment structures of 3+ units each October, reporting rents actually charged to sitting and new tenants (stock average). Not comparable with StatCan asking rents (online listings of units advertised during a quarter).",
   "id": "rent_cmhc_avg_studio",
   "label": "CMHC average rent, studio apartment",
   "shortLabel": "CMHC avg rent, Studio",
-  "description": "Average monthly rent of studio units in privately initiated rental apartment structures of three or more units in the October 2025 CMHC Rental Market Survey (all units, occupied and vacant-for-rent; sitting tenants included).",
+  "description": "Average monthly rent of studio units in privately initiated rental apartment structures of three or more units in the October 2026 CMHC Rental Market Survey (all units, occupied and vacant-for-rent; sitting tenants included).",
   "basis": "average rent charged, purpose-built rental apartments (3+ units), October survey",
   "mapLayer": true,
   "dims": {
@@ -201,13 +289,13 @@
   "seasonalAdjustment": "not_applicable",
   "priceBasis": "current_dollars",
   "sourceIds": [
-   "cmhc-rms-2025"
+   "cmhc-rms-2026"
   ],
   "comparabilityNote": "CMHC surveys purpose-built rental apartment structures of 3+ units each October, reporting rents actually charged to sitting and new tenants (stock average). Not comparable with StatCan asking rents (online listings of units advertised during a quarter).",
   "id": "rent_cmhc_avg_1br",
   "label": "CMHC average rent, 1-bedroom apartment",
   "shortLabel": "CMHC avg rent, 1 bed",
-  "description": "Average monthly rent of 1-bedroom units in privately initiated rental apartment structures of three or more units in the October 2025 CMHC Rental Market Survey (all units, occupied and vacant-for-rent; sitting tenants included).",
+  "description": "Average monthly rent of 1-bedroom units in privately initiated rental apartment structures of three or more units in the October 2026 CMHC Rental Market Survey (all units, occupied and vacant-for-rent; sitting tenants included).",
   "basis": "average rent charged, purpose-built rental apartments (3+ units), October survey",
   "mapLayer": true,
   "dims": {
@@ -225,13 +313,13 @@
   "seasonalAdjustment": "not_applicable",
   "priceBasis": "current_dollars",
   "sourceIds": [
-   "cmhc-rms-2025"
+   "cmhc-rms-2026"
   ],
   "comparabilityNote": "CMHC surveys purpose-built rental apartment structures of 3+ units each October, reporting rents actually charged to sitting and new tenants (stock average). Not comparable with StatCan asking rents (online listings of units advertised during a quarter).",
   "id": "rent_cmhc_avg_2br",
   "label": "CMHC average rent, 2-bedroom apartment",
   "shortLabel": "CMHC avg rent, 2 bed",
-  "description": "Average monthly rent of 2-bedroom units in privately initiated rental apartment structures of three or more units in the October 2025 CMHC Rental Market Survey (all units, occupied and vacant-for-rent; sitting tenants included).",
+  "description": "Average monthly rent of 2-bedroom units in privately initiated rental apartment structures of three or more units in the October 2026 CMHC Rental Market Survey (all units, occupied and vacant-for-rent; sitting tenants included).",
   "basis": "average rent charged, purpose-built rental apartments (3+ units), October survey",
   "mapLayer": true,
   "dims": {
@@ -249,13 +337,13 @@
   "seasonalAdjustment": "not_applicable",
   "priceBasis": "current_dollars",
   "sourceIds": [
-   "cmhc-rms-2025"
+   "cmhc-rms-2026"
   ],
   "comparabilityNote": "CMHC surveys purpose-built rental apartment structures of 3+ units each October, reporting rents actually charged to sitting and new tenants (stock average). Not comparable with StatCan asking rents (online listings of units advertised during a quarter).",
   "id": "rent_cmhc_avg_3br",
   "label": "CMHC average rent, 3-bedroom+ apartment",
   "shortLabel": "CMHC avg rent, 3 bed+",
-  "description": "Average monthly rent of 3-bedroom+ units in privately initiated rental apartment structures of three or more units in the October 2025 CMHC Rental Market Survey (all units, occupied and vacant-for-rent; sitting tenants included).",
+  "description": "Average monthly rent of 3-bedroom+ units in privately initiated rental apartment structures of three or more units in the October 2026 CMHC Rental Market Survey (all units, occupied and vacant-for-rent; sitting tenants included).",
   "basis": "average rent charged, purpose-built rental apartments (3+ units), October survey",
   "mapLayer": true,
   "dims": {
@@ -272,13 +360,13 @@
   "periodType": "month",
   "seasonalAdjustment": "not_applicable",
   "sourceIds": [
-   "cmhc-rms-2025"
+   "cmhc-rms-2026"
   ],
   "comparabilityNote": "CMHC surveys purpose-built rental apartment structures of 3+ units each October, reporting rents actually charged to sitting and new tenants (stock average). Not comparable with StatCan asking rents (online listings of units advertised during a quarter).",
   "id": "rent_vacancy_rate",
   "label": "CMHC rental vacancy rate (all bedroom types)",
   "shortLabel": "Vacancy rate",
-  "description": "Share of purpose-built rental apartment units (structures of 3+ units) that were vacant and available for immediate rental on the October 2025 survey date. Higher vacancy generally means more choice for renters.",
+  "description": "Share of purpose-built rental apartment units (structures of 3+ units) that were vacant and available for immediate rental on the October 2026 survey date. Higher vacancy generally means more choice for renters.",
   "basis": "CMHC October survey, apartments in structures of 3+ units, total of all bedroom types",
   "mapLayer": true,
   "dims": {

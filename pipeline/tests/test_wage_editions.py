@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / 'pipeline' / 'work'))
 sys.path.insert(0, str(ROOT / 'pipeline' / 'housing'))
 import wages
 import cmhc
+from insights import matched_survey
 
 FIXTURES = ROOT / 'pipeline' / 'work' / 'fixtures'
 
@@ -38,6 +39,13 @@ class WageEditionChecks(unittest.TestCase):
             self.assertEqual(table['byNoc'][noc]['CA'][3], annual)
         self.assertEqual(table['byNoc']['00010']['CA'][1], 84000)
         self.assertEqual(table['byNoc']['21103']['CA'][1], 53.94)
+
+    def test_lagged_asking_rents_use_previous_october_from_new_workbook(self):
+        centres = {"toronto": {"rent": {"2br": {"Oct-25": (2046, "a"), "Oct-26": (2046, "a")}}}}
+        self.assertEqual(matched_survey(["2025-10", "2026-04"], centres), ("2025-10", "Oct-25"))
+        self.assertEqual(matched_survey(["2025-10", "2026-10"], centres), ("2026-10", "Oct-26"))
+        with self.assertRaisesRegex(ValueError, "No common October"):
+            matched_survey(["2026-04"], centres)
 
     def test_cmhc_catalog_and_new_edition_without_code_changes(self):
         html = (FIXTURES / 'cmhc-catalog.html').read_text()

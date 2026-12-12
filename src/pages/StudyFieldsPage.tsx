@@ -1,3 +1,4 @@
+import { studyReviewCurrent } from '../lib/studyReview';
 import { useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useCore } from '../data/core';
@@ -39,7 +40,7 @@ export default function StudyFieldsPage() {
   const occupation = occupations.data?.find(o => o.noc === noc);
   const claim = policies.data?.find(p => p.id === 'field');
   const fieldUrl = sourceById.get(directory.data?.sourceId ?? 'ircc-pgwp-fields')?.url ?? officialFieldUrl;
-  const reviewed = claim && !claim.needsReview && directory.data?.sourceUpdated === claim.sourceUpdated;
+  const reviewed = claim && studyReviewCurrent(claim) && directory.data?.sourceUpdated === claim.sourceUpdated;
   const rows = useMemo(() => {
     const q = normalize(query);
     const compact = q.replace('.', '');

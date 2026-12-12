@@ -37,6 +37,7 @@ jobs:
           npm run neighbourhoods:check
           python3 -I -m unittest discover -s pipeline/neighbourhoods -p 'test_*.py'
           python3 -I pipeline/test_pipeline.py
+          python3 -I pipeline/tests/test_lfs.py
           python3 -I pipeline/tests/test_wage_editions.py
           python3 -I pipeline/tests/test_outlooks.py
           python3 -I pipeline/tests/test_vacancies.py

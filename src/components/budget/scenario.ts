@@ -12,9 +12,9 @@ import { studentRates } from './studentRates';
 import { DEFAULT_STUDENT, studentCosts, type StudentInputs, type TuitionLevel, type StudentRates } from '../../model/student';
 import type { CoreData } from '../../data/core';
 import { cleanGeoName, geoQualifier, missingReason } from '../../lib/format';
-import { unitTypeSlug } from '../../lib/layers';
+import { UNIT_TYPE_ORDER, unitTypeSlug } from '../../lib/layers';
 
-export const UNIT_TYPES = ['Studio', '1 bedroom', '2 bedroom', '3 bedroom+'] as const;
+export const UNIT_TYPES = UNIT_TYPE_ORDER;
 export type UnitType = (typeof UNIT_TYPES)[number];
 export const MAX_AMOUNT = 1_000_000_000;
 export const MAX_HOUSEHOLD = 6;
@@ -29,6 +29,7 @@ export const MBM_LINES = [
 ] as const;
 
 export const USER_LINES = [
+  { id: 'utilities', label: 'Utilities billed separately from rent' },
   { id: 'childcare', label: 'Childcare' },
   { id: 'debt', label: 'Debt payments' },
   { id: 'remittances', label: 'Money sent to family (remittances)' },
@@ -228,6 +229,7 @@ export function publicBudgetParams(s: Scenario): URLSearchParams {
 export function encodeScenario(s: Scenario, opts: { lines?: boolean; placeIds?: readonly string[] } = {}): URLSearchParams {
   const places = opts.placeIds ?? (s.placeId ? [s.placeId] : []);
   const rentPlace = places.find(id => s.rent?.key === rentKey(id, s.unit));
+  const unassignedRent = !opts.placeIds && !s.placeId && s.rent?.key === rentKey(null, s.unit);
   // Legacy shared rent is keyed to the public place. It may belong to a secondary Compare column.
   const placeId = rentPlace ?? (s.placeId && places.includes(s.placeId) ? s.placeId : places[0] ?? null);
   const p = publicBudgetParams({ ...s, placeId });
@@ -252,7 +254,7 @@ export function encodeScenario(s: Scenario, opts: { lines?: boolean; placeIds?: 
   if (s.income !== null) p.set('income', String(s.income));
   if (s.savings !== null) p.set('savings', String(s.savings));
   if (opts.lines !== false) {
-    if (s.rent && rentPlace) p.set('rent', String(s.rent.value));
+    if (s.rent && (rentPlace || unassignedRent)) p.set('rent', String(s.rent.value));
     for (const [k, v] of Object.entries(s.mbm)) p.set(`m_${k}`, String(v));
     for (const [k, v] of Object.entries(s.user)) p.set(`u_${k}`, String(v));
     for (const [k, v] of Object.entries(s.oneTime)) p.set(`o_${k}`, String(v));
@@ -321,7 +323,8 @@ export interface RentInfo {
   value: number | null;
 }
 
-const hasValue = (o: Observation | undefined | null): o is Observation => !!o && o.value !== null && !(o.flags ?? []).includes('too_unreliable');
+const hasValue = (o: Observation | undefined | null): o is Observation =>
+  !!o && Number.isFinite(o.value) && !o.flags?.some(f => f === 'too_unreliable' || f === 'suppressed' || f === 'not_available');
 
 function familyObs(core: CoreData, placeId: string, family: string, unit: UnitType): Observation | null {
   const m = core.metrics.find((x) => x.dims?.family === family && x.dims?.unitType === unit);
@@ -330,12 +333,12 @@ function familyObs(core: CoreData, placeId: string, family: string, unit: UnitTy
 
 export function rentInfo(core: CoreData, place: Place | null, s: Scenario, useOverrides = true): RentInfo {
   const unit = s.unit;
-  if (!place) return { unit, sourced: null, missingWhy: 'Choose a place to see its asking rent.', reference: null, overridden: false, value: null };
+  const over = useOverrides && s.rent && s.rent.key === rentKey(place?.id ?? null, unit) ? s.rent.value : null;
+  if (!place) return { unit, sourced: null, missingWhy: 'Choose a place to see its asking rent.', reference: null, overridden: over !== null, value: over };
   const ask = familyObs(core, place.id, 'rent_asking', unit);
   const sourced = hasValue(ask) ? ask : null;
   const cmhc = familyObs(core, place.id, 'rent_cmhc_avg', unit);
   const ref = hasValue(cmhc) ? cmhc : null;
-  const over = useOverrides && s.rent && s.rent.key === rentKey(place.id, unit) ? s.rent.value : null;
   const missingWhy = sourced
     ? null
     : ask
@@ -362,6 +365,16 @@ export function mbmInfo(core: CoreData, place: Place | null, household: number):
 export function mbmRegionName(infos: MbmInfo[]): string | null {
   const g = infos.find((i) => i.obs)?.obs?.geo;
   return g ? cleanGeoName(g.name) : null;
+}
+
+export function mbmCaveat(infos: MbmInfo[], place: Place | null): string | null {
+  if (infos.some(m => m.obs?.note?.includes('ASSUMPTION:'))) {
+    return 'The basket region assigned to this place is an assumption. Check your local expenses.';
+  }
+  if (place?.province === 'NU') {
+    return 'The Nunavut threshold includes Inuusiqattiarniq for Indigenous families. This budget excludes it. Add any applicable costs under Other monthly costs.';
+  }
+  return null;
 }
 
 export function mbmAssumption(region: string | null, household: number, referenceSize: number, period?: string): string {
@@ -396,6 +409,7 @@ export function buildModel(core: CoreData, place: Place | null, s: Scenario, opt
     recurring.push({
       id: m.id,
       label: m.label,
+      required: true,
       amount: over ?? m.estimate,
       origin: over !== undefined ? 'user' : 'estimate',
       sourceId: m.obs?.sourceId,

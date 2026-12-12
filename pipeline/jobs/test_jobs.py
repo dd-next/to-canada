@@ -49,6 +49,19 @@ class JobsTests(unittest.TestCase):
         self.assertEqual(check("London, UK / Toronto, Canada")[1], ["toronto"])
         self.assertEqual(check("Remote (US | Canada)")[1], [])
 
+    def test_qualified_localities_and_spelling_variants(self):
+        areas = area_patterns(PLACES)
+        for label, expected in [
+            ("Sudbury, ON, Canada", ["sudbury"]), ("Sudbury, MA", []),
+            ("Pointe-Claire, Québec", ["montreal"]), ("Caledon, ON", ["toronto"]),
+            ("North York, ON", ["toronto"]), ("Etobicoke, Ontario", ["toronto"]),
+            ("St John's, NL", ["st-johns"]), ("St. John’s, Newfoundland and Labrador", ["st-johns"]),
+            ("Saint John, NB", ["saint-john"]), ("Kingston, ON, Canada", []),
+            ("Kingston, PE, Canada", ["charlottetown"]), ("Kingston, NB, Canada", ["saint-john"]),
+        ]:
+            with self.subTest(label=label):
+                self.assertEqual(canadian_locations([(label, None)], areas)[1], expected)
+
     def test_employer_state_wins_and_unknown_boards_keep_the_previous_check(self):
         groups = {(A.provider, A.board): {A: {"zapply-jobs": "Example", "frogg": "Example"}},
                   (B.provider, B.board): {B: {"frogg": "Second"}}}

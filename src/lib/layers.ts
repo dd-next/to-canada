@@ -24,14 +24,15 @@ export const CATEGORY_LABELS: Record<MetricCategory, string> = {
 };
 
 /** Canonical order + short labels for dims.unitType (Canadian terms). */
-export const UNIT_TYPE_ORDER = ['Studio', '1 bedroom', '2 bedroom', '3 bedroom+'];
-const UNIT_TYPE_SHORT: Record<string, string> = { Studio: 'Studio', '1 bedroom': '1 bed', '2 bedroom': '2 bed', '3 bedroom+': '3+ bed' };
-const UNIT_TYPE_SLUG: Record<string, string> = { Studio: 'studio', '1 bedroom': '1br', '2 bedroom': '2br', '3 bedroom+': '3br' };
+export const UNIT_TYPE_ORDER = ['Room', 'Studio', '1 bedroom', '2 bedroom', '3 bedroom+'] as const;
+export const ROOM_NOTE = 'A room is rented in a shared dwelling. A studio is a self-contained apartment.';
+const UNIT_TYPE_SHORT: Record<string, string> = { Room: 'Room', Studio: 'Studio', '1 bedroom': '1 bed', '2 bedroom': '2 bed', '3 bedroom+': '3+ bed' };
+const UNIT_TYPE_SLUG: Record<string, string> = { Room: 'room', Studio: 'studio', '1 bedroom': '1br', '2 bedroom': '2br', '3 bedroom+': '3br' };
 
-const UNIT_TYPE_BUTTON: Record<string, string> = { Studio: 'Studio', '1 bedroom': '1', '2 bedroom': '2', '3 bedroom+': '3+' };
+const UNIT_TYPE_BUTTON: Record<string, string> = { Room: 'Room', Studio: 'Studio', '1 bedroom': '1', '2 bedroom': '2', '3 bedroom+': '3+' };
 
 export const unitTypeShort = (t: string) => UNIT_TYPE_SHORT[t] ?? t;
-/** Compact button label: Studio / 1 / 2 / 3+. */
+/** Compact button label: Room / Studio / 1 / 2 / 3+. */
 export const unitTypeButton = (t: string) => UNIT_TYPE_BUTTON[t] ?? t;
 
 export const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -93,7 +94,7 @@ function commonLabel(variants: MetricDef[], dim?: LayerEntry['dim']): string {
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function unitOrder(t: string | undefined): number {
-  const i = t ? UNIT_TYPE_ORDER.indexOf(t) : -1;
+  const i = t ? UNIT_TYPE_ORDER.findIndex(unit => unit === t) : -1;
   return i === -1 ? 99 : i;
 }
 
@@ -312,6 +313,8 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
     });
   }
   const layer = finalize(metric, data);
+  if (metric.geoLevel === 'station') layer.caveat = 'Values compare reference stations. Stations can be outside the city or shared by several places.';
+  if (metric.geoLevel === 'province') layer.caveat = 'Values compare provinces. Places in the same province share one result.';
   if (metric.id === 'study_permits_per_1000') {
     const populationYears = new Set<string>();
     const directoryDates = new Set<string>();
@@ -591,6 +594,7 @@ export const monthlyFromHourly = (hourly: number) => (hourly * HOURS_PER_WEEK * 
 
 export function rentShareMetric(occupation: Pick<Occupation, 'noc' | 'title'>, rent: MetricDef, wageSourceId: string): MetricDef {
   const unitType = rent.dims?.unitType;
+  const rental = unitType === 'Room' ? 'one room in a shared dwelling' : unitType ? `a ${unitType.toLowerCase()} unit` : 'a unit';
   return {
     id: RENT_SHARE_KEY,
     label: `Rent as share of gross pay: ${occupation.title}`,
@@ -599,7 +603,7 @@ export function rentShareMetric(occupation: Pick<Occupation, 'noc' | 'title'>, r
     unit: 'percent',
     decimals: 0,
     higherIs: 'worse',
-    description: `Asking rent for ${unitType ? `a ${unitType.toLowerCase()} unit` : 'a unit'} divided by gross monthly pay at the median wage for ${occupation.title.toLowerCase()} (hourly median × ${HOURS_PER_WEEK} h × 52 weeks ÷ 12). Gross pay before tax and deductions — not take-home pay.`,
+    description: `Asking rent for ${rental} divided by gross monthly pay at the median wage for ${occupation.title.toLowerCase()} (hourly median × ${HOURS_PER_WEEK} h × 52 weeks ÷ 12). Gross pay before tax and deductions — not take-home pay.`,
     basis: `calculation: asking rent ÷ gross monthly median wage, ${HOURS_PER_WEEK} paid hours a week`,
     geoLevel: 'cma',
     periodType: rent.periodType,

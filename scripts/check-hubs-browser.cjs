@@ -84,6 +84,14 @@ const routes=['/services','/services/updates','/services/sources','/immigration/
  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
  await page.locator('.chart-tip__title').filter({ hasText: /^Round 33 ·/ }).waitFor();
  const roundRows = page.locator('#rounds-table tbody tr');
+ const firstRound = await roundRows.first().getByRole('link').getAttribute('href');
+ const publishedDraw = JSON.parse(fs.readFileSync('public/data/updates.json','utf8')).entries.find(item => item.url === firstRound)?.draw;
+ assert.ok(publishedDraw);
+ for (const scope of [page.locator('.rounds__latest'), roundRows.first()]) {
+   const tie = scope.locator('.rounds__tie');
+   if (publishedDraw.tieBreaking) assert.equal(await tie.textContent(), 'Tie-break · ' + publishedDraw.tieBreaking);
+   else assert.equal(await tie.count(), 0);
+ }
  const initialRows = await roundRows.count();
  await page.getByRole('button', { name: 'Show more rounds' }).press('Enter');
  const firstNewLink = roundRows.nth(initialRows).getByRole('link');

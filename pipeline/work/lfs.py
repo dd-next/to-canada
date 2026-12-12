@@ -58,7 +58,7 @@ def metrics(sources_by_metric=None):
          "description": "Labour force (employed + unemployed) as a percentage of the population aged 15 and over; three-month moving average, seasonally adjusted.",
          "basis": "persons aged 15+, LFS 3-month moving average, seasonally adjusted", "sourceIds": list(SRC.values()), "comparabilityNote": note},
         {**base, "id": "lfs_unemployment_rate_change_1y", "label": "Change in unemployment rate vs a year earlier", "shortLabel": "Unemployment rate, 1-yr change",
-         "unit": "pp", "higherIs": "worse", "mapLayer": False,
+         "unit": "pp", "higherIs": "worse",
          "description": "Unemployment rate (3-month moving average) minus the same measure 12 months earlier, in percentage points. Calculated from published rates; the note on each value gives Statistics Canada's standard error of the year-over-year change where published.",
          "basis": "difference of two published 3-month moving averages", "sourceIds": list(SRC.values()), "comparabilityNote": note},
     ]
@@ -67,6 +67,18 @@ def metrics(sources_by_metric=None):
 def _frame(table, filt):
     d = read_table(table, row_filter=filt)
     return d
+
+
+def _cma_geo(place, name, dguid):
+    """Keep the published DGUID but validate its CMA code against the place."""
+    # Table 14-10-0459-01 publishes St. John's as 2021S05031. Taking the
+    # last three characters would include part of the prefix and yield 031.
+    prefix = "2021S0503"
+    code = dguid.removeprefix(prefix).zfill(3)
+    expected = place.get("geo", place)["cma"]["id"]
+    if not dguid.startswith(prefix) or code != expected:
+        raise ValueError(f"LFS geography mismatch for {place['id']}: {dguid}, expected CMA {expected}")
+    return geo("cma", code, name.split(",")[0], dguid, "2021")
 
 
 def build(places=None):
@@ -96,7 +108,7 @@ def build(places=None):
                 gref = geo(lvl, "35505" if pid == "ottawa" else "24505", name, r0.DGUID, "2021")
                 note_extra = "Provincial part of the Ottawa-Gatineau CMA as published by LFS."
             else:
-                gref = geo("cma", r0.DGUID[-3:], name.split(",")[0], r0.DGUID, "2021")
+                gref = _cma_geo(p, name, r0.DGUID)
             sadj = "seasonally_adjusted"
         elif pid in PROV_SA:
             df, name, table = cma, PROV_SA[pid][0], T_CMA

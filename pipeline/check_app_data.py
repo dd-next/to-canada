@@ -84,14 +84,34 @@ for o in obs:
 oks.append("unit ranges checked")
 
 # 3. Missing stays missing: null values carry a reason; zeros only where zero is meaningful
-nulls_without_flag = [o for o in obs if o["value"] is None and not o.get("flags")]
-check(not nulls_without_flag, f"every null has a flag ({len(nulls_without_flag)} without)")
+nulls_without_flag = [o for o in obs if o["value"] is None and not {"suppressed", "not_available", "too_unreliable", "small_sample"}.intersection(o.get("flags", []))]
+check(not nulls_without_flag, f"every null has a missing-data reason ({len(nulls_without_flag)} without)")
 zero_ok_units = {"days", "pp", "percent", "cm", "mm", "degC"}
 # The Study checks reconcile directory counts and observed or bounded permit flows to their source slices.
 counted_metrics = {"study_dli_count", "study_dli_pgwp_count", "study_permits_12m", "study_permits_per_1000"}
 zeros = [o for o in obs if o["value"] == 0 and metrics[o["metricId"]]["unit"] not in zero_ok_units
          and o["metricId"] not in counted_metrics]
 check(not zeros, f"no zero-filled money/count values ({[(o['placeId'], o['metricId']) for o in zeros][:5]})")
+
+check(all(o["sourceId"] in metrics[o["metricId"]]["sourceIds"] for o in obs), "observations cite a declared source for their metric")
+checks = json.loads((D / "freshness-checks.json").read_text())
+registry = json.loads((D / "sources.json").read_text())
+check({c["sourceId"] for c in checks} == {s["id"] for s in registry} and len(checks) == len(registry),
+      "every registered source has exactly one freshness classification")
+municipal = [o for o in obs if o["metricId"] == "pop_municipality"]
+check(len(municipal) == len(places) and all(o["geo"] == places[o["placeId"]]["geo"]["principalCsd"]
+      and o["sourceId"] == "statcan-17-10-0155-01" for o in municipal), "municipal estimates use matching census subdivisions")
+for o in obs:
+    if o["metricId"] != "pop_estimate" or o["value"] is None:
+        continue
+    p = places[o["placeId"]]
+    area = p["geo"].get("cmaPart") or p["geo"].get("cma") or p["geo"]["principalCsd"]
+    check(o["geo"] == area and p["population"]["value"] == o["value"] and p["population"]["sourceId"] == o["sourceId"]
+          and p["population"]["period"] == o["period"] + "-07-01", f"{p['name']} headline matches area and year")
+check(all("100% data" in m["basis"] and "institutional" in m["basis"] for m in metrics.values()
+          if m["id"].startswith("lang_")), "census language measures use the full non-institutional population")
+check(all("no fixed workplace" in m["basis"] for m in metrics.values() if m["id"].startswith("commute_")),
+      "census commuting scope includes workers without a fixed workplace address")
 
 # 4. Geography honesty: a value measured for a broader area must be flagged
 for o in obs:

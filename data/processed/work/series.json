@@ -12743,7 +12743,7 @@
   "metricId": "lfs_unemployment_rate",
   "geo": {
    "level": "cma",
-   "id": "031",
+   "id": "001",
    "name": "St. John's",
    "dguid": "2021S05031",
    "vintage": "2021"
@@ -13141,7 +13141,7 @@
   "metricId": "lfs_employment_rate",
   "geo": {
    "level": "cma",
-   "id": "031",
+   "id": "001",
    "name": "St. John's",
    "dguid": "2021S05031",
    "vintage": "2021"

@@ -1,6 +1,48 @@
 [
  {
   "placeId": "toronto",
+  "metricId": "rent_asking_house_2br",
+  "value": 2710.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "535",
+   "name": "Toronto",
+   "dguid": "2021S0503535",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "toronto",
+  "metricId": "rent_asking_house_3br",
+  "value": 3630.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "535",
+   "name": "Toronto",
+   "dguid": "2021S0503535",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "toronto",
+  "metricId": "rent_asking_room",
+  "value": 840.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "535",
+   "name": "Toronto",
+   "dguid": "2021S0503535",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "toronto",
   "metricId": "rent_asking_studio",
   "value": 1750.0,
   "period": "2026-Q2",
@@ -99,6 +141,69 @@
    "id": "535",
    "name": "Toronto",
    "dguid": "2021S0503535",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "toronto",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "535",
+   "name": "Toronto",
+   "dguid": "2021S0503535",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "montreal",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "462",
+   "name": "Montréal",
+   "dguid": "2021S0503462",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "montreal",
+  "metricId": "rent_asking_house_3br",
+  "value": 2820.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "462",
+   "name": "Montréal",
+   "dguid": "2021S0503462",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "montreal",
+  "metricId": "rent_asking_room",
+  "value": 720.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "462",
+   "name": "Montréal",
+   "dguid": "2021S0503462",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -208,6 +313,63 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "montreal",
+  "metricId": "rent_paid_3br",
+  "value": 1440.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "462",
+   "name": "Montréal",
+   "dguid": "2021S0503462",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "rent_asking_house_2br",
+  "value": 2740.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "rent_asking_house_3br",
+  "value": 4950.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "rent_asking_room",
+  "value": 1010.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "vancouver",
   "metricId": "rent_asking_studio",
   "value": 2000.0,
@@ -307,6 +469,66 @@
    "id": "933",
    "name": "Vancouver",
    "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "rent_asking_house_2br",
+  "value": 1980.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "rent_asking_house_3br",
+  "value": 2470.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "rent_asking_room",
+  "value": 710.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -419,6 +641,66 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "calgary",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "edmonton",
+  "metricId": "rent_asking_house_2br",
+  "value": 1630.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "835",
+   "name": "Edmonton",
+   "dguid": "2021S0503835",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "edmonton",
+  "metricId": "rent_asking_house_3br",
+  "value": 2050.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "835",
+   "name": "Edmonton",
+   "dguid": "2021S0503835",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "edmonton",
+  "metricId": "rent_asking_room",
+  "value": 670.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "835",
+   "name": "Edmonton",
+   "dguid": "2021S0503835",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "edmonton",
   "metricId": "rent_asking_studio",
   "value": 1070.0,
@@ -521,6 +803,66 @@
    "id": "835",
    "name": "Edmonton",
    "dguid": "2021S0503835",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "edmonton",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "835",
+   "name": "Edmonton",
+   "dguid": "2021S0503835",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "ottawa",
+  "metricId": "rent_asking_house_2br",
+  "value": 2490.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma_part",
+   "id": "35505",
+   "name": "Ottawa - Gatineau (Ontario part)",
+   "dguid": "2021S050535505",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "ottawa",
+  "metricId": "rent_asking_house_3br",
+  "value": 3030.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma_part",
+   "id": "35505",
+   "name": "Ottawa - Gatineau (Ontario part)",
+   "dguid": "2021S050535505",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "ottawa",
+  "metricId": "rent_asking_room",
+  "value": 850.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma_part",
+   "id": "35505",
+   "name": "Ottawa - Gatineau (Ontario part)",
+   "dguid": "2021S050535505",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -633,6 +975,69 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "ottawa",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma_part",
+   "id": "35505",
+   "name": "Ottawa - Gatineau (Ontario part)",
+   "dguid": "2021S050535505",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "gatineau",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma_part",
+   "id": "24505",
+   "name": "Ottawa - Gatineau (Quebec part)",
+   "dguid": "2021S050524505",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "gatineau",
+  "metricId": "rent_asking_house_3br",
+  "value": 2230.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma_part",
+   "id": "24505",
+   "name": "Ottawa - Gatineau (Quebec part)",
+   "dguid": "2021S050524505",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "gatineau",
+  "metricId": "rent_asking_room",
+  "value": 690.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma_part",
+   "id": "24505",
+   "name": "Ottawa - Gatineau (Quebec part)",
+   "dguid": "2021S050524505",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "gatineau",
   "metricId": "rent_asking_studio",
   "value": 1070.0,
@@ -740,6 +1145,66 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "gatineau",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma_part",
+   "id": "24505",
+   "name": "Ottawa - Gatineau (Quebec part)",
+   "dguid": "2021S050524505",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "winnipeg",
+  "metricId": "rent_asking_house_2br",
+  "value": 1630.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "602",
+   "name": "Winnipeg",
+   "dguid": "2021S0503602",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "winnipeg",
+  "metricId": "rent_asking_house_3br",
+  "value": 2170.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "602",
+   "name": "Winnipeg",
+   "dguid": "2021S0503602",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "winnipeg",
+  "metricId": "rent_asking_room",
+  "value": 600.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "602",
+   "name": "Winnipeg",
+   "dguid": "2021S0503602",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "winnipeg",
   "metricId": "rent_asking_studio",
   "value": 1060.0,
@@ -839,6 +1304,72 @@
    "id": "602",
    "name": "Winnipeg",
    "dguid": "2021S0503602",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "winnipeg",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "602",
+   "name": "Winnipeg",
+   "dguid": "2021S0503602",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "quebec-city",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "421",
+   "name": "Québec",
+   "dguid": "2021S0503421",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "quebec-city",
+  "metricId": "rent_asking_house_3br",
+  "value": 2300.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "421",
+   "name": "Québec",
+   "dguid": "2021S0503421",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "use_with_caution"
+  ]
+ },
+ {
+  "placeId": "quebec-city",
+  "metricId": "rent_asking_room",
+  "value": 580.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "421",
+   "name": "Québec",
+   "dguid": "2021S0503421",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -954,6 +1485,66 @@
   ]
  },
  {
+  "placeId": "quebec-city",
+  "metricId": "rent_paid_3br",
+  "value": 1260.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "421",
+   "name": "Québec",
+   "dguid": "2021S0503421",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "hamilton",
+  "metricId": "rent_asking_house_2br",
+  "value": 2240.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "537",
+   "name": "Hamilton",
+   "dguid": "2021S0503537",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "hamilton",
+  "metricId": "rent_asking_house_3br",
+  "value": 2920.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "537",
+   "name": "Hamilton",
+   "dguid": "2021S0503537",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "hamilton",
+  "metricId": "rent_asking_room",
+  "value": 770.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "537",
+   "name": "Hamilton",
+   "dguid": "2021S0503537",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "hamilton",
   "metricId": "rent_asking_studio",
   "value": 1470.0,
@@ -1059,6 +1650,66 @@
    "id": "537",
    "name": "Hamilton",
    "dguid": "2021S0503537",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "hamilton",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "537",
+   "name": "Hamilton",
+   "dguid": "2021S0503537",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "kitchener-waterloo",
+  "metricId": "rent_asking_house_2br",
+  "value": 2210.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "541",
+   "name": "Kitchener - Cambridge - Waterloo",
+   "dguid": "2021S0503541",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "kitchener-waterloo",
+  "metricId": "rent_asking_house_3br",
+  "value": 2760.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "541",
+   "name": "Kitchener - Cambridge - Waterloo",
+   "dguid": "2021S0503541",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "kitchener-waterloo",
+  "metricId": "rent_asking_room",
+  "value": 770.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "541",
+   "name": "Kitchener - Cambridge - Waterloo",
+   "dguid": "2021S0503541",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -1171,6 +1822,66 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "kitchener-waterloo",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "541",
+   "name": "Kitchener - Cambridge - Waterloo",
+   "dguid": "2021S0503541",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "london",
+  "metricId": "rent_asking_house_2br",
+  "value": 2090.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "555",
+   "name": "London",
+   "dguid": "2021S0503555",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "london",
+  "metricId": "rent_asking_house_3br",
+  "value": 2590.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "555",
+   "name": "London",
+   "dguid": "2021S0503555",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "london",
+  "metricId": "rent_asking_room",
+  "value": 750.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "555",
+   "name": "London",
+   "dguid": "2021S0503555",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "london",
   "metricId": "rent_asking_studio",
   "value": 1300.0,
@@ -1278,6 +1989,69 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "london",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "555",
+   "name": "London",
+   "dguid": "2021S0503555",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "halifax",
+  "metricId": "rent_asking_house_2br",
+  "value": 2100.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "205",
+   "name": "Halifax",
+   "dguid": "2021S0503205",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "use_with_caution"
+  ]
+ },
+ {
+  "placeId": "halifax",
+  "metricId": "rent_asking_house_3br",
+  "value": 2800.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "205",
+   "name": "Halifax",
+   "dguid": "2021S0503205",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "halifax",
+  "metricId": "rent_asking_room",
+  "value": 870.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "205",
+   "name": "Halifax",
+   "dguid": "2021S0503205",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "halifax",
   "metricId": "rent_asking_studio",
   "value": 1560.0,
@@ -1380,6 +2154,72 @@
    "id": "205",
    "name": "Halifax",
    "dguid": "2021S0503205",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "halifax",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "205",
+   "name": "Halifax",
+   "dguid": "2021S0503205",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "victoria",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "935",
+   "name": "Victoria",
+   "dguid": "2021S0503935",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "victoria",
+  "metricId": "rent_asking_house_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "935",
+   "name": "Victoria",
+   "dguid": "2021S0503935",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "victoria",
+  "metricId": "rent_asking_room",
+  "value": 950.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "935",
+   "name": "Victoria",
+   "dguid": "2021S0503935",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -1495,6 +2335,66 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "victoria",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "935",
+   "name": "Victoria",
+   "dguid": "2021S0503935",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "saskatoon",
+  "metricId": "rent_asking_house_2br",
+  "value": 1790.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "725",
+   "name": "Saskatoon",
+   "dguid": "2021S0503725",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "saskatoon",
+  "metricId": "rent_asking_house_3br",
+  "value": 2240.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "725",
+   "name": "Saskatoon",
+   "dguid": "2021S0503725",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "saskatoon",
+  "metricId": "rent_asking_room",
+  "value": 690.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "725",
+   "name": "Saskatoon",
+   "dguid": "2021S0503725",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "saskatoon",
   "metricId": "rent_asking_studio",
   "value": 1140.0,
@@ -1600,6 +2500,66 @@
    "id": "725",
    "name": "Saskatoon",
    "dguid": "2021S0503725",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "saskatoon",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "725",
+   "name": "Saskatoon",
+   "dguid": "2021S0503725",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "regina",
+  "metricId": "rent_asking_house_2br",
+  "value": 1500.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "705",
+   "name": "Regina",
+   "dguid": "2021S0503705",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "regina",
+  "metricId": "rent_asking_house_3br",
+  "value": 1930.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "705",
+   "name": "Regina",
+   "dguid": "2021S0503705",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "regina",
+  "metricId": "rent_asking_room",
+  "value": 650.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "705",
+   "name": "Regina",
+   "dguid": "2021S0503705",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -1715,6 +2675,72 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "regina",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "705",
+   "name": "Regina",
+   "dguid": "2021S0503705",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "st-johns",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "001",
+   "name": "St. John's",
+   "dguid": "2021S0503001",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "st-johns",
+  "metricId": "rent_asking_house_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "001",
+   "name": "St. John's",
+   "dguid": "2021S0503001",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "st-johns",
+  "metricId": "rent_asking_room",
+  "value": 680.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "001",
+   "name": "St. John's",
+   "dguid": "2021S0503001",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "st-johns",
   "metricId": "rent_asking_studio",
   "value": null,
@@ -1759,9 +2785,10 @@
   },
   "sourceId": "statcan-46-10-0092-01",
   "flags": [
+   "too_unreliable",
    "use_with_caution"
   ],
-  "note": "(asking rent 2026-Q2 / 2025-Q2 - 1) x 100; computed from published rounded values."
+  "note": "Change requires usable asking rents for both 2025-Q2 and 2026-Q2."
  },
  {
   "placeId": "st-johns",
@@ -1823,6 +2850,66 @@
    "id": "001",
    "name": "St. John's",
    "dguid": "2021S0503001",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "st-johns",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "001",
+   "name": "St. John's",
+   "dguid": "2021S0503001",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "windsor",
+  "metricId": "rent_asking_house_2br",
+  "value": 1930.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "559",
+   "name": "Windsor",
+   "dguid": "2021S0503559",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "windsor",
+  "metricId": "rent_asking_house_3br",
+  "value": 2300.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "559",
+   "name": "Windsor",
+   "dguid": "2021S0503559",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "windsor",
+  "metricId": "rent_asking_room",
+  "value": 630.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "559",
+   "name": "Windsor",
+   "dguid": "2021S0503559",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -1938,6 +3025,69 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "windsor",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "559",
+   "name": "Windsor",
+   "dguid": "2021S0503559",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "kelowna",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "915",
+   "name": "Kelowna",
+   "dguid": "2021S0503915",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "kelowna",
+  "metricId": "rent_asking_house_3br",
+  "value": 3400.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "915",
+   "name": "Kelowna",
+   "dguid": "2021S0503915",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "kelowna",
+  "metricId": "rent_asking_room",
+  "value": 870.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "915",
+   "name": "Kelowna",
+   "dguid": "2021S0503915",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "kelowna",
   "metricId": "rent_asking_studio",
   "value": null,
@@ -1982,9 +3132,10 @@
   },
   "sourceId": "statcan-46-10-0092-01",
   "flags": [
+   "too_unreliable",
    "use_with_caution"
   ],
-  "note": "(asking rent 2026-Q2 / 2025-Q2 - 1) x 100; computed from published rounded values."
+  "note": "Change requires usable asking rents for both 2025-Q2 and 2026-Q2."
  },
  {
   "placeId": "kelowna",
@@ -2046,6 +3197,72 @@
    "id": "915",
    "name": "Kelowna",
    "dguid": "2021S0503915",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "kelowna",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "915",
+   "name": "Kelowna",
+   "dguid": "2021S0503915",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "abbotsford-mission",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "932",
+   "name": "Abbotsford - Mission",
+   "dguid": "2021S0503932",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "abbotsford-mission",
+  "metricId": "rent_asking_house_3br",
+  "value": 3050.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "932",
+   "name": "Abbotsford - Mission",
+   "dguid": "2021S0503932",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "abbotsford-mission",
+  "metricId": "rent_asking_room",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "932",
+   "name": "Abbotsford - Mission",
+   "dguid": "2021S0503932",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01",
@@ -2170,6 +3387,69 @@
   ]
  },
  {
+  "placeId": "abbotsford-mission",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "932",
+   "name": "Abbotsford - Mission",
+   "dguid": "2021S0503932",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "moncton",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "305",
+   "name": "Moncton",
+   "dguid": "2021S0503305",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "moncton",
+  "metricId": "rent_asking_house_3br",
+  "value": 1970.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "305",
+   "name": "Moncton",
+   "dguid": "2021S0503305",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "moncton",
+  "metricId": "rent_asking_room",
+  "value": 680.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "305",
+   "name": "Moncton",
+   "dguid": "2021S0503305",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "moncton",
   "metricId": "rent_asking_studio",
   "value": null,
@@ -2278,6 +3558,72 @@
    "id": "305",
    "name": "Moncton",
    "dguid": "2021S0503305",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "moncton",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "305",
+   "name": "Moncton",
+   "dguid": "2021S0503305",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "saint-john",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "310",
+   "name": "Saint John",
+   "dguid": "2021S0503310",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "saint-john",
+  "metricId": "rent_asking_house_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "310",
+   "name": "Saint John",
+   "dguid": "2021S0503310",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "saint-john",
+  "metricId": "rent_asking_room",
+  "value": 660.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "310",
+   "name": "Saint John",
+   "dguid": "2021S0503310",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -2396,6 +3742,72 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "saint-john",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "310",
+   "name": "Saint John",
+   "dguid": "2021S0503310",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "fredericton",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "320",
+   "name": "Fredericton",
+   "dguid": "2021S0503320",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "fredericton",
+  "metricId": "rent_asking_house_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "320",
+   "name": "Fredericton",
+   "dguid": "2021S0503320",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "fredericton",
+  "metricId": "rent_asking_room",
+  "value": 660.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "320",
+   "name": "Fredericton",
+   "dguid": "2021S0503320",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "fredericton",
   "metricId": "rent_asking_studio",
   "value": null,
@@ -2504,6 +3916,72 @@
    "id": "320",
    "name": "Fredericton",
    "dguid": "2021S0503320",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "fredericton",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "320",
+   "name": "Fredericton",
+   "dguid": "2021S0503320",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "sherbrooke",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "sherbrooke",
+  "metricId": "rent_asking_house_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "sherbrooke",
+  "metricId": "rent_asking_room",
+  "value": 490.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -2619,6 +4097,72 @@
   "sourceId": "statcan-46-10-0092-01"
  },
  {
+  "placeId": "sherbrooke",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "sudbury",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "580",
+   "name": "Greater Sudbury / Grand Sudbury",
+   "dguid": "2021S0503580",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "sudbury",
+  "metricId": "rent_asking_house_3br",
+  "value": 3110.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "580",
+   "name": "Greater Sudbury / Grand Sudbury",
+   "dguid": "2021S0503580",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "use_with_caution"
+  ]
+ },
+ {
+  "placeId": "sudbury",
+  "metricId": "rent_asking_room",
+  "value": 710.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "580",
+   "name": "Greater Sudbury / Grand Sudbury",
+   "dguid": "2021S0503580",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
   "placeId": "sudbury",
   "metricId": "rent_asking_studio",
   "value": null,
@@ -2724,6 +4268,72 @@
    "id": "580",
    "name": "Greater Sudbury / Grand Sudbury",
    "dguid": "2021S0503580",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01"
+ },
+ {
+  "placeId": "sudbury",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "580",
+   "name": "Greater Sudbury / Grand Sudbury",
+   "dguid": "2021S0503580",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "thunder-bay",
+  "metricId": "rent_asking_house_2br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "595",
+   "name": "Thunder Bay",
+   "dguid": "2021S0503595",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ]
+ },
+ {
+  "placeId": "thunder-bay",
+  "metricId": "rent_asking_house_3br",
+  "value": 2570.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "595",
+   "name": "Thunder Bay",
+   "dguid": "2021S0503595",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "use_with_caution"
+  ]
+ },
+ {
+  "placeId": "thunder-bay",
+  "metricId": "rent_asking_room",
+  "value": 700.0,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "595",
+   "name": "Thunder Bay",
+   "dguid": "2021S0503595",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01"
@@ -2845,6 +4455,42 @@
   ]
  },
  {
+  "placeId": "thunder-bay",
+  "metricId": "rent_paid_3br",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "cma",
+   "id": "595",
+   "name": "Thunder Bay",
+   "dguid": "2021S0503595",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Average paid rent is a moving average of the last three quarters."
+ },
+ {
+  "placeId": "charlottetown",
+  "metricId": "rent_asking_room",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "ca",
+   "id": "105",
+   "name": "Charlottetown",
+   "dguid": "2021S0504105",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Geography not published in StatCan 46-10-0092-01 (CMAs only)."
+ },
+ {
   "placeId": "charlottetown",
   "metricId": "rent_asking_studio",
   "value": null,
@@ -2918,6 +4564,24 @@
  },
  {
   "placeId": "brandon",
+  "metricId": "rent_asking_room",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "ca",
+   "id": "610",
+   "name": "Brandon",
+   "dguid": "2021S0504610",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Geography not published in StatCan 46-10-0092-01 (CMAs only)."
+ },
+ {
+  "placeId": "brandon",
   "metricId": "rent_asking_studio",
   "value": null,
   "period": "2026-Q2",
@@ -2990,6 +4654,24 @@
  },
  {
   "placeId": "whitehorse",
+  "metricId": "rent_asking_room",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "ca",
+   "id": "990",
+   "name": "Whitehorse",
+   "dguid": "2021S0504990",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Geography not published in StatCan 46-10-0092-01 (CMAs only)."
+ },
+ {
+  "placeId": "whitehorse",
   "metricId": "rent_asking_studio",
   "value": null,
   "period": "2026-Q2",
@@ -3052,6 +4734,24 @@
    "id": "990",
    "name": "Whitehorse",
    "dguid": "2021S0504990",
+   "vintage": "2021"
+  },
+  "sourceId": "statcan-46-10-0092-01",
+  "flags": [
+   "not_available"
+  ],
+  "note": "Geography not published in StatCan 46-10-0092-01 (CMAs only)."
+ },
+ {
+  "placeId": "yellowknife",
+  "metricId": "rent_asking_room",
+  "value": null,
+  "period": "2026-Q2",
+  "geo": {
+   "level": "ca",
+   "id": "995",
+   "name": "Yellowknife",
+   "dguid": "2021S0504995",
    "vintage": "2021"
   },
   "sourceId": "statcan-46-10-0092-01",
@@ -3135,8 +4835,8 @@
  {
   "placeId": "toronto",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1491.0,
-  "period": "2025-10",
+  "value": 1472.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "535",
@@ -3144,14 +4844,14 @@
    "dguid": "2021S0503535",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Toronto CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "toronto",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1761.0,
-  "period": "2025-10",
+  "value": 1748.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "535",
@@ -3159,14 +4859,14 @@
    "dguid": "2021S0503535",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Toronto CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "toronto",
   "metricId": "rent_cmhc_avg_2br",
   "value": 2046.0,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "535",
@@ -3174,14 +4874,14 @@
    "dguid": "2021S0503535",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Toronto CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "toronto",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 2317.0,
-  "period": "2025-10",
+  "value": 2318.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "535",
@@ -3189,14 +4889,14 @@
    "dguid": "2021S0503535",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Toronto CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "toronto",
   "metricId": "rent_vacancy_rate",
-  "value": 3.0,
-  "period": "2025-10",
+  "value": 3.6,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "535",
@@ -3204,14 +4904,14 @@
    "dguid": "2021S0503535",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Toronto CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "montreal",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1005.0,
-  "period": "2025-10",
+  "value": 1029.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "462",
@@ -3219,14 +4919,14 @@
    "dguid": "2021S0503462",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Montréal CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "montreal",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1131.0,
-  "period": "2025-10",
+  "value": 1223.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "462",
@@ -3234,14 +4934,14 @@
    "dguid": "2021S0503462",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Montréal CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "montreal",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1346.0,
-  "period": "2025-10",
+  "value": 1391.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "462",
@@ -3249,14 +4949,14 @@
    "dguid": "2021S0503462",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Montréal CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "montreal",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1626.0,
-  "period": "2025-10",
+  "value": 1769.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "462",
@@ -3264,164 +4964,104 @@
    "dguid": "2021S0503462",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Montréal CMA'. CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Montréal CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "montreal",
-  "metricId": "rent_vacancy_rate",
-  "value": 2.9,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "462",
-   "name": "Montréal",
-   "dguid": "2021S0503462",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Montréal CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "vancouver",
-  "metricId": "rent_cmhc_avg_studio",
-  "value": 1667.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "933",
-   "name": "Vancouver",
-   "dguid": "2021S0503933",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Vancouver CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "vancouver",
-  "metricId": "rent_cmhc_avg_1br",
-  "value": 1806.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "933",
-   "name": "Vancouver",
-   "dguid": "2021S0503933",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Vancouver CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "vancouver",
-  "metricId": "rent_cmhc_avg_2br",
-  "value": 2363.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "933",
-   "name": "Vancouver",
-   "dguid": "2021S0503933",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Vancouver CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "vancouver",
-  "metricId": "rent_cmhc_avg_3br",
-  "value": 3009.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "933",
-   "name": "Vancouver",
-   "dguid": "2021S0503933",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Vancouver CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "vancouver",
-  "metricId": "rent_vacancy_rate",
-  "value": 3.7,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "933",
-   "name": "Vancouver",
-   "dguid": "2021S0503933",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Vancouver CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "calgary",
-  "metricId": "rent_cmhc_avg_studio",
-  "value": 1441.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "825",
-   "name": "Calgary",
-   "dguid": "2021S0503825",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Calgary CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "calgary",
-  "metricId": "rent_cmhc_avg_1br",
-  "value": 1582.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "825",
-   "name": "Calgary",
-   "dguid": "2021S0503825",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Calgary CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "calgary",
-  "metricId": "rent_cmhc_avg_2br",
-  "value": 1914.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "825",
-   "name": "Calgary",
-   "dguid": "2021S0503825",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Calgary CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "calgary",
-  "metricId": "rent_cmhc_avg_3br",
-  "value": 2171.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "825",
-   "name": "Calgary",
-   "dguid": "2021S0503825",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Calgary CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "calgary",
   "metricId": "rent_vacancy_rate",
   "value": 5.0,
-  "period": "2025-10",
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "462",
+   "name": "Montréal",
+   "dguid": "2021S0503462",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Montréal CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "rent_cmhc_avg_studio",
+  "value": 1668.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Vancouver CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "rent_cmhc_avg_1br",
+  "value": 1841.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Vancouver CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "rent_cmhc_avg_2br",
+  "value": 2419.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Vancouver CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "rent_cmhc_avg_3br",
+  "value": 3065.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Vancouver CMA'. CMHC reliability code 'b' (very good)."
+ },
+ {
+  "placeId": "vancouver",
+  "metricId": "rent_vacancy_rate",
+  "value": 3.6,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "933",
+   "name": "Vancouver",
+   "dguid": "2021S0503933",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Vancouver CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "rent_cmhc_avg_studio",
+  "value": 1366.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "825",
@@ -3429,14 +5069,74 @@
    "dguid": "2021S0503825",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Calgary CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "rent_cmhc_avg_1br",
+  "value": 1575.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Calgary CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "rent_cmhc_avg_2br",
+  "value": 1913.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Calgary CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "rent_cmhc_avg_3br",
+  "value": 2227.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Calgary CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "calgary",
+  "metricId": "rent_vacancy_rate",
+  "value": 6.6,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "825",
+   "name": "Calgary",
+   "dguid": "2021S0503825",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Calgary CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "edmonton",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1108.0,
-  "period": "2025-10",
+  "value": 1139.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "835",
@@ -3444,14 +5144,14 @@
    "dguid": "2021S0503835",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Edmonton CMA'. CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Edmonton CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "edmonton",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1301.0,
-  "period": "2025-10",
+  "value": 1299.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "835",
@@ -3459,14 +5159,14 @@
    "dguid": "2021S0503835",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Edmonton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "edmonton",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1603.0,
-  "period": "2025-10",
+  "value": 1641.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "835",
@@ -3474,14 +5174,14 @@
    "dguid": "2021S0503835",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Edmonton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "edmonton",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1793.0,
-  "period": "2025-10",
+  "value": 1890.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "835",
@@ -3489,14 +5189,14 @@
    "dguid": "2021S0503835",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Edmonton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "edmonton",
   "metricId": "rent_vacancy_rate",
-  "value": 3.8,
-  "period": "2025-10",
+  "value": 5.1,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "835",
@@ -3504,14 +5204,14 @@
    "dguid": "2021S0503835",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Edmonton CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Edmonton CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "ottawa",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1331.0,
-  "period": "2025-10",
+  "value": 1384.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "35505",
@@ -3519,14 +5219,14 @@
    "dguid": "2021S050535505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Ottawa CMA'. CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "ottawa",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1594.0,
-  "period": "2025-10",
+  "value": 1625.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "35505",
@@ -3534,14 +5234,14 @@
    "dguid": "2021S050535505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Ottawa CMA'. CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "ottawa",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1926.0,
-  "period": "2025-10",
+  "value": 2040.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "35505",
@@ -3549,14 +5249,14 @@
    "dguid": "2021S050535505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Ottawa CMA'. CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "ottawa",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 2203.0,
-  "period": "2025-10",
+  "value": 2357.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "35505",
@@ -3564,14 +5264,14 @@
    "dguid": "2021S050535505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Ottawa CMA'. CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "ottawa",
   "metricId": "rent_vacancy_rate",
-  "value": 3.0,
-  "period": "2025-10",
+  "value": 3.8,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "35505",
@@ -3579,14 +5279,14 @@
    "dguid": "2021S050535505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Ottawa CMA', all bedroom types ('Total'). CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'b' (very good)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Ottawa CMA', all bedroom types ('Total'). CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "gatineau",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1046.0,
-  "period": "2025-10",
+  "value": 1059.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "24505",
@@ -3594,14 +5294,14 @@
    "dguid": "2021S050524505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Gatineau CMA'. CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'c' (good)."
  },
  {
   "placeId": "gatineau",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1362.0,
-  "period": "2025-10",
+  "value": 1372.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "24505",
@@ -3609,14 +5309,14 @@
    "dguid": "2021S050524505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Gatineau CMA'. CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Gatineau CMA'. CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "gatineau",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1460.0,
-  "period": "2025-10",
+  "value": 1546.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "24505",
@@ -3624,14 +5324,14 @@
    "dguid": "2021S050524505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Gatineau CMA'. CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "gatineau",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1520.0,
-  "period": "2025-10",
+  "value": 1591.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "24505",
@@ -3639,14 +5339,14 @@
    "dguid": "2021S050524505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Gatineau CMA'. CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "gatineau",
   "metricId": "rent_vacancy_rate",
-  "value": 3.8,
-  "period": "2025-10",
+  "value": 6.5,
+  "period": "2026-10",
   "geo": {
    "level": "cma_part",
    "id": "24505",
@@ -3654,14 +5354,14 @@
    "dguid": "2021S050524505",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Gatineau CMA', all bedroom types ('Total'). CMHC reports the Ontario/Quebec parts of Ottawa-Gatineau as separate centres; this is the provincial part. CMHC reliability code 'c' (good)."
  },
  {
   "placeId": "winnipeg",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 915.0,
-  "period": "2025-10",
+  "value": 934.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "602",
@@ -3669,14 +5369,14 @@
    "dguid": "2021S0503602",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Winnipeg CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "winnipeg",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1232.0,
-  "period": "2025-10",
+  "value": 1282.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "602",
@@ -3684,14 +5384,14 @@
    "dguid": "2021S0503602",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Winnipeg CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "winnipeg",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1571.0,
-  "period": "2025-10",
+  "value": 1600.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "602",
@@ -3699,14 +5399,14 @@
    "dguid": "2021S0503602",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Winnipeg CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "winnipeg",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1861.0,
-  "period": "2025-10",
+  "value": 1904.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "602",
@@ -3714,14 +5414,14 @@
    "dguid": "2021S0503602",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Winnipeg CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "winnipeg",
   "metricId": "rent_vacancy_rate",
-  "value": 2.8,
-  "period": "2025-10",
+  "value": 3.8,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "602",
@@ -3729,14 +5429,14 @@
    "dguid": "2021S0503602",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Winnipeg CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "quebec-city",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 855.0,
-  "period": "2025-10",
+  "value": 888.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "421",
@@ -3744,14 +5444,14 @@
    "dguid": "2021S0503421",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Québec CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "quebec-city",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1107.0,
-  "period": "2025-10",
+  "value": 1148.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "421",
@@ -3759,14 +5459,14 @@
    "dguid": "2021S0503421",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Québec CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "quebec-city",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1277.0,
-  "period": "2025-10",
+  "value": 1312.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "421",
@@ -3774,14 +5474,14 @@
    "dguid": "2021S0503421",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Québec CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "quebec-city",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1475.0,
-  "period": "2025-10",
+  "value": 1516.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "421",
@@ -3789,14 +5489,14 @@
    "dguid": "2021S0503421",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Québec CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "quebec-city",
   "metricId": "rent_vacancy_rate",
-  "value": 2.4,
-  "period": "2025-10",
+  "value": 2.8,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "421",
@@ -3804,14 +5504,14 @@
    "dguid": "2021S0503421",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Québec CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "hamilton",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1076.0,
-  "period": "2025-10",
+  "value": 1085.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "537",
@@ -3819,14 +5519,14 @@
    "dguid": "2021S0503537",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Hamilton CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "hamilton",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1402.0,
-  "period": "2025-10",
+  "value": 1441.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "537",
@@ -3834,14 +5534,14 @@
    "dguid": "2021S0503537",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Hamilton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "hamilton",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1656.0,
-  "period": "2025-10",
+  "value": 1684.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "537",
@@ -3849,14 +5549,14 @@
    "dguid": "2021S0503537",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Hamilton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "hamilton",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1895.0,
-  "period": "2025-10",
+  "value": 1980.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "537",
@@ -3864,14 +5564,14 @@
    "dguid": "2021S0503537",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Hamilton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "hamilton",
   "metricId": "rent_vacancy_rate",
-  "value": 3.6,
-  "period": "2025-10",
+  "value": 4.7,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "537",
@@ -3879,14 +5579,14 @@
    "dguid": "2021S0503537",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Hamilton CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "kitchener-waterloo",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1261.0,
-  "period": "2025-10",
+  "value": 1264.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "541",
@@ -3894,14 +5594,14 @@
    "dguid": "2021S0503541",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Kitchener - Cambridge - Waterloo CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "kitchener-waterloo",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1545.0,
-  "period": "2025-10",
+  "value": 1588.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "541",
@@ -3909,14 +5609,14 @@
    "dguid": "2021S0503541",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Kitchener - Cambridge - Waterloo CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "kitchener-waterloo",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1832.0,
-  "period": "2025-10",
+  "value": 1862.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "541",
@@ -3924,14 +5624,14 @@
    "dguid": "2021S0503541",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Kitchener - Cambridge - Waterloo CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "kitchener-waterloo",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1980.0,
-  "period": "2025-10",
+  "value": 2011.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "541",
@@ -3939,14 +5639,14 @@
    "dguid": "2021S0503541",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Kitchener - Cambridge - Waterloo CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "kitchener-waterloo",
   "metricId": "rent_vacancy_rate",
-  "value": 4.1,
-  "period": "2025-10",
+  "value": 4.6,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "541",
@@ -3954,14 +5654,14 @@
    "dguid": "2021S0503541",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Kitchener - Cambridge - Waterloo CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "london",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1066.0,
-  "period": "2025-10",
+  "value": 1040.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "555",
@@ -3969,14 +5669,14 @@
    "dguid": "2021S0503555",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'London CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "london",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1371.0,
-  "period": "2025-10",
+  "value": 1424.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "555",
@@ -3984,14 +5684,14 @@
    "dguid": "2021S0503555",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'London CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "london",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1651.0,
-  "period": "2025-10",
+  "value": 1736.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "555",
@@ -3999,14 +5699,14 @@
    "dguid": "2021S0503555",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'London CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "london",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1987.0,
-  "period": "2025-10",
+  "value": 2110.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "555",
@@ -4014,14 +5714,14 @@
    "dguid": "2021S0503555",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'London CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "london",
   "metricId": "rent_vacancy_rate",
-  "value": 4.0,
-  "period": "2025-10",
+  "value": 6.1,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "555",
@@ -4029,14 +5729,14 @@
    "dguid": "2021S0503555",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'London CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "halifax",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1362.0,
-  "period": "2025-10",
+  "value": 1336.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "205",
@@ -4044,14 +5744,14 @@
    "dguid": "2021S0503205",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Halifax CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "halifax",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1540.0,
-  "period": "2025-10",
+  "value": 1549.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "205",
@@ -4059,14 +5759,14 @@
    "dguid": "2021S0503205",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Halifax CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "halifax",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1826.0,
-  "period": "2025-10",
+  "value": 1926.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "205",
@@ -4074,14 +5774,14 @@
    "dguid": "2021S0503205",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Halifax CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "halifax",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 2251.0,
-  "period": "2025-10",
+  "value": 2509.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "205",
@@ -4089,14 +5789,14 @@
    "dguid": "2021S0503205",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Halifax CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "halifax",
   "metricId": "rent_vacancy_rate",
-  "value": 2.7,
-  "period": "2025-10",
+  "value": 2.5,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "205",
@@ -4104,14 +5804,14 @@
    "dguid": "2021S0503205",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Halifax CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "victoria",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1349.0,
-  "period": "2025-10",
+  "value": 1453.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "935",
@@ -4119,14 +5819,14 @@
    "dguid": "2021S0503935",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Victoria CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "victoria",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1625.0,
-  "period": "2025-10",
+  "value": 1643.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "935",
@@ -4134,14 +5834,14 @@
    "dguid": "2021S0503935",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Victoria CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "victoria",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 2120.0,
-  "period": "2025-10",
+  "value": 2159.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "935",
@@ -4149,14 +5849,14 @@
    "dguid": "2021S0503935",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Victoria CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "victoria",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 2886.0,
-  "period": "2025-10",
+  "value": 2554.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "935",
@@ -4164,14 +5864,14 @@
    "dguid": "2021S0503935",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Victoria CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "victoria",
   "metricId": "rent_vacancy_rate",
-  "value": 3.3,
-  "period": "2025-10",
+  "value": 3.1,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "935",
@@ -4179,14 +5879,14 @@
    "dguid": "2021S0503935",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Victoria CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "saskatoon",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 981.0,
-  "period": "2025-10",
+  "value": 1033.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "725",
@@ -4194,14 +5894,14 @@
    "dguid": "2021S0503725",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Saskatoon CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "saskatoon",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1259.0,
-  "period": "2025-10",
+  "value": 1286.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "725",
@@ -4209,14 +5909,14 @@
    "dguid": "2021S0503725",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Saskatoon CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "saskatoon",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1548.0,
-  "period": "2025-10",
+  "value": 1584.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "725",
@@ -4224,14 +5924,14 @@
    "dguid": "2021S0503725",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Saskatoon CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "saskatoon",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1732.0,
-  "period": "2025-10",
+  "value": 1801.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "725",
@@ -4239,14 +5939,14 @@
    "dguid": "2021S0503725",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Saskatoon CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "saskatoon",
   "metricId": "rent_vacancy_rate",
-  "value": 3.3,
-  "period": "2025-10",
+  "value": 5.4,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "725",
@@ -4254,14 +5954,14 @@
    "dguid": "2021S0503725",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Saskatoon CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "regina",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 901.0,
-  "period": "2025-10",
+  "value": 912.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "705",
@@ -4269,14 +5969,14 @@
    "dguid": "2021S0503705",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Regina CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "regina",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1238.0,
-  "period": "2025-10",
+  "value": 1240.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "705",
@@ -4284,14 +5984,14 @@
    "dguid": "2021S0503705",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Regina CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "regina",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1473.0,
-  "period": "2025-10",
+  "value": 1496.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "705",
@@ -4299,14 +5999,14 @@
    "dguid": "2021S0503705",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Regina CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "regina",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1958.0,
-  "period": "2025-10",
+  "value": 1796.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "705",
@@ -4314,14 +6014,14 @@
    "dguid": "2021S0503705",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Regina CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "regina",
   "metricId": "rent_vacancy_rate",
-  "value": 2.7,
-  "period": "2025-10",
+  "value": 3.7,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "705",
@@ -4329,14 +6029,14 @@
    "dguid": "2021S0503705",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Regina CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "st-johns",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 945.0,
-  "period": "2025-10",
+  "value": 1031.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "001",
@@ -4344,14 +6044,14 @@
    "dguid": "2021S0503001",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'St. John's CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "st-johns",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1086.0,
-  "period": "2025-10",
+  "value": 1138.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "001",
@@ -4359,14 +6059,14 @@
    "dguid": "2021S0503001",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'St. John's CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "st-johns",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1361.0,
-  "period": "2025-10",
+  "value": 1425.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "001",
@@ -4374,14 +6074,14 @@
    "dguid": "2021S0503001",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'St. John's CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "st-johns",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1243.0,
-  "period": "2025-10",
+  "value": 1362.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "001",
@@ -4389,14 +6089,14 @@
    "dguid": "2021S0503001",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'St. John's CMA'. CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'St. John's CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "st-johns",
   "metricId": "rent_vacancy_rate",
-  "value": 2.0,
-  "period": "2025-10",
+  "value": 2.9,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "001",
@@ -4404,14 +6104,14 @@
    "dguid": "2021S0503001",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'St. John's CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'St. John's CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "windsor",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 942.0,
-  "period": "2025-10",
+  "value": 1022.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "559",
@@ -4419,14 +6119,14 @@
    "dguid": "2021S0503559",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Windsor CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "windsor",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1192.0,
-  "period": "2025-10",
+  "value": 1185.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "559",
@@ -4434,14 +6134,14 @@
    "dguid": "2021S0503559",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Windsor CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "windsor",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1454.0,
-  "period": "2025-10",
+  "value": 1500.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "559",
@@ -4449,14 +6149,14 @@
    "dguid": "2021S0503559",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Windsor CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "windsor",
   "metricId": "rent_cmhc_avg_3br",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "559",
@@ -4464,7 +6164,7 @@
    "dguid": "2021S0503559",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "suppressed"
   ],
@@ -4473,8 +6173,8 @@
  {
   "placeId": "windsor",
   "metricId": "rent_vacancy_rate",
-  "value": 3.7,
-  "period": "2025-10",
+  "value": 5.8,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "559",
@@ -4482,14 +6182,14 @@
    "dguid": "2021S0503559",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Windsor CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "kelowna",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1395.0,
-  "period": "2025-10",
+  "value": 1416.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "915",
@@ -4497,14 +6197,14 @@
    "dguid": "2021S0503915",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Kelowna CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "kelowna",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1596.0,
-  "period": "2025-10",
+  "value": 1607.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "915",
@@ -4512,14 +6212,14 @@
    "dguid": "2021S0503915",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Kelowna CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "kelowna",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 2118.0,
-  "period": "2025-10",
+  "value": 1985.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "915",
@@ -4527,14 +6227,14 @@
    "dguid": "2021S0503915",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Kelowna CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "kelowna",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 2895.0,
-  "period": "2025-10",
+  "value": 2466.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "915",
@@ -4542,14 +6242,14 @@
    "dguid": "2021S0503915",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Kelowna CMA'. CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Kelowna CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "kelowna",
   "metricId": "rent_vacancy_rate",
-  "value": 6.4,
-  "period": "2025-10",
+  "value": 8.1,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "915",
@@ -4557,14 +6257,14 @@
    "dguid": "2021S0503915",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Kelowna CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "abbotsford-mission",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1077.0,
-  "period": "2025-10",
+  "value": 1070.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "932",
@@ -4572,14 +6272,14 @@
    "dguid": "2021S0503932",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Abbotsford - Mission CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "abbotsford-mission",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1282.0,
-  "period": "2025-10",
+  "value": 1379.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "932",
@@ -4587,14 +6287,14 @@
    "dguid": "2021S0503932",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Abbotsford - Mission CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "abbotsford-mission",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1592.0,
-  "period": "2025-10",
+  "value": 1630.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "932",
@@ -4602,14 +6302,14 @@
    "dguid": "2021S0503932",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Abbotsford - Mission CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "abbotsford-mission",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 2211.0,
-  "period": "2025-10",
+  "value": 2326.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "932",
@@ -4617,14 +6317,14 @@
    "dguid": "2021S0503932",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Abbotsford - Mission CMA'. CMHC reliability code 'b' (very good)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Abbotsford - Mission CMA'. CMHC reliability code 'c' (good)."
  },
  {
   "placeId": "abbotsford-mission",
   "metricId": "rent_vacancy_rate",
-  "value": 2.8,
-  "period": "2025-10",
+  "value": 4.1,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "932",
@@ -4632,14 +6332,14 @@
    "dguid": "2021S0503932",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Abbotsford - Mission CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Abbotsford - Mission CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "moncton",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1028.0,
-  "period": "2025-10",
+  "value": 1032.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "305",
@@ -4647,14 +6347,14 @@
    "dguid": "2021S0503305",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Moncton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "moncton",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1164.0,
-  "period": "2025-10",
+  "value": 1183.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "305",
@@ -4662,14 +6362,14 @@
    "dguid": "2021S0503305",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Moncton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "moncton",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1453.0,
-  "period": "2025-10",
+  "value": 1497.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "305",
@@ -4677,14 +6377,14 @@
    "dguid": "2021S0503305",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Moncton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "moncton",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1553.0,
-  "period": "2025-10",
+  "value": 1678.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "305",
@@ -4692,14 +6392,14 @@
    "dguid": "2021S0503305",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Moncton CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "moncton",
   "metricId": "rent_vacancy_rate",
-  "value": 3.9,
-  "period": "2025-10",
+  "value": 3.6,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "305",
@@ -4707,14 +6407,14 @@
    "dguid": "2021S0503305",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Moncton CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Moncton CMA', all bedroom types ('Total'). CMHC reliability code 'c' (good)."
  },
  {
   "placeId": "saint-john",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 838.0,
-  "period": "2025-10",
+  "value": 866.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "310",
@@ -4722,14 +6422,14 @@
    "dguid": "2021S0503310",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Saint John CMA'. CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Saint John CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "saint-john",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1011.0,
-  "period": "2025-10",
+  "value": 1077.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "310",
@@ -4737,14 +6437,14 @@
    "dguid": "2021S0503310",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Saint John CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "saint-john",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1290.0,
-  "period": "2025-10",
+  "value": 1338.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "310",
@@ -4752,14 +6452,14 @@
    "dguid": "2021S0503310",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Saint John CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "saint-john",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1292.0,
-  "period": "2025-10",
+  "value": 1356.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "310",
@@ -4767,14 +6467,14 @@
    "dguid": "2021S0503310",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Saint John CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "saint-john",
   "metricId": "rent_vacancy_rate",
-  "value": 1.9,
-  "period": "2025-10",
+  "value": 2.5,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "310",
@@ -4782,14 +6482,14 @@
    "dguid": "2021S0503310",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Saint John CMA', all bedroom types ('Total'). CMHC reliability code 'c' (good)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Saint John CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "fredericton",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1046.0,
-  "period": "2025-10",
+  "value": 1090.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "320",
@@ -4797,14 +6497,14 @@
    "dguid": "2021S0503320",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Fredericton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "fredericton",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1203.0,
-  "period": "2025-10",
+  "value": 1282.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "320",
@@ -4812,14 +6512,14 @@
    "dguid": "2021S0503320",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Fredericton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "fredericton",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1413.0,
-  "period": "2025-10",
+  "value": 1497.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "320",
@@ -4827,14 +6527,14 @@
    "dguid": "2021S0503320",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Fredericton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "fredericton",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1656.0,
-  "period": "2025-10",
+  "value": 1823.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "320",
@@ -4842,29 +6542,89 @@
    "dguid": "2021S0503320",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Fredericton CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "fredericton",
+  "metricId": "rent_vacancy_rate",
+  "value": 1.9,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "320",
+   "name": "Fredericton",
+   "dguid": "2021S0503320",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Fredericton CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
+ },
+ {
+  "placeId": "sherbrooke",
+  "metricId": "rent_cmhc_avg_studio",
+  "value": 721.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Sherbrooke CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "sherbrooke",
+  "metricId": "rent_cmhc_avg_1br",
+  "value": 917.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Sherbrooke CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "sherbrooke",
+  "metricId": "rent_cmhc_avg_2br",
+  "value": 1114.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Sherbrooke CMA'. CMHC reliability code 'a' (excellent)."
+ },
+ {
+  "placeId": "sherbrooke",
+  "metricId": "rent_cmhc_avg_3br",
+  "value": 1516.0,
+  "period": "2026-10",
+  "geo": {
+   "level": "cma",
+   "id": "433",
+   "name": "Sherbrooke",
+   "dguid": "2021S0503433",
+   "vintage": "2021"
+  },
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Sherbrooke CMA'. CMHC reliability code 'b' (very good)."
+ },
+ {
+  "placeId": "sherbrooke",
   "metricId": "rent_vacancy_rate",
   "value": 2.5,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "320",
-   "name": "Fredericton",
-   "dguid": "2021S0503320",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Fredericton CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "sherbrooke",
-  "metricId": "rent_cmhc_avg_studio",
-  "value": 712.0,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "433",
@@ -4872,74 +6632,14 @@
    "dguid": "2021S0503433",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Sherbrooke CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "sherbrooke",
-  "metricId": "rent_cmhc_avg_1br",
-  "value": 906.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "433",
-   "name": "Sherbrooke",
-   "dguid": "2021S0503433",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Sherbrooke CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "sherbrooke",
-  "metricId": "rent_cmhc_avg_2br",
-  "value": 1062.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "433",
-   "name": "Sherbrooke",
-   "dguid": "2021S0503433",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Sherbrooke CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "sherbrooke",
-  "metricId": "rent_cmhc_avg_3br",
-  "value": 1376.0,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "433",
-   "name": "Sherbrooke",
-   "dguid": "2021S0503433",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Sherbrooke CMA'. CMHC reliability code 'a' (excellent)."
- },
- {
-  "placeId": "sherbrooke",
-  "metricId": "rent_vacancy_rate",
-  "value": 2.7,
-  "period": "2025-10",
-  "geo": {
-   "level": "cma",
-   "id": "433",
-   "name": "Sherbrooke",
-   "dguid": "2021S0503433",
-   "vintage": "2021"
-  },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Sherbrooke CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Sherbrooke CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "sudbury",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 904.0,
-  "period": "2025-10",
+  "value": 1031.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "580",
@@ -4947,14 +6647,14 @@
    "dguid": "2021S0503580",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Greater Sudbury / Grand Sudbury CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "sudbury",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1244.0,
-  "period": "2025-10",
+  "value": 1375.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "580",
@@ -4962,14 +6662,14 @@
    "dguid": "2021S0503580",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Greater Sudbury / Grand Sudbury CMA'. CMHC reliability code 'b' (very good)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Greater Sudbury / Grand Sudbury CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "sudbury",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1558.0,
-  "period": "2025-10",
+  "value": 1678.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "580",
@@ -4977,14 +6677,14 @@
    "dguid": "2021S0503580",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Greater Sudbury / Grand Sudbury CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "sudbury",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1816.0,
-  "period": "2025-10",
+  "value": 1730.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "580",
@@ -4992,14 +6692,14 @@
    "dguid": "2021S0503580",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Greater Sudbury / Grand Sudbury CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "sudbury",
   "metricId": "rent_vacancy_rate",
-  "value": 1.2,
-  "period": "2025-10",
+  "value": 1.6,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "580",
@@ -5007,14 +6707,14 @@
    "dguid": "2021S0503580",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.1, row 'Greater Sudbury / Grand Sudbury CMA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.1, row 'Greater Sudbury / Grand Sudbury CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "thunder-bay",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 976.0,
-  "period": "2025-10",
+  "value": 1011.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "595",
@@ -5022,14 +6722,14 @@
    "dguid": "2021S0503595",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Thunder Bay CMA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "thunder-bay",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1173.0,
-  "period": "2025-10",
+  "value": 1229.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "595",
@@ -5037,14 +6737,14 @@
    "dguid": "2021S0503595",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Thunder Bay CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "thunder-bay",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1495.0,
-  "period": "2025-10",
+  "value": 1557.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "595",
@@ -5052,14 +6752,14 @@
    "dguid": "2021S0503595",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Thunder Bay CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "thunder-bay",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1864.0,
-  "period": "2025-10",
+  "value": 1984.0,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "595",
@@ -5067,14 +6767,14 @@
    "dguid": "2021S0503595",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Thunder Bay CMA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "thunder-bay",
   "metricId": "rent_vacancy_rate",
-  "value": 4.0,
-  "period": "2025-10",
+  "value": 3.9,
+  "period": "2026-10",
   "geo": {
    "level": "cma",
    "id": "595",
@@ -5082,14 +6782,14 @@
    "dguid": "2021S0503595",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Thunder Bay CMA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "charlottetown",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 984.0,
-  "period": "2025-10",
+  "value": 942.0,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "105",
@@ -5097,14 +6797,14 @@
    "dguid": "2021S0504105",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Charlottetown CA'. CMHC reliability code 'c' (good)."
+  "sourceId": "cmhc-rms-2026",
+  "note": "CMHC table 1.1.2, row 'Charlottetown CA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "charlottetown",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1066.0,
-  "period": "2025-10",
+  "value": 1098.0,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "105",
@@ -5112,14 +6812,14 @@
    "dguid": "2021S0504105",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Charlottetown CA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "charlottetown",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 1300.0,
-  "period": "2025-10",
+  "value": 1354.0,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "105",
@@ -5127,14 +6827,14 @@
    "dguid": "2021S0504105",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Charlottetown CA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "charlottetown",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 1582.0,
-  "period": "2025-10",
+  "value": 1829.0,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "105",
@@ -5142,14 +6842,17 @@
    "dguid": "2021S0504105",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
-  "note": "CMHC table 1.1.2, row 'Charlottetown CA'. CMHC reliability code 'c' (good)."
+  "sourceId": "cmhc-rms-2026",
+  "flags": [
+   "use_with_caution"
+  ],
+  "note": "CMHC table 1.1.2, row 'Charlottetown CA'. CMHC reliability code 'd' (poor, use with caution)."
  },
  {
   "placeId": "charlottetown",
   "metricId": "rent_vacancy_rate",
-  "value": 1.6,
-  "period": "2025-10",
+  "value": 2.3,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "105",
@@ -5157,14 +6860,14 @@
    "dguid": "2021S0504105",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Charlottetown CA', all bedroom types ('Total'). CMHC reliability code 'c' (good)."
  },
  {
   "placeId": "brandon",
   "metricId": "rent_cmhc_avg_studio",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "610",
@@ -5172,17 +6875,17 @@
    "dguid": "2021S0504610",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Brandon CA is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Brandon CA centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "brandon",
   "metricId": "rent_cmhc_avg_1br",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "610",
@@ -5190,17 +6893,17 @@
    "dguid": "2021S0504610",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Brandon CA is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Brandon CA centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "brandon",
   "metricId": "rent_cmhc_avg_2br",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "610",
@@ -5208,17 +6911,17 @@
    "dguid": "2021S0504610",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Brandon CA is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Brandon CA centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "brandon",
   "metricId": "rent_cmhc_avg_3br",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "610",
@@ -5226,17 +6929,17 @@
    "dguid": "2021S0504610",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Brandon CA is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Brandon CA centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "brandon",
   "metricId": "rent_vacancy_rate",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "610",
@@ -5244,17 +6947,17 @@
    "dguid": "2021S0504610",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Brandon CA is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Brandon CA centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "whitehorse",
   "metricId": "rent_cmhc_avg_studio",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "990",
@@ -5262,17 +6965,17 @@
    "dguid": "2021S0504990",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Whitehorse is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Whitehorse centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "whitehorse",
   "metricId": "rent_cmhc_avg_1br",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "990",
@@ -5280,17 +6983,17 @@
    "dguid": "2021S0504990",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Whitehorse is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Whitehorse centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "whitehorse",
   "metricId": "rent_cmhc_avg_2br",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "990",
@@ -5298,17 +7001,17 @@
    "dguid": "2021S0504990",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Whitehorse is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Whitehorse centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "whitehorse",
   "metricId": "rent_cmhc_avg_3br",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "990",
@@ -5316,17 +7019,17 @@
    "dguid": "2021S0504990",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Whitehorse is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Whitehorse centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "whitehorse",
   "metricId": "rent_vacancy_rate",
   "value": null,
-  "period": "2025-10",
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "990",
@@ -5334,17 +7037,17 @@
    "dguid": "2021S0504990",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "flags": [
    "not_available"
   ],
-  "note": "Whitehorse is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook)."
+  "note": "No Whitehorse centre workbook is mapped in this snapshot."
  },
  {
   "placeId": "yellowknife",
   "metricId": "rent_cmhc_avg_studio",
-  "value": 1606.0,
-  "period": "2025-10",
+  "value": 1700.0,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "995",
@@ -5352,14 +7055,14 @@
    "dguid": "2021S0504995",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Yellowknife CA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "yellowknife",
   "metricId": "rent_cmhc_avg_1br",
-  "value": 1757.0,
-  "period": "2025-10",
+  "value": 1865.0,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "995",
@@ -5367,14 +7070,14 @@
    "dguid": "2021S0504995",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Yellowknife CA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "yellowknife",
   "metricId": "rent_cmhc_avg_2br",
-  "value": 2124.0,
-  "period": "2025-10",
+  "value": 2272.0,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "995",
@@ -5382,14 +7085,14 @@
    "dguid": "2021S0504995",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Yellowknife CA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "yellowknife",
   "metricId": "rent_cmhc_avg_3br",
-  "value": 2391.0,
-  "period": "2025-10",
+  "value": 2424.0,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "995",
@@ -5397,14 +7100,14 @@
    "dguid": "2021S0504995",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.2, row 'Yellowknife CA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "yellowknife",
   "metricId": "rent_vacancy_rate",
-  "value": 1.3,
-  "period": "2025-10",
+  "value": 1.5,
+  "period": "2026-10",
   "geo": {
    "level": "ca",
    "id": "995",
@@ -5412,7 +7115,7 @@
    "dguid": "2021S0504995",
    "vintage": "2021"
   },
-  "sourceId": "cmhc-rms-2025",
+  "sourceId": "cmhc-rms-2026",
   "note": "CMHC table 1.1.1, row 'Yellowknife CA', all bedroom types ('Total'). CMHC reliability code 'a' (excellent)."
  },
  {

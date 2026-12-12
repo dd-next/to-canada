@@ -22,7 +22,8 @@ export const hasPeopleData = (core: CoreData) => core.metrics.some((m) => m.cate
 
 /** Census 2021 profile: population, language, households, commuting (scope notes from each metric). */
 export function PeopleSection({ core, place }: { core: CoreData; place: Place }) {
-  const people = core.metrics.filter((m) => m.category === 'people');
+  // For standalone municipalities the area and municipal estimates are identical.
+  const people = core.metrics.filter((m) => m.category === 'people' && (place.geo.cma || m.id !== 'pop_municipality'));
   const byPlace = core.obsIndex.get(place.id);
   const groups = GROUPS.map((g) => ({ ...g, items: people.filter(g.test).map((m) => ({ metric: m, obs: byPlace?.get(m.id) })) })).filter((g) => g.items.length);
   const other = people.filter((m) => !GROUPS.some((g) => g.test(m))).map((m) => ({ metric: m, obs: byPlace?.get(m.id) }));
@@ -45,7 +46,7 @@ export function PeopleSection({ core, place }: { core: CoreData; place: Place })
           notes: modes[0]?.basis ?? modes[0]?.description,
         }
       : null;
-  const scope = people.filter((m) => m.basis && byPlace?.has(m.id));
+  const scope = people.filter((m) => m.periodType === 'census' && m.basis && hasValue(byPlace?.get(m.id)));
   const full = scope.filter((m) => /^100% data/i.test(m.basis ?? ''));
   const sample = scope.filter((m) => /25% sample/i.test(m.basis ?? ''));
 

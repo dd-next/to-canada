@@ -1,3 +1,4 @@
+import { studyReviewCurrent } from '../lib/studyReview';
 import { Link } from 'react-router-dom';
 import { ButtonLink } from '../components/ui/Button';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -23,7 +24,7 @@ export default function StudyPage() {
     {policies.data?.length === 0 && <EmptyState title="No reviewed guidance in this snapshot" />}
     <div className="study-policies">{policies.data?.map(item => <section key={item.id}>
       <h2 className="h3">{item.title}</h2>
-      <p>{item.needsReview ? 'IRCC has revised this page. Check the current guidance directly with IRCC.' : item.text}</p>
+      <p>{studyReviewCurrent(item) ? item.text : 'This guidance needs review. Check the current requirements directly with IRCC.'}</p>
       <p className="study-version"><a href={item.url}>IRCC guidance</a> · Source edition {formatDate(item.sourceUpdated)} · Checked {formatDate(item.checkedAt)} · Review due {formatDate(item.reviewDue)}</p>
     </section>)}</div>
   </div>;

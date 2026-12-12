@@ -17,7 +17,7 @@ const PROGRAM_TAGS: Record<string, string> = {
   rnip: 'Rural and Northern Immigration Pilot (closed)',
 };
 
-/** "Statistics cover the whole CMA, including Mississauga, Brampton and Markham." */
+/** "The main figures cover the whole CMA, including Mississauga, Brampton and Markham." */
 export function coverageLine(place: Place): string {
   const munis = place.municipalities ?? [];
   const list = munis.length > 4 ? `${munis.slice(0, 4).join(', ')} and other municipalities` : munis.length > 1 ? `${munis.slice(0, -1).join(', ')} and ${munis[munis.length - 1]}` : munis[0];
@@ -31,7 +31,7 @@ export function coverageLine(place: Place): string {
         : level === 'cma'
           ? 'the whole census metropolitan area (CMA)'
           : `the ${place.statLabel}`;
-  return list ? `Statistics cover ${area}, including ${list}.` : `Statistics cover ${area}.`;
+  return list ? `The main figures cover ${area}, including ${list}.` : `The main figures cover ${area}.`;
 }
 
 export function PlaceHero({ place, places }: { place: Place; places: Place[] }) {

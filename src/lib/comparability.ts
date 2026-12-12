@@ -8,6 +8,16 @@ import type { MetricDef, Observation, Place } from '../types/contract';
  */
 export function cityRankingReason(o: Observation, place: Place, metric?: Pick<MetricDef, 'geoLevel'>): string | null {
   if (o.flags?.includes('partial_coverage')) return 'Wide or open school-location range; shown outside the city ranking';
+  // A station or province can be compared only on its own dedicated layer.
+  // A proxy on a city-level layer must still stay out of the ranking.
+  if (metric?.geoLevel === 'station') {
+    return o.geo.level === 'station' && place.climateStation?.climateId === o.geo.id
+      ? null : 'Different climate station';
+  }
+  if (metric?.geoLevel === 'province') {
+    return o.geo.level === 'province' && place.geo.province.id === o.geo.id
+      ? null : 'Different province or territory';
+  }
   const er = place.geo.economicRegions[0];
   if (metric?.geoLevel === 'economic_region') {
     return o.geo.level === 'economic_region' && er && String(o.geo.id) === String(er.id) ? null : 'Different geographic coverage — shown as context, not ranked as a city value';

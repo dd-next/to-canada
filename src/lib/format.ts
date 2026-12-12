@@ -302,6 +302,7 @@ export function geoQualifier(o: Pick<Observation, 'geo' | 'flags'> | null | unde
     const kind = isTerritory(g) ? 'Territory-wide value' : 'Province-wide value';
     return g?.name ? `${kind} (${cleanGeoName(g.name)})` : kind;
   }
+  if (g?.level === 'csd') return `Municipality: ${cleanGeoName(g.name)}`;
   if (flags.includes('national_value')) return 'Canada-wide value';
   if (flags.includes('cma_wide')) return g?.name ? `Whole ${cleanGeoName(g.name)} CMA` : 'Whole CMA value';
   if (flags.includes('regional_value')) return regionQualifier(g);
