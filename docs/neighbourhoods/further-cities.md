@@ -11,7 +11,7 @@ year in a file title does not establish that current polygons match it.
 | **Winnipeg** | **Included in stage three.** | Exact 2016 census/boundary pair; 194 neighbourhoods. Population/household/housing/commuting measures plus separately dated parks, bus stops and civic amenities. Separate 2021 tables cannot yet be tied to a verified polygon release. |
 | **Québec City** | **Included in stage three.** | All 35 October-2026 quartier profiles provide 2021 observations for June-2020 administrative definitions. Official IDs, names, profile maps and legal boundary descriptions establish the correspondence. Licensed civic inventories and RTC stops retain their own dates. |
 | **Montréal** | Suitable borough-level candidate; not implemented in this release. | Official 2021 housing profiles cover the agglomeration, city and arrondissements. Current polygons include both arrondissements and linked municipalities; they are explicitly subject to modification. Boroughs are broader than familiar neighbourhoods. Needs a declared borough scope, a 2021 geometry check and a tested parser. |
-| **Ottawa** | Useful official boundaries; census join unresolved. | City publishes ONS Gen 2 historical and Gen 3 boundaries. Gen 3 feature fields contain no population/household measures. City's 2021 census CSVs found here are wards/subareas; NEI uses another geography. Need statistics explicitly for the chosen ONS generation. |
+| **Ottawa** | Follow-up on 2026-12-12 used the [study map and matched Census tables](ottawa.md). | City publishes ONS Gen 2 historical and Gen 3 boundaries. Gen 3 feature fields contain no population/household measures. City's 2021 census CSVs found here are wards/subareas; NEI uses another geography. The published adapter uses the study’s own map polygons. |
 | **Hamilton** | Useful official neighbourhood polygons; census join unresolved. | The inspected current population/age/gender service explicitly reports wards and Hamilton totals; 2016 census-profile services use census tracts. Neither is an exact named-neighbourhood join. Requires a publisher neighbourhood tabulation or validated correspondence. |
 | **Kitchener–Waterloo** | Regional/city geography choice and join unresolved. | Separate city neighbourhood-association boundaries and a regional 2016 planning-district housing-profile service exist. Association areas, planning districts, the two cities and the CMA are not interchangeable. Need aligned statistics and polygons plus explicit municipal coverage. |
 | **London** | Official districts and profile links found; linked source unavailable. | City says its planning districts are used for neighbourhood profiling and embeds PDF links. The tested Uplands PDF link returns 404. Need restored or archived profiles, their census year, and correspondence to the current district polygons. |
@@ -124,9 +124,9 @@ The City's catalogue identifies the following official sources:
   and the City-linked [Ottawa Neighbourhood Study](https://www.neighbourhoodstudy.ca/)
   provide the next path to seek a dated ONS-specific data export or crosswalk.
 
-Next: obtain a population/household/housing export explicitly keyed to the
-selected `ONS_ID` generation and confirm its terms, dates and suppressed
-values. Then attribute Ottawa's official civic and transit layers spatially.
+The [December follow-up](ottawa.md) matched the study's 116 polygons to
+its 2021 Census tables by `ONS_ID`. Civic and transit inventories remain
+outside this release.
 Ottawa municipal coverage must not absorb Gatineau merely because the
 application's broader statistics use the Ottawa–Gatineau CMA. Neither a ward
 total nor a NEI census-tract statistic can simply be assigned to each ONS

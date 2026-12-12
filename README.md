@@ -9,6 +9,10 @@ provincial/community program pages). Set
 Independent project. Not affiliated with the Government of Canada or any
 organisation whose data it uses.
 
+Ottawa neighbourhood datasets are publicly available from the
+[Ottawa Neighbourhood Study](https://ons-sqo.ca/) (accessed December 12, 2026).
+By accessing them you agree to the [ONS Terms of Use](https://ons-sqo.ca/ons-terms-of-use/).
+
 ## What's in it
 
 * **Explore** (`/`) — an interactive SVG map of Canada (StatCan 2021 boundaries,
@@ -45,7 +49,7 @@ organisation whose data it uses.
   shown as "Not confirmed", never as unregulated. Job rows for those roles carry a
   small badge such as "Certification required in BC".
 * **Neighbourhoods** (`/place/:id/neighbourhoods`) — Toronto, Vancouver, Halifax,
-  Victoria, Winnipeg, Québec City, Edmonton and Calgary maps,
+  Victoria, Winnipeg, Québec City, Ottawa, Edmonton and Calgary maps,
   search and individual profiles with census households, housing, parkland,
   transport and available public amenities. Toronto includes ten sourced local
   guides; Vancouver includes 22. Census periods and geography differ by city
