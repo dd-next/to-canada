@@ -14,6 +14,7 @@ export interface ComboOption<T> {
 
 export interface ComboboxProps<T> {
   label: ReactNode;
+  'aria-label'?: string;
   hideLabel?: boolean;
   placeholder?: string;
   /** Options for a query; '' when browsing. Memoise the source data upstream. */
@@ -25,6 +26,8 @@ export interface ComboboxProps<T> {
   clearOnSelect?: boolean;
   /** Open the browse list on focus (otherwise on typing or ArrowDown). */
   openOnFocus?: boolean;
+  /** Let typing replace the current selection immediately. */
+  selectOnFocus?: boolean;
   emptyMessage?: (query: string) => ReactNode;
   hint?: ReactNode;
   /** Cap rendered options to keep the DOM light (default 50). */
@@ -58,6 +61,7 @@ function highlight(label: string, query: string): ReactNode {
  */
 export function Combobox<T>({
   label,
+  'aria-label': ariaLabel,
   hideLabel,
   placeholder,
   search,
@@ -65,6 +69,7 @@ export function Combobox<T>({
   onSelect,
   clearOnSelect,
   openOnFocus,
+  selectOnFocus,
   emptyMessage,
   hint,
   maxResults = 50,
@@ -164,6 +169,7 @@ export function Combobox<T>({
           id={inputId}
           type="text"
           role="combobox"
+          aria-label={ariaLabel}
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"
@@ -181,10 +187,12 @@ export function Combobox<T>({
             setOpen(e.target.value.length > 0 || !!openOnFocus);
             setActive(e.target.value.length > 0 ? 0 : -1);
           }}
-          onFocus={() => {
+          onFocus={e => {
+            if (selectOnFocus) e.currentTarget.select();
             if (openOnFocus) openList(-1);
           }}
-          onClick={() => {
+          onClick={e => {
+            if (selectOnFocus && !editing) e.currentTarget.select();
             if (openOnFocus && !open) openList(-1);
           }}
           onBlur={() => {
