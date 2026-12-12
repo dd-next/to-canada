@@ -1,6 +1,8 @@
 """Collect change signals for manual citations without changing the underlying claims."""
 import argparse
+import csv
 import hashlib
+import io
 import json
 import re
 import sys
@@ -19,6 +21,8 @@ from common.fetch import CA_BUNDLE, RAW, ROOT, UA, now_iso
 
 BASELINE = Path(__file__).with_name("baseline.json")
 REPORT = RAW / "manual-sources.json"
+NOC_ELEMENTS = "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv"
+NOC_HEADER = ["Level", "Code - NOC 2021 V1.0", "Class title", "Element Type Label English", "Element Description English"]
 BLOCKED = re.compile(
     r"radware page|access denied|request (?:rejected|blocked)|just a moment|attention required|"
     r"human verification|verify (?:that )?you(?: are|'re) (?:a )?human|are you a robot|"
@@ -31,8 +35,38 @@ class Unavailable(Exception):
     pass
 
 
+def validate_noc(mime, body):
+    """Check the fixed English NOC 2021 edition against the separate classification structure."""
+    if mime != "text/csv" or not body.endswith(b"\n"):
+        raise Unavailable("Expected a complete NOC CSV")
+    occupations = json.loads((ROOT / "public/data/occupations.json").read_text(encoding="utf-8"))
+    expected = {occupation["noc"]: occupation["title"] for occupation in occupations}
+    requirements = Counter()
+    count = 0
+    try:
+        rows = csv.reader(io.StringIO(body.decode("utf-8-sig"), newline=""), strict=True)
+        if next(rows, None) != NOC_HEADER:
+            raise Unavailable("Unexpected NOC CSV header")
+        for row in rows:
+            if (len(row) != 5 or row[0] != "5" or expected.get(row[1]) != row[2]
+                    or not row[3].strip() or not row[4].strip()):
+                raise Unavailable("Invalid NOC unit group or element")
+            count += 1
+            if row[3] == "Employment requirements":
+                requirements[row[1]] += 1
+    except (csv.Error, UnicodeDecodeError) as error:
+        raise Unavailable("Malformed NOC CSV") from error
+    # The reviewed file has rows after the final group's requirements. Catch cuts there too.
+    if len(expected) != 516 or requirements.keys() != expected.keys() or requirements.total() < 2_122 or count < 44_037:
+        raise Unavailable("Incomplete NOC elements or employment requirements")
+
+
 def fingerprint(url, mime, body):
-    if urlsplit(url).path.lower().endswith(".pdf"):
+    if url == NOC_ELEMENTS:
+        validate_noc(mime, body)
+        data = body
+        kind = "noc-2021-elements-csv-v1"
+    elif urlsplit(url).path.lower().endswith(".pdf"):
         if mime != "application/pdf" or not body.startswith(b"%PDF-") or not body.rstrip().endswith(b"%%EOF"):
             raise Unavailable("Invalid or incomplete PDF")
         data = body
