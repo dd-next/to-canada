@@ -2,6 +2,7 @@ import { PRODUCT } from '../config';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useCore } from '../data/core';
+import { safetyChecks, safetyCoverage, safetyFreshness } from '../data/safety';
 import { CoverageMatrix } from '../components/sources/CoverageMatrix';
 import { FreshnessTable, SourceChecks } from '../components/sources/FreshnessTable';
 import { SourceRegistry } from '../components/sources/SourceRegistry';
@@ -57,10 +58,10 @@ export default function SourcesPage() {
           <p className="srcpage__lede">
             The newest period in this snapshot for each kind of data, the date its publisher released it, and when we retrieved it. The weekly pipeline checks supported releases. Fixed editions and sources requiring manual review are listed separately below.
           </p>
-          <FreshnessTable entries={core.manifest.freshness} />
+          <FreshnessTable entries={[...core.manifest.freshness, safetyFreshness]} />
           {checks.loading && <p role="status">Loading publisher checks…</p>}
           {checks.error && <p role="status">Publisher check results are unavailable; snapshot dates above remain unchanged.</p>}
-          {checks.data && <SourceChecks entries={checks.data} refresh={refresh.data} />}
+          {checks.data && <SourceChecks entries={[...checks.data, ...safetyChecks]} refresh={refresh.data} />}
         </section>
       )}
 
@@ -88,6 +89,21 @@ export default function SourcesPage() {
           <h3>Geography</h3>
           <p>
             Most place statistics cover a wider area than the municipality. The principal municipality population layer uses census subdivision boundaries. Iqaluit uses its municipal boundary for population estimates. A place such as Toronto means the Toronto census metropolitan area (CMA); Mississauga or Markham are search names inside it, not separate statistics. Smaller centres use census agglomerations (CA). Ottawa and Gatineau are the Ontario and Quebec parts of one CMA: we use part-level values where they are published, otherwise the whole-CMA value, labelled as such. Wages come from Job Bank for the primary <em>economic region</em> the place sits in. If a value describes a region or the province, the interface says so (“Regional value”, “Province-wide”) and never ranks it against local values. Dedicated province, economic region and weather station layers compare their own geographies. Places sharing a geography share its value.
+          </p>
+          <h3 id="community-safety">Community safety</h3>
+          <p>
+            Statistics Canada weights police-reported offences using court sentences and adjusts for residents.
+            Canada in 2006 is the base of 100. The national benchmark is the published Canadian index.
+            Annual changes use the publisher’s percentages before rounding. The map and comparison table keep
+            policing metropolitan areas and province or territory totals separate. Police service records appear
+            only in profiles, under the service’s own name. Boundaries, tourism and reporting practices affect
+            comparisons. These data cannot establish safety on a particular street.
+          </p>
+          <p>
+            All ten provinces and three territories have figures. {safetyCoverage.metros} profiles link to a policing
+            metropolitan area and {safetyCoverage.services} offer separate service area figures. Ottawa and Gatineau share
+            the full metropolitan area on the map. The profiles also show each provincial part. Potential undercounts
+            in Kingston and Saint John are excluded from colour scales and Find My City.
           </p>
           <h3>Missing data</h3>
           <p>
@@ -150,6 +166,7 @@ export default function SourcesPage() {
             The app reads a snapshot in <code>public/data/</code> built by the pipeline in <code>pipeline/</code>. From the repository root:
           </p>
           <pre className="srcpage__code">{`npm run data:refresh   # re-run every source pipeline, then rebuild the snapshot
+python3 -I pipeline/safety.py --refresh  # check and rebuild the crime severity supplement
 npm run data:build     # rebuild the snapshot from data/processed/ only
 npm run data:check     # validate the snapshot against the data contract
 npm run data:freshness # compare each source with the publisher's latest release`}</pre>

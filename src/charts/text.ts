@@ -7,6 +7,7 @@ export const isNum = (v: unknown): v is number => typeof v === 'number' && Numbe
 
 /** Decimals for a chart: the unit default for money / percent / temperature, else 1 when values are fractional. */
 export function chartDecimals(unit: Unit, values: (number | null | undefined)[]): number {
+  if (unit === 'index') return 2;
   if (unit === 'CAD' || unit === 'CAD_hour' || unit === 'CAD_month' || unit === 'CAD_year' || unit === 'percent' || unit === 'pp' || unit === 'degC') return defaultDecimals(unit);
   const finite = values.filter(isNum);
   if (finite.every((v) => Number.isInteger(v))) return 0;

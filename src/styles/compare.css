@@ -295,6 +295,16 @@
 .cmp__cell.is-worst .cmp__mark {
   color: var(--accent);
 }
+.cmp__safety-note {
+  position: sticky;
+  left: var(--s-3);
+  width: min(72ch, calc(100vw - 5rem));
+  max-width: 100%;
+  line-height: 1.45;
+}
+#compare-safety .cmp__rowsub {
+  display: block;
+}
 .cmp__nodata {
   color: var(--ink-2);
   font-size: var(--fs-sm);

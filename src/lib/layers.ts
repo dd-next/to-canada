@@ -12,7 +12,7 @@ import { LOW_EMPLOYMENT_NOTE, lookupOutlook, noOutlookReason } from './outlook';
 import { cityRankingReason, comparisonKey } from './comparability';
 import { cleanGeoName, englishGeoName, formatPeriod, geoQualifier, missingReason } from './format';
 
-export const CATEGORY_ORDER: MetricCategory[] = ['housing', 'work', 'cost', 'immigration', 'study', 'climate', 'people'];
+export const CATEGORY_ORDER: MetricCategory[] = ['housing', 'work', 'cost', 'immigration', 'study', 'climate', 'people', 'safety'];
 export const CATEGORY_LABELS: Record<MetricCategory, string> = {
   study: 'Study',
   housing: 'Housing',
@@ -21,6 +21,7 @@ export const CATEGORY_LABELS: Record<MetricCategory, string> = {
   immigration: 'Immigration',
   climate: 'Climate',
   people: 'People',
+  safety: 'Safety',
 };
 
 /** Canonical order + short labels for dims.unitType (Canadian terms). */
@@ -315,6 +316,15 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
   const layer = finalize(metric, data);
   if (metric.geoLevel === 'station') layer.caveat = 'Values compare reference stations. Stations can be outside the city or shared by several places.';
   if (metric.geoLevel === 'province') layer.caveat = 'Values compare provinces. Places in the same province share one result.';
+  if (metric.category === 'safety') {
+    // Several places can share one UCR geography. Avoid city ranks for regional figures.
+    for (const datum of layer.data.values()) delete datum.rank;
+    layer.counts.ranked = 0;
+    layer.measurementNote = metric.basis;
+    layer.caveat = metric.geoLevel === 'policing_cma'
+      ? 'Policing CMA boundaries can differ from census boundaries. Ottawa and Gatineau share one CMA. Possible undercounts are shown without colour.'
+      : 'Province or territory totals apply to all markers in the same jurisdiction.';
+  }
   if (metric.id === 'study_permits_per_1000') {
     const populationYears = new Set<string>();
     const directoryDates = new Set<string>();

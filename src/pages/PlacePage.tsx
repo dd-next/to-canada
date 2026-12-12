@@ -14,7 +14,8 @@ import { INDEX_PATH, useInsightFiles, type InsightSummary } from '../components/
 import { useScrollReset } from '../components/insights/scroll';
 import { ClimateSection, hasClimateData } from '../components/place/ClimateSection';
 import { MunicipalEnvironment } from '../components/place/MunicipalEnvironment';
-import { MunicipalSafety } from '../components/place/MunicipalSafety';
+import { safetySourceId } from '../data/safety';
+import { MunicipalSafety, policeService } from '../components/place/MunicipalSafety';
 import { MunicipalConnectivity } from '../components/place/MunicipalConnectivity';
 import { CostSection } from '../components/place/CostSection';
 import { HousingSection } from '../components/place/HousingSection';
@@ -127,6 +128,7 @@ function Profile({ place }: { place: Place }) {
     { id: 'cost', label: 'Cost' },
     ...(showClimate ? [{ id: 'climate', label: 'Climate' }] : []),
     { id: 'health', label: 'Quality of life' },
+    { id: 'community-safety', label: 'Safety' },
     ...(showPeople ? [{ id: 'people', label: 'People' }] : []),
     ...(showImm ? [{ id: 'immigration', label: 'Immigration' }] : []),
     ...(showStudy ? [{ id: 'study', label: 'Study' }] : []),
@@ -142,7 +144,9 @@ function Profile({ place }: { place: Place }) {
   ].filter((x): x is string => !!x);
 
   const sourceIds = useMemo(() => {
-    const ids = new Set<string>();
+    const ids = new Set<string>([safetySourceId()]);
+    const service = policeService(place);
+    if (service) ids.add(safetySourceId(service.data.table));
     for (const o of core.obsIndex.get(place.id)?.values() ?? []) ids.add(o.sourceId);
     for (const s of series ?? []) ids.add(s.sourceId);
     if (place.population) ids.add(place.population.sourceId);
@@ -218,6 +222,7 @@ function Profile({ place }: { place: Place }) {
         )}
 
         <HealthAccess place={place} num={num('health')} />
+        <MunicipalSafety place={place} num={num('community-safety')} />
 
         {showPeople && (
           <ProfileSection id="people" num={num('people')} title="People & language" dek="Who lives here, the languages they speak and how they get to work — Census 2021.">
@@ -248,6 +253,7 @@ function Profile({ place }: { place: Place }) {
 
 function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) {
   usePageTitle(place.name + ' — ' + PRODUCT.name);
+  useScrollReset(place.id);
   const familyNumber = Object.hasOwn(islandRoutes, place.id) ? 2 : 1;
   const healthNumber = Object.hasOwn(familyServices.places, place.id) ? familyNumber + 1 : familyNumber;
   return (
@@ -267,7 +273,7 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
       <FamilyServices place={place} num={String(familyNumber).padStart(2, '0')} />
       <HealthAccess place={place} num={String(healthNumber).padStart(2, '0')} />
       <MunicipalEnvironment place={place} />
-      <MunicipalSafety place={place} />
+      <MunicipalSafety place={place} num={String(healthNumber + 1).padStart(2, '0')} />
       <MunicipalConnectivity place={place} />
     </div>
   );

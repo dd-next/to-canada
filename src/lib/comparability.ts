@@ -1,4 +1,5 @@
 import type { MetricDef, Observation, Place } from '../types/contract';
+import { policingMetroId } from '../data/safety';
 
 /**
  * Eligibility for a city ranking. Context values remain visible outside it.
@@ -10,6 +11,12 @@ export function cityRankingReason(o: Observation, place: Place, metric?: Pick<Me
   if (o.flags?.includes('partial_coverage')) return 'Wide or open school-location range; shown outside the city ranking';
   // A station or province can be compared only on its own dedicated layer.
   // A proxy on a city-level layer must still stay out of the ranking.
+  if (metric?.geoLevel === 'policing_cma') {
+    const expected = policingMetroId(place);
+    if (!expected || o.geo.level !== 'policing_cma' || o.geo.dguid !== expected || o.geo.id !== expected.slice(9))
+      return 'Different policing CMA';
+    return o.flags?.includes('use_with_caution') ? o.note ?? 'Possible undercount' : null;
+  }
   if (metric?.geoLevel === 'station') {
     return o.geo.level === 'station' && place.climateStation?.climateId === o.geo.id
       ? null : 'Different climate station';
