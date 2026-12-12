@@ -90,6 +90,8 @@ export function unitSuffix(unit: Unit): string {
       return 'index';
     case 'ratio':
       return '×';
+    case 'per_100000':
+      return 'per 100k';
     case 'per_1000':
       return 'per 1,000';
     case 'months':
@@ -120,6 +122,8 @@ export function unitLabel(unit: Unit): string {
       return 'people';
     case 'count':
       return 'count';
+    case 'per_100000':
+      return 'per 100,000 residents';
     case 'per_1000':
       return 'per 1,000 residents';
     case 'months':
@@ -316,6 +320,8 @@ function regionQualifier(g: GeoRef | undefined): string {
   if (!g) return 'Regional value';
   const name = cleanGeoName(g.name);
   switch (g.level) {
+    case 'health_region':
+      return `Health region · ${name}`;
     case 'economic_region':
       return `Economic region: ${name}`;
     case 'mbm_region':

@@ -1,4 +1,5 @@
 import { economicRegion, municipalTransit, municipalCommute, regionalBasket } from './planning';
+import { healthContext, healthMetrics, healthObservations } from './regionalCare';
 import { useMemo } from 'react';
 import { PROVINCES } from '../lib/places';
 import type { GeoRef, MetricDef, Observation, Place, ProvinceCode } from '../types/contract';
@@ -63,9 +64,13 @@ function municipalAskingRents(core: CoreData): Observation[] {
 
 // Keep the directory separate from tools that require a precomputed wage, rent or cost matrix.
 export function withMunicipalities(core: CoreData) {
-  const places = [...core.places, ...municipalPlaces.values()];
+  const places = [...core.places, ...municipalPlaces.values()].map(place => {
+    const { survey, service, supply } = healthContext(place);
+    const healthRegions = [...new Set([survey, service, supply].flatMap(area => area ? [area.id] : []))];
+    return { ...place, geo: { ...place.geo, healthRegions } };
+  });
   const counts: Record<string, number> = principalCounts;
-  const observations = municipalAskingRents(core);
+  const observations = [...municipalAskingRents(core), ...places.flatMap(healthObservations)];
   for (const place of places) {
     const geo = place.geo.principalCsd;
     if (!geo) continue;
@@ -77,7 +82,7 @@ export function withMunicipalities(core: CoreData) {
       placeId: place.id, metricId: municipalPopulation.id, value, period: '2021', geo, sourceId,
     });
   }
-  return index(core.manifest, places, [...core.metrics, municipalPopulation, municipalTransit, ...affordabilityMetrics], [...core.observations, ...observations], core.sources);
+  return index(core.manifest, places, [...core.metrics, municipalPopulation, municipalTransit, ...affordabilityMetrics, ...healthMetrics], [...core.observations, ...observations], core.sources);
 }
 
 export function useExplorer() {
