@@ -505,3 +505,19 @@
 }
 .bres .label, .bres__hint, .bres__note, .bres__empty { color: var(--on-dark-2); }
 .bres .badge { color: var(--ink); background: var(--paper-hi); }
+
+.budget__fields > .payroll {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.payroll select {
+  width: 100%;
+  min-height: var(--control-h);
+  padding-inline: var(--s-3);
+  border: var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--paper);
+}
+.payroll .btn { white-space: normal; height: auto; min-height: var(--control-h); }
