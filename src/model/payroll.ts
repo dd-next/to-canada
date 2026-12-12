@@ -1,10 +1,9 @@
 import type { ProvinceCode } from '../types/contract';
 
 export type TaxYear = 2026 | 2027;
-type Supported = Exclude<ProvinceCode, 'NT' | 'NU'>;
 type Schedule = [threshold: number, rate: number, constant: number][];
 interface AnnualRules {
-  basic: Record<Exclude<Supported, 'MB' | 'YT'>, number>;
+  basic: Record<Exclude<ProvinceCode, 'MB' | 'YT'>, number>;
   federalMax: number;
   federalMin: number;
   employment: number;
@@ -17,14 +16,14 @@ interface AnnualRules {
   parentalLimit: number;
   workersDeduction: number;
   ontario: [reduction: number, first: number, second: number];
-  tax: Record<Supported | 'Federal', Schedule>;
+  tax: Record<ProvinceCode | 'Federal', Schedule>;
 }
 
 // CRA T4127 (124th edition), chapters 1, 4 and 8. Full-year rates include
 // the July 2026 revisions. Quebec uses TP-1015.F-V section 2. See docs/PAYROLL.md.
 const rules: Record<TaxYear, AnnualRules> = {
   2026: {
-    basic: { AB: 22769, BC: 13216, NB: 13664, NL: 13094, NS: 11932, ON: 12989, PE: 15000, QC: 18952, SK: 20381 },
+    basic: { AB: 22769, BC: 13216, NB: 13664, NL: 13094, NS: 11932, NT: 18198, NU: 19659, ON: 12989, PE: 15000, QC: 18952, SK: 20381 },
     federalMax: 16452, federalMin: 14829, employment: 1501,
     pensionLimit: 74600, secondLimit: 85000, cppBase: 0.0495,
     eiLimit: 68900, ei: 0.0163, qcEi: 0.013, parentalLimit: 103000,
@@ -37,6 +36,8 @@ const rules: Record<TaxYear, AnnualRules> = {
       NB: [[0, 0.0940, 0], [52333, 0.1400, 2407], [104666, 0.1600, 4501], [193861, 0.1950, 11286]],
       NL: [[0, 0.0870, 0], [44678, 0.1450, 2591], [89354, 0.1580, 3753], [159528, 0.1780, 6943], [223340, 0.1980, 11410], [285319, 0.2080, 14263], [570638, 0.2130, 17117], [1141275, 0.2180, 22823]],
       NS: [[0, 0.0879, 0], [30995, 0.1495, 1909], [61991, 0.1667, 2976], [97417, 0.1750, 3784], [157124, 0.2100, 9283]],
+      NT: [[0, 0.0590, 0], [53003, 0.0860, 1431], [106009, 0.1220, 5247], [172346, 0.1405, 8436]],
+      NU: [[0, 0.0400, 0], [55801, 0.0700, 1674], [111602, 0.0900, 3906], [181439, 0.1150, 8442]],
       ON: [[0, 0.0505, 0], [53891, 0.0915, 2210], [107785, 0.1116, 4376], [150000, 0.1216, 5876], [220000, 0.1316, 8076]],
       PE: [[0, 0.0950, 0], [33928, 0.1347, 1347], [65820, 0.1660, 3407], [106890, 0.1762, 4497], [142520, 0.1900, 6464], [200000, 0.2000, 8464]],
       SK: [[0, 0.1050, 0], [54532, 0.1250, 1091], [155805, 0.1450, 4207]],
@@ -45,7 +46,7 @@ const rules: Record<TaxYear, AnnualRules> = {
     },
   },
   2027: {
-    basic: { AB: 23225, BC: 13216, NB: 14019, NL: 15495, NS: 12350, ON: 13261, PE: 15000, QC: 19549, SK: 21411 },
+    basic: { AB: 23225, BC: 13216, NB: 14019, NL: 15495, NS: 12350, NT: 18672, NU: 20170, ON: 13261, PE: 15000, QC: 19549, SK: 21411 },
     federalMax: 16879, federalMin: 15214, employment: 1540,
     pensionLimit: 76700, secondLimit: 87400, cppBase: 0.0475,
     eiLimit: 70800, ei: 0.0164, qcEi: 0.0129, parentalLimit: 106000,
@@ -58,6 +59,8 @@ const rules: Record<TaxYear, AnnualRules> = {
       NB: [[0, 0.0940, 0], [53693, 0.1400, 2470], [107388, 0.1600, 4618], [198902, 0.1950, 11579]],
       NL: [[0, 0.0870, 0], [46152, 0.1450, 2677], [92303, 0.1580, 3877], [164792, 0.1780, 7173], [230710, 0.1980, 11787], [294734, 0.2080, 14734], [589469, 0.2130, 17681], [1178938, 0.2180, 23576]],
       NS: [[0, 0.0879, 0], [32080, 0.1495, 1976], [64160, 0.1667, 3080], [100827, 0.1750, 3917], [162624, 0.2100, 9608]],
+      NT: [[0, 0.0590, 0], [54381, 0.0860, 1468], [108765, 0.1220, 5384], [176827, 0.1405, 8655]],
+      NU: [[0, 0.0400, 0], [57252, 0.0700, 1718], [114503, 0.0900, 4008], [186156, 0.1150, 8662]],
       ON: [[0, 0.0505, 0], [55023, 0.0915, 2256], [110049, 0.1116, 4468], [150000, 0.1216, 5968], [220000, 0.1316, 8168]],
       PE: [[0, 0.0950, 0], [33928, 0.1347, 1347], [65820, 0.1660, 3407], [106890, 0.1762, 4497], [142520, 0.1900, 6464], [200000, 0.2000, 8464]],
       SK: [[0, 0.1050, 0], [55950, 0.1250, 1119], [159856, 0.1450, 4316]],
@@ -71,9 +74,8 @@ const cents = (value: number) => Math.round(value * 100 + 1e-7) / 100;
 const positive = (value: number) => Math.max(0, value);
 const maximumGross = 1_000_000_000;
 
-export function supportsPayroll(code: ProvinceCode): code is Supported {
-  return code !== 'NU' && code !== 'NT' && Object.hasOwn(rules[2026].basic, code)
-    || code === 'MB' || code === 'YT';
+export function supportsPayroll(code: string): code is ProvinceCode {
+  return code !== 'Federal' && Object.hasOwn(rules[2026].tax, code);
 }
 
 function tax(schedule: Schedule, income: number, credits: number) {
@@ -96,7 +98,7 @@ function ontarioTax(base: number, income: number, [reduction, first, second]: An
 /** Annualized regular employment, basic personal claims only. */
 export function payroll(gross: number, code: ProvinceCode, year: TaxYear) {
   const r = rules[year];
-  if (!supportsPayroll(code) || !r || !Number.isFinite(gross) || gross < 0 || gross > maximumGross) return null;
+  if (!Object.hasOwn(rules, year) || !supportsPayroll(code) || !Number.isFinite(gross) || gross < 0 || gross > maximumGross) return null;
   const quebec = code === 'QC';
   const contributory = positive(Math.min(gross, r.pensionLimit) - 3500);
   const base = cents(contributory * (quebec ? 0.053 : r.cppBase));
@@ -121,8 +123,10 @@ export function payroll(gross: number, code: ProvinceCode, year: TaxYear) {
   if (code === 'ON') local = ontarioTax(local, taxable, r.ontario);
   if (code === 'BC' && taxable <= 44952) local = positive(local - positive(690 - 0.0356 * positive(taxable - 25570)));
   const provincial = cents(local);
-  const annual = cents(gross - pension - insurance - parental - federal - provincial);
-  return { annual, monthly: cents(annual / 12), pension, insurance, parental, federal, provincial };
+  // Full-year local workers pay on gross wages, even below Nunavut’s visiting-worker threshold.
+  const payrollTax = code === 'NT' || code === 'NU' ? cents(gross * 0.02) : 0;
+  const annual = cents(gross - pension - insurance - parental - federal - provincial - payrollTax);
+  return { annual, monthly: cents(annual / 12), pension, insurance, parental, federal, provincial, payrollTax };
 }
 
 /** Find a whole-dollar salary covering average recurring costs for one earner. */
