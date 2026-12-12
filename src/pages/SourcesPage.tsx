@@ -36,7 +36,7 @@ export default function SourcesPage() {
         level={1}
         kicker="Sources and methods"
         title="Where the numbers come from"
-        dek={`Every figure in ${PRODUCT.name} is read from an official open dataset and keeps its source, period and geography. This page lists the sources, shows what is covered, and explains the rules we follow.`}
+        dek={`This registry covers the statistical snapshot used by ${PRODUCT.name}. The jobs, immigration updates, LMIA and services directories report their own sources separately.`}
       />
       <nav className="srcpage__toc" aria-label="On this page">
         <a href="#freshness">Data freshness</a>
@@ -55,7 +55,7 @@ export default function SourcesPage() {
             Data freshness
           </h2>
           <p className="srcpage__lede">
-            The newest period in this snapshot for each kind of data, the date its publisher released it, and when we retrieved it. Publishers update on their own schedules (monthly, quarterly or yearly); the data is checked against the official sources every week.
+            The newest period in this snapshot for each kind of data, the date its publisher released it, and when we retrieved it. The weekly pipeline checks supported releases. Fixed editions and sources requiring manual review are listed separately below.
           </p>
           <FreshnessTable entries={core.manifest.freshness} />
           {checks.loading && <p role="status">Loading publisher checks…</p>}
@@ -87,7 +87,7 @@ export default function SourcesPage() {
         <div className="srcpage__methods prose">
           <h3>Geography</h3>
           <p>
-            Statistics are published for statistical areas, not municipalities. A place such as Toronto means the Toronto census metropolitan area (CMA); Mississauga or Markham are search names inside it, not separate statistics. Smaller centres use census agglomerations (CA). Ottawa and Gatineau are the Ontario and Quebec parts of one CMA: we use part-level values where they are published, otherwise the whole-CMA value, labelled as such. Wages come from Job Bank for the primary <em>economic region</em> the place sits in. If a value describes a region or the province, the interface says so (“Regional value”, “Province-wide”) and never ranks it against local values.
+            Most place statistics cover a wider area than the municipality. The principal municipality population layer uses census subdivision boundaries. Iqaluit uses its municipal boundary for population estimates. A place such as Toronto means the Toronto census metropolitan area (CMA); Mississauga or Markham are search names inside it, not separate statistics. Smaller centres use census agglomerations (CA). Ottawa and Gatineau are the Ontario and Quebec parts of one CMA: we use part-level values where they are published, otherwise the whole-CMA value, labelled as such. Wages come from Job Bank for the primary <em>economic region</em> the place sits in. If a value describes a region or the province, the interface says so (“Regional value”, “Province-wide”) and never ranks it against local values. Dedicated province, economic region and weather station layers compare their own geographies. Places sharing a geography share its value.
           </p>
           <h3>Missing data</h3>
           <p>

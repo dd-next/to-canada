@@ -40,6 +40,7 @@ export function PlacePermitDetail({ place, data }: { place: Place; data: StudyPe
   const flow = data.byPlace[place.id];
   const province = data.byProvince[place.province];
   const current = flow?.rolling12.at(-1);
+  const previous = flow?.rolling12.at(-13);
   const sourceId = view === 'province' ? province?.sourceId ?? 'ircc-study-permits-province' : data.sourceId;
   const sourceUrl = sourceById.get(sourceId)?.downloadUrl ?? sourceById.get(sourceId)?.url;
   const counts: (PermitCount | null)[] = view === 'province' ? province?.monthly ?? [] : flow?.[view] ?? [];
@@ -79,11 +80,12 @@ export function PlacePermitDetail({ place, data }: { place: Place; data: StudyPe
     {!flow.includedSchools && <p className="study-note">No school in the permit workbook could be assigned to this place. Its permit count and rate are unavailable.</p>}
     <p className="study-version">{formatPeriod(data.months.at(-12))} to {formatPeriod(data.latestMonth)} · {flow.wideRange ? 'Partial coverage · Wide or open range' : 'Latest 12 published months'}</p>
     <dl className="study-kpis">
-      <div><dt>Permits taking effect</dt><dd>{permitRange(current)}</dd></div>
+      <div><dt>Permits taking effect</dt><dd>{permitRange(current)}
+        {previous && !!flow.includedSchools && <small>Previous 12 months · {formatPeriod(data.months.at(-24))} to {formatPeriod(data.months.at(-13))} · {permitRange(previous)}</small>}</dd></div>
       <div><dt>Per 1,000 residents</dt><dd>{permitRange(flow.per1000, 2)}
         <small>{flow.population?.value != null ? formatNumber(flow.population.value) + ' residents · ' + formatPeriod(flow.population.period) : 'Population estimate unavailable for this geography'}</small></dd></div>
       <div><dt>Change from calendar 2023</dt><dd>{permitRange(flow.change, 1, '%')}
-        <small>Published 2023 school totals · {permitRange(flow.annual['2023'])} permit holders</small></dd></div>
+        <small>Sum of 12 months compared with IRCC’s separate annual count for 2023 · {permitRange(flow.annual['2023'])}</small></dd></div>
     </dl>
     <p className="study-note">{directoryNote} {!!flow.includedSchools && current && <>{formatNumber(current.suppressedCells)} suppressed cells in the latest range. Each can contribute zero to five.</>}</p>
     <ChartRenderer spec={spec} linkPlaces={false} controls={<Select label="Time series" value={view} onChange={setPeriod}

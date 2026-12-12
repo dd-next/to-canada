@@ -20,6 +20,7 @@ export default function StudyStudentsPage() {
   const selected = params.get('place') || 'toronto';
   const place = core.placeById.get(selected);
   const data = feed.data;
+  const locations = data?.coverage.locationVolumes;
   const metric = core.metricById.get('study_permits_per_1000');
   const layer = useMemo(() => metric && buildMetricLayer(metric, core.places, core.obsIndex), [metric, core]);
   const rows = core.places.map(p => ({ place: p, datum: layer?.data.get(p.id) }));
@@ -50,6 +51,16 @@ export default function StudyStudentsPage() {
       <section className="study-block"><h2 className="h2">How school names and campuses were matched</h2>
         <p className="study-note">For {formatPeriod(data.coverage.firstMonth)} to {formatPeriod(data.coverage.lastMonth)}, IRCC’s published national monthly totals sum to {formatNumber(data.coverage.national)}. The matched school rows account for {permitRange(data.coverage.matched)}, or {permitRange(data.coverage.matchedPercent, 1, '%')} of that volume. The matching target is {data.coverage.targetPercent}%.</p>
         <p className="study-note">Matching covers school names nationwide, including schools outside these cities. The unmatched or ambiguous rows account for {permitRange(data.coverage.unmatched)} more. Assigning five to every suppressed matched cell can put the upper percentage above 100% because IRCC rounds the national and school cells separately.</p>
+        {locations && <>
+          <h3 className="h3">Where matched schools operate</h3>
+          <p className="study-note">Only schools with all campuses in one covered place contribute to its lower bound. The ranges show permits taking effect over the latest 12 months. Each school appears in one group.</p>
+          <ul className="study-campus-flows">
+            <li>All campuses in one covered place · {permitRange(locations.exclusiveToOnePlace)}</li>
+            <li>At least one local campus, with others elsewhere or unresolved · {permitRange(locations.sharedOrPartlyLocated)}</li>
+            <li>All campuses outside the covered places · {permitRange(locations.outsideCoveredPlaces)}</li>
+            <li>No confirmed local campus and at least one unresolved location · {permitRange(locations.unresolvedWithoutLocatedCampus)}</li>
+          </ul>
+        </>}
         {data.historicalCoverage && <p className="study-note">Across the full series from {formatPeriod(data.historicalCoverage.firstMonth)} to {formatPeriod(data.historicalCoverage.lastMonth)}, matched schools account for {permitRange(data.historicalCoverage.matchedPercent, 1, '%')} of the national monthly volume.</p>}
         <p className="study-note">IRCC publishes an independently rounded calendar-year count. The 2023 baseline uses that count. The rolling series adds monthly values, including renewals. Shared campuses widen the possible city range.</p>
         <p className="study-actions"><Link to="/study/schools">Look up the campus listings</Link>

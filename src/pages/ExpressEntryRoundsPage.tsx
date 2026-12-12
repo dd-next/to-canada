@@ -36,6 +36,7 @@ function LatestRound({ entry, filtered }: { entry: RoundEntry; filtered: boolean
         <Stat label="CRS cutoff" value={draw.crsCutoff} unit="count" badges={false} />
         <Stat label="Invitations" value={draw.invitations} unit="count" badges={false} />
       </div>
+      {draw.tieBreaking && <p className="rounds__tie">Tie-break · {draw.tieBreaking}</p>}
       <a className="rounds__external" href={url} target="_blank" rel="noopener noreferrer">
         Round {draw.round} at IRCC <Icon name="arrowUpRight" size={15} />
       </a>
@@ -76,6 +77,7 @@ function RoundTable({ rounds }: { rounds: RoundEntry[] }) {
               </a>
               <time dateTime={draw.date}>{formatDate(draw.date)}</time>
               <span className="rounds__mobile-category">{draw.category}</span>
+              {draw.tieBreaking && <span className="rounds__tie">Tie-break · {draw.tieBreaking}</span>}
             </th>
             <td className="rounds__category-col">{draw.category}</td>
             <td className="n rounds__cutoff">{formatNumber(draw.crsCutoff)}</td>
@@ -142,7 +144,7 @@ export default function ExpressEntryRoundsPage() {
               <RoundHistoryChart key={selection} rounds={filtered} category={category} />
               <LatestRound entry={filtered[0]} filtered={filtering} />
             </div>
-            <p className="rounds__note">IRCC sets the selection criteria for each round. Category definitions and CRS scoring rules can change over time.</p>
+            <p className="rounds__note">At the cutoff score, IRCC can use the date and time a profile was submitted to break ties. Earlier profiles take priority. Times appear as published where available. Selection criteria and CRS scoring rules can change between rounds.</p>
             <RoundTable key={selection} rounds={filtered} />
           </>}
         </>}

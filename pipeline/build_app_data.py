@@ -93,8 +93,14 @@ def build() -> int:
     for d in DOMAINS:
         for s in read(d, "sources", []) or []:
             prev = sources.get(s["id"])
-            if prev is None or (s.get("retrievedAt") or "") > (prev.get("retrievedAt") or ""):
-                sources[s["id"]] = s
+            latest = s if prev is None or (s.get("retrievedAt") or "") > (prev.get("retrievedAt") or "") else prev
+            # One StatCan release can supply several domains. Preserve all the
+            # uses of that release when a later retrieval wins the timestamp.
+            if prev and s["id"].startswith("statcan-") and s.get("releaseDate") and prev.get("releaseDate") == s["releaseDate"]:
+                latest = dict(latest)
+                for key in ("transformations", "notes"):
+                    latest[key] = list(dict.fromkeys([*prev.get(key, []), *s.get(key, [])]))
+            sources[s["id"]] = latest
     # City bundles are self-contained. Discover them so adding a city cannot
     # silently omit its sources or profile file from the app generation.
     neighbourhood_bundles = []
@@ -148,7 +154,7 @@ def build() -> int:
     errors += [f"duplicate observation {k}" for k, n in keys.items() if n > 1]
 
     # ---------------------------------------------------------------- headline population
-    # Latest official July 1 estimate (StatCan 17-10-0148-01) replaces the 2021 Census count as the headline
+    # Latest matching July 1 area estimate (17-10-0148-01 or 17-10-0155-01) replaces the 2021 Census count as the headline
     # population; the census count stays available as metric pop_2021. Places without an estimate keep the census value.
     est = {o["placeId"]: o for o in observations if o["metricId"] == "pop_estimate" and o.get("value") is not None}
     for p in places:
@@ -379,6 +385,7 @@ def build() -> int:
 
     MONTH_NUM = {n: f"{i + 1:02d}" for i, n in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
     pe = latest_obs_period(["statcan-17-10-0148-01"], "pop_estimate")
+    csd_year = latest_obs_period(["statcan-17-10-0155-01"], "pop_municipality")
     cmhc_sids = sorted(s for s in sources if s.startswith("cmhc-rms-"))
     wage_sids = sorted(s for s in sources if s.startswith("jobbank-wages-"))
     outlook_sids = sorted(s for s in sources if s.startswith("jobbank-outlooks-"))
@@ -409,7 +416,9 @@ def build() -> int:
          ["statcan-37-10-0281-01", "statcan-37-10-0279-01"],
          study_periods.get("earnings"), "year"),
         ("mbm", "Market Basket Measure thresholds", "MBM", ["statcan-11-10-0066-01"], latest_obs_period(["statcan-11-10-0066-01"]), None),
-        ("population-estimates", "Population estimates (July 1)", "population", ["statcan-17-10-0148-01"], f"{pe}-07-01" if pe and len(pe) == 4 else pe, None),
+        ("population-estimates", "Metro and agglomeration estimates (July 1)", "population", ["statcan-17-10-0148-01"], f"{pe}-07-01" if pe and len(pe) == 4 else pe, None),
+        ("municipal-population", "Municipality estimates (July 1)", "municipal population", ["statcan-17-10-0155-01"],
+         f"{csd_year}-07-01" if csd_year else None, None),
         ("census-2021", "Census of Population 2021", "census", ["statcan-98-10-0005-01"], "2021", "census"),
         ("climate-normals", "Climate normals", "climate", ["eccc-climate-normals-1991-2020"], "1991-2020", "normals"),
     ]

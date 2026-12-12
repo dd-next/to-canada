@@ -85,6 +85,25 @@
   "periodType": "census",
   "mapLayer": true,
   "seasonalAdjustment": "not_applicable",
+  "id": "lang_english_knowledge",
+  "label": "Knows English (English only or English and French)",
+  "shortLabel": "Knows English",
+  "unit": "percent",
+  "decimals": 1,
+  "higherIs": "neutral",
+  "description": "Share of people of all ages, excluding institutional residents, who report being able to hold a conversation in English.",
+  "basis": "100% data, all ages excluding institutional residents. Percentages use randomly rounded counts. English only plus English and French, divided by the total.",
+  "sourceIds": [
+   "statcan-98-10-0175-01"
+  ],
+  "comparabilityNote": "Includes bilingual residents. Conversational ability does not measure workplace fluency."
+ },
+ {
+  "category": "people",
+  "geoLevel": "cma",
+  "periodType": "census",
+  "mapLayer": true,
+  "seasonalAdjustment": "not_applicable",
   "id": "lang_french_knowledge",
   "label": "Knows French (French only or English and French)",
   "shortLabel": "Knows French",
@@ -92,7 +111,7 @@
   "decimals": 1,
   "higherIs": "neutral",
   "description": "Share of the population who can conduct a conversation in French (French only, or English and French), among all ages.",
-  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding; universe: population in private households, all ages; knowledge of official languages; computed from counts",
+  "basis": "100% data, all ages excluding institutional residents. Percentages use randomly rounded counts; knowledge of official languages; computed from counts",
   "sourceIds": [
    "statcan-98-10-0175-01"
   ],
@@ -111,7 +130,7 @@
   "decimals": 1,
   "higherIs": "neutral",
   "description": "Share of the population who can conduct a conversation in both official languages (English-French bilingualism), among all ages.",
-  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding; universe: population in private households, all ages; computed from counts",
+  "basis": "100% data, all ages excluding institutional residents. Percentages use randomly rounded counts; computed from counts",
   "sourceIds": [
    "statcan-98-10-0175-01"
   ],
@@ -130,7 +149,7 @@
   "decimals": 1,
   "higherIs": "neutral",
   "description": "Share of the population whose language spoken most often at home is a single non-official language (excludes multiple-language answers such as English and a non-official language).",
-  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding; universe: population in private households, all ages; single-response 'Non-official language'; computed from counts",
+  "basis": "100% data, all ages excluding institutional residents. Percentages use randomly rounded counts; single-response 'Non-official language'; computed from counts",
   "sourceIds": [
    "statcan-98-10-0227-01"
   ],
@@ -149,7 +168,7 @@
   "decimals": 1,
   "higherIs": "neutral",
   "description": "Share of workers whose main mode of commuting is public transit (bus, subway, light rail, commuter train or ferry).",
-  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding; universe: employed labour force aged 15+ with a usual place of work (excludes those working at home and with no fixed workplace); computed from counts",
+  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding. Employed people aged 15+ in private households with a usual place of work or no fixed workplace address. Excludes people working at home; computed from counts",
   "sourceIds": [
    "statcan-98-10-0457-01"
   ],
@@ -168,7 +187,7 @@
   "decimals": 1,
   "higherIs": "neutral",
   "description": "Share of workers whose main mode of commuting is car, truck or van (as driver or passenger).",
-  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding; universe: employed labour force aged 15+ with a usual place of work; computed from counts",
+  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding. Employed people aged 15+ in private households with a usual place of work or no fixed workplace address. Excludes people working at home; computed from counts",
   "sourceIds": [
    "statcan-98-10-0457-01"
   ],
@@ -187,11 +206,30 @@
   "decimals": 1,
   "higherIs": "neutral",
   "description": "Share of workers whose main mode of commuting is active transportation (walked or bicycle).",
-  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding; universe: employed labour force aged 15+ with a usual place of work; walked + bicycle; computed from counts",
+  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding. Employed people aged 15+ in private households with a usual place of work or no fixed workplace address. Excludes people working at home; walked + bicycle; computed from counts",
   "sourceIds": [
    "statcan-98-10-0457-01"
   ],
   "comparabilityNote": "May 2021 (pandemic) conditions; excludes people working at home."
+ },
+ {
+  "category": "people",
+  "geoLevel": "cma",
+  "periodType": "census",
+  "mapLayer": true,
+  "seasonalAdjustment": "not_applicable",
+  "id": "commute_mean_minutes",
+  "label": "Average one-way commute, minutes",
+  "shortLabel": "Mean commute time",
+  "unit": "minutes",
+  "decimals": 1,
+  "higherIs": "worse",
+  "description": "Average time in minutes to get from home to work, across all modes of travel.",
+  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding. Employed people aged 15+ in private households with a usual place of work or no fixed workplace address. Excludes people working at home. Published mean duration for all modes and departure times.",
+  "sourceIds": [
+   "statcan-98-10-0457-01"
+  ],
+  "comparabilityNote": "Usual one-way trip in May 2021 during pandemic restrictions. Journeys today can differ."
  },
  {
   "category": "people",
@@ -206,7 +244,7 @@
   "decimals": 1,
   "higherIs": "worse",
   "description": "Share of workers whose usual one-way commuting duration is 45 minutes or more.",
-  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding; universe: employed labour force aged 15+ with a usual place of work; (45–59 + 60+ minutes) ÷ total; computed from counts",
+  "basis": "25% sample data (long-form census), so values carry sampling variability and random rounding. Employed people aged 15+ in private households with a usual place of work or no fixed workplace address. Excludes people working at home; (45–59 + 60+ minutes) ÷ total; computed from counts",
   "sourceIds": [
    "statcan-98-10-0457-01"
   ],
@@ -391,15 +429,35 @@
   "unit": "persons",
   "decimals": 0,
   "higherIs": "neutral",
-  "description": "Statistics Canada's annual postcensal population estimate for July 1 for the place's census metropolitan area / agglomeration (provincial part for Ottawa and Gatineau), on 2021 boundaries.",
-  "basis": "Postcensal estimate based on the 2021 Census adjusted for net undercoverage, plus births, deaths and migration; all ages, both genders",
+  "description": "July 1 population of the metropolitan area or agglomeration, the provincial part for Ottawa and Gatineau, or the municipality for Iqaluit.",
+  "basis": "Population estimate on 2021 boundaries, adjusted for net census undercoverage. All ages.",
   "geoLevel": "cma",
   "periodType": "year",
   "mapLayer": false,
   "seasonalAdjustment": "not_applicable",
   "sourceIds": [
-   "statcan-17-10-0148-01"
+   "statcan-17-10-0148-01",
+   "statcan-17-10-0155-01"
   ],
-  "comparabilityNote": "Compares CMA/CA populations (not city-proper). Estimates are adjusted for census undercoverage, so they are higher than the 2021 Census counts. Iqaluit is not a CMA/CA and is not covered."
+  "comparabilityNote": "Iqaluit is a municipality outside a CMA or CA. Estimates and raw census counts use different methods and dates."
+ },
+ {
+  "id": "pop_municipality",
+  "label": "Principal municipality population estimate, July 1",
+  "shortLabel": "Municipality population (July 1 est.)",
+  "category": "people",
+  "unit": "persons",
+  "decimals": 0,
+  "higherIs": "neutral",
+  "description": "Population of the principal municipality (census subdivision) alone, even when the place represents a larger metro area.",
+  "basis": "Population estimate on 2021 boundaries, adjusted for net census undercoverage. All ages.",
+  "geoLevel": "csd",
+  "periodType": "year",
+  "mapLayer": true,
+  "seasonalAdjustment": "not_applicable",
+  "sourceIds": [
+   "statcan-17-10-0155-01"
+  ],
+  "comparabilityNote": "Municipal boundaries vary. For example, Kitchener excludes Waterloo and Cambridge. Use the area population for metro-wide rates."
  }
 ]

@@ -4,7 +4,7 @@ import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import type { ProgramRecord } from '../types/contract';
 import { jurisdictionName, ProgramCard, CATEGORY_LABEL } from '../components/immigration/ProgramCard';
-import { PROGRAM_GROUPS, programGroupHref, programInGroup } from '../components/immigration/programGroups';
+import { PROGRAM_GROUPS, programGroupHref, programInGroup, programMatchesPlace } from '../components/immigration/programGroups';
 import { Button, ButtonLink } from '../components/ui/Button';
 import { Combobox, type ComboOption } from '../components/ui/Combobox';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -64,11 +64,7 @@ export default function ImmigrationPage() {
         if (juris && p.jurisdiction !== juris) return false;
         if (category && p.category !== category) return false;
         if (job && p.jobOfferRequired !== job) return false;
-        if (place) {
-          const ids = p.placeIds ?? [];
-          const applies = ids.includes(place.id) || (ids.length === 0 && (p.jurisdiction === 'federal' || p.jurisdiction === place.province));
-          if (!applies) return false;
-        }
+        if (place && !programMatchesPlace(p, place)) return false;
         return !nq || matchesText(p, nq);
       }),
     [all, juris, category, job, place, nq, programId, group],
@@ -164,7 +160,7 @@ export default function ImmigrationPage() {
           selected={place ? { key: place.id, label: place.name, item: place } : null}
           onSelect={(o) => update({ place: o ? o.key : null })}
           openOnFocus
-          hint="Community pilots plus province-wide and federal programs that apply there."
+          hint="Includes regional programs and pilots mapped to this place. Confirm the exact boundaries with the community."
           emptyMessage={(s) => <>No place matches “{s}”.</>}
         />
       </section>
@@ -178,6 +174,9 @@ export default function ImmigrationPage() {
         )}
       </div>
 
+      {place && <p className="imm__lede">
+        Some communities are outside the city list. <Link className="link" to="/immigration/programs?group=community">Browse all community pilots</Link>
+      </p>}
       {programs.loading && <p className="imm__state">Loading the program reference…</p>}
       {programs.error && (
         <EmptyState title="The program reference is not available yet">

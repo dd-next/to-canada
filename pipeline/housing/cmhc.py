@@ -1,4 +1,4 @@
-"""CMHC Rental Market Survey (October 2025): average rent and vacancy rate by bedroom type for each place's centre.
+"""CMHC Rental Market Survey (October): average rent and vacancy rate by bedroom type for each place's centre.
 
 Source files: CMHC Rental Market Survey Data Tables (Excel), one workbook per centre, tables 1.1.1 (vacancy rate)
 and 1.1.2 (average rent) "Private Apartment ... by Zone and Bedroom Type" (privately initiated apartment structures of
@@ -71,9 +71,9 @@ SLUGS = {  # placeId -> CMHC file slug (verified by download; the slug is CMHC's
     "charlottetown": "charlottetown", "yellowknife": "yellowknife",
 }
 NOT_IN_RMS = {
-    "brandon": "Brandon CA is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook).",
-    "whitehorse": "Whitehorse is not among the CMHC Rental Market Survey centres in the 2025 data tables (no workbook).",
-    "iqaluit": "Iqaluit is not covered by the CMHC Rental Market Survey data tables.",
+    "brandon": "No Brandon CA centre workbook is mapped in this snapshot.",
+    "whitehorse": "No Whitehorse centre workbook is mapped in this snapshot.",
+    "iqaluit": "No Iqaluit centre workbook is mapped in this snapshot.",
 }
 ROWNAME = {"quebec-city": "Québec CMA"}  # the Québec workbook holds several centres
 GROUPS = [("Studio", "studio"), ("1 Bedroom", "1br"), ("2 Bedroom", "2br"), ("3 Bedroom +", "3br"), ("Total", "total")]
@@ -142,6 +142,9 @@ def build():
         want = ROWNAME.get(pid)
         rent = parse_table(wb["Table 1.1.2"], want)
         vac = parse_table(wb["Table 1.1.1"], want)
+        wb.close()
+        if rent["_row"] != vac["_row"]:
+            raise ValueError(f"CMHC rent and vacancy areas differ for {pid}")
         if any(label not in rent[key] for key in ("studio", "1br", "2br", "3br")) or label not in vac["total"]:
             raise ValueError(f"Manual update required: CMHC {pid} workbook does not contain the catalog edition {PERIOD}")
         cov[pid] = f"covered ({rent['_row']})"

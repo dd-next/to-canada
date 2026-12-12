@@ -5,13 +5,13 @@ import { CATEGORY_LABELS } from '../../lib/layers';
 import { provinceAbbr } from '../../lib/places';
 
 const DOMAINS: MetricCategory[] = ['housing', 'work', 'cost', 'climate', 'people', 'immigration', 'study'];
-const REGIONAL: Flag[] = ['regional_value', 'provincial_value', 'national_value'];
+const REGIONAL: Flag[] = ['regional_value', 'provincial_value', 'national_value', 'cma_wide', 'station_proxy'];
 type Status = 'filled' | 'partial' | 'regional' | 'missing';
 
 const STATUS_TEXT: Record<Status, string> = {
-  filled: 'Full: nearly all indicators for the place’s own area',
-  partial: 'Partial: some indicators are missing or have limited coverage',
-  regional: 'Regional: only province- or region-wide values',
+  filled: 'Full: every indicator available for the place’s own area',
+  partial: 'Partial: missing indicators, broader areas or limited coverage',
+  regional: 'Context: only regional or station data',
   missing: 'Missing: no published values',
 };
 
@@ -32,12 +32,13 @@ function compute(core: CoreData) {
         if (o && o.value !== null) {
           have++;
           if (o.flags?.includes('partial_coverage')) limited++;
-          if (!(o.flags ?? []).some((f) => REGIONAL.includes(f))) local++;
+          const cityArea = ['cma', 'ca', 'cma_part', 'csd'].includes(o.geo.level);
+          if (cityArea && !(o.flags ?? []).some((f) => REGIONAL.includes(f))) local++;
         }
       }
-      const full = limited === 0 && have >= ids.length * 0.85 && local >= have * 0.6;
+      const full = limited === 0 && have === ids.length && local === have;
       const status: Status = have === 0 ? 'missing' : local === 0 ? 'regional' : full ? 'filled' : 'partial';
-      const count = ids.length ? `${have} of ${ids.length} indicators` : 'No indicators published yet';
+      const count = ids.length ? `${have} of ${ids.length} indicators, ${have - local} from regions or stations` : 'No indicators published yet';
       return { status, detail: limited ? `${count}, ${limited} with limited coverage` : count };
     });
     return { place: p, cells };
@@ -111,7 +112,7 @@ export function CoverageMatrix({ core }: { core: CoreData }) {
         </table>
       </div>
       <p className="cov__note">
-        Computed from the observations in this snapshot: for each place, how many of a domain’s published indicators have a value, and whether those values describe the place itself or only its region or province. Work counts labour-force indicators; wages by profession come from Job Bank’s economic-region file and are looked up per profession.
+        Each cell counts indicators with a published value. Context includes weather stations, economic regions, provinces and Market Basket Measure regions. Some basket regions cover several cities. Each monthly climate measure counts separately. Work includes labour-force and vacancy indicators. Occupation-specific wages and outlooks are looked up separately.
       </p>
     </div>
   );

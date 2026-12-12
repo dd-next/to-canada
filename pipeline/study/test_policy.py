@@ -1,3 +1,4 @@
+from datetime import date
 import json
 from pathlib import Path
 import sys
@@ -29,6 +30,22 @@ class StudyPolicyTests(unittest.TestCase):
                 page.write_text(f"<gcds-date-modified>{source['modified']}</gcds-date-modified>")
                 with self.assertRaisesRegex(ValueError, "evidence missing"):
                     policy.build()
+
+    def test_unchanged_edition_expires_on_review_date(self):
+        source = json.loads(policy.RECORDS.read_text())["sources"][0]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            records = root / "records.json"
+            records.write_text(json.dumps({"reviewedOn": "2026-12-10", "sources": [source]}))
+            page = root / "source.html"
+            quotes = " ".join(quote for claim in source["claims"] for quote in claim["quotes"])
+            page.write_text(f"<gcds-date-modified>{source['modified']}</gcds-date-modified> {quotes}")
+            with patch.object(policy, "RECORDS", records), patch.object(policy, "fetch", return_value=page), \
+                    patch.object(policy, "meta_for", return_value={"retrievedAt": "2027-03-09T00:00:00Z"}):
+                for day, expired in ((9, False), (10, True)):
+                    claims, sources = policy.build(as_of=date(2027, 3, day))
+                    self.assertEqual(claims[0]["needsReview"], expired)
+                    self.assertEqual(sources[0]["status"], "partial" if expired else "ok")
 
     def test_unavailable_directory_never_counts_as_current(self):
         source = {"id": "ircc-dli", "releaseDate": "2026-11-23", "title": "IRCC DLI list"}

@@ -1,4 +1,4 @@
-import type { ProgramRecord } from '../../types/contract';
+import type { Place, ProgramRecord } from '../../types/contract';
 
 /** Editorial navigation over the publisher-derived program categories. */
 export const PROGRAM_GROUPS = [
@@ -14,6 +14,29 @@ export const PROGRAM_GROUPS = [
 export function programInGroup(program: Pick<ProgramRecord, 'category'>, group: string): boolean {
   const selected = PROGRAM_GROUPS.find((item) => item.id === group);
   return !selected || selected.id === '' || (selected.categories as readonly string[]).includes(program.category);
+}
+
+/**
+ * Jurisdiction identifies the operator, not necessarily the destination.
+ * programTags comes from the verified pilot mappings and Atlantic provinces
+ * in build_app_data.py. Unmapped communities remain in the full directory.
+ */
+export function programMatchesPlace(program: ProgramRecord, place: Place): boolean {
+  if (program.placeIds?.length) return program.placeIds.includes(place.id);
+  if (program.category === 'community_pilot' || program.category === 'atlantic') {
+    return !program.parentId && !!place.programTags?.includes(program.id);
+  }
+  // Designated rural communities only. Neither Calgary nor Edmonton is a
+  // confirmed match. A future explicit city mapping takes precedence above.
+  if (program.id === 'ab-aaip-rural-renewal') return false;
+  if (program.jurisdiction !== 'federal') return program.jurisdiction === place.province;
+  if (program.id === 'pnp-overview') return place.province !== 'QC' && place.province !== 'NU';
+  if (place.province === 'QC') {
+    // Quebec selects its own economic immigrants. IRCC's provider finder
+    // excludes Quebec but its pre-arrival and settling guides are national.
+    return program.category !== 'federal_economic' && program.id !== 'ircc-newcomer-services';
+  }
+  return true;
 }
 
 export function programGroupHref(search: string, group: string, hash = ''): string {

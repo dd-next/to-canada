@@ -423,6 +423,9 @@ export default function ExplorePage() {
               virtuals={virtuals}
               variant={variant}
             />
+            {unitParam === 'room' && !virtualActive && resolved.unitType && resolved.unitType !== 'Room' && (
+              <p className="variant-switch__note">This layer has no room figures. Showing {resolved.unitType.toLowerCase()} rents.</p>
+            )}
             {metric && <p className="xp__desc">{metric.description}</p>}
           </section>
 

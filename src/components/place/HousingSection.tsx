@@ -21,7 +21,7 @@ export function HousingSection({ core, place, series, seriesLoading }: { core: C
       id: 'rents-by-type',
       type: 'dot_compare',
       title: 'Rent by unit type',
-      subtitle: 'Asking rents are advertised prices for new leases; the CMHC average covers all tenants in purpose-built rentals; paid rent is what sitting tenants pay.',
+      subtitle: 'Room means one room in a shared dwelling. Other sizes refer to apartments. Asking rents reflect listings, CMHC covers purpose-built rentals and paid rents reflect existing tenancies.',
       unit: 'CAD_month',
       series: grid.fams.map((f) => ({
         id: f.family,
@@ -38,6 +38,7 @@ export function HousingSection({ core, place, series, seriesLoading }: { core: C
     [grid],
   );
   const anyRent = grid.fams.some((f) => [...f.cells.values()].some((c) => hasValue(c.obs)));
+  const anyAsking = grid.fams.some((f) => f.family === 'rent_asking' && [...f.cells.values()].some((c) => hasValue(c.obs)));
   const missingNotes = grid.fams
     .map((f) => {
       const cells = [...f.cells.values()];
@@ -109,6 +110,15 @@ export function HousingSection({ core, place, series, seriesLoading }: { core: C
             </p>
           </div>
         )}
+        {['rent_asking_house_2br', 'rent_asking_house_3br'].some(id => hasValue(core.obsIndex.get(place.id)?.get(id))) && (
+          <div className="ppanel">
+            <p className="ppanel__title">Asking rent for houses</p>
+            <div className="pstats">
+              <ObsStat core={core} place={place} metric={core.metricById.get('rent_asking_house_2br')} label="House, 2 bedrooms" />
+              <ObsStat core={core} place={place} metric={core.metricById.get('rent_asking_house_3br')} label="House, 3+ bedrooms" />
+            </div>
+          </div>
+        )}
         {histSpec ? (
           <div className="ppanel">
             <ChartRenderer
@@ -152,7 +162,9 @@ export function HousingSection({ core, place, series, seriesLoading }: { core: C
         )}
         <div className="ppanel ppanel--cta">
           <p className="ppanel__title">Plan the first months</p>
-          <p className="ppanel__text">Start a budget with {place.name}’s asking rent and basic-basket costs filled in, then change anything to match your situation.</p>
+          <p className="ppanel__text">Start with basic-basket costs for {place.name}. {anyAsking
+            ? 'Use published asking rent where available for your unit type, or enter your own quote.'
+            : 'No asking rent is available here. Enter a monthly rent from a local listing or lease.'}</p>
           <ButtonLink to={`/budget?place=${encodeURIComponent(place.id)}`} variant="primary" iconRight="arrowRight">
             Budget for {place.name}
           </ButtonLink>

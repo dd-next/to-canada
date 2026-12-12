@@ -19,7 +19,7 @@ import { ToggleChip } from '../components/ui/Chip';
 import { SourceNote } from '../components/ui/SourceNote';
 import { compareColor } from '../lib/colors';
 import { formatCAD } from '../lib/format';
-import { unitTypeButton, unitTypeSlug } from '../lib/layers';
+import { ROOM_NOTE, unitTypeButton, unitTypeSlug } from '../lib/layers';
 import { describeMatch, provinceName, searchPlaces } from '../lib/places';
 import { useCompareSelection, useFavourites, useUrlState } from '../lib/state';
 import '../styles/compare.css';
@@ -30,15 +30,15 @@ const SUGGESTIONS: { label: string; ids: string[] }[] = [
   { label: 'Montréal · Ottawa · Québec City', ids: ['montreal', 'ottawa', 'quebec-city'] },
   { label: 'Kitchener-Waterloo · London · Windsor', ids: ['kitchener-waterloo', 'london', 'windsor'] },
 ];
-const STRIP_PREFERENCE = ['rent_asking_', 'noc_wage', 'rent_share', 'rent_vacancy_rate', 'lfs_unemployment_rate', 'cost_mbm_total', 'cpi_rent_change_1y', 'imm_retention_5y'];
+const STRIP_PREFERENCE = ['noc_wage', 'rent_share', 'rent_vacancy_rate', 'lfs_unemployment_rate', 'cost_mbm_total', 'cpi_rent_change_1y', 'imm_retention_5y'];
 
 function pickStripMeasures(measures: Measure[], unit: string): Measure[] {
   const out: Measure[] = [];
   const add = (m?: Measure) => m && !out.includes(m) && out.length < 8 && out.push(m);
-  for (const p of STRIP_PREFERENCE) add(measures.find((m) => (p.endsWith('_') ? m.id.startsWith(p) && !m.id.includes('change') : m.id === p)));
+  add(measures.find(m => m.id === `rent_asking_${unitTypeSlug(unit)}`));
+  for (const p of STRIP_PREFERENCE) add(measures.find(m => m.id === p));
   // new domains (climate, people, immigration) fill remaining slots
   for (const c of ['climate', 'people'] as const) for (const m of measures.filter((x) => x.category === c)) add(m);
-  void unit;
   return out;
 }
 
@@ -173,6 +173,7 @@ export default function ComparePage() {
               onChange={(v) => updateUrl({ unit: unitTypeSlug(v), ...(shareScenario && v !== unit ? { rent: null } : {}) })}
               block
             />
+            {unit === 'Room' && <p className="field__hint">{ROOM_NOTE} Each rent estimate covers one room.</p>}
           </div>
         </div>
       </section>

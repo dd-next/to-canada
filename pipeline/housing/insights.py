@@ -6,7 +6,6 @@ import statistics as st
 from common_h import places, quarter_label, statcan_geo_key
 
 AS = "statcan-46-10-0092-01"
-CM = "cmhc-rms-2025"
 CP = "statcan-18-10-0004-01"
 MB = "statcan-11-10-0066-01"
 APT = {"1br": "Apartment - 1 bedroom", "2br": "Apartment - 2 bedrooms"}
@@ -37,17 +36,27 @@ def _r(x, n=0):
     return None if x is None else round(x, n)
 
 
+def matched_survey(refs, centres):
+    """The latest RMS workbook also carries the preceding October.
+    Use one shared vintage, even when Q4 asking rents lag the survey release.
+    """
+    for quarter in sorted(refs, reverse=True):
+        if not quarter.endswith("-10"):
+            continue
+        label = "Oct-" + quarter[2:4]
+        if all(label in centre["rent"]["2br"] for centre in centres.values()):
+            return quarter, label
+    raise ValueError("No common October in CMHC workbooks and StatCan asking-rent quarters")
+
+
 def build(ask_ctx, cmhc_ctx, cpi_ctx, mbm_ctx, today: str):
     lk, refs = ask_ctx["lk"], sorted(ask_ctx["df"].REF_DATE.unique())
-    latest, y1, q1_25 = refs[-1], refs[-5], refs[-6]
-    global CM
-    cmhc_sample = next(iter(cmhc_ctx.values()))
-    cmhc_period = cmhc_sample.get("period", "2025-10")
-    cmhc_label = cmhc_sample.get("periodLabel", "Oct-25")
-    CM = cmhc_sample.get("sourceId", CM)
-    q2025_4 = cmhc_period  # October is the first month of Q4; compare matching periods only.
-    if q2025_4 not in refs:
-        raise ValueError("No asking-rent quarter matches the discovered CMHC edition; review the comparison before publishing.")
+    latest, y1 = ask_ctx["latest"], ask_ctx["prev_year"]
+    earlier = refs[refs.index(y1) - 1]
+    survey = next(iter(cmhc_ctx.values()))
+    cm_source = survey["sourceId"]
+    cmhc_sample_year = survey["period"][:4]
+    matched_q4, cmhc_label = matched_survey(refs, cmhc_ctx)
     y2019 = [r for r in refs if r.startswith("2019")]
     PL = {p["id"]: p for p in places()}
     names = {k: v["raw"]["name"] for k, v in PL.items()}
@@ -72,12 +81,12 @@ def build(ask_ctx, cmhc_ctx, cpi_ctx, mbm_ctx, today: str):
                    "would see on listing sites, not what long-term tenants pay. Charlottetown, Brandon, Whitehorse, Yellowknife and Iqaluit are not in this table (CMAs only)."),
         "stat": {"value": low[0], "unit": "CAD_month", "label": f"lowest 1-bedroom asking rent ({names[low[1]]})", "period": quarter_label(latest)},
         "placeIds": [low[1], high[1]], "metricId": "rent_asking_1br", "sourceIds": [AS],
-        "calc": f"Table 46-10-0092-01, 'Apartment - 1 bedroom', 'Average asking rent', REF_DATE {latest} ({quarter_label(latest)}); sorted ascending over places with a published value; median over {len(r1)} places.",
+        "calc": f"Table 46-10-0092-01, 'Apartment - 1 bedroom', 'Average asking rent', REF_DATE {latest} ({quarter_label(latest)}); sorted ascending over full CMAs with a published value; median over {len(r1)} places.",
     }
     # change vs a year earlier and vs 2019 average
     chg = []
     for p in covered:
-        a, b, c = ask(p, "1br", latest), ask(p, "1br", y1), ask(p, "1br", q1_25)
+        a, b, c = ask(p, "1br", latest), ask(p, "1br", y1), ask(p, "1br", earlier)
         base19 = [ask(p, "1br", r) for r in y2019]
         base19 = [x for x in base19 if x is not None]
         d1 = None if b is None else (a / b - 1) * 100
@@ -91,10 +100,10 @@ def build(ask_ctx, cmhc_ctx, cpi_ctx, mbm_ctx, today: str):
     both = sum(1 for x in chg if x[2] is not None and x[3] is not None)
     f2 = {
         "id": "asking-1br-change-1y", "kind": "calculation",
-        "headline": f"Over the past year 1-bedroom asking rents fell in {len(fell)} of {len(c1)} places, led by {', '.join(names[x[0]] for x in c1[:3])}",
-        "detail": (f"Change in the 1-bedroom average asking rent, {quarter_label(latest)} vs {quarter_label(y1)}: median {st.median(x[2] for x in c1):+.1f}%. Largest falls: "
-                   + ", ".join(f"{names[x[0]]} {x[2]:+.1f}%" for x in c1[:4]) + ". Largest rises: " + ", ".join(f"{names[x[0]]} {x[2]:+.1f}%" for x in c1[::-1][:4])
-                   + f". Direction agrees with the change vs {quarter_label(q1_25)} in {agree} of {both} places. CAUTION: StatCan marks {quarter_label(y1)} estimates as modelled (one listing platform was unavailable), so treat the year-on-year figure as indicative. "
+        "headline": f"From {quarter_label(y1)} to {quarter_label(latest)}, 1-bedroom asking rents fell in {len(fell)} of {len(c1)} CMAs",
+        "detail": (f"Change in the 1-bedroom average asking rent, {quarter_label(latest)} vs {quarter_label(y1)}: median {st.median(x[2] for x in c1):+.1f}%. Lowest changes: "
+                   + ", ".join(f"{names[x[0]]} {x[2]:+.1f}%" for x in c1[:4]) + ". Highest changes: " + ", ".join(f"{names[x[0]]} {x[2]:+.1f}%" for x in c1[::-1][:4])
+                   + f". Direction agrees with the change vs {quarter_label(earlier)} in {agree} of {both} places. Comparisons involving 2025-Q2 or 2025-Q3 require caution because a listing platform was unavailable. "
                    "These are advertised-price changes, not changes in what sitting tenants pay."),
         "stat": {"value": _r(st.median(x[2] for x in c1), 1), "unit": "percent", "label": "median 1-bedroom asking-rent change, 1 year", "period": quarter_label(latest)},
         "placeIds": [x[0] for x in c1[:3]] + [x[0] for x in c1[::-1][:3]], "metricId": "rent_asking_1br_change_1y", "sourceIds": [AS],
@@ -111,29 +120,29 @@ def build(ask_ctx, cmhc_ctx, cpi_ctx, mbm_ctx, today: str):
         "placeIds": [x[0] for x in c19[::-1][:4]] + [x[0] for x in c19[:2]], "metricId": "rent_asking_1br", "sourceIds": [AS],
         "calc": f"(asking 1-bedroom rent {quarter_label(latest)} / mean(2019-Q1..Q4) - 1) x 100, nominal dollars; places with all four 2019 quarters.",
     }
-    # asking vs CMHC (2-bedroom, timing-matched: asking in 2025-Q4 vs CMHC October 2025)
+    # Match on both two-bedroom observations, independent of one-bedroom coverage.
     gaps = []
-    for p in covered:
-        if p not in cmhc_ctx:
+    for p in PL:
+        if p not in cmhc_ctx or statcan_geo_key(PL[p])[1]["level"] != "cma":
             continue
         row = cmhc_ctx[p]["rent"]["2br"][cmhc_label]
         cm = _num(row[0])
-        a = ask(p, "2br", q2025_4)
+        a = ask(p, "2br", matched_q4)
         if cm and a:
             gaps.append((p, a, cm, (a / cm - 1) * 100, row[1]))
     gaps.sort(key=lambda x: x[3])
     med_gap = st.median(x[3] for x in gaps)
     f4 = {
         "id": "asking-vs-cmhc-2br", "kind": "calculation",
-        "headline": f"Advertised 2-bedroom rents sit a median {med_gap:.0f}% above CMHC's average rent; the gap ranges from {gaps[0][3]:+.0f}% to {gaps[-1][3]:+.0f}%",
-        "detail": (f"Asking rent for 2-bedroom apartments in {quarter_label(q2025_4)} (StatCan) vs CMHC's {cmhc_label} average rent for purpose-built apartments, {len(gaps)} places. "
+        "headline": f"In {quarter_label(matched_q4)}, the median gap between advertised and CMHC average two-bedroom rents was {med_gap:+.0f}% across {len(gaps)} CMAs",
+        "detail": (f"Asking rent for 2-bedroom apartments in {quarter_label(matched_q4)} (StatCan) vs CMHC's {cmhc_label} average rent for purpose-built apartments, {len(gaps)} places. "
                    "Largest gaps: " + ", ".join(f"{names[x[0]]} {x[3]:+.0f}% (asking ${x[1]:,.0f} vs ${x[2]:,.0f})" for x in gaps[::-1][:4])
                    + "; smallest: " + ", ".join(f"{names[x[0]]} {x[3]:+.0f}%" for x in gaps[:3]) + ". The gap is not 'overpricing': the two measure different things - "
                      "units advertised for rent during a quarter on listing platforms (new leases, any building type) vs a survey of the average rent across all "
                      "units in purpose-built rental structures of 3+ units, including long-standing tenancies. For a newcomer, the asking rent is the better guide to what a new lease costs."),
-        "stat": {"value": _r(med_gap, 1), "unit": "percent", "label": "median asking vs CMHC average rent gap, 2-bedroom", "period": f"{quarter_label(q2025_4)} vs {cmhc_label}"},
-        "placeIds": [x[0] for x in gaps[::-1][:3]] + [x[0] for x in gaps[:2]], "metricId": "rent_cmhc_avg_2br", "sourceIds": [AS, CM],
-        "calc": f"(asking 2-bedroom apartment rent, REF_DATE {q2025_4} / CMHC table 1.1.2 average rent 2-bedroom {cmhc_label} - 1) x 100; Ottawa/Gatineau use provincial parts; places in both sources.",
+        "stat": {"value": _r(med_gap, 1), "unit": "percent", "label": "median asking vs CMHC average rent gap, 2-bedroom", "period": f"{quarter_label(matched_q4)} vs {cmhc_label}"},
+        "placeIds": [x[0] for x in gaps[::-1][:3]] + [x[0] for x in gaps[:2]], "sourceIds": [AS, cm_source],
+        "calc": f"(asking 2-bedroom apartment rent, REF_DATE {matched_q4} / CMHC table 1.1.2 average rent 2-bedroom {cmhc_label} - 1) x 100; full CMAs with both values, excluding provincial parts.",
     }
     # CPI rent vs asking change: only places with a city-level rented-accommodation CPI
     idx, cl = cpi_ctx["idx"], cpi_ctx["latest"]
@@ -169,10 +178,10 @@ def build(ask_ctx, cmhc_ctx, cpi_ctx, mbm_ctx, today: str):
             "unit": "CAD_month", "series": lines,
             "notes": "Nominal dollars. 2025-Q2 and Q3 estimates are flagged by StatCan as modelled (a listing platform was unavailable). Early-2019 quarters come from a young experimental series.", "sourceIds": [AS]}
     dot = {"id": "asking-vs-cmhc-dots", "type": "dot_compare", "title": "2-bedroom: advertised (asking) vs CMHC average rent",
-           "subtitle": f"Asking rent {quarter_label(q2025_4)} vs CMHC {cmhc_label} survey average, sorted by gap", "unit": "CAD_month",
-           "series": [{"id": "asking", "label": f"Asking rent (StatCan, {quarter_label(q2025_4)})", "points": [{"x": names[x[0]], "y": x[1], "placeId": x[0]} for x in gaps]},
+           "subtitle": f"Asking rent {quarter_label(matched_q4)} vs CMHC {cmhc_label} survey average, sorted by gap", "unit": "CAD_month",
+           "series": [{"id": "asking", "label": f"Asking rent (StatCan, {quarter_label(matched_q4)})", "points": [{"x": names[x[0]], "y": x[1], "placeId": x[0]} for x in gaps]},
                       {"id": "cmhc", "label": f"CMHC average rent ({cmhc_label})", "points": [{"x": names[x[0]], "y": x[2], "placeId": x[0], **({"f": ["use_with_caution"]} if x[4] == "d" else {})} for x in gaps]}],
-           "notes": "Different populations: listings of units for rent in a quarter (all rental dwelling types in CMA) vs the stock average of purpose-built rental apartments (3+ units).", "sourceIds": [AS, CM]}
+           "notes": "Different populations: two-bedroom apartments listed in a quarter vs the stock average of purpose-built rental apartments (3+ units).", "sourceIds": [AS, cm_source]}
     q19 = y2019[0]
     sl_cmas = sorted(((names[p], ask(p, "1br", q19), ask(p, "1br", latest), p) for p in covered if ask(p, "1br", q19) is not None), key=lambda t: -t[2])
     slope = {"id": "asking-1br-slope", "type": "slope", "title": f"1-bedroom asking rent: {quarter_label(q19)} to {quarter_label(latest)}",
@@ -186,24 +195,24 @@ def build(ask_ctx, cmhc_ctx, cpi_ctx, mbm_ctx, today: str):
         "dek": f"What a new lease costs on listing sites in {quarter_label(latest)}, how it moved in the past year and since 2019, and how it compares with CMHC's survey of rents actually charged.",
         "findings": [f1, f2, f3, f4, f5], "charts": [bar1, line, slope, dot],
         "interpretation": [
-            "For a first apartment, the asking rent is the number to budget with: it reflects units a newcomer can actually apply for today. The lowest asking rents here are in Quebec (Sherbrooke, Québec City), parts of the Prairies (Regina, Edmonton) and some Atlantic cities (Saint John), while Halifax is among the higher-rent places; the ranking is only about price, not wages, job availability or vacancy.",
+            "The quarterly average describes past listings. Check current listings and included utilities before budgeting. The lowest asking rents here are in Quebec (Sherbrooke, Québec City), parts of the Prairies (Regina, Edmonton) and some Atlantic cities (Saint John), while Halifax is among the higher-rent places; the ranking is only about price, not wages, job availability or vacancy.",
             "The CMHC average covers all units in purpose-built rental buildings, including long-standing tenancies whose rent only changes at renewal (and, in some provinces, within increase limits), so it describes a different, slower-moving part of the market than new listings; the CPI rent index likewise tracks rents of the existing rental stock.",
             "A fall in asking rents over a year does not mean cheap housing is easy to find: check vacancy rates (CMHC) alongside, and view listings directly.",
         ],
         "methodology": [
             "Asking rents: StatCan table 46-10-0092-01 (experimental Quarterly Rent Statistics), average asking rent for apartments by bedroom count in each CMA, rounded to $10 by StatCan; Ottawa and Gatineau use the Ontario and Quebec parts of the CMA.",
             "Change since 2019 compares the latest quarter with the mean of the four 2019 quarters; 1-year change compares with the same quarter a year earlier.",
-            f"CMHC: Rental Market Survey, {cmhc_label}, average rent by bedroom type for private apartments in structures of 3+ units, per centre (CMA/CA); the asking-vs-CMHC comparison uses asking rent for {quarter_label(q2025_4)} (the quarter containing the October survey) to match timing.",
+            f"CMHC: {cmhc_sample_year} Rental Market Survey workbook, {cmhc_label} column, average rent by bedroom type for private apartments in structures of 3+ units, per centre (CMA/CA); the asking-vs-CMHC comparison uses asking rent for {quarter_label(matched_q4)} (the quarter containing the October survey) to match timing.",
             "CPI: 12-month change in 'rented accommodation' (the rent sub-index published at city level), table 18-10-0004-01, latest month.",
         ],
         "limitations": [
             "Asking rents are advertised prices from online platforms, not signed leases; they exclude subsidised units, lease transfers and short-term rentals, and coverage varies by city and size of rental market.",
-            "StatCan flags 2025-Q2 and Q3 estimates as modelled (one platform unavailable); year-on-year changes use 2025-Q2 as the comparison quarter and are indicative.",
+            "StatCan flags 2025-Q2 and Q3 estimates as modelled (one platform unavailable); comparisons involving those quarters require caution.",
             "Experimental series starting 2019: early-2019 estimates may be less well-covered; percentage rises since 2019 are nominal.",
             "CMHC covers purpose-built rental structures of 3+ units only; asking rents cover all listed rental apartments in the CMA. The two are not the same population and the gap is not an error measure.",
-            "Not covered by StatCan asking rents: Charlottetown, Brandon, Whitehorse, Yellowknife, Iqaluit (CMHC covers Charlottetown and Yellowknife only). CPI is a price-change measure and is published for only some cities.",
+            "Not covered by StatCan asking rents: Charlottetown, Brandon, Whitehorse, Yellowknife, Iqaluit (this CMHC import covers Charlottetown and Yellowknife among these five). CPI is a price-change measure and is published for only some cities.",
         ],
-        "sourceIds": [AS, CM, CP], "relatedPlaceIds": sorted(set(sum([f["placeIds"] for f in (f1, f2, f3, f4, f5)], []))), "computedAt": today,
+        "sourceIds": [AS, cm_source, CP], "relatedPlaceIds": sorted(set(sum([f["placeIds"] for f in (f1, f2, f3, f4, f5)], []))), "computedAt": today,
     }
 
     # ---------------------------------------------------------------- arrival-budget

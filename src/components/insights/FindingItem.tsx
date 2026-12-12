@@ -1,3 +1,5 @@
+import { useCore } from '../../data/core';
+import { WAGE_LAYER_KEY } from '../../lib/layers';
 import { Link } from 'react-router-dom';
 import type { Finding, Place } from '../../types/contract';
 import { chartDecimals } from '../../charts/text';
@@ -47,7 +49,8 @@ export interface FindingItemProps {
 export function FindingItem({ finding: f, n, placeById }: FindingItemProps) {
   const places = [...new Set(f.placeIds)].filter((id) => placeById.has(id));
   const compare = compareTheseHref(places);
-  const canMap = !!f.metricId || places.length > 0;
+  const { metricById } = useCore();
+  const canMap = f.metricId === WAGE_LAYER_KEY ? !!f.mapParams?.noc : !!f.metricId && metricById.get(f.metricId)?.mapLayer;
   return (
     <li className="finding" id={`finding-${f.id}`}>
       <p className="finding__num mono" aria-hidden="true">

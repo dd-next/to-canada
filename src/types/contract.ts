@@ -253,7 +253,7 @@ export interface ProgramRecord {
   purpose: string;
   audience: string;
   geography: string;
-  /** Places this applies to (community pilots, regional streams). Empty = province-wide. */
+  /** Explicit place matches. An empty list can mean an unmapped community. See programMatchesPlace for scope. */
   placeIds?: string[];
   majorConditions: string[];
   jobOfferRequired: 'yes' | 'no' | 'conditional' | 'varies' | 'not_applicable' | 'unknown';

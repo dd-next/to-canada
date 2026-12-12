@@ -36,6 +36,20 @@ assert.equal(computeBudget({ takeHomeMonthly: 1000, savings: null, recurring: [L
 assert.equal(computeBudget({ takeHomeMonthly: 0, savings: 1000, recurring: [L('rent', 900)], oneTime: [L('deposit', 1500)] }).runwayNoIncome.kind, 'exhausted');
 ok('missing savings / exhausted');
 
+r = computeBudget({ takeHomeMonthly: 4500, savings: 1000, recurring: [L('rent', 1900)], oneTime: [L('travel', 1500)] });
+assert.equal(r.monthlyBalance, 2600);
+assert.equal(r.savingsAfterArrival, -500);
+assert.equal(r.runwayWithIncome.kind, 'exhausted');
+assert.equal(r.runwayNoIncome.kind, 'exhausted');
+ok('monthly surplus cannot finance the initial shortfall');
+
+r = computeBudget({ takeHomeMonthly: 0.3, savings: 0.3, recurring: [L('rent', 0.1), L('other', 0.2)], oneTime: [L('travel', 0.1), L('fees', 0.2)] });
+assert.equal(r.monthlyBalance, 0);
+assert.equal(r.savingsAfterArrival, 0);
+assert.equal(r.runwayWithIncome.kind, 'not_drawn');
+assert.equal(r.runwayNoIncome.kind, 'exhausted');
+ok('cent totals prevent phantom deficits at break-even');
+
 // 6. Negative or NaN inputs are clamped/ignored, never negative spending
 r = computeBudget({ takeHomeMonthly: -500, savings: NaN, recurring: [L('rent', -100), L('food', 200)], oneTime: [] });
 assert.equal(r.monthlySpending, 200); assert.equal(r.monthlyBalance, -200); assert.equal(r.savingsAfterArrival, null); ok('clamping');

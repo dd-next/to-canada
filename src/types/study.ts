@@ -138,7 +138,9 @@ export interface StudyPermits {
   latestMonth: string;
   byPlace: Record<string, PlacePermitFlow>;
   byProvince: Partial<Record<ProvinceCode, { sourceId: string; monthly: PermitCount[] }>>;
-  coverage: { firstMonth: string; lastMonth: string; national: number | null; matched: PermitRange; unmatched: PermitRange; matchedPercent: PermitRange; targetPercent: number };
+  coverage: { firstMonth: string; lastMonth: string; national: number | null; matched: PermitRange; unmatched: PermitRange; matchedPercent: PermitRange; targetPercent: number;
+    locationVolumes?: Partial<Record<'exclusiveToOnePlace' | 'sharedOrPartlyLocated' | 'outsideCoveredPlaces' | 'unresolvedWithoutLocatedCampus', PermitRange>>;
+  };
   historicalCoverage: { firstMonth: string; lastMonth: string; matchedPercent: PermitRange };
   annotations: { date: string; label: string; url: string }[];
 }

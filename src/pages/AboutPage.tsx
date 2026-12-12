@@ -7,7 +7,7 @@ import { formatDate, formatNumber } from '../lib/format';
 const PRINCIPLES = [
   {
     title: 'Official sources',
-    body: 'Every number links to the table it came from — publisher, table ID, reference period and the day we retrieved it.',
+    body: 'City indicators cite their publishers and reference periods. Job postings and the community services catalogue identify their own sources.',
   },
   {
     title: 'Missing stays missing',
@@ -19,7 +19,7 @@ const PRINCIPLES = [
   },
   {
     title: 'Honest geography',
-    body: 'A Toronto figure describes the Toronto CMA, not Mississauga on its own. Regional and province-wide values say so.',
+    body: 'Toronto usually means the whole metropolitan area. Municipal estimates, regional values and province-wide figures carry their own labels.',
   },
 ];
 
@@ -96,7 +96,7 @@ export default function AboutPage() {
           <div className="prose">
             <p>
               This is an independent project. It is not affiliated with the Government of Canada or with any organisation whose data it uses, and nothing here is
-              immigration or financial advice. There are no ads, accounts or tracking; saved places, comparisons and budget inputs stay in your browser.
+              immigration or financial advice. There are no ads, accounts or tracking; saved places, comparisons and budget inputs stay in your browser unless you choose to share a link containing them.
             </p>
             <p>
               <ButtonLink to="/sources" variant="outline" iconRight="arrowRight">
@@ -111,7 +111,7 @@ export default function AboutPage() {
         <div className="principles__inner">
           <Kicker>Data principles</Kicker>
           <h2 id="about-principles" className="h2">
-            Four rules every number follows.
+            How to read the figures
           </h2>
           <ol className="principles__grid">
             {PRINCIPLES.map((p, i) => (

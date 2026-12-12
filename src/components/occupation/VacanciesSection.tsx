@@ -83,7 +83,7 @@ export function VacanciesSection({ occupation, place, vacancies, wages }: Vacanc
   return (
     <div className="occ-vac">
       <div className="ppanel occ-vac__occ">
-        <p className="ppanel__title">{occupation.title} in {place.name}</p>
+        <p className="ppanel__title">{vac ? partHeading(vac) : occupation.title}</p>
         <OccupationVacancies occupation={occupation} vac={vac} where={info.wholeProvince ? regionWhere : 'this region or its province'} status={status.vacancies} period={table.occupationPeriod} />
         <p className="ppanel__note">
           Statistics Canada publishes vacancies by occupation but no vacancy rate: a rate needs the number of employees in the occupation, which this survey does not report by occupation. The rate beside this is for all occupations.
@@ -150,7 +150,7 @@ export function VacanciesSection({ occupation, place, vacancies, wages }: Vacanc
         <div className="occ-vac__pair">
           <Stat
             size="lg"
-            label="Average offered hourly wage (advertised)"
+            label={wage && !wage.exact ? `Average offered hourly wage · wider group ${wage.code}` : 'Average offered hourly wage'}
             value={wage?.value ?? null}
             unit="CAD_hour"
             decimals={2}
@@ -177,7 +177,9 @@ export function VacanciesSection({ occupation, place, vacancies, wages }: Vacanc
           </Stat>
         </div>
         <p className="ppanel__text occ-vac__why">
-          <strong>Why they differ.</strong> The offered wage is what employers report paying for positions they are trying to fill right now (when a range is advertised, its lowest value). The Job Bank figure is the median wage of people already working in the occupation. The two cover different people and different periods, so either can be higher; neither is a prediction of what you would be paid.
+          <strong>How to read these figures.</strong> The survey averages the hourly rates employers offered in {formatPeriod(table.occupationPeriod, 'quarter')}, using the low end of any advertised range. Job Bank reports the median for people already working in this occupation.
+          {jbAnnual && ' Job Bank reports annual pay here. Comparing it with an hourly offer requires hours and weeks worked.'}
+          {' '}The groups, places and periods can differ. Neither figure predicts your starting pay.
         </p>
         <SourceNote sourceId={[table.occupationSourceId, ...(wages.data ? [wages.data.sourceId] : [])]} period={null} />
       </div>
@@ -189,7 +191,7 @@ function PartLevel({ part, occupation, what }: { part: ResolvedPart; occupation:
   return (
     <div className="occ-vac__level">
       <p>
-        <Badge variant="neutral">{part.exact ? 'This occupation' : 'Wider group'}</Badge> {partHeading(part)}
+        <Badge variant="neutral">{part.exact ? 'This occupation' : 'Wider group'}</Badge> {what === 'wage' && partHeading(part)}
       </p>
       {!part.exact && (
         <p>
@@ -206,7 +208,7 @@ function OccupationVacancies({ occupation, vac, where, period, status }: { occup
   return (
     <Stat
       size="lg"
-      label="Job vacancies"
+      label={vac && !vac.exact ? 'Job vacancies across the wider group' : 'Job vacancies'}
       value={vac?.value ?? null}
       unit="count"
       period={vac ? period : null}

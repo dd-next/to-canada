@@ -25,6 +25,23 @@ class FreshnessIntegrity(unittest.TestCase):
         self.assertIn('Review due', freshness.check({'id': 'reg-ece-bc'})['note'])
         self.assertNotIn('Review due', freshness.check(fresh)['note'])
 
+    def test_older_cmhc_catalog_does_not_confirm_current_edition(self):
+        with patch.object(freshness, "fetch_text", return_value="rmr-canada-2025-en.xlsx"):
+            result = freshness.check_cmhc({"id": "cmhc-rms-2026", "url": "https://example.com"})
+            self.assertEqual(result["status"], "unknown")
+
+    def test_embedded_neighbourhood_sources_are_discovered_once(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            city = root / "neighbourhoods"
+            city.mkdir()
+            (city / "sources.json").write_text('[{"id":"a","retrievedAt":"2026-01-01"}]')
+            (city / "test.json").write_text('{"sources":[{"id":"b"},{"id":"a","retrievedAt":"2026-02-01"}]}')
+            with patch.object(freshness, "PROCESSED", root):
+                records = freshness.load_sources()
+                self.assertEqual(len(records), 2)
+                self.assertEqual({r["id"]: r.get("retrievedAt") for r in records}, {"a": "2026-02-01", "b": None})
+
     def test_statcan_empty_success_is_unknown(self):
         with patch.object(freshness, 'fetch_json', return_value=[{'status': 'SUCCESS', 'object': {}}]):
             self.assertEqual(freshness.check_statcan(STATCAN)['status'], 'unknown')

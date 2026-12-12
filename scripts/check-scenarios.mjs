@@ -17,8 +17,8 @@ try {
     export { mbmScale, mbmMonthly } from './src/model/budget';
   `, resolveDir: process.cwd(), loader: 'ts' }, outfile: join(out, 'checks.mjs'),
   bundle: true, format: 'esm', platform: 'node', define: { 'import.meta.env': '{}' }, logLevel: 'error' });
-  const { DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo,
-    mbmScale, buildMetricLayer, buildWageLayer, buildRentShareLayer, bestWorst, withNavigationContext } = await import(join(out, 'checks.mjs'));
+  const { DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo, mbmCaveat, buildModel,
+    mbmScale, buildLayerCatalog, resolveLayer, buildMeasures, buildMetricLayer, buildWageLayer, buildRentShareLayer, bestWorst, withNavigationContext } = await import(join(out, 'checks.mjs'));
   const recipient = { ...DEFAULT_SCENARIO, income: 9000, savings: 100000, noc: '21231',
     rent: { key: 'toronto|1 bedroom', value: 999 }, mbm: { food: 700 }, user: { childcare: 2000 }, oneTime: { travel: 4000 } };
   const sender = { ...DEFAULT_SCENARIO, placeId: 'toronto', household: 2, unit: '2 bedroom', noc: '31301' };
@@ -98,6 +98,31 @@ try {
 
   const places = JSON.parse(readFileSync('public/data/places.json', 'utf8'));
   const chosen = ['toronto', 'vancouver', 'calgary', 'whitehorse'].map((id) => places.find((p) => p.id === id));
+  const roomScenario = decodeScenario(new URLSearchParams('place=toronto&unit=room'), recipient);
+  assert.equal(roomScenario.unit, 'Room');
+  assert.equal(publicBudgetParams(roomScenario).get('unit'), 'room');
+  assert.equal(encodeScenario(roomScenario).has('rent'), false);
+  const roomOverride = { ...roomScenario, rent: { key: 'toronto|Room', value: 1000 } };
+  assert.deepEqual(decodeScenario(encodeScenario(roomOverride), DEFAULT_SCENARIO), roomOverride);
+  const examples = [['room', 'Room', 950], ['studio', 'Studio', 1500], ['1br', '1 bedroom', 1800]];
+  const metrics = examples.map(([slug, unitType]) => ({
+    id: `rent_asking_${slug}`, label: `Asking rent, ${unitType}`, shortLabel: `Asking rent, ${unitType}`,
+    mapLayer: true, category: 'housing', dims: { family: 'rent_asking', unitType }, unit: 'CAD_month',
+    sourceIds: ['statcan-test'], periodType: 'quarter', higherIs: 'worse',
+  }));
+  const catalog = buildLayerCatalog(metrics);
+  assert.equal(resolveLayer(catalog, 'rent_asking', 'room').metric.id, 'rent_asking_room');
+  assert.equal(resolveLayer(catalog, null, null).metric.id, 'rent_asking_1br');
+  const cells = new Map(metrics.map(({ id }, i) => [id, { placeId: 'toronto', metricId: id, value: examples[i][2],
+    period: '2026-Q2', geo: chosen[0].geo.cma, sourceId: 'statcan-test' }]));
+  const housing = { metrics, places: chosen, obsIndex: new Map([['toronto', cells]]) };
+  assert.equal(buildModel(housing, chosen[0], roomScenario).rent.value, 950);
+  assert.deepEqual(buildMeasures(housing, 'Room', null, undefined).map(m => m.id), ['rent_asking_room']);
+  cells.delete('rent_asking_room');
+  assert.equal(buildModel(housing, chosen[0], roomScenario).rent.value, null);
+  assert.equal(buildModel(housing, chosen[0], roomOverride).rent.value, 1000);
+  ok('rooms are distinct from studios and apartment overrides in Explore, Budget, Compare and share links');
+
   const metric = { id: 'test_unemployment', label: 'Unemployment', unit: 'percent', higherIs: 'worse', sourceIds: ['statcan-test'], basis: 'seasonally adjusted', periodType: 'month' };
   const observations = chosen.map((p, i) => ({ placeId: p.id, metricId: metric.id, value: i + 4, period: '2026-09',
     geo: p.id === 'whitehorse' ? p.geo.province : p.geo.cma, sourceId: 'statcan-test', flags: p.id === 'whitehorse' ? ['provincial_value'] : [] }));
@@ -146,6 +171,25 @@ try {
   const core = { obsIndex: new Map([['iqaluit', new Map([['cost_mbm_food', mbmObs]])]]) };
   assert.equal(mbmInfo(core, iq, 5)[0].estimate, 5000);
   ok('Nunavut data reference household is applied in the actual budget adapter');
+  assert.match(mbmCaveat([], iq), /Inuusiqattiarniq/);
+  assert.match(mbmCaveat([{ obs: { note: 'ASSUMPTION: area' } }], chosen[0]), /assumption/);
+  const manual = { ...DEFAULT_SCENARIO, income: 3000, savings: 12000, rent: { key: '|1 bedroom', value: 1500 },
+    mbm: { food: 420, clothing: 50, transport: 0, communication: 80, other: 250 }, user: { utilities: 140.5 } };
+  assert.deepEqual(decodeScenario(encodeScenario(manual), recipient), manual);
+  assert.equal(encodeScenario(manual, { placeIds: ['toronto'] }).has('rent'), false);
+  const model = buildModel(core, null, manual);
+  assert.equal(model.result.monthlySpending, 2440.5);
+  assert.equal(model.result.monthlyBalance, 559.5);
+  assert.equal(model.rent.overridden, true);
+  ok('manual budget accepts unassigned rent and separate utilities, scoped to the correct share link');
+
+  const incomplete = buildModel({ ...core, metrics: [] }, iq, { ...manual, rent: { key: 'iqaluit|1 bedroom', value: 1500 }, mbm: {} });
+  assert.equal(incomplete.result.missingRequiredRecurring.length, 4);
+  assert.equal(incomplete.result.monthlyBalance, null);
+  assert.equal(incomplete.result.runwayWithIncome.kind, 'unknown');
+  assert.equal(incomplete.result.runwayNoIncome.kind, 'unknown');
+  ok('missing basket components block full totals and both runway estimates');
+
   console.log(`${checks} scenario/comparability checks passed`);
 } finally {
   rmSync(out, { recursive: true, force: true });

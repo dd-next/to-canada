@@ -652,7 +652,7 @@
     "id": "labour-rate-spread",
     "kind": "observation",
     "headline": "Unemployment ranges from 3.7% in Québec City to 8.9% in Windsor (three months to 2026-11)",
-    "detail": "Across 23 CMAs the seasonally adjusted three-month average unemployment rate runs from 3.7% (Québec City) to 8.9% (Windsor); the middle is about 6.5%. Employment rates (share of everyone 15+ who is working) range from 57.8% in London to 66.7% in Calgary, which also reflects age structure and who is in the labour force. Ottawa-Gatineau parts are shown separately from whole-CMA ranks. Differences of one point or less between nearby cities are often within sampling error.",
+    "detail": "Across 24 CMAs the seasonally adjusted three-month average unemployment rate runs from 3.7% (Québec City) to 8.9% (Windsor); the middle is about 6.5%. Employment rates (share of everyone 15+ who is working) range from 57.8% in London to 66.7% in Calgary, which also reflects age structure and who is in the labour force. Ottawa-Gatineau parts are shown separately from whole-CMA ranks. Differences of one point or less between nearby cities are often within sampling error.",
     "stat": {
      "value": 5.2,
      "unit": "pp",
@@ -676,7 +676,7 @@
    {
     "id": "labour-yoy-change",
     "kind": "calculation",
-    "headline": "Compared with a year earlier, unemployment fell in 15 of 23 places and rose in 8, but only 2 changes are clearly larger than sampling noise",
+    "headline": "Compared with a year earlier, unemployment fell in 16 of 24 places and rose in 8, but only 2 changes are clearly larger than sampling noise",
     "detail": "Changes beyond 1.96 standard errors: Winnipeg -1.4 pp, Montréal +1.0 pp. Every other change is small relative to the survey's sampling error and should not be read as a trend. Both values are three-month moving averages, so a one-month swing is dampened and consecutive months overlap.",
     "stat": {
      "value": 2,
@@ -761,6 +761,11 @@
         "x": "Abbotsford–Mission",
         "y": 6.7,
         "placeId": "abbotsford-mission"
+       },
+       {
+        "x": "St. John's",
+        "y": 6.5,
+        "placeId": "st-johns"
        },
        {
         "x": "Moncton",
@@ -941,6 +946,12 @@
         "x": "Toronto",
         "y": -0.8,
         "placeId": "toronto",
+        "label": "within sampling error"
+       },
+       {
+        "x": "St. John's",
+        "y": -1.0,
+        "placeId": "st-johns",
         "label": "within sampling error"
        },
        {
@@ -3335,7 +3346,7 @@
   ],
   "limitations": [
    "The LFS is a sample survey; estimates for small metros are volatile and Statistics Canada rounds to one decimal. Levels and changes are not forecasts.",
-   "Rates describe all residents 15+, including students, retirees and people outside the labour force, and say little about opportunities for a specific occupation or for people who are not yet in Canada.",
+   "The unemployment rate uses the labour force aged 15 and over as its denominator. The employment and participation rates use the population aged 15 and over. None measures job prospects for a specific occupation or for people who are still abroad.",
    "For Nunavut the published seasonally adjusted values equal the unadjusted values in every month since 2019 (and in about a third of months for the Northwest Territories), so the SA label is largely nominal there."
   ],
   "sourceIds": [
@@ -3344,17 +3355,33 @@
    "statcan-14-10-0462-01"
   ],
   "relatedPlaceIds": [
+   "abbotsford-mission",
    "calgary",
+   "edmonton",
+   "fredericton",
    "gatineau",
+   "halifax",
+   "hamilton",
    "kelowna",
+   "kitchener-waterloo",
    "london",
+   "moncton",
    "montreal",
    "ottawa",
    "quebec-city",
+   "regina",
+   "saint-john",
+   "saskatoon",
+   "sherbrooke",
+   "st-johns",
+   "sudbury",
+   "thunder-bay",
    "toronto",
    "vancouver",
-   "windsor"
+   "victoria",
+   "windsor",
+   "winnipeg"
   ],
-  "computedAt": "2026-12-07T23:54:59+00:00"
+  "computedAt": "2026-12-12T05:30:11+00:00"
  }
 ]

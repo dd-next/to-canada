@@ -1,3 +1,4 @@
+import { studyReviewCurrent } from '../../lib/studyReview';
 import { formatCAD, formatDate } from '../../lib/format';
 import { provinceName } from '../../lib/places';
 import { fundsDifference, type BiometricsChoice, type StudentInputs, type TuitionLevel } from '../../model/student';
@@ -52,7 +53,7 @@ export function StudentArrival({ settings, edit, data, place, calculation, house
     <p>{settings.biometrics === 'family' && people < 2 ? 'Enter the accompanying family members to use the family cap.'
       : biometrics.amount === null ? 'Check whether new biometrics are required to complete the arrival total.'
       : <>Biometrics {settings.biometrics === 'family' ? 'family maximum' : 'fee'} <strong>{formatCAD(biometrics.amount)}</strong> <OriginBadge origin={biometrics.origin} /></>}</p>
-    {data?.sources.fees.status === 'partial' && <p role="status">The IRCC fee schedule needs review. Check the current fees directly.</p>}
+    {data && !studyReviewCurrent(data.sources.fees) && <p role="status">The IRCC fee schedule needs review. Check the current fees directly.</p>}
     {data && <p className="field__hint"><OfficialLink source={data.sources.fees}>IRCC fee list</OfficialLink> · <a href={data.sources.biometrics.url}>Who needs biometrics</a></p>}
   </div>;
 }
@@ -76,14 +77,14 @@ export function StudentMinimum({ data, place, calculation, after }: {
     <h3 className="h3" id="ircc-living-minimum">IRCC minimum for a study permit application</h3>
     {!place ? <p>Choose a place to see the applicable financial guidance.</p> : place.province === 'QC'
       ? <p>Quebec sets its own financial requirements. {data && <a href={data.sources.quebec.url}>Check Quebec’s required financial capacity (MIFI)</a>}.</p>
-      : data?.sources.funds.status === 'partial' ? <p>The living-expense schedule needs review. <a href={data.sources.funds.url}>Check the current IRCC amounts</a>.</p>
+      : data && !studyReviewCurrent(data.sources.funds) ? <p>The living-expense schedule needs review. <a href={data.sources.funds.url}>Check the current IRCC amounts</a>.</p>
       : <>
         <p>Outside Quebec, the annual living-expense amount for {calculation.people} {calculation.people === 1 ? 'person' : 'people'} is <strong>{formatCAD(calculation.minimum)}</strong>.
           {data && <> Applies to applications from {formatDate(data.effectiveFrom)}.</>} Tuition and transportation to and from Canada are additional.</p>
         {difference === null ? <p>Enter savings and complete the one-time costs to compare your remaining funds.</p>
           : <p>Savings after one-time costs are <strong>{formatCAD(after)}</strong>. {difference === 0 ? 'This equals the published living-expense amount.'
             : <>That is <strong>{formatCAD(Math.abs(difference))} {difference > 0 ? 'above' : 'below'}</strong> the published living-expense amount.</>}</p>}
-        <p className="field__hint">This compares two amounts. IRCC assesses the evidence you provide for your application. {data && <OfficialLink source={data.sources.funds}>IRCC proof of financial support</OfficialLink>}</p>
+        <p className="field__hint">This comparison uses only costs entered above and assumes no earnings from work in Canada. Include return travel and any additional family application fees. IRCC assesses the evidence you provide. {data && <OfficialLink source={data.sources.funds}>IRCC proof of financial support</OfficialLink>}</p>
       </>}
   </section>;
 }

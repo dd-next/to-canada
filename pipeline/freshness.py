@@ -56,8 +56,12 @@ def day(s: str | None) -> str:
 def load_sources() -> list[dict]:
     """All SourceRecords across domains, one per id (the most recently retrieved wins)."""
     by_id: dict[str, dict] = {}
-    for f in sorted(PROCESSED.glob("*/sources.json")):
-        for s in json.loads(f.read_text(encoding="utf-8")):
+    # Most cities embed the source records in the neighbourhood bundle itself.
+    files = sorted(PROCESSED.glob("*/sources.json"))
+    files.extend(p for p in sorted((PROCESSED / "neighbourhoods").glob("*.json")) if p.name != "sources.json")
+    for f in files:
+        body = json.loads(f.read_text(encoding="utf-8"))
+        for s in (body if f.name == "sources.json" else body["sources"]):
             prev = by_id.get(s["id"])
             if prev is None or (s.get("retrievedAt") or "") > (prev.get("retrievedAt") or ""):
                 by_id[s["id"]] = s
@@ -183,6 +187,8 @@ def check_cmhc(s: dict) -> dict:
         return result(s, "manual_update_required", None, None,
                       "Official CMHC catalog did not expose recognizable edition workbooks. A manual catalog review is required; a guessed URL returning 404 is not proof of freshness.")
     newest = max(years)
+    if newest < edition:
+        return result(s, "unknown", f"October {newest}", None, "Catalog predates the stored CMHC edition. Check the publisher before updating.")
     return result(s, "newer_available" if newest > edition else "current", f"October {newest}", None,
                   f"Newest workbook edition linked by the official CMHC catalog: {newest}; stored edition: {edition}.")
 
@@ -280,7 +286,7 @@ def check(s: dict) -> dict:
         return check_cmhc(s)
     if TABLE_RE.match(s.get("tableId") or ""):
         return check_statcan(s)
-    return result(s, "manual_update_required", None, None, "Web page read by hand; no machine-readable release signal. Re-read when refreshing programs.")
+    return result(s, "manual_update_required", None, None, "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.")
 
 
 def main() -> int:

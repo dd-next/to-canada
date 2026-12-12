@@ -9,9 +9,17 @@ import pandas as pd
 import income
 import retention
 import insights
+import programs
 
 
 class PeriodChecks(unittest.TestCase):
+    def test_earlier_intake_does_not_set_current_program_status(self):
+        nwt = next(r for r in programs.build() if r["id"] == "nt-nwtnp")
+        if nwt["lastChecked"] != "2026-11-05":
+            self.skipTest("The NWT source has been reviewed since the 2025 intake notice")
+        self.assertIn("2025 intake", " ".join(nwt["majorConditions"]))
+        self.assertNotIn("status", nwt)
+
     def test_verified_constant_dollar_basis_and_schema_drift(self):
         self.assertEqual(income.price_base_year({'footnote': [{'footnotesEn': 'Income values are adjusted to 2024 constant dollars.'}]}), '2024')
         with self.assertRaises(ValueError):

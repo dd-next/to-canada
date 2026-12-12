@@ -36,8 +36,8 @@ def obs(place_id: str, metric_id: str, value, period: str, geo_ref: dict, source
     o = {"placeId": place_id, "metricId": metric_id, "value": value, "period": str(period), "geo": geo_ref,
          "sourceId": source_id}
     fl = sorted(set(flags or []))
-    if value is None and not fl:
-        fl = ["not_available"]
+    if value is None and not set(fl).intersection({"not_available", "suppressed", "too_unreliable", "small_sample"}):
+        fl = sorted([*fl, "not_available"])
     if fl:
         o["flags"] = fl
     if note:

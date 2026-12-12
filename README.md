@@ -1,9 +1,9 @@
-# Northward
+# to Canada
 
 An English-language explorer of Canadian cities for people deciding where to
 move, what work to pursue and what life they could afford — with city statistics drawn from
 official open data (Statistics Canada, CMHC, ESDC Job Bank, IRCC, ECCC and
-provincial/community program pages). "Northward" is a working name; set
+provincial/community program pages). Set
 `VITE_PRODUCT_NAME` to change it.
 
 Independent project. Not affiliated with the Government of Canada or any
@@ -300,23 +300,26 @@ The CRS checks are included in `check:model`. See
 [CRS calculation and verification](docs/CRS_CALCULATOR.md) for the rules version,
 source provenance and the two disclosed IRCC calculator discrepancies.
 
-### Sources actually ingested (snapshot of 2026-11-05)
+### Core sources in the 2026-12-12 snapshot
+
+See the [platform audit](docs/PLATFORM_AUDIT.md) for source checks, corrections,
+coverage by place and remaining gaps. Release and observation dates vary by series.
 
 * **Statistics Canada** (Web Data Service full-table CSVs): asking and paid rents
-  46-10-0092-01 (to 2026-Q2); CPI 18-10-0004-01 (to 2026-09); MBM thresholds
+  46-10-0092-01 (to 2026-Q2); CPI 18-10-0004-01 (to 2026-10); MBM thresholds
   11-10-0066-01 (2025, 2023 base) and 11-10-0104-01; LFS by CMA 14-10-0459-01
-  (3-month moving average, seasonally adjusted, to 2026-09), territories
+  (3-month moving average, seasonally adjusted, to 2026-11), territories
   14-10-0292-01, economic regions 14-10-0462-01; immigrant income 43-10-0030-01
   and retention 43-10-0022-01 (tax years to 2023, 2023 constant dollars);
-  population estimates 17-10-0148-01; 2021 Census tables 98-10-0002/-0003/-0005/
+  area and municipality estimates 17-10-0148-01 and 17-10-0155-01, 2021 Census tables 98-10-0002/-0003/-0005/
   -0030/-0038/-0175/-0227/-0308/-0457; NOC 2021 V1.0; 2021 cartographic boundary
   files via geo.statcan.gc.ca.
-* **CMHC** Rental Market Survey, October 2025 (average rent by bedroom type,
+* **CMHC** Rental Market Survey, October 2026 (average rent by bedroom type,
   vacancy).
-* **ESDC Job Bank** wages, 2025 edition (revised 2025-11-19), by NOC and
+* **ESDC Job Bank** wages, 2026 edition (released 2026-11-18), by NOC and
   economic region; verified Job Bank search URLs.
 * **IRCC** permanent residents by province/territory and CMA of intended
-  destination, Jan 2015 – Aug 2026 (open.canada.ca); program pages on canada.ca.
+  destination, Jan 2015 – Sep 2026 (open.canada.ca); program pages on canada.ca.
 * **ECCC** Canadian Climate Normals 1991–2020 (station pages), one reference
   station per place.
 * **Provincial and community program pages** (BC, AB, SK, MB, ON, QC, NB, NS,
@@ -324,14 +327,13 @@ source provenance and the two disclosed IRCC calculator discrepancies.
 
 ### Coverage
 
-31 places: 26 CMAs (Ottawa and Gatineau as the Ontario and Quebec parts of
-Ottawa–Gatineau), 4 census agglomerations (Charlottetown, Brandon, Whitehorse,
-Yellowknife) and Iqaluit (city). 28 places have at least five of six headline
-measures. Gaps stay visible: StatCan asking rents exist for the 26 CMAs only;
-CMHC has no Brandon, Whitehorse or Iqaluit centre; LFS values for
-Charlottetown, Brandon and the territories are provincial/regional (flagged);
-several climate stations publish no snowfall; Iqaluit has population and
-climate only among census/immigration measures.
+The 31 places cover 24 whole CMAs, the Ontario and Quebec parts of Ottawa–Gatineau,
+four census agglomerations (Charlottetown, Brandon, Whitehorse and Yellowknife)
+and the city of Iqaluit. StatCan asking rents cover the 24 whole CMAs and both
+parts, with some unit types missing. The CMHC import covers 28 centres and
+omits Brandon, Whitehorse and Iqaluit. LFS values for Charlottetown, Brandon and
+the territories come from larger regions. Some stations lack snowfall normals.
+Iqaluit has a municipal estimate and a Census count, with gaps for other Census measures.
 
 ## Key rules the product follows
 

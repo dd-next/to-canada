@@ -9,8 +9,9 @@ import { Disclosure } from '../components/ui/Disclosure';
 import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
+import { useJobsTime } from '../components/jobs/useJobsTime';
 import { JobDescription } from '../components/jobs/JobDescription';
-import { fold, JOBS_INDEX, searchText } from '../components/jobs/search';
+import { isListed, jobSearch, JOBS_INDEX } from '../components/jobs/search';
 import { OccupationFinder } from '../components/jobs/OccupationFinder';
 import { occupationForJobFilters, occupationProfilePath, PROFILE_LINK_TEXT } from '../lib/occupationLinks';
 import type { Occupation } from '../types/contract';
@@ -31,8 +32,9 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
   const collection = params.get('collection') ?? '';
   const mode = params.get('mode') ?? '';
   const field = params.get('field') ?? '';
+  const titleOnly = params.get('titleOnly') === '1';
   const international = params.get('international') === '1';
-  const filtering = Boolean(query || area || collection || mode || field || international);
+  const filtering = Boolean(query || area || collection || mode || field || international || titleOnly);
   const curated = occupationForJobFilters({ field, collection });
   const regulation = useJSON<RegulationTable>('regulation.json');
   const areaProvince = area ? places.find((p) => p.id === area)?.province ?? null : null;
@@ -42,24 +44,23 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
   ), [snapshot]);
 
   const results = useMemo(() => {
-    const words = fold(query).trim().split(/\s+/).filter(Boolean);
+    const matches = jobSearch(query, titleOnly);
     return sorted.filter((job) => {
-      if (job.validThrough && Date.parse(job.validThrough) <= now) return false;
-      if (area && !job.placeIds.includes(area)) return false;
+      if (!isListed(job, now, area)) return false;
       if (collection && !job.collections.includes(collection)) return false;
       if (mode && job.workplace !== mode) return false;
       if (field && !job.fields?.includes(field)) return false;
       if (international && !job.international) return false;
-      const text = searchText(job);
-      return words.every((word) => text.includes(word));
+      return matches(job);
     });
-  }, [sorted, query, area, collection, mode, field, international, now]);
+  }, [sorted, query, titleOnly, area, collection, mode, field, international, now]);
 
+  const retained = results.filter((job) => job.retrievedAt !== snapshot.checkedAt).length;
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const requested = Number(params.get('page'));
   const page = Number.isSafeInteger(requested) ? Math.max(1, Math.min(requested, pages)) : 1;
   const change = (key: string, value: string) => update({ [key]: value || null, page: null }, { replace: key === 'q' });
-  const clear = () => update({ q: null, area: null, collection: null, mode: null, field: null, international: null, page: null });
+  const clear = () => update({ q: null, titleOnly: null, area: null, collection: null, mode: null, field: null, international: null, page: null });
   const go = (number: number) => {
     update({ page: number === 1 ? null : number });
     heading.current?.focus();
@@ -77,7 +78,7 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
       </fieldset>}
       <div className="field jobs__search">
         <label className="field__label label" htmlFor="job-search">Search jobs</label>
-        <input id="job-search" type="search" placeholder="Role, employer or location" value={query} onChange={(e) => change('q', e.target.value)} />
+        <input id="job-search" type="search" placeholder={titleOnly ? 'Job title phrase' : 'Role, employer or location'} value={query} onChange={(e) => change('q', e.target.value)} />
       </div>
       <Select label="City area" value={area} onChange={(value) => change('area', value)}
         options={[{ value: '', label: 'Across Canada' }, ...places.map((p) => ({ value: p.id, label: p.name })).sort((a, b) => a.label.localeCompare(b.label))]} />
@@ -85,6 +86,10 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
         options={[{ value: '', label: 'All arrangements' }, ...['Remote', 'Hybrid', 'On-site'].map((v) => ({ value: v, label: v }))]} />
       <Select label="Source" value={collection} onChange={(value) => change('collection', value)}
         options={[{ value: '', label: 'All sources' }, ...Object.entries(snapshot.sources).map(([id, source]) => ({ value: id, label: source.name }))]} />
+      <label className="jobs__overseas">
+        <input type="checkbox" checked={titleOnly} onChange={(e) => change('titleOnly', e.target.checked ? '1' : '')} />
+        Match the phrase in job titles only
+      </label>
       {snapshot.internationalSearch && <label className="jobs__overseas">
         <input type="checkbox" checked={international} onChange={(e) => change('international', e.target.checked ? '1' : '')} />
         Open to applicants outside Canada
@@ -96,7 +101,8 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
       {areaProvince && <RegulationBadges table={regulation.data} target={{ noc: curated.noc }} provinces={[areaProvince]} placeId={area} title={null} />}
     </p>}
     <div className="jobs__summary">
-      <h2 ref={heading} tabIndex={-1} aria-live="polite">{formatNumber(results.length)} {results.length === 1 ? 'opening' : 'openings'}</h2>
+      <h2 ref={heading} tabIndex={-1} aria-live="polite">{formatNumber(results.length)} {results.length === 1 ? 'posting' : 'postings'}
+        {retained > 0 && ` · ${retained} carried over from earlier checks`}</h2>
       {filtering && <Button variant="ghost" size="sm" onClick={clear}>Clear filters</Button>}
     </div>
     {results.length === 0 && <EmptyState title="No matching openings">
@@ -120,6 +126,7 @@ function HiringConditions({ job }: { job: DirectoryPosting }) {
   return job.international && <div className="jobs__evidence">
     <Disclosure variant="plain" summary="Open to applicants outside Canada">
       <blockquote>{job.international.quote}</blockquote>
+      <p>Confirm eligibility with the employer. An invitation to apply does not guarantee sponsorship, a positive LMIA or a work permit.</p>
       <a className="link" href={job.international.url}>Read the hiring conditions</a>
     </Disclosure>
   </div>;
@@ -134,7 +141,7 @@ function OriginalPosting({ job, snapshot }: { job: DirectoryPosting; snapshot: J
   return <div className="jobs__action">
     <ButtonAnchor href={job.url} size="sm" aria-label={`View original posting for ${job.title} at ${job.employer}`}>View original posting</ButtonAnchor>
     {job.postedDate && <span>Published {formatDate(job.postedDate)}</span>}
-    {job.retrievedAt !== snapshot.checkedAt && <span>Last verified {formatDate(job.retrievedAt)}</span>}
+    <span>Last verified {formatDate(job.retrievedAt)}{job.retrievedAt !== snapshot.checkedAt && ' · Recheck availability'}</span>
   </div>;
 }
 
@@ -183,21 +190,7 @@ export default function JobsPage() {
   const { placeById } = useCore();
   const areaParam = params.get('area');
   const placeFilter = areaParam && placeById.has(areaParam) ? areaParam : null;
-  const postings = feed.data?.postings;
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    let next = Infinity;
-    for (const job of postings ?? []) {
-      if (!job.validThrough) continue;
-      const deadline = Date.parse(job.validThrough);
-      if (deadline > now && deadline < next) next = deadline;
-    }
-    if (next === Infinity) return;
-    const delay = Math.min(2_147_483_647, Math.max(0, next - Date.now() + 1));
-    const timer = window.setTimeout(() => setNow(Date.now()), delay);
-    return () => window.clearTimeout(timer);
-  }, [postings, now]);
-
+  const now = useJobsTime(feed.data);
   const daysSinceCheck = feed.data ? Math.floor((now - Date.parse(feed.data.checkedAt)) / 86_400_000) : 0;
   const collectionUnavailable = feed.data && Object.values(feed.data.sources).some((s) => !s.available);
   const selected = params.get('job');
@@ -220,7 +213,7 @@ export default function JobsPage() {
     back.delete('job');
     return <div className="page jobs jobs__detail" ref={reader} tabIndex={-1}>
       <Link className="link" to={{ pathname: '/jobs', search: serializeParams(back) }}>← Back to results</Link>
-      {job && (!job.validThrough || Date.parse(job.validThrough) > now) ? <article>
+      {job && isListed(job, now) ? <article>
         <SectionHeader level={1} kicker={job.employer} title={job.title}
           dek={[job.location, job.workplace].filter(Boolean).join(' · ')} />
         <JobDescription key={job.id} job={job} />
@@ -238,7 +231,7 @@ export default function JobsPage() {
     </div>;
   }
   return <div className="page jobs">
-    <SectionHeader level={1} title="Jobs in Canada" dek="Search Canadian openings, read the job descriptions here and apply through the original posting." />
+    <SectionHeader level={1} title="Jobs in Canada" dek="Search postings from selected Canadian job boards and employer sites. Confirm availability and apply through the original posting." />
     <section className="jobs__explore" aria-label="Explore an occupation">
       <OccupationFinder occupations={occupations.data} loading={occupations.loading} error={occupations.error} placeId={placeFilter} />
     </section>
@@ -250,7 +243,8 @@ export default function JobsPage() {
         <Disclosure variant="plain" summary="Sources and coverage">
           <p>We check job collections and employer career boards. Sources include {Object.entries(feed.data.sources).map(([id, source], i) =>
             <span key={id}>{i > 0 && ', '}<a className="link" href={source.url}>{source.name}</a>{!source.available && ' (refresh unavailable)'}</span>)}.
-            {' '}Each opening links to its original posting. Canada-wide roles appear under “Across Canada”.</p>
+            {' '}A posting can cover multiple positions or locations. City filters use recognized place names. “Across Canada” also includes postings without a city match.</p>
+          <p>For historical monthly counts and downloadable records, see the <a className="link" href="https://open.canada.ca/data/en/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072">official Job Bank postings archive</a>. Its records are separate from these search results.</p>
           {feed.data.internationalSearch && <p>The outside-Canada filter includes postings that explicitly invite overseas applications or offer work-permit support. Open the hiring conditions on a listing to see the exact wording.</p>}
         </Disclosure>
       </div>

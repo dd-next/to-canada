@@ -4,7 +4,7 @@
   "topic": "language_life",
   "title": "Language and daily life: French reach, commutes and household size",
   "question": "Which official language will I need day to day, and how do people get around?",
-  "dek": "2021 Census figures for each place's metropolitan area or agglomeration show where French is the working language, where both languages are common, and how commuting differs.",
+  "dek": "2021 Census figures for each place's metropolitan area or agglomeration show how many residents report speaking French or both official languages, and how commuting differs.",
   "findings": [
    {
     "id": "french-knowledge",
@@ -27,12 +27,12 @@
     "sourceIds": [
      "statcan-98-10-0175-01"
     ],
-    "calc": "lang_bilingual = 'English and French' / total population in private households (98-10-0175-01, total mother tongue, total age and gender); lang_french_knowledge = ('French only' + 'English and French') / total."
+    "calc": "lang_bilingual = 'English and French' / total population excluding institutional residents (98-10-0175-01, total mother tongue, total age and gender); lang_french_knowledge = ('French only' + 'English and French') / total."
    },
    {
     "id": "bilingual-outside-quebec",
     "kind": "calculation",
-    "headline": "Outside Quebec, Moncton (46%), Greater Sudbury (37%) and Ottawa (36%) have the most bilingual residents; the lowest is Abbotsford–Mission at 4%",
+    "headline": "Outside Quebec, Moncton (46%), Greater Sudbury (37%) and Ottawa (36%) have the largest bilingual shares; the lowest is Abbotsford–Mission at 4%",
     "detail": "Median share knowing both official languages across the 26 places outside Quebec is 7.9%. Ottawa (Ontario part) is 36% and Gatineau (Quebec part) 65% - the two parts of one CMA differ sharply. French knowledge here is self-reported conversational ability for all ages, including children in French-immersion schooling.",
     "placeIds": [
      "moncton",
@@ -41,7 +41,7 @@
      "ottawa",
      "gatineau"
     ],
-    "metricId": "lang_french_knowledge",
+    "metricId": "lang_bilingual",
     "sourceIds": [
      "statcan-98-10-0175-01"
     ],
@@ -51,7 +51,7 @@
     "id": "commute-modes",
     "kind": "calculation",
     "headline": "Transit carries 15–16% of commuters in Toronto, Montréal and Vancouver; no other place exceeds 10%, and cars carry 73–93% of commuters across the 30 places",
-    "detail": "Among workers with a usual place of work in May 2021 (pandemic conditions), car/truck/van was the main mode for 73% in Yellowknife up to 93% in Windsor. Walking or cycling peaks in Yellowknife (20%), Victoria (15%) and Whitehorse (9%). Toronto has the largest share of commutes of 45 minutes or more (22%), then Abbotsford–Mission (19%) and Vancouver (18%).",
+    "detail": "Among workers with a usual place of work or no fixed workplace address in May 2021 (pandemic conditions), car/truck/van was the main mode for 73% in Yellowknife up to 93% in Windsor. Walking or cycling peaks in Yellowknife (20%), Victoria (15%) and Whitehorse (9%). Toronto has the largest share of commutes of 45 minutes or more (22%), then Abbotsford–Mission (19%) and Vancouver (18%).",
     "stat": {
      "value": 15.6,
      "unit": "percent",
@@ -69,7 +69,7 @@
     "sourceIds": [
      "statcan-98-10-0457-01"
     ],
-    "calc": "Shares = main-mode count / total commuters with a usual place of work (98-10-0457-01; total time leaving, age, gender; statistic Count). Active = walked + bicycle. 45+ min = (45 to 59 + 60 minutes and over) / total."
+    "calc": "Shares = main-mode count / total commuters with a usual place of work or no fixed workplace address (98-10-0457-01; total time leaving, age, gender; statistic Count). Active = walked + bicycle. 45+ min = (45 to 59 + 60 minutes and over) / total."
    },
    {
     "id": "household-size",
@@ -94,7 +94,7 @@
     "id": "lang-french-ranked",
     "type": "bar_ranked",
     "title": "Residents who can speak French",
-    "subtitle": "Share of population in private households, 2021 Census (25% sample)",
+    "subtitle": "All ages excluding institutional residents, 2021 Census (100% data)",
     "unit": "percent",
     "series": [
      {
@@ -263,7 +263,7 @@
     "id": "lang-french-vs-bilingual",
     "type": "dot_compare",
     "title": "French knowledge versus English-and-French bilingualism",
-    "subtitle": "Share of population, 2021 Census (25% sample)",
+    "subtitle": "All ages excluding institutional residents, 2021 Census (100% data)",
     "unit": "percent",
     "series": [
      {
@@ -587,7 +587,7 @@
     "id": "commute-modes",
     "type": "dot_compare",
     "title": "How people commute",
-    "subtitle": "Main mode, % of workers with a usual place of work, May 2021 (25% sample)",
+    "subtitle": "Main mode, % of workers with a usual place of work or no fixed workplace address, May 2021 (25% sample)",
     "unit": "percent",
     "series": [
      {
@@ -1068,7 +1068,7 @@
     "id": "commute-modes-stacked",
     "type": "stacked_bar",
     "title": "How people get to work",
-    "subtitle": "Main commuting mode, % of workers with a usual place of work, May 2021 (25% sample)",
+    "subtitle": "Main commuting mode, % of workers with a usual place of work or no fixed workplace address, May 2021 (25% sample)",
     "unit": "percent",
     "series": [
      {
@@ -1696,31 +1696,30 @@
       ]
      }
     ],
-    "notes": "Universe: employed labour force aged 15+ with a usual place of work (excludes people working at home or with no fixed workplace). Census day was in May 2021, during COVID-19 restrictions. Other = 100% minus car, transit and walk/bicycle (motorcycle, taxi and other methods). Places ordered by transit share; places missing any share are omitted.",
+    "notes": "Universe: employed labour force aged 15+ with a usual place of work or no fixed workplace address (excludes people working at home). Census day was in May 2021, during COVID-19 restrictions. Other = 100% minus car, transit and walk/bicycle (motorcycle, taxi and other methods). Places ordered by transit share; places missing any share are omitted.",
     "sourceIds": [
      "statcan-98-10-0457-01"
     ]
    }
   ],
   "interpretation": [
-   "If you do not speak French, the Quebec places are the hardest to navigate in everyday settings, even though bilingualism is common in Montréal and the Gatineau part of Ottawa-Gatineau; outside Quebec, Moncton, Sudbury and Ottawa are the places where French is most usable in daily life.",
+   "The language figures describe self-reported conversational ability. Check the working language with an employer and service availability with local providers.",
    "Commute patterns reflect urban form: transit commuting is concentrated in the three largest metros, while in most other places the car dominates and long commutes are uncommon. Use this with rent data to judge whether living near work is affordable.",
    "These are area-wide shares (metropolitan area or agglomeration). Neighbourhood patterns within a metro, for example downtown versus suburbs, can differ sharply."
   ],
   "methodology": [
-   "Statistics Canada 2021 Census tables 98-10-0175-01 (knowledge of official languages), 98-10-0227-01 (language most often at home), 98-10-0457-01 (main mode and duration of commuting), 98-10-0308-01 (immigrant status) and 98-10-0038-01 (household size), each filtered to the place's CMA/CA DGUID (Ottawa and Gatineau: Ontario and Quebec parts).",
-   "Percentages are computed from published counts using the totals for all ages and genders; long-form counts are randomly rounded by Statistics Canada, so small differences (about one percentage point) should not be over-read."
+   "Statistics Canada 2021 Census tables 98-10-0175-01 (knowledge of official languages), 98-10-0457-01 (main mode and duration of commuting), and 98-10-0038-01 (household size), each filtered to the place's CMA/CA DGUID (Ottawa and Gatineau: Ontario and Quebec parts).",
+   "Shares use the published total for each population. Random rounding can affect small differences."
   ],
   "limitations": [
-   "Long-form census data come from a 25% sample (household size and population from 100% data).",
+   "Language and household measures use 100% census data. Language measures exclude institutional residents. Commuting measures use the 25% long-form sample.",
    "Language knowledge is self-reported and covers all ages, including young children; it is not a measure of fluency at work.",
-   "Commuting universe: employed labour force aged 15+ with a usual place of work (excludes those working at home or with no fixed workplace). The census was taken in May 2021 under COVID-19 restrictions, which depressed transit use.",
+   "Commuting universe: employed labour force aged 15+ with a usual place of work or no fixed workplace address (excludes those working at home). The census was taken in May 2021 under COVID-19 restrictions, which depressed transit use.",
    "Iqaluit is a single municipality outside any CMA/CA and has no value for these metrics in this version."
   ],
   "sourceIds": [
    "statcan-98-10-0038-01",
    "statcan-98-10-0175-01",
-   "statcan-98-10-0227-01",
    "statcan-98-10-0457-01"
   ],
   "relatedPlaceIds": [
@@ -1756,7 +1755,7 @@
    "yellowknife",
    "iqaluit"
   ],
-  "computedAt": "2026-11-05"
+  "computedAt": "2026-12-12"
  },
  {
   "id": "climate",

@@ -68,7 +68,7 @@
   "geoLevel": "cma",
   "periodType": "three_month_avg",
   "seasonalAdjustment": "seasonally_adjusted",
-  "mapLayer": false,
+  "mapLayer": true,
   "id": "lfs_unemployment_rate_change_1y",
   "label": "Change in unemployment rate vs a year earlier",
   "shortLabel": "Unemployment rate, 1-yr change",

@@ -14,13 +14,22 @@ export function searchText(job: DirectoryPosting) {
   return fold(words.join(' '));
 }
 
-/** Postings still listed at `now` whose text contains every word of the query (same rule as the Jobs page search box). */
-export function countMatches(postings: DirectoryPosting[], query: string, now: number, area?: string | null): number {
+/** Occupation links match a phrase in the title only. Keep the general
+ * directory search broad enough to find partial employer and place names. */
+const titleWords = (text: string) => fold(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+export function jobSearch(query: string, titleOnly: boolean) {
+  if (titleOnly) {
+    const phrase = titleWords(query);
+    return (job: DirectoryPosting) => !phrase || (` ${titleWords(job.title)} `).includes(` ${phrase} `);
+  }
   const words = fold(query).trim().split(/\s+/).filter(Boolean);
-  return postings.filter((job) => {
-    if (job.validThrough && Date.parse(job.validThrough) <= now) return false;
-    if (area && !job.placeIds.includes(area)) return false;
+  return (job: DirectoryPosting) => {
     const text = searchText(job);
     return words.every((word) => text.includes(word));
-  }).length;
+  };
+}
+
+export function isListed(job: DirectoryPosting, now: number, area?: string | null) {
+  return (!job.validThrough || Date.parse(job.validThrough) > now) && (!area || job.placeIds.includes(area));
 }

@@ -5,7 +5,7 @@ import { formatCAD, formatValue, qualityNotes } from '../../lib/format';
 import { CATEGORY_LABELS, CATEGORY_ORDER, type LayerDatum } from '../../lib/layers';
 import { runwayShort } from '../budget/BudgetResults';
 import { CalcBadge } from '../budget/Provenance';
-import type { ScenarioModel } from '../budget/scenario';
+import { mbmCaveat, type ScenarioModel } from '../budget/scenario';
 import { ProvenanceBadges, Badge } from '../ui/Badge';
 import { MissingValue } from '../ui/EmptyState';
 import { IconButton } from '../ui/Button';
@@ -99,7 +99,12 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
                 {formatCAD(spend[i])}/mo
                 {mk(sH, i) && <span className="cmp__mark">{mk(sH, i) === 'best' ? 'Lowest' : 'Highest'}</span>}
               </div>
-              <div className="cmp__sub">Scenario inputs; mixed sources and reference periods, not ranked</div>
+              <div className="cmp__sub">
+                {models[i].rent.overridden ? 'Your rent' : 'Asking rent'} {formatCAD(models[i].rent.value)}.
+                {' '}Sources and periods vary. No ranking.
+              </div>
+              {!models[i].rent.overridden && <ProvenanceBadges obs={models[i].rent.sourced} />}
+              <div className="cmp__sub">{mbmCaveat(models[i].mbm, p)}</div>
             </td>
           ),
         )}

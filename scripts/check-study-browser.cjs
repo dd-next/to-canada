@@ -223,6 +223,14 @@ async function main() {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
       await go('/study/students?place=toronto');
+      const prior = flows.byPlace.toronto.rolling12.at(-13);
+      const previousNote = await page.getByText(/Previous 12 months/).innerText();
+      const exclusive = flows.coverage.locationVolumes.exclusiveToOnePlace;
+      const locationNote = await page.getByText(/All campuses in one covered place ·/).innerText();
+      for (const key of ['low', 'high']) {
+        assert.ok(previousNote.includes(prior[key].toLocaleString('en-CA')));
+        assert.ok(locationNote.includes(exclusive[key].toLocaleString('en-CA')));
+      }
       const rankingNote = await page.locator('#permit-ranking .study-note').innerText();
       assert.ok(rankingNote.includes(flows.directoryDate) && rankingNote.includes('all years'));
       for (const year of populationYears) assert.ok(rankingNote.includes(year));

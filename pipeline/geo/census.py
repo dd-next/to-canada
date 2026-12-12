@@ -5,13 +5,12 @@ Tables (StatCan WDS full-table CSV, streamed from the cached zip, filtered to ou
   98-10-0002-01 population and dwelling counts by CSD (Iqaluit)          100% data
   98-10-0038-01 population in private dwellings / occupied dwellings    100% data  -> average household size
   98-10-0308-01 immigrant status and period of immigration (CMA/CA)    25% sample
-  98-10-0175-01 knowledge of official languages (CMA/CA)                25% sample
-  98-10-0227-01 language spoken most often at home (CMA/CA)             25% sample
+  98-10-0175-01 knowledge of official languages (CMA/CA)                100% data
+  98-10-0227-01 language spoken most often at home (CMA/CA)             100% data
   98-10-0457-01 main mode of commuting by commuting duration (CMA/CA)  25% sample
 """
 from __future__ import annotations
 
-import io
 import json
 import sys
 import zipfile
@@ -20,9 +19,9 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common.fetch import fetch, fetch_json, meta_for  # noqa: E402
+from common.fetch import fetch, fetch_json  # noqa: E402
 from common.statcan import WDS, pid_of, source_record, full_table_csv  # noqa: E402
-from common.contract import obs, geo  # noqa: E402
+from common.contract import obs  # noqa: E402
 
 PERIOD = "2021"
 SRC = {t: f"statcan-{t}" for t in ["98-10-0005-01", "98-10-0030-01", "98-10-0002-01", "98-10-0038-01", "98-10-0308-01", "98-10-0175-01",
@@ -60,6 +59,8 @@ def metric_defs() -> list[dict]:
     d = lambda **k: {"category": "people", "geoLevel": "cma", "periodType": "census", "mapLayer": True,
                      "seasonalAdjustment": "not_applicable", **k}
     sample25 = "25% sample data (long-form census), so values carry sampling variability and random rounding"
+    language = "100% data, all ages excluding institutional residents. Percentages use randomly rounded counts"
+    commute = f"{sample25}. Employed people aged 15+ in private households with a usual place of work or no fixed workplace address. Excludes people working at home"
     hh = "population in private households"
     return [
         d(id="pop_2021", label="Population, 2021 Census", shortLabel="Population 2021", unit="persons", decimals=0,
@@ -80,33 +81,41 @@ def metric_defs() -> list[dict]:
           higherIs="neutral", description="Share of the population in private households who immigrated between 2016 and 2021 (admitted up to 11 May 2021).",
           basis=f"{sample25}; universe: {hh}; computed from counts",
           sourceIds=src("98-10-0308-01"), comparabilityNote="Immigrants who arrived in 2016–2021 and were still living there in May 2021; not admissions or intended destinations."),
+        d(id="lang_english_knowledge", label="Knows English (English only or English and French)", shortLabel="Knows English", unit="percent", decimals=1,
+          higherIs="neutral", description="Share of people of all ages, excluding institutional residents, who report being able to hold a conversation in English.",
+          basis=f"{language}. English only plus English and French, divided by the total.",
+          sourceIds=src("98-10-0175-01"), comparabilityNote="Includes bilingual residents. Conversational ability does not measure workplace fluency."),
         d(id="lang_french_knowledge", label="Knows French (French only or English and French)", shortLabel="Knows French", unit="percent", decimals=1,
           higherIs="neutral", description="Share of the population who can conduct a conversation in French (French only, or English and French), among all ages.",
-          basis=f"{sample25}; universe: {hh}, all ages; knowledge of official languages; computed from counts",
+          basis=f"{language}; knowledge of official languages; computed from counts",
           sourceIds=src("98-10-0175-01"), comparabilityNote="Self-reported conversational ability; includes children. Ottawa and Gatineau use provincial-part values."),
         d(id="lang_bilingual", label="Knows both English and French", shortLabel="English and French", unit="percent", decimals=1,
           higherIs="neutral", description="Share of the population who can conduct a conversation in both official languages (English-French bilingualism), among all ages.",
-          basis=f"{sample25}; universe: {hh}, all ages; computed from counts",
+          basis=f"{language}; computed from counts",
           sourceIds=src("98-10-0175-01"), comparabilityNote="Self-reported; includes children. Ottawa and Gatineau use provincial-part values."),
         d(id="lang_nonofficial_home", label="Non-official language spoken most often at home", shortLabel="Non-official language at home", unit="percent", decimals=1,
           higherIs="neutral", description="Share of the population whose language spoken most often at home is a single non-official language (excludes multiple-language answers such as English and a non-official language).",
-          basis=f"{sample25}; universe: {hh}, all ages; single-response 'Non-official language'; computed from counts",
+          basis=f"{language}; single-response 'Non-official language'; computed from counts",
           sourceIds=src("98-10-0227-01"), comparabilityNote="Understates use of other languages at home because multiple-language households are counted separately."),
         d(id="commute_transit_share", label="Commute mainly by public transit", shortLabel="Commute: transit", unit="percent", decimals=1,
           higherIs="neutral", description="Share of workers whose main mode of commuting is public transit (bus, subway, light rail, commuter train or ferry).",
-          basis=f"{sample25}; universe: employed labour force aged 15+ with a usual place of work (excludes those working at home and with no fixed workplace); computed from counts",
+          basis=f"{commute}; computed from counts",
           sourceIds=src("98-10-0457-01"), comparabilityNote="Census was taken in May 2021 during COVID-19 restrictions, which lowered transit use and raised work from home; compare with caution to earlier censuses."),
         d(id="commute_car_share", label="Commute mainly by car, truck or van", shortLabel="Commute: car", unit="percent", decimals=1,
           higherIs="neutral", description="Share of workers whose main mode of commuting is car, truck or van (as driver or passenger).",
-          basis=f"{sample25}; universe: employed labour force aged 15+ with a usual place of work; computed from counts",
+          basis=f"{commute}; computed from counts",
           sourceIds=src("98-10-0457-01"), comparabilityNote="May 2021 (pandemic) conditions; excludes people working at home."),
         d(id="commute_active_share", label="Commute mainly walking or cycling", shortLabel="Commute: walk/bike", unit="percent", decimals=1,
           higherIs="neutral", description="Share of workers whose main mode of commuting is active transportation (walked or bicycle).",
-          basis=f"{sample25}; universe: employed labour force aged 15+ with a usual place of work; walked + bicycle; computed from counts",
+          basis=f"{commute}; walked + bicycle; computed from counts",
           sourceIds=src("98-10-0457-01"), comparabilityNote="May 2021 (pandemic) conditions; excludes people working at home."),
+        d(id="commute_mean_minutes", label="Average one-way commute, minutes", shortLabel="Mean commute time", unit="minutes", decimals=1,
+          higherIs="worse", description="Average time in minutes to get from home to work, across all modes of travel.",
+          basis=f"{commute}. Published mean duration for all modes and departure times.",
+          sourceIds=src("98-10-0457-01"), comparabilityNote="Usual one-way trip in May 2021 during pandemic restrictions. Journeys today can differ."),
         d(id="commute_45min_share", label="Commute of 45 minutes or more", shortLabel="Commute 45+ min", unit="percent", decimals=1,
           higherIs="worse", description="Share of workers whose usual one-way commuting duration is 45 minutes or more.",
-          basis=f"{sample25}; universe: employed labour force aged 15+ with a usual place of work; (45–59 + 60+ minutes) ÷ total; computed from counts",
+          basis=f"{commute}; (45–59 + 60+ minutes) ÷ total; computed from counts",
           sourceIds=src("98-10-0457-01"), comparabilityNote="Self-reported usual one-way duration, May 2021."),
         d(id="hh_avg_size", label="Average household size", shortLabel="Avg household size", unit="persons", decimals=2,
           higherIs="neutral", description="Average number of persons per private household (population in private dwellings ÷ private dwellings occupied by usual residents), persons per household.",
@@ -189,6 +198,11 @@ def main(places: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
         r = df[df["DGUID"] == ref(p)["dguid"]].iloc[0]
         tot = num(r[cols["Total - Knowledge of official languages"]])
         fo, bo = num(r[cols["French only"]]), num(r[cols["English and French"]])
+        eo = num(r[cols["English only"]])
+        english = round((eo + bo) / tot * 100, 3) if tot and eo is not None and bo is not None else None
+        out.append(obs(p["id"], "lang_english_knowledge", english, PERIOD, ref(p), SRC[t],
+                       flags=["rounded"] if english is not None else ["not_available"],
+                       note=f"English only {int(eo)} + English and French {int(bo)} of {int(tot)}" if english is not None else None))
         out.append(obs(p["id"], "lang_french_knowledge", round((fo + bo) / tot * 100, 3), PERIOD, ref(p), SRC[t], flags=["rounded"],
                        note=f"French only {int(fo)} + English and French {int(bo)} of {int(tot)}"))
         out.append(obs(p["id"], "lang_bilingual", round(bo / tot * 100, 3), PERIOD, ref(p), SRC[t], flags=["rounded"],
@@ -217,16 +231,18 @@ def main(places: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
         T = mode("Total - Main mode of commuting")
         tr, car, wk, bk = mode("Public transit"), mode("Car, truck or van"), mode("Walked"), mode("Bicycle")
         long_ = mode("Total - Main mode of commuting", cols["45 to 59 minutes"]) + mode("Total - Main mode of commuting", cols["60 minutes and over"])
-        nt = f"of {int(T)} commuters with a usual place of work"
+        nt = f"of {int(T)} commuters with a usual place of work or no fixed workplace address"
+        mean = mode("Total - Main mode of commuting", cols["Average commuting duration (in minutes)"])
+        out.append(obs(p["id"], "commute_mean_minutes", mean, PERIOD, ref(p), SRC[t]))
         out.append(obs(p["id"], "commute_transit_share", round(tr / T * 100, 3), PERIOD, ref(p), SRC[t], flags=["rounded"], note=f"{int(tr)} {nt}"))
         out.append(obs(p["id"], "commute_car_share", round(car / T * 100, 3), PERIOD, ref(p), SRC[t], flags=["rounded"], note=f"{int(car)} {nt}"))
         out.append(obs(p["id"], "commute_active_share", round((wk + bk) / T * 100, 3), PERIOD, ref(p), SRC[t], flags=["rounded"],
                        note=f"walked {int(wk)} + bicycle {int(bk)} {nt}"))
         out.append(obs(p["id"], "commute_45min_share", round(long_ / T * 100, 3), PERIOD, ref(p), SRC[t], flags=["rounded"], note=f"{int(long_)} {nt}"))
-    for m in ["pop_immigrant_share", "pop_recent_immigrant_share", "lang_french_knowledge", "lang_bilingual", "lang_nonofficial_home",
-              "commute_transit_share", "commute_car_share", "commute_active_share", "commute_45min_share"]:
-        out.append(obs("iqaluit", m, None, PERIOD, g, "statcan-98-10-0002-01", flags=["not_available"],
-                       note="Iqaluit is a single municipality outside any CMA/CA; the CMA/CA-level census tables used here do not cover it (CSD-level tables not ingested in this version)."))
+    for metric in metric_defs():
+        if metric["id"].startswith(("lang_", "commute_", "pop_immigrant", "pop_recent")):
+            out.append(obs("iqaluit", metric["id"], None, PERIOD, g, metric["sourceIds"][0], flags=["not_available"],
+                           note="The selected CMA/CA table does not cover Iqaluit, a single municipality."))
 
     sources = []
     notes_common = ["Census of Population 2021 (reference day 11 May 2021).",
@@ -237,9 +253,9 @@ def main(places: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
         "98-10-0002-01": ("100% data; Iqaluit CSD row.", ["Used only for Iqaluit population."]),
         "98-10-0038-01": ("100% data.", ["Average household size computed as population in private dwellings / private dwellings occupied by usual residents."]),
         "98-10-0308-01": ("25% sample; rows: total age, total gender, count, total visible minority.", ["Immigrant share = Immigrants / Total; recent = 2016 to 2021 / Total."]),
-        "98-10-0175-01": ("25% sample; rows: total gender, total age, total mother tongue.", ["French knowledge = (French only + English and French) / Total; bilingual = English and French / Total."]),
-        "98-10-0227-01": ("25% sample; total age; single-response non-official language.", ["Share = 'Non-official language' / Total."]),
-        "98-10-0457-01": ("25% sample; total time leaving, total age, total gender, count.", ["Shares computed from main mode rows; 45+ minutes = 45 to 59 + 60 minutes and over."]),
+        "98-10-0175-01": ("100% data excluding institutional residents. Total gender, age and mother tongue.", ["English knowledge = (English only + English and French) / Total. French knowledge = (French only + English and French) / Total; bilingual = English and French / Total."]),
+        "98-10-0227-01": ("100% data excluding institutional residents. Total age, single-response non-official language.", ["Share = 'Non-official language' / Total."]),
+        "98-10-0457-01": ("25% sample of employed people aged 15+ in private households with a usual place of work or no fixed workplace address.", ["Average minutes from the all-modes Count row for all departure times, ages and genders. Shares computed from main mode rows; 45+ minutes = 45 to 59 + 60 minutes and over."]),
     }
     for t, (basis, tr) in titles.items():
         rec = source_record(t, reference_period="2021 Census (May 2021)", transformations=tr, notes=[basis] + notes_common)

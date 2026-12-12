@@ -1,10 +1,13 @@
 const assert = require('node:assert/strict');
 
 module.exports = async function checkStudyCosts(browser, base, data) {
+  const due = Date.parse(data.sources.funds.reviewDue + 'T00:00:00Z');
   const publicKeys = new Set(['place', 'student', 'unit', 'noc', 'compare']);
   const onlyPublic = url => [...new URL(url, base).searchParams.keys()].every(k => publicKeys.has(k));
   for (const width of [1440, 390]) {
     const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 950 } });
+    // Exercise the reviewed fees independently of the date on which CI runs.
+    await context.clock.setFixedTime(due - 1);
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -137,7 +140,27 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       console.log(width + 'px Ontario graduate Geography, tuition, cohorts, northern coverage, family costs, keyboard inputs and private budget sharing passed');
     } finally { await context.close(); }
   }
+  const expired = await browser.newPage();
+  try {
+    // Simulate an unchanged published snapshot at midnight on its 90-day review deadline.
+    await expired.clock.setFixedTime(due);
+    await expired.goto(base + '/study');
+    await expired.getByText(/This guidance needs review/).first().waitFor();
+    assert.equal(await expired.getByText(/IRCC has revised/).count(), 0);
+    await expired.goto(base + '/study/fields');
+    await expired.getByText(/Check the current field requirement/).waitFor();
+    assert.equal(await expired.locator('.study-guidance').count(), 0);
+    await expired.goto(base + '/budget?place=halifax&student=1');
+    await expired.getByText(/IRCC fee schedule needs review/).waitFor();
+    await expired.getByRole('link', { name: 'Check the current IRCC amounts' }).waitFor();
+    await expired.getByRole('textbox', { name: 'Household take-home income per month (net, after tax)' }).fill('500');
+    await expired.getByText(/Check the current off-campus work limits/).waitFor();
+    assert.equal(await expired.getByText(/the annual living-expense amount for/).count(), 0);
+    console.log('Study, PGWP and student budget stop using an unchanged snapshot on its review date.');
+  } finally { await expired.close(); }
+
   const failed = await browser.newPage();
+  await failed.clock.setFixedTime(due - 1);
   try {
     await failed.route('**/data/study/tuition.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
     await failed.goto(base + '/study/costs?province=ON');

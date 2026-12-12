@@ -9,7 +9,7 @@ const LINE_COLORS = [
 ];
 
 export function formatMonths(m: number): string {
-  if (m >= 120) return 'more than 10 years';
+  if (m > 120) return 'more than 10 years';
   if (m >= 24) return `about ${formatNumber(m / 12, 1)} years`;
   return `${formatNumber(m, 1)} ${Math.abs(m - 1) < 0.05 ? 'month' : 'months'}`;
 }
@@ -28,7 +28,7 @@ export function runwaySentence(r: Runway, kind: 'noIncome' | 'withIncome', ctx: 
         ? 'No monthly spending is entered, so savings are not drawn down.'
         : 'Your take-home income covers your monthly spending, so your savings are not drawn down.';
     case 'exhausted':
-      return 'One-time costs use up all of your savings, so there is nothing left to cover monthly spending.';
+      return 'No savings remain after arrival costs. Check the amount needed up front.';
     case 'unknown':
       return `Add ${list(r.missing.map((m) => m.toLowerCase()))} to see this.`;
   }

@@ -28,13 +28,31 @@ def folded(text):
     return "".join(c for c in unicodedata.normalize("NFKD", text.casefold()) if not unicodedata.combining(c))
 
 
+# The place list only includes the ten largest municipalities. Extra localities
+# below match the reviewed 2021 CSD-to-place joins in study/schools.json
+# (StatCan 98-10-0003-01 and the NRCan aliases in pipeline/study/aliases.json).
+# Require the corresponding province before using these names.
+QUALIFIED_LOCALITIES = {
+    "toronto": {"caledon", "etobicoke", "north york"},  # 3521024, 3520005
+    "montreal": {"pointe-claire"},  # 2466097
+    "sudbury": {"sudbury"},  # 3553005
+}
+
+
+def location_key(label):
+    # St John's, St. John’s and St. John's are the same city. Keep Saint John distinct.
+    return folded(label).translate(str.maketrans("", "", ".’'"))
+
+
 def area_patterns(places):
     patterns = {}
     for place in places:
-        names = {folded(n) for n in [place["name"], *place.get("municipalities", [])] if n}
+        names = {location_key(n) for n in [place["name"], *place.get("municipalities", [])] if n}
         # The province name can follow any Québec municipality in an address.
-        province_name = folded(place["geo"]["province"]["name"])
-        unambiguous = names - {province_name}
+        province_name = location_key(place["geo"]["province"]["name"])
+        # Kingston is also a municipality outside these two areas (e.g. Kingston, ON).
+        unambiguous = names - {province_name, "kingston"}
+        names.update(QUALIFIED_LOCALITIES.get(place["id"], ()))
         aliases = "|".join(re.escape(value) for value in sorted(unambiguous, key=len, reverse=True))
         all_names = "|".join(re.escape(value) for value in sorted(names, key=len, reverse=True))
         city = re.compile(rf"\b(?:{aliases})\b")
@@ -53,7 +71,7 @@ def canadian_locations(locations, areas):
         label = (label or ("Canada" if country else "")).strip()
         if not label:
             continue
-        text = folded(label)
+        text = location_key(label)
         country_known = bool(country or re.search(r"\bcanada\b", text))
         matches = set()
         for part in re.split(r"[;|/]", text):

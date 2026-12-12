@@ -134,7 +134,7 @@ export default function OccupationPage() {
     {
       id: 'openings',
       title: 'Openings',
-      dek: 'Current postings in our jobs directory.',
+      dek: 'Search results from our jobs directory.',
       render: () => <OpeningsSection occupation={occupation} place={place} />,
     },
     {
