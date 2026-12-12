@@ -158,6 +158,16 @@ function Perspectives({ bundle, n }: { bundle: NeighbourhoodBundle; n?: Neighbou
 }
 
 function Sources({ bundle }: { bundle: NeighbourhoodBundle }) {
+  // The browser may resolve a shared fragment before the city snapshot has loaded.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!bundle.sources.some(source => id === `source-${source.id}`)) return;
+    const target = document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+      target.scrollIntoView({ block: 'start' });
+    }
+  }, [bundle]);
   return <section className="hood-sources" aria-labelledby="hood-sources-title"><h2 id="hood-sources-title">Sources & coverage</h2><p>{bundle.boundaryNote} School access, current asking rents, measured noise and neighbourhood crime rates are not included in this release.</p>
     {bundle.sources.map(source => <details key={source.id} id={`source-${source.id}`}><summary>{source.title}</summary><div><p>{source.publisher} · Reference: {source.referencePeriod}</p><p>Publisher update: {source.releaseDate ?? 'Not stated'} · Retrieved: {source.retrievedAt.slice(0, 10)}. Snapshot; not a live feed.</p>{Object.values(bundle.definitions).filter(d => d.sourceId === source.id).map(d => <p key={d.label}><strong>{d.label} ({d.period}):</strong> {d.note}{d.geographicScope && <> Geography: {d.geographicScope}</>}</p>)}{source.notes?.map((note, i) => <p key={i}>{note}</p>)}<p>{source.attribution}</p><p>{source.licence}</p><a href={source.url} target="_blank" rel="noreferrer noopener">Open source dataset ↗</a></div></details>)}
   </section>;

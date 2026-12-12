@@ -51,7 +51,11 @@ export function NeighbourhoodComparison({ bundle }: { bundle: NeighbourhoodBundl
         <tbody>
           {Object.entries(bundle.definitions).map(([key, def]) => <tr key={key}>
             <th scope="row">
-              <a href={`#source-${def.sourceId}`}>{def.label}{key === 'tenantShelter' && ' (existing tenants)'}</a>
+              <a href={`#source-${def.sourceId}`} onClick={event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                const source = document.getElementById(`source-${def.sourceId}`);
+                if (source instanceof HTMLDetailsElement) source.open = true;
+              }}>{def.label}{key === 'tenantShelter' && ' (existing tenants)'}</a>
               <small>{def.period}</small>
             </th>
             {pair.map(n => {
