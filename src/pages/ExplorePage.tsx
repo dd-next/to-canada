@@ -388,7 +388,12 @@ export default function ExplorePage() {
         <div className="xp__intro">
           <p className="xp__kicker">
             <span className="xp__intro-title">{plural(core.places.length, 'Canadian place', 'Canadian places')}</span>{' '}
-            · Choose municipal population, household income or shelter costs for census coverage. Hollow markers show gaps.
+            {entryTitle}{entrySub && <> ({entrySub})</>}
+            {!pending && layer && (
+              <> — mapped for {layer.counts.total - layer.counts.hollow} of {layer.counts.total} places.
+                {layer.counts.hollow > 0 && ' Hollow markers have no comparable value.'}
+              </>
+            )}
           </p>
         </div>
 
@@ -428,6 +433,7 @@ export default function ExplorePage() {
             </h2>
             <MetricSwitcher
               catalog={catalog}
+              unitParam={unitParam}
               activeKey={resolved.entry?.key ?? null}
               activeMetric={virtualActive ? metric : resolved.metric}
               onSelectEntry={chooseEntry}

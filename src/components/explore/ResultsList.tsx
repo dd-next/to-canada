@@ -81,6 +81,25 @@ export interface ResultsListProps {
   extremes?: ReactNode;
 }
 
+function coverageSummary(rows: ResultRow[], layer: LayerData) {
+  let { ranked, ok, otherPeriod, notComparable, missing } = layer.counts;
+  if (rows.length !== layer.counts.total) {
+    ranked = ok = otherPeriod = notComparable = missing = 0;
+    for (const { datum } of rows) {
+      if (datum?.rank !== undefined) ranked++;
+      if (datum?.status === 'ok') ok++;
+      else if (datum?.status === 'other_period') otherPeriod++;
+      else if (datum?.status === 'not_comparable') notComparable++;
+      else missing++;
+    }
+  }
+  const parts = [ok > ranked ? `${ok} unranked` : `${ranked} comparable`];
+  if (otherPeriod) parts.push(`${otherPeriod} other period`);
+  if (notComparable) parts.push(`${notComparable} context only`);
+  if (missing) parts.push(`${missing} missing`);
+  return parts.join(' · ');
+}
+
 export function ResultsList({
   rows,
   metric,
@@ -110,7 +129,6 @@ export function ResultsList({
     },
     [compare, onCompareFull],
   );
-  const withData = rows.filter((r) => r.datum && r.datum.shown !== null).length;
   const asc = metric ? defaultAscending(metric) : false;
   const autoLabel = asc ? 'Lowest first' : 'Highest first';
   return (
@@ -122,7 +140,7 @@ export function ResultsList({
         <p className="results__count" aria-live="polite">
           {plural(rows.length, 'place')}
           {filterLabel ? ` in ${filterLabel}` : ''}
-          {!pending && metric && <> · {withData} with data</>}
+          {!pending && layer && <> · {coverageSummary(rows, layer)}</>}
         </p>
         <Select
           label="Sort places"
