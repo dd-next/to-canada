@@ -1,4 +1,4 @@
-"""Build the supplementary municipal housing snapshot from the 2021 Census Profile."""
+"""Build municipal housing snapshots from the 2021 Census Profile."""
 import csv
 import json
 import sys
@@ -9,6 +9,8 @@ from common.fetch import fetch, meta_for
 
 DIRECTORY = Path(__file__).resolve().parents[2] / "src/data/municipalities.json"
 OUTPUT = DIRECTORY.with_name("municipal-housing.json")
+PRINCIPAL = DIRECTORY.with_name("principal-populations.json")
+PRINCIPAL_OUTPUT = DIRECTORY.with_name("principal-housing.json")
 API = "https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP,DF_CSD,1.3"
 # SDMX 1.3 characteristic codes differ from the bulk profile CSV. Notes 61 and
 # 65 identify the shelter-cost-to-income ratio and monthly costs respectively.
@@ -44,8 +46,7 @@ def parse(rows, codes):
     return result
 
 
-def build():
-    codes = [p["csduid"] for p in json.loads(DIRECTORY.read_text(encoding="utf-8"))]
+def build(codes):
     records, dates = {}, set()
     for start in range(0, len(codes), 40):
         batch = codes[start:start + 40]
@@ -58,4 +59,9 @@ def build():
 
 
 if __name__ == "__main__":
-    OUTPUT.write_text(json.dumps(build(), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    supplementary = [p["csduid"] for p in json.loads(DIRECTORY.read_text(encoding="utf-8"))]
+    principal = list(json.loads(PRINCIPAL.read_text(encoding="utf-8")))
+    if set(supplementary) & set(principal):
+        raise ValueError("Overlapping principal and supplementary municipalities")
+    for path, codes in [(OUTPUT, supplementary), (PRINCIPAL_OUTPUT, principal)]:
+        path.write_text(json.dumps(build(codes), indent=2, sort_keys=True) + "\n", encoding="utf-8")
