@@ -129,6 +129,7 @@ export default function ComparePage() {
           title="Side by side"
           dek="Line up to three places on rent, work, cost of living and more. Every value keeps its period and the geography it was measured for."
         />
+        <Link className="link" to="/find-my-city">Need a shortlist? Find My City →</Link>
       </header>
 
       <section className="cmp-controls" aria-label="Places and shared settings">

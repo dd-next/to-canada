@@ -16,7 +16,7 @@ if (existsSync(index)) {
       return [];
     }
   };
-  const routes = ['compare', 'budget', 'jobs', 'insights', 'immigration', 'express-entry', 'updates', 'sources', 'about',
+  const routes = ['find-my-city', 'compare', 'budget', 'jobs', 'insights', 'immigration', 'express-entry', 'updates', 'sources', 'about',
     'immigration/programs', 'immigration/express-entry', 'immigration/express-entry/rounds', 'immigration/updates', 'immigration/lmia',
     'services', 'services/updates', 'services/sources', 'study', 'study/schools', 'study/fields', 'study/students', 'study/costs', 'immigration/study'];
   for (const p of read('src/data/municipalities.json')) routes.push(`place/${p.id}`);
