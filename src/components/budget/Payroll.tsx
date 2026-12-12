@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { formatCAD } from '../../lib/format';
 import { provinceName } from '../../lib/places';
-import { payroll, requiredGross, supportsPayroll, type TaxYear } from '../../model/payroll';
+import { payroll, requiredGross, type TaxYear } from '../../model/payroll';
 import type { ProvinceCode } from '../../types/contract';
 import { Button } from '../ui/Button';
 import { Disclosure } from '../ui/Disclosure';
@@ -19,16 +19,16 @@ export function Payroll({ code, spending, household, apply }: Props) {
   const [year, setYear] = useState<TaxYear>(2026);
   const [periods, setPeriods] = useState('26');
   const [salaries, setSalaries] = useState<(number | null)[]>([null]);
-  const supported = code && supportsPayroll(code);
-  const target = supported && spending !== null ? requiredGross(spending, code, year) : null;
-  const estimates = salaries.map(s => s !== null && supported ? payroll(s, code, year) : null);
+  const payrollSource = code === 'NT' ? 'https://gnwt.ca/business-and-economy/business-licences-taxes-and-regulations/payroll-tax'
+    : code === 'NU' ? 'https://www.gov.nu.ca/en/taxation-and-insurance/payroll-tax' : null;
+  const target = code && spending !== null ? requiredGross(spending, code, year) : null;
+  const estimates = salaries.map(s => s !== null && code ? payroll(s, code, year) : null);
   const total = estimates.every(e => e !== null) ? Math.round(estimates.reduce((sum, e) => sum + Math.round(e.annual * 100), 0) / 12) / 100 : null;
 
   return <div className="payroll">
     <Disclosure summary="Estimate take-home pay and the salary you need" variant="boxed">
       <div className="study-budget">
-        {!code ? <p>Choose a place to see payroll estimates.</p> : !supported ?
-          <p>Enter your take-home pay manually. The estimate does not cover the payroll tax in {provinceName(code)}.</p> : <>
+        {!code ? <p>Choose a place to see payroll estimates.</p> : <>
           <div className="field">
             <span className="label">{provinceName(code)} · Tax year</span>
             <SegmentedControl label="Tax year" options={['2026', '2027'].map(value => ({ value, label: value }))}
@@ -40,6 +40,7 @@ export function Payroll({ code, spending, household, apply }: Props) {
               One earner would need about <strong>{formatCAD(target)} gross per year</strong> to cover {formatCAD(spending, 2)} a month. This excludes arrival costs.
             </>}</p>
           <p className="field__hint">Assumes full-year employment and residence here, one job per person, standard pension contributions and basic personal claims. Excludes benefits, extra deductions, family credits and part-year arrivals.</p>
+          {payrollSource && <p className="field__hint">Includes a separate <a className="link" href={payrollSource}>territorial payroll tax</a> of 2% on the full gross salary. Use manual take-home pay for work across borders or northern residents deductions.</p>}
           <div className="field">
             <label className="label" htmlFor="pay-frequency">Pay frequency</label>
             <select id="pay-frequency" value={periods} onChange={event => setPeriods(event.target.value)}>
@@ -54,7 +55,7 @@ export function Payroll({ code, spending, household, apply }: Props) {
               onChange={v => setSalaries(prev => prev.map((s, j) => i === j ? v : s))} />
             {e && <>
               <p>Average take-home pay of <strong>{formatCAD(e.annual / Number(periods), 2)}</strong> per paycheque, or {formatCAD(e.annual, 2)} per year.</p>
-              <p className="field__hint">Annual deductions include federal tax of {formatCAD(e.federal, 2)}, {provinceName(code)} tax of {formatCAD(e.provincial, 2)}, {code === 'QC' ? 'QPP' : 'CPP'} of {formatCAD(e.pension, 2)} and EI of {formatCAD(e.insurance, 2)}{code === 'QC' && <>, plus QPIP of {formatCAD(e.parental, 2)}</>}.</p>
+              <p className="field__hint">Annual deductions include federal tax of {formatCAD(e.federal, 2)}, {provinceName(code)} income tax of {formatCAD(e.provincial, 2)},{payrollSource && <> payroll tax of {formatCAD(e.payrollTax, 2)},</>} {code === 'QC' ? 'QPP' : 'CPP'} of {formatCAD(e.pension, 2)} and EI of {formatCAD(e.insurance, 2)}{code === 'QC' && <>, plus QPIP of {formatCAD(e.parental, 2)}</>}.</p>
             </>}
           </div>)}
           <div>
