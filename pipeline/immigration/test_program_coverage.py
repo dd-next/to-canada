@@ -52,6 +52,18 @@ class ProgramCoverage(unittest.TestCase):
             self.assertIn("exemption", text, key)
             self.assertIn("NCLC 5 in each ability" if pilot == "fcip" else "6 for TEER 0–1", text, key)
 
+    def test_saskatchewan_closures_only_apply_to_business_pathways(self):
+        record = self.records["sk-sinp"]
+        self.assertEqual(record["lastChecked"], "2026-12-12")
+        self.assertNotIn("status", record)
+        self.assertIn("closed to new applicants", record["purpose"])
+        self.assertNotRegex(record["audience"].lower(), "entrepreneur|farm")
+        rules = " ".join(record["majorConditions"])
+        self.assertIn("Entrepreneur and Farm pathways on March 27, 2025", rules)
+        self.assertIn("Existing applications continue", rules)
+        paths = {urlparse(link["url"]).path.split("/")[-1] for link in record["links"]}
+        self.assertTrue({"entrepreneur-eoi-system", "applicants-farm-owners-and-operators"} <= paths)
+
     def test_draw_status_is_scoped_to_the_published_round(self):
         for suffix, date, count, score in (
             ("opportunity", "December 1", 480, 57),

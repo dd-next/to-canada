@@ -253,10 +253,8 @@ export function formatPeriod(period: string | null | undefined, periodType?: Met
     return `${m[1]}–${m[2]}${normals ? ' normals' : ''}`;
   }
   if (/^\d{4}$/.test(p) && periodType === 'census') return `${p} Census`;
-  // Descriptive strings, e.g. Job Bank's "2023-2024 (LFS and EI survey data; …)": keep the leading period.
-  const lead = /^(\d{4}(?:-Q[1-4]|-\d{2}|[-/]\d{4})?)(?=[\s(;,])/.exec(p);
-  if (lead && lead[1] !== p) return formatPeriod(lead[1], periodType);
-  return p;
+  // A single Job Bank edition can list several reference periods and notes.
+  return formatPeriodText(p);
 }
 
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

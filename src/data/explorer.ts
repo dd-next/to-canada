@@ -3,6 +3,7 @@ import { PROVINCES } from '../lib/places';
 import type { GeoRef, MetricDef, Observation, Place, ProvinceCode } from '../types/contract';
 import { index, useCore, type CoreData } from './core';
 import municipalities from './municipalities.json';
+import rentals from './municipal-rents.json';
 import principalCounts from './principal-populations.json';
 
 const sourceId = 'statcan-98-10-0002-01';
@@ -30,11 +31,39 @@ export const municipalPlaces = new Map(municipalities.map(({ id, name, province,
   return [id, place];
 }));
 
+// Only advertised prices from the same StatCan edition can seed an editable budget.
+// The geographic flag also keeps CMA amounts out of municipal rankings.
+function municipalAskingRents(core: CoreData): Observation[] {
+  const sourceId = 'statcan-46-10-0092-01';
+  const { period, released } = rentals.asking;
+  if (core.sourceById.get(sourceId)?.releaseDate !== released) return [];
+  const rows: Observation[] = [];
+  for (const place of municipalPlaces.values()) {
+    const id = place.geo.principalCsd?.id;
+    const survey = id && rentals.byCsd[id as keyof typeof rentals.byCsd];
+    if (!survey || !('asking' in survey) || survey.province !== place.province) continue;
+    const dguid = survey.censusDguid;
+    const match = /^2021S0503(\d{3})$/.exec(dguid);
+    if (!match) continue;
+    const geo: GeoRef = { level: 'cma', id: match[1], dguid, vintage: '2021', name: survey.centre.replace(/ CMA$/, '') };
+    for (const [key, cell] of Object.entries(survey.asking)) {
+      const metricId = 'rent_asking_' + key;
+      if (!core.metricById.get(metricId)?.sourceIds.includes(sourceId)) continue;
+      rows.push({
+        placeId: place.id, metricId, value: cell.value, period, sourceId, geo,
+        flags: cell.value == null ? ['cma_wide', 'not_available']
+          : cell.quality === 'E' ? ['cma_wide', 'use_with_caution'] : ['cma_wide'],
+      });
+    }
+  }
+  return rows;
+}
+
 // Keep the directory separate from tools that require a precomputed wage, rent or cost matrix.
 export function withMunicipalities(core: CoreData) {
   const places = [...core.places, ...municipalPlaces.values()];
   const counts: Record<string, number> = principalCounts;
-  const observations: Observation[] = [];
+  const observations = municipalAskingRents(core);
   for (const place of places) {
     const geo = place.geo.principalCsd;
     if (!geo) continue;

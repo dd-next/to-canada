@@ -6,6 +6,7 @@ geometry and measurements both use 2021 CTUIDs. See docs/neighbourhoods/halifax.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import io
 import json
@@ -144,7 +145,39 @@ def shown(value, spec=',.0f'):
     return format(value, spec) if value is not None else 'not published'
 
 
-def build():
+def retained_profiles(snapshot, tracts, boundary, municipality):
+    """Reuse only the ten 2021 census cells per tract, with their original provenance."""
+    if (snapshot['placeId'], snapshot['boundaryVintage'], snapshot['boundarySourceId']) != (
+            'halifax', '2021', 'halifax-census-tracts-2021'):
+        raise ValueError('Wrong Halifax tract vintage')
+    sources = {s['id']: s for s in snapshot['sources']}
+    for layer in (boundary, municipality):
+        previous = sources[layer['id']]
+        if not layer.get('releaseDate') or any(layer[k] != previous[k] for k in ('downloadUrl', 'releaseDate', 'referencePeriod')):
+            raise ValueError('Halifax 2021 boundary release changed')
+    census = sources['halifax-census-2021-profile']
+    if census['tableId'] != '98-401-X2021007' or census['referencePeriod'] != '2021' or census['status'] != 'ok':
+        raise ValueError('Wrong Halifax census source')
+    keys = [key for key, definition in snapshot['definitions'].items()
+            if definition['sourceId'] == census['id'] and definition['period'] == '2021']
+    if set(keys) != census_metrics({'values': {}}).keys():
+        raise ValueError('Incomplete Halifax census measures')
+    populations = {f['properties']['CTUID']: f['properties']['CTPOP2021'] for f in tracts}
+    if len(populations) != len(tracts) or populations.pop('2050155.00', None) != 0 or min(populations.values()) <= 0:
+        raise ValueError('Review Halifax tract coverage and the uninhabited tract')
+    profiles = {}
+    for row in snapshot['neighbourhoods']:
+        code = row['quality']['censusDguid'].removeprefix('2021S0507')
+        if (row['quality']['censusDguid'] != '2021S0507' + code or row['id'] != 'ct-' + code.replace('.', '-')
+                or code in profiles or code not in populations or populations[code] != row['metrics']['population']['value']):
+            raise ValueError(f'Halifax tract identity or population changed: {code}')
+        profiles[code] = {'metrics': {k: row['metrics'][k] for k in keys}, 'quality': row['quality']}
+    if profiles.keys() != populations.keys():
+        raise ValueError('Halifax tract coverage changed')
+    return profiles, census
+
+
+def build(*, retain_census=None):
     tracts, bs = arcgis_layer(ROOT + 'Census_2021_Census_Tracts/FeatureServer/0', '89aeb7e05c0047ebaf511e72bd66620c', 'halifax-census-tracts-2021', 'Halifax Regional Municipality / Statistics Canada', period='2021')
     municipalities, ms = arcgis_layer(ROOT + 'Census_2021_Census_Subdivisions/FeatureServer/0', '4b247c1b8cfe4cc5bd0d338d19040b0b', 'halifax-municipal-boundary-2021', 'Halifax Regional Municipality / Statistics Canada', period='2021')
     project = Transformer.from_crs(4326, 26920, always_xy=True).transform
@@ -157,7 +190,11 @@ def build():
     keep = {f['properties']['CTUID'] for f in kept}
     if len(keep) != len(kept) or not 90 <= len(kept) <= 120:
         raise ValueError('Unexpected Halifax census tract coverage')
-    data, cs = census_profiles(keep)
+    if retain_census is None:
+        profiles, cs = census_profiles(keep)
+        data = {code: {'metrics': census_metrics(p), 'quality': p['quality']} for code, p in profiles.items()}
+    else:
+        data, cs = retained_profiles(retain_census, kept, bs, ms)
     communities, gs = arcgis_layer(ROOT + 'GSA/FeatureServer/0', 'b4088a068b794436bdb4e5c31df76fe2', 'halifax-community-locators', 'Halifax Regional Municipality',
                                    notes=['E911 community names provide locator context only; census counts are never attributed to these current community polygons.'])
     community_geoms = [project_geometry(f['geometry']) for f in communities]
@@ -181,7 +218,9 @@ def build():
         # A zero-population offshore tract has no resident profile or mapped
         # services. Preserve this coverage omission instead of making a page
         # of suppressed household cells look like a residential neighbourhood.
-        if data[code]['values']['1'] == 0:
+        if f['properties']['CTPOP2021'] == 0:
+            if code in data and data[code]['metrics']['population']['value'] != 0:
+                raise ValueError(f'Conflicting population for omitted Halifax tract: {code}')
             continue
         polygon = project_geometry(f['geometry'])
         intersections = [(polygon.intersection(community_geoms[int(i)]).area, communities[int(i)]['properties']['GSA_NAME']) for i in community_tree.query(polygon, predicate='intersects')]
@@ -190,7 +229,7 @@ def build():
         if not names and intersections:
             names = [max(intersections)[1]]
         context = ' / '.join(names[:3])
-        metrics = census_metrics(data[code])
+        metrics = data[code]['metrics']
         if metrics['population']['value'] != f['properties']['CTPOP2021']:
             raise ValueError(f"Census population disagrees with the municipal 2021 tract layer: {code}")
         records.append({'id': 'ct-' + code.replace('.', '-'), 'name': '2021 census tract ' + code + (f' — {context}' if context else ''),
@@ -230,6 +269,15 @@ def build():
         'libraries': definition('Mapped libraries', 'count', fs['id'], 'Building-symbol points classified Library inside the tract. Inventory count, not a comprehensive audit of available public services.', scope, fs['referencePeriod']),
     })
     map_stops = spatial_metrics(records, parks, list(stops_by_id.values()), amenities, crs=26920, park_source=ps['id'], stop_source=ts['id'], amenity_source=fs['id'])
+    if retain_census is not None:
+        # Use original polygons for spatial work above. Ignore only floating-point
+        # round-off on the display polygons when retaining the same geography.
+        previous = {r['id']: r['geometry'] for r in retain_census['neighbourhoods']}
+        for row in records:
+            original = previous[row['id']]
+            if not shape(original).equals_exact(shape(row['geometry']), tolerance=1e-10):
+                raise ValueError(f"Halifax display boundary changed: {row['id']}")
+            row['geometry'] = original
     sources = [bs, ms, gs, cs, ps, ts, fs]
     for r in records:
         r['metrics']['libraries'] = cell(sum(a['category'] == 'Library' for a in r['amenities']))
@@ -254,8 +302,13 @@ def build():
 
 
 if __name__ == '__main__':
-    bundle = build()
+    from neighbourhoods.check import validate
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inventories-only', action='store_true', help='Keep checked 2021 census values and refresh the municipal inventories.')
     out = PROCESSED / 'neighbourhoods' / 'halifax.json'
+    previous = json.loads(out.read_text()) if parser.parse_args().inventories_only else None
+    bundle = build(retain_census=previous)
+    validate(bundle)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(bundle, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
     print(f"Halifax: {len(bundle['neighbourhoods'])} census tracts; {out.stat().st_size // 1024} KiB")

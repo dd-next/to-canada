@@ -1,0 +1,2850 @@
+{
+  "geography": {
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810000301",
+    "retrieved": "2026-12-12"
+  },
+  "asking": {
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4610009201",
+    "period": "2026-Q2",
+    "released": "2026-09-09",
+    "retrieved": "2026-12-12"
+  },
+  "cmhc": {
+    "url": "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/rental-market/rental-market-report-data-tables",
+    "period": "2026-10",
+    "released": "2026-12-08",
+    "files": {
+      "CA": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-canada-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "BC": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-british-columbia-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "AB": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-alberta-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "SK": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-saskatchewan-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "MB": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-manitoba-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "ON": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-ontario-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "QC": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-quebec-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "NB": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-new-brunswick-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "NS": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-nova-scotia-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "PE": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-prince-edward-island-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      },
+      "NL": {
+        "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-newfoundland-labrador-2026-en.xlsx",
+        "retrieved": "2026-12-12"
+      }
+    }
+  },
+  "byCsd": {
+    "5921007": {
+      "centre": "Nanaimo CMA",
+      "units": 5932,
+      "stock": {
+        "studio": {
+          "value": 1337,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 1563,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1993,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 2145,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1743,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.1,
+        "quality": "a"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0503938",
+      "asking": {
+        "house_2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "house_3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": 1740,
+          "quality": ""
+        },
+        "2br": {
+          "value": 2080,
+          "quality": ""
+        },
+        "3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "room": {
+          "value": 830,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 2265,
+          "quality": "a"
+        },
+        "unchanged": {
+          "value": 1907,
+          "quality": "a"
+        }
+      }
+    },
+    "5926010": {
+      "centre": "Courtenay CA",
+      "units": 2569,
+      "stock": {
+        "studio": {
+          "value": 1321,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1528,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1785,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1904,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1696,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 1.4,
+        "quality": "a"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504943"
+    },
+    "5924034": {
+      "centre": "Campbell River CA",
+      "units": 1579,
+      "stock": {
+        "studio": {
+          "value": 1288,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1280,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1555,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 2095,
+          "quality": "c"
+        },
+        "total": {
+          "value": 1480,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.0,
+        "quality": "c"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504944"
+    },
+    "5931006": {
+      "centre": "Squamish CA",
+      "units": 728,
+      "stock": {
+        "studio": {
+          "value": 1654,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1905,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 2428,
+          "quality": "b"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 2238,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": 3.1,
+        "quality": "b"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504934"
+    },
+    "5931020": {
+      "centre": "Whistler DM",
+      "units": 0,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": null,
+          "quality": "**"
+        },
+        "2br": {
+          "value": null,
+          "quality": "**"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": null,
+          "quality": "**"
+        }
+      },
+      "vacancy": {
+        "value": null,
+        "quality": "**"
+      },
+      "province": "BC",
+      "censusDguid": "2021A00055931020"
+    },
+    "5933042": {
+      "centre": "Kamloops CMA",
+      "units": 4661,
+      "stock": {
+        "studio": {
+          "value": 1218,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1335,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1752,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 2142,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1513,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.3,
+        "quality": "b"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0503925",
+      "asking": {
+        "house_2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "house_3br": {
+          "value": 2710,
+          "quality": "E"
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": 1590,
+          "quality": ""
+        },
+        "2br": {
+          "value": 1960,
+          "quality": ""
+        },
+        "3br": {
+          "value": 2400,
+          "quality": "E"
+        },
+        "room": {
+          "value": 870,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 1946,
+          "quality": "a"
+        },
+        "unchanged": {
+          "value": 1689,
+          "quality": "a"
+        }
+      }
+    },
+    "5953023": {
+      "centre": "Prince George CA",
+      "units": 3709,
+      "stock": {
+        "studio": {
+          "value": 997,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 1252,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1470,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1464,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1370,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 5.1,
+        "quality": "a"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504970"
+    },
+    "5947012": {
+      "centre": "Prince Rupert CA",
+      "units": 780,
+      "stock": {
+        "studio": {
+          "value": 783,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1150,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1276,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1288,
+          "quality": "c"
+        },
+        "total": {
+          "value": 1167,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.4,
+        "quality": "c"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504955"
+    },
+    "5949011": {
+      "centre": "Terrace CA",
+      "units": 318,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": null,
+          "quality": "**"
+        },
+        "2br": {
+          "value": null,
+          "quality": "**"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 1149,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 0.0,
+        "quality": "d"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504965"
+    },
+    "5955034": {
+      "centre": "Fort St. John CA",
+      "units": 2033,
+      "stock": {
+        "studio": {
+          "value": 865,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 945,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1223,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1230,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1113,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.9,
+        "quality": "a"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504977"
+    },
+    "5955014": {
+      "centre": "Dawson Creek CA",
+      "units": 1051,
+      "stock": {
+        "studio": {
+          "value": 864,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 969,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1193,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1321,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1058,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.0,
+        "quality": "b"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504975"
+    },
+    "5903015": {
+      "centre": "Nelson CA",
+      "units": 508,
+      "stock": {
+        "studio": {
+          "value": 909,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 1205,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1424,
+          "quality": "b"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 1275,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 0.9,
+        "quality": "a"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504907"
+    },
+    "5901022": {
+      "centre": "Cranbrook CA",
+      "units": 937,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1107,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1499,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 2212,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1440,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": 1.5,
+        "quality": "c"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504905"
+    },
+    "5907041": {
+      "centre": "Penticton CA",
+      "units": 2345,
+      "stock": {
+        "studio": {
+          "value": 1018,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1232,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1511,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1947,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1371,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.5,
+        "quality": "b"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504913"
+    },
+    "5937014": {
+      "centre": "Vernon CA",
+      "units": 1852,
+      "stock": {
+        "studio": {
+          "value": 937,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1358,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1670,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 1716,
+          "quality": "c"
+        },
+        "total": {
+          "value": 1504,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": 2.7,
+        "quality": "c"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504918"
+    },
+    "5923008": {
+      "centre": "Port Alberni CA",
+      "units": 1076,
+      "stock": {
+        "studio": {
+          "value": 1113,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1096,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1354,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1534,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1241,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.6,
+        "quality": "c"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504940"
+    },
+    "5921018": {
+      "centre": "Parksville CA",
+      "units": 1154,
+      "stock": {
+        "studio": {
+          "value": 1290,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1479,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1633,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 2184,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1599,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 1.9,
+        "quality": "b"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504939"
+    },
+    "5927008": {
+      "centre": "Powell River CA",
+      "units": 646,
+      "stock": {
+        "studio": {
+          "value": 956,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1126,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1231,
+          "quality": "b"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 1165,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 1.2,
+        "quality": "a"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504945"
+    },
+    "5939032": {
+      "centre": "Salmon Arm CA",
+      "units": 371,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1009,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1323,
+          "quality": "a"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 1137,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": null,
+        "quality": "**"
+      },
+      "province": "BC",
+      "censusDguid": "2021S0504920"
+    },
+    "5929011": {
+      "centre": "Sechelt DM",
+      "units": 110,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": null,
+          "quality": "**"
+        },
+        "2br": {
+          "value": null,
+          "quality": "**"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": null,
+          "quality": "**"
+        }
+      },
+      "vacancy": {
+        "value": null,
+        "quality": "**"
+      },
+      "province": "BC",
+      "censusDguid": "2021A00055929011"
+    },
+    "4815023": {
+      "centre": "Canmore CA",
+      "units": 518,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1816,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 2544,
+          "quality": "a"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 2505,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 0.0,
+        "quality": "d"
+      },
+      "province": "AB",
+      "censusDguid": "2021S0504828"
+    },
+    "4808011": {
+      "centre": "Red Deer CMA",
+      "units": 6019,
+      "stock": {
+        "studio": {
+          "value": 931,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 1235,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1432,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1571,
+          "quality": "c"
+        },
+        "total": {
+          "value": 1338,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.7,
+        "quality": "a"
+      },
+      "province": "AB",
+      "censusDguid": "2021S0503830",
+      "asking": {
+        "house_2br": {
+          "value": 1700,
+          "quality": "E"
+        },
+        "house_3br": {
+          "value": 1930,
+          "quality": ""
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": 1230,
+          "quality": ""
+        },
+        "2br": {
+          "value": 1410,
+          "quality": ""
+        },
+        "3br": {
+          "value": 1690,
+          "quality": "E"
+        },
+        "room": {
+          "value": 730,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 1452,
+          "quality": "a"
+        },
+        "unchanged": {
+          "value": 1405,
+          "quality": "a"
+        }
+      }
+    },
+    "4802012": {
+      "centre": "Lethbridge CMA",
+      "units": 3654,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1490,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1755,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 2023,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1693,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": null,
+        "quality": "**"
+      },
+      "province": "AB",
+      "censusDguid": "2021S0503810",
+      "asking": {
+        "house_2br": {
+          "value": 1640,
+          "quality": "E"
+        },
+        "house_3br": {
+          "value": 1840,
+          "quality": "E"
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": 1270,
+          "quality": ""
+        },
+        "2br": {
+          "value": 1480,
+          "quality": ""
+        },
+        "3br": {
+          "value": 1880,
+          "quality": ""
+        },
+        "room": {
+          "value": 700,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 1748,
+          "quality": "a"
+        },
+        "unchanged": {
+          "value": 1748,
+          "quality": "a"
+        }
+      }
+    },
+    "4801006": {
+      "centre": "Medicine Hat CA",
+      "units": 2700,
+      "stock": {
+        "studio": {
+          "value": 1142,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 1167,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1284,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1615,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1255,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.6,
+        "quality": "b"
+      },
+      "province": "AB",
+      "censusDguid": "2021S0504805"
+    },
+    "4819012": {
+      "centre": "Grande Prairie CA",
+      "units": 3549,
+      "stock": {
+        "studio": {
+          "value": 1095,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 1247,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1492,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1611,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1416,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.3,
+        "quality": "a"
+      },
+      "province": "AB",
+      "censusDguid": "2021S0504850"
+    },
+    "4802034": {
+      "centre": "Brooks CA",
+      "units": 647,
+      "stock": {
+        "studio": {
+          "value": 1050,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1231,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1372,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1533,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1346,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 5.3,
+        "quality": "b"
+      },
+      "province": "AB",
+      "censusDguid": "2021S0504806"
+    },
+    "4810011": {
+      "centre": "Camrose CA",
+      "units": 1117,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1214,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1380,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1573,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1333,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 5.3,
+        "quality": "b"
+      },
+      "province": "AB",
+      "censusDguid": "2021S0504833"
+    },
+    "4707039": {
+      "centre": "Moose Jaw CA",
+      "units": 1188,
+      "stock": {
+        "studio": {
+          "value": 754,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 975,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1303,
+          "quality": "b"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 1177,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": 4.5,
+        "quality": "b"
+      },
+      "province": "SK",
+      "censusDguid": "2021S0504715"
+    },
+    "4715066": {
+      "centre": "Prince Albert CA",
+      "units": 2109,
+      "stock": {
+        "studio": {
+          "value": 772,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1122,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1318,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1479,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1249,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.6,
+        "quality": "c"
+      },
+      "province": "SK",
+      "censusDguid": "2021S0504745"
+    },
+    "4709012": {
+      "centre": "Yorkton CA",
+      "units": 820,
+      "stock": {
+        "studio": {
+          "value": 928,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 1113,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1302,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1506,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1200,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.2,
+        "quality": "b"
+      },
+      "province": "SK",
+      "censusDguid": "2021S0504710"
+    },
+    "4708004": {
+      "centre": "Swift Current CA",
+      "units": 797,
+      "stock": {
+        "studio": {
+          "value": 693,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 858,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1026,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1500,
+          "quality": "a"
+        },
+        "total": {
+          "value": 980,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 5.5,
+        "quality": "c"
+      },
+      "province": "SK",
+      "censusDguid": "2021S0504720"
+    },
+    "4716029": {
+      "centre": "North Battleford CA",
+      "units": 740,
+      "stock": {
+        "studio": {
+          "value": 674,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 941,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1188,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1332,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1091,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 5.4,
+        "quality": "a"
+      },
+      "province": "SK",
+      "censusDguid": "2021S0504735"
+    },
+    "4701024": {
+      "centre": "Estevan CA",
+      "units": 660,
+      "stock": {
+        "studio": {
+          "value": 775,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 948,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1194,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1367,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1099,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.5,
+        "quality": "b"
+      },
+      "province": "SK",
+      "censusDguid": "2021S0504750"
+    },
+    "4622026": {
+      "centre": "Thompson CA",
+      "units": 1605,
+      "stock": {
+        "studio": {
+          "value": 969,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 1201,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1247,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1415,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1219,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.8,
+        "quality": "b"
+      },
+      "province": "MB",
+      "censusDguid": "2021S0504640"
+    },
+    "4602044": {
+      "centre": "Steinbach CA",
+      "units": 1253,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1025,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1209,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1424,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1178,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 1.1,
+        "quality": "a"
+      },
+      "province": "MB",
+      "censusDguid": "2021S0504605"
+    },
+    "4609029": {
+      "centre": "Portage La Prairie CA",
+      "units": 1080,
+      "stock": {
+        "studio": {
+          "value": 814,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 981,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1288,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1576,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1201,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.6,
+        "quality": "a"
+      },
+      "province": "MB",
+      "censusDguid": "2021S0504607"
+    },
+    "3510010": {
+      "centre": "Kingston CMA",
+      "units": 16082,
+      "stock": {
+        "studio": {
+          "value": 1201,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1537,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1817,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 2831,
+          "quality": "c"
+        },
+        "total": {
+          "value": 1773,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.0,
+        "quality": "a"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0503521",
+      "asking": {
+        "house_2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "house_3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "studio": {
+          "value": 1340,
+          "quality": ""
+        },
+        "1br": {
+          "value": 1720,
+          "quality": ""
+        },
+        "2br": {
+          "value": 1940,
+          "quality": ""
+        },
+        "3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "room": {
+          "value": 820,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 1955,
+          "quality": "a"
+        },
+        "unchanged": {
+          "value": 1760,
+          "quality": "a"
+        }
+      }
+    },
+    "3515014": {
+      "centre": "Peterborough CMA",
+      "units": 6488,
+      "stock": {
+        "studio": {
+          "value": 995,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1320,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1602,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1888,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1496,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.5,
+        "quality": "c"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0503529",
+      "asking": {
+        "house_2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "house_3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": 1600,
+          "quality": ""
+        },
+        "2br": {
+          "value": 1920,
+          "quality": ""
+        },
+        "3br": {
+          "value": 2270,
+          "quality": "E"
+        },
+        "room": {
+          "value": 760,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 1806,
+          "quality": "a"
+        },
+        "unchanged": {
+          "value": 1559,
+          "quality": "a"
+        }
+      }
+    },
+    "3557061": {
+      "centre": "Sault Ste. Marie CA",
+      "units": 4895,
+      "stock": {
+        "studio": {
+          "value": 883,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1183,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1362,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1363,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1291,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.5,
+        "quality": "b"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504590"
+    },
+    "3556027": {
+      "centre": "Timmins CA",
+      "units": 1582,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1169,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1435,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1655,
+          "quality": "d"
+        },
+        "total": {
+          "value": 1315,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": null,
+        "quality": "**"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504586"
+    },
+    "3548044": {
+      "centre": "North Bay CA",
+      "units": 3205,
+      "stock": {
+        "studio": {
+          "value": 886,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1184,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1416,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1713,
+          "quality": "c"
+        },
+        "total": {
+          "value": 1331,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 1.7,
+        "quality": "c"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504575"
+    },
+    "3543042": {
+      "centre": "Barrie CMA",
+      "units": 4372,
+      "stock": {
+        "studio": {
+          "value": 1162,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1681,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1888,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 2047,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1809,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 5.7,
+        "quality": "b"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0503568",
+      "asking": {
+        "house_2br": {
+          "value": 2220,
+          "quality": "E"
+        },
+        "house_3br": {
+          "value": 2730,
+          "quality": ""
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": 1830,
+          "quality": ""
+        },
+        "2br": {
+          "value": 2100,
+          "quality": ""
+        },
+        "3br": {
+          "value": 2390,
+          "quality": ""
+        },
+        "room": {
+          "value": 770,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 2082,
+          "quality": "a"
+        },
+        "unchanged": {
+          "value": 1817,
+          "quality": "a"
+        }
+      }
+    },
+    "3523008": {
+      "centre": "Guelph CMA",
+      "units": 8222,
+      "stock": {
+        "studio": {
+          "value": 1301,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1643,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1871,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 2036,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1762,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.9,
+        "quality": "a"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0503550",
+      "asking": {
+        "house_2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "house_3br": {
+          "value": 3200,
+          "quality": ""
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": 1860,
+          "quality": ""
+        },
+        "2br": {
+          "value": 2190,
+          "quality": ""
+        },
+        "3br": {
+          "value": 2540,
+          "quality": ""
+        },
+        "room": {
+          "value": 830,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 2192,
+          "quality": "a"
+        },
+        "unchanged": {
+          "value": 1813,
+          "quality": "a"
+        }
+      }
+    },
+    "3512005": {
+      "centre": "Belleville - Quinte West CMA",
+      "units": 5953,
+      "stock": {
+        "studio": {
+          "value": 1077,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1390,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1551,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1923,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1509,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.5,
+        "quality": "c"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0503522",
+      "asking": {
+        "house_2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "house_3br": {
+          "value": 2630,
+          "quality": ""
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": 1650,
+          "quality": ""
+        },
+        "2br": {
+          "value": 1900,
+          "quality": ""
+        },
+        "3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "room": {
+          "value": 810,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 1825,
+          "quality": "a"
+        },
+        "unchanged": {
+          "value": 1498,
+          "quality": "a"
+        }
+      }
+    },
+    "3501012": {
+      "centre": "Cornwall CA",
+      "units": 4060,
+      "stock": {
+        "studio": {
+          "value": 1061,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1165,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1308,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1403,
+          "quality": "c"
+        },
+        "total": {
+          "value": 1257,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.5,
+        "quality": "c"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504501"
+    },
+    "3538030": {
+      "centre": "Sarnia CA",
+      "units": 6004,
+      "stock": {
+        "studio": {
+          "value": 1039,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1256,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1587,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1911,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1456,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.9,
+        "quality": "b"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504562"
+    },
+    "3531011": {
+      "centre": "Stratford CA",
+      "units": 2367,
+      "stock": {
+        "studio": {
+          "value": 994,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1433,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1584,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1684,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1525,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.0,
+        "quality": "c"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504553"
+    },
+    "3542059": {
+      "centre": "Owen Sound CA",
+      "units": 2022,
+      "stock": {
+        "studio": {
+          "value": 966,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 1148,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1490,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 1485,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1358,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.6,
+        "quality": "b"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504566"
+    },
+    "3560010": {
+      "centre": "Kenora CA",
+      "units": 338,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1057,
+          "quality": "c"
+        },
+        "2br": {
+          "value": null,
+          "quality": "**"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 1155,
+          "quality": "d"
+        }
+      },
+      "vacancy": {
+        "value": null,
+        "quality": "**"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504598"
+    },
+    "3543052": {
+      "centre": "Orillia CA",
+      "units": 1987,
+      "stock": {
+        "studio": {
+          "value": 1056,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1483,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1553,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1798,
+          "quality": "d"
+        },
+        "total": {
+          "value": 1510,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.9,
+        "quality": "b"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504569"
+    },
+    "3507015": {
+      "centre": "Brockville CA",
+      "units": 2171,
+      "stock": {
+        "studio": {
+          "value": 1001,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 1166,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1396,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 1279,
+          "quality": "c"
+        },
+        "total": {
+          "value": 1322,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": 5.3,
+        "quality": "d"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504512"
+    },
+    "3543031": {
+      "centre": "Collingwood CA",
+      "units": 661,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1510,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1853,
+          "quality": "a"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 1759,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 8.8,
+        "quality": "b"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504567"
+    },
+    "3557041": {
+      "centre": "Elliot Lake CA",
+      "units": 1218,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 786,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 852,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 916,
+          "quality": "b"
+        },
+        "total": {
+          "value": 838,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 0.0,
+        "quality": "d"
+      },
+      "province": "ON",
+      "censusDguid": "2021S0504582"
+    },
+    "2494068": {
+      "centre": "Saguenay CMA",
+      "units": 16877,
+      "stock": {
+        "studio": {
+          "value": 828,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 869,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1091,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1102,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1038,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.6,
+        "quality": "b"
+      },
+      "province": "QC",
+      "censusDguid": "2021S0503408",
+      "asking": {
+        "house_2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "house_3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": null,
+          "quality": ".."
+        },
+        "2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "room": {
+          "value": 490,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 1170,
+          "quality": "b"
+        },
+        "unchanged": {
+          "value": 1055,
+          "quality": "a"
+        }
+      }
+    },
+    "2437067": {
+      "centre": "Trois-Rivières CMA",
+      "units": 23253,
+      "stock": {
+        "studio": {
+          "value": 731,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 913,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1129,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1238,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1087,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.7,
+        "quality": "b"
+      },
+      "province": "QC",
+      "censusDguid": "2021S0503442",
+      "asking": {
+        "house_2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "house_3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": 970,
+          "quality": "E"
+        },
+        "2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "room": {
+          "value": 560,
+          "quality": ""
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 1303,
+          "quality": "b"
+        },
+        "unchanged": {
+          "value": 1074,
+          "quality": "a"
+        }
+      }
+    },
+    "2410043": {
+      "centre": "Rimouski CA",
+      "units": 7131,
+      "stock": {
+        "studio": {
+          "value": 761,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 890,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1073,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1226,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1026,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.0,
+        "quality": "c"
+      },
+      "province": "QC",
+      "censusDguid": "2021S0504404"
+    },
+    "2403005": {
+      "centre": "Gaspé V",
+      "units": 894,
+      "stock": {
+        "studio": {
+          "value": 588,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 727,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 987,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 884,
+          "quality": "a"
+        },
+        "total": {
+          "value": 879,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 1.6,
+        "quality": "c"
+      },
+      "province": "QC",
+      "censusDguid": "2021A00052403005"
+    },
+    "2497007": {
+      "centre": "Sept-Îles CA",
+      "units": 2541,
+      "stock": {
+        "studio": {
+          "value": 736,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 876,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1132,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 1274,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1038,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": 3.4,
+        "quality": "d"
+      },
+      "province": "QC",
+      "censusDguid": "2021S0504412"
+    },
+    "2486042": {
+      "centre": "Rouyn-Noranda CA",
+      "units": 3613,
+      "stock": {
+        "studio": {
+          "value": 702,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 838,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1091,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1079,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1025,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 0.7,
+        "quality": "a"
+      },
+      "province": "QC",
+      "censusDguid": "2021S0504485"
+    },
+    "2489008": {
+      "centre": "Val-d'Or CA",
+      "units": 2958,
+      "stock": {
+        "studio": {
+          "value": 752,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 833,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1153,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1159,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1062,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 2.4,
+        "quality": "b"
+      },
+      "province": "QC",
+      "censusDguid": "2021S0504480"
+    },
+    "2449058": {
+      "centre": "Drummondville CMA",
+      "units": 12817,
+      "stock": {
+        "studio": {
+          "value": 835,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 981,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1153,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 1387,
+          "quality": "a"
+        },
+        "total": {
+          "value": 1209,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 4.1,
+        "quality": "d"
+      },
+      "province": "QC",
+      "censusDguid": "2021S0503447",
+      "asking": {
+        "house_2br": {
+          "value": null,
+          "quality": ".."
+        },
+        "house_3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "studio": {
+          "value": null,
+          "quality": ".."
+        },
+        "1br": {
+          "value": null,
+          "quality": ".."
+        },
+        "2br": {
+          "value": 1200,
+          "quality": ""
+        },
+        "3br": {
+          "value": null,
+          "quality": ".."
+        },
+        "room": {
+          "value": 550,
+          "quality": "E"
+        }
+      },
+      "turnover2br": {
+        "changed": {
+          "value": 1040,
+          "quality": "b"
+        },
+        "unchanged": {
+          "value": 1145,
+          "quality": "b"
+        }
+      }
+    },
+    "2496020": {
+      "centre": "Baie-Comeau CA",
+      "units": 1472,
+      "stock": {
+        "studio": {
+          "value": 600,
+          "quality": "d"
+        },
+        "1br": {
+          "value": 748,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 867,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 1044,
+          "quality": "b"
+        },
+        "total": {
+          "value": 838,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": null,
+        "quality": "**"
+      },
+      "province": "QC",
+      "censusDguid": "2021S0504406"
+    },
+    "2436033": {
+      "centre": "Shawinigan CA",
+      "units": 6075,
+      "stock": {
+        "studio": {
+          "value": 535,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 688,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 907,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 987,
+          "quality": "b"
+        },
+        "total": {
+          "value": 893,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.8,
+        "quality": "d"
+      },
+      "province": "QC",
+      "censusDguid": "2021S0504444"
+    },
+    "1315011": {
+      "centre": "Bathurst CA",
+      "units": 1424,
+      "stock": {
+        "studio": {
+          "value": 686,
+          "quality": "a"
+        },
+        "1br": {
+          "value": 794,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1194,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 1197,
+          "quality": "d"
+        },
+        "total": {
+          "value": 1048,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.9,
+        "quality": "d"
+      },
+      "province": "NB",
+      "censusDguid": "2021S0504328"
+    },
+    "1309050": {
+      "centre": "Miramichi CA",
+      "units": 1130,
+      "stock": {
+        "studio": {
+          "value": 878,
+          "quality": "b"
+        },
+        "1br": {
+          "value": 943,
+          "quality": "c"
+        },
+        "2br": {
+          "value": 1209,
+          "quality": "b"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 1151,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": 0.9,
+        "quality": "d"
+      },
+      "province": "NB",
+      "censusDguid": "2021S0504329"
+    },
+    "1313027": {
+      "centre": "Edmundston CA",
+      "units": 1385,
+      "stock": {
+        "studio": {
+          "value": 584,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 735,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1041,
+          "quality": "b"
+        },
+        "3br": {
+          "value": 1342,
+          "quality": "c"
+        },
+        "total": {
+          "value": 928,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": 0.8,
+        "quality": "d"
+      },
+      "province": "NB",
+      "censusDguid": "2021S0504335"
+    },
+    "1314014": {
+      "centre": "Campbellton CA",
+      "units": 904,
+      "stock": {
+        "studio": {
+          "value": 675,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 911,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1042,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1182,
+          "quality": "c"
+        },
+        "total": {
+          "value": 980,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 0.7,
+        "quality": "b"
+      },
+      "province": "NB",
+      "censusDguid": "2021S0504330",
+      "coverage": "New Brunswick workbook"
+    },
+    "1210006": {
+      "centre": "Truro CA",
+      "units": 3511,
+      "stock": {
+        "studio": {
+          "value": 820,
+          "quality": "c"
+        },
+        "1br": {
+          "value": 1070,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 1312,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1727,
+          "quality": "b"
+        },
+        "total": {
+          "value": 1262,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 3.9,
+        "quality": "b"
+      },
+      "province": "NS",
+      "censusDguid": "2021S0504215"
+    },
+    "1103025": {
+      "centre": "Summerside CA",
+      "units": 1576,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 1160,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 1428,
+          "quality": "b"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 1385,
+          "quality": "b"
+        }
+      },
+      "vacancy": {
+        "value": 3.5,
+        "quality": "d"
+      },
+      "province": "PE",
+      "censusDguid": "2021S0504110"
+    },
+    "1005018": {
+      "centre": "Corner Brook CA",
+      "units": 619,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 814,
+          "quality": "b"
+        },
+        "2br": {
+          "value": 977,
+          "quality": "a"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 922,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 0.2,
+        "quality": "b"
+      },
+      "province": "NL",
+      "censusDguid": "2021S0504015"
+    },
+    "1006009": {
+      "centre": "Gander CA",
+      "units": 606,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": 944,
+          "quality": "a"
+        },
+        "2br": {
+          "value": 990,
+          "quality": "a"
+        },
+        "3br": {
+          "value": 1168,
+          "quality": "a"
+        },
+        "total": {
+          "value": 992,
+          "quality": "a"
+        }
+      },
+      "vacancy": {
+        "value": 0.2,
+        "quality": "a"
+      },
+      "province": "NL",
+      "censusDguid": "2021S0504011"
+    },
+    "1006017": {
+      "centre": "Grand Falls-Windsor CA",
+      "units": 426,
+      "stock": {
+        "studio": {
+          "value": null,
+          "quality": "**"
+        },
+        "1br": {
+          "value": null,
+          "quality": "**"
+        },
+        "2br": {
+          "value": 991,
+          "quality": "c"
+        },
+        "3br": {
+          "value": null,
+          "quality": "**"
+        },
+        "total": {
+          "value": 943,
+          "quality": "d"
+        }
+      },
+      "vacancy": {
+        "value": null,
+        "quality": "**"
+      },
+      "province": "NL",
+      "censusDguid": "2021S0504010"
+    }
+  }
+}

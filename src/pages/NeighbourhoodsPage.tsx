@@ -4,6 +4,7 @@ import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
 import type { Neighbourhood, NeighbourhoodBundle } from '../types/neighbourhoods';
+import { SourceLink } from '../components/neighbourhoods/SourceLink';
 import { NeighbourhoodMap } from '../components/neighbourhoods/NeighbourhoodMap';
 import { NeighbourhoodComparison } from '../components/neighbourhoods/NeighbourhoodComparison';
 import { censusFlagged, format, directoryRows, hasProfile, mapLabel, mapLayers } from '../components/neighbourhoods/coverage';
@@ -108,7 +109,7 @@ function Metric({ bundle, n, metric }: { bundle: NeighbourhoodBundle; n: Neighbo
   const def = bundle.definitions[metric];
   if (!def) return null;
   const value = n.metrics[metric];
-  return <div className="hood-metric"><h3>{def.label}</h3><strong>{format(value?.value, def)}</strong><span>{def.period}</span><p>{value?.value == null ? value?.missingReason : def.note}</p><a href={`#source-${def.sourceId}`}>Source & definition</a></div>;
+  return <div className="hood-metric"><h3>{def.label}</h3><strong>{format(value?.value, def)}</strong><span>{def.period}</span><p>{value?.value == null ? value?.missingReason : def.note}</p><SourceLink sourceId={def.sourceId}>Source & definition</SourceLink></div>;
 }
 
 function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }) {
@@ -128,7 +129,7 @@ function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }
     <div className="hood-actions">
       <ButtonLink to={`${pathFor(bundle.placeId)}?areaA=${encodeURIComponent(n.id)}`} variant="primary">Compare areas</ButtonLink>
     </div>
-    {n.description && <section className="hood-description" aria-labelledby="hood-description-title"><p className="kicker">Local guide</p><h2 id="hood-description-title">Living in {n.name}</h2><p className="hood-note">Sources verified {n.description.verifiedAt.slice(0, 10)}. Editorial observations interpret the cited evidence; they are not a survey of residents.</p><div className="hood-description__sections">{n.description.sections.map((section, i) => <article key={i}><span className="hood-description__kind">{section.kind === 'measured' ? 'Source facts' : 'Editorial interpretation'}</span><h3>{section.heading}</h3><p>{section.text}</p><div className="hood-description__citations">{section.sourceIds.map(id => <a key={id} href={`#source-${id}`}>{bundle.sources.find(source => source.id === id)?.title ?? id}</a>)}</div></article>)}</div></section>}
+    {n.description && <section className="hood-description" aria-labelledby="hood-description-title"><p className="kicker">Local guide</p><h2 id="hood-description-title">Living in {n.name}</h2><p className="hood-note">Guide dated {n.description.verifiedAt.slice(0, 10)}. Figures update separately. Each source lists its reference period. Editorial observations interpret the cited evidence and do not represent a survey of residents.</p><div className="hood-description__sections">{n.description.sections.map((section, i) => <article key={i}><span className="hood-description__kind">{section.kind === 'measured' ? 'Source facts' : 'Editorial interpretation'}</span><h3>{section.heading}</h3><p>{section.text}</p><div className="hood-description__citations">{section.sourceIds.map(id => <SourceLink key={id} sourceId={id}>{bundle.sources.find(source => source.id === id)?.title ?? id}</SourceLink>)}</div></article>)}</div></section>}
     {censusFlagged(n) && <p className="hood-coverage">The publisher flags census data quality for this area. Check the original census tables before relying on small differences.</p>}
     <ProfileSection id="homes" num="01" title="Homes & getting around" dek={hasHousing ? 'A historical picture of the housing mix and journeys to work.' : 'More detail in the city’s community profile.'}>
       {hasHousing ? <div className="hood-metrics">{housingMetrics.map(metric => <Metric key={metric} bundle={bundle} n={n} metric={metric} />)}</div>
@@ -142,7 +143,7 @@ function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }
         <div><h3>Park sites in this area</h3>{n.parks.length ? <ul>{n.parks.slice(0, 10).map((park, i) => <li key={`${park}-${i}`}>{park}</li>)}</ul> : <p>{n.metrics.parks?.value == null ? 'Park coverage is not available in this snapshot.' : 'No park sites matched by this source’s method.'}</p>}{n.parks.length > 10 && <details><summary>{n.parks.length - 10} more park sites</summary><ul>{n.parks.slice(10).map((park, i) => <li key={`${park}-${i}`}>{park}</li>)}</ul></details>}</div>
         {bundle.definitions.rail ? <div><h3>{bundle.transportLabel ?? 'Rail stations in or near the area'}</h3>{n.stations.length ? <ul>{n.stations.map(s => <li key={s.id}>{s.name}<small>{s.distanceToBoundaryM === 0 ? 'Inside the boundary' : `${s.distanceToBoundaryM} m from the boundary`}</small></li>)}</ul> : <p>{n.metrics.rail?.value == null ? 'Rail station coverage is not available in this snapshot.' : 'No listed rail stations inside or within 800 m of the boundary.'}</p>}<p className="hood-note">Check service and the route from your exact address. Proximity to an area’s boundary is not a walking distance from your home.</p></div>
           : bundle.definitions.busStops ? <div><h3>Bus stop coverage</h3><p>{bundle.definitions.busStops.note}</p><p className="hood-note">Snapshot: {bundle.definitions.busStops.period}. Check your actual route and travel time; a count of stops does not measure service frequency.</p></div> : <div><h3>Transport coverage</h3><p>Transport location data has not been collected for these areas.</p></div>}
-        {!!n.amenities?.length && <div><h3>Local amenities</h3><ul>{n.amenities.map((amenity, i) => <li key={`${amenity.sourceId}-${i}`}>{amenity.name}<small>{amenity.category.replace(/([a-z])([A-Z])/g, '$1 $2')} · <a href={`#source-${amenity.sourceId}`}>Source</a></small></li>)}</ul></div>}
+        {!!n.amenities?.length && <div><h3>Local amenities</h3><ul>{n.amenities.map((amenity, i) => <li key={`${amenity.sourceId}-${i}`}>{amenity.name}<small>{amenity.category.replace(/([a-z])([A-Z])/g, '$1 $2')} · <SourceLink sourceId={amenity.sourceId}>Source</SourceLink></small></li>)}</ul></div>}
       </div>
     </ProfileSection>
     <Perspectives bundle={bundle} n={n} />

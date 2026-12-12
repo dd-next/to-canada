@@ -31,7 +31,8 @@ See [Winnipeg evidence](neighbourhoods/winnipeg.md) and
 The [additional-city inventory](neighbourhoods/further-cities.md) records the
 remaining candidates and their specific source or geographic alignment gaps.
 
-Local guides retain a verification date and citations for each section.
+Local guides have a guide date and citations for each section. The figures
+can update separately, so check each source's reference period.
 Measured resident statistics are separate from editorial interpretation and
 external residents' opinions. Occupation claims concern residents in the census,
 not the location of offices. No crime, safety or demographic reputation score is
@@ -43,6 +44,34 @@ polygons, with geometry simplified only for display. Counts, percentages and
 missing values retain their source definitions. Unknown coverage is not zero.
 For example, Vancouver's rail inventory is dated 2023 and its facility inventories
 are older; they must not be interpreted as a current service guarantee.
+
+## December 12, 2026 inventory refresh
+
+The [freshness report](../public/data/freshness-checks.json) matches all
+35 monitored municipal release dates after importing 18 newer entries.
+Québec City's park and facility entries use the same file. Two additional
+transit feeds from Winnipeg and Québec City retain manual checks and the
+validity periods in their respective GTFS archives.
+
+Across 1,224 areas in seven cities, 146 values changed in 143 areas.
+Census observations, quality flags and display polygons stayed the same.
+The [Halifax refresh](neighbourhoods/halifax.md) retained the original
+November census download after Statistics Canada returned HTTP 403.
+
+| City | Areas with a changed value | Changes |
+| --- | ---: | --- |
+| Calgary | 5 | Four parkland shares and two park counts |
+| Edmonton | 1 | Parkland share and park count at University of Alberta Farm |
+| Halifax | 22 | One park count and 21 counts of nearby bus stops |
+| Québec City | 28 | RTC stop counts inside the neighbourhood |
+| Toronto | 5 | One park count and four recreation site counts |
+| Vancouver | 3 | Two parkland shares and two park counts |
+| Winnipeg | 79 | Counts of scheduled bus stops within 800 metres |
+
+The [source registry](../public/data/sources.json) retains the retrieval
+dates of unchanged editions. Run `python3 -I pipeline/freshness.py --municipal-only`
+to recheck municipal publication dates. This step reads catalogue metadata.
+Rebuilding the measures requires the full inventory and original polygons.
 
 ## Initial Alberta coverage
 
@@ -57,12 +86,12 @@ Edmonton and 107 Calgary records; an unavailable number is never replaced by zer
 | City of Edmonton | [2021 census boundaries](https://data.edmonton.ca/d/5bk4-5txu) | Stable neighbourhood codes, names and geometry |
 | City of Edmonton / Statistics Canada | [2021 short form](https://data.edmonton.ca/d/rw8s-vqrs) | Population, children, household size, one-person households, apartment share |
 | City of Edmonton / Statistics Canada | [2021 long form](https://data.edmonton.ca/d/9325-erna) | Renting, tenant shelter costs, commuting |
-| City of Edmonton | [Parks](https://data.edmonton.ca/d/gdd9-eqv9) | Active park polygons and names |
-| City of Edmonton | [LRT stations and stops](https://data.edmonton.ca/d/fhxi-cnhe) | Distinct named stations/stops |
+| City of Edmonton | [Parks](https://data.edmonton.ca/d/gdd9-eqv9) | 1,145 active park records, updated 2026-12-07 |
+| City of Edmonton | [LRT stations and stops](https://data.edmonton.ca/d/fhxi-cnhe) | 54 records with 29 distinct station names, updated 2026-11-28 |
 | City of Calgary / Statistics Canada | [Population and dwellings](https://data.calgary.ca/d/f9wk-wej9) | Population in private households, children, community geometry |
 | City of Calgary / Statistics Canada | [Families and households](https://data.calgary.ca/d/msjx-5ygv) | Household size and one-person households |
-| City of Calgary | [Parks sites](https://data.calgary.ca/d/kami-qbfh) | Active park maintenance sites and names |
-| City of Calgary | [Transit LRT stations](https://data.calgary.ca/d/2axz-xm4q) | Stations marked `Current` |
+| City of Calgary | [Parks sites](https://data.calgary.ca/d/kami-qbfh) | 3,037 active park maintenance records, updated 2026-12-10 |
+| City of Calgary | [Transit LRT stations](https://data.calgary.ca/d/2axz-xm4q) | 47 records marked `Current` with 45 distinct station names, updated 2026-12-01 |
 
 The UI shows the reference period, publisher's update date, actual retrieval
 date, attribution and definition. Dataset metadata and downloads are cached

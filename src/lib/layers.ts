@@ -429,7 +429,9 @@ export function buildWageLayer(table: WageTable, occupation: Pick<Occupation, 'n
         status: 'missing',
         period: period,
         qualifier: er ? `Economic region: ${cleanGeoName(er.name)}` : null,
-        reason: `Job Bank publishes no median wage for this occupation in ${er ? cleanGeoName(er.name) : 'this economic region'} or ${p.geo.province.name}`,
+        reason: er
+          ? `Job Bank publishes no median wage for this occupation in ${cleanGeoName(er.name)} or ${p.geo.province.name}`
+          : `No economic region is linked to ${p.name}. No provincial or territorial median is available for this occupation in ${p.geo.province.name}.`,
         flags: ['not_available'],
       });
       continue;
@@ -450,7 +452,7 @@ export function buildWageLayer(table: WageTable, occupation: Pick<Occupation, 'n
       comparisonKey: comparisonKey(metric, o),
       qualifier:
         c.fallback === 'province'
-          ? `Province-wide value (${cleanGeoName(c.geo.name)}) — no economic-region wage · ${c.methodology ?? 'Method not recorded'}`
+          ? `Province-wide value (${cleanGeoName(c.geo.name)}) — ${er ? 'no economic-region wage' : 'no regional match'} · ${c.methodology ?? 'Method not recorded'}`
           : `Economic region: ${cleanGeoName(c.geo.name)} · ${c.methodology ?? 'Method not recorded'}`,
       reason: !c.referencePeriod || !c.methodology ? 'Per-record reference period or methodology is not recorded — not ranked' : 'Regional wage context — not ranked as a city value',
       flags,
@@ -661,8 +663,8 @@ export function buildRentShareLayer(rent: LayerData, wage: LayerData, occupation
       shownUnit: 'percent',
       status: 'not_comparable',
       period: r.period,
-      qualifier: w.qualifier ? `Wage — ${w.qualifier}` : null,
-      reason: `Calculation uses regional wages (${w.period ?? 'period not recorded'}) with city rent (${r.period}) — context, not a city ranking`,
+      qualifier: [r.qualifier && `Rent — ${r.qualifier}`, w.qualifier && `Wage — ${w.qualifier}`].filter(Boolean).join(' · ') || null,
+      reason: `Calculation uses wages (${w.period ?? 'period not recorded'}) and asking rent (${r.period}). Geographic coverage varies. Excluded from city rankings.`,
       flags,
       calc,
     });

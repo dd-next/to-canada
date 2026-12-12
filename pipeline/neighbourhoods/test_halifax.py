@@ -1,6 +1,7 @@
 """Exact 2021 tract joins and duplicated Census Profile symbol columns."""
 import csv
 import io
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -60,6 +61,33 @@ class HalifaxTests(unittest.TestCase):
         self.assertFalse(halifax.within_municipality(box(110, 10, 120, 20), municipality))
         with self.assertRaises(ValueError):
             halifax.within_municipality(box(90, 10, 110, 20), municipality)
+
+    def test_inventory_refresh_requires_the_same_tracts_census_and_populations(self):
+        root = Path(__file__).resolve().parents[2]
+        snapshot = json.loads((root / 'data/processed/neighbourhoods/halifax.json').read_text())
+        sources = {s['id']: s for s in snapshot['sources']}
+        boundary = sources['halifax-census-tracts-2021']
+        municipality = sources['halifax-municipal-boundary-2021']
+        oracle = json.loads((FIXTURE.parents[1] / 'validation/stage2-oracle.json').read_text())['cities']['halifax']
+        tracts = [{'properties': {'CTUID': code, 'CTPOP2021': row['cells'][0]}}
+                  for code, row in oracle['rows'].items()]
+        tracts.append({'properties': {'CTUID': '2050155.00', 'CTPOP2021': 0}})
+        profiles, census = halifax.retained_profiles(snapshot, tracts, boundary, municipality)
+        self.assertEqual(census, sources['halifax-census-2021-profile'])
+        self.assertEqual(set(profiles), set(oracle['rows']))
+        self.assertEqual(profiles['2050001.00']['metrics']['tenantShelter']['value'], 760)
+        self.assertNotIn('parks', profiles['2050001.00']['metrics'])
+        self.assertNotIn('busStops', profiles['2050001.00']['metrics'])
+        for invalid in (tracts[1:], tracts[:-1], tracts + tracts[:1]):
+            with self.assertRaises(ValueError):
+                halifax.retained_profiles(snapshot, invalid, boundary, municipality)
+        with self.assertRaises(ValueError):
+            halifax.retained_profiles(snapshot, tracts, dict(boundary, releaseDate='2022-06-25'), municipality)
+        with self.assertRaises(ValueError):
+            halifax.retained_profiles(dict(snapshot, boundaryVintage='2016'), tracts, boundary, municipality)
+        tracts[0]['properties']['CTPOP2021'] += 1
+        with self.assertRaises(ValueError):
+            halifax.retained_profiles(snapshot, tracts, boundary, municipality)
 
 
 if __name__ == '__main__':

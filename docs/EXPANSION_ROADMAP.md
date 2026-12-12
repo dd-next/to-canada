@@ -1,6 +1,6 @@
 # Expansion roadmap
 
-Baseline [audit](PLATFORM_AUDIT.md) and [work log](IMPLEMENTATION_PROGRESS.md). Each row has its own review and validation gate. Independent imports and calculations can proceed in parallel. Dependent changes should be reviewed in order. Merge and deployment require owner approval.
+Baseline [audit](PLATFORM_AUDIT.md) and [work log](IMPLEMENTATION_PROGRESS.md). Each row has its own review and validation gate. Independent imports and calculations can proceed in parallel. Dependent changes should be reviewed in order. The owner authorized merging and publishing this release on December 12, 2026.
 
 | Stage | Depends on | Acceptance criteria |
 |---|---|---|
@@ -15,3 +15,16 @@ Baseline [audit](PLATFORM_AUDIT.md) and [work log](IMPLEMENTATION_PROGRESS.md). 
 | 9. UX and QA | Every stage | Verify desktop and mobile flows, keyboard access, responsive layout, loading cost, tests, build, independent review and GitHub checks. Preserve project styling. |
 
 Keep unsupported data missing. Never transfer a regional figure to a municipality without its geographic label. Record source dates separately from retrieval dates.
+
+
+## December 12 release and follow-up
+
+The [first release](https://github.com/dd-next/to-canada/pull/60) brought all nine stages to [GitHub Pages](https://dd-next.github.io/to-canada/). The [work log](IMPLEMENTATION_PROGRESS.md) links each review and notes gaps. The follow-up branch `verified-city-updates` combines the changes below.
+
+| Stages | Verified scope | Remaining work |
+|---|---|---|
+| 1, 2, 7 | 143 places, current rental surveys in 72 additional areas, advertised rents in 12 additional CMAs, 44 CRA calculator examples. | Seek costs for missing households and local transport before expanding the default ranking beyond 26 places. Keep suppressed values missing. Recheck Quebec against WebRAS when available. |
+| 3, 4 | 641 jobs at the December 12 snapshot. Provincial health information or an explicit coverage gap in all 143 profiles. | Verify employer and regulator pages that failed, add local services and test transit beyond the five sampled stop pairs. |
+| 5 | Confirmed the Saskatchewan Entrepreneur and Farm closures on both application pages. Separate community intake from federal status. | Recheck other provincial streams individually and verify the federal rural transition in January 2027. |
+| 6, 8 | 18 refreshed municipal datasets and two transit feeds. All 35 supported catalogue checks matched. The manual source monitor ran on main. | Keep manual review for both transit feeds and failed pages. Obtain a readable Halifax census archive and confirm newer compatible boundaries before changing geography. |
+| 9 | Mobile and desktop production checks caught incomplete wage periods, a narrow-screen title and collapsed source disclosures. | Repeat deployment verification against the final main commit and inspect the next scheduled refresh reports. |

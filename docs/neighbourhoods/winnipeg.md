@@ -1,6 +1,6 @@
 # Winnipeg neighbourhood evidence
 
-Census values and coverage checked 2026-12-12. Inventories retained from 2026-11-07. Adapter: `pipeline/neighbourhoods/winnipeg.py`.
+On December 12, 2026 we checked the census values and refreshed the inventories with `pipeline/neighbourhoods/winnipeg.py`.
 Output: `data/processed/neighbourhoods/winnipeg.json` (schema version 1).
 
 The bundle contains **194 neighbourhoods with matched 2016 census values and
@@ -21,10 +21,10 @@ the source registry and public-data publication are owned by the lead.
 | --- | --- | --- | --- | --- |
 | [Census Boundaries, re9d-6c9j](https://data.winnipeg.ca/d/re9d-6c9j) | 194 rows selected by `year=2016 AND boundary_type='Neighbourhood'` | 2016 census geography | 2021-03-16 | 2026-11-07 |
 | [Census Values, ckim-fid6](https://data.winnipeg.ca/d/ckim-fid6) | 20 selected characteristics, same year and boundary codes, `sex='All'` | 2016 Census custom tabulation | 2020-12-07 | 2026-12-12 |
-| [Parks and Open Space, tx3d-pfxq](https://data.winnipeg.ca/d/tx3d-pfxq) | 1,401 park/open-space polygons before ID deduplication | Inventory updated 2026-11-02 | 2026-11-02 | 2026-11-07 |
-| [Library, bt47-pkkm](https://data.winnipeg.ca/d/bt47-pkkm) | 21 mapped library points | Inventory updated 2026-11-01 | 2026-11-01 | 2026-11-07 |
-| [Recreation Complex, bmi4-vvs2](https://data.winnipeg.ca/d/bmi4-vvs2) | 181 complexes; community-centre, arena, pool and fitness flags | Inventory updated 2026-11-01 | 2026-11-01 | 2026-11-07 |
-| [Winnipeg Transit GTFS](https://gtfs.winnipegtransit.com/google_transit.zip) | 3,888 boarding stops referenced by bus-route trips | 2026-09-06 to 2026-12-12, from `feed_info.txt` | HTTP Last-Modified 2026-09-07 | 2026-11-07 |
+| [Parks and Open Space, tx3d-pfxq](https://data.winnipeg.ca/d/tx3d-pfxq) | 1,401 park/open-space polygons before ID deduplication | Inventory updated 2026-12-07 | 2026-12-07 | 2026-12-12 |
+| [Library, bt47-pkkm](https://data.winnipeg.ca/d/bt47-pkkm) | 21 mapped library points | Inventory updated 2026-12-01 | 2026-12-01 | 2026-12-12 |
+| [Recreation Complex, bmi4-vvs2](https://data.winnipeg.ca/d/bmi4-vvs2) | 181 complexes; community-centre, arena, pool and fitness flags | Inventory updated 2026-12-01 | 2026-12-01 | 2026-12-12 |
+| [Winnipeg Transit GTFS](https://gtfs.winnipegtransit.com/google_transit.zip) | 3,920 boarding stops referenced by bus trips | 2026-09-06 to 2027-04-10 from `feed_info.txt` | HTTP Last-Modified 2026-12-12 | 2026-12-12 |
 
 Municipal catalogue sources carry the Open Government Licence - Winnipeg.
 Census transformations also attribute Statistics Canada and its Open Licence.

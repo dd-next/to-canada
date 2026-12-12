@@ -38,7 +38,8 @@ export function RentLine({ info, placeName, onChange, onReset }: Props) {
       )}
       {sourced && overridden && (
         <p className="rent-line__meta">
-          You changed the rent. The sourced asking rent was {formatCAD(sourced.value)} ({formatPeriod(sourced.period, 'quarter')}).{' '}
+          You changed the rent. The sourced asking rent was {formatCAD(sourced.value)} ({formatPeriod(sourced.period, 'quarter')}{qual && ` · ${qual}`}).
+          <ProvenanceBadges obs={sourced} />{' '}
           <button type="button" className="linkbtn" onClick={onReset}>
             Reset to sourced rent
           </button>
