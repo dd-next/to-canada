@@ -13,8 +13,13 @@
 .hood-explorer { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr); border: var(--rule); }
 .hood-explorer__map { padding: var(--s-4-5); min-width: 0; background: var(--paper-hi); border-right: var(--rule); }
 .hood-field { display: flex; flex-direction: column; gap: var(--s-2); font: var(--fs-xs) var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
-.hood-field input, .hood-field select { width: 100%; height: var(--control-h); border: var(--rule); border-radius: 0; padding: 0 var(--s-3); background: var(--paper); font: var(--weight-label) var(--fs-base) var(--font-ui); letter-spacing: normal; text-transform: none; }
-.hood-explorer__map > .hood-field { max-width: 300px; }
+.hood-field input, .hood-layer { width: 100%; min-height: var(--control-h); border: var(--rule); border-radius: 0; padding: var(--s-2) var(--s-3); background: var(--paper); font: var(--weight-label) var(--fs-base) var(--font-ui); letter-spacing: normal; text-transform: none; }
+/* Let long dates wrap while keeping the native picker and keyboard controls. */
+.hood-layer { position: relative; display: grid; align-items: center; }
+.hood-layer > span { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.hood-layer .icon { flex-shrink: 0; }
+.hood-layer select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.hood-layer:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hood-map { min-width: 0; }
 .hood-map svg { width: 100%; height: auto; overflow: hidden; }
 .hood-map path { transition: fill var(--t-fast); }
@@ -22,7 +27,8 @@
 .hood-map figcaption { display: grid; gap: var(--s-2); font-size: var(--fs-sm); }
 .hood-map figcaption > strong { min-height: 20px; }
 .hood-map figcaption > small { color: var(--ink-3); font-size: var(--fs-xs); }
-.hood-map__gradient { display: inline-block; width: 60px; height: 9px; background: linear-gradient(to right, var(--neighbourhood-ramp-light), var(--neighbourhood-ramp-dark)); border: 1px solid var(--hair); }
+.hood-map__scale { display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
+.hood-map__gradient { width: 60px; height: 9px; background: linear-gradient(to right, var(--neighbourhood-ramp-light), var(--neighbourhood-ramp-dark)); border: 1px solid var(--hair); }
 .hood-note { font-size: var(--fs-md); color: var(--ink-2); line-height: var(--lh-serif); margin-top: var(--s-4); font-family: var(--font-serif); }
 .hood-directory { padding: var(--s-4-5) 0 0; min-width: 0; background: var(--paper-hi); }
 .hood-directory > .hood-field, .hood-result-count { margin: 0 var(--s-4-5); }
@@ -35,7 +41,8 @@
 .hood-city-links { max-width: 340px; }
 .hood-results strong { font-size: var(--fs-md); }
 .hood-results small { display: block; color: var(--ink-2); font-size: var(--fs-xs); margin-top: var(--s-2); }
-.hood-results__value { font: var(--fs-sm) var(--font-mono); white-space: nowrap; }
+.hood-results a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.hood-results__value { display: inline-flex; align-items: center; gap: var(--s-1); font: var(--fs-sm) var(--font-mono); white-space: nowrap; }
 .hood-status { padding: var(--s-5); display: grid; gap: var(--s-4-5); }
 .hood-overview { display: grid; grid-template-columns: 1.15fr 1fr; border: var(--rule); }
 .hood-overview > .hood-map { padding: var(--s-4-5); background: var(--paper-2); border-right: var(--rule); }

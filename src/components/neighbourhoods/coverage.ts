@@ -1,18 +1,71 @@
+import { extent } from 'd3-array';
+import { formatDate } from '../../lib/format';
 import type { Neighbourhood, NeighbourhoodBundle, NeighbourhoodDefinition } from '../../types/neighbourhoods';
+
+// A period can include a date range or a qualifier such as "Dataset updated".
+export function formatDates(text: string) {
+  return text.replace(/\b\d{4}-\d{2}-\d{2}\b/g, formatDate);
+}
+
+export function coverageSummary(bundle: NeighbourhoodBundle) {
+  const census = `${bundle.definitions.population.period} Census`;
+  const count = bundle.neighbourhoods.length;
+  switch (bundle.placeId) {
+    case 'vancouver':
+      return `The ${census} figures cover Vancouver’s ${count} local planning areas and include Musqueam 2 reserve. Stanley Park is outside the map. Only rail stations within city limits are shown. Library and community centre listings may be out of date.`;
+    case 'calgary':
+      return `Calgary’s ${census} figures use the city’s ${bundle.boundaryVintage} community boundaries. Population counts include only people in private households. Newer communities may be missing.`;
+    case 'edmonton':
+      return `The map uses Edmonton’s neighbourhood names and boundaries from the ${census}. Some have changed since then.`;
+    case 'halifax':
+      return `The map shows ${count} populated census tracts entirely within Halifax Regional Municipality. The figures follow the boundaries used for the ${census}. Community names help you locate each tract, which can span several neighbourhoods.`;
+    case 'ottawa':
+      return `The map covers Ottawa and excludes Gatineau. Some areas have only partial figures from the ${census}.`;
+    case 'quebec-city':
+      return `The ${census} figures cover Québec City’s ${count} administrative neighbourhoods. Park counts include only school, dog and linear parks. Library counts include institutional libraries.`;
+    case 'toronto':
+      return `The map covers the City of Toronto. The ${census} figures describe people in private households. Subway counts exclude GO Transit and UP Express. Streetcar and bus stops are counted separately.`;
+    case 'victoria':
+      return `The map covers the City of Victoria. To account for boundary changes since the ${census}, it groups Downtown with Fairfield and Oaklands with Jubilee. Median tenant shelter costs are unavailable for these combined areas.`;
+    case 'winnipeg':
+      return `The map uses Winnipeg’s ${census} neighbourhood boundaries. It leaves out some industrial and undeveloped areas. Parks, facilities and bus stops are shown for the dates listed on each layer.`;
+    default:
+      return formatDates(bundle.coverageNote ?? bundle.boundaryNote);
+  }
+}
 
 export function hasProfile(n: Neighbourhood) {
   return Object.values(n.metrics).some(m => m.value != null) || !!n.description?.sections.length || !!n.amenities?.length;
 }
 
 export function mapLayers(bundle: NeighbourhoodBundle) {
-  const preferred = ['parkland', 'livingAlone', 'renters', 'apartments', 'lowRiseApartments', 'rail', 'parks', 'busStops', 'tramStops', 'population'];
+  // Both maps start with tenant costs where available, then renter or one-person household shares.
+  const preferred = ['tenantShelter', 'renters', 'livingAlone', 'parkland', 'apartments', 'lowRiseApartments', 'rail', 'parks', 'busStops', 'tramStops', 'population'];
   const keys = new Set([...preferred, ...Object.keys(bundle.definitions)]);
   return [...keys].filter(key => bundle.definitions[key] && bundle.neighbourhoods.some(n => n.metrics[key]?.value != null));
 }
 
+export function measureLabel(bundle: NeighbourhoodBundle, key: string) {
+  const { label } = bundle.definitions[key];
+  return key === 'tenantShelter' ? `${label} (existing tenants)` : label;
+}
+
 export function mapLabel(bundle: NeighbourhoodBundle, key: string) {
-  const { label, period } = bundle.definitions[key];
-  return key === 'tenantShelter' ? `${period} · ${label} (existing tenants)` : `${label} · ${period}`;
+  return `${measureLabel(bundle, key)} · ${formatDates(bundle.definitions[key].period)}`;
+}
+
+export function mapScale(bundle: NeighbourhoodBundle, key: string) {
+  // Keep the citywide scale stable while searching or viewing a single profile.
+  const [low, max] = extent(bundle.neighbourhoods, n => n.metrics[key]?.value);
+  if (low == null || max == null) return null;
+  const min = bundle.definitions[key].unit === 'percent' ? low : 0;
+  return {
+    min, max,
+    fill(value: number) {
+      const fraction = max === min ? 0.5 : (value - min) / (max - min);
+      return `color-mix(in srgb, var(--neighbourhood-ramp-light), var(--neighbourhood-ramp-dark) ${fraction * 100}%)`;
+    },
+  };
 }
 
 export function censusFlagged(n: Neighbourhood) {

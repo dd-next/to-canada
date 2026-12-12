@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import type { Neighbourhood, NeighbourhoodBundle } from '../../types/neighbourhoods';
 import { SourceLink } from './SourceLink';
 import { Combobox } from '../ui/Combobox';
-import { censusFlagged, comparisonAreas, directoryRows, format, hasProfile } from './coverage';
+import { censusFlagged, comparisonAreas, directoryRows, format, formatDates, hasProfile, measureLabel } from './coverage';
 
 const fields = ['areaA', 'areaB'];
 const option = (n: Neighbourhood) => ({ key: n.id, label: n.name, item: n });
@@ -26,7 +26,7 @@ export function NeighbourhoodComparison({ bundle }: { bundle: NeighbourhoodBundl
   return <section className="hood-compare" aria-labelledby="compare-areas">
     <h2 id="compare-areas">Compare two areas in {bundle.cityName}</h2>
     <p>
-      {population.label} · {population.period} Census · Boundaries: {bundle.boundaryVintage}
+      {population.label} · {population.period} Census · Boundaries · {formatDates(bundle.boundaryVintage)}
       {missing > 0 && <> · Population unavailable for {missing} of {bundle.neighbourhoods.length} areas</>}
     </p>
     <div className="hood-compare__fields">
@@ -52,8 +52,8 @@ export function NeighbourhoodComparison({ bundle }: { bundle: NeighbourhoodBundl
         <tbody>
           {Object.entries(bundle.definitions).map(([key, def]) => <tr key={key}>
             <th scope="row">
-              <SourceLink sourceId={def.sourceId}>{def.label}{key === 'tenantShelter' && ' (existing tenants)'}</SourceLink>
-              <small>{def.period}</small>
+              <SourceLink sourceId={def.sourceId}>{measureLabel(bundle, key)}</SourceLink>
+              <small>{formatDates(def.period)}</small>
             </th>
             {pair.map(n => {
               const metric = n.metrics[key];

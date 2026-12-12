@@ -18,8 +18,38 @@ async function checkSource(page) {
   });
 }
 
+async function checkVancouverMap(page) {
+  const city = cities.find(city => city.placeId === 'vancouver');
+  const layer = page.getByRole('combobox', { name: /map layer/i });
+  await page.goto(route(city.placeId));
+  assert.equal(await layer.inputValue(), 'tenantShelter');
+  const coverage = await page.locator('.hood-coverage').innerText();
+  assert.equal(coverage.match(/local planning areas/g)?.length, 1);
+  assert.doesNotMatch(await page.locator('.hood-results').innerText(), /↗/);
+  const defaultLabel = await layer.locator('option:checked').innerText();
+  assert.match(defaultLabel, /^Median tenant shelter cost \(existing tenants\) · \d{4}$/);
+
+  await layer.selectOption('parkland');
+  await page.locator('.hood-map figcaption').filter({ hasText: city.definitions.parkland.label }).waitFor();
+  const shares = city.neighbourhoods.map(n => n.metrics.parkland.value).filter(Number.isFinite);
+  const expected = Math.min(...shares) + '%–' + Math.max(...shares) + '%';
+  const scale = page.locator('.hood-map__scale');
+  assert.equal(await scale.innerText(), expected);
+  await page.getByRole('searchbox').fill('Downtown');
+  await page.waitForURL(url => url.searchParams.get('q') === 'Downtown');
+  await page.reload();
+  assert.equal(await layer.inputValue(), 'parkland');
+  assert.equal(await scale.innerText(), expected, 'search must preserve the citywide scale');
+  const link = page.locator('.hood-results a');
+  assert.equal(await link.count(), 1);
+  await link.click();
+  assert.ok((await page.locator('.hood-overview figcaption').innerText()).includes(defaultLabel));
+  assert.doesNotMatch(await page.locator('.hood-page').innerText(), /\d{4}-\d{2}-\d{2}/);
+}
+
 async function check(page, width) {
   await page.setViewportSize({ width, height: 810 });
+  await checkVancouverMap(page);
   const url = route('calgary');
   await page.goto(url + '?q=wood&layer=parks');
   const first = page.getByRole('combobox', { name: 'First area' });
@@ -48,6 +78,7 @@ async function check(page, width) {
   assert.equal(await first.inputValue(), 'Woodlands');
 
   await page.goto(route('toronto') + '/95');
+  assert.doesNotMatch(await page.locator('.hood-description').innerText(), /\d{4}-\d{2}-\d{2}/);
   for (const selector of ['.hood-metric a', '.hood-description__citations a', '.hood-page li small a[href^="#source-"]']) {
     const citation = page.locator(selector).first();
     const fragment = await citation.getAttribute('href');
@@ -66,10 +97,13 @@ async function check(page, width) {
     const [a, b] = [...city.neighbourhoods].sort((a, b) => b.name.length - a.name.length);
     await page.goto(route(city.placeId) + '?' + new URLSearchParams({ areaA: a.id, areaB: b.id }));
     await table.waitFor();
+    const expected = ['tenantShelter', 'renters', 'livingAlone'].find(key => city.neighbourhoods.some(n => n.metrics[key]?.value != null));
+    if (expected) assert.equal(await page.getByRole('combobox', { name: /map layer/i }).inputValue(), expected, city.placeId);
+    assert.doesNotMatch(await page.locator('.hood-page').innerText(), /\d{4}-\d{2}-\d{2}/, city.placeId);
     assert.equal(await table.locator('tbody tr').count(), Object.keys(city.definitions).length);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), city.placeId);
   }
-  console.log('Verified comparison, source navigation and ' + cities.length + ' cities at ' + width + 'px.');
+  console.log('Verified map layers, comparison and source navigation across ' + cities.length + ' cities at ' + width + 'px.');
 }
 
 (async () => {

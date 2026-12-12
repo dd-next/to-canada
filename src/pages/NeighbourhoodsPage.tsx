@@ -3,11 +3,12 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
+import { formatDate, formatPeriod } from '../lib/format';
 import type { Neighbourhood, NeighbourhoodBundle } from '../types/neighbourhoods';
 import { SourceLink } from '../components/neighbourhoods/SourceLink';
 import { NeighbourhoodMap } from '../components/neighbourhoods/NeighbourhoodMap';
 import { NeighbourhoodComparison } from '../components/neighbourhoods/NeighbourhoodComparison';
-import { censusFlagged, format, directoryRows, hasProfile, mapLabel, mapLayers } from '../components/neighbourhoods/coverage';
+import { censusFlagged, coverageSummary, directoryRows, format, formatDates, hasProfile, mapLabel, mapLayers, measureLabel } from '../components/neighbourhoods/coverage';
 import { ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Icon } from '../components/ui/Icon';
 import { ProfileSection } from '../components/place/ProfileSection';
@@ -74,7 +75,14 @@ function Directory({ bundle }: { bundle: NeighbourhoodBundle }) {
     <NeighbourhoodComparison bundle={bundle} />
     <div className="hood-explorer">
       <div className="hood-explorer__map">
-        <label className="hood-field">Map layer<select value={layer} onChange={e => set('layer', e.target.value)}>{layerOptions.map(key => <option key={key} value={key}>{mapLabel(bundle, key)}</option>)}</select></label>
+        <label className="hood-field">Map layer
+          <span className="hood-layer">
+            <span aria-hidden="true">{mapLabel(bundle, layer)} <Icon name="chevronDown" size={16} /></span>
+            <select value={layer} onChange={e => set('layer', e.target.value)}>
+              {layerOptions.map(key => <option key={key} value={key}>{mapLabel(bundle, key)}</option>)}
+            </select>
+          </span>
+        </label>
         <NeighbourhoodMap bundle={bundle} layer={layer} selected={selected && visibleIds.has(selected) ? selected : undefined} visibleIds={visibleIds} />
         <p className="hood-note">{bundle.definitions[layer].note}</p>
       </div>
@@ -86,7 +94,7 @@ function Directory({ bundle }: { bundle: NeighbourhoodBundle }) {
         <ul className="hood-results">
           {rows.map(n => <li key={n.id}>{hasProfile(n) ? <Link to={pathFor(bundle.placeId, n.id)} onMouseEnter={() => setSelected(n.id)} onFocus={() => setSelected(n.id)}>
             <span><strong>{n.name}</strong><small>{n.metrics.population?.value == null ? 'Population unavailable' : `${bundle.definitions.population.label}: ${format(n.metrics.population.value, bundle.definitions.population)} · ${bundle.definitions.population.period}`}{censusFlagged(n) && ' · Census quality flag'}{n.description && ' · Local guide'}</small></span>
-            <span className="hood-results__value">{format(n.metrics[layer]?.value, bundle.definitions[layer])}<span aria-hidden="true"> ↗</span></span>
+            <span className="hood-results__value">{format(n.metrics[layer]?.value, bundle.definitions[layer])}<Icon name="chevronRight" size={16} /></span>
           </Link> : <div className="hood-results__unavailable" tabIndex={0} onFocus={() => setSelected(n.id)}><strong>{n.name}</strong><small>Mapped boundary only. Profile data unavailable.</small></div>}</li>)}
         </ul>
         {!rows.length && <div className="hood-status"><p>No {areaType} matches “{query}”.</p><button className="text-link" onClick={() => set('q', '')}>Clear search</button></div>}
@@ -99,8 +107,8 @@ function Directory({ bundle }: { bundle: NeighbourhoodBundle }) {
 
 function Coverage({ bundle }: { bundle: NeighbourhoodBundle }) {
   const ons = bundle.sources.find(source => source.id === 'ottawa-ons-map');
-  return <p className="hood-coverage">{bundle.boundaryNote} {bundle.coverageNote}
-    {ons && <> Data publicly available from the <a href={ons.url}>Ottawa Neighbourhood Study</a> (accessed {ons.retrievedAt.slice(0, 10)}).
+  return <p className="hood-coverage">{coverageSummary(bundle)}
+    {ons && <> Data publicly available from the <a href={ons.url}>Ottawa Neighbourhood Study</a> (accessed {formatDate(ons.retrievedAt)}).
       By accessing these datasets you agree to the <a href="https://ons-sqo.ca/ons-terms-of-use/">ONS Terms of Use</a>.</>}
   </p>;
 }
@@ -109,7 +117,7 @@ function Metric({ bundle, n, metric }: { bundle: NeighbourhoodBundle; n: Neighbo
   const def = bundle.definitions[metric];
   if (!def) return null;
   const value = n.metrics[metric];
-  return <div className="hood-metric"><h3>{def.label}</h3><strong>{format(value?.value, def)}</strong><span>{def.period}</span><p>{value?.value == null ? value?.missingReason : def.note}</p><SourceLink sourceId={def.sourceId}>Source & definition</SourceLink></div>;
+  return <div className="hood-metric"><h3>{measureLabel(bundle, metric)}</h3><strong>{format(value?.value, def)}</strong><span>{formatDates(def.period)}</span><p>{value?.value == null ? value?.missingReason : def.note}</p><SourceLink sourceId={def.sourceId}>Source & definition</SourceLink></div>;
 }
 
 function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }) {
@@ -129,7 +137,7 @@ function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }
     <div className="hood-actions">
       <ButtonLink to={`${pathFor(bundle.placeId)}?areaA=${encodeURIComponent(n.id)}`} variant="primary">Compare areas</ButtonLink>
     </div>
-    {n.description && <section className="hood-description" aria-labelledby="hood-description-title"><p className="kicker">Local guide</p><h2 id="hood-description-title">Living in {n.name}</h2><p className="hood-note">Guide dated {n.description.verifiedAt.slice(0, 10)}. Figures update separately. Each source lists its reference period. Editorial observations interpret the cited evidence and do not represent a survey of residents.</p><div className="hood-description__sections">{n.description.sections.map((section, i) => <article key={i}><span className="hood-description__kind">{section.kind === 'measured' ? 'Source facts' : 'Editorial interpretation'}</span><h3>{section.heading}</h3><p>{section.text}</p><div className="hood-description__citations">{section.sourceIds.map(id => <SourceLink key={id} sourceId={id}>{bundle.sources.find(source => source.id === id)?.title ?? id}</SourceLink>)}</div></article>)}</div></section>}
+    {n.description && <section className="hood-description" aria-labelledby="hood-description-title"><p className="kicker">Local guide</p><h2 id="hood-description-title">Living in {n.name}</h2><p className="hood-note">Guide dated {formatDate(n.description.verifiedAt)}. Figures update separately. Each source lists its reference period. Editorial observations interpret the cited evidence and do not represent a survey of residents.</p><div className="hood-description__sections">{n.description.sections.map((section, i) => <article key={i}><span className="hood-description__kind">{section.kind === 'measured' ? 'Source facts' : 'Editorial interpretation'}</span><h3>{section.heading}</h3><p>{formatDates(section.text)}</p><div className="hood-description__citations">{section.sourceIds.map(id => <SourceLink key={id} sourceId={id}>{bundle.sources.find(source => source.id === id)?.title ?? id}</SourceLink>)}</div></article>)}</div></section>}
     {censusFlagged(n) && <p className="hood-coverage">The publisher flags census data quality for this area. Check the original census tables before relying on small differences.</p>}
     <ProfileSection id="homes" num="01" title="Homes & getting around" dek={hasHousing ? 'A historical picture of the housing mix and journeys to work.' : 'More detail in the city’s community profile.'}>
       {hasHousing ? <div className="hood-metrics">{housingMetrics.map(metric => <Metric key={metric} bundle={bundle} n={n} metric={metric} />)}</div>
@@ -142,7 +150,7 @@ function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }
       <div className="hood-place-lists">
         <div><h3>Park sites in this area</h3>{n.parks.length ? <ul>{n.parks.slice(0, 10).map((park, i) => <li key={`${park}-${i}`}>{park}</li>)}</ul> : <p>{n.metrics.parks?.value == null ? 'Park coverage is not available in this snapshot.' : 'No park sites matched by this source’s method.'}</p>}{n.parks.length > 10 && <details><summary>{n.parks.length - 10} more park sites</summary><ul>{n.parks.slice(10).map((park, i) => <li key={`${park}-${i}`}>{park}</li>)}</ul></details>}</div>
         {bundle.definitions.rail ? <div><h3>{bundle.transportLabel ?? 'Rail stations in or near the area'}</h3>{n.stations.length ? <ul>{n.stations.map(s => <li key={s.id}>{s.name}<small>{s.distanceToBoundaryM === 0 ? 'Inside the boundary' : `${s.distanceToBoundaryM} m from the boundary`}</small></li>)}</ul> : <p>{n.metrics.rail?.value == null ? 'Rail station coverage is not available in this snapshot.' : 'No listed rail stations inside or within 800 m of the boundary.'}</p>}<p className="hood-note">Check service and the route from your exact address. Proximity to an area’s boundary is not a walking distance from your home.</p></div>
-          : bundle.definitions.busStops ? <div><h3>Bus stop coverage</h3><p>{bundle.definitions.busStops.note}</p><p className="hood-note">Snapshot: {bundle.definitions.busStops.period}. Check your actual route and travel time; a count of stops does not measure service frequency.</p></div> : <div><h3>Transport coverage</h3><p>Transport location data has not been collected for these areas.</p></div>}
+          : bundle.definitions.busStops ? <div><h3>Bus stop coverage</h3><p>{bundle.definitions.busStops.note}</p><p className="hood-note">Snapshot · {formatDates(bundle.definitions.busStops.period)}. Check the route and timetable for your address. Stop counts alone cannot tell you how often buses run.</p></div> : <div><h3>Transport coverage</h3><p>Transport location data has not been collected for these areas.</p></div>}
         {!!n.amenities?.length && <div><h3>Local amenities</h3><ul>{n.amenities.map((amenity, i) => <li key={`${amenity.sourceId}-${i}`}>{amenity.name}<small>{amenity.category.replace(/([a-z])([A-Z])/g, '$1 $2')} · <SourceLink sourceId={amenity.sourceId}>Source</SourceLink></small></li>)}</ul></div>}
       </div>
     </ProfileSection>
@@ -177,7 +185,24 @@ function Sources({ bundle }: { bundle: NeighbourhoodBundle }) {
       target.scrollIntoView({ block: 'start' });
     }
   }, [bundle]);
-  return <section className="hood-sources" aria-labelledby="hood-sources-title"><h2 id="hood-sources-title">Sources & coverage</h2><p>{bundle.boundaryNote} School access, current asking rents, measured noise and neighbourhood crime rates are not included in this release.</p>
-    {bundle.sources.map(source => <details key={source.id} id={`source-${source.id}`}><summary>{source.title}</summary><div><p>{source.publisher} · Reference: {source.referencePeriod}</p><p>Publisher update: {source.releaseDate ?? 'Not stated'} · Retrieved: {source.retrievedAt.slice(0, 10)}. Snapshot; not a live feed.</p>{Object.values(bundle.definitions).filter(d => d.sourceId === source.id).map(d => <p key={d.label}><strong>{d.label} ({d.period}):</strong> {d.note}{d.geographicScope && <> Geography: {d.geographicScope}</>}</p>)}{source.notes?.map((note, i) => <p key={i}>{note}</p>)}<p>{source.attribution}</p><p>{source.licence}</p><a href={source.url} target="_blank" rel="noreferrer noopener">Open source dataset ↗</a></div></details>)}
+  return <section className="hood-sources" aria-labelledby="hood-sources-title">
+    <h2 id="hood-sources-title">Sources & coverage</h2>
+    <p>School access, current asking rents, measured noise and neighbourhood crime rates are not included in this release.</p>
+    {bundle.sources.map(source => <details key={source.id} id={`source-${source.id}`}>
+      <summary>{source.title}</summary>
+      <div>
+        <p>{source.publisher} · {formatDates(source.referencePeriod ?? 'Reference period unavailable')}</p>
+        <p>{source.releaseDate ? `Updated ${formatPeriod(source.releaseDate)}` : 'Update date unavailable'} · Snapshot retrieved {formatDate(source.retrievedAt)}</p>
+        {source.id === bundle.boundarySourceId && <p>{formatDates(bundle.boundaryNote)}</p>}
+        {source.id === bundle.definitions.population.sourceId && bundle.coverageNote && <p>{formatDates(bundle.coverageNote)}</p>}
+        {Object.entries(bundle.definitions).filter(([, d]) => d.sourceId === source.id).map(([key, d]) => <p key={key}>
+          <strong>{mapLabel(bundle, key)}</strong> {d.note}{d.geographicScope && <> Geography · {formatDates(d.geographicScope)}</>}
+        </p>)}
+        {source.notes?.map((note, i) => <p key={i}>{formatDates(note)}</p>)}
+        {source.attribution && <p>{formatDates(source.attribution)}</p>}
+        <p>{source.licence}</p>
+        <a href={source.url} target="_blank" rel="noreferrer noopener">Open source dataset ↗</a>
+      </div>
+    </details>)}
   </section>;
 }
