@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useExplorer } from '../data/explorer';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { serializeParams, useUrlState } from '../lib/state';
@@ -24,7 +25,7 @@ import '../styles/jobs.css';
 const PAGE_SIZE = 20;
 
 function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) {
-  const { places } = useCore();
+  const { places } = useExplorer();
   const [params, update] = useUrlState();
   const heading = useRef<HTMLHeadingElement>(null);
   const query = params.get('q') ?? '';
@@ -187,7 +188,7 @@ export default function JobsPage() {
   const feed = useJSON<JobsSnapshot>(JOBS_INDEX);
   const occupations = useJSON<Occupation[]>('occupations.json');
   const [params] = useUrlState();
-  const { placeById } = useCore();
+  const { placeById } = useExplorer();
   const areaParam = params.get('area');
   const placeFilter = areaParam && placeById.has(areaParam) ? areaParam : null;
   const now = useJobsTime(feed.data);
@@ -243,7 +244,7 @@ export default function JobsPage() {
         <Disclosure variant="plain" summary="Sources and coverage">
           <p>We check job collections and employer career boards. Sources include {Object.entries(feed.data.sources).map(([id, source], i) =>
             <span key={id}>{i > 0 && ', '}<a className="link" href={source.url}>{source.name}</a>{!source.available && ' (refresh unavailable)'}</span>)}.
-            {' '}A posting can cover multiple positions or locations. City filters use recognized place names. “Across Canada” also includes postings without a city match.</p>
+            {' '}A posting can cover multiple positions or locations. City filters use recognized place names. Additional census municipalities require an exact place and province in the posting location. “Across Canada” also includes postings without a city match.</p>
           <p>For historical monthly counts and downloadable records, see the <a className="link" href="https://open.canada.ca/data/en/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072">official Job Bank postings archive</a>. Its records are separate from these search results.</p>
           {feed.data.internationalSearch && <p>The outside-Canada filter includes postings that explicitly invite overseas applications or offer work-permit support. Open the hiring conditions on a listing to see the exact wording.</p>}
         </Disclosure>
