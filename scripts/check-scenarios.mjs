@@ -13,13 +13,14 @@ try {
     export * from './src/components/budget/scenario';
     export * from './src/lib/layers';
     export { scoreCity, findCities, defaults } from './src/model/finder';
+    export { withMunicipalities } from './src/data/explorer';
     export { index as coreIndex } from './src/data/core';
     export * from './src/lib/navigation';
     export * from './src/components/compare/measures';
     export { mbmScale, mbmMonthly } from './src/model/budget';
   `, resolveDir: process.cwd(), loader: 'ts' }, outfile: join(out, 'checks.mjs'),
   bundle: true, format: 'esm', platform: 'node', define: { 'import.meta.env': '{}' }, logLevel: 'error' });
-  const { scoreCity, findCities, defaults, coreIndex, DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo, mbmCaveat, buildModel,
+  const { scoreCity, findCities, defaults, coreIndex, withMunicipalities, DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo, mbmCaveat, buildModel,
     mbmScale, buildLayerCatalog, resolveLayer, buildMeasures, buildMetricLayer, buildWageLayer, buildRentShareLayer, bestWorst, withNavigationContext } = await import(join(out, 'checks.mjs'));
   const recipient = { ...DEFAULT_SCENARIO, income: 9000, savings: 100000, noc: '21231',
     rent: { key: 'toronto|1 bedroom', value: 999 }, mbm: { food: 700 }, user: { childcare: 2000 }, oneTime: { travel: 4000 } };
@@ -247,6 +248,33 @@ try {
 
   const load = name => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'));
   const snapshot = coreIndex({}, places, load('metrics'), load('observations'), []);
+  const advertised = 'statcan-46-10-0092-01';
+  const rentalSnapshot = JSON.parse(readFileSync('src/data/municipal-rents.json', 'utf8'));
+  const addTowns = releaseDate => withMunicipalities(coreIndex({}, places, load('metrics'), load('observations'), [
+    { id: advertised, releaseDate },
+  ]));
+  const towns = addTowns(rentalSnapshot.asking.released);
+  const localRent = (id, unit, rent) => buildModel(towns, towns.placeById.get(id), { ...DEFAULT_SCENARIO, unit, rent });
+  const nanaimo = localRent('nanaimo', '1 bedroom');
+  assert.equal(nanaimo.rent.value, 1740);
+  assert.equal(nanaimo.rent.sourced.geo.dguid, '2021S0503938');
+  assert.equal(nanaimo.rent.sourced.sourceId, advertised);
+  assert.equal(nanaimo.rent.sourced.period, rentalSnapshot.asking.period);
+  assert.ok(nanaimo.result.missingRequiredRecurring.length > 0);
+  assert.equal(localRent('nanaimo', '1 bedroom', { key: 'nanaimo|1 bedroom', value: 1510 }).rent.value, 1510);
+  assert.equal(localRent('nanaimo', '2 bedroom', { key: 'nanaimo|1 bedroom', value: 1510 }).rent.value, 2080);
+  assert.equal(localRent('nanaimo', 'Studio').rent.value, null);
+  assert.equal(localRent('saguenay', '2 bedroom').rent.value, null);
+  assert.equal(localRent('tofino', '1 bedroom').rent.value, null);
+  assert.ok(localRent('trois-rivieres', '1 bedroom').rent.sourced.flags.includes('use_with_caution'));
+  const townRent = buildMeasures(towns, '1 bedroom', null).find(m => m.id === 'rent_asking_1br').data.get('nanaimo');
+  assert.equal(townRent.qualifier, 'Whole Nanaimo CMA');
+  assert.equal(townRent.status, 'not_comparable');
+  assert.equal(townRent.shown, 1740);
+  assert.equal(townRent.value, null);
+  assert.equal(addTowns('2099-01-01').obsIndex.get('nanaimo').has('rent_asking_1br'), false);
+  ok('whole-CMA asking rents inform editable budgets without filling gaps or changing municipal rankings');
+
   const family = { ...DEFAULT_SCENARIO, household: 3, income: 4300, user: { childcare: 350 }, noc: '21231' };
   const matches = findCities(snapshot, family, defaults, load('outlooks'));
   assert.ok(matches.some(c => c.reason?.includes('Rent')));
