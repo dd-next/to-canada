@@ -2,6 +2,7 @@
 
 Usage (from repo root):
     python3 -I pipeline/freshness.py            # report + write data/processed/freshness.json
+    python3 -I pipeline/freshness.py --municipal-only  # recheck supported municipal datasets only
     python3 -I pipeline/freshness.py --strict   # exit 1 when any source has newer official data
 
 Checks (all read-only, through common.fetch: cached, honest User-Agent, no bot-protection bypass):
@@ -10,6 +11,7 @@ Checks (all read-only, through common.fetch: cached, honest User-Agent, no bot-p
   * open.canada.ca datasets (Job Bank wages and 3-year employment outlooks, IRCC PR admissions): CKAN package_show ->
     metadata_modified and resource names/last_modified (a newer yearly edition shows up as a new resource).
   * CMHC Rental Market Survey: does the next edition's workbook URL (pattern in housing/cmhc.py) exist?
+  * Municipal datasets: Socrata, Vancouver, Halifax ArcGIS, Toronto and Quebec City CKAN.
   * Census 2021, climate normals 1991-2020, NOC 2021, boundary files: 'static' (fixed reference vintage).
   * Web pages read by hand (program pages, community sites): 'unknown' (no machine-readable release signal).
 
@@ -228,8 +230,117 @@ def check_study_workbook(s: dict, kind: str) -> dict:
                   f"Current English workbook ends {latest}. The open-data catalogue was modified {day(modified)}.", ours)
 
 
+# Match the release field used by each neighbourhood importer. These checks
+# cover the cited dataset only, not replacement datasets or census vintages.
+SOCRATA_ID = re.compile(r"(calgary|edmonton|winnipeg)-([a-z0-9]{4}-[a-z0-9]{4})")
+HALIFAX_LAYER = re.compile(r"https://services2\.arcgis\.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/\w+/FeatureServer/0/query")
+TORONTO_CKAN = "https://ckan0.cf.opendata.inter.prod-toronto.ca"
+QUEBEC_CKAN = "https://www.donneesquebec.ca/recherche"
+VANCOUVER_DATASETS = "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets"
+VANCOUVER_CENSUS = "https://webtransfer.vancouver.ca/opendata/csv/CensusLocalAreaProfiles2016.csv"
+
+
+def municipal_metadata(url: str, params: dict | None = None) -> dict:
+    # Keep probes separate from importer caches. Replacing only the cached
+    # metadata could otherwise date an older cached export as a new release.
+    path = fetch(url, params=params, suffix=".freshness.json", max_age_days=0, retries=2, timeout=30)
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def municipal_provider(s: dict) -> str | None:
+    sid = s["id"]
+    url = s.get("url") or ""
+    if SOCRATA_ID.fullmatch(sid):
+        return "Socrata"
+    if sid.startswith("vancouver-") and url.startswith("https://opendata.vancouver.ca/explore/dataset/"):
+        return "Vancouver"
+    if sid.startswith("halifax-") and url.startswith("https://www.arcgis.com/home/item.html?id="):
+        return "Halifax"
+    if sid.startswith("toronto-") and url.startswith("https://open.toronto.ca/dataset/"):
+        return "Toronto"
+    if sid.startswith("quebec-city-") and url.startswith(QUEBEC_CKAN + "/dataset/"):
+        return "Quebec City"
+    return None
+
+
+def municipal_ckan_date(s: dict, provider: str) -> str:
+    toronto = provider == "Toronto"
+    host = TORONTO_CKAN if toronto else QUEBEC_CKAN
+    catalog = "https://open.toronto.ca" if toronto else host
+    package = s["url"].removeprefix(catalog + "/dataset/").rstrip("/")
+    download = s["downloadUrl"]
+    if not re.fullmatch(r"[a-z0-9_-]+", package) or not download.startswith(host + "/dataset/"):
+        raise ValueError("Unexpected municipal catalogue URL")
+    response = municipal_metadata(host + "/api/3/action/package_show", params={"id": package})
+    if response["success"] is not True or response["result"]["name"] != package:
+        raise ValueError("Wrong municipal package")
+    # A package can contain many vintages and formats. Require the exact file.
+    resource, = [r for r in response["result"]["resources"] if r["url"] == download]
+    if toronto and resource["id"] != s["tableId"]:
+        raise ValueError("Wrong Toronto resource")
+    return resource["last_modified"]
+
+
+def municipal_date(s: dict, provider: str) -> str:
+    if provider == "Socrata":
+        city, key = SOCRATA_ID.fullmatch(s["id"]).groups()
+        host = f"https://data.{city}.ca"
+        if s["tableId"] != key or s["url"] != f"{host}/d/{key}" or s["downloadUrl"] != f"{host}/resource/{key}.json":
+            raise ValueError("Inconsistent municipal dataset identifiers")
+        view = municipal_metadata(f"{host}/api/views/{key}.json")
+        if view["id"] != key or view["name"] != s["title"]:
+            raise ValueError("Wrong Socrata view or changed edition")
+        timestamp = view["rowsUpdatedAt"]
+    elif provider == "Halifax":
+        url = s["downloadUrl"]
+        if not HALIFAX_LAYER.fullmatch(url):
+            raise ValueError("Unexpected Halifax layer")
+        layer = municipal_metadata(url.removesuffix("/query"), params={"f": "json"})
+        if "error" in layer or layer["id"] != 0 or s["url"] != "https://www.arcgis.com/home/item.html?id=" + layer["serviceItemId"]:
+            raise ValueError("Wrong Halifax service or layer")
+        timestamp = layer["editingInfo"]["dataLastEditDate"]
+    else:
+        if provider == "Vancouver":
+            key = s["tableId"]
+            download = VANCOUVER_CENSUS if key == "census-local-area-profiles-2016" else f"{VANCOUVER_DATASETS}/{key}/exports/json"
+            if (s["downloadUrl"] != download or not re.fullmatch(r"[a-z0-9-]+", key) or s["id"] != "vancouver-" + key
+                    or s["url"] != f"https://opendata.vancouver.ca/explore/dataset/{key}/"):
+                raise ValueError("Inconsistent Vancouver identifiers")
+            dataset = municipal_metadata(f"{VANCOUVER_DATASETS}/{key}")
+            meta = dataset["metas"]["default"]
+            if dataset["dataset_id"] != key or meta["title"] != s["title"]:
+                raise ValueError("Wrong Vancouver dataset or changed edition")
+            modified = meta["modified"]
+        else:
+            modified = municipal_ckan_date(s, provider)
+        return datetime.fromisoformat(modified).date().isoformat()
+    if type(timestamp) is not int or timestamp <= 0:
+        raise ValueError("Missing data edit timestamp")
+    seconds = timestamp // 1000 if provider == "Halifax" else timestamp
+    return datetime.fromtimestamp(seconds, timezone.utc).date().isoformat()
+
+
+def check_municipal(s: dict, provider: str) -> dict:
+    try:
+        latest = municipal_date(s, provider)
+    except FetchError:
+        return result(s, "failed", None, None, f"Could not download {provider} release metadata.")
+    except (KeyError, TypeError, ValueError, OverflowError, OSError, AttributeError):
+        return result(s, "unknown", None, None, f"Cannot verify the cited {provider} dataset identity and release date.")
+    ours = s.get("releaseDate")
+    # Quebec City's importer omits the optional download status.
+    if (not isinstance(ours, str) or not ours or ours != day(ours) or s.get("status", "ok") != "ok"
+            or latest < ours or latest > datetime.now(timezone.utc).date().isoformat()):
+        return result(s, "unknown", None, latest, "Inconsistent municipal release dates or incomplete snapshot.")
+    return result(s, "current" if latest == ours else "newer_available", None, latest,
+                  f"{provider} lists an update on {latest}. The stored release is dated {ours}. "
+                  "This check covers only the cited dataset and its release date.")
+
+
 def check(s: dict) -> dict:
     sid = s["id"]
+    if provider := municipal_provider(s):
+        return check_municipal(s, provider)
     if sid == "ircc-dli":
         from study.dli import read_directory
         try:
@@ -295,7 +406,12 @@ def main() -> int:
     previous = {r["sourceId"]: r for r in json.loads(previous_path.read_text())} if previous_path.exists() else {}
     out = []
     study_only = "--study-only" in sys.argv
+    municipal_only = "--municipal-only" in sys.argv
+    if municipal_only and (study_only or not previous):
+        raise SystemExit("Use --municipal-only with an existing report and without --study-only.")
     sources = json.loads((PROCESSED / "study/sources.json").read_text()) if study_only else load_sources()
+    if municipal_only:
+        sources = [s for s in sources if municipal_provider(s)]
     for s in sorted(sources, key=lambda x: x["id"]):
         try:
             out.append(check(s))
@@ -306,16 +422,19 @@ def main() -> int:
         row["checkedAt"] = checked_at
         old = previous.get(row["sourceId"], {})
         row["lastSuccessfulCheckAt"] = checked_at if row["status"] in ("current", "newer_available") else old.get("lastSuccessfulCheckAt")
-    combined = {**(previous if study_only else {}), **{r["sourceId"]: r for r in out}}
-    body = json.dumps([combined[k] for k in sorted(combined)], ensure_ascii=False, indent=1) + "\n"
+    combined = {**(previous if study_only or municipal_only else {}), **{r["sourceId"]: r for r in out}}
+    records = [combined[k] for k in sorted(combined)]
+    body = json.dumps(records, ensure_ascii=False, indent=1) + "\n"
     p = PROCESSED / "freshness.json"
-    p.write_text(body, encoding="utf-8")
+    staged = p.with_suffix(".json.tmp")
+    staged.write_text(body, encoding="utf-8")
+    staged.replace(p)
 
     app = Path(os.environ.get("NORTHWARD_APP_DATA", ROOT / "public" / "data"))
     if app.exists():
         target = app / "freshness-checks.json"
         temp = target.with_suffix(".json.tmp")
-        temp.write_text(body, encoding="utf-8")
+        temp.write_text(json.dumps(records, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         temp.replace(target)
 
     print(f"Data freshness as of {datetime.now(timezone.utc).date()} (wrote data/processed/freshness.json)\n")
