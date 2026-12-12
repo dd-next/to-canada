@@ -878,17 +878,17 @@
   "jurisdiction": "SK",
   "operator": "Government of Saskatchewan",
   "category": "provincial_nominee",
-  "purpose": "Provincial nominee program with categories by applicant type.",
-  "audience": "Skilled workers, workers already in Saskatchewan, entrepreneurs, farm owners and operators.",
+  "purpose": "Provincial nomination for skilled workers. The Entrepreneur and Farm pathways are closed to new applicants.",
+  "audience": "International skilled workers and workers with Saskatchewan work experience.",
   "geography": "Saskatchewan.",
   "majorConditions": [
-   "Categories: International Skilled Worker; Worker with Saskatchewan Work Experience; Entrepreneur; Farm Owner and Operator.",
-   "Eligibility for an International Skilled Worker sub-category is assessed with a points grid.",
-   "Language requirements and processing statistics are published on the SINP site."
+   "Saskatchewan permanently closed its Entrepreneur and Farm pathways on March 27, 2025. It accepts no new applications or expressions of interest and issues no further invitations under those pathways. Existing applications continue to be processed.",
+   "For International Skilled Worker, check the points grid and the requirements for your subcategory.",
+   "The province publishes language requirements and processing statistics for the SINP."
   ],
   "jobOfferRequired": "varies",
   "officialUrl": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "prog-sk",
   "shortName": "SINP",
   "placeIds": [],
@@ -896,6 +896,14 @@
    {
     "label": "Browse SINP programs",
     "url": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/browse-sinp-programs"
+   },
+   {
+    "label": "Entrepreneur closure notice",
+    "url": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/browse-sinp-programs/entrepreneur/entrepreneur-eoi-system"
+   },
+   {
+    "label": "Farm closure notice",
+    "url": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/browse-sinp-programs/farm-owner-and-operator/applicants-farm-owners-and-operators"
    }
   ]
  },

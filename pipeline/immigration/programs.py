@@ -52,6 +52,7 @@ PNP_PAGE = {  # province -> IRCC-linked owning page (from the IRCC provincial-no
 # Retrieval times for the primary URLs. Individual program and local review dates
 # are recorded separately so a federal check never refreshes a community page.
 REVIEWED_SOURCES = {
+    "prog-sk": "2026-12-12T09:49:00+00:00",
     "prog-ab": "2026-12-12T08:19:36+00:00",
     "prog-bc": "2026-12-12T08:19:36+00:00",
     "ircc-express-entry": "2026-12-12T08:19:36+00:00",
@@ -309,9 +310,17 @@ def build() -> list[dict]:
           ["Two pathways: Entrepreneur Pathway and Farm Investor Pathway (rural Manitoba)."], "not_applicable", MB + "bis/", "prog-mb", parent="mb-mpnp"))
     # ------------------------------------------------------------ Saskatchewan
     SKU = "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program"
-    A(rec("sk-sinp", "Saskatchewan Immigrant Nominee Program (SINP)", "SK", "Government of Saskatchewan", "provincial_nominee", "Provincial nominee program with categories by applicant type.", "Skilled workers, workers already in Saskatchewan, entrepreneurs, farm owners and operators.", "Saskatchewan.",
-          ["Categories: International Skilled Worker; Worker with Saskatchewan Work Experience; Entrepreneur; Farm Owner and Operator.", "Eligibility for an International Skilled Worker sub-category is assessed with a points grid.", "Language requirements and processing statistics are published on the SINP site."], "varies", SKU, "prog-sk", short="SINP",
-          links=[("Browse SINP programs", SKU + "/browse-sinp-programs")]))
+    categories = SKU + "/browse-sinp-programs"
+    A(rec("sk-sinp", "Saskatchewan Immigrant Nominee Program (SINP)", "SK", "Government of Saskatchewan", "provincial_nominee",
+          "Provincial nomination for skilled workers. The Entrepreneur and Farm pathways are closed to new applicants.",
+          "International skilled workers and workers with Saskatchewan work experience.", "Saskatchewan.",
+          ["Saskatchewan permanently closed its Entrepreneur and Farm pathways on March 27, 2025. It accepts no new applications or expressions of interest and issues no further invitations under those pathways. Existing applications continue to be processed.",
+           "For International Skilled Worker, check the points grid and the requirements for your subcategory.",
+           "The province publishes language requirements and processing statistics for the SINP."],
+          "varies", SKU, "prog-sk", short="SINP",
+          links=[("Browse SINP programs", categories),
+                 ("Entrepreneur closure notice", categories + "/entrepreneur/entrepreneur-eoi-system"),
+                 ("Farm closure notice", categories + "/farm-owner-and-operator/applicants-farm-owners-and-operators")]))
     # ------------------------------------------------------------ Ontario
     ON = "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp"
     A(rec("on-oinp", "Ontario Immigrant Nominee Program (OINP)", "ON", "Government of Ontario (OINP)", "provincial_nominee", "Ontario's economic immigration program; nominates people with skills and experience the Ontario economy needs.", "Foreign workers with a job offer; self-employed physicians.", "Ontario.",
@@ -453,6 +462,7 @@ LOCAL_CLOSURES = {
     "rcip-sudbury": "Sudbury assigned all 2026 rural recommendations. The Francophone pilot has separate rules.",
 }
 REVIEWED = {
+    "sk-sinp",
     "express-entry", "express-entry-cec", "express-entry-fswp", "ircc-pre-arrival", "ircc-newcomer-services",
     "bc-pnp", "bc-pnp-skilled-worker", "bc-pnp-health-authority",
     "ab-aaip", "ab-aaip-opportunity", "ab-aaip-express-entry", "ab-aaip-tourism", "ab-aaip-rural-renewal",
