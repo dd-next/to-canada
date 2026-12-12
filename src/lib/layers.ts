@@ -99,6 +99,11 @@ function unitOrder(t: string | undefined): number {
   return i === -1 ? 99 : i;
 }
 
+const housingLabels: Record<string, string> = {
+  rent_asking_house_2br: 'Asking rent, house · 2 bedrooms',
+  rent_asking_house_3br: 'Asking rent, house · 3+ bedrooms',
+};
+
 export function buildLayerCatalog(metrics: MetricDef[]): LayerCatalog {
   const entries: LayerEntry[] = [];
   const families = new Map<string, LayerEntry>();
@@ -114,7 +119,7 @@ export function buildLayerCatalog(metrics: MetricDef[]): LayerCatalog {
         entries.push(e);
       }
       e.variants.push(m);
-    } else entries.push({ key: m.id, label: m.shortLabel, category: m.category, variants: [m] });
+    } else entries.push({ key: m.id, label: housingLabels[m.id] ?? m.shortLabel, category: m.category, variants: [m] });
   }
   for (const e of families.values()) {
     e.dim = e.variants.some((v) => monthIndex(v.dims?.month) !== null) ? 'month' : 'unitType';
@@ -129,15 +134,18 @@ export function buildLayerCatalog(metrics: MetricDef[]): LayerCatalog {
   for (const c of CATEGORY_ORDER) byCategory.set(c, []);
   for (const e of entries) {
     if (!byCategory.has(e.category)) byCategory.set(e.category, []);
-    byCategory.get(e.category)!.push(e);
+    const group = byCategory.get(e.category)!;
+    if (e.key === 'rent_asking') group.unshift(e);
+    else group.push(e);
   }
   const entryOfMetric = new Map<string, LayerEntry>();
   for (const e of entries) for (const v of e.variants) entryOfMetric.set(v.id, e);
   return { entries, byCategory, byKey: new Map(entries.map((e) => [e.key, e])), entryOfMetric };
 }
 
-/** Default layer: 1-bedroom asking rent when present, else the first housing layer, else the first layer. */
+/** Prefer census coverage. Standalone catalogs may only include core metrics. */
 export function defaultLayerKey(catalog: LayerCatalog): string | null {
+  if (catalog.byKey.has('municipal_population')) return 'municipal_population';
   const rent = catalog.entryOfMetric.get('rent_asking_1br');
   if (rent) return rent.key;
   return catalog.byCategory.get('housing')?.[0]?.key ?? catalog.entries[0]?.key ?? null;

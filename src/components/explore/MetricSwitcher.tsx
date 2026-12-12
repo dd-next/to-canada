@@ -7,6 +7,7 @@ import {
   MONTHS_LONG,
   monthSlug,
   ROOM_NOTE,
+  pickVariant,
   unitTypeButton,
   unitTypeSlug,
   type LayerCatalog,
@@ -34,6 +35,7 @@ export type VariantControl =
 
 export interface MetricSwitcherProps {
   catalog: LayerCatalog;
+  unitParam: string | null;
   /** Active entry key (family or metric id); ignored while a virtual layer is active. */
   activeKey: string | null;
   activeMetric: MetricDef | null;
@@ -48,7 +50,7 @@ export interface MetricSwitcherProps {
 const MONTH_INITIALS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
 /** Layer picker: category grid → big layer tiles → housing-type (Room/Studio/1/2/3+) or month (Jan–Dec) control. */
-export function MetricSwitcher({ catalog, activeKey, activeMetric, onSelectEntry, onUnitChange, onMonthChange, virtuals = [], variant }: MetricSwitcherProps) {
+export function MetricSwitcher({ catalog, unitParam, activeKey, activeMetric, onSelectEntry, onUnitChange, onMonthChange, virtuals = [], variant }: MetricSwitcherProps) {
   const listName = useId();
   const activeVirtual = virtuals.find((v) => v.active);
   const categories = CATEGORY_ORDER.filter((c) => (catalog.byCategory.get(c)?.length ?? 0) > 0 || virtuals.some((v) => v.category === c));
@@ -85,7 +87,7 @@ export function MetricSwitcher({ catalog, activeKey, activeMetric, onSelectEntry
         <legend className="sr-only">{CATEGORY_LABELS[activeCat]} layers</legend>
         {entries.map((e) => {
           const checked = !activeVirtual && activeKey === e.key;
-          const m = checked && activeMetric ? activeMetric : e.variants[0];
+          const m = checked && activeMetric ? activeMetric : pickVariant(e, unitParam);
           const meta = e.dim === 'month' ? 'by month' : e.family && e.variants.length > 1 ? `${e.variants.length} types` : unitSuffix(m.unit) || m.unit;
           return (
             <label key={e.key} className={['layer-tile', checked && 'is-on'].filter(Boolean).join(' ')} title={m.description}>

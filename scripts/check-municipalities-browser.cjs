@@ -18,6 +18,20 @@ const base = process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173';
       });
       let coreSections;
       page.setDefaultTimeout(6000);
+      if (width > 1000) {
+        await page.goto(base + '/');
+        const intro = page.locator('.xp__kicker');
+        const counts = page.locator('.results__count');
+        assert.match(await intro.innerText(), /Municipal population .*143 of 143 places/);
+        assert.match(await counts.innerText(), /143 places · 143 comparable/);
+        await page.locator('.cat-grid__name').filter({ hasText: 'Housing' }).click();
+        const tiles = page.locator('.layer-tile');
+        assert.equal(await tiles.first().locator('.layer-tile__label').innerText(), 'Asking rent');
+        assert.match(await tiles.filter({ hasText: 'CMHC avg rent' }).getAttribute('title'), /1-bedroom/);
+        assert.match(await intro.innerText(), /Asking rent .*24 of 143 places/);
+        assert.match(await counts.innerText(), /24 comparable · 12 context only · 107 missing/);
+        assert.match(await page.locator('.result__rank').first().getAttribute('title'), /of 24$/);
+      }
       for (const [path, pattern] of [
         ['/place/toronto', /Toronto CMA/],
         ['/place/red-deer', /100,844/],
