@@ -138,7 +138,7 @@ export default function FinderPage() {
         </section>
         <section id="matches">
           <h2 className="h2">Your shortlist</h2>
-          <p>Screening {core.places.length} places. The other {municipalPlaces.size} municipalities have Census profiles only and lack comparable cost data.</p>
+          <p>Screening {core.places.length} places. The other {municipalPlaces.size} municipalities lack comparable spending or rental benchmarks.</p>
           <details className="finder-method">
             <summary>How points and coverage work</summary>
             <p>Each priority gets its share of 100 points. Scores rise linearly between the following fixed limits and stop at either end. These limits are planning assumptions. For a fixed scenario, missing observations earn zero and keep their weight. Coverage adds up the weights with data. Ties favour better coverage, then alphabetical order.</p>
