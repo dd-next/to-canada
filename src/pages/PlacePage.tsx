@@ -13,7 +13,6 @@ import { INDEX_PATH, useInsightFiles, type InsightSummary } from '../components/
 import { useScrollReset } from '../components/insights/scroll';
 import { ClimateSection, hasClimateData } from '../components/place/ClimateSection';
 import { MunicipalEnvironment } from '../components/place/MunicipalEnvironment';
-import { MunicipalHousing } from '../components/place/MunicipalHousing';
 import { CostSection } from '../components/place/CostSection';
 import { HousingSection } from '../components/place/HousingSection';
 import { NeighbourhoodSection } from '../components/place/NeighbourhoodSection';
@@ -22,6 +21,7 @@ import PlaceStudy from '../components/study/PlaceStudy';
 import { KeyFacts } from '../components/place/KeyFacts';
 import { PeopleSection, hasPeopleData } from '../components/place/PeopleSection';
 import { PlaceFindings } from '../components/place/PlaceFindings';
+import { MunicipalHousing } from '../components/place/MunicipalHousing';
 import { PlaceHero } from '../components/place/PlaceHero';
 import { IslandTransit } from '../components/place/IslandTransit';
 import { FamilyServices } from '../components/place/FamilyServices';
