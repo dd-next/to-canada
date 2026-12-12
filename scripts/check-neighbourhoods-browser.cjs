@@ -47,6 +47,21 @@ async function check(page, width) {
   await page.getByRole('link', { name: 'Compare areas' }).click();
   assert.equal(await first.inputValue(), 'Woodlands');
 
+  await page.goto(route('toronto') + '/95');
+  for (const selector of ['.hood-metric a', '.hood-description__citations a', '.hood-page li small a[href^="#source-"]']) {
+    const citation = page.locator(selector).first();
+    const fragment = await citation.getAttribute('href');
+    const source = page.locator(fragment);
+    await citation.click();
+    await checkSource(page);
+    assert.equal(new URL(page.url()).hash, fragment);
+    // A second activation after manual collapse must work even when the hash is unchanged.
+    await source.locator('summary').click();
+    assert.equal(await source.getAttribute('open'), null);
+    await citation.press('Enter');
+    await checkSource(page);
+  }
+
   for (const city of cities) {
     const [a, b] = [...city.neighbourhoods].sort((a, b) => b.name.length - a.name.length);
     await page.goto(route(city.placeId) + '?' + new URLSearchParams({ areaA: a.id, areaB: b.id }));
