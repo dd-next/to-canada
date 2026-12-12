@@ -12,12 +12,14 @@ try {
   buildSync({ stdin: { contents: `
     export * from './src/components/budget/scenario';
     export * from './src/lib/layers';
+    export { scoreCity, findCities, defaults } from './src/model/finder';
+    export { index as coreIndex } from './src/data/core';
     export * from './src/lib/navigation';
     export * from './src/components/compare/measures';
     export { mbmScale, mbmMonthly } from './src/model/budget';
   `, resolveDir: process.cwd(), loader: 'ts' }, outfile: join(out, 'checks.mjs'),
   bundle: true, format: 'esm', platform: 'node', define: { 'import.meta.env': '{}' }, logLevel: 'error' });
-  const { DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo, mbmCaveat, buildModel,
+  const { scoreCity, findCities, defaults, coreIndex, DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo, mbmCaveat, buildModel,
     mbmScale, buildLayerCatalog, resolveLayer, buildMeasures, buildMetricLayer, buildWageLayer, buildRentShareLayer, bestWorst, withNavigationContext } = await import(join(out, 'checks.mjs'));
   const recipient = { ...DEFAULT_SCENARIO, income: 9000, savings: 100000, noc: '21231',
     rent: { key: 'toronto|1 bedroom', value: 999 }, mbm: { food: 700 }, user: { childcare: 2000 }, oneTime: { travel: 4000 } };
@@ -189,6 +191,36 @@ try {
   assert.equal(incomplete.result.runwayWithIncome.kind, 'unknown');
   assert.equal(incomplete.result.runwayNoIncome.kind, 'unknown');
   ok('missing basket components block full totals and both runway estimates');
+
+  const values = { budget: 0.25, outlook: 0.75, transit: 1, winter: 0 };
+  const full = scoreCity(values, defaults);
+  assert.equal(full.score, 45);
+  for (const id of Object.keys(defaults)) {
+    const partial = scoreCity({ ...values, [id]: null }, defaults);
+    assert.ok(partial.score <= full.score);
+    assert.equal(partial.coverage, 100 - defaults[id] * 10);
+    assert.equal(partial.parts.find(part => part.id === id).points, 0);
+  }
+  assert.deepEqual(scoreCity(values, { budget: 0, outlook: 0, transit: 0, winter: 0 }), { coverage: 0, score: 0, parts: [] });
+  ok('missing finder observations retain their weight and cannot increase scores');
+
+  const load = name => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'));
+  const snapshot = coreIndex({}, places, load('metrics'), load('observations'), []);
+  const family = { ...DEFAULT_SCENARIO, household: 3, income: 4300, user: { childcare: 350 }, noc: '21231' };
+  const matches = findCities(snapshot, family, defaults, load('outlooks'));
+  assert.ok(matches.some(c => c.reason?.includes('Rent')));
+  assert.ok(matches.some(c => !c.reason && c.outlook));
+  for (const c of matches) {
+    assert.equal(c.model.result.monthlyBalance, buildModel(snapshot, c.place, family).result.monthlyBalance);
+    const criterion = c.parts.find(part => part.id === 'outlook');
+    assert.equal(criterion.points, c.outlook?.rating >= 2 ? 30 : 0);
+    assert.equal(criterion.available, Boolean(c.outlook));
+    if (c.outlook) assert.equal(c.outlook.geo.level, 'economic_region');
+    if (!c.reason) assert.notEqual(c.model.result.monthlyBalance, null);
+  }
+  const short = findCities(snapshot, { ...family, savings: 100, oneTime: { travel: 200 } }, defaults);
+  assert.ok(short.every(c => c.reason));
+  ok('finder matches Budget, excludes missing costs and arrival shortfalls, and skips provincial outlooks');
 
   console.log(`${checks} scenario/comparability checks passed`);
 } finally {

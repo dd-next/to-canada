@@ -19,6 +19,7 @@ const base = process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173';
         const res = await page.goto(base + path);
         assert.equal(res.status(), 200);
         await page.waitForLoadState('networkidle');
+        await page.waitForFunction(source => new RegExp(source).test(document.body.innerText), pattern.source, { timeout: 20000 });
         assert.deepEqual(errors, []);
         const body = await page.locator('body').innerText();
         assert.match(body, pattern, path + ' ' + body.slice(0, 400));
