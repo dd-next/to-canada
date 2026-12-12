@@ -12,6 +12,7 @@ import { INDEX_PATH, useInsightFiles, type InsightSummary } from '../components/
 import { useScrollReset } from '../components/insights/scroll';
 import { ClimateSection, hasClimateData } from '../components/place/ClimateSection';
 import { MunicipalEnvironment } from '../components/place/MunicipalEnvironment';
+import { MunicipalSafety } from '../components/place/MunicipalSafety';
 import { CostSection } from '../components/place/CostSection';
 import { HousingSection } from '../components/place/HousingSection';
 import { NeighbourhoodSection } from '../components/place/NeighbourhoodSection';
@@ -250,6 +251,7 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
       <ButtonLink to={'/jobs?area=' + place.id} variant="outline">Check local postings</ButtonLink>
       <IslandTransit placeId={place.id} />
       <MunicipalEnvironment place={place} />
+      <MunicipalSafety place={place} />
     </div>
   );
 }
