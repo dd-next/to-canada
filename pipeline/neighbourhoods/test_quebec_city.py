@@ -140,9 +140,9 @@ class QuebecGeographyTests(unittest.TestCase):
             self.assertTrue(46.6 < geometry.bounds[1] < geometry.bounds[3] < 47.1)
             polygons = [geometry] if geometry.geom_type == "Polygon" else geometry.geoms
             self.assertTrue(all(not polygon.exterior.is_ccw for polygon in polygons))
-        for key, total in {"parks": 89, "busStops": 4042, "libraries": 27, "communityCentres": 49}.items():
+        for key, total in {"parks": 89, "busStops": 3963, "libraries": 27, "communityCentres": 49}.items():
             self.assertEqual(sum(r["metrics"][key]["value"] for r in by_id.values()), total)
-        self.assertEqual(by_id["1-2"]["metrics"]["busStops"]["value"], 53)
+        self.assertEqual(by_id["1-2"]["metrics"]["busStops"]["value"], 55)
         self.assertEqual(by_id["3-7"]["metrics"]["parks"]["value"], 3)
         self.assertEqual(by_id["1-1"]["metrics"]["libraries"]["value"], 1)
         self.assertIn("Bibliothèque Gabrielle-Roy", [a["name"] for a in by_id["1-2"]["amenities"]])

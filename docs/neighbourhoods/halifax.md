@@ -2,7 +2,7 @@
 
 Adapter: `pipeline/neighbourhoods/halifax.py`; output:
 `data/processed/neighbourhoods/halifax.json`. Export: `build()` returns v1.
-Checked and built 2026-11-07.
+Municipal inventories refreshed December 12, 2026. The 2021 Census Profile retains its November 7, 2026 retrieval date.
 
 The bundle contains **99 inhabited 2021 census tracts wholly inside Halifax
 Regional Municipality**, identified by Statistics Canada CSD `1209034`.
@@ -70,18 +70,18 @@ embedded in the bundle, while downloaded bytes remain in ignored `data/raw/`.
 | `halifax-census-tracts-2021` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=89aeb7e05c0047ebaf511e72bd66620c), [tract layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Census_2021_Census_Tracts/FeatureServer/0) | 2021 geometry and population; 104 municipal-catalogue features; service data edit 2022-06-24 |
 | `halifax-municipal-boundary-2021` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=4b247c1b8cfe4cc5bd0d338d19040b0b), [CSD layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Census_2021_Census_Subdivisions/FeatureServer/0) | 2021 geometry; five CSDs; service data edit 2025-05-07 is not the census period |
 | `halifax-census-2021-profile` | [Statistics Canada catalogue 98-401-X2021007](https://www150.statcan.gc.ca/n1/en/catalogue/98-401-X2021007), [official CSV ZIP](https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/download-telecharger/comp/GetFile.cfm?Lang=E&FILETYPE=CSV&GEONO=007) | 2021; tract rows only; retrieved 2026-11-07 |
-| `halifax-community-locators` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=b4088a068b794436bdb4e5c31df76fe2), [E911 community layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/GSA/FeatureServer/0) | Service data updated 2026-11-01; 200 areas; locator context only |
-| `halifax-parks` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=3df29a3d088a42d890f11d027ea1c0be), [parks layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/HRM_Parks_2/FeatureServer/0) | Service data updated 2026-11-01; 921 records after excluding cemeteries |
-| `halifax-bus-stops` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=29de9d04a3454e11a1e0a1f78a27bc07), [bus-stop layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Bus_Stops_2/FeatureServer/0) | Service data updated 2026-11-01; 2,338 In Service records |
-| `halifax-community-facilities` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=4d44051e006b457580ab4d86fa30c949), [building-symbol layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/BuildingSymbol/FeatureServer/0) | Service data updated 2026-11-01; 200 selected library, community, recreation, museum, gallery, theatre and ferry-terminal points |
+| `halifax-community-locators` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=b4088a068b794436bdb4e5c31df76fe2), [E911 community layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/GSA/FeatureServer/0) | 200 locator areas updated 2026-12-06 |
+| `halifax-parks` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=3df29a3d088a42d890f11d027ea1c0be), [parks layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/HRM_Parks_2/FeatureServer/0) | 920 records after excluding cemeteries, updated 2026-12-06 |
+| `halifax-bus-stops` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=29de9d04a3454e11a1e0a1f78a27bc07), [bus-stop layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Bus_Stops_2/FeatureServer/0) | 2,350 In Service records updated 2026-12-06 |
+| `halifax-community-facilities` | [Municipal catalogue](https://www.arcgis.com/home/item.html?id=4d44051e006b457580ab4d86fa30c949), [building-symbol layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/BuildingSymbol/FeatureServer/0) | Updated 2026-12-06 with 200 selected library, community, recreation, museum, gallery, theatre and ferry-terminal points |
 
 Service update dates use `editingInfo.dataLastEditDate`; ArcGIS catalogue item
 modified dates are not used as data release dates. Census metric definitions
 remain explicitly **2021**, regardless of a later service edit or retrieval.
 
-The official comprehensive ZIP is 249,720,408 bytes, SHA-256
+The original comprehensive ZIP was 249,720,408 bytes, SHA-256
 `5d29811e5c3171cb16c9564bfbce0a08da45d1584810be2bd74764cbd2329ffc`.
-The successful endpoint is the `GetFile.cfm` link above, discovered from the
+The original endpoint was the `GetFile.cfm` link above, discovered from the
 official download page. A guessed direct ZIP path and some generic page query
 variants returned an HTML "File not found" document with HTTP 200. The adapter
 checks that the response is a ZIP and does not mistake those responses for data.
@@ -174,15 +174,23 @@ invent resident occupations, safety ratings or subjective neighbourhood traits.
 ## Reproduction and validation
 
 ```bash
-/workspace/.venvs/to-canada/bin/python pipeline/neighbourhoods/halifax.py
-/workspace/.venvs/to-canada/bin/python -m unittest pipeline/neighbourhoods/test_halifax.py -v
+NORTHWARD_REFRESH=1 python3 -I pipeline/neighbourhoods/halifax.py --inventories-only
+python3 -I pipeline/neighbourhoods/test_halifax.py -v
 ```
 
-Five tests check representative source values, the correct first `SYMBOL`,
+The Census Profile ZIP returned HTTP 403 on December 12. For this update,
+`--inventories-only` kept the existing census values and their source dates.
+The adapter rechecked both ArcGIS boundary releases, the 99 inhabited
+tract identifiers and populations, the omitted zero-population tract and
+all display polygons. It used the original polygons for spatial calculations.
+The independent census fixture still matched all 990 observations. Omit
+the flag to read the full Census Profile ZIP.
+
+Tests check representative source values, the correct first `SYMBOL`,
 duplicates/incomplete cells/changed labels, rejection of CMA rows, and rejection
 of partial municipal overlaps. `fixtures/halifax/profile_excerpt.csv` contains
 32 verbatim selected rows for the first two tracts from the official CSV,
-re-encoded UTF-8 for tests. Full source bytes remain cached.
+re-encoded UTF-8 for tests. The full ZIP is unnecessary for the inventory refresh.
 
 The adapter reuses the ArcGIS, missing-value and spatial helpers in
 `neighbourhoods.victoria`; both adapters are owned and delivered together. The

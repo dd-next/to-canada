@@ -107,6 +107,17 @@ class VancouverGeographyTests(unittest.TestCase):
         self.assertEqual([p["distanceToBoundaryM"] for p in nearby], [0, 800])
         self.assertEqual(metrics["rail"]["value"], 2)
 
+    def test_damaged_park_labels_require_a_reviewed_location_and_alias(self):
+        notes = []
+        park = {"address": "860 Richards St", "park_name": "s?? (Rainbow)"}
+        self.assertEqual(van.park_label(park, notes), "sθәqәlxenәm ts'exwts'áxwi7 (Rainbow)")
+        self.assertIn("https://vancouver.ca/", notes[0])
+        self.assertEqual(van.park_label(dict(park, park_name="Updated name")), "Updated name")
+        self.assertEqual(van.park_label(dict(park, park_name=None)), "Unnamed park site at 860 Richards St")
+        for bad in (dict(park, address="Different address"), dict(park, park_name="?? Other")):
+            with self.assertRaises(ValueError):
+                van.park_label(bad)
+
     def test_interchange_points_are_deduplicated_deterministically(self):
         rows = [{"station": "Waterfront", "geom": mapping(Point(lon, 49.28))} for lon in (-123.10, -123.11)]
         forward = van.unique_stations(rows)

@@ -261,12 +261,36 @@ def unique_stations(rows):
     return list(stations.values())
 
 
+# The December 2026 polygon export replaces some letters with literal question
+# marks. Match the address and surviving label before using a reviewed name.
+PARK_LABELS = {
+    ("860 Richards St", "(Rainbow)"): (
+        "sθәqәlxenәm ts'exwts'áxwi7 (Rainbow)", "https://vancouver.ca/parks-recreation-culture/rainbow-park.aspx"),
+    ("3215 Point Grey Road", "(Musqueamview)"): (
+        "Point Grey Park Site at Musqueamview Street", "https://opendata.vancouver.ca/explore/dataset/parks/"),
+}
+
+
+def park_label(row, notes=None):
+    name = row["park_name"]
+    if not name:
+        return f"Unnamed park site at {row['address']}"
+    if "?" not in name and "\ufffd" not in name:
+        return name
+    for (address, marker), (label, url) in PARK_LABELS.items():
+        if row["address"] == address and marker in name:
+            if notes is not None:
+                notes.append(f"The map export has unreadable characters at {address}. We display {label} using the City's spelling. See {url} (checked 2026-12-12).")
+            return label
+    raise ValueError(f"Review unreadable Vancouver park label at {row['address']}")
+
+
 def spatial_context(area, park_shapes, park_rows, stations, station_points):
     """Calculate on original projected polygons; all distances are to the area."""
     tree = STRtree(park_shapes)
     matches = [int(i) for i in tree.query(area, predicate="intersects") if area.intersection(park_shapes[int(i)]).area > 1]
     coverage = area.intersection(unary_union([park_shapes[i] for i in matches])).area if matches else 0
-    parks = sorted(park_rows[i]["park_name"] or f"Unnamed park site at {park_rows[i]['address']}" for i in matches)
+    parks = sorted(park_rows[i]["park_name"] for i in matches)
     near = [{**station, "distanceToBoundaryM": round(area.distance(point))}
             for station, point in zip(stations, station_points) if area.distance(point) <= 800]
     near.sort(key=lambda s: (s["distanceToBoundaryM"], s["name"]))
@@ -419,6 +443,8 @@ def build():
     library_source["transformations"] = ["Exclude the Outreach Services administrative/service record; count the other branch records by publisher geo_local_area, not by proximity."]
     centre_source["transformations"] = ["Count named community-centre records by publisher geo_local_area; include Carnegie and community-service centres present in the source."]
     park_source["transformations"] = ["Intersect original polygons in EPSG:26910; count publisher object IDs with more than 1 m² overlap and compute area from the union to avoid double counting."]
+    for row in parks:
+        row["park_name"] = park_label(row, park_source["notes"])
     boundary_source["transformations"] = ["Use original polygons for analysis; simplify to 10 m for display and convert to WGS84 with clockwise exterior rings for D3."]
     sources = [boundary_source, census_source, park_source, rail_source, library_source, centre_source, *official_settings()]
     amenities = {key: [] for key in census}

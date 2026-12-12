@@ -15,17 +15,17 @@ All downloads use `common.fetch.fetch`; raw bytes and URL/retrieval/SHA-256
 sidecars remain in the shared ignored `data/raw/` cache. Cached downloads are
 reused indefinitely unless the user invokes a refresh. Inventory update dates
 below come from the selected resource's `last_modified`, not the catalogue's
-general metadata update. Actual retrieval dates are preserved in each bundle
-source; this build retrieved the inputs on 2026-11-07 between 18:15:54 and
-18:17:36 UTC.
+general metadata update. The December 12, 2026 refresh replaced the boundary,
+green space and recreation files. Sources from unchanged editions retain
+their previous retrieval dates.
 
 | Source | Selected official resource | Period / resource update |
 | --- | --- | --- |
-| [Neighbourhoods](https://open.toronto.ca/dataset/neighbourhoods/) | `0719053b-28b7-48ea-b863-068823a93aaa`, `Neighbourhoods - 4326.geojson` | April 2021 158-area model; inventory updated 2026-02-20 |
+| [Neighbourhoods](https://open.toronto.ca/dataset/neighbourhoods/) | `0719053b-28b7-48ea-b863-068823a93aaa`, `Neighbourhoods - 4326.geojson` | April 2021 model with 158 areas, updated 2026-11-24 |
 | [Neighbourhood Profiles](https://open.toronto.ca/dataset/neighbourhood-profiles/) | `19d4a806-7385-4889-acf2-256f1e079060`, `neighbourhood-profiles-2021-158-model` | 2021 Census; workbook published/modified 2023-10-06 |
-| [Green Spaces](https://open.toronto.ca/dataset/green-spaces/) | `7a26629c-b642-4093-b33c-a5a21e4f3d22`, `Green Spaces - 4326.geojson` | Inventory updated 2026-11-03 |
+| [Green Spaces](https://open.toronto.ca/dataset/green-spaces/) | `7a26629c-b642-4093-b33c-a5a21e4f3d22`, `Green Spaces - 4326.geojson` | Inventory updated 2026-11-24 |
 | [Library Branch General Information](https://open.toronto.ca/dataset/library-branch-general-information/) | `5f4950b4-c727-4e54-8d0d-972e198268d6`, `tpl-branch-general-information - 4326.geojson` | Inventory updated 2026-09-22 |
-| [Parks and Recreation Facilities](https://open.toronto.ca/dataset/parks-and-recreation-facilities/) | `f6cdcd50-da7b-4ede-8e60-c3cdba70b559`, `Parks and Recreation Facilities - 4326.geojson` | Inventory updated 2026-11-01 |
+| [Parks and Recreation Facilities](https://open.toronto.ca/dataset/parks-and-recreation-facilities/) | `f6cdcd50-da7b-4ede-8e60-c3cdba70b559`, `Parks and Recreation Facilities - 4326.geojson` | Inventory updated 2026-12-01 |
 | [Merged GTFS – TTC Routes and Schedules](https://open.toronto.ca/dataset/merged-gtfs-ttc-routes-and-schedules/) | `c920e221-7a1c-488b-8c5b-6d8cd4e85eaf`, `Complete GTFS` | Feed 2026-11-01 through 2026-12-19; resource updated 2026-11-04 |
 
 Package metadata is obtained from
@@ -60,7 +60,7 @@ time, allowing for comparison between Census years." This supports use of the
 same publisher model, together with the exact ID/name match, but does not prove
 that every polygon vertex is identical to an immutable 2021 archive. The bundle
 therefore labels its boundary vintage **158-area model (April 2021); polygon
-snapshot 2026-02-20** and states that calculations and display use that dated
+snapshot 2026-11-24** and states that calculations and display use that dated
 published snapshot; exact historical vertex identity was not independently
 verified. The library file has neighbourhood-code
 columns, but these are deliberately not joined: its physical locations are
@@ -125,8 +125,8 @@ All calculations use original geometries in **EPSG:2952 (NAD83(CSRS) / MTM zone
 back to WGS84, and oriented with clockwise exterior rings for D3. No spatial
 count is computed on a simplified display polygon.
 
-Green Spaces contains 3,382 records spanning public and private classes. The
-adapter keeps only `AREA_CLASS=Park`: 1,629 records dissolve to 1,628 unique
+Green Spaces contains 3,383 records spanning public and private classes. The
+adapter keeps 1,630 `AREA_CLASS=Park` records and groups them into 1,629 unique
 `AREA_LONG_CODE` sites. A site counts if its overlap exceeds one square metre.
 Parkland share uses the union of its overlapping polygons, with overlap counted
 once. Parks crossing a neighbourhood boundary can appear in both lists. This is
@@ -139,8 +139,8 @@ inventory.
 Physical library branches (`PhysicalBranch=1`) are deduplicated by BranchCode;
 other library services are excluded. There are 100 physical branches in the
 snapshot, all spatially assigned. Recreation sites are filtered to the
-publisher's `TYPE=Community Centre` and deduplicated by LOCATIONID. All 277 are
-assigned; this category includes **schools used for recreation, arenas, pools
+publisher's `TYPE=Community Centre` and deduplicated by LOCATIONID. All 280 are
+assigned. This category includes **schools used for recreation, arenas, pools
 and other facilities**, not only dedicated community-centre buildings. Counts
 and descriptions explicitly disclose that scope. Facility points are inside or
 on the boundary. Counts are not live operational statuses or program capacity.
