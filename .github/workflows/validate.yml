@@ -37,6 +37,7 @@ jobs:
       - name: Check calculations, snapshots and failure handling
         run: |
           npm run check:model
+          node scripts/check-regional-health.mjs
           npm run data:check
           npm run neighbourhoods:check
           python3 -I -m unittest discover -s pipeline/neighbourhoods -p 'test_*.py'

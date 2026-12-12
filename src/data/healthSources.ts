@@ -11,7 +11,7 @@ const record = (id: string, title: string, tableId: string, url: string, referen
     ...(/^cihi-\d+$/.test(id) ? { attribution: 'Workbook created ' + releaseDate + '. Published in ' + releaseDate.slice(0, 7) + '.' } : { releaseDate }),
     publisher: url.startsWith(cihi) ? 'Canadian Institute for Health Information (CIHI)' : 'Statistics Canada',
     licence: url.startsWith(cihi) ? 'CIHI terms of use' : id === 'statcan-odhf' ? 'Open Government Licence – Canada' : 'Statistics Canada Open Licence',
-    transformations: [method], notes: [limit, fixed + ' Last successful check ' + checked + '.'],
+    transformations: [method], notes: [limit, fixed],
 });
 
 export const healthSources: SourceRecord[] = [

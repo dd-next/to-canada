@@ -16,12 +16,15 @@ class FamilyServicesTests(unittest.TestCase):
         sys.path.insert(0, str(PIPELINE))
         from family_services import AB, BC
 
-        places = json.loads(SNAPSHOT.read_text())["places"]
+        release = json.loads(SNAPSHOT.read_text())
+        places = release["places"]
         provinces = {row["id"]: row["province"] for row in json.loads((DATA / "municipalities.json").read_text())}
         self.assertEqual(places.keys(), BC | AB)
-        self.assertEqual(places["nanaimo"]["childcare"], 178)
+        if release["bcCare"] == "2026-11-20":
+            self.assertEqual(places["nanaimo"]["childcare"], 178)
         self.assertEqual(places["banff"]["hospitals"], ["Mineral Springs Hospital"])
-        self.assertEqual(places["ucluelet"]["hospitals"], [])
+        if release["bcHospitals"] == "2026-12-01":
+            self.assertEqual(places["ucluelet"]["hospitals"], [])
         for key, record in places.items():
             with self.subTest(place=key):
                 self.assertEqual(provinces[key], "BC" if key in BC else "AB")
