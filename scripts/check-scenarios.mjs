@@ -183,6 +183,47 @@ try {
   assert.equal(model.rent.overridden, true);
   ok('manual budget accepts unassigned rent and separate utilities, scoped to the correct share link');
 
+  const buyer = { ...manual, buying: true, itemizedTransport: true,
+    mbm: { ...manual.mbm, transport: 950 },
+    user: { ...manual.user, mortgage: 1800, property_tax: 300, home_insurance: 100, upkeep: 200,
+      transit: 123.5, car_payment: 300, auto_insurance: 120, driving: 200, childcare: 500, children: 100, medical: 70 },
+    oneTime: { down_payment: 8000, closing: 1200, travel: 500, deposit: 1000 } };
+  const owned = buildModel(core, null, buyer).result;
+  assert.equal(owned.monthlySpending, 4754);
+  assert.equal(owned.monthlyBalance, -1754);
+  assert.equal(owned.savingsAfterArrival, 2300);
+  assert.deepEqual(owned.runwayWithIncome, { kind: 'months', months: 2300 / 1754 });
+  assert.deepEqual(owned.runwayNoIncome, { kind: 'months', months: 2300 / 4754 });
+  assert.equal(owned.breakdown.some(l => l.id === 'transport' || l.id === 'rent'), false);
+  const rented = { ...buyer, buying: false, itemizedTransport: false };
+  const back = buildModel(core, null, rented).result;
+  assert.equal(back.monthlySpending, 4060.5);
+  assert.equal(back.oneTimeTotal, 1500);
+  ok('buying and itemized travel replace rent, deposits and basket transportation, including manual overrides');
+
+  for (const scenario of [buyer, rented]) {
+    const params = encodeScenario(scenario);
+    const received = decodeScenario(params, recipient);
+    assert.deepEqual(buildModel(core, null, received).result, buildModel(core, null, scenario).result);
+    for (const key of ['rent', 'm_transport', 'o_deposit']) assert.equal(params.has(key), !scenario.buying);
+    for (const key of ['u_mortgage', 'u_transit', 'o_down_payment']) assert.equal(params.has(key), scenario.buying);
+    stripSharedNumbers(params);
+    assert.deepEqual(params, publicBudgetParams(scenario));
+    assert.deepEqual(decodeScenario(params, scenario), scenario);
+  }
+  ok('inactive alternatives stay private and ordinary navigation preserves ownership and travel choices');
+
+  const missing = buildModel(core, null, { ...buyer, user: { ...buyer.user, transit: undefined, mortgage: undefined }, oneTime: {} }).result;
+  assert.equal(missing.missingRequiredRecurring.length, 2);
+  assert.equal(missing.missingOneTime.length, 2);
+  assert.equal(missing.monthlyBalance, null);
+  assert.equal(missing.oneTimeTotal, null);
+  assert.equal(missing.runwayWithIncome.kind, 'unknown');
+  const cash = buildModel(core, null, { ...buyer, user: { ...buyer.user, mortgage: 0, transit: 0 }, oneTime: { down_payment: 12001, closing: 0 } }).result;
+  assert.equal(cash.monthlyBalance, 169.5);
+  assert.equal(cash.runwayWithIncome.kind, 'exhausted');
+  ok('ownership and transit need explicit amounts, allow zero and respect upfront cash shortfalls');
+
   const incomplete = buildModel({ ...core, metrics: [] }, iq, { ...manual, rent: { key: 'iqaluit|1 bedroom', value: 1500 }, mbm: {} });
   assert.equal(incomplete.result.missingRequiredRecurring.length, 4);
   assert.equal(incomplete.result.monthlyBalance, null);

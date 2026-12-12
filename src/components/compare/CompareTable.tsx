@@ -67,6 +67,7 @@ interface Props {
 
 function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNullable<Props['scenario']> }) {
   const { models, hasIncome } = scenario;
+  const buying = models[0]?.buying;
   const spend = models.map((m) => (m.result.missingRequiredRecurring.length ? null : m.result.monthlySpending));
   const bal = models.map((m, i) => (spend[i] === null ? null : m.result.monthlyBalance));
   // Scenario totals combine rent and basket vintages/methods. Display the results
@@ -87,7 +88,7 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
   return (
     <>
       <tr>
-        {rowHead('Monthly spending', `Rent + everyday costs for ${scenario.household} ${scenario.household === 1 ? 'person' : 'people'}, ${scenario.unit.toLowerCase()}`)}
+        {rowHead('Monthly spending', `${buying ? 'Ownership' : 'Rent'} + everyday costs for ${scenario.household} ${scenario.household === 1 ? 'person' : 'people'}${buying ? '' : ', ' + scenario.unit.toLowerCase()}`)}
         {places.map((p, i) =>
           spend[i] === null ? (
             <td key={p.id} className="cmp__cell is-missing">
@@ -100,10 +101,10 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
                 {mk(sH, i) && <span className="cmp__mark">{mk(sH, i) === 'best' ? 'Lowest' : 'Highest'}</span>}
               </div>
               <div className="cmp__sub">
-                {models[i].rent.overridden ? 'Your rent' : 'Asking rent'} {formatCAD(models[i].rent.value)}.
+                {buying ? 'Same home costs in each place.' : `${models[i].rent.overridden ? 'Your rent' : 'Asking rent'} ${formatCAD(models[i].rent.value)}.`}
                 {' '}Sources and periods vary. No ranking.
               </div>
-              {!models[i].rent.overridden && <ProvenanceBadges obs={models[i].rent.sourced} />}
+              {!buying && !models[i].rent.overridden && <ProvenanceBadges obs={models[i].rent.sourced} />}
               <div className="cmp__sub">{mbmCaveat(models[i].mbm, p)}</div>
             </td>
           ),

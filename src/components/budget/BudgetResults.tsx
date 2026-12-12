@@ -53,7 +53,6 @@ interface Props {
   income: number | null;
   savings: number | null;
   placeName: string | null;
-  rentMissing: boolean;
 }
 
 function Big({ label, value, tone, hint }: { label: string; value: string; tone?: 'bad'; hint?: string }) {
@@ -67,9 +66,8 @@ function Big({ label, value, tone, hint }: { label: string; value: string; tone?
 }
 
 /** Live results. The summary region is aria-live so changes are announced as inputs change. */
-export function BudgetResults({ result, income, savings, placeName, rentMissing }: Props) {
+export function BudgetResults({ result, income, savings, placeName }: Props) {
   const r = result;
-  const nothing = r.monthlySpending === 0 && !rentMissing && r.breakdown.length === 0;
   const balance = r.monthlyBalance;
   const required = r.missingRequiredRecurring;
   const missingLabels = required.map(label => label === 'Monthly tuition reserve' ? 'first-year tuition for the monthly tuition reserve' : label.toLowerCase());
@@ -85,7 +83,7 @@ export function BudgetResults({ result, income, savings, placeName, rentMissing 
           <Big
             label={incomplete && !missingMonthly ? 'Known monthly subtotal' : 'Monthly spending'}
             value={missingMonthly ? '—' : formatCAD(r.monthlySpending)}
-            hint={missingMonthly ?? (r.missingRecurring.length ? `Incomplete — no amount for ${list(r.missingRecurring.map((m) => m.toLowerCase()))}.` : nothing ? 'Nothing entered yet.' : undefined)}
+            hint={missingMonthly ?? (r.missingRecurring.length ? `Incomplete — no amount for ${list(r.missingRecurring.map((m) => m.toLowerCase()))}.` : `Take-home pay needed to break even each month is ${formatCAD(r.monthlySpending, 2)}.`)}
           />
           <Big
             label="Monthly balance"
@@ -124,7 +122,7 @@ export function BudgetResults({ result, income, savings, placeName, rentMissing 
         <h3 className="label">Where each month goes{placeName ? ` in ${placeName}` : ''}</h3>
         {subtotalNote && <p className="bres__note">{subtotalNote}</p>}
         {r.breakdown.length === 0 ? (
-          <p className="bres__empty">Monthly lines will appear here as you enter them.</p>
+          <p className="bres__empty">{incomplete ? 'Monthly lines will appear here as you enter them.' : 'All monthly costs are zero.'}</p>
         ) : (
           <>
             <div className="bbar" role="img" aria-label={`${incomplete ? 'Known monthly subtotal' : 'Monthly spending'} of ${formatCAD(r.monthlySpending)}. ${r.breakdown.slice(0, 4).map((b) => `${b.label} ${formatPercent(b.share * 100, 0)}`).join(', ')}${r.breakdown.length > 4 ? ' and others' : ''}. ${subtotalNote ?? ''}`}>
