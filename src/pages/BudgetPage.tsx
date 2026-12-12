@@ -319,7 +319,7 @@ export default function BudgetPage() {
           </div>
         </section>
 
-        <section className="budget__res" aria-labelledby="res-h">
+        <section className="budget__res" tabIndex={0} aria-labelledby="res-h">
           <div className="budget__res-in">
             <h2 id="res-h" className="h3">
               Results
