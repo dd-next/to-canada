@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
-import { useCore } from '../../data/core';
 import { automation, checkLabels, citationLabels, geography, type Citation } from './checks';
-import type { GeoLevel, SourceCheck, SourceRecord } from '../../types/contract';
+import type { GeoLevel, Observation, SourceCheck, SourceRecord } from '../../types/contract';
 import { formatDate, formatPeriodText, plural } from '../../lib/format';
 import { Badge } from '../ui/Badge';
 import { Disclosure } from '../ui/Disclosure';
@@ -124,10 +123,9 @@ function SourceItem({ s, check, citation, area }: {
   );
 }
 
-export function SourceRegistry({ sources, checks, citations }: {
-  sources: SourceRecord[]; checks?: SourceCheck[]; citations?: Record<string, Citation>;
+export function SourceRegistry({ sources, observations, checks, citations }: {
+  sources: SourceRecord[]; observations: Observation[]; checks?: SourceCheck[]; citations?: Record<string, Citation>;
 }) {
-  const { observations } = useCore();
   const [term, setTerm] = useState('');
   const [filter, setFilter] = useState('all');
   const byId = useMemo(() => new Map(checks?.map(c => [c.sourceId, c])), [checks]);

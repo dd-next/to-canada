@@ -80,7 +80,7 @@ export default function SourcesPage() {
         <p>On Tuesdays and Fridays we compare readable citations with their previous copies. A content match cannot verify eligibility, fees or other policy details. A failed check keeps the date of the last readable copy.</p>
         {citations.loading && <p role="status">Loading citation comparisons…</p>}
         {citations.error && <p role="status">Citation checks are unavailable. Consult the publisher directly.</p>}
-        <SourceRegistry key={hash} sources={core.sources} checks={checks.data} citations={citations.data} />
+        <SourceRegistry key={hash} sources={core.sources} observations={core.observations} checks={checks.data} citations={citations.data} />
       </section>
 
       <section id="coverage" className="srcpage__sec" aria-labelledby="coverage-h">
@@ -98,7 +98,13 @@ export default function SourcesPage() {
         <div className="srcpage__methods prose">
           <h3>Geography</h3>
           <p>
-            Most place statistics cover a wider area than the municipality. The principal municipality population layer uses census subdivision boundaries. Iqaluit uses its municipal boundary for population estimates. A place such as Toronto means the Toronto census metropolitan area (CMA); the separate Mississauga and Markham profiles show municipal figures where available. Smaller centres use census agglomerations (CA). Ottawa and Gatineau are the Ontario and Quebec parts of one CMA: we use part-level values where they are published, otherwise the whole-CMA value, labelled as such. Wages come from Job Bank for the primary <em>economic region</em> the place sits in. If a value describes a region or the province, the interface says so (“Regional value”, “Province-wide”) and never ranks it against local values. Dedicated province, economic region and weather station layers compare their own geographies. Places sharing a geography share its value.
+            Check the geography on each measure. Municipal figures such as the 2021 population count refer to the principal census subdivision (CSD). For Toronto, that means the City of Toronto. Other measures cover the wider Toronto census metropolitan area (CMA). Searches for Mississauga or Markham open the Toronto profile. Neither has a separate profile here.
+          </p>
+          <p>
+            Smaller centres may use census agglomerations. Iqaluit uses its municipal boundary for population estimates. Ottawa and Gatineau are the Ontario and Quebec parts of one CMA. We use part-level figures where available and label whole-CMA values when we use them.
+          </p>
+          <p>
+            Job Bank wages refer to the primary economic region for each place. Provincial, regional and weather station layers compare values at their own geographic level. Places sharing that geography share the same value.
           </p>
           <h3>Missing data</h3>
           <p>

@@ -18,7 +18,23 @@ def check(browser, width):
     page.goto(BASE + "/sources#halifax-census-2021-profile", wait_until="networkidle")
     page.wait_for_selector("#halifax-census-2021-profile")
     assert page.evaluate("document.activeElement.id") == "halifax-census-2021-profile"
-    assert page.locator("article.src").count() == len(SOURCES)
+    source_ids = page.locator("article.src").evaluate_all("els => els.map(el => el.id)")
+    assert len(source_ids) == len(set(source_ids))
+    assert {s["id"] for s in SOURCES} <= set(source_ids)
+    geography = page.locator("#methods").inner_text()
+    assert "principal census subdivision (CSD)" in geography
+    assert "Mississauga or Markham open the Toronto profile" in geography
+    areas = page.locator("article.src").evaluate_all("""els => Object.fromEntries(els.map(el => [el.id,
+        [...el.querySelectorAll("dt")].find(dt => dt.textContent === "Geography")?.nextElementSibling.textContent]))""")
+    assert all(areas.values())
+    assert "Institution within province or territory" in areas["ircc-study-permits-dli"]
+    assert "CMA" in areas["ircc-study-permits-dli"]
+    for source_id, label in (("cihi-880", "Health region"), ("statcan-35-10-0026-01", "Policing CMA"),
+                             ("statcan-35-10-0188-01", "Police service area"),
+                             ("statcan-profile-csd-income", "Census subdivision"),
+                             ("statcan-98-10-0057-01", "Census subdivision")):
+        if source_id in areas:
+            assert label in areas[source_id], (source_id, areas[source_id])
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not page.evaluate("Array.from(document.querySelectorAll('article.src, article.src dd, article.src h4')).some(el => el.scrollWidth > el.clientWidth+1)")
     assert not page.evaluate("""Array.from(document.querySelectorAll('.source-checks a[href^="#"]')).some(a => !document.getElementById(a.hash.slice(1)))""")
@@ -36,9 +52,9 @@ def check(browser, width):
     assert all("Could not read citation" in text for text in page.locator("article.src").all_text_contents())
     page.locator('.fresh a[href="#ircc-dli"]').press("Enter")
     page.wait_for_selector("#ircc-dli:focus")
-    assert page.locator("article.src").count() == len(SOURCES)
+    assert page.locator("article.src").count() == len(source_ids)
     assert not problems, problems
-    print(f"{width}px · {len(SOURCES)} sources · search, keyboard, citations, disclosure, deep links and width passed")
+    print(f"{width}px · {len(source_ids)} sources · search, keyboard, citations, disclosure, deep links and width passed")
     page.close()
 
 
