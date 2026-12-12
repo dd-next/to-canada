@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { serializeParams, useUrlState } from '../lib/state';
-import { formatDate, formatNumber } from '../lib/format';
+import { formatCAD, formatDate, formatNumber } from '../lib/format';
 import { Button, ButtonAnchor } from '../components/ui/Button';
 import { Disclosure } from '../components/ui/Disclosure';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -11,7 +11,7 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import { useJobsTime } from '../components/jobs/useJobsTime';
 import { JobDescription } from '../components/jobs/JobDescription';
-import { isListed, jobSearch, JOBS_INDEX } from '../components/jobs/search';
+import { isListed, jobSearch, JOBS_INDEX, possibleRepeats } from '../components/jobs/search';
 import { OccupationFinder } from '../components/jobs/OccupationFinder';
 import { occupationForJobFilters, occupationProfilePath, PROFILE_LINK_TEXT } from '../lib/occupationLinks';
 import type { Occupation } from '../types/contract';
@@ -34,7 +34,8 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
   const field = params.get('field') ?? '';
   const titleOnly = params.get('titleOnly') === '1';
   const international = params.get('international') === '1';
-  const filtering = Boolean(query || area || collection || mode || field || international || titleOnly);
+  const pay = params.get('pay') === '1';
+  const filtering = Boolean(pay || query || area || collection || mode || field || international || titleOnly);
   const curated = occupationForJobFilters({ field, collection });
   const regulation = useJSON<RegulationTable>('regulation.json');
   const areaProvince = area ? places.find((p) => p.id === area)?.province ?? null : null;
@@ -50,17 +51,19 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
       if (collection && !job.collections.includes(collection)) return false;
       if (mode && job.workplace !== mode) return false;
       if (field && !job.fields?.includes(field)) return false;
+      if (pay && !job.payCAD?.length) return false;
       if (international && !job.international) return false;
       return matches(job);
     });
-  }, [sorted, query, titleOnly, area, collection, mode, field, international, now]);
+  }, [sorted, query, titleOnly, area, collection, mode, field, international, pay, now]);
 
+  const repeats = possibleRepeats(results);
   const retained = results.filter((job) => job.retrievedAt !== snapshot.checkedAt).length;
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const requested = Number(params.get('page'));
   const page = Number.isSafeInteger(requested) ? Math.max(1, Math.min(requested, pages)) : 1;
   const change = (key: string, value: string) => update({ [key]: value || null, page: null }, { replace: key === 'q' });
-  const clear = () => update({ q: null, titleOnly: null, area: null, collection: null, mode: null, field: null, international: null, page: null });
+  const clear = () => update({ q: null, titleOnly: null, area: null, collection: null, mode: null, field: null, international: null, pay: null, page: null });
   const go = (number: number) => {
     update({ page: number === 1 ? null : number });
     heading.current?.focus();
@@ -90,6 +93,10 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
         <input type="checkbox" checked={titleOnly} onChange={(e) => change('titleOnly', e.target.checked ? '1' : '')} />
         Match the phrase in job titles only
       </label>
+      <label className="jobs__overseas">
+        <input type="checkbox" checked={pay} onChange={(e) => change('pay', e.target.checked ? '1' : '')} />
+        Show only postings with pay in CAD
+      </label>
       {snapshot.internationalSearch && <label className="jobs__overseas">
         <input type="checkbox" checked={international} onChange={(e) => change('international', e.target.checked ? '1' : '')} />
         Open to applicants outside Canada
@@ -105,6 +112,9 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
         {retained > 0 && ` · ${retained} carried over from earlier checks`}</h2>
       {filtering && <Button variant="ghost" size="sm" onClick={clear}>Clear filters</Button>}
     </div>
+    {repeats.total > 0 && <p className="jobs__location">
+      {repeats.total} possible {repeats.total === 1 ? 'repeat' : 'repeats'} included. The employer, title, location and description match, but application links differ.
+    </p>}
     {results.length === 0 && <EmptyState title="No matching openings">
       {international ? <p>No posting in this selection currently confirms overseas applications. You can also{' '}
         <a className="link" href="https://www.jobbank.gc.ca/findajob/foreign-candidates">search Job Bank for employers recruiting outside Canada</a>.</p>
@@ -112,7 +122,8 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
     </EmptyState>}
     <ul className="jobs__list">
       {results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((job) =>
-        <JobRow key={job.id} job={job} snapshot={snapshot} params={params} regulation={regulation.data} />)}
+        <JobRow key={job.id} job={job} repeated={repeats.includes(job)}
+          snapshot={snapshot} params={params} regulation={regulation.data} />)}
     </ul>
     {pages > 1 && <nav className="jobs__pagination" aria-label="Job result pages">
       <Button disabled={page <= 1} onClick={() => go(page - 1)}>Previous</Button>
@@ -120,6 +131,16 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
       <Button disabled={page >= pages} onClick={() => go(page + 1)}>Next</Button>
     </nav>}
   </>;
+}
+
+function JobPay({ job }: { job: DirectoryPosting }) {
+  return <>{job.payCAD?.map(({ min, max, period, tier }, i) => {
+    const decimals = period === 'hour' || !Number.isInteger(min) || !Number.isInteger(max) ? 2 : 0;
+    return <p key={i} className="jobs__location">
+      <strong>CAD {formatCAD(min, decimals)}{max !== min && `–${formatCAD(max, decimals)}`} per {period}</strong>
+      {tier && ` · ${tier}`}
+    </p>;
+  })}</>;
 }
 
 function HiringConditions({ job }: { job: DirectoryPosting }) {
@@ -141,6 +162,9 @@ function OriginalPosting({ job, snapshot }: { job: DirectoryPosting; snapshot: J
   return <div className="jobs__action">
     <ButtonAnchor href={job.url} size="sm" aria-label={`View original posting for ${job.title} at ${job.employer}`}>View original posting</ButtonAnchor>
     {job.postedDate && <span>Published {formatDate(job.postedDate)}</span>}
+    {job.validThrough && <span>Listed until <time dateTime={job.validThrough}>{new Date(job.validThrough).toLocaleString('en-CA', {
+      dateStyle: 'medium', timeStyle: 'long',
+    })}</time></span>}
     <span>Last verified {formatDate(job.retrievedAt)}{job.retrievedAt !== snapshot.checkedAt && ' · Recheck availability'}</span>
   </div>;
 }
@@ -159,7 +183,7 @@ function RegulationBadges({ table, target, provinces, placeId, title }: { table?
       title={`Official requirement for ${province}; open the occupation page for the regulator and the route for people trained abroad`}>{text}</Link>)}</span>;
 }
 
-function JobRow({ job, snapshot, params, regulation }: { job: DirectoryPosting; snapshot: JobsSnapshot; params: URLSearchParams; regulation?: RegulationTable }) {
+function JobRow({ job, snapshot, params, regulation, repeated }: { job: DirectoryPosting; repeated: boolean; snapshot: JobsSnapshot; params: URLSearchParams; regulation?: RegulationTable }) {
   const { placeById } = useCore();
   const [reading, setReading] = useState(false);
   const target = regulationTarget(job);
@@ -168,9 +192,10 @@ function JobRow({ job, snapshot, params, regulation }: { job: DirectoryPosting; 
   detail.set('job', job.id);
   return <li className="jobs__row">
     <div>
-      <p className="jobs__employer">{job.employer}</p>
+      <p className="jobs__employer">{job.employer}{repeated && ' · Possible repeat'}</p>
       <h3><Link id={`job-${job.id}`} to={{ pathname: '/jobs', search: serializeParams(detail) }}>{job.title}</Link></h3>
       <p className="jobs__location">{job.location}{job.workplace && <span> · {job.workplace}</span>}</p>
+      <JobPay job={job} />
       <RegulationBadges table={regulation} target={target} provinces={provinces} placeId={provinces.length === 1 ? job.placeIds.find((id) => placeById.get(id)?.province === provinces[0]) : null} title={job.title} />
       <Disclosure className="jobs__read" variant="plain" summary={reading ? 'Hide description' : 'Read description'}
         open={reading} onOpenChange={setReading}>
@@ -216,6 +241,7 @@ export default function JobsPage() {
       {job && isListed(job, now) ? <article>
         <SectionHeader level={1} kicker={job.employer} title={job.title}
           dek={[job.location, job.workplace].filter(Boolean).join(' · ')} />
+        <JobPay job={job} />
         <JobDescription key={job.id} job={job} />
         {(() => {
           const curated = occupationForJobFilters({ field: job.fields?.length === 1 ? job.fields[0] : null });
@@ -245,7 +271,8 @@ export default function JobsPage() {
             <span key={id}>{i > 0 && ', '}<a className="link" href={source.url}>{source.name}</a>{!source.available && ' (refresh unavailable)'}</span>)}.
             {' '}A posting can cover multiple positions or locations. City filters use recognized place names. “Across Canada” also includes postings without a city match.</p>
           <p>For historical monthly counts and downloadable records, see the <a className="link" href="https://open.canada.ca/data/en/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072">official Job Bank postings archive</a>. Its records are separate from these search results.</p>
-          {feed.data.internationalSearch && <p>The outside-Canada filter includes postings that explicitly invite overseas applications or offer work-permit support. Open the hiring conditions on a listing to see the exact wording.</p>}
+          <p>The pay filter uses structured pay amounts published in Canadian dollars by selected employers. Other postings may list pay in their descriptions. We remove carried-over listings after seven days without verification during refreshes.</p>
+          {feed.data.internationalSearch && <p>The outside-Canada filter includes postings that explicitly invite overseas applications or offer work-permit support. Open the hiring conditions on a listing to see the exact wording. Remote work and past LMIA decisions alone do not establish eligibility.</p>}
         </Disclosure>
       </div>
       {daysSinceCheck >= 2 && <p className="jobs__notice" role="status">

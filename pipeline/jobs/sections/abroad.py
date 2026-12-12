@@ -190,7 +190,7 @@ class MarketPage(Page):
         return description_text(*fragments, pay, "\n".join(conditions))
 
 
-def market_pay(salary):
+def market_amount(salary):
     if not isinstance(salary, dict) or not isinstance(salary.get("value"), dict):
         return None
     values = salary["value"]
@@ -204,8 +204,16 @@ def market_pay(salary):
             or not all(type(n) in (int, float) and math.isfinite(n) and n > 0 for n in (low, high))
             or high < low):
         return None
+    return currency, low, high, unit.lower()
+
+
+def market_pay(salary):
+    amount = market_amount(salary)
+    if amount is None:
+        return None
+    currency, low, high, unit = amount
     rate = f"{low:,.2f}" if low == high else f"{low:,.2f}–{high:,.2f}"
-    return f"Pay: {currency} {rate} per {unit.lower()}"
+    return f"Pay: {currency} {rate} per {unit}"
 
 
 def market_id(url):
@@ -258,9 +266,11 @@ def market_detail(url):
                 page.fields.get("End date"), page.fields.get("Application deadline")))):
         return None
     location = f"{address['addressLocality']}, {address['addressRegion']}, Canada"
+    pay = market_amount(job.get("baseSalary"))
+    ranges = [{"min": pay[1], "max": pay[2], "period": pay[3], "tier": None}] if pay and pay[0] == "CAD" else None
     return Opening(f"immigrate/jobs/{vacancy}", title, employer, url, [(location, "CA")],
                    posted_date=posted_date(job.get("datePosted")), international="International applicants Yes",
-                   description=page.description(job))
+                   description=page.description(job), pay_cad=ranges)
 
 
 def international_market():

@@ -70,6 +70,7 @@ class InternationalTests(unittest.TestCase):
         with patch.object(abroad, "read_text", return_value=markup):
             opening = abroad.market_detail(job["url"])
         self.assertEqual(opening.international, "International applicants Yes")
+        self.assertEqual(opening.pay_cad, [{"min": 17.2, "max": 19.5, "period": "hour", "tier": None}])
         self.assertIn("About this role\n• Prepare meals.\n• Serve guests.", opening.description)
         self.assertIn("Requirements\nFood handler certificate.", opening.description)
         self.assertIn("Staff meals\nOn-the-job training", opening.description)
@@ -79,11 +80,21 @@ class InternationalTests(unittest.TestCase):
         for unrelated in ("condensed SEO", "Similar jobs", "elsewhere", "browsing", "Apply Now"):
             self.assertNotIn(unrelated, opening.description)
 
+    def test_monthly_pay_stays_monthly_and_only_cad_is_indexed(self):
+        for currency in ("CAD", "USD"):
+            salary = {"currency": currency, "value": {"minValue": 7800, "maxValue": 8800, "unitText": "MONTH"}}
+            job = {**posting(), "baseSalary": salary}
+            with patch.object(abroad, "read_text", return_value=page(job)):
+                result = abroad.market_detail(job["url"])
+            expected = [{"min": 7800, "max": 8800, "period": "month", "tier": None}]
+            self.assertEqual(result.pay_cad, expected if currency == "CAD" else None)
+
     def test_market_structured_fallback_omits_inconsistent_pay(self):
         job = {**posting(), "description": "<p>Support adults at home.</p>",
                "baseSalary": {"currency": "CAD", "value": {"minValue": 19.12, "maxValue": 17.75, "unitText": "HOUR"}}}
         with patch.object(abroad, "read_text", return_value=page(job)):
             result = abroad.market_detail(job["url"])
+        self.assertIsNone(result.pay_cad)
         self.assertEqual(result.description, "Support adults at home.")
         self.assertIsNone(abroad.market_pay({"currency": "CAD", "value": {"unitText": None}}))
 

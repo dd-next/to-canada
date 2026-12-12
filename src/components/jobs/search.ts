@@ -33,3 +33,14 @@ export function jobSearch(query: string, titleOnly: boolean) {
 export function isListed(job: DirectoryPosting, now: number, area?: string | null) {
   return (!job.validThrough || Date.parse(job.validThrough) > now) && (!area || job.placeIds.includes(area));
 }
+
+/** Count only matching postings. Filtering or expiry can leave one live requisition in a group. */
+export function possibleRepeats(results: DirectoryPosting[]) {
+  const counts = new Map<string, number>();
+  for (const job of results) {
+    if (job.repeatGroup) counts.set(job.repeatGroup, (counts.get(job.repeatGroup) ?? 0) + 1);
+  }
+  const total = [...counts.values()].reduce((sum, count) => sum + count - 1, 0);
+  const includes = (job: DirectoryPosting) => !!job.repeatGroup && (counts.get(job.repeatGroup) ?? 0) > 1;
+  return { total, includes };
+}
