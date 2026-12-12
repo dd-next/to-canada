@@ -25,11 +25,12 @@ export const JOB_LABEL: Record<ProgramRecord['jobOfferRequired'], string> = {
   unknown: 'Job offer: unclear — check the official page',
 };
 
-const STATUS_LABEL = { open: 'Open', paused: 'Paused', closed: 'Closed', intake_rounds: 'Intake rounds' } as const;
+export const STATUS_LABEL = { open: 'Open', paused: 'Paused', closed: 'Closed', intake_rounds: 'Intake rounds' } as const;
 
 export const jurisdictionName = (j: ProgramRecord['jurisdiction']) => (j === 'federal' ? 'Federal (IRCC)' : provinceName(j));
 
 export function ProgramCard({ p, parentName, placeNames }: { p: ProgramRecord; parentName?: string; placeNames: string[] }) {
+  const local = p.parentId === 'rcip' || p.parentId === 'fcip';
   const cond = p.majorConditions ?? [];
   return (
     <article className="prog" aria-labelledby={`prog-${p.id}`}>
@@ -49,13 +50,14 @@ export function ProgramCard({ p, parentName, placeNames }: { p: ProgramRecord; p
       </header>
       {p.status && (
         <p className={`prog__status prog__status--${p.status.value}`}>
-          <strong>{STATUS_LABEL[p.status.value]}</strong> — verified on {formatDate(p.lastChecked)}
+          <strong>{local && 'Local recommendations · '}{STATUS_LABEL[p.status.value]}</strong> as of {formatDate(p.lastChecked)}
           {p.status.note ? <>: {p.status.note}</> : null}{' '}
           <a href={p.status.sourceUrl} target="_blank" rel="noopener noreferrer" className="link">
             Status page
           </a>
         </p>
       )}
+      {local && !p.status && <p className="prog__op">Local recommendation intake unconfirmed. Check with the community.</p>}
       <p className="prog__purpose">{p.purpose}</p>
       {p.jobOfferNote && <p className="prog__purpose">{p.jobOfferNote}</p>}
       <dl className="prog__dl">

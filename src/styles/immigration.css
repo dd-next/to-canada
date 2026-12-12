@@ -18,7 +18,7 @@
 }
 .imm__filters {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1.3fr;
+  grid-template-columns: minmax(0, 1.6fr) repeat(5, minmax(0, 1fr));
   gap: var(--s-4);
   margin-top: var(--s-5);
   align-items: start;
@@ -26,6 +26,7 @@
   border: var(--rule);
   padding: var(--s-5);
 }
+.imm__filters > p { grid-column: 1 / -1; }
 @media (max-width: 1099.98px) {
   .imm__filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
