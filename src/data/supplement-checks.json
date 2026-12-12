@@ -1,0 +1,51 @@
+{
+  "allocations": {
+    "checkedAt": "2026-12-12T11:17:54+00:00",
+    "detail": "The selected editions match the stored data.",
+    "lastSuccessfulCheckAt": "2026-12-12T11:17:54+00:00",
+    "status": "current",
+    "title": "Study permit allocations and outcomes"
+  },
+  "baskets": {
+    "checkedAt": "2026-12-12T11:10:37+00:00",
+    "detail": "The selected editions match the stored data.",
+    "lastSuccessfulCheckAt": "2026-12-12T11:10:37+00:00",
+    "status": "current",
+    "title": "Regional budget baskets"
+  },
+  "health": {
+    "checkedAt": "2026-12-12T11:11:17+00:00",
+    "detail": "The selected editions match the stored data.",
+    "lastSuccessfulCheckAt": "2026-12-12T11:11:17+00:00",
+    "status": "current",
+    "title": "Health regions and hospitals"
+  },
+  "rents": {
+    "checkedAt": "2026-12-12T11:10:35+00:00",
+    "detail": "The selected editions match the stored data.",
+    "lastSuccessfulCheckAt": "2026-12-12T11:10:35+00:00",
+    "status": "current",
+    "title": "Municipal rental surveys"
+  },
+  "safety": {
+    "checkedAt": "2026-12-12T11:11:26+00:00",
+    "detail": "The selected editions match the stored data.",
+    "lastSuccessfulCheckAt": "2026-12-12T11:11:26+00:00",
+    "status": "current",
+    "title": "Crime severity and police services"
+  },
+  "scans": {
+    "checkedAt": "2026-12-12T11:10:51+00:00",
+    "detail": "The selected editions match the stored data.",
+    "lastSuccessfulCheckAt": "2026-12-12T11:10:51+00:00",
+    "status": "current",
+    "title": "Provincial primary care and imaging waits"
+  },
+  "services": {
+    "checkedAt": "2026-12-12T11:10:47+00:00",
+    "detail": "The selected editions match the stored data.",
+    "lastSuccessfulCheckAt": "2026-12-12T11:10:47+00:00",
+    "status": "current",
+    "title": "Local schools, child care and hospitals"
+  }
+}

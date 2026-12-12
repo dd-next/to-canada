@@ -1,4 +1,4 @@
-import type { FreshnessEntry, MetricDef, Observation, Place, SourceCheck, SourceRecord } from '../types/contract';
+import type { FreshnessEntry, MetricDef, Observation, Place, SourceRecord } from '../types/contract';
 import snapshot from './crime-severity.json';
 
 export interface SafetySeries {
@@ -41,11 +41,6 @@ export const safetySources: SourceRecord[] = Object.entries(snapshot.tables).map
   ],
 }));
 
-export const safetyChecks: SourceCheck[] = safetySources.map(s => ({
-  sourceId: s.id, title: s.title, status: 'current', ourPeriod: String(safetyYear), latestPeriod: String(safetyYear),
-  latestRelease: s.releaseDate!, checkedAt: snapshot.checked, lastSuccessfulCheckAt: snapshot.checked,
-  note: 'Verified the annual edition, geography codes, footnotes and data cells across nine tables.',
-}));
 export const safetyFreshness: FreshnessEntry = {
   id: 'crime-severity', label: 'Police-reported crime severity', short: 'Crime severity',
   latestPeriod: String(safetyYear), periodType: 'year', sourceId: safetySourceId(),

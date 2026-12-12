@@ -1,0 +1,15 @@
+.cap-page { overflow-wrap: anywhere; }
+.cap-page .study-kpis dd { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.cap-page .study-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.cap-page select { max-width: 100%; }
+.cap-sources { list-style: none; padding: 0; margin: var(--s-3) 0; color: var(--ink-2); font-size: var(--fs-xs); line-height: 1.8; }
+.cap-table { margin-block: var(--s-4); font-variant-numeric: tabular-nums; }
+.cap-table .cap-selected { background: var(--paper-hi); }
+.cap-table .cap-selected :is(th, td) { font-weight: var(--weight-heading); }
+@media (min-width: 681px) {
+  .cap-table :is(th, td):not(:first-child) { text-align: right; }
+}
+/* Give long jurisdiction names the full control width on small phones. */
+@media (max-width: 360px) {
+  .cap-page .study-filters { padding-inline: var(--s-2); }
+}

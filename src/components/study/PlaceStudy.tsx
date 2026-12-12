@@ -7,6 +7,7 @@ import type { Place } from '../../types/contract';
 import type { Campus, SchoolDirectory, StudySchool } from '../../types/study';
 import SchoolListing from './SchoolListing';
 import PlaceTuition from './PlaceTuition';
+import PermitAllocationNote from './PermitAllocationNote';
 import PlacePermits from './PlacePermits';
 import '../../styles/study.css';
 
@@ -38,6 +39,7 @@ export default function PlaceStudy({ place }: { place: Place }) {
     return () => observer.disconnect();
   }, [visible]);
   return <div ref={section} tabIndex={-1}>
+    <PermitAllocationNote province={place.province} />
     {visible || hash === '#study' ? <PlaceStudyDetails place={place} /> :
       <button type="button" className="linkbtn" onClick={() => {
         setVisible(true);

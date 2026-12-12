@@ -13,6 +13,7 @@ export const NAV = [
 export const IMMIGRATION_NAV = [
   { to: '/immigration/programs', label: 'Programs' },
   { to: '/immigration/study', label: 'Study & PGWP' },
+  { to: '/immigration/allocations', label: 'Permit allocations' },
   { to: '/immigration/express-entry', label: 'EE Calculator' },
   { to: '/immigration/express-entry/rounds', label: 'EE Draw History' },
   { to: '/immigration/updates', label: 'Updates' },
@@ -30,6 +31,7 @@ export const STUDY_NAV = [
   { to: '/study/schools', label: 'Schools' },
   { to: '/study/fields', label: 'Fields of study' },
   { to: '/study/students', label: 'Students' },
+  { to: '/study/allocations', label: 'Permit allocations' },
   { to: '/study/costs', label: 'Costs and earnings' },
 ] as const;
 

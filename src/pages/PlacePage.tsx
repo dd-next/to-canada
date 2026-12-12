@@ -21,6 +21,7 @@ import { CostSection } from '../components/place/CostSection';
 import { HousingSection } from '../components/place/HousingSection';
 import { NeighbourhoodSection } from '../components/place/NeighbourhoodSection';
 import { ImmigrationSection, hasImmigrationData, programsFor } from '../components/place/ImmigrationSection';
+import { latestPlan, noticeId } from '../data/permitAllocations';
 import PlaceStudy from '../components/study/PlaceStudy';
 import { KeyFacts } from '../components/place/KeyFacts';
 import { PeopleSection, hasPeopleData } from '../components/place/PeopleSection';
@@ -148,6 +149,7 @@ function Profile({ place }: { place: Place }) {
     const ids = new Set<string>([safetySourceId(), ...affordabilitySources.map(source => source.id)]);
     const service = policeService(place);
     if (service) ids.add(safetySourceId(service.data.table));
+    if (showStudy) ids.add(noticeId(latestPlan.year));
     for (const o of core.obsIndex.get(place.id)?.values() ?? []) ids.add(o.sourceId);
     for (const s of series ?? []) ids.add(s.sourceId);
     if (place.population) ids.add(place.population.sourceId);
@@ -156,7 +158,7 @@ function Profile({ place }: { place: Place }) {
     if (programs.data) for (const p of programsFor(programs.data, place)) ids.add(p.sourceId);
     for (const ins of insights.insights) for (const f of ins.findings) if (f.placeIds.includes(place.id)) f.sourceIds.forEach((id) => ids.add(id));
     return [...ids];
-  }, [core.obsIndex, place, series, noc, wages.data, programs.data, insights.insights]);
+  }, [core.obsIndex, place, series, noc, wages.data, programs.data, insights.insights, showStudy]);
 
   const pickProfession = useCallback(() => {
     const input = document.querySelector<HTMLInputElement>('#work input[role="combobox"]');

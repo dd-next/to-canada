@@ -47,9 +47,8 @@ jobs:
           set +e
           python3 -I pipeline/refresh.py --weekly-cities
           code=$?
-          if [[ -f pipeline/refresh_supplements.py ]]; then
-            python3 -I pipeline/refresh_supplements.py || code=$?
-          fi
+          python3 -I pipeline/refresh_supplements.py || code=$?
+          cat src/data/supplement-checks.json >> "$GITHUB_STEP_SUMMARY"
           cat public/data/refresh-status.json >> "$GITHUB_STEP_SUMMARY"
           echo "code=$code" >> "$GITHUB_OUTPUT"
           # Continue to publish diagnostics; a final step marks this run failed.

@@ -19,6 +19,7 @@ if (existsSync(index)) {
   const routes = ['find-my-city', 'compare', 'budget', 'jobs', 'insights', 'immigration', 'express-entry', 'updates', 'sources', 'about',
     'immigration/programs', 'immigration/express-entry', 'immigration/express-entry/rounds', 'immigration/updates', 'immigration/lmia',
     'services', 'services/updates', 'services/sources', 'study', 'study/schools', 'study/fields', 'study/students', 'study/costs', 'immigration/study'];
+  routes.push('study/allocations', 'immigration/allocations', 'insights/international-student-cap');
   for (const p of read('src/data/municipalities.json')) routes.push(`place/${p.id}`);
   for (const p of read('public/data/places.json')) {
     routes.push(`place/${p.id}`);

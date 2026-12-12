@@ -1,10 +1,11 @@
+import { Link } from 'react-router-dom';
+import { allocationUrl } from '../data/permitAllocations';
 import { useMemo, useRef } from 'react';
 import { Button } from '../components/ui/Button';
 import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import SchoolListing, { ProgramCaveat } from '../components/study/SchoolListing';
-import { Link } from 'react-router-dom';
 import { useExplorer } from '../data/explorer';
 import { useJSON } from '../data/useJSON';
 import { formatNumber } from '../lib/format';
@@ -75,6 +76,9 @@ export default function StudySchoolsPage({ immigration = false }: { immigration?
         'Search post-secondary schools by name, campus, city or DLI number. The PGWP listing can vary between campuses of the same school.'} />
     <p>IRCC sometimes lists several campuses under one city. Open the official directory to confirm a campus address.</p>
     <ProgramCaveat />
+    <p className="study-note"><Link to={allocationUrl(province || places.find(p => p.id === place)?.province)}>
+      Check study permit allocations and PAL/TAL exemptions
+    </Link></p>
     <section className="study-filters" aria-label="Filter schools">
       <label className="field"><span className="field__label label">Search schools</span>
         <input type="search" value={q} onChange={e => change('q', e.target.value, true)} placeholder="School, campus, city or DLI number" /></label>

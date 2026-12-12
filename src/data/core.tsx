@@ -1,10 +1,7 @@
-import { planningSources } from './planning';
+import { supplementSources } from './supplementSources';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { DataManifest, MetricDef, Observation, Place, SourceRecord } from '../types/contract';
-import { affordabilitySources } from './affordability';
-import { healthSources } from './healthSources';
 import { loadJSON } from './api';
-import { safetySources } from './safety';
 
 /** The small core bundle every page needs. Larger files (wages, series, insights,
  * programs, geometry) are loaded on demand with useJSON(). */
@@ -85,7 +82,7 @@ export function CoreProvider({ children }: { children: ReactNode }) {
       loadJSON<SourceRecord[]>('sources.json'),
     ]).then(
       ([manifest, places, metrics, observations, sources]) =>
-        setState({ status: 'ready', data: index(manifest, places, metrics, observations, [...sources, ...planningSources, ...affordabilitySources, ...healthSources, ...safetySources]) }),
+        setState({ status: 'ready', data: index(manifest, places, metrics, observations, [...sources, ...supplementSources]) }),
       (error: Error) => setState({ status: 'error', error }),
     );
   }, []);

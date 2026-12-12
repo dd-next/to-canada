@@ -5,6 +5,7 @@ import { useExplorer } from '../data/explorer';
 import { incomeInsight, withIncomeInsight } from '../components/insights/affordability';
 import { useJSON } from '../data/useJSON';
 import { ChartRenderer } from '../charts';
+import { allocationInsight, allocationSummary } from '../components/insights/permitAllocations';
 import { FindingItem, PlaceChips } from '../components/insights/FindingItem';
 import { INDEX_PATH, TOPIC_LABELS, insightPath, type InsightSummary } from '../components/insights/model';
 import { useScrollReset } from '../components/insights/scroll';
@@ -31,11 +32,11 @@ export default function InsightPage() {
   const core = useExplorer();
   const housing = useMemo(() => incomeInsight(core.places), [core.places]);
   const index = useJSON<InsightSummary[]>(INDEX_PATH);
-  const local = housing?.id === insightId ? housing : null;
+  const local = insightId === allocationInsight.id ? allocationInsight : housing?.id === insightId ? housing : null;
   const listed = !!local || index.data?.some((i) => i.id === insightId);
   const fileState = useJSON<Insight>(local || (index.data && !listed) ? null : insightPath(insightId));
   const insight = local ?? (fileState.data?.id === insightId ? fileState.data : null);
-  const order = useMemo(() => withIncomeInsight(index.data ?? [], housing), [index.data, housing]);
+  const order = useMemo(() => withIncomeInsight([...(index.data ?? []), allocationSummary], housing), [index.data, housing]);
   const pos = order.findIndex((i) => i.id === insightId);
   const prev = pos > 0 ? order[pos - 1] : null;
   const next = pos >= 0 && pos < order.length - 1 ? order[pos + 1] : null;
@@ -203,6 +204,7 @@ export default function InsightPage() {
                 What it means
               </h2>
               <div className="prose ins-interp">
+                {insight.id === allocationInsight.id && <p><Link to="/study/allocations">Compare provincial allocations and check PAL/TAL exemptions</Link></p>}
                 {insight.interpretation.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}

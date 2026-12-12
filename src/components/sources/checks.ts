@@ -1,3 +1,4 @@
+import { verificationGroup } from '../../data/supplementSources';
 import type { GeoLevel, SourceCheck, SourceRecord } from '../../types/contract';
 
 export interface Citation {
@@ -66,6 +67,10 @@ export function geography(id: string, levels?: Set<GeoLevel>) {
 export function automation(source: SourceRecord, check?: SourceCheck) {
   const id = source.id;
   if (!check) return 'No check record';
+  const group = verificationGroup.get(id);
+  if (group === 'allocations') return 'Weekly verification · manual edition review';
+  if (group === 'health') return 'Fixed edition · weekly verification';
+  if (/^statcan-98-10-(0057|0255)-01$/.test(id)) return 'Fixed Census edition · manual review';
   if (/^statcan-(98-10-|cip-)/.test(id)) return 'Fixed edition · weekly check';
   if (check.status === 'static') return 'Fixed edition';
   if (check.status === 'manual_update_required') return 'Manual review';

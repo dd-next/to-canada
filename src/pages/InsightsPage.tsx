@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useExplorer } from '../data/explorer';
 import { incomeInsight, withIncomeInsight } from '../components/insights/affordability';
 import { useJSON } from '../data/useJSON';
+import { allocationSummary } from '../components/insights/permitAllocations';
 import { InsightCard } from '../components/insights/InsightCard';
 import { INDEX_PATH, TOPIC_GROUPS, type InsightSummary } from '../components/insights/model';
 import { useScrollReset } from '../components/insights/scroll';
@@ -16,7 +17,7 @@ export default function InsightsPage() {
   const core = useExplorer();
   const housing = useMemo(() => incomeInsight(core.places), [core.places]);
   const index = useJSON<InsightSummary[]>(INDEX_PATH);
-  const items = useMemo(() => withIncomeInsight(index.data ?? [], housing), [index.data, housing]);
+  const items = useMemo(() => withIncomeInsight([...(index.data ?? []), allocationSummary], housing), [index.data, housing]);
   const groups = useMemo(
     () =>
       TOPIC_GROUPS.map((g) => ({ ...g, items: items.filter((i) => g.topics.includes(i.topic)) }))

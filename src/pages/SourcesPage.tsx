@@ -1,8 +1,9 @@
+import { SupplementChecks, supplementalChecks } from '../components/sources/SupplementChecks';
 import { PRODUCT } from '../config';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useExplorer } from '../data/explorer';
-import { safetyChecks, safetyCoverage, safetyFreshness } from '../data/safety';
+import { safetyCoverage, safetyFreshness } from '../data/safety';
 import { CoverageMatrix } from '../components/sources/CoverageMatrix';
 import { FreshnessTable, SourceChecks } from '../components/sources/FreshnessTable';
 import type { Citation } from '../components/sources/checks';
@@ -19,6 +20,7 @@ export default function SourcesPage() {
   const core = useExplorer();
   const built = core.manifest.builtAt;
   const checks = useJSON<SourceCheck[]>('freshness-checks.json');
+  const entries = useMemo(() => checks.data && [...checks.data, ...supplementalChecks()], [checks.data]);
   const refresh = useJSON<RefreshStatus>('refresh-status.json');
   const citations = useJSON<Record<string, Citation>>('manual-checks.json');
   const { hash } = useLocation();
@@ -69,7 +71,8 @@ export default function SourcesPage() {
           {checks.loading && <p role="status">Loading publisher checks…</p>}
           {checks.error && <p role="status">Publisher check results are unavailable; snapshot dates above remain unchanged.</p>}
           {refresh.error && <p role="status">Snapshot update diagnostics could not be loaded.</p>}
-          {checks.data && <SourceChecks entries={[...checks.data, ...safetyChecks]} refresh={refresh.data} />}
+          {entries && <SourceChecks entries={entries} refresh={refresh.data} />}
+          <SupplementChecks />
         </section>
       )}
 
@@ -81,7 +84,7 @@ export default function SourcesPage() {
         <p>On Tuesdays and Fridays we compare readable citations with their previous copies. A content match cannot verify eligibility, fees or other policy details. A failed check keeps the date of the last readable copy.</p>
         {citations.loading && <p role="status">Loading citation comparisons…</p>}
         {citations.error && <p role="status">Citation checks are unavailable. Consult the publisher directly.</p>}
-        <SourceRegistry key={hash} sources={core.sources} observations={core.observations} checks={checks.data} citations={citations.data} />
+        <SourceRegistry key={hash} sources={core.sources} observations={core.observations} checks={entries} citations={citations.data} />
       </section>
 
       <section id="coverage" className="srcpage__sec" aria-labelledby="coverage-h">
@@ -107,6 +110,10 @@ export default function SourcesPage() {
           <p>
             Job Bank wages refer to the primary economic region for each place. Provincial, regional and weather station layers compare values at their own geographic level. Places sharing that geography share the same value.
           </p>
+          <h3>Comparing places in Find My City</h3>
+          <p>Budget results require a complete household scenario. Missing optional measures earn zero points and keep their original weight.
+            Census comparisons use one published share at a time. The 30% threshold uses positive 2020 household income before tax
+            and 2021 shelter costs for owners and renters outside farms and reserves. Regional filters require evidence for the named area.</p>
           <h3 id="community-safety">Community safety</h3>
           <p>
             Statistics Canada weights police-reported offences using court sentences and adjusts for residents.
