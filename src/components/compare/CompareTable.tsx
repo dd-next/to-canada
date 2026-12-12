@@ -2,11 +2,11 @@ import { CensusHousing } from './CensusHousing';
 import { Link } from 'react-router-dom';
 import type { MetricCategory, Place } from '../../types/contract';
 import { compareColor, compareShape, type CompareShape } from '../../lib/colors';
-import { formatCAD, formatValue, qualityNotes } from '../../lib/format';
+import { formatCAD, formatPeriod, formatValue, qualityNotes } from '../../lib/format';
 import { CATEGORY_LABELS, CATEGORY_ORDER, type LayerDatum } from '../../lib/layers';
 import { runwayShort } from '../budget/BudgetResults';
 import { CalcBadge } from '../budget/Provenance';
-import { mbmCaveat, type ScenarioModel } from '../budget/scenario';
+import { mbmCaveat, rentArea, rentLabel, type ScenarioModel } from '../budget/scenario';
 import { ProvenanceBadges, Badge } from '../ui/Badge';
 import { MissingValue } from '../ui/EmptyState';
 import { IconButton } from '../ui/Button';
@@ -95,6 +95,7 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
           spend[i] === null ? (
             <td key={p.id} className="cmp__cell is-missing">
               <MissingValue compact reason={`Enter ${models[i].result.missingRequiredRecurring.join(', ').toLowerCase()} on the Budget page`} />
+              {!buying && models[i].rent.value === null && <p className="cmp__sub">{models[i].rent.missingWhy}</p>}
             </td>
           ) : (
             <td key={p.id} className={['cmp__cell', mk(sH, i) && `is-${mk(sH, i)}`].filter(Boolean).join(' ')}>
@@ -103,10 +104,13 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
                 {mk(sH, i) && <span className="cmp__mark">{mk(sH, i) === 'best' ? 'Lowest' : 'Highest'}</span>}
               </div>
               <div className="cmp__sub">
-                {buying ? 'Same home costs in each place.' : `${models[i].rent.overridden ? 'Your rent' : 'Asking rent'} ${formatCAD(models[i].rent.value)}.`}
+                {buying ? 'Same home costs in each place.' : `${models[i].rent.overridden ? 'Your rent' : rentLabel[models[i].rent.basis]} ${formatCAD(models[i].rent.value)}.`}
                 {' '}Sources and periods vary. No ranking.
               </div>
-              {!buying && !models[i].rent.overridden && <ProvenanceBadges obs={models[i].rent.sourced} />}
+              {!buying && !models[i].rent.overridden && models[i].rent.sourced && <>
+                <div className="cmp__sub">{rentArea(models[i].rent.sourced)} · {formatPeriod(models[i].rent.sourced.period)}</div>
+                <ProvenanceBadges obs={models[i].rent.sourced} />
+              </>}
               <div className="cmp__sub">{mbmCaveat(models[i].mbm, p)}</div>
             </td>
           ),

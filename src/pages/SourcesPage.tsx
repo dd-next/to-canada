@@ -158,9 +158,15 @@ export default function SourcesPage() {
           <p>
             Job Bank wages are <em>gross</em> wages of people employed in an occupation, before income tax and deductions. They are not advertised pay and not take-home. Hourly medians become monthly gross pay with an explicit assumption of 37.5 paid hours a week × 52 weeks ÷ 12. The Budget calculator asks for your own take-home income and never uses a gross benchmark in its arithmetic.
           </p>
-          <h3>Asking rent and paid rent</h3>
+          <h3>Asking rent, paid rent and the CMHC survey</h3>
           <p>
-            Asking rent is the advertised rent of units listed in a quarter; it is usually higher than what people already living in rental homes pay. Paid rent (and CMHC’s average rent) describe existing tenancies. They answer different questions, so they are shown separately and labelled, and one is never substituted for the other without saying so.
+            Find My City, Budget and Compare start with quarterly asking rents from online listings. You can choose the October CMHC survey instead.
+            It averages rents across purpose-built rental buildings with three or more units, including long-standing tenants and vacant units.
+            A new lease may cost more. Statistics Canada’s separate paid rent series averages three quarters.
+          </p>
+          <p>
+            Each budget uses one rent source or your own amount. Missing figures stay empty. A regional rent can inform a budget for a municipality
+            inside that area. The survey area and period appear with the price. Broader areas do not enter municipal rent rankings.
           </p>
           <h3>Household income and housing affordability</h3>
           <p>

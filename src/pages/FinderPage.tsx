@@ -10,12 +10,14 @@ import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { allAreas, compareMunicipalities, evidence, orders, type Order } from '../model/shortlist';
 import type { RegulationTable } from '../types/regulation';
 import { useJSON } from '../data/useJSON';
-import { englishGeoName, formatCAD, formatPeriod, geoQualifier } from '../lib/format';
+import { englishGeoName, formatCAD, formatPeriod } from '../lib/format';
+import { unitTypeSlug } from '../lib/layers';
 import type { OutlookTable } from '../types/outlooks';
 import type { Occupation } from '../types/contract';
 import type { StudentBudgetData } from '../types/study-costs';
 import { NumberField } from '../components/budget/NumberField';
-import { MAX_HOUSEHOLD, publicBudgetParams, mbmCaveat, mbmRegionName, UNIT_TYPES, useScenario, type UnitType } from '../components/budget/scenario';
+import { MAX_HOUSEHOLD, publicBudgetParams, mbmCaveat, mbmRegionName, rentArea, rentLabel, rentalSelection, UNIT_TYPES, useScenario, type UnitType } from '../components/budget/scenario';
+import { RentBasisControl } from '../components/budget/RentBasisControl';
 import { ProfessionPicker } from '../components/explore/ProfessionPicker';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { defaults, factors, findCities, totalWeight } from '../model/finder';
@@ -31,7 +33,7 @@ const thresholds = [60, 70, 75, 80, 85, 90, 95];
 const labels = { budget: 'Affordability', outlook: 'Job outlook', transit: 'Transit use', winter: 'Milder winters' };
 type City = ReturnType<typeof findCities>[number];
 
-function Result({ city, rank, children }: { city: City; rank: number; children: React.ReactNode }) {
+function Result({ city, rank, budgetLink, children }: { city: City; rank: number; budgetLink: string; children: React.ReactNode }) {
   const { place, model, outlook, edition, transit, winter, parts } = city;
   const { monthlyBalance, monthlySpending } = model.result;
   const buying = 'buying' in model && model.buying === true;
@@ -55,8 +57,8 @@ function Result({ city, rank, children }: { city: City; rank: number; children: 
         {monthlyBalance === null ? <>Estimated monthly costs <b>{formatCAD(monthlySpending)}</b></>
           : <b className={monthlyBalance < 0 ? 'finder-warn' : ''}>{formatCAD(Math.abs(monthlyBalance), 2)} {monthlyBalance < 0 ? 'short each month' : 'left each month'}</b>}
         {buying ? ' · Your ownership costs' : <>
-          {' · '}{formatCAD(model.rent.value)} {model.rent.overridden ? 'your rent' : 'asking rent'}
-          {!model.rent.overridden && model.rent.sourced && <> · {geoQualifier(model.rent.sourced) ?? place.statLabel} · {formatPeriod(model.rent.sourced.period)}</>}
+          {' · '}{formatCAD(model.rent.value)} {model.rent.overridden ? 'your rent' : rentLabel[model.rent.basis]}
+          {!model.rent.overridden && model.rent.sourced && <> · {rentArea(model.rent.sourced)} · {formatPeriod(model.rent.sourced.period)}</>}
           {!model.rent.overridden && model.rent.sourced?.flags?.includes('use_with_caution') && <span className="finder-warn"> · Use rent estimate with caution</span>}
         </>}
       </p>
@@ -75,7 +77,8 @@ function Result({ city, rank, children }: { city: City; rank: number; children: 
       {children}
       <details>
         <summary>Sources and assumptions</summary>
-        {buying ? <p>Ownership amounts are shared across places.</p> : <p>{model.rent.overridden ? 'Your rent override' : `Statistics Canada asking rent · ${formatPeriod(model.rent.sourced?.period)}`} · {model.rent.unit}</p>}
+        {buying ? <p>Ownership amounts are shared across places.</p> : <p>{model.rent.overridden ? 'Your rent override' :
+          <>{model.rent.basis === 'cmhc' ? 'CMHC Rental Market Survey · Includes existing tenants' : 'Statistics Canada asking rent'} · {formatPeriod(model.rent.sourced?.period)}</>} · {model.rent.unit}</p>}
         {basket ? <p>Market Basket Measure · {mbmRegionName(model.mbm)} · {basket.period}. {caveat}</p>
           : <p>All required everyday costs were entered manually.</p>}
         {model.inputs.recurring.filter(line => line.origin === 'user' && line.id !== 'rent').map(line =>
@@ -87,7 +90,7 @@ function Result({ city, rank, children }: { city: City; rank: number; children: 
           {'url' in winter && <> · <a className="link" href={winter.url}>Station record</a></>}</p>}
         <Link className="link" to="/sources">Source directory</Link>
       </details>
-      <Link className="link" to={`/budget?place=${place.id}`}>Review {place.name} budget →</Link>
+      <Link className="link" to={budgetLink}>Review {place.name} budget →</Link>
     </article>
   );
 }
@@ -118,7 +121,14 @@ export default function FinderPage() {
       pgwp: next.school ? 1 : null }, { replace: true });
     setLimit(10);
   }
-  const [s, update] = useScenario();
+  const [stored, update] = useScenario();
+  const s = { ...stored, ...rentalSelection(params, stored) };
+  const budgetLink = (placeId: string | null) => '/budget?' + publicBudgetParams({ ...s, placeId });
+  function changeRental(unit: UnitType, rentBasis: typeof s.rentBasis) {
+    update(prev => ({ ...prev, unit, rentBasis }));
+    setParams({ unit: unitTypeSlug(unit), rentBasis }, { replace: true });
+    setLimit(10);
+  }
   const [weights, setWeights] = useState(defaults);
   const occupations = useJSON<Occupation[]>('occupations.json');
   const regulation = useJSON<RegulationTable>(s.noc ? 'regulation.json' : null);
@@ -183,12 +193,13 @@ export default function FinderPage() {
                 </select>
               </label>
               {buying ? <p>Buying a home · Edit ownership costs in Budget.</p> : <label>Rental type
-                <select value={s.unit} onChange={e => update(prev => ({ ...prev, unit: e.target.value as UnitType }))}>
+                <select value={s.unit} onChange={e => changeRental(e.target.value as UnitType, s.rentBasis)}>
                   {UNIT_TYPES.map(u => <option key={u}>{u}</option>)}
                 </select>
               </label>}
             </div>
-            {!buying && s.unit === 'Room' && <p>Rent covers one room in a shared dwelling. Check that it fits your household.</p>}
+            {!buying && <RentBasisControl basis={s.rentBasis} unit={s.unit} onChange={basis => changeRental(s.unit, basis)} />}
+            {!buying && s.rentBasis === 'asking' && s.unit === 'Room' && <p>Rent covers one room in a shared dwelling. Check that it fits your household.</p>}
             <NumberField label="Monthly household take-home pay" value={s.income} placeholder="Optional"
               onChange={income => update(prev => ({ ...prev, income }))} />
             <NumberField label="Monthly childcare" value={s.user.childcare ?? null} placeholder="Optional"
@@ -199,7 +210,7 @@ export default function FinderPage() {
                 return { ...prev, user };
               })} />
             <p>Includes saved expenses and overrides{s.student && ', including study costs'}. Blank optional costs are excluded.
-              {' '}<Link className="link" to="/budget">Edit full budget</Link></p>
+              {' '}<Link className="link" to={budgetLink(s.placeId)}>Edit full budget</Link></p>
             <h2 className="h3">Your priorities</h2>
             <p>Choose 0 to ignore a factor or 5 for highest priority.</p>
             {factors.map(id => {
@@ -213,13 +224,14 @@ export default function FinderPage() {
             })}
             <button className="link" onClick={() => setWeights(defaults)}>Reset priorities</button>
           </>}
-          <a className="link" href="#matches">Jump to results ↓</a>
+          <a className="link" href="#matches">Jump to results{!pending && (!budget || total > 0) ? ` · ${ranked.length} ranked` : ''} ↓</a>
         </section>
         <section id="matches">
           <h2 className="h2">Your shortlist</h2>
           <p>Screening {core.places.length} places. {budget ? <>A complete budget requires housing and living costs. <button className="link" onClick={() => setMode('census')}>Compare municipalities without a budget →</button></>
             : <>2021 Census · {orders[order]} · {order === 'municipal_transit_share' ? 'Highest first' : 'Lowest first'}.{' '}
               <Link className="link" to={'/?metric=' + order}>View map →</Link></>}</p>
+          {budget && !buying && s.rentBasis === 'cmhc' && s.unit !== 'Room' && <p className="finder-meta">CMHC survey · {s.unit}. These averages include existing leases. Check local listings for move-in prices.</p>}
           {!budget && <p>{core.metricById.get(order)?.description} These historical figures do not describe current asking rents or your own budget. Ties are alphabetical.</p>}
           <details className="finder-method">
             <summary>What the area filters measure</summary>
@@ -250,13 +262,13 @@ export default function FinderPage() {
             {excluded.length > 0 && <details key={ranked.length ? 'some' : 'none'}>
               <summary>Why {excluded.length} places are unranked</summary>
               {excluded.map(({ city: { place }, reason }) => <p key={place.id}>
-                <Link className="link" to={budget ? '/budget?place=' + place.id : '/place/' + place.id}>{place.name}</Link> · {reason}
+                <Link className="link" to={budget ? budgetLink(place.id) : '/place/' + place.id}>{place.name}</Link> · {reason}
               </p>)}
             </details>}
             {ranked.slice(0, limit).map(({ city, area }, i) => {
               const { place } = city;
               const context = <FinderContext area={area} place={place} noc={s.noc} regulation={regulation.data} />;
-              if ('model' in city) return <Result key={place.id} city={city} rank={i + 1}>{context}</Result>;
+              if ('model' in city) return <Result key={place.id} city={city} rank={i + 1} budgetLink={budgetLink(place.id)}>{context}</Result>;
               if (!city.value) return null;
               return <article key={place.id} className="finder-result">
                 <div className="finder-line">

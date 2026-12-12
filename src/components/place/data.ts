@@ -117,6 +117,12 @@ export function lineSpec(opts: { id: string; title: string; subtitle?: string; u
 
 // ------------------------------------------------------------------ rents by unit type
 
+export function surveyBudgetTarget(placeId: string, observations?: Map<string, Observation>) {
+  const unit = (['1br', '2br', 'studio', '3br'] as const).find(key =>
+    hasValue(observations?.get('rent_cmhc_avg_' + key)));
+  return unit ? { unit, href: `/budget?place=${encodeURIComponent(placeId)}&unit=${unit}&rentBasis=cmhc` } : null;
+}
+
 export const RENT_FAMILIES = [
   { family: 'rent_asking', label: 'Asking rent', short: 'Asking' },
   { family: 'rent_cmhc_avg', label: 'CMHC average rent', short: 'CMHC average' },

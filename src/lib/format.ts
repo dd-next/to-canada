@@ -331,6 +331,8 @@ function regionQualifier(g: GeoRef | undefined): string {
       return `${isTerritory(g) ? 'Territory-wide' : 'Province-wide'} value (${name})`;
     case 'cma':
       return `Whole ${name} CMA`;
+    case 'ca':
+      return `Whole ${name} CA`;
     default:
       return `Regional value: ${name}`;
   }

@@ -45,7 +45,7 @@ export default function PlacePage() {
   const { placeId = '' } = useParams();
   const core = useExplorer();
   const place = core.placeById.get(placeId);
-  if (place && municipalPlaces.has(place.id)) return <MunicipalProfile key={place.id} place={place} places={core.places} />;
+  if (place && municipalPlaces.has(place.id)) return <MunicipalProfile key={place.id} place={place} core={core} />;
   return place ? <Profile key={place.id} place={place} /> : <PlaceNotFound id={placeId} />;
 }
 
@@ -256,7 +256,8 @@ function Profile({ place }: { place: Place }) {
   );
 }
 
-function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) {
+function MunicipalProfile({ place, core }: { place: Place; core: ReturnType<typeof useExplorer> }) {
+  const { places } = core;
   usePageTitle(place.name + ' — ' + PRODUCT.name);
   useScrollReset(place.id);
   const familyNumber = Object.hasOwn(islandRoutes, place.id) ? 2 : 1;
@@ -272,7 +273,7 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
       <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
       <ButtonLink to={'/jobs?area=' + place.id} variant="outline">Check local postings</ButtonLink>
       <LicensingLookup province={place.province} placeId={place.id} />
-      <MunicipalRents place={place} />
+      <MunicipalRents place={place} observations={core.obsIndex.get(place.id)} />
       <MunicipalHousing place={place} />
       <IslandTransit placeId={place.id} />
       <FamilyServices place={place} num={String(familyNumber).padStart(2, '0')} />

@@ -282,6 +282,11 @@
 .field__hint strong {
   color: var(--ink);
 }
+.rent-basis .seg__opt {
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.35;
+}
 
 .select__box {
   position: relative;

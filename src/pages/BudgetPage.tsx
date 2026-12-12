@@ -13,6 +13,7 @@ import { GrossBenchmark } from '../components/budget/GrossBenchmark';
 import { NumberField } from '../components/budget/NumberField';
 import { OriginBadge } from '../components/budget/Provenance';
 import { RentLine } from '../components/budget/RentLine';
+import { RentBasisControl } from '../components/budget/RentBasisControl';
 import {
   buildModel,
   decodeScenario,
@@ -31,6 +32,7 @@ import {
   USER_LINES,
   useScenario,
   type Scenario,
+  type RentBasis,
   type UnitType,
 } from '../components/budget/scenario';
 import { ShareBox } from '../components/budget/ShareBox';
@@ -85,6 +87,10 @@ export default function BudgetPage() {
     [core, place, s, studentData.data]);
   const editStudy = (changes: Partial<StudentInputs>) => setScenario(x => ({ ...x, study: { ...x.study, ...changes } }));
   const { result, rent, mbm } = model;
+  const chooseRentBasis = (rentBasis: RentBasis) => {
+    patch({ rentBasis });
+    updateUrl({ rentBasis }, { replace: true });
+  };
 
   // ---- place picker
   const placeOption = useCallback((p: Place): ComboOption<Place> => ({ key: p.id, label: p.name, item: p, description: `${p.statLabel} · ${provinceName(p.province)}` }), []);
@@ -128,7 +134,7 @@ export default function BudgetPage() {
     setIncomeRevision(x => x + 1);
     setScenario(x => ({ ...DEFAULT_SCENARIO, placeId, student: x.student }));
     setFromLink(false);
-    updateUrl({ noc: null, unit: null }, { replace: true });
+    updateUrl({ noc: null, unit: null, rentBasis: null }, { replace: true });
   };
 
   return (
@@ -232,17 +238,21 @@ export default function BudgetPage() {
               <p className="field__hint">Use your lender’s monthly payment and divide annual bills by 12. Enter 0 for charges already included or inapplicable. These amounts apply across cities. Add your down payment and closing costs in step 3.</p>
               {monthlyFields(OWNER_LINES, true)}
             </div>
-          ) : <RentLine
-            info={rent}
-            placeName={place?.name ?? null}
-            onChange={(v) =>
-              setScenario((x) => {
-                const key = rentKey(placeId, x.unit);
-                return { ...x, rent: v === null ? null : { key, value: v } };
-              })
-            }
-            onReset={() => patch({ rent: null })}
-          />}
+          ) : <>
+            <RentBasisControl basis={s.rentBasis} unit={s.unit} onChange={chooseRentBasis} />
+            <RentLine
+              onBasis={chooseRentBasis}
+              info={rent}
+              placeName={place?.name ?? null}
+              onChange={(v) =>
+                setScenario((x) => {
+                  const key = rentKey(placeId, x.unit, x.rentBasis);
+                  return { ...x, rent: v === null ? null : { key, value: v } };
+                })
+              }
+              onReset={() => patch({ rent: null })}
+            />
+          </>}
 
           <div className="budget__sub">
             <h3 className="label">Everyday costs, estimated</h3>

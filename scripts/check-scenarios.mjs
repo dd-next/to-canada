@@ -318,7 +318,8 @@ try {
   const expanded = withMunicipalities(coreIndex({}, places, load('metrics'), load('observations'), load('sources')), load('study/municipal'));
   const household = findCities(expanded, DEFAULT_SCENARIO, defaults);
   const covered = household.filter(c => !c.reason);
-  const newPlaces = household.filter(c => c.place.tier === 'extended');
+  const newPlaces = household.filter(c => !snapshot.placeById.has(c.place.id));
+  assert.equal(newPlaces.length, 112);
   const cma = household.find(c => c.place.id === 'nanaimo');
   assert.equal(household.length, 143);
   assert.ok(covered.length > 26);
@@ -330,6 +331,98 @@ try {
   assert.ok(newPlaces.some(c => c.reason?.includes('Rent') && c.model.mbm[0].obs));
   assert.ok(covered.every(c => c.model.result.missingRequiredRecurring.length === 0));
   assert.ok(household.every(c => c.transit?.period === '2021' && c.transit.geo.id === c.place.geo.principalCsd.id));
+  const survey = { ...DEFAULT_SCENARIO, rentBasis: 'cmhc' };
+  const stock = (place, unit = '1 bedroom') => buildModel(expanded, expanded.placeById.get(place), { ...survey, unit });
+  const surveySource = 'cmhc-rms-' + rentalSnapshot.cmhc.period.slice(0, 4);
+  const edition = expanded.sourceById.get(surveySource);
+  const aligned = edition?.releaseDate === rentalSnapshot.cmhc.released && edition.referencePeriod.startsWith(rentalSnapshot.cmhc.period);
+  for (const { place } of newPlaces) {
+    const row = rentalSnapshot.byCsd[place.geo.principalCsd.id];
+    const table = expanded.obsIndex.get(place.id);
+    if (!aligned || !row || row.coverage) {
+      assert.equal(table.has('rent_cmhc_avg_1br'), false);
+      continue;
+    }
+    for (const [key, expected] of Object.entries({ ...row.stock, vacancy: row.vacancy })) {
+      if (key === 'total') continue;
+      const cell = table.get(key === 'vacancy' ? 'rent_vacancy_rate' : 'rent_cmhc_avg_' + key);
+      assert.equal(cell.value, expected.value);
+      assert.equal(cell.period, rentalSnapshot.cmhc.period);
+      assert.equal(cell.sourceId, surveySource);
+      assert.equal(cell.geo.dguid, row.censusDguid);
+      assert.equal(cell.flags.includes('suppressed'), expected.quality === '**');
+      assert.equal(cell.flags.includes('use_with_caution'), expected.quality === 'd');
+      assert.equal(cell.flags.includes('regional_value'), cell.geo.level !== 'csd');
+    }
+  }
+  for (const change of [{ releaseDate: '2099-01-01' }, { referencePeriod: '2099-10' }]) {
+    const sources = load('sources').map(source => source.id === surveySource ? { ...source, ...change } : source);
+    const stale = withMunicipalities(coreIndex({}, places, load('metrics'), load('observations'), sources));
+    assert.equal(stale.obsIndex.get('nanaimo').has('rent_cmhc_avg_1br'), false);
+    assert.equal(stale.obsIndex.get('nanaimo').has('rent_vacancy_rate'), false);
+    assert.ok(stale.obsIndex.get('nanaimo').has('rent_asking_1br'));
+  }
+  ok('survey areas, release dates, quality, suppression and vacancy values survive the join');
+  if (aligned && edition.releaseDate === '2026-12-08') {
+    const expected = { Studio: 82, '1 bedroom': 95, '2 bedroom': 95, '3 bedroom+': 83, Room: 0 };
+    for (const [unit, count] of Object.entries(expected)) {
+      const results = findCities(expanded, { ...survey, unit }, defaults);
+      const eligible = results.filter(row => !row.reason);
+      assert.equal(eligible.length, count, unit);
+      for (const { place, model } of eligible) {
+        assert.equal(model.rent.sourced.sourceId, surveySource);
+        assert.equal(model.result.monthlySpending, stock(place.id, unit).result.monthlySpending);
+        assert.ok(model.mbm.every(line => line.estimate !== null));
+      }
+    }
+    if (rentalSnapshot.asking.released === '2026-09-09') {
+      assert.equal(covered.length, 36);
+      assert.equal(stock('nanaimo').rent.reference.value, 1740);
+      assert.equal(stock('nanaimo').rent.value, 1563);
+      assert.equal(Math.round(cma.model.result.monthlySpending - stock('nanaimo').result.monthlySpending), 177);
+      assert.equal(stock('windsor', '3 bedroom+').rent.value, null);
+      assert.ok(stock('windsor', '3 bedroom+').rent.reference);
+    }
+    assert.equal(stock('brandon').rent.value, 860);
+    assert.equal(stock('brandon').rent.sourced.geo.dguid, '2021S0504610');
+    assert.equal(household.find(c => c.place.id === 'brandon').model.rent.value, null);
+    assert.equal(stock('terrace').rent.value, null);
+    assert.match(stock('terrace').rent.missingWhy, /suppressed/i);
+    assert.equal(stock('campbellton').rent.value, null);
+    assert.equal(stock('gaspe').rent.value, 727);
+    assert.ok(stock('gaspe').result.missingRequiredRecurring.length > 0);
+    assert.equal(expanded.obsIndex.get('canmore').get('rent_vacancy_rate').value, 0);
+    const compareSurvey = buildMeasures(expanded, '1 bedroom', { noc: '31301', title: 'Nurses' }, wageTable, 'rent_cmhc_avg');
+    const rentSurvey = compareSurvey.find(m => m.id === 'rent_cmhc_avg_1br');
+    assert.equal(rentSurvey.data.get('corner-brook').qualifier, 'Whole Corner Brook CA');
+    assert.equal(rentSurvey.data.get('corner-brook').value, null);
+    assert.equal(rentSurvey.data.get('corner-brook').shown, 814);
+    assert.equal(rentSurvey.data.get('gaspe').value, null);
+    const shareSurvey = compareSurvey.find(m => m.id === 'rent_share');
+    assert.match(shareSurvey.data.get('toronto').reason, /CMHC average rent/);
+    assert.match(shareSurvey.data.get('toronto').calc, /1,748/);
+    assert.ok(shareSurvey.sourceIds.includes(surveySource));
+  }
+  ok('Finder, Budget and Compare use the selected series, including when the other series has data');
+  const custom = { ...survey, placeId: 'nanaimo', income: 5678, rent: { key: 'nanaimo|1 bedroom|cmhc', value: 1234 } };
+  const own = buildModel(expanded, cma.place, custom);
+  assert.equal(own.rent.value, 1234);
+  assert.equal(own.inputs.recurring[0].sourceId, undefined);
+  assert.equal(buildModel(expanded, cma.place, { ...custom, rentBasis: 'asking' }).rent.overridden, false);
+  assert.equal(buildModel(expanded, cma.place, { ...custom, unit: 'Studio' }).rent.overridden, false);
+  assert.equal(buildModel(expanded, chosen[0], custom).rent.overridden, false);
+  const rentLink = encodeScenario(custom);
+  assert.deepEqual(decodeScenario(rentLink, recipient), custom);
+  assert.equal(encodeScenario({ ...custom, rentBasis: 'asking' }).has('rent'), false);
+  assert.equal(decodeScenario(legacy, custom).rentBasis, 'asking');
+  assert.equal(sanitizeScenario({ rentBasis: 'unknown' }).rentBasis, 'asking');
+  for (const target of ['/budget', '/find-my-city', '/compare']) {
+    const href = withNavigationContext(target, rentLink);
+    assert.match(href, /rentBasis=cmhc/);
+    assert.doesNotMatch(href, /rent=|income=|1234|5678/);
+  }
+  ok('manual rents stay keyed to place, unit and basis and enter links only on explicit sharing');
+
   const principal = compareMunicipalities(expanded, 'renter_cost_burden');
   assert.equal(principal.filter(c => !c.reason).length, 143);
   assert.equal(principal.every((v, i) => !i || v.value.value >= principal[i - 1].value.value), true);

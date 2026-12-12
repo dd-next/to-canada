@@ -45,6 +45,10 @@ export function municipalCommute(place: Place): Observation[] {
   }];
 }
 
+export function basketArea(code: string) {
+  return baskets.byCsd[code as keyof typeof baskets.byCsd]?.area;
+}
+
 // Keep regional benchmarks out of local comparisons. The current core release must agree
 // before a second, independently refreshed file can supply a budget input.
 export function regionalBasket(core: CoreData, place: Place): Observation[] {

@@ -1,7 +1,9 @@
 import { Fragment } from 'react';
+import { Link } from 'react-router-dom';
 import snapshot from '../../data/municipal-rents.json';
 import { formatCAD, formatDate, formatNumber, formatPercent, formatPeriod } from '../../lib/format';
-import type { Place } from '../../types/contract';
+import type { Observation, Place } from '../../types/contract';
+import { surveyBudgetTarget } from './data';
 import './MunicipalRents.css';
 
 type Cell = { value: number | null; quality: string };
@@ -110,7 +112,8 @@ function SurveyPanels({ row }: { row: Survey }) {
   );
 }
 
-export function MunicipalRents({ place }: { place: Place }) {
+export function MunicipalRents({ place, observations }: { place: Place; observations?: Map<string, Observation> }) {
+  const survey = surveyBudgetTarget(place.id, observations);
   const row = surveys[place.geo.principalCsd?.id ?? ''];
   const local = localHousing[place.id];
   const regional = row?.censusDguid.startsWith('2021S050');
@@ -137,6 +140,11 @@ export function MunicipalRents({ place }: { place: Place }) {
           Check local listings for the unit size you need and confirm which utilities are included.
         </p>
       )}
+      {survey && <p className="ppanel__note">
+        <Link className="link" to={survey.href}>
+          Plan a budget with the CMHC average · {apartments[survey.unit]} →
+        </Link>
+      </p>}
       {regional && <p className="ppanel__note">
         <a href={geography.url}>Statistics Canada · 2021 census area membership</a> · Retrieved {formatDate(geography.retrieved)}
       </p>}

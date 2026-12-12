@@ -6,6 +6,7 @@ import { studentRates } from '../components/budget/studentRates';
 import { useJSON } from '../data/useJSON';
 import type { Occupation, Place, WageTable } from '../types/contract';
 import { CompareTable } from '../components/compare/CompareTable';
+import { RentBasisControl } from '../components/budget/RentBasisControl';
 import { DotStrips } from '../components/compare/DotStrips';
 import { buildMeasures, type Measure } from '../components/compare/measures';
 import { ProfessionPicker } from '../components/explore/ProfessionPicker';
@@ -32,10 +33,10 @@ const SUGGESTIONS: { label: string; ids: string[] }[] = [
 ];
 const STRIP_PREFERENCE = ['municipal_population', 'household_income_after_tax', 'shelter_cost_burden', 'noc_wage', 'rent_share', 'rent_vacancy_rate', 'lfs_unemployment_rate', 'cost_mbm_total', 'cpi_rent_change_1y', 'imm_retention_5y'];
 
-function pickStripMeasures(measures: Measure[], unit: string): Measure[] {
+function pickStripMeasures(measures: Measure[], unit: string, family: string): Measure[] {
   const out: Measure[] = [];
   const add = (m?: Measure) => m && !out.includes(m) && out.length < 8 && out.push(m);
-  add(measures.find(m => m.id === `rent_asking_${unitTypeSlug(unit)}`));
+  add(measures.find(m => m.id === `${family}_${unitTypeSlug(unit)}`));
   for (const p of STRIP_PREFERENCE) add(measures.find(m => m.id === p));
   // new domains (climate, people, immigration) fill remaining slots
   for (const c of ['climate', 'people'] as const) for (const m of measures.filter((x) => x.category === c)) add(m);
@@ -74,8 +75,9 @@ export default function ComparePage() {
   const occupation = noc ? (occupations.data?.find((o) => o.noc === noc) ?? null) : null;
   const wages = useJSON<WageTable>(noc ? 'wages.json' : null);
 
-  const measures = useMemo(() => buildMeasures(core, unit, noc ? (occupation ?? { noc, title: `NOC ${noc}` }) : null, wages.data), [core, unit, noc, occupation, wages.data]);
-  const strips = useMemo(() => pickStripMeasures(measures, unit), [measures, unit]);
+  const family = !scenario.buying && scenario.rentBasis === 'cmhc' ? 'rent_cmhc_avg' : 'rent_asking';
+  const measures = useMemo(() => buildMeasures(core, unit, noc ? (occupation ?? { noc, title: `NOC ${noc}` }) : null, wages.data, family), [core, unit, noc, occupation, wages.data, family]);
+  const strips = useMemo(() => pickStripMeasures(measures, unit, family), [measures, unit, family]);
   const studentData = useJSON<StudentBudgetData>(scenario.student ? 'study/student-budget.json' : null);
   const models = useMemo(() => selected.map(p => buildModel(core, p, scenario, {
     studyRates: studentRates(studentData.data, p.province, scenario.study.level),
@@ -129,7 +131,7 @@ export default function ComparePage() {
           title="Side by side"
           dek="Line up to three places on rent, work, cost of living and more. Every value keeps its period and the geography it was measured for."
         />
-        <Link className="link" to="/find-my-city">Need a shortlist? Find My City →</Link>
+        <Link className="link" to={`/find-my-city?unit=${unitTypeSlug(unit)}&rentBasis=${scenario.rentBasis}`}>Need a shortlist? Find My City →</Link>
       </header>
 
       <section className="cmp-controls" aria-label="Places and shared settings">
@@ -181,11 +183,18 @@ export default function ComparePage() {
               label="Housing type by bedrooms"
               options={UNIT_TYPES.map((u) => ({ value: u, label: unitTypeButton(u), title: u }))}
               value={unit}
-              onChange={(v) => updateUrl({ unit: unitTypeSlug(v), ...(shareScenario && v !== unit ? { rent: null } : {}) })}
+              onChange={(v) => {
+                if (!shareScenario) setScenario(s => ({ ...s, unit: v, rentBasis: scenario.rentBasis }));
+                updateUrl({ unit: unitTypeSlug(v), ...(shareScenario && v !== unit ? { rent: null } : {}) });
+              }}
               block
             />
             {unit === 'Room' && <p className="field__hint">{ROOM_NOTE} Each rent estimate covers one room.</p>}
           </div>
+          {!scenario.buying && <RentBasisControl basis={scenario.rentBasis} unit={unit} onChange={rentBasis => {
+            if (!shareScenario) setScenario(s => ({ ...s, unit, rentBasis }));
+            updateUrl({ rentBasis, ...(shareScenario && rentBasis !== scenario.rentBasis ? { rent: null } : {}) });
+          }} />}
         </div>
       </section>
 

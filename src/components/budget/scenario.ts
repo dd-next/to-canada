@@ -16,6 +16,8 @@ import { UNIT_TYPE_ORDER, unitTypeSlug } from '../../lib/layers';
 
 export const UNIT_TYPES = UNIT_TYPE_ORDER;
 export type UnitType = (typeof UNIT_TYPES)[number];
+export type RentBasis = 'asking' | 'cmhc';
+export const rentLabel = { asking: 'Asking rent', cmhc: 'CMHC average rent' } as const;
 export const MAX_AMOUNT = 1_000_000_000;
 export const MAX_HOUSEHOLD = 6;
 
@@ -79,11 +81,12 @@ export interface Scenario {
   placeId: string | null;
   household: number;
   unit: UnitType;
+  rentBasis: RentBasis;
   /** Household take-home (net) income per month. */
   income: number | null;
   savings: number | null;
   noc: string | null;
-  /** User-edited rent; only applies to the place and housing type it was typed for. */
+  /** User-edited rent applies to one place, housing type and benchmark. */
   rent: { key: string; value: number } | null;
   /** User edits of MBM-seeded lines, by line id. Absent = use the estimate. */
   mbm: Record<string, number>;
@@ -99,6 +102,7 @@ export const DEFAULT_SCENARIO: Scenario = {
   placeId: null,
   household: 1,
   unit: '1 bedroom',
+  rentBasis: 'asking',
   income: null,
   savings: null,
   noc: null,
@@ -108,7 +112,9 @@ export const DEFAULT_SCENARIO: Scenario = {
   oneTime: {},
 };
 
-export const rentKey = (placeId: string | null, unit: string) => `${placeId ?? ''}|${unit}`;
+// Preserve existing listing overrides and keep them out of survey scenarios.
+export const rentKey = (placeId: string | null, unit: string, basis: RentBasis = 'asking') =>
+  `${placeId ?? ''}|${unit}${basis === 'cmhc' ? '|cmhc' : ''}`;
 
 // ------------------------------------------------------------------ parsing
 
@@ -177,6 +183,7 @@ export function sanitizeScenario(raw: unknown): Scenario {
     placeId,
     household: Number.isInteger(r.household) && (r.household as number) >= 1 && (r.household as number) <= MAX_HOUSEHOLD ? (r.household as number) : 1,
     unit: (UNIT_TYPES as readonly unknown[]).includes(r.unit) ? (r.unit as UnitType) : '1 bedroom',
+    rentBasis: r.rentBasis === 'cmhc' ? 'cmhc' : 'asking',
     income: num(r.income),
     savings: num(r.savings),
     noc: typeof r.noc === 'string' && /^\d{4,5}$/.test(r.noc) ? r.noc : null,
@@ -248,6 +255,7 @@ export function publicBudgetParams(s: Scenario): URLSearchParams {
   if (s.placeId) p.set('place', s.placeId);
   if (s.student) p.set('student', '1');
   p.set('unit', unitTypeSlug(s.unit));
+  if (!s.buying) p.set('rentBasis', s.rentBasis);
   if (s.noc) p.set('noc', s.noc);
   return p;
 }
@@ -255,8 +263,8 @@ export function publicBudgetParams(s: Scenario): URLSearchParams {
 /** Complete scenario for an explicitly requested share link. */
 export function encodeScenario(s: Scenario, opts: { lines?: boolean; placeIds?: readonly string[] } = {}): URLSearchParams {
   const places = opts.placeIds ?? (s.placeId ? [s.placeId] : []);
-  const rentPlace = !s.buying ? places.find(id => s.rent?.key === rentKey(id, s.unit)) : undefined;
-  const unassignedRent = !opts.placeIds && !s.placeId && s.rent?.key === rentKey(null, s.unit);
+  const rentPlace = !s.buying ? places.find(id => s.rent?.key === rentKey(id, s.unit, s.rentBasis)) : undefined;
+  const unassignedRent = !opts.placeIds && !s.placeId && s.rent?.key === rentKey(null, s.unit, s.rentBasis);
   // Legacy shared rent is keyed to the public place. It may belong to a secondary Compare column.
   const placeId = rentPlace ?? (s.placeId && places.includes(s.placeId) ? s.placeId : places[0] ?? null);
   const p = publicBudgetParams({ ...s, placeId });
@@ -297,6 +305,13 @@ export function encodeScenario(s: Scenario, opts: { lines?: boolean; placeIds?: 
 
 const slugToUnit = (slug: string | null): UnitType | null => UNIT_TYPES.find((u) => unitTypeSlug(u) === slug) ?? null;
 
+/** Finder accepts public housing choices only, never personal numbers from its URL. */
+export function rentalSelection(p: URLSearchParams, base: Scenario) {
+  const value = p.get('rentBasis');
+  const rentBasis: RentBasis = value === 'cmhc' || value === 'asking' ? value : base.rentBasis;
+  return { rentBasis, unit: slugToUnit(p.get('unit')) ?? base.unit };
+}
+
 /** Complete links (including legacy links carrying personal fields) start from
  * defaults. Ordinary place/unit/NOC navigation keeps this browser's scenario.
  */
@@ -308,7 +323,7 @@ export function decodeScenario(p: URLSearchParams, base: Scenario): Scenario {
     return v === null || v.trim() === '' ? null : num(Number(v));
   };
   const hh = Number(p.get('hh'));
-  const unit = slugToUnit(p.get('unit')) ?? base.unit;
+  const { unit, rentBasis } = rentalSelection(p, base);
   const place = p.get('place') ?? base.placeId;
   const sub = (prefix: string) => {
     const out: Record<string, number> = {};
@@ -333,10 +348,11 @@ export function decodeScenario(p: URLSearchParams, base: Scenario): Scenario {
     placeId: place,
     household: Number.isInteger(hh) && hh >= 1 && hh <= MAX_HOUSEHOLD ? hh : base.household,
     unit,
+    rentBasis,
     income: p.has('income') ? n('income') : base.income,
     savings: p.has('savings') ? n('savings') : base.savings,
     noc: p.get('noc') ?? base.noc,
-    rent: rent !== null ? { key: rentKey(place, unit), value: rent } : base.rent,
+    rent: rent !== null ? { key: rentKey(place, unit, rentBasis), value: rent } : base.rent,
     mbm: { ...base.mbm, ...sub('m_') },
     user: { ...base.user, ...sub('u_') },
     oneTime: { ...base.oneTime, ...sub('o_') },
@@ -347,11 +363,11 @@ export function decodeScenario(p: URLSearchParams, base: Scenario): Scenario {
 
 export interface RentInfo {
   unit: UnitType;
-  /** Asking rent observation, when one exists with a value. */
+  basis: RentBasis;
+  /** Observation from the selected series only. */
   sourced: Observation | null;
-  /** Why there is no asking rent (when sourced is null). */
   missingWhy: string | null;
-  /** CMHC average rent, offered as a labelled reference only. */
+  /** Optional comparison, never used in the calculation. */
   reference: Observation | null;
   overridden: boolean;
   /** The rent actually used (sourced or the user's), or null if none. */
@@ -366,20 +382,27 @@ function familyObs(core: CoreData, placeId: string, family: string, unit: UnitTy
   return m ? (core.obsIndex.get(placeId)?.get(m.id) ?? null) : null;
 }
 
+export function rentArea(o: Observation): string {
+  const name = cleanGeoName(o.geo.name);
+  if (o.geo.level === 'cma_part') return name;
+  return geoQualifier(o) ?? name + (o.geo.level === 'ca' ? ' CA' : ' CMA');
+}
+
 export function rentInfo(core: CoreData, place: Place | null, s: Scenario, useOverrides = true): RentInfo {
-  const unit = s.unit;
-  const over = useOverrides && s.rent && s.rent.key === rentKey(place?.id ?? null, unit) ? s.rent.value : null;
-  if (!place) return { unit, sourced: null, missingWhy: 'Choose a place to see its asking rent.', reference: null, overridden: over !== null, value: over };
-  const ask = familyObs(core, place.id, 'rent_asking', unit);
-  const sourced = hasValue(ask) ? ask : null;
-  const cmhc = familyObs(core, place.id, 'rent_cmhc_avg', unit);
-  const ref = hasValue(cmhc) ? cmhc : null;
-  const missingWhy = sourced
-    ? null
-    : ask
-      ? missingReason(ask.flags, ask.note)
-      : 'The snapshot has no asking-rent observation for this place and housing type.';
-  return { unit, sourced, missingWhy, reference: ref, overridden: over !== null, value: over ?? sourced?.value ?? null };
+  const { unit, rentBasis: basis } = s;
+  const over = useOverrides && s.rent?.key === rentKey(place?.id ?? null, unit, basis) ? s.rent.value : null;
+  const asking = place && familyObs(core, place.id, 'rent_asking', unit);
+  const survey = place && familyObs(core, place.id, 'rent_cmhc_avg', unit);
+  const [selected, other] = basis === 'cmhc' ? [survey, asking] : [asking, survey];
+  const sourced = hasValue(selected) ? selected : null;
+  const missingWhy = sourced ? null
+    : !place ? 'Choose a place or enter your own rent.'
+    : basis === 'cmhc' && unit === 'Room' ? 'The CMHC apartment survey has no room series.'
+    : selected?.flags?.includes('not_available') ? selected.note ?? 'No verified figure in this release.'
+    : selected ? missingReason(selected.flags, selected.note)
+    : 'No matching area and unit in this release.';
+  return { unit, basis, sourced, missingWhy, reference: hasValue(other) ? other : null,
+    overridden: over !== null, value: over ?? sourced?.value ?? null };
 }
 
 export interface MbmInfo {
@@ -451,9 +474,9 @@ export function buildModel(core: CoreData, place: Place | null, s: Scenario, opt
     label: 'Rent',
     amount: rent.value,
     origin: rent.overridden ? 'user' : 'sourced',
-    sourceId: rent.sourced?.sourceId,
-    period: rent.sourced?.period,
-    note: rent.sourced ? `Average asking rent, ${rent.unit.toLowerCase()}` : undefined,
+    sourceId: rent.overridden ? undefined : rent.sourced?.sourceId,
+    period: rent.overridden ? undefined : rent.sourced?.period,
+    note: rent.sourced && !rent.overridden ? `${rentLabel[rent.basis]}, ${rent.unit.toLowerCase()}` : undefined,
   });
   for (const m of mbm) {
     if (s.itemizedTransport && m.id === 'transport') continue;

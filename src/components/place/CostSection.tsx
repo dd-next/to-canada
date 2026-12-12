@@ -93,8 +93,7 @@ export function CostSection({ core, place }: { core: CoreData; place: Place }) {
               {n === referenceSize ? ' (the reference family, unchanged)' : ` = ×${formatNumber(Math.sqrt(n / referenceSize), 2)}`}, then ÷ 12 for a month.
             </p>
             <p>
-              The shelter part is a benchmark for a modest home, not a rent. Budgets on this site use the sourced asking rent instead and leave shelter out, so housing
-              is never counted twice.
+              Budget leaves out the shelter component. Choose an advertised rent, a CMHC survey average or your own housing cost to count it once.
             </p>
             <p>These are thresholds of a basic standard of living, not average spending, and the region is the basket’s, not exactly the CMA.</p>
           </div>

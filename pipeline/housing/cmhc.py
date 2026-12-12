@@ -1,12 +1,13 @@
 """CMHC Rental Market Survey (October): average rent and vacancy rate by bedroom type for each place's centre.
 
-Source files: CMHC Rental Market Survey Data Tables (Excel), one workbook per centre, tables 1.1.1 (vacancy rate)
+Source files: CMHC Rental Market Survey Data Tables (Excel), centre and provincial workbooks, tables 1.1.1 (vacancy rate)
 and 1.1.2 (average rent) "Private Apartment ... by Zone and Bedroom Type" (privately initiated apartment structures of
 three units and over). We read the whole-centre row (e.g. 'Calgary CMA').
 """
 from __future__ import annotations
 
 import re
+from contextlib import closing
 from datetime import datetime
 from html import unescape
 
@@ -68,16 +69,72 @@ SLUGS = {  # placeId -> CMHC file slug (verified by download; the slug is CMHC's
     "saskatoon": "saskatoon", "regina": "regina", "st-johns": "st-johns", "windsor": "windsor", "kelowna": "kelowna",
     "abbotsford-mission": "abbotsford-mission", "moncton": "moncton", "saint-john": "saint-john",
     "fredericton": "fredericton", "sherbrooke": "sherbrooke", "sudbury": "greater-sudbury", "thunder-bay": "thunder-bay",
-    "charlottetown": "charlottetown", "yellowknife": "yellowknife",
+    "charlottetown": "charlottetown", "yellowknife": "yellowknife", "brandon": "manitoba",
 }
 NOT_IN_RMS = {
-    "brandon": "No Brandon CA centre workbook is mapped in this snapshot.",
     "whitehorse": "No Whitehorse centre workbook is mapped in this snapshot.",
     "iqaluit": "No Iqaluit centre workbook is mapped in this snapshot.",
 }
-ROWNAME = {"quebec-city": "Québec CMA"}  # the Québec workbook holds several centres
+ROWNAME = {"quebec-city": "Québec CMA", "brandon": "Brandon CA"}
 GROUPS = [("Studio", "studio"), ("1 Bedroom", "1br"), ("2 Bedroom", "2br"), ("3 Bedroom +", "3br"), ("Total", "total")]
 UT = {"studio": "Studio", "1br": "1 bedroom", "2br": "2 bedroom", "3br": "3 bedroom+"}
+
+
+def number(raw, rate=False):
+    text = str(raw)
+    if not re.fullmatch(r'\d+\.\d' if rate else r'\d+|\d{1,3}(?:,\d{3})+', text):
+        raise ValueError(f"Unexpected survey number {text!r}")
+    if rate and float(text) > 100:
+        raise ValueError(f"Invalid vacancy rate {text}")
+    return float(text) if rate else int(text.replace(",", ""))
+
+
+def cell(row, index, rate=False):
+    value, quality = row[index:index + 2]
+    if value == "**" and quality is None:
+        return {"value": None, "quality": "**"}
+    if quality not in ("a", "b", "c", "d"):
+        raise ValueError(f"Unexpected CMHC quality code {quality!r} for {value!r}")
+    return {"value": number(value, rate), "quality": quality}
+
+
+def find_row(rows, name):
+    matches = [row for row in rows if row[0] == name]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one survey centre named {name}, found {len(matches)}")
+    return matches[0]
+
+
+def provincial_tables(book, province, period):
+    """Verify the indicator, bedroom groups and current October columns before indexing them."""
+    tables = []
+    for key, title, span, offset in (
+        ("1.1.1", "Private Apartment Vacancy Rates (%)", 5, 2),
+        ("1.1.2", "Private Apartment Average Rents ($)", 4, 2),
+        ("1.1.3", "Number of Private Apartment Units in the Universe", 2, 1),
+    ):
+        rows = list(book["Table " + key].values)
+        expected = f"{key} {title}, by Bedroom Type - {province} 10,000+"
+        if rows[2][0] != expected or rows[6][0] != "Centre":
+            raise ValueError(f"Unexpected CMHC table for {province}: {rows[2][0]}")
+        for n, (group, _) in enumerate(GROUPS):
+            start = 1 + n * span
+            if rows[5][start] != group or rows[6][start + offset] != period:
+                raise ValueError(f"Missing {group} for {period} in {expected}")
+        if not any("based on the 2021 census geographic definitions" in str(r[0]) for r in rows):
+            raise ValueError(f"Review changed survey boundaries for {province}")
+        tables.append(rows[7:])
+    return tables
+
+
+def stock_record(tables, centre):
+    vacancy, rent, units = [find_row(rows, centre) for rows in tables]
+    return {
+        "centre": centre,
+        "units": number(units[10]),
+        "stock": {key: cell(rent, 3 + i * 4) for i, (_, key) in enumerate(GROUPS)},
+        "vacancy": cell(vacancy, 23, rate=True),
+    }
 
 
 def _num(s):
@@ -120,6 +177,24 @@ def parse_table(ws, want: str | None = None) -> dict:
     return out
 
 
+def read_centre(wb, pl, label):
+    """A provincial workbook must match the centre, geography and edition exactly."""
+    pid = pl["id"]
+    want = ROWNAME.get(pid)
+    if pid == "brandon":
+        if pl["province"] != "MB" or statcan_geo_key(pl)[0] != "2021S0504610":
+            raise ValueError("Review Brandon CA geography")
+        # The shared validator rejects ambiguous rows, changed columns and unknown quality codes.
+        stock_record(provincial_tables(wb, "Manitoba", label), want)
+    rent = parse_table(wb["Table 1.1.2"], want)
+    vac = parse_table(wb["Table 1.1.1"], want)
+    if rent["_row"] != vac["_row"]:
+        raise ValueError(f"CMHC rent and vacancy areas differ for {pid}")
+    if any(label not in rent[key] for key in UT) or label not in vac["total"]:
+        raise ValueError(f"Manual update required: CMHC {pid} workbook does not contain {label}")
+    return rent, vac
+
+
 def build():
     discover()
     label = "Oct-" + PERIOD[2:4]
@@ -127,7 +202,7 @@ def build():
     prov = {}
     for pl in places():
         pid = pl["id"]
-        dg, gref = statcan_geo_key(pl)
+        _, gref = statcan_geo_key(pl)
         if pid in NOT_IN_RMS or pid not in SLUGS:
             cov[pid] = NOT_IN_RMS.get(pid, "no CMHC workbook mapped")
             if gref:
@@ -138,15 +213,8 @@ def build():
         url = BASE.format(slug=SLUGS[pid])
         p = fetch(url, suffix=".xlsx")
         prov[pid] = {"url": url, "retrievedAt": meta_for(p).get("retrievedAt"), "lastModified": meta_for(p).get("lastModified"), "lastCheckedAt": meta_for(p).get("lastCheckedAt")}
-        wb = openpyxl.load_workbook(p, data_only=True)
-        want = ROWNAME.get(pid)
-        rent = parse_table(wb["Table 1.1.2"], want)
-        vac = parse_table(wb["Table 1.1.1"], want)
-        wb.close()
-        if rent["_row"] != vac["_row"]:
-            raise ValueError(f"CMHC rent and vacancy areas differ for {pid}")
-        if any(label not in rent[key] for key in ("studio", "1br", "2br", "3br")) or label not in vac["total"]:
-            raise ValueError(f"Manual update required: CMHC {pid} workbook does not contain the catalog edition {PERIOD}")
+        with closing(openpyxl.load_workbook(p, data_only=True)) as wb:
+            rent, vac = read_centre(wb, pl, label)
         cov[pid] = f"covered ({rent['_row']})"
         note_geo = ""
         if pl["part"]:

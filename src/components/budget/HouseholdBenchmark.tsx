@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Place } from '../../types/contract';
 import { affordabilityFor, affordabilityInsightId, afterHousing, householdLabels, households, housingId, incomeId, typeId, type Household } from '../../data/affordability';
-import { formatCAD, formatPercent, formatPeriod, geoQualifier } from '../../lib/format';
+import { formatCAD, formatPercent, formatPeriod } from '../../lib/format';
 import { Select } from '../ui/Select';
 import { SourceNote } from '../ui/SourceNote';
-import { OWNER_LINES, type RentInfo, type Scenario } from './scenario';
+import { OWNER_LINES, rentArea, rentLabel, type RentInfo, type Scenario } from './scenario';
 import { CalcBadge } from './Provenance';
 
 export function HouseholdBenchmark({ place, scenario, rent }: { place: Place; scenario: Scenario; rent: RentInfo }) {
@@ -16,7 +16,7 @@ export function HouseholdBenchmark({ place, scenario, rent }: { place: Place; sc
   const [before, after] = row[group];
   const ownership = OWNER_LINES.every(line => user[line.id] != null) ? OWNER_LINES.reduce((sum, line) => sum + user[line.id], 0) : null;
   const cost = buying ? ownership : rent.value;
-  const listing = !buying && !rent.overridden && rent.sourced;
+  const benchmark = !buying && !rent.overridden && rent.sourced;
   const balance = afterHousing(after, cost);
   return (
     <section className="bench" aria-labelledby="hh-bench-h">
@@ -38,14 +38,14 @@ export function HouseholdBenchmark({ place, scenario, rent }: { place: Place; sc
         {after == null ? <p>The median after-tax income was withheld for this household type.</p>
           : cost == null ? <p>Enter {buying ? 'all four monthly ownership costs' : 'monthly rent'} above to see the calculation.</p>
           : <p className="bench__lead">
-            {listing ? <>{formatPeriod(listing.period)} average asking rent · {rent.unit} · {geoQualifier(listing) || listing.geo.name + ' ' + listing.geo.level.toUpperCase()}</>
+            {benchmark ? <>{formatPeriod(benchmark.period)} · {rentLabel[rent.basis]} · {rent.unit} · {rentArea(benchmark)}</>
               : buying ? 'Your monthly ownership inputs' : 'Your monthly rent input'} · {formatCAD(cost)}.
             {' '}2020 median after-tax income ÷ 12 less this cost leaves <strong>{formatCAD(balance)} per month</strong> before other expenses.
           </p>}
       </div>
       <p className="bench__note">
         The income covers all tenures. Family types exclude additional people. This illustration mixes periods without adjusting for inflation.
-        It cannot measure current affordability. Asking rents may cover a wider area and exclude utilities.
+        It cannot measure current affordability. Rental figures may cover a wider area and exclude utilities.
         {row.shortNonResponse >= 20 && <> High short-form non-response ({formatPercent(row.shortNonResponse)}). Use caution.</>}
       </p>
       <p className="bench__note">
@@ -54,7 +54,7 @@ export function HouseholdBenchmark({ place, scenario, rent }: { place: Place; sc
         {row.nonResponsePercent >= 20 && <> High long-form non-response ({formatPercent(row.nonResponsePercent)}). Use caution.</>}{' '}
         <Link className="link" to={'/insights/' + affordabilityInsightId}>Explore the historical comparison</Link>
       </p>
-      <SourceNote sourceId={[incomeId, typeId, housingId, ...(listing ? [listing.sourceId] : [])]} />
+      <SourceNote sourceId={[incomeId, typeId, housingId, ...(benchmark ? [benchmark.sourceId] : [])]} />
     </section>
   );
 }

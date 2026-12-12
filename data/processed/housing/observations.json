@@ -6866,7 +6866,7 @@
  {
   "placeId": "brandon",
   "metricId": "rent_cmhc_avg_studio",
-  "value": null,
+  "value": 639.0,
   "period": "2026-10",
   "geo": {
    "level": "ca",
@@ -6876,15 +6876,12 @@
    "vintage": "2021"
   },
   "sourceId": "cmhc-rms-2026",
-  "flags": [
-   "not_available"
-  ],
-  "note": "No Brandon CA centre workbook is mapped in this snapshot."
+  "note": "CMHC table 1.1.2, row 'Brandon CA'. CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "brandon",
   "metricId": "rent_cmhc_avg_1br",
-  "value": null,
+  "value": 860.0,
   "period": "2026-10",
   "geo": {
    "level": "ca",
@@ -6894,15 +6891,12 @@
    "vintage": "2021"
   },
   "sourceId": "cmhc-rms-2026",
-  "flags": [
-   "not_available"
-  ],
-  "note": "No Brandon CA centre workbook is mapped in this snapshot."
+  "note": "CMHC table 1.1.2, row 'Brandon CA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "brandon",
   "metricId": "rent_cmhc_avg_2br",
-  "value": null,
+  "value": 1121.0,
   "period": "2026-10",
   "geo": {
    "level": "ca",
@@ -6912,15 +6906,12 @@
    "vintage": "2021"
   },
   "sourceId": "cmhc-rms-2026",
-  "flags": [
-   "not_available"
-  ],
-  "note": "No Brandon CA centre workbook is mapped in this snapshot."
+  "note": "CMHC table 1.1.2, row 'Brandon CA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "brandon",
   "metricId": "rent_cmhc_avg_3br",
-  "value": null,
+  "value": 1465.0,
   "period": "2026-10",
   "geo": {
    "level": "ca",
@@ -6930,15 +6921,12 @@
    "vintage": "2021"
   },
   "sourceId": "cmhc-rms-2026",
-  "flags": [
-   "not_available"
-  ],
-  "note": "No Brandon CA centre workbook is mapped in this snapshot."
+  "note": "CMHC table 1.1.2, row 'Brandon CA'. CMHC reliability code 'a' (excellent)."
  },
  {
   "placeId": "brandon",
   "metricId": "rent_vacancy_rate",
-  "value": null,
+  "value": 1.9,
   "period": "2026-10",
   "geo": {
    "level": "ca",
@@ -6948,10 +6936,7 @@
    "vintage": "2021"
   },
   "sourceId": "cmhc-rms-2026",
-  "flags": [
-   "not_available"
-  ],
-  "note": "No Brandon CA centre workbook is mapped in this snapshot."
+  "note": "CMHC table 1.1.1, row 'Brandon CA', all bedroom types ('Total'). CMHC reliability code 'b' (very good)."
  },
  {
   "placeId": "whitehorse",

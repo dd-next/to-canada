@@ -622,6 +622,7 @@ export const monthlyFromHourly = (hourly: number) => (hourly * HOURS_PER_WEEK * 
 
 export function rentShareMetric(occupation: Pick<Occupation, 'noc' | 'title'>, rent: MetricDef, wageSourceId: string): MetricDef {
   const unitType = rent.dims?.unitType;
+  const benchmark = rent.dims?.family === 'rent_cmhc_avg' ? 'CMHC average rent' : 'Asking rent';
   const rental = unitType === 'Room' ? 'one room in a shared dwelling' : unitType ? `a ${unitType.toLowerCase()} unit` : 'a unit';
   return {
     id: RENT_SHARE_KEY,
@@ -631,8 +632,8 @@ export function rentShareMetric(occupation: Pick<Occupation, 'noc' | 'title'>, r
     unit: 'percent',
     decimals: 0,
     higherIs: 'worse',
-    description: `Asking rent for ${rental} divided by gross monthly pay at the median wage for ${occupation.title.toLowerCase()} (hourly median × ${HOURS_PER_WEEK} h × 52 weeks ÷ 12). Gross pay before tax and deductions — not take-home pay.`,
-    basis: `calculation: asking rent ÷ gross monthly median wage, ${HOURS_PER_WEEK} paid hours a week`,
+    description: `${benchmark} for ${rental} divided by gross monthly pay at the median wage for ${occupation.title.toLowerCase()} (hourly median × ${HOURS_PER_WEEK} h × 52 weeks ÷ 12). Gross pay before tax and deductions.`,
+    basis: `${benchmark} ÷ gross monthly median wage, ${HOURS_PER_WEEK} paid hours a week`,
     geoLevel: 'cma',
     periodType: rent.periodType,
     sourceIds: [...rent.sourceIds, wageSourceId].filter(Boolean),
@@ -658,7 +659,7 @@ export function buildRentShareLayer(rent: LayerData, wage: LayerData, occupation
     const wageVal = w?.shown ?? null;
     const flags = [...new Set([...(r?.flags ?? []), ...(w?.flags ?? [])])].filter((f) => f !== 'not_available' && f !== 'annual_wage') as Flag[];
     if (rentVal === null || wageVal === null || !r?.obs || !w) {
-      const what = rentVal === null && wageVal === null ? 'rent or wage' : rentVal === null ? 'asking-rent' : 'wage';
+      const what = rentVal === null && wageVal === null ? 'rent or wage' : rentVal === null ? 'rent' : 'wage';
       const why = rentVal === null ? r?.reason : w?.reason;
       data.set(p.id, {
         placeId: p.id,
@@ -690,7 +691,7 @@ export function buildRentShareLayer(rent: LayerData, wage: LayerData, occupation
       status: 'not_comparable',
       period: r.period,
       qualifier: [r.qualifier && `Rent — ${r.qualifier}`, w.qualifier && `Wage — ${w.qualifier}`].filter(Boolean).join(' · ') || null,
-      reason: `Calculation uses wages (${w.period ?? 'period not recorded'}) and asking rent (${r.period}). Geographic coverage varies. Excluded from city rankings.`,
+      reason: `Calculation uses wages (${w.period ?? 'period not recorded'}) and ${rent.metric.dims?.family === 'rent_cmhc_avg' ? 'CMHC average rent' : 'asking rent'} (${r.period}). Geographic coverage varies. Excluded from city rankings.`,
       flags,
       calc,
     });

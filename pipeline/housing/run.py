@@ -49,12 +49,12 @@ def main() -> None:
         "referencePeriod": f"{cmhc.PERIOD} (October survey)",
         "licence": "Open Government Licence – Canada (CMHC Housing Market Information Portal, listed on open.canada.ca); CMHC website terms of use apply to site materials",
         "attribution": f"Source: Canada Mortgage and Housing Corporation, Rental Market Survey, {cmhc.PERIOD[:4]}.",
-        "transformations": ["Read the whole-centre row of Table 1.1.1 (Total vacancy rate) and Table 1.1.2 (average rent by Studio / 1 / 2 / 3+ bedroom) from each centre's workbook.",
+        "transformations": ["Read whole centres from Table 1.1.1 (total vacancy) and Table 1.1.2 (average rent by bedroom count). Brandon CA uses the Manitoba workbook. Supplemental profiles use provincial tables with matching census areas or named municipalities.",
                             "Numbers with thousands separators parsed to numbers; CMHC reliability code a/b/c/d kept in the note (d also flagged use_with_caution); '**' -> null + suppressed.",
                             "Ottawa and Gatineau are separate CMHC centres (Ontario part, Quebec part of CMA 505); Quebec-city value read from the 'Québec CMA' row of the Québec workbook."],
         "notes": ["Universe: privately initiated apartment structures of three units and over (purpose-built rentals); rents are those charged for all units in the stock (sitting tenants and new leases), not asking rents.",
                   "Edition and release date discovered from the official CMHC catalog; an unrecognized catalog or workbook fails with an explicit manual-review error.",
-                  "No centre workbook mapped for Brandon, Whitehorse or Iqaluit. Charlottetown and Yellowknife are covered as CAs.",
+                  "No centre workbook mapped for Whitehorse or Iqaluit. Brandon, Charlottetown and Yellowknife are covered as CAs.",
                   "Per-centre workbooks: " + "; ".join(f"{k}: {v['url']}" for k, v in sorted(c_prov.items()))],
         "status": "ok"}
     # ---- CPI
