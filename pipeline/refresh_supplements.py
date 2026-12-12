@@ -82,6 +82,19 @@ def validate_change(job, old, new, registry):
             raise ValueError("Older service directory returned")
         if old["places"].keys() != new["places"].keys():
             raise ValueError("Changed service geography")
+        for place, before in old["places"].items():
+            after = new["places"][place]
+            for key in ("schools", "childcare"):
+                count = after[key]
+                if before[key] is None and count is None:
+                    continue
+                if (type(count) is not int or count < 0 or before[key] is None
+                        or (before[key] > 0 and count == 0)):
+                    raise ValueError("Lost school or licensed child care coverage")
+            names = after["hospitals"]
+            if (not isinstance(names, list) or any(not isinstance(n, str) or not n.strip() for n in names)
+                    or not set(before["hospitals"]).issubset(names)):
+                raise ValueError("Review missing or renamed hospital records")
 
 
 def job_status(job, directory, candidate, previous, registry, run):

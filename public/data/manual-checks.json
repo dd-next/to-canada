@@ -1,9 +1,9 @@
 {
   "comm-kelowna": {
-    "checkedAt": "2026-12-12T10:44:10+00:00",
+    "checkedAt": "2026-12-12T11:13:17+00:00",
     "lastGood": {
       "bytes": 364953,
-      "checkedAt": "2026-12-12T10:44:10+00:00",
+      "checkedAt": "2026-12-12T11:13:17+00:00",
       "format": "html-text-links-v1",
       "sha256": "74511cf6bf27eea78df8932eff2f6090f23945de7fe7ac7983670160a7a9eff5",
       "url": "https://www.sdecb.com/en/pilot-program/"
@@ -15,14 +15,14 @@
       "sha256": "7abcf3cf7e4b9842f9a3f2454356667c5797ffdb737907db8e48e894e842184c",
       "url": "https://www.sdecb.com/en/pilot-program/"
     },
-    "status": "changed",
+    "status": "unchanged",
     "url": "https://www.sdecb.com/en/pilot-program/"
   },
   "comm-sudbury": {
-    "checkedAt": "2026-12-12T10:44:12+00:00",
+    "checkedAt": "2026-12-12T11:13:22+00:00",
     "lastGood": {
       "bytes": 218043,
-      "checkedAt": "2026-12-12T10:44:12+00:00",
+      "checkedAt": "2026-12-12T11:13:22+00:00",
       "format": "html-text-links-v1",
       "sha256": "bf5ae29399b14ad2ef997e5dfae05c6ddb74fd78f4f7ea73943bf8f9c798c26b",
       "url": "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/"
@@ -34,27 +34,27 @@
       "sha256": "3958c49b81cba238b747e073dd219212218ee4a9de984ea2d1be2e33f3e3d26b",
       "url": "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/"
     },
-    "status": "changed",
+    "status": "unchanged",
     "url": "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/"
   },
   "eccc-climate-normals-1991-2020": {
-    "checkedAt": "2026-12-12T10:52:00+00:00",
+    "checkedAt": "2026-12-12T11:13:24+00:00",
     "lastGood": {
       "bytes": 106578,
-      "checkedAt": "2026-12-12T10:52:00+00:00",
+      "checkedAt": "2026-12-12T11:13:24+00:00",
       "format": "html-text-links-v1",
       "sha256": "2bde58179a101be6e03f9669b202c43aa264b856f178ae3e90a37a6040755338",
       "url": "https://climate.weather.gc.ca/climate_normals/index_e.html"
     },
     "previous": null,
-    "status": "baseline",
+    "status": "unchanged",
     "url": "https://climate.weather.gc.ca/climate_normals/index_e.html"
   },
   "halifax-census-2021-profile": {
-    "checkedAt": "2026-12-12T10:44:13+00:00",
+    "checkedAt": "2026-12-12T11:12:24+00:00",
     "lastGood": {
       "bytes": 27096,
-      "checkedAt": "2026-12-12T10:44:13+00:00",
+      "checkedAt": "2026-12-12T11:12:24+00:00",
       "format": "html-text-links-v1",
       "sha256": "95532437b3079c15f598b69dfc758a54b60fcd32946b7af6aec1f61852463007",
       "url": "https://www150.statcan.gc.ca/n1/en/catalogue/98-401-X2021007"
@@ -64,10 +64,10 @@
     "url": "https://www150.statcan.gc.ca/n1/en/catalogue/98-401-X2021007"
   },
   "ircc-aip": {
-    "checkedAt": "2026-12-12T10:42:42+00:00",
+    "checkedAt": "2026-12-12T11:09:16+00:00",
     "lastGood": {
       "bytes": 25365,
-      "checkedAt": "2026-12-12T10:42:42+00:00",
+      "checkedAt": "2026-12-12T11:09:16+00:00",
       "format": "html-text-links-v1",
       "sha256": "be7447325a6909020098ef062f380c23493436969fd4da8e9ba1909a4ccd0a72",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration.html"
@@ -77,10 +77,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration.html"
   },
   "ircc-caregivers": {
-    "checkedAt": "2026-12-12T10:42:46+00:00",
+    "checkedAt": "2026-12-12T11:09:19+00:00",
     "lastGood": {
       "bytes": 24083,
-      "checkedAt": "2026-12-12T10:42:46+00:00",
+      "checkedAt": "2026-12-12T11:09:19+00:00",
       "format": "html-text-links-v1",
       "sha256": "804959fcf58cbbabb02b62d9b96263f3dd41007fb5b7db5fefa3d014e7a009b4",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers.html"
@@ -90,10 +90,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers.html"
   },
   "ircc-closed-pilots": {
-    "checkedAt": "2026-12-12T10:42:39+00:00",
+    "checkedAt": "2026-12-12T11:09:12+00:00",
     "lastGood": {
       "bytes": 24866,
-      "checkedAt": "2026-12-12T10:42:39+00:00",
+      "checkedAt": "2026-12-12T11:09:12+00:00",
       "format": "html-text-links-v1",
       "sha256": "541e271c5294e4c87712c8be6f48dce44912ae3924f99d5cb75cd1336eceeeb9",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/agri-food-pilot.html"
@@ -103,10 +103,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/agri-food-pilot.html"
   },
   "ircc-doctors": {
-    "checkedAt": "2026-12-12T10:42:56+00:00",
+    "checkedAt": "2026-12-12T11:09:29+00:00",
     "lastGood": {
       "bytes": 36534,
-      "checkedAt": "2026-12-12T10:42:56+00:00",
+      "checkedAt": "2026-12-12T11:09:29+00:00",
       "format": "html-text-links-v1",
       "sha256": "488628ef9591e89c7cc8ac567e994233a40e0cced4f2915dd877ea29a744561e",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/medical-doctors.html"
@@ -116,10 +116,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/medical-doctors.html"
   },
   "ircc-express-entry": {
-    "checkedAt": "2026-12-12T10:42:49+00:00",
+    "checkedAt": "2026-12-12T11:09:22+00:00",
     "lastGood": {
       "bytes": 33652,
-      "checkedAt": "2026-12-12T10:42:49+00:00",
+      "checkedAt": "2026-12-12T11:09:22+00:00",
       "format": "html-text-links-v1",
       "sha256": "556e8b5682e78553dd6c23e43d0035082218d992967877658675cd300781bdbd",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply.html"
@@ -129,10 +129,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply.html"
   },
   "ircc-fcip": {
-    "checkedAt": "2026-12-12T10:43:13+00:00",
+    "checkedAt": "2026-12-12T11:09:46+00:00",
     "lastGood": {
       "bytes": 25475,
-      "checkedAt": "2026-12-12T10:43:13+00:00",
+      "checkedAt": "2026-12-12T11:09:46+00:00",
       "format": "html-text-links-v1",
       "sha256": "2199ffcac7f5cbab232ea94bc49caa133c60e40b1d72ca71c9f204b8bcfee164",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration.html"
@@ -142,10 +142,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration.html"
   },
   "ircc-fstp": {
-    "checkedAt": "2026-12-12T10:42:53+00:00",
+    "checkedAt": "2026-12-12T11:09:26+00:00",
     "lastGood": {
       "bytes": 39095,
-      "checkedAt": "2026-12-12T10:42:53+00:00",
+      "checkedAt": "2026-12-12T11:09:26+00:00",
       "format": "html-text-links-v1",
       "sha256": "dd5ceafdd8b183b24ad076a8ec6d36cbf57dc32f8cd6349b227536aa83459a7d",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-trades.html"
@@ -155,10 +155,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-trades.html"
   },
   "ircc-hub": {
-    "checkedAt": "2026-12-12T10:42:36+00:00",
+    "checkedAt": "2026-12-12T11:09:09+00:00",
     "lastGood": {
       "bytes": 53360,
-      "checkedAt": "2026-12-12T10:42:36+00:00",
+      "checkedAt": "2026-12-12T11:09:09+00:00",
       "format": "html-text-links-v1",
       "sha256": "8dcab5a179c50eb1774524380c2c2b445f64ba95d3d5918b3cf06632184eaecf",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada.html"
@@ -168,10 +168,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada.html"
   },
   "ircc-newcomer-services": {
-    "checkedAt": "2026-12-12T10:43:35+00:00",
+    "checkedAt": "2026-12-12T11:12:35+00:00",
     "lastGood": {
       "bytes": 57260,
-      "checkedAt": "2026-12-12T10:43:35+00:00",
+      "checkedAt": "2026-12-12T11:12:35+00:00",
       "format": "html-text-links-v1",
       "sha256": "d2df297b00087956e0215e9e47778bcb1b54f355c911ed7e610d579e28a7f891",
       "url": "https://ircc.canada.ca/english/newcomers/services/index.asp"
@@ -181,10 +181,10 @@
     "url": "https://ircc.canada.ca/english/newcomers/services/index.asp"
   },
   "ircc-pnp": {
-    "checkedAt": "2026-12-12T10:43:00+00:00",
+    "checkedAt": "2026-12-12T11:09:32+00:00",
     "lastGood": {
       "bytes": 38008,
-      "checkedAt": "2026-12-12T10:43:00+00:00",
+      "checkedAt": "2026-12-12T11:09:32+00:00",
       "format": "html-text-links-v1",
       "sha256": "71c41c33331944914d5e19e43837bf2bd1c134ae5059b6b7b120c7f47d6f6a10",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html"
@@ -194,10 +194,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html"
   },
   "ircc-pnp-nonee": {
-    "checkedAt": "2026-12-12T10:43:03+00:00",
+    "checkedAt": "2026-12-12T11:09:36+00:00",
     "lastGood": {
       "bytes": 36758,
-      "checkedAt": "2026-12-12T10:43:03+00:00",
+      "checkedAt": "2026-12-12T11:09:36+00:00",
       "format": "html-text-links-v1",
       "sha256": "3e53f6dd8396be1eb0128266634f85725bf1e37f6774a7bd959e0f6790ce649d",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees/non-express-entry.html"
@@ -207,10 +207,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees/non-express-entry.html"
   },
   "ircc-pre-arrival": {
-    "checkedAt": "2026-12-12T10:43:26+00:00",
+    "checkedAt": "2026-12-12T11:10:00+00:00",
     "lastGood": {
       "bytes": 21728,
-      "checkedAt": "2026-12-12T10:43:26+00:00",
+      "checkedAt": "2026-12-12T11:10:00+00:00",
       "format": "html-text-links-v1",
       "sha256": "ac298241716f172602340a522ce7709c55b4c5fe9caa839fa801bbc8d1d01c38",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/pre-arrival-services.html"
@@ -220,10 +220,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/pre-arrival-services.html"
   },
   "ircc-quebec-skilled": {
-    "checkedAt": "2026-12-12T10:43:06+00:00",
+    "checkedAt": "2026-12-12T11:09:39+00:00",
     "lastGood": {
       "bytes": 23779,
-      "checkedAt": "2026-12-12T10:43:06+00:00",
+      "checkedAt": "2026-12-12T11:09:39+00:00",
       "format": "html-text-links-v1",
       "sha256": "a28781aa6126646c7bdbebca5bd1bfb8248acc8958cd1f9ca5249d93cbf19965",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/quebec-skilled-workers.html"
@@ -233,10 +233,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/quebec-skilled-workers.html"
   },
   "ircc-rcip": {
-    "checkedAt": "2026-12-12T10:43:16+00:00",
+    "checkedAt": "2026-12-12T11:09:50+00:00",
     "lastGood": {
       "bytes": 25669,
-      "checkedAt": "2026-12-12T10:43:16+00:00",
+      "checkedAt": "2026-12-12T11:09:50+00:00",
       "format": "html-text-links-v1",
       "sha256": "0f1f67cd8e649fd3338f741f1e34beea263b2a742bdbe411daf1a676a316611d",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration.html"
@@ -246,10 +246,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration.html"
   },
   "ircc-rural-franco": {
-    "checkedAt": "2026-12-12T10:43:10+00:00",
+    "checkedAt": "2026-12-12T11:09:43+00:00",
     "lastGood": {
       "bytes": 48200,
-      "checkedAt": "2026-12-12T10:43:10+00:00",
+      "checkedAt": "2026-12-12T11:09:43+00:00",
       "format": "html-text-links-v1",
       "sha256": "f19477a667215ffad4930b1b383d1a19f676cc984fccccf745e654ec2cd1510a",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -259,10 +259,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
   },
   "ircc-settling": {
-    "checkedAt": "2026-12-12T10:43:23+00:00",
+    "checkedAt": "2026-12-12T11:09:56+00:00",
     "lastGood": {
       "bytes": 50315,
-      "checkedAt": "2026-12-12T10:43:23+00:00",
+      "checkedAt": "2026-12-12T11:09:56+00:00",
       "format": "html-text-links-v1",
       "sha256": "9a0c55db87ab31565c134ea07f96379103a533ac85d9fb1f2cf6cbe69c70cf02",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada.html"
@@ -272,10 +272,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada.html"
   },
   "ircc-startup-self": {
-    "checkedAt": "2026-12-12T10:43:20+00:00",
+    "checkedAt": "2026-12-12T11:09:53+00:00",
     "lastGood": {
       "bytes": 22748,
-      "checkedAt": "2026-12-12T10:43:20+00:00",
+      "checkedAt": "2026-12-12T11:09:53+00:00",
       "format": "html-text-links-v1",
       "sha256": "4a811568eeacb3539876076069c503fddf02ceee57b84edaed24873a22d13faf",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html"
@@ -285,10 +285,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html"
   },
   "ircc-study-announcement-2024-01-22": {
-    "checkedAt": "2026-12-12T10:42:25+00:00",
+    "checkedAt": "2026-12-12T11:08:57+00:00",
     "lastGood": {
-      "bytes": 40776,
-      "checkedAt": "2026-12-12T10:42:25+00:00",
+      "bytes": 40777,
+      "checkedAt": "2026-12-12T11:08:57+00:00",
       "format": "html-text-links-v1",
       "sha256": "048b289ddbd8b620bdad1b61bb0520edbd3688274c84f88747768662126f246d",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2024/01/canada-to-stabilize-growth-and-decrease-number-of-new-international-student-permits-issued-to-approximately-360000-for-2024.html"
@@ -298,10 +298,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2024/01/canada-to-stabilize-growth-and-decrease-number-of-new-international-student-permits-issued-to-approximately-360000-for-2024.html"
   },
   "ircc-study-announcement-2024-09-18": {
-    "checkedAt": "2026-12-12T10:42:29+00:00",
+    "checkedAt": "2026-12-12T11:09:02+00:00",
     "lastGood": {
-      "bytes": 40190,
-      "checkedAt": "2026-12-12T10:42:29+00:00",
+      "bytes": 40191,
+      "checkedAt": "2026-12-12T11:09:02+00:00",
       "format": "html-text-links-v1",
       "sha256": "25e44b45486b214b942c3cc395310fdc2c01b9f90d1c7451e152b1f127ca86b8",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2024/09/strengthening-temporary-residence-programs-for-sustainable-volumes.html"
@@ -311,10 +311,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2024/09/strengthening-temporary-residence-programs-for-sustainable-volumes.html"
   },
   "ircc-study-biometrics": {
-    "checkedAt": "2026-12-12T10:42:32+00:00",
+    "checkedAt": "2026-12-12T11:09:05+00:00",
     "lastGood": {
-      "bytes": 107229,
-      "checkedAt": "2026-12-12T10:42:32+00:00",
+      "bytes": 107230,
+      "checkedAt": "2026-12-12T11:09:05+00:00",
       "format": "html-text-links-v1",
       "sha256": "44136d54afc6fb8fe86629f3b493d99264ce905e3ae2c6d5db030fd919843255",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/biometrics/need-biometrics.html"
@@ -324,10 +324,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/biometrics/need-biometrics.html"
   },
   "ircc-study-policy-attestation": {
-    "checkedAt": "2026-12-12T10:43:33+00:00",
+    "checkedAt": "2026-12-12T11:10:06+00:00",
     "lastGood": {
       "bytes": 56958,
-      "checkedAt": "2026-12-12T10:43:33+00:00",
+      "checkedAt": "2026-12-12T11:10:06+00:00",
       "format": "html-text-links-v1",
       "sha256": "37bb1ff267b772b5b8455e15d8321496b688da075c3d6e38da4c74d7affa553e",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html"
@@ -337,10 +337,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html"
   },
   "ircc-study-policy-dli": {
-    "checkedAt": "2026-12-12T10:43:36+00:00",
+    "checkedAt": "2026-12-12T11:10:10+00:00",
     "lastGood": {
       "bytes": 419729,
-      "checkedAt": "2026-12-12T10:43:36+00:00",
+      "checkedAt": "2026-12-12T11:10:10+00:00",
       "format": "html-text-links-v1",
       "sha256": "c597bcf57a28e0112f9e2bb551429ca17f5edf648d7d98eb3d72fbdbcd163d88",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html"
@@ -350,10 +350,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html"
   },
   "ircc-study-policy-eligibility": {
-    "checkedAt": "2026-12-12T10:43:40+00:00",
+    "checkedAt": "2026-12-12T11:10:13+00:00",
     "lastGood": {
       "bytes": 40858,
-      "checkedAt": "2026-12-12T10:43:40+00:00",
+      "checkedAt": "2026-12-12T11:10:13+00:00",
       "format": "html-text-links-v1",
       "sha256": "f80037673861349f30ef8cf0e3d604d8f7b5cac6996ee8c3537cfb4cbdb68c14",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html"
@@ -363,10 +363,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html"
   },
   "ircc-study-policy-fees": {
-    "checkedAt": "2026-12-12T10:43:32+00:00",
+    "checkedAt": "2026-12-12T11:12:32+00:00",
     "lastGood": {
       "bytes": 70696,
-      "checkedAt": "2026-12-12T10:43:32+00:00",
+      "checkedAt": "2026-12-12T11:12:32+00:00",
       "format": "html-text-links-v1",
       "sha256": "c2db7076293cc8c998e5ba38805d6fe54e8f57086d1ec59b0e329036112c3fe1",
       "url": "https://ircc.canada.ca/english/information/fees/fees.asp"
@@ -376,10 +376,10 @@
     "url": "https://ircc.canada.ca/english/information/fees/fees.asp"
   },
   "ircc-study-policy-fields": {
-    "checkedAt": "2026-12-12T10:43:43+00:00",
+    "checkedAt": "2026-12-12T11:10:16+00:00",
     "lastGood": {
       "bytes": 433103,
-      "checkedAt": "2026-12-12T10:43:43+00:00",
+      "checkedAt": "2026-12-12T11:10:16+00:00",
       "format": "html-text-links-v1",
       "sha256": "158a19371cfd6027e0d188684ffe74a06f6953e86ad0f88c2b400fe8b59d9219",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html"
@@ -389,10 +389,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html"
   },
   "ircc-study-policy-funds": {
-    "checkedAt": "2026-12-12T10:43:29+00:00",
+    "checkedAt": "2026-12-12T11:10:03+00:00",
     "lastGood": {
       "bytes": 37958,
-      "checkedAt": "2026-12-12T10:43:29+00:00",
+      "checkedAt": "2026-12-12T11:10:03+00:00",
       "format": "html-text-links-v1",
       "sha256": "6046b6209cb0ee525b27f8b41b29b8b5527ad5a8454ca26347dcde015937e90a",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
@@ -402,10 +402,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
   },
   "ircc-study-policy-work": {
-    "checkedAt": "2026-12-12T10:43:47+00:00",
+    "checkedAt": "2026-12-12T11:10:20+00:00",
     "lastGood": {
       "bytes": 35249,
-      "checkedAt": "2026-12-12T10:43:47+00:00",
+      "checkedAt": "2026-12-12T11:10:20+00:00",
       "format": "html-text-links-v1",
       "sha256": "5b52cc7c0fb47cd04ddea93c3fbe896c69f5e04a2d2b93ca5e314615607d9711",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html"
@@ -415,10 +415,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html"
   },
   "ircc-study-quebec-referral": {
-    "checkedAt": "2026-12-12T10:43:29+00:00",
+    "checkedAt": "2026-12-12T11:10:03+00:00",
     "lastGood": {
       "bytes": 37958,
-      "checkedAt": "2026-12-12T10:43:29+00:00",
+      "checkedAt": "2026-12-12T11:10:03+00:00",
       "format": "html-text-links-v1",
       "sha256": "6046b6209cb0ee525b27f8b41b29b8b5527ad5a8454ca26347dcde015937e90a",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
@@ -428,10 +428,10 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
   },
   "nrcan-cgn-study": {
-    "checkedAt": "2026-12-12T10:44:34+00:00",
+    "checkedAt": "2026-12-12T11:13:43+00:00",
     "lastGood": {
       "bytes": 89784,
-      "checkedAt": "2026-12-12T10:44:34+00:00",
+      "checkedAt": "2026-12-12T11:13:43+00:00",
       "format": "html-text-links-v1",
       "sha256": "7349959a8ba785b20ac4c30581f7d0addb340b7e335123828aebffe2b97cdf0c",
       "url": "https://open.canada.ca/data/en/dataset/e27c6eba-3c5d-4051-9db2-082dc6411c2c"
@@ -441,7 +441,7 @@
     "url": "https://open.canada.ca/data/en/dataset/e27c6eba-3c5d-4051-9db2-082dc6411c2c"
   },
   "ottawa-ons-housing-2021": {
-    "checkedAt": "2026-12-12T10:44:14+00:00",
+    "checkedAt": "2026-12-12T11:13:24+00:00",
     "error": "Disallowed by robots.txt",
     "lastGood": null,
     "previous": null,
@@ -449,7 +449,7 @@
     "url": "https://ons-sqo.ca/maps/"
   },
   "ottawa-ons-map": {
-    "checkedAt": "2026-12-12T10:44:14+00:00",
+    "checkedAt": "2026-12-12T11:13:24+00:00",
     "error": "Disallowed by robots.txt",
     "lastGood": null,
     "previous": null,
@@ -457,7 +457,7 @@
     "url": "https://ons-sqo.ca/maps/"
   },
   "ottawa-ons-people-2021": {
-    "checkedAt": "2026-12-12T10:44:14+00:00",
+    "checkedAt": "2026-12-12T11:13:24+00:00",
     "error": "Disallowed by robots.txt",
     "lastGood": null,
     "previous": null,
@@ -465,10 +465,10 @@
     "url": "https://ons-sqo.ca/maps/"
   },
   "prog-ab": {
-    "checkedAt": "2026-12-12T10:43:39+00:00",
+    "checkedAt": "2026-12-12T11:11:31+00:00",
     "lastGood": {
       "bytes": 53217,
-      "checkedAt": "2026-12-12T10:43:39+00:00",
+      "checkedAt": "2026-12-12T11:11:31+00:00",
       "format": "html-text-links-v1",
       "sha256": "c6fdc7aa71fa033be627c6c4184df319441d185f0d6497d495ebe763c7d920da",
       "url": "https://www.alberta.ca/alberta-advantage-immigration-program"
@@ -478,10 +478,10 @@
     "url": "https://www.alberta.ca/alberta-advantage-immigration-program"
   },
   "prog-bc": {
-    "checkedAt": "2026-12-12T10:44:19+00:00",
+    "checkedAt": "2026-12-12T11:13:29+00:00",
     "lastGood": {
       "bytes": 73091,
-      "checkedAt": "2026-12-12T10:44:19+00:00",
+      "checkedAt": "2026-12-12T11:13:29+00:00",
       "format": "html-text-links-v1",
       "sha256": "e4c84468c8d496561609d83b55c711d30292e70154d24371ebdf29bdcc420e61",
       "url": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program"
@@ -491,10 +491,10 @@
     "url": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program"
   },
   "prog-mb": {
-    "checkedAt": "2026-12-12T10:44:24+00:00",
+    "checkedAt": "2026-12-12T11:13:34+00:00",
     "lastGood": {
       "bytes": 169312,
-      "checkedAt": "2026-12-12T10:44:24+00:00",
+      "checkedAt": "2026-12-12T11:13:34+00:00",
       "format": "html-text-links-v1",
       "sha256": "cc84a930d37514089d47fee478489ca5d9de3119da038bf84dcc4f5ad13ece9b",
       "url": "https://immigratemanitoba.com/mpnp/"
@@ -504,7 +504,7 @@
     "url": "https://immigratemanitoba.com/mpnp/"
   },
   "prog-nb": {
-    "checkedAt": "2026-12-12T10:44:24+00:00",
+    "checkedAt": "2026-12-12T11:13:33+00:00",
     "error": "robots.txt: HTTP 403",
     "lastGood": null,
     "previous": null,
@@ -512,10 +512,10 @@
     "url": "https://www.gnb.ca/en/topic/family-home-community/immigration/provincial-nominee-program.html"
   },
   "prog-nl": {
-    "checkedAt": "2026-12-12T10:43:53+00:00",
+    "checkedAt": "2026-12-12T11:12:40+00:00",
     "lastGood": {
       "bytes": 72524,
-      "checkedAt": "2026-12-12T10:43:53+00:00",
+      "checkedAt": "2026-12-12T11:12:40+00:00",
       "format": "html-text-links-v1",
       "sha256": "43af61fff0c15911926c6900baa8c3fe84caa103995f2f406832a3b95e9f0502",
       "url": "https://www.gov.nl.ca/immigration/immigrating-to-newfoundland-and-labrador/provincial-nominee-program/overview/"
@@ -525,10 +525,10 @@
     "url": "https://www.gov.nl.ca/immigration/immigrating-to-newfoundland-and-labrador/provincial-nominee-program/overview/"
   },
   "prog-ns": {
-    "checkedAt": "2026-12-12T10:44:28+00:00",
+    "checkedAt": "2026-12-12T11:13:37+00:00",
     "lastGood": {
       "bytes": 39371,
-      "checkedAt": "2026-12-12T10:44:28+00:00",
+      "checkedAt": "2026-12-12T11:13:37+00:00",
       "format": "html-text-links-v1",
       "sha256": "cf5510dbfc202f9452988a973ff104155c9a7fc22ee608832e89dc025df847a8",
       "url": "https://liveinnovascotia.com/nova-scotia-nominee-program"
@@ -538,21 +538,20 @@
     "url": "https://liveinnovascotia.com/nova-scotia-nominee-program"
   },
   "prog-nt": {
-    "checkedAt": "2026-12-12T10:44:39+00:00",
-    "error": "HTTP 504",
+    "checkedAt": "2026-12-12T11:13:45+00:00",
     "lastGood": {
       "bytes": 28038,
-      "checkedAt": "2026-12-12T08:32:16+00:00",
+      "checkedAt": "2026-12-12T11:13:45+00:00",
       "format": "html-text-links-v1",
       "sha256": "4ba0f776ab29190af926ea77ca5e2e0d2edcdf0d905ab7161eb26988fd18ce39",
       "url": "https://www.immigratenwt.ca/immigrate-here"
     },
     "previous": null,
-    "status": "unavailable",
+    "status": "unchanged",
     "url": "https://www.immigratenwt.ca/immigrate-here"
   },
   "prog-on": {
-    "checkedAt": "2026-12-12T10:43:47+00:00",
+    "checkedAt": "2026-12-12T11:12:35+00:00",
     "error": "robots.txt: HTTP 403",
     "lastGood": null,
     "previous": null,
@@ -560,7 +559,7 @@
     "url": "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp"
   },
   "prog-peq": {
-    "checkedAt": "2026-12-12T10:43:17+00:00",
+    "checkedAt": "2026-12-12T11:10:42+00:00",
     "error": "robots.txt: HTTP 405",
     "lastGood": null,
     "previous": null,
@@ -568,7 +567,7 @@
     "url": "https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise"
   },
   "prog-qc": {
-    "checkedAt": "2026-12-12T10:43:17+00:00",
+    "checkedAt": "2026-12-12T11:10:42+00:00",
     "error": "robots.txt: HTTP 405",
     "lastGood": null,
     "previous": null,
@@ -576,10 +575,10 @@
     "url": "https://www.quebec.ca/en/immigration/permanent/skilled-workers"
   },
   "prog-sk": {
-    "checkedAt": "2026-12-12T10:43:55+00:00",
+    "checkedAt": "2026-12-12T11:12:44+00:00",
     "lastGood": {
       "bytes": 50603,
-      "checkedAt": "2026-12-12T10:43:55+00:00",
+      "checkedAt": "2026-12-12T11:12:44+00:00",
       "format": "html-text-links-v1",
       "sha256": "f35c17baa38aae13ee16ac001f70ce12369059877e3a7703bc5445fabe97729f",
       "url": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program"
@@ -591,11 +590,11 @@
       "sha256": "999c073570ee9342dd7b3cca0f624e19885c311224a80a34bc224c02d813a62b",
       "url": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program"
     },
-    "status": "changed",
+    "status": "unchanged",
     "url": "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program"
   },
   "quebec-city-boundary-bylaws": {
-    "checkedAt": "2026-12-12T10:44:34+00:00",
+    "checkedAt": "2026-12-12T11:13:38+00:00",
     "error": "robots.txt: Unrecognized robots.txt",
     "lastGood": null,
     "previous": null,
@@ -603,10 +602,10 @@
     "url": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.R.V.Q.chapitreD-8"
   },
   "quebec-city-profile-1-1": {
-    "checkedAt": "2026-12-12T10:42:28+00:00",
+    "checkedAt": "2026-12-12T11:08:55+00:00",
     "lastGood": {
       "bytes": 9104215,
-      "checkedAt": "2026-12-12T10:42:28+00:00",
+      "checkedAt": "2026-12-12T11:08:55+00:00",
       "format": "pdf",
       "sha256": "331f5a29da2e8dd98cde565e86cfb4958461710378bc9565ec7aa9771b465ac7",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-1_Vieux_Que\u0301bec_Cap_Blanc_Colline_Parlementaire_Portrait_Octobre_2026.pdf"
@@ -616,10 +615,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-1_Vieux_Que\u0301bec_Cap_Blanc_Colline_Parlementaire_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-1-2": {
-    "checkedAt": "2026-12-12T10:42:33+00:00",
+    "checkedAt": "2026-12-12T11:09:01+00:00",
     "lastGood": {
       "bytes": 8004574,
-      "checkedAt": "2026-12-12T10:42:33+00:00",
+      "checkedAt": "2026-12-12T11:09:01+00:00",
       "format": "pdf",
       "sha256": "4d7f88803b7913bf47a6927488eda49c4b17ea3fdf6a172b6d5337764aa9c417",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-2_Saint_Roch_Portrait_Octobre_2026.pdf"
@@ -629,10 +628,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-2_Saint_Roch_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-1-3": {
-    "checkedAt": "2026-12-12T10:42:38+00:00",
+    "checkedAt": "2026-12-12T11:09:07+00:00",
     "lastGood": {
       "bytes": 8113169,
-      "checkedAt": "2026-12-12T10:42:38+00:00",
+      "checkedAt": "2026-12-12T11:09:07+00:00",
       "format": "pdf",
       "sha256": "de1fefa18a35d752b91d6d3c3ae929e04503ae66802045bef0006d06a2460692",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-3_Saint_Jean_Baptiste_Portrait_Octobre_2026.pdf"
@@ -642,10 +641,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-3_Saint_Jean_Baptiste_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-1-4": {
-    "checkedAt": "2026-12-12T10:42:43+00:00",
+    "checkedAt": "2026-12-12T11:09:13+00:00",
     "lastGood": {
       "bytes": 7904424,
-      "checkedAt": "2026-12-12T10:42:43+00:00",
+      "checkedAt": "2026-12-12T11:09:13+00:00",
       "format": "pdf",
       "sha256": "f41bde217b07126f00c27e4d624dedb658e2716f28308e00996e404da565cc2d",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-4_Montcalm_Portrait_Octobre_2026.pdf"
@@ -655,10 +654,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-4_Montcalm_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-1-5": {
-    "checkedAt": "2026-12-12T10:42:48+00:00",
+    "checkedAt": "2026-12-12T11:09:19+00:00",
     "lastGood": {
       "bytes": 7917620,
-      "checkedAt": "2026-12-12T10:42:48+00:00",
+      "checkedAt": "2026-12-12T11:09:19+00:00",
       "format": "pdf",
       "sha256": "b5f2fe6ed0c95d22c61b27b31f958020c1022a23151dd0ba895c6efbf9af157b",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-5_Saint_Sauveur_Portrait_Octobre_2026.pdf"
@@ -668,10 +667,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-5_Saint_Sauveur_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-1-6": {
-    "checkedAt": "2026-12-12T10:42:53+00:00",
+    "checkedAt": "2026-12-12T11:09:24+00:00",
     "lastGood": {
       "bytes": 7904385,
-      "checkedAt": "2026-12-12T10:42:53+00:00",
+      "checkedAt": "2026-12-12T11:09:24+00:00",
       "format": "pdf",
       "sha256": "0cf78efa54b72c79e60d83af3aa95572ee70a926f027ef96a5c92c53e0ce7e4c",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-6_Saint_Sacrement_Portrait_Octobre_2026.pdf"
@@ -681,10 +680,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-6_Saint_Sacrement_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-1-7": {
-    "checkedAt": "2026-12-12T10:42:58+00:00",
+    "checkedAt": "2026-12-12T11:09:30+00:00",
     "lastGood": {
       "bytes": 7937822,
-      "checkedAt": "2026-12-12T10:42:58+00:00",
+      "checkedAt": "2026-12-12T11:09:30+00:00",
       "format": "pdf",
       "sha256": "f0dc403e1a41945781b5cfbd2088b16b1ac2991227fa86978e7d166c36b0f8d4",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-7_Lairet_Portrait_Octobre_2026.pdf"
@@ -694,10 +693,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-7_Lairet_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-1-8": {
-    "checkedAt": "2026-12-12T10:43:03+00:00",
+    "checkedAt": "2026-12-12T11:09:36+00:00",
     "lastGood": {
       "bytes": 7936299,
-      "checkedAt": "2026-12-12T10:43:03+00:00",
+      "checkedAt": "2026-12-12T11:09:36+00:00",
       "format": "pdf",
       "sha256": "2519e01f7c68a96cdc4f168a38e14fa828b3f296f1ad1f4cb4db26eaf6915902",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-8_Maizerets_Portrait_Octobre_2026.pdf"
@@ -707,10 +706,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-8_Maizerets_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-1-9": {
-    "checkedAt": "2026-12-12T10:43:08+00:00",
+    "checkedAt": "2026-12-12T11:09:41+00:00",
     "lastGood": {
       "bytes": 7981162,
-      "checkedAt": "2026-12-12T10:43:08+00:00",
+      "checkedAt": "2026-12-12T11:09:41+00:00",
       "format": "pdf",
       "sha256": "a51507c84b1fd07c2519bd5a4c575e9f1ed834a444d87825361aa447a95fdb37",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-9_Vieux_Limoilou_Portrait_Octobre_2026.pdf"
@@ -720,10 +719,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/1-9_Vieux_Limoilou_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-2-1": {
-    "checkedAt": "2026-12-12T10:43:13+00:00",
+    "checkedAt": "2026-12-12T11:09:47+00:00",
     "lastGood": {
       "bytes": 8493643,
-      "checkedAt": "2026-12-12T10:43:13+00:00",
+      "checkedAt": "2026-12-12T11:09:47+00:00",
       "format": "pdf",
       "sha256": "9446c6bab61d6088d8248d8992ef32bc1603f80630db5557deb845370f7360c4",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/2-1_Neufch\u00e2tel_Est_Lebourgneuf_Portrait_Octobre_2026.pdf"
@@ -733,10 +732,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/2-1_Neufch\u00e2tel_Est_Lebourgneuf_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-2-2": {
-    "checkedAt": "2026-12-12T10:43:19+00:00",
+    "checkedAt": "2026-12-12T11:09:53+00:00",
     "lastGood": {
       "bytes": 7943700,
-      "checkedAt": "2026-12-12T10:43:19+00:00",
+      "checkedAt": "2026-12-12T11:09:53+00:00",
       "format": "pdf",
       "sha256": "6a41d396a354001ce352dfeba42bc5cf014535230ae5f8a1ab32435bf6f9ddb5",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/2-2_Duberger-Les_Saules_Portrait_Octobre_2026.pdf"
@@ -746,10 +745,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/2-2_Duberger-Les_Saules_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-2-3": {
-    "checkedAt": "2026-12-12T10:43:24+00:00",
+    "checkedAt": "2026-12-12T11:09:58+00:00",
     "lastGood": {
       "bytes": 7879874,
-      "checkedAt": "2026-12-12T10:43:24+00:00",
+      "checkedAt": "2026-12-12T11:09:58+00:00",
       "format": "pdf",
       "sha256": "ca9c7fc94f73a4c36490cc5fa677eb5988f4b562cb850c69b0425122504b82b0",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/2-3_Vanier_Portrait_Octobre_2026.pdf"
@@ -759,10 +758,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/2-3_Vanier_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-3-1": {
-    "checkedAt": "2026-12-12T10:43:29+00:00",
+    "checkedAt": "2026-12-12T11:10:04+00:00",
     "lastGood": {
       "bytes": 8503400,
-      "checkedAt": "2026-12-12T10:43:29+00:00",
+      "checkedAt": "2026-12-12T11:10:04+00:00",
       "format": "pdf",
       "sha256": "72f39e378b0b8c3a2c628dc345f691da227c3c2d8789ed9374d685c7f85eaf5a",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-1_Sillery_Portrait_Octobre_2026.pdf"
@@ -772,10 +771,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-1_Sillery_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-3-2": {
-    "checkedAt": "2026-12-12T10:43:34+00:00",
+    "checkedAt": "2026-12-12T11:10:09+00:00",
     "lastGood": {
       "bytes": 8475348,
-      "checkedAt": "2026-12-12T10:43:34+00:00",
+      "checkedAt": "2026-12-12T11:10:09+00:00",
       "format": "pdf",
       "sha256": "3453bd452375dc4d554e768935eae30a97123e5e0640258554a81f7fde4ec5c1",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-2_Cit\u00e9_Universitaire_Portrait_Octobre_2026.pdf"
@@ -785,10 +784,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-2_Cit\u00e9_Universitaire_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-3-3": {
-    "checkedAt": "2026-12-12T10:43:39+00:00",
+    "checkedAt": "2026-12-12T11:10:15+00:00",
     "lastGood": {
       "bytes": 8646669,
-      "checkedAt": "2026-12-12T10:43:39+00:00",
+      "checkedAt": "2026-12-12T11:10:15+00:00",
       "format": "pdf",
       "sha256": "5ad8f90d667acf30ee34156adcade994adb83bb8597197027228a132733b1bf8",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-3_Saint-Louis_Portrait_Octobre_2026.pdf"
@@ -798,10 +797,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-3_Saint-Louis_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-3-4": {
-    "checkedAt": "2026-12-12T10:43:44+00:00",
+    "checkedAt": "2026-12-12T11:10:20+00:00",
     "lastGood": {
       "bytes": 8576174,
-      "checkedAt": "2026-12-12T10:43:44+00:00",
+      "checkedAt": "2026-12-12T11:10:20+00:00",
       "format": "pdf",
       "sha256": "0cdfb79da3269bdf1c4602da0e51177046f39118ec98def6eccd90f8b77a368e",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-4_Plateau_Portrait_Octobre_2026.pdf"
@@ -811,10 +810,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-4_Plateau_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-3-5": {
-    "checkedAt": "2026-12-12T10:43:49+00:00",
+    "checkedAt": "2026-12-12T11:10:26+00:00",
     "lastGood": {
       "bytes": 8372914,
-      "checkedAt": "2026-12-12T10:43:49+00:00",
+      "checkedAt": "2026-12-12T11:10:26+00:00",
       "format": "pdf",
       "sha256": "16381c9f18f8d7d10b04a6df551724e3806c8371a8571a3d7bbc55130efc910b",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-5_Pointe_de_Sainte_Foy_Portrait_Octobre_2026.pdf"
@@ -824,10 +823,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-5_Pointe_de_Sainte_Foy_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-3-6": {
-    "checkedAt": "2026-12-12T10:43:54+00:00",
+    "checkedAt": "2026-12-12T11:10:31+00:00",
     "lastGood": {
       "bytes": 8126189,
-      "checkedAt": "2026-12-12T10:43:54+00:00",
+      "checkedAt": "2026-12-12T11:10:31+00:00",
       "format": "pdf",
       "sha256": "e10c76f44f00f35d5f07176ca487060317410e53f83eb5bce1482e91e29b2229",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-6_A\u00e9roport_Portrait_Octobre_2026.pdf"
@@ -837,10 +836,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-6_A\u00e9roport_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-3-7": {
-    "checkedAt": "2026-12-12T10:43:59+00:00",
+    "checkedAt": "2026-12-12T11:10:37+00:00",
     "lastGood": {
       "bytes": 8196714,
-      "checkedAt": "2026-12-12T10:43:59+00:00",
+      "checkedAt": "2026-12-12T11:10:37+00:00",
       "format": "pdf",
       "sha256": "b0e60ecf0d8a8adbd469efc608dd6f8236ebd78d4a8264bed40275d5273df314",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-7_Cap_Rouge_Portrait_Octobre_2026.pdf"
@@ -850,10 +849,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/3-7_Cap_Rouge_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-4-1": {
-    "checkedAt": "2026-12-12T10:44:05+00:00",
+    "checkedAt": "2026-12-12T11:10:42+00:00",
     "lastGood": {
       "bytes": 7800736,
-      "checkedAt": "2026-12-12T10:44:05+00:00",
+      "checkedAt": "2026-12-12T11:10:42+00:00",
       "format": "pdf",
       "sha256": "43726193169116d577441e978d06c1428a4f6b6e5c2d7bb44d623a7f7940fedc",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-1_Notre_Dame_des_Laurentides_Portrait_Octobre_2026.pdf"
@@ -863,10 +862,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-1_Notre_Dame_des_Laurentides_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-4-2": {
-    "checkedAt": "2026-12-12T10:44:10+00:00",
+    "checkedAt": "2026-12-12T11:10:48+00:00",
     "lastGood": {
       "bytes": 7860741,
-      "checkedAt": "2026-12-12T10:44:10+00:00",
+      "checkedAt": "2026-12-12T11:10:48+00:00",
       "format": "pdf",
       "sha256": "780aa0c14ca515d5dad308c5217a0e28cb6f027479ebda8b147369c0bcdc2c6d",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-2_Orsainville_Portrait_Octobre_2026.pdf"
@@ -876,10 +875,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-2_Orsainville_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-4-3": {
-    "checkedAt": "2026-12-12T10:44:15+00:00",
+    "checkedAt": "2026-12-12T11:10:53+00:00",
     "lastGood": {
       "bytes": 8000202,
-      "checkedAt": "2026-12-12T10:44:15+00:00",
+      "checkedAt": "2026-12-12T11:10:53+00:00",
       "format": "pdf",
       "sha256": "21ff36c9328347755bcfe426b9a65babc96d26122af5af9ff4d5fcbfe68da15b",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-3_Quartier_4-3_(Bourg_Royal)_Portrait_Octobre_2026.pdf"
@@ -889,10 +888,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-3_Quartier_4-3_(Bourg_Royal)_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-4-4": {
-    "checkedAt": "2026-12-12T10:44:20+00:00",
+    "checkedAt": "2026-12-12T11:10:58+00:00",
     "lastGood": {
       "bytes": 7839160,
-      "checkedAt": "2026-12-12T10:44:20+00:00",
+      "checkedAt": "2026-12-12T11:10:58+00:00",
       "format": "pdf",
       "sha256": "5f2ca1d6a299b916f180f38f27c17ab88ee17ce8556b87aa95f34303e1ec58d4",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-4_J\u00e9suites_Portrait_Octobre_2026.pdf"
@@ -902,10 +901,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-4_J\u00e9suites_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-4-5": {
-    "checkedAt": "2026-12-12T10:44:25+00:00",
+    "checkedAt": "2026-12-12T11:11:04+00:00",
     "lastGood": {
       "bytes": 8136987,
-      "checkedAt": "2026-12-12T10:44:25+00:00",
+      "checkedAt": "2026-12-12T11:11:04+00:00",
       "format": "pdf",
       "sha256": "b653e136e49c3cfb7c0a41d3e6d25347349941c682b02ecce5519cc6565dde24",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-5_Quartier_4-5_(Saint_Charles_Borrom\u00e9e)_Portrait_Octobre_2026.pdf"
@@ -915,10 +914,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-5_Quartier_4-5_(Saint_Charles_Borrom\u00e9e)_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-4-6": {
-    "checkedAt": "2026-12-12T10:44:31+00:00",
+    "checkedAt": "2026-12-12T11:11:09+00:00",
     "lastGood": {
       "bytes": 8094674,
-      "checkedAt": "2026-12-12T10:44:31+00:00",
+      "checkedAt": "2026-12-12T11:11:09+00:00",
       "format": "pdf",
       "sha256": "2320c7dc99d5444f2c6b12e851239f1e0e73ccdcf2f34cc3386290ed600bde16",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-6_Quartier_4-6_(Saint_Rodrigue)_Portrait_Octobre_2026.pdf"
@@ -928,10 +927,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/4-6_Quartier_4-6_(Saint_Rodrigue)_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-5-1": {
-    "checkedAt": "2026-12-12T10:44:35+00:00",
+    "checkedAt": "2026-12-12T11:11:15+00:00",
     "lastGood": {
       "bytes": 7713322,
-      "checkedAt": "2026-12-12T10:44:35+00:00",
+      "checkedAt": "2026-12-12T11:11:15+00:00",
       "format": "pdf",
       "sha256": "4346dd8574d95f4ab4a4bbb1678a6711bfabd265c69d0bd2cbfa01f457558615",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-1_Sainte_Th\u00e9r\u00e8se_de_Lisieux_Portrait_Octobre_2026.pdf"
@@ -941,10 +940,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-1_Sainte_Th\u00e9r\u00e8se_de_Lisieux_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-5-2": {
-    "checkedAt": "2026-12-12T10:44:40+00:00",
+    "checkedAt": "2026-12-12T11:11:20+00:00",
     "lastGood": {
       "bytes": 7846143,
-      "checkedAt": "2026-12-12T10:44:40+00:00",
+      "checkedAt": "2026-12-12T11:11:20+00:00",
       "format": "pdf",
       "sha256": "126ac7fb517872fe2c140bee4712924ee715eb969677e2e45029e795c5b98b5d",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-2_Saint_Michel_Portrait_Octobre_2026.pdf"
@@ -954,10 +953,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-2_Saint_Michel_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-5-3": {
-    "checkedAt": "2026-12-12T10:44:45+00:00",
+    "checkedAt": "2026-12-12T11:11:26+00:00",
     "lastGood": {
       "bytes": 7811049,
-      "checkedAt": "2026-12-12T10:44:45+00:00",
+      "checkedAt": "2026-12-12T11:11:26+00:00",
       "format": "pdf",
       "sha256": "7d9d187adb1c1a4363a85f45e2a7150e44f062de484e2e475d342ef1b5dbb77a",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-3_Chutes_Montmorency_Portrait_Octobre_2026.pdf"
@@ -967,10 +966,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-3_Chutes_Montmorency_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-5-4": {
-    "checkedAt": "2026-12-12T10:44:50+00:00",
+    "checkedAt": "2026-12-12T11:11:31+00:00",
     "lastGood": {
       "bytes": 7830593,
-      "checkedAt": "2026-12-12T10:44:50+00:00",
+      "checkedAt": "2026-12-12T11:11:31+00:00",
       "format": "pdf",
       "sha256": "73d18fc31eea1d11811876ebf351eeb60446bcb57c25b27d3f22a977ddecc689",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-4_Vieux_Bourg_Portrait_Octobre_2026.pdf"
@@ -980,10 +979,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-4_Vieux_Bourg_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-5-5": {
-    "checkedAt": "2026-12-12T10:44:55+00:00",
+    "checkedAt": "2026-12-12T11:11:36+00:00",
     "lastGood": {
       "bytes": 7896053,
-      "checkedAt": "2026-12-12T10:44:55+00:00",
+      "checkedAt": "2026-12-12T11:11:36+00:00",
       "format": "pdf",
       "sha256": "d34f20442e30ee342a357877a2fdbb40cc3d411abd8d79952545a23b0b73d2a0",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-5_Vieux_Moulin_Portrait_Octobre_2026.pdf"
@@ -993,10 +992,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/5-5_Vieux_Moulin_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-6-1": {
-    "checkedAt": "2026-12-12T10:45:00+00:00",
+    "checkedAt": "2026-12-12T11:11:42+00:00",
     "lastGood": {
       "bytes": 7763605,
-      "checkedAt": "2026-12-12T10:45:00+00:00",
+      "checkedAt": "2026-12-12T11:11:42+00:00",
       "format": "pdf",
       "sha256": "f67726aa1198d361cbda95fe8286a5bd1607de9eaa6d02e844c9b97bd7555f7c",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-1_Lac_Saint_Charles_Portrait_Octobre_2026.pdf"
@@ -1006,10 +1005,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-1_Lac_Saint_Charles_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-6-2": {
-    "checkedAt": "2026-12-12T10:45:05+00:00",
+    "checkedAt": "2026-12-12T11:11:48+00:00",
     "lastGood": {
       "bytes": 7849842,
-      "checkedAt": "2026-12-12T10:45:05+00:00",
+      "checkedAt": "2026-12-12T11:11:48+00:00",
       "format": "pdf",
       "sha256": "b8d860f583bb2f2f447f762fd746efeb315098d4aa2d0e32bc99dc48a59b975c",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-2_Saint_\u00c9mile_Portrait_Octobre_2026.pdf"
@@ -1019,10 +1018,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-2_Saint_\u00c9mile_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-6-3": {
-    "checkedAt": "2026-12-12T10:45:10+00:00",
+    "checkedAt": "2026-12-12T11:11:54+00:00",
     "lastGood": {
       "bytes": 7941080,
-      "checkedAt": "2026-12-12T10:45:10+00:00",
+      "checkedAt": "2026-12-12T11:11:54+00:00",
       "format": "pdf",
       "sha256": "58c475775e2cce09755a0a0b8c2fa210c78ef0f12d7c29ffee481eae34e9a5b9",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-3_Loretteville_Portrait_Octobre_2026.pdf"
@@ -1032,10 +1031,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-3_Loretteville_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-6-4": {
-    "checkedAt": "2026-12-12T10:45:15+00:00",
+    "checkedAt": "2026-12-12T11:11:59+00:00",
     "lastGood": {
       "bytes": 7852180,
-      "checkedAt": "2026-12-12T10:45:15+00:00",
+      "checkedAt": "2026-12-12T11:11:59+00:00",
       "format": "pdf",
       "sha256": "490e0fddc2ef6d384f0379e0b5b36d3957c64bf3f2e81bc9e2fc997e569f0242",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-4_Des_Ch\u00e2tels_Portrait_Octobre_2026.pdf"
@@ -1045,10 +1044,10 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-4_Des_Ch\u00e2tels_Portrait_Octobre_2026.pdf"
   },
   "quebec-city-profile-6-5": {
-    "checkedAt": "2026-12-12T10:45:20+00:00",
+    "checkedAt": "2026-12-12T11:12:05+00:00",
     "lastGood": {
       "bytes": 7912842,
-      "checkedAt": "2026-12-12T10:45:20+00:00",
+      "checkedAt": "2026-12-12T11:12:05+00:00",
       "format": "pdf",
       "sha256": "d37978d804b38b821c56a40b6ea263d2c6af5a7a1d370e5d18ed733e5b44db74",
       "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-5_Val_B\u00e9lair_Portrait_Octobre_2026.pdf"
@@ -1058,7 +1057,7 @@
     "url": "https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/docs/6-5_Val_B\u00e9lair_Portrait_Octobre_2026.pdf"
   },
   "reg-ab-details": {
-    "checkedAt": "2026-12-12T10:43:00+00:00",
+    "checkedAt": "2026-12-12T11:10:37+00:00",
     "error": "robots.txt: Unrecognized robots.txt",
     "lastGood": null,
     "previous": null,
@@ -1066,7 +1065,7 @@
     "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/"
   },
   "reg-ab-exams": {
-    "checkedAt": "2026-12-12T10:43:00+00:00",
+    "checkedAt": "2026-12-12T11:10:37+00:00",
     "error": "robots.txt: Unrecognized robots.txt",
     "lastGood": null,
     "previous": null,
@@ -1074,7 +1073,7 @@
     "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/"
   },
   "reg-ab-practical": {
-    "checkedAt": "2026-12-12T10:43:00+00:00",
+    "checkedAt": "2026-12-12T11:10:37+00:00",
     "error": "robots.txt: Unrecognized robots.txt",
     "lastGood": null,
     "previous": null,
@@ -1082,7 +1081,7 @@
     "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/"
   },
   "reg-ab-qualifier": {
-    "checkedAt": "2026-12-12T10:43:00+00:00",
+    "checkedAt": "2026-12-12T11:10:37+00:00",
     "error": "robots.txt: Unrecognized robots.txt",
     "lastGood": null,
     "previous": null,
@@ -1090,26 +1089,109 @@
     "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/"
   },
   "reg-ab-trades": {
-    "checkedAt": "2026-12-12T10:43:00+00:00",
+    "checkedAt": "2026-12-12T11:10:37+00:00",
     "error": "robots.txt: Unrecognized robots.txt",
     "lastGood": null,
     "previous": null,
     "status": "unavailable",
     "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/"
   },
-  "reg-ba-on-college-faq": {
-    "checkedAt": "2026-12-12T10:44:38+00:00",
-    "error": "robots.txt: HTTP 301",
-    "lastGood": null,
+  "reg-abmlt": {
+    "checkedAt": "2026-12-12T11:13:43+00:00",
+    "lastGood": {
+      "bytes": 86718,
+      "checkedAt": "2026-12-12T11:13:43+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "b0407f2dcabc29103c44173a7179a060d0a321f2cb1be08c75a4316ae6b772a5",
+      "url": "https://www.cmlta.org/"
+    },
     "previous": null,
-    "status": "unavailable",
-    "url": "https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services"
+    "status": "baseline",
+    "url": "https://www.cmlta.org/"
+  },
+  "reg-abteacher": {
+    "checkedAt": "2026-12-12T11:11:38+00:00",
+    "lastGood": {
+      "bytes": 71679,
+      "checkedAt": "2026-12-12T11:11:38+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "3cebaafe52f67886c3a86ef929b91fe25698b45ed98e7293522827673616e7ee",
+      "url": "https://www.alberta.ca/teacher-certification"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.alberta.ca/teacher-certification"
+  },
+  "reg-altnt": {
+    "checkedAt": "2026-12-12T11:23:57+00:00",
+    "lastGood": {
+      "bytes": 35315,
+      "checkedAt": "2026-12-12T11:23:57+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "1ccacd99d5f57024b21d11d418d95888a85717b4c5e8e88ae1c0c08085269957",
+      "url": "https://www.hss.gov.nt.ca/en/services/medical-licence"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.hss.gov.nt.ca/en/services/medical-licence"
+  },
+  "reg-arca": {
+    "checkedAt": "2026-12-12T11:10:47+00:00",
+    "lastGood": {
+      "bytes": 55421,
+      "checkedAt": "2026-12-12T11:10:47+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "e053a0e80ad462887012e120e071b0aa075228607789f77d9cff39e3628b6cc6",
+      "url": "https://roac.ca/about-cala/member-organizations/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://roac.ca/about-cala/member-organizations/"
+  },
+  "reg-arcbf": {
+    "checkedAt": "2026-12-12T11:10:55+00:00",
+    "lastGood": {
+      "bytes": 49396,
+      "checkedAt": "2026-12-12T11:10:55+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "987f6bb7f5ed4fd85bd228367dd197023b12bc42a1f339a167cbeafb0896867b",
+      "url": "https://roac.ca/foreign-trained-architects/broadly-experienced-foreign-architect-befa/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://roac.ca/foreign-trained-architects/broadly-experienced-foreign-architect-befa/"
+  },
+  "reg-arcf": {
+    "checkedAt": "2026-12-12T11:10:59+00:00",
+    "lastGood": {
+      "bytes": 48684,
+      "checkedAt": "2026-12-12T11:10:59+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "af04fbc4dc9c7be89e85fde8ac4b3abdbd65a4655a4704126e422f5f85dbab31",
+      "url": "https://roac.ca/foreign-trained-architects/foreign-graduates/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://roac.ca/foreign-trained-architects/foreign-graduates/"
+  },
+  "reg-ba-on-college-faq": {
+    "checkedAt": "2026-12-12T11:13:47+00:00",
+    "lastGood": {
+      "bytes": 54865,
+      "checkedAt": "2026-12-12T11:13:47+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "26171f933f2d58c5348f3ed48765b7ce895b8cf94a5f3902886a2898c59ed6fb",
+      "url": "https://cpbao.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://cpbao.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services/"
   },
   "reg-bc-challenge": {
-    "checkedAt": "2026-12-12T10:43:24+00:00",
+    "checkedAt": "2026-12-12T11:11:45+00:00",
     "lastGood": {
       "bytes": 166183,
-      "checkedAt": "2026-12-12T10:43:24+00:00",
+      "checkedAt": "2026-12-12T11:11:45+00:00",
       "format": "html-text-links-v1",
       "sha256": "f2b2619787a06469f2f74b3b00a2e331b5435094bd8ed49b9ab11c1d360b8a18",
       "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades"
@@ -1119,10 +1201,10 @@
     "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades"
   },
   "reg-bc-exams": {
-    "checkedAt": "2026-12-12T10:43:20+00:00",
+    "checkedAt": "2026-12-12T11:11:42+00:00",
     "lastGood": {
       "bytes": 150928,
-      "checkedAt": "2026-12-12T10:43:20+00:00",
+      "checkedAt": "2026-12-12T11:11:42+00:00",
       "format": "html-text-links-v1",
       "sha256": "d7e37ffd22a71bdfa3e7b9c4d74aa6d3bbf417d6ea38a6aace784a2866c6d110",
       "url": "https://skilledtradesbc.ca/exam-rewrites"
@@ -1132,10 +1214,10 @@
     "url": "https://skilledtradesbc.ca/exam-rewrites"
   },
   "reg-bc-trades": {
-    "checkedAt": "2026-12-12T10:43:27+00:00",
+    "checkedAt": "2026-12-12T11:11:48+00:00",
     "lastGood": {
       "bytes": 186062,
-      "checkedAt": "2026-12-12T10:43:27+00:00",
+      "checkedAt": "2026-12-12T11:11:48+00:00",
       "format": "html-text-links-v1",
       "sha256": "efdc9260ae9659c3c24104299b04d09d8be514de35dc5e7cfce35db05f025141",
       "url": "https://skilledtradesbc.ca/skilledtradescertification"
@@ -1144,11 +1226,37 @@
     "status": "unchanged",
     "url": "https://skilledtradesbc.ca/skilledtradescertification"
   },
+  "reg-bcfees": {
+    "checkedAt": "2026-12-12T11:11:56+00:00",
+    "lastGood": {
+      "bytes": 59818,
+      "checkedAt": "2026-12-12T11:11:56+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "9d9613b0088e3b81484f50ad5ca2f9c63ffb65a690afcf03586ced243244d947",
+      "url": "https://www.bccnm.ca/RN/applications_registration/fees/Pages/Default.aspx"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.bccnm.ca/RN/applications_registration/fees/Pages/Default.aspx"
+  },
+  "reg-befee": {
+    "checkedAt": "2026-12-12T11:11:56+00:00",
+    "lastGood": {
+      "bytes": 92667,
+      "checkedAt": "2026-12-12T11:11:56+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "049a58831f6f9625b6a796c27906f29a69078434efc56d8a6e8fa8b6d51e81bf",
+      "url": "https://ndeb-bned.ca/certification-process/fees/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://ndeb-bned.ca/certification-process/fees/"
+  },
   "reg-can-ab": {
-    "checkedAt": "2026-12-12T10:44:44+00:00",
+    "checkedAt": "2026-12-12T11:13:49+00:00",
     "lastGood": {
       "bytes": 122552,
-      "checkedAt": "2026-12-12T10:44:44+00:00",
+      "checkedAt": "2026-12-12T11:13:49+00:00",
       "format": "html-text-links-v1",
       "sha256": "0cd8ba0855e69183f075282d26a1e1ef03d8bc38b2278c3b5221df2d48e6b902",
       "url": "https://aglc.ca/cannabis/working-cannabis-industry/requirements-retail-staff"
@@ -1158,10 +1266,10 @@
     "url": "https://aglc.ca/cannabis/working-cannabis-industry/requirements-retail-staff"
   },
   "reg-can-bc": {
-    "checkedAt": "2026-12-12T10:44:43+00:00",
+    "checkedAt": "2026-12-12T11:13:50+00:00",
     "lastGood": {
       "bytes": 71625,
-      "checkedAt": "2026-12-12T10:44:43+00:00",
+      "checkedAt": "2026-12-12T11:13:50+00:00",
       "format": "html-text-links-v1",
       "sha256": "d2daba53188f44364d57a38f7d3a4eae88156ffdb324c4ff301a901f3e4e5185",
       "url": "https://news.gov.bc.ca/releases/2021PSSG0051-001120"
@@ -1171,18 +1279,23 @@
     "url": "https://news.gov.bc.ca/releases/2021PSSG0051-001120"
   },
   "reg-can-mb": {
-    "checkedAt": "2026-12-12T10:44:47+00:00",
-    "error": "HTTP 301",
-    "lastGood": null,
+    "checkedAt": "2026-12-12T11:13:51+00:00",
+    "lastGood": {
+      "bytes": 244203,
+      "checkedAt": "2026-12-12T11:13:51+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "377ce409879202af0d975dd2eda109aff82a819a8d2bd089e08d60d10c3254d3",
+      "url": "https://lgcamb.ca/smart-choices-certification/"
+    },
     "previous": null,
-    "status": "unavailable",
-    "url": "https://lgcamb.ca/social-responsibility/smart-choices-certification/"
+    "status": "baseline",
+    "url": "https://lgcamb.ca/smart-choices-certification/"
   },
   "reg-can-nb": {
-    "checkedAt": "2026-12-12T10:44:56+00:00",
+    "checkedAt": "2026-12-12T11:14:03+00:00",
     "lastGood": {
-      "bytes": 892356,
-      "checkedAt": "2026-12-12T10:44:56+00:00",
+      "bytes": 892866,
+      "checkedAt": "2026-12-12T11:14:03+00:00",
       "format": "html-text-links-v1",
       "sha256": "041b23286ccc5f79477d0236ead1496a2358dc81664119a3e3c91b86ee50c418",
       "url": "https://www.cannabis-nb.com/"
@@ -1192,10 +1305,10 @@
     "url": "https://www.cannabis-nb.com/"
   },
   "reg-can-nl": {
-    "checkedAt": "2026-12-12T10:43:48+00:00",
+    "checkedAt": "2026-12-12T11:12:35+00:00",
     "lastGood": {
       "bytes": 36194,
-      "checkedAt": "2026-12-12T10:43:48+00:00",
+      "checkedAt": "2026-12-12T11:12:35+00:00",
       "format": "html-text-links-v1",
       "sha256": "ab742ddabfd9fb10d2e8641f97b6aaea41249a5a1db395443a172952037bbea9",
       "url": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/"
@@ -1205,10 +1318,10 @@
     "url": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/"
   },
   "reg-can-ns": {
-    "checkedAt": "2026-12-12T10:43:57+00:00",
+    "checkedAt": "2026-12-12T11:12:44+00:00",
     "lastGood": {
       "bytes": 23628,
-      "checkedAt": "2026-12-12T10:43:57+00:00",
+      "checkedAt": "2026-12-12T11:12:44+00:00",
       "format": "html-text-links-v1",
       "sha256": "41267d8d94d063eb013887828c5b3c3bd5ea8a7be4184768c79defe6ebfcb74c",
       "url": "https://novascotia.ca/cannabis/laws/"
@@ -1218,45 +1331,54 @@
     "url": "https://novascotia.ca/cannabis/laws/"
   },
   "reg-can-nt": {
-    "checkedAt": "2026-12-12T10:45:17+00:00",
-    "error": "ReadTimeout",
+    "checkedAt": "2026-12-12T11:14:01+00:00",
     "lastGood": {
       "bytes": 38287,
-      "checkedAt": "2026-12-12T08:32:34+00:00",
+      "checkedAt": "2026-12-12T11:14:01+00:00",
       "format": "html-text-links-v1",
       "sha256": "147e694059b8e595d755cfee429c939c78fa82d4e1a6cffbd5854349e490dc7d",
       "url": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program"
     },
     "previous": null,
-    "status": "unavailable",
+    "status": "unchanged",
     "url": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program"
   },
   "reg-can-nu": {
-    "checkedAt": "2026-12-12T10:43:56+00:00",
-    "error": "robots.txt: HTTP 301",
-    "lastGood": null,
+    "checkedAt": "2026-12-12T11:12:52+00:00",
+    "lastGood": {
+      "bytes": 86846,
+      "checkedAt": "2026-12-12T11:12:52+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "c73bf74bdbbb27ef296c3b1d45f2b94aa1dc4c899856cb81da2321d6ba07dc02",
+      "url": "https://www.gov.nu.ca/en/liquor-and-cannabis/cannabis-retailer-training"
+    },
     "previous": null,
-    "status": "unavailable",
-    "url": "https://gov.nu.ca/en/finance/cannabis"
+    "status": "baseline",
+    "url": "https://www.gov.nu.ca/en/liquor-and-cannabis/cannabis-retailer-training"
   },
   "reg-can-on": {
-    "checkedAt": "2026-12-12T10:44:56+00:00",
-    "error": "robots.txt: HTTP 301",
-    "lastGood": null,
+    "checkedAt": "2026-12-12T11:13:54+00:00",
+    "lastGood": {
+      "bytes": 400484,
+      "checkedAt": "2026-12-12T11:13:54+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "c0aa6040a0140baf8442f8084c67dd0496d148f903c3202769a6bcb12a2ad96a",
+      "url": "https://www.agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements"
+    },
     "previous": null,
-    "status": "unavailable",
-    "url": "https://agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements"
+    "status": "baseline",
+    "url": "https://www.agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements"
   },
   "reg-can-pei": {
-    "checkedAt": "2026-12-12T10:45:00+00:00",
-    "error": "Insufficient page text",
+    "checkedAt": "2026-12-12T11:13:58+00:00",
+    "error": "Possible challenge, login or error page",
     "lastGood": null,
     "previous": null,
     "status": "unavailable",
     "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis"
   },
   "reg-can-qc": {
-    "checkedAt": "2026-12-12T10:43:17+00:00",
+    "checkedAt": "2026-12-12T11:10:42+00:00",
     "error": "robots.txt: HTTP 405",
     "lastGood": null,
     "previous": null,
@@ -1264,7 +1386,7 @@
     "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief"
   },
   "reg-can-sk": {
-    "checkedAt": "2026-12-12T10:45:05+00:00",
+    "checkedAt": "2026-12-12T11:23:50+00:00",
     "error": "robots.txt: HTTP 503",
     "lastGood": null,
     "previous": null,
@@ -1272,10 +1394,10 @@
     "url": "https://www.slga.com/-/media/slga/files/permits-and-licences/cannabis/cannabis-regulatory-policy-manual-june-23.pdf"
   },
   "reg-can-yt": {
-    "checkedAt": "2026-12-12T10:44:06+00:00",
+    "checkedAt": "2026-12-12T11:10:36+00:00",
     "lastGood": {
       "bytes": 83452,
-      "checkedAt": "2026-12-12T10:44:06+00:00",
+      "checkedAt": "2026-12-12T11:10:36+00:00",
       "format": "html-text-links-v1",
       "sha256": "388460b04c791b90b99a73edbe65225a176517e9ebe70dcbbb81142baec7dc63",
       "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies"
@@ -1287,14 +1409,14 @@
       "sha256": "6ad10adaa1c8ea87a64f211f023e0221123dc24a5ae7280fab6b63635a928518",
       "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies"
     },
-    "status": "changed",
+    "status": "unchanged",
     "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies"
   },
   "reg-cicic-dop": {
-    "checkedAt": "2026-12-12T10:45:09+00:00",
+    "checkedAt": "2026-12-12T11:14:05+00:00",
     "lastGood": {
       "bytes": 79980,
-      "checkedAt": "2026-12-12T10:45:09+00:00",
+      "checkedAt": "2026-12-12T11:14:05+00:00",
       "format": "html-text-links-v1",
       "sha256": "18da0026a05b1b92d88131bdece2bce7546f227c0f733a92bd75267181b5ecd6",
       "url": "https://www.cicic.ca/934/search_the_directory_of_occupational_profiles.canada"
@@ -1303,19 +1425,298 @@
     "status": "unchanged",
     "url": "https://www.cicic.ca/934/search_the_directory_of_occupational_profiles.canada"
   },
-  "reg-ece-ab": {
-    "checkedAt": "2026-12-12T10:43:43+00:00",
-    "error": "HTTP 301",
+  "reg-cno": {
+    "checkedAt": "2026-12-12T11:10:37+00:00",
+    "error": "robots.txt: Unrecognized robots.txt",
     "lastGood": null,
     "previous": null,
     "status": "unavailable",
-    "url": "https://www.alberta.ca/early-childhood-educator-certification"
+    "url": "https://cno.org/become-a-nurse/become-a-nurse"
+  },
+  "reg-cnofee": {
+    "checkedAt": "2026-12-12T11:10:37+00:00",
+    "error": "robots.txt: Unrecognized robots.txt",
+    "lastGood": null,
+    "previous": null,
+    "status": "unavailable",
+    "url": "https://cno.org/become-a-nurse/fees/application-membership-fees"
+  },
+  "reg-cnonp": {
+    "checkedAt": "2026-12-12T11:10:37+00:00",
+    "error": "robots.txt: Unrecognized robots.txt",
+    "lastGood": null,
+    "previous": null,
+    "status": "unavailable",
+    "url": "https://cno.org/become-a-nurse/registration-guides/nurse-practitioner"
+  },
+  "reg-cnoreq": {
+    "checkedAt": "2026-12-12T11:10:37+00:00",
+    "error": "robots.txt: Unrecognized robots.txt",
+    "lastGood": null,
+    "previous": null,
+    "status": "unavailable",
+    "url": "https://cno.org/become-a-nurse/registration-guides/outside-canada"
+  },
+  "reg-cnotime": {
+    "checkedAt": "2026-12-12T11:10:37+00:00",
+    "error": "robots.txt: Unrecognized robots.txt",
+    "lastGood": null,
+    "previous": null,
+    "status": "unavailable",
+    "url": "https://cno.org/become-a-nurse/timelines-for-registration-processes"
+  },
+  "reg-cnt": {
+    "checkedAt": "2026-12-12T11:12:51+00:00",
+    "lastGood": {
+      "bytes": 260890,
+      "checkedAt": "2026-12-12T11:12:51+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "e9f6145838cfc5d9920ce24c578ce45036f8cf7170f4b8cec6ced12c8780d3c4",
+      "url": "https://cannn.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://cannn.ca/"
+  },
+  "reg-cntien": {
+    "checkedAt": "2026-12-12T11:12:55+00:00",
+    "lastGood": {
+      "bytes": 214319,
+      "checkedAt": "2026-12-12T11:12:55+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "b7a860490dafb08151426d6264066c1089869196be7ee5d95354901a5e831c77",
+      "url": "https://cannn.ca/resources/internationally-educated-nurses/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://cannn.ca/resources/internationally-educated-nurses/"
+  },
+  "reg-cpaab": {
+    "checkedAt": "2026-12-12T11:12:57+00:00",
+    "lastGood": {
+      "bytes": 96662,
+      "checkedAt": "2026-12-12T11:12:57+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "c0a2400012c2ba99e1769f5d160a98e9838ce0094100ab30620ff45f99e89830",
+      "url": "https://www.cpaalberta.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpaalberta.ca/"
+  },
+  "reg-cpaad": {
+    "checkedAt": "2026-12-12T11:13:04+00:00",
+    "lastGood": {
+      "bytes": 100383,
+      "checkedAt": "2026-12-12T11:13:04+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "0c1b94961109828aed3786957020b1f9cd611380f035fa0d19a2e4e9e8b15844",
+      "url": "https://www.cpawsb.ca/cpa-pep-overview/admission-requirements/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpawsb.ca/cpa-pep-overview/admission-requirements/"
+  },
+  "reg-cpacont": {
+    "checkedAt": "2026-12-12T11:13:00+00:00",
+    "lastGood": {
+      "bytes": 86727,
+      "checkedAt": "2026-12-12T11:13:00+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "b8267bb4574919b547ed9436ebe55e4abb888a1506f3d6d4fccd7c8844ef1647",
+      "url": "https://www.cpawsb.ca/contact-us/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpawsb.ca/contact-us/"
+  },
+  "reg-cpamb": {
+    "checkedAt": "2026-12-12T11:14:07+00:00",
+    "lastGood": {
+      "bytes": 125228,
+      "checkedAt": "2026-12-12T11:14:07+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "efeff21234c3913bdb6fba97c4fdf2679ab35cb3ad11cfdcd5ec9db790c1bc67",
+      "url": "https://cpamb.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://cpamb.ca/"
+  },
+  "reg-cpan": {
+    "checkedAt": "2026-12-12T11:14:07+00:00",
+    "lastGood": {
+      "bytes": 146089,
+      "checkedAt": "2026-12-12T11:14:07+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "3d32ded4daaa5aae250b01fe372e9011a3439f16ceaf113f8d3dc19d44c24d42",
+      "url": "https://cpa-nwt-nu.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://cpa-nwt-nu.ca/"
+  },
+  "reg-cpanb": {
+    "checkedAt": "2026-12-12T11:14:10+00:00",
+    "lastGood": {
+      "bytes": 89618,
+      "checkedAt": "2026-12-12T11:14:10+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "bc0ad8f57a9e7fe655b42e93e90763941bff04569cc2cf568f583882fb57ff99",
+      "url": "https://www.cpanewbrunswick.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpanewbrunswick.ca/"
+  },
+  "reg-cpanl": {
+    "checkedAt": "2026-12-12T11:14:11+00:00",
+    "lastGood": {
+      "bytes": 81829,
+      "checkedAt": "2026-12-12T11:14:11+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "be9bdc2b3d3d17132db867ce290d5d63f9f11ea2ae385b457c8ea11cb02f9f60",
+      "url": "https://www.cpanl.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpanl.ca/"
+  },
+  "reg-cpans": {
+    "checkedAt": "2026-12-12T11:14:12+00:00",
+    "lastGood": {
+      "bytes": 94108,
+      "checkedAt": "2026-12-12T11:14:12+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "944001eb7ba63d1209ddf21ed4dc7d865ebab89c779bef38cf5b42271123fa0c",
+      "url": "https://www.cpans.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpans.ca/"
+  },
+  "reg-cpaont": {
+    "checkedAt": "2026-12-12T11:14:14+00:00",
+    "lastGood": {
+      "bytes": 1122308,
+      "checkedAt": "2026-12-12T11:14:14+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "da63687532b1bf4fb1231b3778ba7eee0d6a94dea2cd247c4cbc8e7bb594e581",
+      "url": "https://www.cpaontario.ca/become-a-cpa/internationally-trained-accountant"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpaontario.ca/become-a-cpa/internationally-trained-accountant"
+  },
+  "reg-cpape": {
+    "checkedAt": "2026-12-12T11:14:16+00:00",
+    "lastGood": {
+      "bytes": 78599,
+      "checkedAt": "2026-12-12T11:14:16+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "adf9ac934d27d04649f993f85b6fb90f0985868a63d5b9d9f45b5efdc698e8e5",
+      "url": "https://www.cpapei.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpapei.ca/"
+  },
+  "reg-cpapr": {
+    "checkedAt": "2026-12-12T11:13:00+00:00",
+    "lastGood": {
+      "bytes": 77153,
+      "checkedAt": "2026-12-12T11:13:00+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "145aa8e925cb4e201612d048d81ed23131b7684f794f25d06293a9cfbc9dc475",
+      "url": "https://www.cpaalberta.ca/Become-a-CPA/Practical-Experience"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpaalberta.ca/Become-a-CPA/Practical-Experience"
+  },
+  "reg-cpaqc": {
+    "checkedAt": "2026-12-12T11:14:17+00:00",
+    "lastGood": {
+      "bytes": 221248,
+      "checkedAt": "2026-12-12T11:14:17+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "08247b3d2dbfb4da5cf2c036572745949a3fe9c44add6eaffdc92242bb0483b8",
+      "url": "https://www.cpaquebec.ca/en/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpaquebec.ca/en/"
+  },
+  "reg-cpask": {
+    "checkedAt": "2026-12-12T11:14:18+00:00",
+    "lastGood": {
+      "bytes": 87063,
+      "checkedAt": "2026-12-12T11:14:18+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "27962153e03ddfc52ad96bf16fc01ed5fb3c9bd3048ed3360eb87677133b5a28",
+      "url": "https://www.cpask.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cpask.ca/"
+  },
+  "reg-da": {
+    "checkedAt": "2026-12-12T11:14:19+00:00",
+    "lastGood": {
+      "bytes": 373722,
+      "checkedAt": "2026-12-12T11:14:19+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "3f9195c71278c766103e6fe1827b19ab4f48f7cf2a089728e55f321a9772d815",
+      "url": "https://www.cdraf.org/dental-regulators"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.cdraf.org/dental-regulators"
+  },
+  "reg-dfee": {
+    "checkedAt": "2026-12-12T11:11:59+00:00",
+    "lastGood": {
+      "bytes": 95205,
+      "checkedAt": "2026-12-12T11:11:59+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "5a06fb095108ae213edc4b3fbc8b5ec9376abc854934f363b50ba320bc3721ef",
+      "url": "https://ndeb-bned.ca/equivalency-process/fees/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://ndeb-bned.ca/equivalency-process/fees/"
+  },
+  "reg-dint": {
+    "checkedAt": "2026-12-12T11:12:03+00:00",
+    "lastGood": {
+      "bytes": 123565,
+      "checkedAt": "2026-12-12T11:12:03+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "3bd50e5f37349c09d6caf07135ffa85a11514d78e28754cce193321bc97168de",
+      "url": "https://ndeb-bned.ca/how-to-become-a-dentist-in-canada/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://ndeb-bned.ca/how-to-become-a-dentist-in-canada/"
+  },
+  "reg-ece-ab": {
+    "checkedAt": "2026-12-12T11:11:35+00:00",
+    "lastGood": {
+      "bytes": 59980,
+      "checkedAt": "2026-12-12T11:11:35+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "2038b67e8a10cd8d3aca53a401e6904a4410f4363862c053000ac3aa8caa432f",
+      "url": "https://www.alberta.ca/apply-for-certification"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.alberta.ca/apply-for-certification"
   },
   "reg-ece-bc": {
-    "checkedAt": "2026-12-12T10:45:14+00:00",
+    "checkedAt": "2026-12-12T11:14:21+00:00",
     "lastGood": {
       "bytes": 176768,
-      "checkedAt": "2026-12-12T10:45:14+00:00",
+      "checkedAt": "2026-12-12T11:14:21+00:00",
       "format": "html-text-links-v1",
       "sha256": "5ae0540c0a2a796c5b0f07fd7f0236091f32d8781b83c5d4f234a0d7e5d8f010",
       "url": "https://www2.gov.bc.ca/gov/content/education-training/early-learning/teach/training-and-professional-development/become-an-early-childhood-educator"
@@ -1325,10 +1726,10 @@
     "url": "https://www2.gov.bc.ca/gov/content/education-training/early-learning/teach/training-and-professional-development/become-an-early-childhood-educator"
   },
   "reg-ece-mb": {
-    "checkedAt": "2026-12-12T10:45:20+00:00",
+    "checkedAt": "2026-12-12T11:14:22+00:00",
     "lastGood": {
       "bytes": 27221,
-      "checkedAt": "2026-12-12T10:45:20+00:00",
+      "checkedAt": "2026-12-12T11:14:22+00:00",
       "format": "html-text-links-v1",
       "sha256": "d4a5b5874e823dd69093917a47d58807c0aefea425bbfcbc7455002f5f1f2136",
       "url": "https://gov.mb.ca/education/childcare/students_workforce/classification.html"
@@ -1338,7 +1739,7 @@
     "url": "https://gov.mb.ca/education/childcare/students_workforce/classification.html"
   },
   "reg-ece-nb-reg": {
-    "checkedAt": "2026-12-12T10:45:18+00:00",
+    "checkedAt": "2026-12-12T11:14:20+00:00",
     "error": "robots.txt: HTTP 403",
     "lastGood": null,
     "previous": null,
@@ -1346,10 +1747,10 @@
     "url": "https://laws.gnb.ca/en/document/cr/2018-11"
   },
   "reg-ece-nl-reg": {
-    "checkedAt": "2026-12-12T10:45:23+00:00",
+    "checkedAt": "2026-12-12T11:14:25+00:00",
     "lastGood": {
       "bytes": 320184,
-      "checkedAt": "2026-12-12T10:45:23+00:00",
+      "checkedAt": "2026-12-12T11:14:25+00:00",
       "format": "html-text-links-v1",
       "sha256": "ffc3d0f887aab5143b015a1a891faac2c79f47d44c3b62edb969133291d43f19",
       "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm"
@@ -1359,10 +1760,10 @@
     "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm"
   },
   "reg-ece-ns-reg": {
-    "checkedAt": "2026-12-12T10:44:01+00:00",
+    "checkedAt": "2026-12-12T11:12:48+00:00",
     "lastGood": {
       "bytes": 447687,
-      "checkedAt": "2026-12-12T10:44:01+00:00",
+      "checkedAt": "2026-12-12T11:12:48+00:00",
       "format": "html-text-links-v1",
       "sha256": "f7c13c2b155cf7b5a72454de41c1e12b4d258d7ebb12e27a902c4411fda55185",
       "url": "https://novascotia.ca/just/regulations/regs/elcc.htm"
@@ -1372,10 +1773,10 @@
     "url": "https://novascotia.ca/just/regulations/regs/elcc.htm"
   },
   "reg-ece-nt": {
-    "checkedAt": "2026-12-12T10:45:32+00:00",
+    "checkedAt": "2026-12-12T11:14:33+00:00",
     "lastGood": {
       "bytes": 37708,
-      "checkedAt": "2026-12-12T10:45:32+00:00",
+      "checkedAt": "2026-12-12T11:14:33+00:00",
       "format": "html-text-links-v1",
       "sha256": "1ddedabee38493ca6ce244baa6c3f0f50bc4bcfdf45b1eb42b8c26cf2264f954",
       "url": "https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees"
@@ -1385,15 +1786,20 @@
     "url": "https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees"
   },
   "reg-ece-nu": {
-    "checkedAt": "2026-12-12T10:43:56+00:00",
-    "error": "robots.txt: HTTP 301",
-    "lastGood": null,
+    "checkedAt": "2026-12-12T11:12:49+00:00",
+    "lastGood": {
+      "bytes": 109123,
+      "checkedAt": "2026-12-12T11:12:49+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "244f3a3ff28309e34c5dff2dc7e1280b2476d6c8af83a74bbea620809f84994a",
+      "url": "https://www.gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0"
+    },
     "previous": null,
-    "status": "unavailable",
-    "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0"
+    "status": "baseline",
+    "url": "https://www.gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0"
   },
   "reg-ece-on": {
-    "checkedAt": "2026-12-12T10:43:47+00:00",
+    "checkedAt": "2026-12-12T11:12:35+00:00",
     "error": "robots.txt: HTTP 403",
     "lastGood": null,
     "previous": null,
@@ -1401,10 +1807,10 @@
     "url": "https://www.ontario.ca/page/become-registered-early-childhood-educator"
   },
   "reg-ece-pei": {
-    "checkedAt": "2026-12-12T10:45:27+00:00",
+    "checkedAt": "2026-12-12T11:14:26+00:00",
     "lastGood": {
       "bytes": 37834,
-      "checkedAt": "2026-12-12T10:45:27+00:00",
+      "checkedAt": "2026-12-12T11:14:26+00:00",
       "format": "html-text-links-v1",
       "sha256": "586d275549a2d5f1d36d12916c5a1cf0c53b302755c3d94ec3511322d0c9e379",
       "url": "https://earlyyearspei.princeedwardisland.ca/join-profession"
@@ -1414,7 +1820,7 @@
     "url": "https://earlyyearspei.princeedwardisland.ca/join-profession"
   },
   "reg-ece-qc": {
-    "checkedAt": "2026-12-12T10:43:17+00:00",
+    "checkedAt": "2026-12-12T11:10:42+00:00",
     "error": "robots.txt: HTTP 405",
     "lastGood": null,
     "previous": null,
@@ -1422,18 +1828,23 @@
     "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur"
   },
   "reg-ece-sk": {
-    "checkedAt": "2026-12-12T10:43:52+00:00",
-    "error": "HTTP 301",
-    "lastGood": null,
+    "checkedAt": "2026-12-12T11:12:40+00:00",
+    "lastGood": {
+      "bytes": 57321,
+      "checkedAt": "2026-12-12T11:12:40+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "2a755de628bd5702d08ddc1d9ede253a07d28733c3bbd0aef8381f8616630089",
+      "url": "https://www.saskatchewan.ca/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan"
+    },
     "previous": null,
-    "status": "unavailable",
-    "url": "https://www.saskatchewan.ca/en/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan"
+    "status": "baseline",
+    "url": "https://www.saskatchewan.ca/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan"
   },
   "reg-ece-yt": {
-    "checkedAt": "2026-12-12T10:44:01+00:00",
+    "checkedAt": "2026-12-12T11:10:12+00:00",
     "lastGood": {
       "bytes": 82129,
-      "checkedAt": "2026-12-12T10:44:01+00:00",
+      "checkedAt": "2026-12-12T11:10:12+00:00",
       "format": "html-text-links-v1",
       "sha256": "ebddd549ca59a611c45c7faf6b47c14be4f88f13a07a6749d647b207d4b6fbce",
       "url": "https://yukon.ca/en/apply-early-childhood-educator-certification"
@@ -1445,11 +1856,11 @@
       "sha256": "96c8a254b4640ea887e68ffe39489b8cf416bb3606994e8fd4b6ee12edec4f16",
       "url": "https://yukon.ca/en/apply-early-childhood-educator-certification"
     },
-    "status": "changed",
+    "status": "unchanged",
     "url": "https://yukon.ca/en/apply-early-childhood-educator-certification"
   },
   "reg-eng-apega": {
-    "checkedAt": "2026-12-12T10:45:24+00:00",
+    "checkedAt": "2026-12-12T11:14:25+00:00",
     "error": "robots.txt: HTTP 403",
     "lastGood": null,
     "previous": null,
@@ -1457,10 +1868,10 @@
     "url": "https://www.apega.ca/apply/membership"
   },
   "reg-eng-apegnb": {
-    "checkedAt": "2026-12-12T10:45:28+00:00",
+    "checkedAt": "2026-12-12T11:14:30+00:00",
     "lastGood": {
       "bytes": 150907,
-      "checkedAt": "2026-12-12T10:45:28+00:00",
+      "checkedAt": "2026-12-12T11:14:30+00:00",
       "format": "html-text-links-v1",
       "sha256": "142e9659f84df9db76ab7f54a3ebfa63731107127bfe2df67413efe88ddcad8a",
       "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
@@ -1470,10 +1881,10 @@
     "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
   },
   "reg-eng-apegs": {
-    "checkedAt": "2026-12-12T10:45:31+00:00",
+    "checkedAt": "2026-12-12T11:14:34+00:00",
     "lastGood": {
       "bytes": 153861,
-      "checkedAt": "2026-12-12T10:45:31+00:00",
+      "checkedAt": "2026-12-12T11:14:34+00:00",
       "format": "html-text-links-v1",
       "sha256": "a76bb7f352807075ee3c4136ccd2bf0ad4f9159322ea6de55ca27cb6ac2fc24d",
       "url": "https://www.apegs.ca/apply/about-registration-for-individuals"
@@ -1483,10 +1894,10 @@
     "url": "https://www.apegs.ca/apply/about-registration-for-individuals"
   },
   "reg-eng-canada-regulators": {
-    "checkedAt": "2026-12-12T10:44:08+00:00",
+    "checkedAt": "2026-12-12T11:12:10+00:00",
     "lastGood": {
       "bytes": 75553,
-      "checkedAt": "2026-12-12T10:44:08+00:00",
+      "checkedAt": "2026-12-12T11:12:10+00:00",
       "format": "html-text-links-v1",
       "sha256": "074453d0ef46c4dce0d469b7d2fc0231ddbc3ea78535d8cee1c8d746978770d2",
       "url": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators"
@@ -1496,10 +1907,10 @@
     "url": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators"
   },
   "reg-eng-canada-title": {
-    "checkedAt": "2026-12-12T10:44:05+00:00",
+    "checkedAt": "2026-12-12T11:12:07+00:00",
     "lastGood": {
       "bytes": 80354,
-      "checkedAt": "2026-12-12T10:44:05+00:00",
+      "checkedAt": "2026-12-12T11:12:07+00:00",
       "format": "html-text-links-v1",
       "sha256": "baf9d3c2dd9fa69a0655741676b4e1f34b43183374e76e146e20cb022ed0fbbd",
       "url": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations"
@@ -1509,10 +1920,10 @@
     "url": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations"
   },
   "reg-eng-egbc": {
-    "checkedAt": "2026-12-12T10:45:33+00:00",
+    "checkedAt": "2026-12-12T11:14:34+00:00",
     "lastGood": {
       "bytes": 70153,
-      "checkedAt": "2026-12-12T10:45:33+00:00",
+      "checkedAt": "2026-12-12T11:14:34+00:00",
       "format": "html-text-links-v1",
       "sha256": "12333ad283ea886fee24e48f4a088be0520f8c689cd2b76260d95f505177de0c",
       "url": "https://www.egbc.ca"
@@ -1522,10 +1933,10 @@
     "url": "https://www.egbc.ca"
   },
   "reg-eng-egm": {
-    "checkedAt": "2026-12-12T10:45:36+00:00",
+    "checkedAt": "2026-12-12T11:14:38+00:00",
     "lastGood": {
       "bytes": 16768,
-      "checkedAt": "2026-12-12T10:45:36+00:00",
+      "checkedAt": "2026-12-12T11:14:38+00:00",
       "format": "html-text-links-v1",
       "sha256": "527b7311b9c77934ec92db9c75ea176adf0ae45e669a18fc4eec387761a09af4",
       "url": "https://www.enggeomb.ca/IEP.html"
@@ -1535,10 +1946,10 @@
     "url": "https://www.enggeomb.ca/IEP.html"
   },
   "reg-eng-ens": {
-    "checkedAt": "2026-12-12T10:45:36+00:00",
+    "checkedAt": "2026-12-12T11:14:38+00:00",
     "lastGood": {
       "bytes": 38462,
-      "checkedAt": "2026-12-12T10:45:36+00:00",
+      "checkedAt": "2026-12-12T11:14:38+00:00",
       "format": "html-text-links-v1",
       "sha256": "f568ed43b011e41e52ff4aeedf55a01d22e79813a9cf534d3b1d7217f7d9c1e6",
       "url": "https://engineersnovascotia.ca/registration/"
@@ -1548,10 +1959,10 @@
     "url": "https://engineersnovascotia.ca/registration/"
   },
   "reg-eng-epei": {
-    "checkedAt": "2026-12-12T10:45:44+00:00",
+    "checkedAt": "2026-12-12T11:14:45+00:00",
     "lastGood": {
       "bytes": 26035,
-      "checkedAt": "2026-12-12T10:45:44+00:00",
+      "checkedAt": "2026-12-12T11:14:45+00:00",
       "format": "html-text-links-v1",
       "sha256": "b23e3e63a4807191856939b6136b6ad399feb0df6ca96502bde223acdb596934",
       "url": "https://www.engineerspei.com/node/403"
@@ -1561,10 +1972,10 @@
     "url": "https://www.engineerspei.com/node/403"
   },
   "reg-eng-oiq": {
-    "checkedAt": "2026-12-12T10:45:39+00:00",
+    "checkedAt": "2026-12-12T11:14:43+00:00",
     "lastGood": {
       "bytes": 326782,
-      "checkedAt": "2026-12-12T10:45:39+00:00",
+      "checkedAt": "2026-12-12T11:14:43+00:00",
       "format": "html-text-links-v1",
       "sha256": "cb65d3acf87bff7e6260a706f8a28055a839d8ba437bbd91f348c34c16831c9c",
       "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
@@ -1576,14 +1987,14 @@
       "sha256": "3264aa2a346f097ad42c9da43dee083b470d6d432650b40465dce755a6f77e22",
       "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
     },
-    "status": "changed",
+    "status": "unchanged",
     "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/"
   },
   "reg-eng-pegnl": {
-    "checkedAt": "2026-12-12T10:45:41+00:00",
+    "checkedAt": "2026-12-12T11:14:41+00:00",
     "lastGood": {
       "bytes": 69935,
-      "checkedAt": "2026-12-12T10:45:41+00:00",
+      "checkedAt": "2026-12-12T11:14:41+00:00",
       "format": "html-text-links-v1",
       "sha256": "c3ef389cd8e06d22767dcf19216747156417532a1a76692a5767dd6682a87c8c",
       "url": "https://pegnl.ca/applicants/"
@@ -1593,15 +2004,944 @@
     "url": "https://pegnl.ca/applicants/"
   },
   "reg-eng-peo": {
-    "checkedAt": "2026-12-12T10:42:21+00:00",
-    "error": "Requires a direct HTTPS citation",
+    "checkedAt": "2026-12-12T11:13:02+00:00",
+    "lastGood": {
+      "bytes": 56780,
+      "checkedAt": "2026-12-12T11:13:02+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "03436ece696fea1ee1fd1a781ee95c70356e69174a41f8a196ffc6ad9bd6d922",
+      "url": "https://www.peo.on.ca/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.peo.on.ca/"
+  },
+  "reg-enreq": {
+    "checkedAt": "2026-12-12T11:12:03+00:00",
+    "lastGood": {
+      "bytes": 75766,
+      "checkedAt": "2026-12-12T11:12:03+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "90d95f21591f35b63ef17874d491a69329002b744f09e5575236c6e77e8c8c7f",
+      "url": "https://engineerscanada.ca/become-an-engineer/overview-of-licensing-process"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://engineerscanada.ca/become-an-engineer/overview-of-licensing-process"
+  },
+  "reg-indtech": {
+    "checkedAt": "2026-12-12T11:11:06+00:00",
+    "lastGood": {
+      "bytes": 64619,
+      "checkedAt": "2026-12-12T11:11:06+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "4435c7c3bbab81c2a83ee03036505899776174d5d2c059481d2f0ce5865c3e2c",
+      "url": "https://www.skilledtradesontario.ca/trade-information/industrial-electrician/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.skilledtradesontario.ca/trade-information/industrial-electrician/"
+  },
+  "reg-lpna": {
+    "checkedAt": "2026-12-12T11:13:14+00:00",
+    "lastGood": {
+      "bytes": 65147,
+      "checkedAt": "2026-12-12T11:13:14+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "4f922251605bbe8e4f63d2812ab10ac35de0283932140b110ce6929f0243a8c8",
+      "url": "https://ccpnr.ca/about/membership/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://ccpnr.ca/about/membership/"
+  },
+  "reg-lpnb": {
+    "checkedAt": "2026-12-12T11:13:20+00:00",
+    "lastGood": {
+      "bytes": 72644,
+      "checkedAt": "2026-12-12T11:13:20+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "83a85989d24bb0fdf6bee6ff397fb2e21715c0f9bbaea0f462ab3cbb4d5201d0",
+      "url": "https://ccpnr.ca/become-a-lpn-rpn/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://ccpnr.ca/become-a-lpn-rpn/"
+  },
+  "reg-mdfee": {
+    "checkedAt": "2026-12-12T11:12:35+00:00",
+    "lastGood": {
+      "bytes": 181049,
+      "checkedAt": "2026-12-12T11:12:35+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "f4a3859c20b96b527d1f7c0b0a3d52ad2933e12961ffd60082bfe38a7564e354",
+      "url": "https://mcc.ca/fees/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://mcc.ca/fees/"
+  },
+  "reg-mdroute": {
+    "checkedAt": "2026-12-12T11:12:24+00:00",
+    "lastGood": {
+      "bytes": 203991,
+      "checkedAt": "2026-12-12T11:12:24+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "2a454892a742a010753363eb7a828086b60be15ba0b58b8c43f8c8eef1622104",
+      "url": "https://mcc.ca/credentials-and-services/pathways-to-licensure/pathways-for-international-medical-graduates/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://mcc.ca/credentials-and-services/pathways-to-licensure/pathways-for-international-medical-graduates/"
+  },
+  "reg-mds": {
+    "checkedAt": "2026-12-12T11:12:14+00:00",
+    "lastGood": {
+      "bytes": 158154,
+      "checkedAt": "2026-12-12T11:12:14+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "989189f33670ca6f3b3fa926ff2377e3fb80b41bd1f0fbb6e5851f569d3797f9",
+      "url": "https://mcc.ca/about/partner-organizations/medical-regulatory-authorities/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://mcc.ca/about/partner-organizations/medical-regulatory-authorities/"
+  },
+  "reg-mltfee": {
+    "checkedAt": "2026-12-12T11:11:03+00:00",
+    "lastGood": {
+      "bytes": 156808,
+      "checkedAt": "2026-12-12T11:11:03+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "7962a8b844863df098e33d059adcaf4388eb5c7896b0a4a8a72b983233abea48",
+      "url": "https://camlpr.org/become-an-mlt/application-fees/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://camlpr.org/become-an-mlt/application-fees/"
+  },
+  "reg-mltint": {
+    "checkedAt": "2026-12-12T11:11:06+00:00",
+    "lastGood": {
+      "bytes": 151190,
+      "checkedAt": "2026-12-12T11:11:06+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "5a556789d3ecede45123e349361f2ffbebe81b57308aac34dc564af7bd04f7af",
+      "url": "https://camlpr.org/become-an-mlt/internationally-educated-mlts-and-non-traditionally-educated-applicants/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://camlpr.org/become-an-mlt/internationally-educated-mlts-and-non-traditionally-educated-applicants/"
+  },
+  "reg-mltm": {
+    "checkedAt": "2026-12-12T11:11:13+00:00",
+    "lastGood": {
+      "bytes": 144765,
+      "checkedAt": "2026-12-12T11:11:13+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "2101e3b98c42f3ac319725a94574ff020021f7623b49915e37ac35e71cd8c7d1",
+      "url": "https://camlpr.org/camlpr/member-organizations/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://camlpr.org/camlpr/member-organizations/"
+  },
+  "reg-mltreg": {
+    "checkedAt": "2026-12-12T11:11:10+00:00",
+    "lastGood": {
+      "bytes": 147947,
+      "checkedAt": "2026-12-12T11:11:10+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "2ad14f053ce85631d99b1666d1e30bfca3374f3d96e4d5ae57c49c1a5cf09eb2",
+      "url": "https://camlpr.org/become-an-mlt/registration-and-employment/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://camlpr.org/become-an-mlt/registration-and-employment/"
+  },
+  "reg-napra": {
+    "checkedAt": "2026-12-12T11:13:12+00:00",
+    "lastGood": {
+      "bytes": 242518,
+      "checkedAt": "2026-12-12T11:13:12+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "9968593167db9ca27c06f15b636fcbb57cfd49c428fec59699d5cb2fba4c6fe9",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+  },
+  "reg-noc-requirements": {
+    "checkedAt": "2026-12-12T11:12:16+00:00",
+    "error": "Expected a complete HTML page",
     "lastGood": null,
     "previous": null,
     "status": "unavailable",
-    "url": "http://www.peo.on.ca/"
+    "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv"
+  },
+  "reg-nps": {
+    "checkedAt": "2026-12-12T11:12:13+00:00",
+    "lastGood": {
+      "bytes": 846666,
+      "checkedAt": "2026-12-12T11:12:13+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "e0f93117d6e42fe54297003ac57380029ee0e11403fe851a19cd4658cefdc4f2",
+      "url": "https://www.ccrnr.ca/nurse-practitioners"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.ccrnr.ca/nurse-practitioners"
+  },
+  "reg-nt": {
+    "checkedAt": "2026-12-12T11:12:58+00:00",
+    "lastGood": {
+      "bytes": 35003,
+      "checkedAt": "2026-12-12T11:12:58+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "3bd37dc3b5b49e02ec393c0d7e5e366be75e40b2cde99b5b4202012f6179c2ab",
+      "url": "https://www.hss.gov.nt.ca/en/services/professional-licensing"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.hss.gov.nt.ca/en/services/professional-licensing"
+  },
+  "reg-nu20": {
+    "checkedAt": "2026-12-12T11:10:38+00:00",
+    "lastGood": {
+      "bytes": 21521,
+      "checkedAt": "2026-12-12T11:10:38+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "adf32c665de62c20cee36d12741d2ab1616f1efaf44f9773da13ae52e4b15dce",
+      "url": "https://www.nunavutlegislation.ca/en/statutes/legislation-act-c15"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.nunavutlegislation.ca/en/statutes/legislation-act-c15"
+  },
+  "reg-nu24": {
+    "checkedAt": "2026-12-12T11:10:34+00:00",
+    "lastGood": {
+      "bytes": 21421,
+      "checkedAt": "2026-12-12T11:10:34+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "11638026d789868ac2f953337b0205f37358ad93289e0aa3656d001cf7345e08",
+      "url": "https://www.nunavutlegislation.ca/en/statutes/dental-profession-act-act-amend-c7"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.nunavutlegislation.ca/en/statutes/dental-profession-act-act-amend-c7"
+  },
+  "reg-nu25": {
+    "checkedAt": "2026-12-12T11:10:42+00:00",
+    "lastGood": {
+      "bytes": 21414,
+      "checkedAt": "2026-12-12T11:10:42+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "0142f6c2b3245c8012a0616cdbe088a4f7facffd77924d373552753d5aeb81e1",
+      "url": "https://www.nunavutlegislation.ca/en/statutes/miscellaneous-statutes-amendment-act-c15"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.nunavutlegislation.ca/en/statutes/miscellaneous-statutes-amendment-act-c15"
+  },
+  "reg-nuact": {
+    "checkedAt": "2026-12-12T11:10:28+00:00",
+    "lastGood": {
+      "bytes": 21727,
+      "checkedAt": "2026-12-12T11:10:28+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "c5e979426fba573e7f4fc24d3f28ef11db08a9d50bc9567d43f48362e8eb1fa2",
+      "url": "https://www.nunavutlegislation.ca/en/consolidated-law/dental-profession-act-consolidation"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.nunavutlegislation.ca/en/consolidated-law/dental-profession-act-consolidation"
+  },
+  "reg-nuer": {
+    "checkedAt": "2026-12-12T11:10:24+00:00",
+    "lastGood": {
+      "bytes": 21428,
+      "checkedAt": "2026-12-12T11:10:24+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "67171511e42c042aed044b62bda40f5c9ec0d04266a65aadb16d9eead968cb73",
+      "url": "https://www.nunavutlegislation.ca/en/consolidated-law/child-day-care-standards-regulations-consolidation"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.nunavutlegislation.ca/en/consolidated-law/child-day-care-standards-regulations-consolidation"
+  },
+  "reg-numn": {
+    "checkedAt": "2026-12-12T11:10:31+00:00",
+    "lastGood": {
+      "bytes": 21922,
+      "checkedAt": "2026-12-12T11:10:31+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "b06cfceb4e4d0daa500547155e2682a248c62e24a54cf2e3bf23d685f93e96cf",
+      "url": "https://www.nunavutlegislation.ca/en/consolidated-law/psychologists-act-official-consolidation"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.nunavutlegislation.ca/en/consolidated-law/psychologists-act-official-consolidation"
+  },
+  "reg-nursbc": {
+    "checkedAt": "2026-12-12T11:11:52+00:00",
+    "lastGood": {
+      "bytes": 58739,
+      "checkedAt": "2026-12-12T11:11:52+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "013363f05b347b20fffc8c752ab6e50e19ad024a8dde52516da0a967ffd04c48",
+      "url": "https://www.bccnm.ca/LPN/applications_registration/fees/Pages/Default.aspx"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.bccnm.ca/LPN/applications_registration/fees/Pages/Default.aspx"
+  },
+  "reg-octfee": {
+    "checkedAt": "2026-12-12T11:13:10+00:00",
+    "lastGood": {
+      "bytes": 100267,
+      "checkedAt": "2026-12-12T11:13:10+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "c209636f5a2632209a4518250c1310429eddeba4dd166b3e888a7f53f09488c5",
+      "url": "https://www.oct.ca/en-ca/becoming-a-teacher/fees-and-payments"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.oct.ca/en-ca/becoming-a-teacher/fees-and-payments"
+  },
+  "reg-onteacher": {
+    "checkedAt": "2026-12-12T11:13:13+00:00",
+    "lastGood": {
+      "bytes": 98560,
+      "checkedAt": "2026-12-12T11:13:13+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "036a1a78f3536412eebd29aaccb06ddb871d967111203a7271eb4a9a255d10de",
+      "url": "https://www.oct.ca/en-ca/becoming-a-teacher/requirements/internationally-educated-teachers/overview"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.oct.ca/en-ca/becoming-a-teacher/requirements/internationally-educated-teachers/overview"
+  },
+  "reg-ota": {
+    "checkedAt": "2026-12-12T11:11:41+00:00",
+    "lastGood": {
+      "bytes": 84289,
+      "checkedAt": "2026-12-12T11:11:41+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "2956b540fa0f44dddfcd5a734a1c918a0ae90ecc2eb240458b96aff4096572b1",
+      "url": "https://acotro-acore.org/seas/seas-fees/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://acotro-acore.org/seas/seas-fees/"
+  },
+  "reg-otf": {
+    "checkedAt": "2026-12-12T11:11:30+00:00",
+    "lastGood": {
+      "bytes": 90643,
+      "checkedAt": "2026-12-12T11:11:30+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "e80e291b1d6fc87de38eaed6c0d94ed4ba9662c78d4f184d5155cf82dafaebc8",
+      "url": "https://acotro-acore.org/registering-in-canada/were-you-educated-outside-of-canada/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://acotro-acore.org/registering-in-canada/were-you-educated-outside-of-canada/"
+  },
+  "reg-otl": {
+    "checkedAt": "2026-12-12T11:11:20+00:00",
+    "lastGood": {
+      "bytes": 80615,
+      "checkedAt": "2026-12-12T11:11:20+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "9b6c486c97d2a5bf11ffbed133aa23bacef947fa57a87b7567f561833003ed0a",
+      "url": "https://acotro-acore.org/links/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://acotro-acore.org/links/"
+  },
+  "reg-otsf": {
+    "checkedAt": "2026-12-12T11:11:52+00:00",
+    "lastGood": {
+      "bytes": 81627,
+      "checkedAt": "2026-12-12T11:11:52+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "6269fba6e47e5e49cbbd7b5ced0bdb3d0a8cbdd8cc1f587b9f0b258ed40e0721",
+      "url": "https://acotro-acore.org/seas/seas-steps/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://acotro-acore.org/seas/seas-steps/"
+  },
+  "reg-pebtexam": {
+    "checkedAt": "2026-12-12T11:12:27+00:00",
+    "lastGood": {
+      "bytes": 119305,
+      "checkedAt": "2026-12-12T11:12:27+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "38706f1e3b62637983974849eee7c02cdaaaf4b8e178ad77ec34478a7bd8f0c4",
+      "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-qualifying-examination/about-the-examination"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-qualifying-examination/about-the-examination"
+  },
+  "reg-pebtfees": {
+    "checkedAt": "2026-12-12T11:12:20+00:00",
+    "lastGood": {
+      "bytes": 184821,
+      "checkedAt": "2026-12-12T11:12:20+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "9bb201d7661288eef307e295212ca37a894828e84b433646c3477709cfe3632b",
+      "url": "https://pebc.ca/general-informations/examination-dates-and-fees/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://pebc.ca/general-informations/examination-dates-and-fees/"
+  },
+  "reg-pebtint": {
+    "checkedAt": "2026-12-12T11:12:24+00:00",
+    "lastGood": {
+      "bytes": 119725,
+      "checkedAt": "2026-12-12T11:12:24+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "c140a166aeee7c3b4eaa2ff756d8f8055cfd31ebd14b9aa951af9e6912e7034e",
+      "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-international-evaluation/application/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-international-evaluation/application/"
+  },
+  "reg-peoapp": {
+    "checkedAt": "2026-12-12T11:13:06+00:00",
+    "lastGood": {
+      "bytes": 44168,
+      "checkedAt": "2026-12-12T11:13:06+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "8a39b86a81f484c382ef05f8b40d2823de20d72a43b65dffd68b9f78658e4711",
+      "url": "https://www.peo.on.ca/apply/become-professional-engineer"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.peo.on.ca/apply/become-professional-engineer"
+  },
+  "reg-ph-ab": {
+    "checkedAt": "2026-12-12T11:08:56+00:00",
+    "lastGood": {
+      "bytes": 285987,
+      "checkedAt": "2026-12-12T11:08:56+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "2ceb5c9cdf08922bd729635c4e09e41709f448cc508f102458dba6fbac5aefb1",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/alberta/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/alberta/"
+  },
+  "reg-ph-bc": {
+    "checkedAt": "2026-12-12T11:09:00+00:00",
+    "lastGood": {
+      "bytes": 285372,
+      "checkedAt": "2026-12-12T11:09:00+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "f63ebe72fed50e2d39aa737a3118004d373e2643946fd9d27095bf87a1c5f8e0",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/british-columbia/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/british-columbia/"
+  },
+  "reg-ph-mb": {
+    "checkedAt": "2026-12-12T11:09:03+00:00",
+    "lastGood": {
+      "bytes": 279384,
+      "checkedAt": "2026-12-12T11:09:03+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "e6d1cb38e79a8b5162054f0b747be18d374b065a826657f3e40a16a98a5fb410",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/manitoba/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/manitoba/"
+  },
+  "reg-ph-new-brunswick": {
+    "checkedAt": "2026-12-12T11:09:07+00:00",
+    "lastGood": {
+      "bytes": 281647,
+      "checkedAt": "2026-12-12T11:09:07+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "5a517b88573b0f2055ec974a5e02e1798818ddf5c8a04bbf2cee0ff887860a64",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/new-brunswick/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/new-brunswick/"
+  },
+  "reg-ph-nl": {
+    "checkedAt": "2026-12-12T11:09:10+00:00",
+    "lastGood": {
+      "bytes": 283035,
+      "checkedAt": "2026-12-12T11:09:10+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "db5262792f2f1551cbbc42317e6beaaca826e6f8a8fa2edd47ccedc36e3f6123",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/newfoundland-and-labrador/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/newfoundland-and-labrador/"
+  },
+  "reg-ph-nova-scotia": {
+    "checkedAt": "2026-12-12T11:09:14+00:00",
+    "lastGood": {
+      "bytes": 282156,
+      "checkedAt": "2026-12-12T11:09:14+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "9ad67746c323c02ca793971999272aa1b83c1576a40cbb4a0a0da7a80699d34b",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/nova-scotia/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/nova-scotia/"
+  },
+  "reg-ph-on": {
+    "checkedAt": "2026-12-12T11:09:17+00:00",
+    "lastGood": {
+      "bytes": 284758,
+      "checkedAt": "2026-12-12T11:09:17+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "1047b4f05d83c753dc609b8154d52cbd40282870159f81731a8662f07a8b91f5",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/ontario/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/ontario/"
+  },
+  "reg-ph-pe": {
+    "checkedAt": "2026-12-12T11:09:21+00:00",
+    "lastGood": {
+      "bytes": 285051,
+      "checkedAt": "2026-12-12T11:09:21+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "935454f3ce14a846ddf76fe41384a131fc662b8eb0dc6c322b6f80a1fb111461",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/prince-edward-island/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/prince-edward-island/"
+  },
+  "reg-ph-qc": {
+    "checkedAt": "2026-12-12T11:09:24+00:00",
+    "lastGood": {
+      "bytes": 289495,
+      "checkedAt": "2026-12-12T11:09:24+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "876f3e3908aeee46e07d0d4a9bd7d6f40df83f6777645f5a0757a02e15484865",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/quebec/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/quebec/"
+  },
+  "reg-ph-sk": {
+    "checkedAt": "2026-12-12T11:09:28+00:00",
+    "lastGood": {
+      "bytes": 283721,
+      "checkedAt": "2026-12-12T11:09:28+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "e3709ae35681111707e933bfc99a48f7cad7e85406a921c0dd6b7771a4d14e6b",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/saskatchewan/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/saskatchewan/"
+  },
+  "reg-ph-territories": {
+    "checkedAt": "2026-12-12T11:09:31+00:00",
+    "lastGood": {
+      "bytes": 193582,
+      "checkedAt": "2026-12-12T11:09:31+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "9798241ae48888b10b10000b3c8eb2369342faa3fa4317053cad772ceb95e884",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/territories-northwest-territories-nunavut-yukon/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/territories-northwest-territories-nunavut-yukon/"
+  },
+  "reg-phlang": {
+    "checkedAt": "2026-12-12T11:08:52+00:00",
+    "lastGood": {
+      "bytes": 208132,
+      "checkedAt": "2026-12-12T11:08:52+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "1cfef0a3026fe2af612f30e085c5a87eb970f51457dfc95f417ee8d55bbc14a0",
+      "url": "https://www.pharmacistsgatewaycanada.ca/before-you-start/language-requirements/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.pharmacistsgatewaycanada.ca/before-you-start/language-requirements/"
+  },
+  "reg-physio": {
+    "checkedAt": "2026-12-12T11:11:14+00:00",
+    "error": "robots.txt: Unrecognized robots.txt",
+    "lastGood": null,
+    "previous": null,
+    "status": "unavailable",
+    "url": "https://alliancept.org/"
+  },
+  "reg-pltech": {
+    "checkedAt": "2026-12-12T11:11:09+00:00",
+    "lastGood": {
+      "bytes": 62613,
+      "checkedAt": "2026-12-12T11:11:09+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "5e8855b8ad73ad367d1e92a6e65e9980f55f711ed7b44f2606bcc81ab12b100f",
+      "url": "https://www.skilledtradesontario.ca/trade-information/plumber/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.skilledtradesontario.ca/trade-information/plumber/"
+  },
+  "reg-ptfee": {
+    "checkedAt": "2026-12-12T11:11:14+00:00",
+    "error": "robots.txt: Unrecognized robots.txt",
+    "lastGood": null,
+    "previous": null,
+    "status": "unavailable",
+    "url": "https://alliancept.org/new-comparability-pathway/how-to-apply/fees-payment/"
+  },
+  "reg-ptreq": {
+    "checkedAt": "2026-12-12T11:11:14+00:00",
+    "error": "robots.txt: Unrecognized robots.txt",
+    "lastGood": null,
+    "previous": null,
+    "status": "unavailable",
+    "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-assessment-requirements/"
+  },
+  "reg-pttime": {
+    "checkedAt": "2026-12-12T11:11:14+00:00",
+    "error": "robots.txt: Unrecognized robots.txt",
+    "lastGood": null,
+    "previous": null,
+    "status": "unavailable",
+    "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-timelines/"
+  },
+  "reg-pya": {
+    "checkedAt": "2026-12-12T11:11:18+00:00",
+    "lastGood": {
+      "bytes": 55585,
+      "checkedAt": "2026-12-12T11:11:18+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "b31f7c880be819674270e202c85dedc0d349b4a9408879e5e5fb4b26ac51a6d5",
+      "url": "https://acpro-aocrp.ca/about-acpro/canadian-psychology-regulatory-organizations/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://acpro-aocrp.ca/about-acpro/canadian-psychology-regulatory-organizations/"
+  },
+  "reg-pyfaq": {
+    "checkedAt": "2026-12-12T11:11:24+00:00",
+    "lastGood": {
+      "bytes": 51501,
+      "checkedAt": "2026-12-12T11:11:24+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "e5f7d0c8eb7346aba6805697c7d422c4b72211a6bea02809ce6eb8b88ed3ab31",
+      "url": "https://acpro-aocrp.ca/internationally-educated-applicants/faqs/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://acpro-aocrp.ca/internationally-educated-applicants/faqs/"
+  },
+  "reg-pyint": {
+    "checkedAt": "2026-12-12T11:11:21+00:00",
+    "lastGood": {
+      "bytes": 56833,
+      "checkedAt": "2026-12-12T11:11:21+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "14b47ec9086cdcf9b11ec2f5cfcb86909ba578603831376922d9cb9ed268d902",
+      "url": "https://acpro-aocrp.ca/internationally-educated-applicants/application-process/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://acpro-aocrp.ca/internationally-educated-applicants/application-process/"
+  },
+  "reg-pyreq": {
+    "checkedAt": "2026-12-12T11:11:27+00:00",
+    "lastGood": {
+      "bytes": 61356,
+      "checkedAt": "2026-12-12T11:11:27+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "31fe0ea9d2c90059dc008eefa50c73e137537515856168e5be7f6c8a662ba600",
+      "url": "https://acpro-aocrp.ca/internationally-educated-applicants/jurisdictional-application-requirements/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://acpro-aocrp.ca/internationally-educated-applicants/jurisdictional-application-requirements/"
+  },
+  "reg-redc": {
+    "checkedAt": "2026-12-12T11:10:41+00:00",
+    "lastGood": {
+      "bytes": 11120,
+      "checkedAt": "2026-12-12T11:10:41+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "7c8d9fa62eec14a310d9f0e1ab45a7729f17529c575a12d9a6f74e6e318ea8f4",
+      "url": "https://red-seal.ca/eng/contact/contact.shtml"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://red-seal.ca/eng/contact/contact.shtml"
+  },
+  "reg-rede": {
+    "checkedAt": "2026-12-12T11:10:47+00:00",
+    "lastGood": {
+      "bytes": 6391,
+      "checkedAt": "2026-12-12T11:10:47+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "dc3b4b2dd9b598ad219a4d79c46128b5102587634b675d4ed5c4ba0caf8f91e9",
+      "url": "https://red-seal.ca/eng/trades/const-elect.shtml"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://red-seal.ca/eng/trades/const-elect.shtml"
+  },
+  "reg-redie": {
+    "checkedAt": "2026-12-12T11:10:59+00:00",
+    "lastGood": {
+      "bytes": 62873,
+      "checkedAt": "2026-12-12T11:10:59+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "2a7032fd08fb8a1c96a2de541236ef6edbe3b1fee7ac5166d1fc48c21df003a8",
+      "url": "https://www.skilledtradesontario.ca/experienced-workers/trade-equivalency-assessment/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.skilledtradesontario.ca/experienced-workers/trade-equivalency-assessment/"
+  },
+  "reg-redind": {
+    "checkedAt": "2026-12-12T11:10:51+00:00",
+    "lastGood": {
+      "bytes": 5735,
+      "checkedAt": "2026-12-12T11:10:51+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "e02313675c02721c306f93387a6b72b8ad73bd5d97fbbe304a8b126070d587b3",
+      "url": "https://red-seal.ca/eng/trades/indust-elect.shtml"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://red-seal.ca/eng/trades/indust-elect.shtml"
+  },
+  "reg-redp": {
+    "checkedAt": "2026-12-12T11:10:54+00:00",
+    "lastGood": {
+      "bytes": 5556,
+      "checkedAt": "2026-12-12T11:10:54+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "90434e72d5be46b612a218f4933e7f65619de6a37e66e13242c50e87e2a6e348",
+      "url": "https://red-seal.ca/eng/trades/plumber.shtml"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://red-seal.ca/eng/trades/plumber.shtml"
+  },
+  "reg-redr": {
+    "checkedAt": "2026-12-12T11:10:44+00:00",
+    "lastGood": {
+      "bytes": 3823,
+      "checkedAt": "2026-12-12T11:10:44+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "62990e46bb77bcdcfe10a9b55b0a101c3aab941edeadda156eaca1669ee46573",
+      "url": "https://red-seal.ca/eng/resources/register.shtml"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://red-seal.ca/eng/resources/register.shtml"
+  },
+  "reg-regabb": {
+    "checkedAt": "2026-12-12T11:11:59+00:00",
+    "lastGood": {
+      "bytes": 67472,
+      "checkedAt": "2026-12-12T11:11:59+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "ac8edd558263c85efc8006f53565d8ecb440ad8b6290e23a5cb2914159462468",
+      "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx"
+  },
+  "reg-rnrules": {
+    "checkedAt": "2026-12-12T11:12:20+00:00",
+    "lastGood": {
+      "bytes": 348246,
+      "checkedAt": "2026-12-12T11:12:20+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "434eebf20d8f89c045dfa7c6436706d0f7c9a82a8af14edb5150820e85d6b912",
+      "url": "https://www.ccrnr.ca/registered-nurses"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.ccrnr.ca/registered-nurses"
+  },
+  "reg-rns": {
+    "checkedAt": "2026-12-12T11:12:17+00:00",
+    "lastGood": {
+      "bytes": 139262,
+      "checkedAt": "2026-12-12T11:12:17+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "be75db9cd77f1de7d7c7b6aecb40c7a4fbbe3bcf8677428e66b6f4d109f306ab",
+      "url": "https://www.ccrnr.ca/our-members"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.ccrnr.ca/our-members"
+  },
+  "reg-roaci": {
+    "checkedAt": "2026-12-12T11:10:51+00:00",
+    "lastGood": {
+      "bytes": 49212,
+      "checkedAt": "2026-12-12T11:10:51+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "8051118f9a99cb2dbebcd0aa8a580e0ab810bbcc7ecbdc38b817a5b0fa1b89e0",
+      "url": "https://roac.ca/become-an-architect/examination-exac/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://roac.ca/become-an-architect/examination-exac/"
+  },
+  "reg-sktech": {
+    "checkedAt": "2026-12-12T11:11:02+00:00",
+    "lastGood": {
+      "bytes": 65954,
+      "checkedAt": "2026-12-12T11:11:02+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "ae53adeed1e0ec8926542935122b3f7c419ad6393e390fc93b67ba231536b732",
+      "url": "https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/"
+  },
+  "reg-swd": {
+    "checkedAt": "2026-12-12T11:13:33+00:00",
+    "lastGood": {
+      "bytes": 33019,
+      "checkedAt": "2026-12-12T11:13:33+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "fa9a2a3c8a372c100dcd53add38044781adf0ccb828b5733801c64c4579a2d19",
+      "url": "https://www.casw-acts.ca/en/regulation-association-education/regulatory-bodies"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.casw-acts.ca/en/regulation-association-education/regulatory-bodies"
+  },
+  "reg-swf": {
+    "checkedAt": "2026-12-12T11:13:23+00:00",
+    "lastGood": {
+      "bytes": 50831,
+      "checkedAt": "2026-12-12T11:13:23+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "a7a082a44e16e8ae94cceacd48ab0801679ac11c2957a1114f90c3b4f2e91dd6",
+      "url": "https://www.casw-acts.ca/en/internationally-educated/assessment-international-credentials-questions-and-answers"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.casw-acts.ca/en/internationally-educated/assessment-international-credentials-questions-and-answers"
+  },
+  "reg-ti": {
+    "checkedAt": "2026-12-12T11:14:45+00:00",
+    "lastGood": {
+      "bytes": 129104,
+      "checkedAt": "2026-12-12T11:14:45+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "782b1ff1e7734caa495a8a714386c7eb278cee2b2e3569d92945c13dda7de76a",
+      "url": "https://pathwaystoteach.ca/get-certified-to-teach"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://pathwaystoteach.ca/get-certified-to-teach"
+  },
+  "reg-ukn": {
+    "checkedAt": "2026-12-12T11:13:08+00:00",
+    "lastGood": {
+      "bytes": 272666,
+      "checkedAt": "2026-12-12T11:13:08+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "500bf6c3d59d8e545a30add53b5315e2726e3afb620cf254ec0535705293bcfe",
+      "url": "https://www.napra.ca/resources/national-statistics/"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://www.napra.ca/resources/national-statistics/"
+  },
+  "reg-ykd": {
+    "checkedAt": "2026-12-12T11:10:16+00:00",
+    "lastGood": {
+      "bytes": 91446,
+      "checkedAt": "2026-12-12T11:10:16+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "e902e9b479d8ab5f01a9b7fb54b19d02e1ca526fbffcf3991fe11f33322bd1e9",
+      "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-dentist-licence"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-dentist-licence"
+  },
+  "reg-ykp": {
+    "checkedAt": "2026-12-12T11:10:24+00:00",
+    "lastGood": {
+      "bytes": 90402,
+      "checkedAt": "2026-12-12T11:10:24+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "8665dc40df7bc26e8e406290a91ce065bd3532cc0234f2334f746d090791d83c",
+      "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-physiotherapist-certificate"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-physiotherapist-certificate"
+  },
+  "reg-ykph": {
+    "checkedAt": "2026-12-12T11:10:21+00:00",
+    "lastGood": {
+      "bytes": 85433,
+      "checkedAt": "2026-12-12T11:10:21+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "d56d2ac65008d357dc87e4737c41421a88d7d81343cf1b330d9ab0987b0ecaae",
+      "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-pharmacist-licence"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-pharmacist-licence"
+  },
+  "reg-ykpy": {
+    "checkedAt": "2026-12-12T11:10:28+00:00",
+    "lastGood": {
+      "bytes": 49816,
+      "checkedAt": "2026-12-12T11:10:28+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "7e280196e1341be365c40d7f8d2eb75c13fee68b02e33c39742c67f473d36976",
+      "url": "https://yukon.ca/en/doing-business/professional-licensing/practice-psychologist-yukon"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://yukon.ca/en/doing-business/professional-licensing/practice-psychologist-yukon"
+  },
+  "reg-ykteacher": {
+    "checkedAt": "2026-12-12T11:10:32+00:00",
+    "lastGood": {
+      "bytes": 69932,
+      "checkedAt": "2026-12-12T11:10:32+00:00",
+      "format": "html-text-links-v1",
+      "sha256": "fe47088208abbc499cc41b78515d0c1a1b6b9104b391de002bd605a72af0b218",
+      "url": "https://yukon.ca/en/employment/jobs-schools/apply-yukon-teacher-certificate"
+    },
+    "previous": null,
+    "status": "baseline",
+    "url": "https://yukon.ca/en/employment/jobs-schools/apply-yukon-teacher-certificate"
   },
   "statcan-cbf-2021": {
-    "checkedAt": "2026-12-12T10:52:07+00:00",
+    "checkedAt": "2026-12-12T11:14:54+00:00",
     "error": "HTTP 403",
     "lastGood": null,
     "previous": null,
@@ -1609,23 +2949,23 @@
     "url": "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/index2021-eng.cfm?year=21"
   },
   "statcan-noc-2021-v1.0": {
-    "checkedAt": "2026-12-12T10:52:00+00:00",
+    "checkedAt": "2026-12-12T11:12:12+00:00",
     "lastGood": {
       "bytes": 24587,
-      "checkedAt": "2026-12-12T10:52:00+00:00",
+      "checkedAt": "2026-12-12T11:12:12+00:00",
       "format": "html-text-links-v1",
       "sha256": "798dfbefcb65b7564e5abc0dffe246803e31254ff8abae02920b0a58fa35a026",
       "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1"
     },
     "previous": null,
-    "status": "baseline",
+    "status": "unchanged",
     "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1"
   },
   "statcan-tlac-guide": {
-    "checkedAt": "2026-12-12T10:45:43+00:00",
+    "checkedAt": "2026-12-12T11:12:09+00:00",
     "lastGood": {
       "bytes": 69616,
-      "checkedAt": "2026-12-12T10:45:43+00:00",
+      "checkedAt": "2026-12-12T11:12:09+00:00",
       "format": "html-text-links-v1",
       "sha256": "2e49aa3e9600381cdd23c7e1f13719f0ff0f2da100b4dbc32dd2eda92491e9cd",
       "url": "https://www.statcan.gc.ca/en/statistical-programs/document/3123_D1_V16"
@@ -1635,10 +2975,10 @@
     "url": "https://www.statcan.gc.ca/en/statistical-programs/document/3123_D1_V16"
   },
   "vancouver-area-guide-downtown": {
-    "checkedAt": "2026-12-12T10:42:26+00:00",
+    "checkedAt": "2026-12-12T11:09:35+00:00",
     "lastGood": {
       "bytes": 73029,
-      "checkedAt": "2026-12-12T10:42:26+00:00",
+      "checkedAt": "2026-12-12T11:09:35+00:00",
       "format": "html-text-links-v1",
       "sha256": "bfe0cbc6b63714f5ef404d2494c48bfc96175f9de6b0a1530aa86c7cdfbcb4b1",
       "url": "https://vancouver.ca/news-calendar/downtown.aspx"
@@ -1648,10 +2988,10 @@
     "url": "https://vancouver.ca/news-calendar/downtown.aspx"
   },
   "vancouver-area-guide-fairview": {
-    "checkedAt": "2026-12-12T10:42:29+00:00",
+    "checkedAt": "2026-12-12T11:09:39+00:00",
     "lastGood": {
       "bytes": 55571,
-      "checkedAt": "2026-12-12T10:42:29+00:00",
+      "checkedAt": "2026-12-12T11:09:39+00:00",
       "format": "html-text-links-v1",
       "sha256": "8c45e4e3d6093a1cbcd6f186b701be835e28289335e25be355d0e162514fe87a",
       "url": "https://vancouver.ca/news-calendar/fairview.aspx"
@@ -1661,10 +3001,10 @@
     "url": "https://vancouver.ca/news-calendar/fairview.aspx"
   },
   "vancouver-area-guide-grandview-woodland": {
-    "checkedAt": "2026-12-12T10:42:33+00:00",
+    "checkedAt": "2026-12-12T11:09:43+00:00",
     "lastGood": {
       "bytes": 59533,
-      "checkedAt": "2026-12-12T10:42:33+00:00",
+      "checkedAt": "2026-12-12T11:09:43+00:00",
       "format": "html-text-links-v1",
       "sha256": "b122637e0627212b9d629f5a2a34b35dd27f058a418ccde687f3425d5cd76268",
       "url": "https://vancouver.ca/news-calendar/grandview-woodland.aspx"
@@ -1674,10 +3014,10 @@
     "url": "https://vancouver.ca/news-calendar/grandview-woodland.aspx"
   },
   "vancouver-area-guide-hastings-sunrise": {
-    "checkedAt": "2026-12-12T10:42:36+00:00",
+    "checkedAt": "2026-12-12T11:09:47+00:00",
     "lastGood": {
       "bytes": 54390,
-      "checkedAt": "2026-12-12T10:42:36+00:00",
+      "checkedAt": "2026-12-12T11:09:47+00:00",
       "format": "html-text-links-v1",
       "sha256": "ef54ff847acc9c11b30aa682c05f0405d0401deb7726a2370e940aeb1e20c300",
       "url": "https://vancouver.ca/news-calendar/hastings-sunrise.aspx"
@@ -1687,10 +3027,10 @@
     "url": "https://vancouver.ca/news-calendar/hastings-sunrise.aspx"
   },
   "vancouver-area-guide-kensington-cedar-cottage": {
-    "checkedAt": "2026-12-12T10:42:40+00:00",
+    "checkedAt": "2026-12-12T11:09:50+00:00",
     "lastGood": {
       "bytes": 52401,
-      "checkedAt": "2026-12-12T10:42:40+00:00",
+      "checkedAt": "2026-12-12T11:09:50+00:00",
       "format": "html-text-links-v1",
       "sha256": "8aa576a36624c288a2cab37742c5f14e03ee6dbd0c7541c8bfc8a8fda4644bcc",
       "url": "https://vancouver.ca/news-calendar/kensington-cedar-cottage.aspx"
@@ -1700,10 +3040,10 @@
     "url": "https://vancouver.ca/news-calendar/kensington-cedar-cottage.aspx"
   },
   "vancouver-area-guide-kitsilano": {
-    "checkedAt": "2026-12-12T10:42:44+00:00",
+    "checkedAt": "2026-12-12T11:09:54+00:00",
     "lastGood": {
       "bytes": 55637,
-      "checkedAt": "2026-12-12T10:42:44+00:00",
+      "checkedAt": "2026-12-12T11:09:54+00:00",
       "format": "html-text-links-v1",
       "sha256": "33d70c59afe0027a088e6daba8a2dbf9b95240482f676ac7a0222ac44d8f4dee",
       "url": "https://vancouver.ca/news-calendar/kitsilano.aspx"
@@ -1713,10 +3053,10 @@
     "url": "https://vancouver.ca/news-calendar/kitsilano.aspx"
   },
   "vancouver-area-guide-marpole": {
-    "checkedAt": "2026-12-12T10:42:48+00:00",
+    "checkedAt": "2026-12-12T11:09:58+00:00",
     "lastGood": {
       "bytes": 55941,
-      "checkedAt": "2026-12-12T10:42:48+00:00",
+      "checkedAt": "2026-12-12T11:09:58+00:00",
       "format": "html-text-links-v1",
       "sha256": "ea206b5babb804b2881f9552e7729f36b054768c959a0b9278f13d345a4c7b4d",
       "url": "https://vancouver.ca/news-calendar/marpole.aspx"
@@ -1726,10 +3066,10 @@
     "url": "https://vancouver.ca/news-calendar/marpole.aspx"
   },
   "vancouver-area-guide-mount-pleasant": {
-    "checkedAt": "2026-12-12T10:42:51+00:00",
+    "checkedAt": "2026-12-12T11:10:01+00:00",
     "lastGood": {
       "bytes": 55289,
-      "checkedAt": "2026-12-12T10:42:51+00:00",
+      "checkedAt": "2026-12-12T11:10:01+00:00",
       "format": "html-text-links-v1",
       "sha256": "b6298d4fd99eb1fb2e286870106d792cdc78d73c0e27240913375b6661a3dfbb",
       "url": "https://vancouver.ca/news-calendar/mount-pleasant.aspx"
@@ -1739,10 +3079,10 @@
     "url": "https://vancouver.ca/news-calendar/mount-pleasant.aspx"
   },
   "vancouver-area-guide-renfrew-collingwood": {
-    "checkedAt": "2026-12-12T10:42:55+00:00",
+    "checkedAt": "2026-12-12T11:10:05+00:00",
     "lastGood": {
       "bytes": 54552,
-      "checkedAt": "2026-12-12T10:42:55+00:00",
+      "checkedAt": "2026-12-12T11:10:05+00:00",
       "format": "html-text-links-v1",
       "sha256": "9bb8937a45aa1cbc1348da5410c37fb8e2b2004f756d65bdcf6b22548bf030e4",
       "url": "https://vancouver.ca/news-calendar/renfrew.aspx"
@@ -1752,10 +3092,10 @@
     "url": "https://vancouver.ca/news-calendar/renfrew.aspx"
   },
   "vancouver-area-guide-west-end": {
-    "checkedAt": "2026-12-12T10:42:59+00:00",
+    "checkedAt": "2026-12-12T11:10:08+00:00",
     "lastGood": {
       "bytes": 57631,
-      "checkedAt": "2026-12-12T10:42:59+00:00",
+      "checkedAt": "2026-12-12T11:10:08+00:00",
       "format": "html-text-links-v1",
       "sha256": "75647f0b5c6bb9fc4ac83c5dc628dc8f360a75efc9b7b92b35520f2c74a39695",
       "url": "https://vancouver.ca/news-calendar/west-end.aspx"
@@ -1765,10 +3105,10 @@
     "url": "https://vancouver.ca/news-calendar/west-end.aspx"
   },
   "victoria-boundary-decisions-2022": {
-    "checkedAt": "2026-12-12T10:45:48+00:00",
+    "checkedAt": "2026-12-12T11:14:50+00:00",
     "lastGood": {
       "bytes": 50313,
-      "checkedAt": "2026-12-12T10:45:48+00:00",
+      "checkedAt": "2026-12-12T11:14:50+00:00",
       "format": "html-text-links-v1",
       "sha256": "616546efdfefc3fbfd6383a13334cdf97634bde0407d2b0beef66d780cb6a5d5",
       "url": "https://engage.victoria.ca/neighbourhood-boundaries"

@@ -7,8 +7,8 @@
   "latestRelease": "2026-12-01",
   "status": "current",
   "note": "Socrata lists an update on 2026-12-01. The stored release is dated 2026-12-01. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:04+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:04+00:00"
+  "checkedAt": "2026-12-12T11:17:04+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:04+00:00"
  },
  {
   "sourceId": "calgary-f9wk-wej9",
@@ -18,8 +18,8 @@
   "latestRelease": "2024-09-23",
   "status": "current",
   "note": "Socrata lists an update on 2024-09-23. The stored release is dated 2024-09-23. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:05+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:05+00:00"
+  "checkedAt": "2026-12-12T11:17:06+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:06+00:00"
  },
  {
   "sourceId": "calgary-kami-qbfh",
@@ -29,8 +29,8 @@
   "latestRelease": "2026-12-10",
   "status": "current",
   "note": "Socrata lists an update on 2026-12-10. The stored release is dated 2026-12-10. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:06+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:06+00:00"
+  "checkedAt": "2026-12-12T11:17:08+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:08+00:00"
  },
  {
   "sourceId": "calgary-msjx-5ygv",
@@ -40,8 +40,8 @@
   "latestRelease": "2024-09-26",
   "status": "current",
   "note": "Socrata lists an update on 2024-09-26. The stored release is dated 2024-09-26. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:06+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:06+00:00"
+  "checkedAt": "2026-12-12T11:17:09+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:09+00:00"
  },
  {
   "sourceId": "cmhc-rms-2026",
@@ -51,8 +51,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Newest workbook edition linked by the official CMHC catalog: 2026; stored edition: 2026.",
-  "checkedAt": "2026-12-12T10:50:01+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:01+00:00"
+  "checkedAt": "2026-12-12T11:17:10+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:10+00:00"
  },
  {
   "sourceId": "comm-kelowna",
@@ -62,7 +62,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:01+00:00",
+  "checkedAt": "2026-12-12T11:17:10+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -73,7 +73,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:01+00:00",
+  "checkedAt": "2026-12-12T11:17:10+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -84,7 +84,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "Climate normals 1991-2020: fixed 30-year period; the next set is not yet published.",
-  "checkedAt": "2026-12-12T10:50:01+00:00",
+  "checkedAt": "2026-12-12T11:17:10+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -95,8 +95,8 @@
   "latestRelease": "2023-06-23",
   "status": "current",
   "note": "Socrata lists an update on 2023-06-23. The stored release is dated 2023-06-23. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:07+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:07+00:00"
+  "checkedAt": "2026-12-12T11:17:12+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:12+00:00"
  },
  {
   "sourceId": "edmonton-9325-erna",
@@ -106,8 +106,8 @@
   "latestRelease": "2023-10-26",
   "status": "current",
   "note": "Socrata lists an update on 2023-10-26. The stored release is dated 2023-10-26. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:08+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:08+00:00"
+  "checkedAt": "2026-12-12T11:17:13+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:13+00:00"
  },
  {
   "sourceId": "edmonton-fhxi-cnhe",
@@ -117,8 +117,8 @@
   "latestRelease": "2026-11-28",
   "status": "current",
   "note": "Socrata lists an update on 2026-11-28. The stored release is dated 2026-11-28. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:08+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:08+00:00"
+  "checkedAt": "2026-12-12T11:17:13+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:13+00:00"
  },
  {
   "sourceId": "edmonton-gdd9-eqv9",
@@ -128,8 +128,8 @@
   "latestRelease": "2026-12-07",
   "status": "current",
   "note": "Socrata lists an update on 2026-12-07. The stored release is dated 2026-12-07. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:09+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:09+00:00"
+  "checkedAt": "2026-12-12T11:17:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:15+00:00"
  },
  {
   "sourceId": "edmonton-rw8s-vqrs",
@@ -139,8 +139,8 @@
   "latestRelease": "2023-10-26",
   "status": "current",
   "note": "Socrata lists an update on 2023-10-26. The stored release is dated 2023-10-26. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:09+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:09+00:00"
+  "checkedAt": "2026-12-12T11:17:16+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:16+00:00"
  },
  {
   "sourceId": "halifax-bus-stops",
@@ -150,8 +150,8 @@
   "latestRelease": "2026-12-06",
   "status": "current",
   "note": "Halifax lists an update on 2026-12-06. The stored release is dated 2026-12-06. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:10+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:10+00:00"
+  "checkedAt": "2026-12-12T11:17:16+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:16+00:00"
  },
  {
   "sourceId": "halifax-census-2021-profile",
@@ -163,7 +163,7 @@
   "note": "Statistics Canada lists this profile on 2022-12-15. Table 98-10-0014-01 confirms all 99 tract IDs and populations. The other nine Census measures still require the full profile archive.",
   "comparisonUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810001401",
   "comparisonTitle": "Tract populations · 98-10-0014-01",
-  "checkedAt": "2026-12-12T10:54:11+00:00",
+  "checkedAt": "2026-12-12T11:17:18+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -174,8 +174,8 @@
   "latestRelease": "2022-06-24",
   "status": "current",
   "note": "Halifax lists an update on 2022-06-24. The stored release is dated 2022-06-24. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:11+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:11+00:00"
+  "checkedAt": "2026-12-12T11:17:18+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:18+00:00"
  },
  {
   "sourceId": "halifax-community-facilities",
@@ -185,8 +185,8 @@
   "latestRelease": "2026-12-06",
   "status": "current",
   "note": "Halifax lists an update on 2026-12-06. The stored release is dated 2026-12-06. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:12+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:12+00:00"
+  "checkedAt": "2026-12-12T11:17:19+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:19+00:00"
  },
  {
   "sourceId": "halifax-community-locators",
@@ -196,8 +196,8 @@
   "latestRelease": "2026-12-06",
   "status": "current",
   "note": "Halifax lists an update on 2026-12-06. The stored release is dated 2026-12-06. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:12+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:12+00:00"
+  "checkedAt": "2026-12-12T11:17:19+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:19+00:00"
  },
  {
   "sourceId": "halifax-municipal-boundary-2021",
@@ -207,8 +207,8 @@
   "latestRelease": "2025-05-07",
   "status": "current",
   "note": "Halifax lists an update on 2025-05-07. The stored release is dated 2025-05-07. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:13+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:13+00:00"
+  "checkedAt": "2026-12-12T11:17:19+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:19+00:00"
  },
  {
   "sourceId": "halifax-parks",
@@ -218,8 +218,8 @@
   "latestRelease": "2026-12-06",
   "status": "current",
   "note": "Halifax lists an update on 2026-12-06. The stored release is dated 2026-12-06. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:13+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:13+00:00"
+  "checkedAt": "2026-12-12T11:17:20+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:20+00:00"
  },
  {
   "sourceId": "ircc-aip",
@@ -229,7 +229,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:09+00:00",
+  "checkedAt": "2026-12-12T11:17:20+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -240,7 +240,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:09+00:00",
+  "checkedAt": "2026-12-12T11:17:20+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -251,7 +251,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:09+00:00",
+  "checkedAt": "2026-12-12T11:17:20+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -262,8 +262,8 @@
   "latestRelease": "2026-11-23",
   "status": "current",
   "note": "IRCC directory and table read. Page modified 2026-11-23.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:21+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:21+00:00"
  },
  {
   "sourceId": "ircc-dli-institution-types",
@@ -273,8 +273,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:26+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:26+00:00"
  },
  {
   "sourceId": "ircc-doctors",
@@ -284,7 +284,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
+  "checkedAt": "2026-12-12T11:17:26+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -295,7 +295,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
+  "checkedAt": "2026-12-12T11:17:26+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -306,7 +306,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
+  "checkedAt": "2026-12-12T11:17:26+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -317,7 +317,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
+  "checkedAt": "2026-12-12T11:17:26+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -328,7 +328,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
+  "checkedAt": "2026-12-12T11:17:26+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -339,7 +339,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
+  "checkedAt": "2026-12-12T11:17:26+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -350,8 +350,8 @@
   "latestRelease": "2026-03-09",
   "status": "current",
   "note": "Read 1107 rows in the IRCC table dated 2026-03-09; its policy wording has a separate manual review.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:26+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:26+00:00"
  },
  {
   "sourceId": "ircc-pnp",
@@ -361,7 +361,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
+  "checkedAt": "2026-12-12T11:17:26+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -372,7 +372,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
+  "checkedAt": "2026-12-12T11:17:26+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -383,8 +383,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Dataset last modified 2026-11-17, same as our 2026-11-17 update; IRCC publishes monthly (about the 20th).",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:15+00:00"
+  "checkedAt": "2026-12-12T11:17:27+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:27+00:00"
  },
  {
   "sourceId": "ircc-pre-arrival",
@@ -394,7 +394,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
+  "checkedAt": "2026-12-12T11:17:27+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -405,7 +405,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
+  "checkedAt": "2026-12-12T11:17:27+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -416,7 +416,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
+  "checkedAt": "2026-12-12T11:17:27+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -427,7 +427,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
+  "checkedAt": "2026-12-12T11:17:27+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -438,7 +438,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
+  "checkedAt": "2026-12-12T11:17:27+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -449,7 +449,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
+  "checkedAt": "2026-12-12T11:17:27+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -460,7 +460,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:27+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -471,7 +471,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:27+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -482,7 +482,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:27+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -493,8 +493,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:30+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:30+00:00"
  },
  {
   "sourceId": "ircc-study-permits-province",
@@ -504,8 +504,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:30+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:30+00:00"
  },
  {
   "sourceId": "ircc-study-policy-attestation",
@@ -515,7 +515,7 @@
   "latestRelease": "2026-09-02",
   "status": "manual_update_required",
   "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:30+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -526,7 +526,7 @@
   "latestRelease": "2026-11-23",
   "status": "manual_update_required",
   "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:30+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -537,7 +537,7 @@
   "latestRelease": "2026-06-24",
   "status": "manual_update_required",
   "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:30+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -548,7 +548,7 @@
   "latestRelease": "2026-12-01",
   "status": "manual_update_required",
   "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:30+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -559,7 +559,7 @@
   "latestRelease": "2026-03-09",
   "status": "manual_update_required",
   "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:30+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -570,7 +570,7 @@
   "latestRelease": "2026-08-28",
   "status": "manual_update_required",
   "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:30+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -581,7 +581,7 @@
   "latestRelease": "2026-04-15",
   "status": "manual_update_required",
   "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:30+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -592,7 +592,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:30+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -603,8 +603,8 @@
   "latestRelease": "2025-12-15",
   "status": "current",
   "note": "2025-2027 is the newest edition on open.canada.ca and its file is unchanged since 2025-12-15 (dataset modified 2025-12-15). Outlooks are annual, usually published Nov-Dec.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:18+00:00"
+  "checkedAt": "2026-12-12T11:17:31+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:31+00:00"
  },
  {
   "sourceId": "jobbank-wages-2026",
@@ -614,8 +614,8 @@
   "latestRelease": "2026-11-18",
   "status": "current",
   "note": "2026 is the newest edition listed on open.canada.ca (dataset modified 2026-11-20). Editions are annual, usually Nov-Dec.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:19+00:00"
+  "checkedAt": "2026-12-12T11:17:31+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:31+00:00"
  },
  {
   "sourceId": "nrcan-cgn-study",
@@ -625,7 +625,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -636,7 +636,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -647,7 +647,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -658,7 +658,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -669,7 +669,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -680,7 +680,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -691,7 +691,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -702,7 +702,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -713,7 +713,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -724,7 +724,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -735,7 +735,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -746,7 +746,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -757,7 +757,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -768,7 +768,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -779,7 +779,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -790,7 +790,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T11:17:31+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -801,8 +801,8 @@
   "latestRelease": "2026-12-11",
   "status": "current",
   "note": "Quebec City lists an update on 2026-12-11. The stored release is dated 2026-12-11. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:32+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:32+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-1",
@@ -812,8 +812,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-2",
@@ -823,8 +823,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-3",
@@ -834,8 +834,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-4",
@@ -845,8 +845,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-5",
@@ -856,8 +856,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-6",
@@ -867,8 +867,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-7",
@@ -878,8 +878,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-8",
@@ -889,8 +889,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-9",
@@ -900,8 +900,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-2-1",
@@ -911,8 +911,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-2-2",
@@ -922,8 +922,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-2-3",
@@ -933,8 +933,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:14+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-3-1",
@@ -944,8 +944,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-3-2",
@@ -955,8 +955,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-3-3",
@@ -966,8 +966,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-3-4",
@@ -977,8 +977,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-3-5",
@@ -988,8 +988,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-3-6",
@@ -999,8 +999,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-3-7",
@@ -1010,8 +1010,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-4-1",
@@ -1021,8 +1021,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-4-2",
@@ -1032,8 +1032,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-4-3",
@@ -1043,8 +1043,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-4-4",
@@ -1054,8 +1054,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-4-5",
@@ -1065,8 +1065,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-4-6",
@@ -1076,8 +1076,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-5-1",
@@ -1087,8 +1087,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-5-2",
@@ -1098,8 +1098,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-5-3",
@@ -1109,8 +1109,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-5-4",
@@ -1120,8 +1120,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-5-5",
@@ -1131,8 +1131,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-6-1",
@@ -1142,8 +1142,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-6-2",
@@ -1153,8 +1153,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-6-3",
@@ -1164,8 +1164,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-6-4",
@@ -1175,8 +1175,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profile-6-5",
@@ -1186,8 +1186,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-profiles-2021",
@@ -1197,8 +1197,8 @@
   "latestRelease": "2026-10",
   "status": "current",
   "note": "The city lists all 35 profile PDFs for 2026-10. This comparison covers the indexed edition. Individual PDF content is monitored separately.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:33+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:33+00:00"
  },
  {
   "sourceId": "quebec-city-quartiers",
@@ -1208,8 +1208,8 @@
   "latestRelease": "2026-12-06",
   "status": "current",
   "note": "Quebec City lists an update on 2026-12-06. The stored release is dated 2026-12-06. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:34+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:34+00:00"
  },
  {
   "sourceId": "quebec-city-rtc-gtfs",
@@ -1219,8 +1219,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified 4,222 distinct boarding stops in the publisher feed valid 2026-12-11 to 2027-06-07. This compares feed periods and published versions. Service frequency is outside this check.",
-  "checkedAt": "2026-12-12T10:54:17+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:17+00:00"
+  "checkedAt": "2026-12-12T11:17:35+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:35+00:00"
  },
  {
   "sourceId": "quebec-city-selected-park-sites",
@@ -1230,8 +1230,8 @@
   "latestRelease": "2026-12-11",
   "status": "current",
   "note": "Quebec City lists an update on 2026-12-11. The stored release is dated 2026-12-11. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:17+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:17+00:00"
+  "checkedAt": "2026-12-12T11:17:35+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:35+00:00"
  },
  {
   "sourceId": "reg-ab-details",
@@ -1241,7 +1241,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1252,7 +1252,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1263,7 +1263,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1274,7 +1274,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1285,7 +1285,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1296,7 +1296,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1307,7 +1307,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1318,7 +1318,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1329,7 +1329,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1340,7 +1340,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1351,7 +1351,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1362,7 +1362,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1373,7 +1373,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1384,7 +1384,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1395,7 +1395,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1406,7 +1406,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1417,7 +1417,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1428,7 +1428,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1439,7 +1439,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1450,7 +1450,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1461,7 +1461,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1472,7 +1472,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1483,7 +1483,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1494,7 +1494,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1505,7 +1505,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1516,7 +1516,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1527,7 +1527,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1538,7 +1538,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1549,7 +1549,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1560,7 +1560,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1571,7 +1571,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1582,7 +1582,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1593,7 +1593,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1604,7 +1604,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1615,7 +1615,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1626,7 +1626,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1637,7 +1637,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1648,7 +1648,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1659,7 +1659,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1670,7 +1670,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1681,7 +1681,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1692,7 +1692,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1703,7 +1703,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1714,7 +1714,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1725,7 +1725,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1736,7 +1736,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1747,7 +1747,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1758,7 +1758,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1769,7 +1769,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1780,7 +1780,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1791,7 +1791,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1802,7 +1802,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1813,7 +1813,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1824,7 +1824,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1835,7 +1835,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1846,7 +1846,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1857,7 +1857,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1868,7 +1868,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1879,7 +1879,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1890,7 +1890,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1901,7 +1901,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1912,7 +1912,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1923,7 +1923,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1934,7 +1934,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1945,7 +1945,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1956,18 +1956,18 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-ece-yt",
   "title": "Apply for early childhood educator certification | Yukon.ca",
-  "ourPeriod": "Page read on 2026-12-12",
+  "ourPeriod": "Page updated 2026-08-13",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1978,7 +1978,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1989,7 +1989,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2000,7 +2000,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2011,7 +2011,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2022,7 +2022,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2033,7 +2033,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2044,7 +2044,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2055,7 +2055,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2066,7 +2066,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2077,7 +2077,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2088,7 +2088,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2099,7 +2099,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2110,7 +2110,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2121,7 +2121,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2132,7 +2132,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2143,7 +2143,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2154,7 +2154,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2165,7 +2165,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2176,7 +2176,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2187,7 +2187,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2198,7 +2198,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2209,7 +2209,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2220,7 +2220,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2231,7 +2231,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2242,7 +2242,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2253,7 +2253,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2264,7 +2264,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2275,7 +2275,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2286,7 +2286,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2297,7 +2297,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2308,7 +2308,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2319,7 +2319,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2330,7 +2330,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2341,7 +2341,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2352,7 +2352,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2363,7 +2363,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2374,7 +2374,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2385,7 +2385,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2396,7 +2396,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2407,7 +2407,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2418,7 +2418,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2429,7 +2429,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2440,7 +2440,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2451,7 +2451,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2462,7 +2462,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2473,7 +2473,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2484,7 +2484,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2495,7 +2495,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2506,7 +2506,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2517,7 +2517,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2528,7 +2528,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2539,7 +2539,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2550,7 +2550,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2561,7 +2561,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2572,7 +2572,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2583,7 +2583,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2594,7 +2594,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2605,7 +2605,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2616,7 +2616,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2627,7 +2627,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2638,7 +2638,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2649,7 +2649,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2660,7 +2660,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2671,7 +2671,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2682,7 +2682,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2693,7 +2693,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2704,7 +2704,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2715,7 +2715,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2726,7 +2726,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2737,7 +2737,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2748,7 +2748,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2759,7 +2759,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2770,7 +2770,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2781,7 +2781,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2792,7 +2792,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2803,7 +2803,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2814,7 +2814,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2825,7 +2825,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2836,7 +2836,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2847,62 +2847,62 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-ykd",
   "title": "Apply for a dentist licence | Yukon.ca",
-  "ourPeriod": "Page read on 2026-12-12",
+  "ourPeriod": "Page updated 2026-10-26",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-ykp",
   "title": "Apply for a physiotherapist certificate | Yukon.ca",
-  "ourPeriod": "Page read on 2026-12-12",
+  "ourPeriod": "Page updated 2025-09-11",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-ykph",
   "title": "Apply for a pharmacist licence | Yukon.ca",
-  "ourPeriod": "Page read on 2026-12-12",
+  "ourPeriod": "Page updated 2026-11-25",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-ykpy",
   "title": "Practice as a psychologist in the Yukon | Yukon.ca",
-  "ourPeriod": "Page read on 2026-12-12",
+  "ourPeriod": "Page updated 2026-11-23",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-ykteacher",
   "title": "Apply for a Yukon teacher certificate | Yukon.ca",
-  "ourPeriod": "Page read on 2026-12-12",
+  "ourPeriod": "Page updated 2026-04-13",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "checkedAt": "2026-12-12T11:17:35+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2913,8 +2913,8 @@
   "latestRelease": "2026-04-29",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-04-29); cube ends 2025-01-01.",
-  "checkedAt": "2026-12-12T10:50:23+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:23+00:00"
+  "checkedAt": "2026-12-12T11:17:36+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:36+00:00"
  },
  {
   "sourceId": "statcan-11-10-0104-01",
@@ -2924,8 +2924,8 @@
   "latestRelease": "2026-04-29",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-04-29); cube ends 2025-01-01.",
-  "checkedAt": "2026-12-12T10:50:23+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:23+00:00"
+  "checkedAt": "2026-12-12T11:17:36+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:36+00:00"
  },
  {
   "sourceId": "statcan-14-10-0292-01",
@@ -2935,8 +2935,8 @@
   "latestRelease": "2026-12-04",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-12-04); cube ends 2026-11-01.",
-  "checkedAt": "2026-12-12T10:50:24+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:24+00:00"
+  "checkedAt": "2026-12-12T11:17:37+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:37+00:00"
  },
  {
   "sourceId": "statcan-14-10-0441-01",
@@ -2946,8 +2946,8 @@
   "latestRelease": "2026-09-15",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-15); cube ends 2026-04-01.",
-  "checkedAt": "2026-12-12T10:50:24+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:24+00:00"
+  "checkedAt": "2026-12-12T11:17:37+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:37+00:00"
  },
  {
   "sourceId": "statcan-14-10-0444-01",
@@ -2957,8 +2957,8 @@
   "latestRelease": "2026-09-15",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-15); cube ends 2026-04-01.",
-  "checkedAt": "2026-12-12T10:50:24+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:24+00:00"
+  "checkedAt": "2026-12-12T11:17:39+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:39+00:00"
  },
  {
   "sourceId": "statcan-14-10-0459-01",
@@ -2968,8 +2968,8 @@
   "latestRelease": "2026-12-04",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-12-04); cube ends 2026-11-01.",
-  "checkedAt": "2026-12-12T10:50:25+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:25+00:00"
+  "checkedAt": "2026-12-12T11:17:39+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:39+00:00"
  },
  {
   "sourceId": "statcan-14-10-0462-01",
@@ -2979,8 +2979,8 @@
   "latestRelease": "2026-12-04",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-12-04); cube ends 2026-11-01.",
-  "checkedAt": "2026-12-12T10:50:25+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:25+00:00"
+  "checkedAt": "2026-12-12T11:17:40+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:40+00:00"
  },
  {
   "sourceId": "statcan-17-10-0148-01",
@@ -2990,8 +2990,8 @@
   "latestRelease": "2026-01-14",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-01-14); cube ends 2025-01-01.",
-  "checkedAt": "2026-12-12T10:50:25+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:25+00:00"
+  "checkedAt": "2026-12-12T11:17:40+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:40+00:00"
  },
  {
   "sourceId": "statcan-17-10-0155-01",
@@ -3001,8 +3001,8 @@
   "latestRelease": "2026-01-14",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-01-14); cube ends 2025-01-01.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:41+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:41+00:00"
  },
  {
   "sourceId": "statcan-18-10-0004-01",
@@ -3012,8 +3012,8 @@
   "latestRelease": "2026-11-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-11-16); cube ends 2026-10-01.",
-  "checkedAt": "2026-12-12T10:50:27+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:27+00:00"
+  "checkedAt": "2026-12-12T11:17:42+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:42+00:00"
  },
  {
   "sourceId": "statcan-37-10-0005-01",
@@ -3023,8 +3023,8 @@
   "latestRelease": "2026-09-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-16); cube ends 2026-01-01.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:42+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:42+00:00"
  },
  {
   "sourceId": "statcan-37-10-0006-01",
@@ -3034,8 +3034,8 @@
   "latestRelease": "2026-09-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-16); cube ends 2026-01-01.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:43+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:43+00:00"
  },
  {
   "sourceId": "statcan-37-10-0045-01",
@@ -3045,8 +3045,8 @@
   "latestRelease": "2026-09-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-16); cube ends 2026-01-01.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:43+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:43+00:00"
  },
  {
   "sourceId": "statcan-37-10-0279-01",
@@ -3056,8 +3056,8 @@
   "latestRelease": "2026-06-24",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-06-24); cube ends 2019-01-01.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:44+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:44+00:00"
  },
  {
   "sourceId": "statcan-37-10-0281-01",
@@ -3067,8 +3067,8 @@
   "latestRelease": "2026-06-24",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-06-24); cube ends 2022-01-01.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:44+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:44+00:00"
  },
  {
   "sourceId": "statcan-43-10-0022-01",
@@ -3078,8 +3078,8 @@
   "latestRelease": "2025-12-19",
   "status": "current",
   "note": "Matches StatCan's latest release (2025-12-19); cube ends 2023-01-01.",
-  "checkedAt": "2026-12-12T10:50:29+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:29+00:00"
+  "checkedAt": "2026-12-12T11:17:45+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:45+00:00"
  },
  {
   "sourceId": "statcan-43-10-0030-01",
@@ -3089,8 +3089,8 @@
   "latestRelease": "2025-12-08",
   "status": "current",
   "note": "Matches StatCan's latest release (2025-12-08); cube ends 2023-01-01.",
-  "checkedAt": "2026-12-12T10:50:30+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:30+00:00"
+  "checkedAt": "2026-12-12T11:17:45+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:45+00:00"
  },
  {
   "sourceId": "statcan-46-10-0092-01",
@@ -3100,30 +3100,30 @@
   "latestRelease": "2026-09-09",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-09); cube ends 2026-04-01.",
-  "checkedAt": "2026-12-12T10:50:30+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:30+00:00"
+  "checkedAt": "2026-12-12T11:17:45+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:45+00:00"
  },
  {
   "sourceId": "statcan-98-10-0002-01",
   "title": "Population and dwelling counts: Canada and census subdivisions (municipalities)",
   "ourPeriod": "2021 Census (May 2021)",
-  "latestPeriod": "2021 Census (May 2021)",
-  "latestRelease": null,
+  "latestPeriod": "2021-01-01",
+  "latestRelease": "2022-02-09",
   "status": "static",
-  "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:32+00:00"
+  "note": "Matches StatCan's latest release (2022-02-09); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
+  "checkedAt": "2026-12-12T11:17:47+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:47+00:00"
  },
  {
   "sourceId": "statcan-98-10-0003-01",
   "title": "Population and dwelling counts: Census metropolitan areas, census agglomerations and census subdivisions (municipalities)",
   "ourPeriod": "2021 Census",
-  "latestPeriod": "2021 Census",
-  "latestRelease": null,
+  "latestPeriod": "2021-01-01",
+  "latestRelease": "2022-02-09",
   "status": "static",
-  "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:32+00:00"
+  "note": "Matches StatCan's latest release (2022-02-09); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
+  "checkedAt": "2026-12-12T11:17:48+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:48+00:00"
  },
  {
   "sourceId": "statcan-98-10-0005-01",
@@ -3133,8 +3133,8 @@
   "latestRelease": "2022-02-09",
   "status": "static",
   "note": "Matches StatCan's latest release (2022-02-09); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:33+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:33+00:00"
+  "checkedAt": "2026-12-12T11:17:48+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:48+00:00"
  },
  {
   "sourceId": "statcan-98-10-0030-01",
@@ -3144,8 +3144,8 @@
   "latestRelease": "2022-04-27",
   "status": "static",
   "note": "Matches StatCan's latest release (2022-04-27); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:33+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:33+00:00"
+  "checkedAt": "2026-12-12T11:17:49+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:49+00:00"
  },
  {
   "sourceId": "statcan-98-10-0038-01",
@@ -3155,8 +3155,8 @@
   "latestRelease": "2022-04-27",
   "status": "static",
   "note": "Matches StatCan's latest release (2022-04-27); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:33+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:33+00:00"
+  "checkedAt": "2026-12-12T11:17:49+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:49+00:00"
  },
  {
   "sourceId": "statcan-98-10-0175-01",
@@ -3166,8 +3166,8 @@
   "latestRelease": "2022-08-17",
   "status": "static",
   "note": "Matches StatCan's latest release (2022-08-17); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:34+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:34+00:00"
+  "checkedAt": "2026-12-12T11:17:50+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:50+00:00"
  },
  {
   "sourceId": "statcan-98-10-0227-01",
@@ -3177,8 +3177,8 @@
   "latestRelease": "2022-08-17",
   "status": "static",
   "note": "Matches StatCan's latest release (2022-08-17); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:34+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:34+00:00"
+  "checkedAt": "2026-12-12T11:17:50+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:50+00:00"
  },
  {
   "sourceId": "statcan-98-10-0308-01",
@@ -3188,30 +3188,30 @@
   "latestRelease": "2022-10-26",
   "status": "static",
   "note": "Matches StatCan's latest release (2022-10-26); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:35+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:35+00:00"
+  "checkedAt": "2026-12-12T11:17:51+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:51+00:00"
  },
  {
   "sourceId": "statcan-98-10-0403-01",
   "title": "Occupation by major field of study (detailed, 4-digit): Canada",
   "ourPeriod": "2021 Census",
-  "latestPeriod": "2021 Census",
-  "latestRelease": null,
+  "latestPeriod": "2021-01-01",
+  "latestRelease": "2022-11-30",
   "status": "static",
-  "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": null
+  "note": "Matches StatCan's latest release (2022-11-30); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
+  "checkedAt": "2026-12-12T11:17:51+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:51+00:00"
  },
  {
   "sourceId": "statcan-98-10-0447-01",
   "title": "Occupation unit group by highest level of education, major field of study, age and gender: Canada, provinces and territories",
   "ourPeriod": "2021 Census",
-  "latestPeriod": "2021 Census",
-  "latestRelease": null,
+  "latestPeriod": "2021-01-01",
+  "latestRelease": "2022-11-30",
   "status": "static",
-  "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:35+00:00"
+  "note": "Matches StatCan's latest release (2022-11-30); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
+  "checkedAt": "2026-12-12T11:17:52+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:52+00:00"
  },
  {
   "sourceId": "statcan-98-10-0457-01",
@@ -3221,8 +3221,8 @@
   "latestRelease": "2022-11-30",
   "status": "static",
   "note": "Matches StatCan's latest release (2022-11-30); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:35+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:35+00:00"
+  "checkedAt": "2026-12-12T11:17:53+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:53+00:00"
  },
  {
   "sourceId": "statcan-cbf-2021",
@@ -3232,7 +3232,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "2021 Census boundary files: fixed vintage until the 2026 Census geography.",
-  "checkedAt": "2026-12-12T10:50:35+00:00",
+  "checkedAt": "2026-12-12T11:17:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3240,22 +3240,22 @@
   "title": "Classification of Instructional Programs (CIP) Canada 2021 Version 1.0",
   "ourPeriod": "CIP Canada 2021 Version 1.0",
   "latestPeriod": "CIP Canada 2021 Version 1.0",
-  "latestRelease": null,
+  "latestRelease": "2022-11-08",
   "status": "static",
-  "note": "Classification of Instructional Programs, Canada 2021 version 1.0: fixed classification vintage.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:36+00:00"
+  "note": "Verified 2,119 classes and their published hierarchy in CIP Canada 2021 version 1.0. Moving to a new classification requires review.",
+  "checkedAt": "2026-12-12T11:17:54+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:54+00:00"
  },
  {
   "sourceId": "statcan-cip-2021-alternative",
   "title": "Classification of Instructional Programs (CIP) Canada 2021 Version 1.0 — Alternative primary groupings",
   "ourPeriod": "CIP Canada 2021 Version 1.0",
   "latestPeriod": "CIP Canada 2021 Version 1.0",
-  "latestRelease": null,
+  "latestRelease": "2022-11-08",
   "status": "static",
-  "note": "Classification of Instructional Programs, Canada 2021 version 1.0: fixed classification vintage.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:37+00:00"
+  "note": "Verified 2,119 classes and their published hierarchy in CIP Canada 2021 version 1.0. Moving to a new classification requires review.",
+  "checkedAt": "2026-12-12T11:17:54+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:54+00:00"
  },
  {
   "sourceId": "statcan-noc-2021-v1.0",
@@ -3265,7 +3265,7 @@
   "latestRelease": null,
   "status": "static",
   "note": "NOC 2021 Version 1.0 classification: fixed until a new NOC version is published.",
-  "checkedAt": "2026-12-12T10:50:37+00:00",
+  "checkedAt": "2026-12-12T11:17:54+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3276,7 +3276,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "checkedAt": "2026-12-12T11:17:54+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3287,8 +3287,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:55+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:55+00:00"
  },
  {
   "sourceId": "study-durham-annual-report",
@@ -3298,8 +3298,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:56+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:56+00:00"
  },
  {
   "sourceId": "study-loyalist-privacy",
@@ -3309,8 +3309,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:57+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:57+00:00"
  },
  {
   "sourceId": "study-mohawk-bylaw",
@@ -3320,8 +3320,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:57+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:57+00:00"
  },
  {
   "sourceId": "study-nscc-campuses",
@@ -3331,8 +3331,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:58+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:58+00:00"
  },
  {
   "sourceId": "study-seneca-governance",
@@ -3342,8 +3342,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:59+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:59+00:00"
  },
  {
   "sourceId": "study-sheridan-legal",
@@ -3353,8 +3353,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:54:15+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
+  "checkedAt": "2026-12-12T11:17:59+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:17:59+00:00"
  },
  {
   "sourceId": "toronto-158-neighbourhoods",
@@ -3364,8 +3364,8 @@
   "latestRelease": "2026-11-24",
   "status": "current",
   "note": "Toronto lists an update on 2026-11-24. The stored release is dated 2026-11-24. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:17+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:17+00:00"
+  "checkedAt": "2026-12-12T11:18:00+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:00+00:00"
  },
  {
   "sourceId": "toronto-2021-neighbourhood-profiles",
@@ -3375,8 +3375,8 @@
   "latestRelease": "2023-10-06",
   "status": "current",
   "note": "Toronto lists an update on 2023-10-06. The stored release is dated 2023-10-06. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:18+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:18+00:00"
+  "checkedAt": "2026-12-12T11:18:00+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:00+00:00"
  },
  {
   "sourceId": "toronto-green-spaces",
@@ -3386,8 +3386,8 @@
   "latestRelease": "2026-11-24",
   "status": "current",
   "note": "Toronto lists an update on 2026-11-24. The stored release is dated 2026-11-24. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:18+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:18+00:00"
+  "checkedAt": "2026-12-12T11:18:01+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:01+00:00"
  },
  {
   "sourceId": "toronto-library-branches",
@@ -3397,8 +3397,8 @@
   "latestRelease": "2026-09-22",
   "status": "current",
   "note": "Toronto lists an update on 2026-09-22. The stored release is dated 2026-09-22. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:19+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:19+00:00"
+  "checkedAt": "2026-12-12T11:18:01+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:01+00:00"
  },
  {
   "sourceId": "toronto-recreation-facilities",
@@ -3408,8 +3408,8 @@
   "latestRelease": "2026-12-01",
   "status": "current",
   "note": "Toronto lists an update on 2026-12-01. The stored release is dated 2026-12-01. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:19+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:19+00:00"
+  "checkedAt": "2026-12-12T11:18:02+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:02+00:00"
  },
  {
   "sourceId": "toronto-ttc-merged-gtfs",
@@ -3419,8 +3419,8 @@
   "latestRelease": "2026-11-04",
   "status": "current",
   "note": "Toronto lists an update on 2026-11-04. The stored release is dated 2026-11-04. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:19+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:19+00:00"
+  "checkedAt": "2026-12-12T11:18:02+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:02+00:00"
  },
  {
   "sourceId": "vancouver-area-guide-downtown",
@@ -3430,7 +3430,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3441,7 +3441,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3452,7 +3452,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3463,7 +3463,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3474,7 +3474,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3485,7 +3485,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3496,7 +3496,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3507,7 +3507,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3518,7 +3518,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3529,7 +3529,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:44+00:00",
+  "checkedAt": "2026-12-12T11:18:02+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3540,8 +3540,8 @@
   "latestRelease": "2018-04-10",
   "status": "current",
   "note": "Vancouver lists an update on 2018-04-10. The stored release is dated 2018-04-10. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:20+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:20+00:00"
+  "checkedAt": "2026-12-12T11:18:03+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:03+00:00"
  },
  {
   "sourceId": "vancouver-community-centres",
@@ -3551,8 +3551,8 @@
   "latestRelease": "2020-11-19",
   "status": "current",
   "note": "Vancouver lists an update on 2020-11-19. The stored release is dated 2020-11-19. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:21+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:21+00:00"
+  "checkedAt": "2026-12-12T11:18:04+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:04+00:00"
  },
  {
   "sourceId": "vancouver-libraries",
@@ -3562,8 +3562,8 @@
   "latestRelease": "2020-11-19",
   "status": "current",
   "note": "Vancouver lists an update on 2020-11-19. The stored release is dated 2020-11-19. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:21+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:21+00:00"
+  "checkedAt": "2026-12-12T11:18:04+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:04+00:00"
  },
  {
   "sourceId": "vancouver-local-area-boundary",
@@ -3573,8 +3573,8 @@
   "latestRelease": "2023-06-24",
   "status": "current",
   "note": "Vancouver lists an update on 2023-06-24. The stored release is dated 2023-06-24. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:22+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:22+00:00"
+  "checkedAt": "2026-12-12T11:18:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:05+00:00"
  },
  {
   "sourceId": "vancouver-parks-polygon-representation",
@@ -3584,8 +3584,8 @@
   "latestRelease": "2026-12-07",
   "status": "current",
   "note": "Vancouver lists an update on 2026-12-07. The stored release is dated 2026-12-07. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:22+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:22+00:00"
+  "checkedAt": "2026-12-12T11:18:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:05+00:00"
  },
  {
   "sourceId": "vancouver-rapid-transit-stations",
@@ -3595,8 +3595,8 @@
   "latestRelease": "2023-02-22",
   "status": "current",
   "note": "Vancouver lists an update on 2023-02-22. The stored release is dated 2023-02-22. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:54:23+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:54:23+00:00"
+  "checkedAt": "2026-12-12T11:18:05+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:18:05+00:00"
  },
  {
   "sourceId": "victoria-bc-transit-stops",
@@ -3606,8 +3606,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "Verified 2,354 distinct boarding stops in the publisher feed valid 2026-12-10 to 2027-01-03. This compares feed periods and published versions. Service frequency is outside this check.",
-  "checkedAt": "2026-12-12T10:55:44+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:55:44+00:00"
+  "checkedAt": "2026-12-12T11:19:41+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:41+00:00"
  },
  {
   "sourceId": "victoria-boundary-decisions-2022",
@@ -3617,7 +3617,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:52:06+00:00",
+  "checkedAt": "2026-12-12T11:19:41+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3628,8 +3628,8 @@
   "latestRelease": "2023-11-29",
   "status": "current",
   "note": "The published features or CSV match the stored content fingerprint.",
-  "checkedAt": "2026-12-12T10:55:45+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:55:45+00:00"
+  "checkedAt": "2026-12-12T11:19:42+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:42+00:00"
  },
  {
   "sourceId": "victoria-census-2021-short",
@@ -3639,8 +3639,8 @@
   "latestRelease": "2023-11-29",
   "status": "current",
   "note": "The published features or CSV match the stored content fingerprint.",
-  "checkedAt": "2026-12-12T10:55:46+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:55:46+00:00"
+  "checkedAt": "2026-12-12T11:19:43+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:43+00:00"
  },
  {
   "sourceId": "victoria-community-facilities",
@@ -3650,8 +3650,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "The published features or CSV match the stored content fingerprint.",
-  "checkedAt": "2026-12-12T10:55:53+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:55:53+00:00"
+  "checkedAt": "2026-12-12T11:19:47+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:47+00:00"
  },
  {
   "sourceId": "victoria-neighbourhood-boundaries",
@@ -3661,8 +3661,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "The published features or CSV match the stored content fingerprint.",
-  "checkedAt": "2026-12-12T10:55:55+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:55:55+00:00"
+  "checkedAt": "2026-12-12T11:19:49+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:49+00:00"
  },
  {
   "sourceId": "victoria-parks-open-spaces",
@@ -3672,8 +3672,8 @@
   "latestRelease": null,
   "status": "current",
   "note": "The published features or CSV match the stored content fingerprint.",
-  "checkedAt": "2026-12-12T10:55:58+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:55:58+00:00"
+  "checkedAt": "2026-12-12T11:19:51+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:51+00:00"
  },
  {
   "sourceId": "winnipeg-bmi4-vvs2",
@@ -3683,8 +3683,8 @@
   "latestRelease": "2026-12-01",
   "status": "current",
   "note": "Socrata lists an update on 2026-12-01. The stored release is dated 2026-12-01. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:55:58+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:55:58+00:00"
+  "checkedAt": "2026-12-12T11:19:52+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:52+00:00"
  },
  {
   "sourceId": "winnipeg-bt47-pkkm",
@@ -3694,8 +3694,8 @@
   "latestRelease": "2026-12-01",
   "status": "current",
   "note": "Socrata lists an update on 2026-12-01. The stored release is dated 2026-12-01. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:55:59+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:55:59+00:00"
+  "checkedAt": "2026-12-12T11:19:55+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:55+00:00"
  },
  {
   "sourceId": "winnipeg-ckim-fid6",
@@ -3705,8 +3705,8 @@
   "latestRelease": "2020-12-07",
   "status": "current",
   "note": "Socrata lists an update on 2020-12-07. The stored release is dated 2020-12-07. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:55:59+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:55:59+00:00"
+  "checkedAt": "2026-12-12T11:19:56+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:56+00:00"
  },
  {
   "sourceId": "winnipeg-re9d-6c9j",
@@ -3716,8 +3716,8 @@
   "latestRelease": "2021-03-16",
   "status": "current",
   "note": "Socrata lists an update on 2021-03-16. The stored release is dated 2021-03-16. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:56:00+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:56:00+00:00"
+  "checkedAt": "2026-12-12T11:19:56+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:19:56+00:00"
  },
  {
   "sourceId": "winnipeg-transit-gtfs",
@@ -3727,8 +3727,8 @@
   "latestRelease": "2026-12-12",
   "status": "current",
   "note": "Verified 3,920 distinct boarding stops in the publisher feed valid 2026-09-06 to 2027-04-10. This compares feed periods and published versions. Service frequency is outside this check.",
-  "checkedAt": "2026-12-12T10:56:08+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:56:08+00:00"
+  "checkedAt": "2026-12-12T11:20:01+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:20:01+00:00"
  },
  {
   "sourceId": "winnipeg-tx3d-pfxq",
@@ -3738,7 +3738,7 @@
   "latestRelease": "2026-12-07",
   "status": "current",
   "note": "Socrata lists an update on 2026-12-07. The stored release is dated 2026-12-07. This check covers only the cited dataset and its release date.",
-  "checkedAt": "2026-12-12T10:56:08+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:56:08+00:00"
+  "checkedAt": "2026-12-12T11:20:02+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T11:20:02+00:00"
  }
 ]

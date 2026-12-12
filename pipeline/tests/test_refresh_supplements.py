@@ -54,6 +54,28 @@ class SupplementRefreshTests(unittest.TestCase):
         self.assertEqual(self.attempt()["status"], "updated")
         self.assertEqual(json.loads((self.target / "b.json").read_text())["value"], 43)
 
+    def test_changed_directory_that_loses_coverage_keeps_previous_success(self):
+        name = "familyServices.json"
+        job = Job("services", "Local directories", (), (name,))
+        before = (Path(__file__).resolve().parents[2] / "src/data" / name).read_bytes()
+        (self.target / name).write_bytes(before)
+        for place, key, replacement in [
+            ("banff", "hospitals", []), ("nanaimo", "hospitals", [" "]),
+            ("canmore", "hospitals", ["Unknown hospital"]), ("tofino", "childcare", 0),
+            ("tofino", "childcare", None), ("red-deer", "childcare", 0), ("whistler", "schools", 0),
+        ]:
+            with self.subTest(place=place, key=key, value=replacement):
+                changed = json.loads(before)
+                changed["places"][place][key] = replacement
+                (self.stage / name).write_text(json.dumps(changed))
+                record = self.attempt(job=job)
+                self.assertEqual(record["status"], "failed")
+                self.assertEqual(record["lastSuccessfulCheckAt"], self.previous["lastSuccessfulCheckAt"])
+                self.assertEqual((self.target / name).read_bytes(), before)
+        # Previously empty lists and unavailable counts remain distinct.
+        (self.stage / name).write_bytes(before)
+        self.assertEqual(self.attempt(job=job)["status"], "current")
+
     def test_do_not_mix_releases(self):
         job = Job("baskets", "Baskets", (), ("demo.json",))
         with self.assertRaises(ValueError):
