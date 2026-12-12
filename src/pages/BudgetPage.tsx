@@ -120,9 +120,11 @@ export default function BudgetPage() {
     </div>
   );
 
+  const [incomeRevision, setIncomeRevision] = useState(0);
   const [payrollReset, setPayrollReset] = useState(0);
   const clearAll = () => {
     setPayrollReset(x => x + 1);
+    setIncomeRevision(x => x + 1);
     setScenario(x => ({ ...DEFAULT_SCENARIO, placeId, student: x.student }));
     setFromLink(false);
     updateUrl({ noc: null, unit: null }, { replace: true });
@@ -205,6 +207,7 @@ export default function BudgetPage() {
               {s.student && studentData.error && <p role="alert">Student cost sources could not be loaded. Reload to see the full estimate.</p>}
             </div>
             <NumberField
+              key={incomeRevision}
               label="Household take-home income per month (net, after tax)"
               value={s.income}
               onChange={(v) => patch({ income: v })}
@@ -212,7 +215,7 @@ export default function BudgetPage() {
             />
             <Payroll key={`${payrollReset}-${s.household}`} code={place?.province} household={s.household}
               spending={result.missingRecurring.length ? null : result.monthlySpending}
-              apply={income => patch({ income })} />
+              apply={income => { patch({ income }); setIncomeRevision(x => x + 1); }} />
             {s.student && s.income !== null && studentData.data && <p className="field__hint">{studyReviewCurrent(studentData.data.sources.work) ? <>Eligible students can work off campus up to {studentData.data.workHours} hours per week during regular academic sessions. Separate conditions apply during scheduled breaks.</> : 'Check the current off-campus work limits for your application.'} <OfficialLink source={studentData.data.sources.work}>IRCC off-campus work rules</OfficialLink></p>}
             <NumberField label="Savings on arrival" value={s.savings} onChange={(v) => patch({ savings: v })} hint="Available savings before the one-time costs in step 3. Count each expense only once." />
           </div>

@@ -22,7 +22,7 @@ export function Payroll({ code, spending, household, apply }: Props) {
   const supported = code && supportsPayroll(code);
   const target = supported && spending !== null ? requiredGross(spending, code, year) : null;
   const estimates = salaries.map(s => s !== null && supported ? payroll(s, code, year) : null);
-  const total = estimates.every(e => e !== null) ? Math.round(estimates.reduce((sum, e) => sum + e.annual, 0) * 100 / 12) / 100 : null;
+  const total = estimates.every(e => e !== null) ? Math.round(estimates.reduce((sum, e) => sum + Math.round(e.annual * 100), 0) / 12) / 100 : null;
 
   return <div className="payroll">
     <Disclosure summary="Estimate take-home pay and the salary you need" variant="boxed">
