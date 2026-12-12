@@ -231,7 +231,16 @@ function LabourPanel({ core, place, series, seriesLoading }: { core: CoreData; p
   const ur = findMetric(core, ['lfs_unemployment_rate']);
   const er = findMetric(core, ['lfs_employment_rate']);
   const chg = findMetric(core, ['lfs_unemployment_rate_change_1y']);
-  const chgObs = chg ? core.obsIndex.get(place.id)?.get(chg.id) : undefined;
+  const observations = core.obsIndex.get(place.id);
+  const chgObs = chg ? observations?.get(chg.id) : undefined;
+  if (!seriesLoading && !series?.length && !observations?.has('lfs_unemployment_rate') && !observations?.has('lfs_employment_rate')) {
+    return (
+      <div className="ppanel">
+        <p className="ppanel__title">The local job market</p>
+        <MissingValue label="No local labour force rates" reason={`This snapshot has no Labour Force Survey series for ${place.name}.`} />
+      </div>
+    );
+  }
   const metric = which === 'lfs_unemployment_rate' ? ur : er;
   const s = findSeries(series, which);
   const basis = [

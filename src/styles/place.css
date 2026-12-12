@@ -9,14 +9,12 @@
 .place__body {
   padding-top: var(--s-5);
 }
-.municipal-overview {
-  display: grid;
-  gap: var(--s-3);
+.municipal-actions {
   margin-top: var(--s-5);
+  align-items: stretch;
 }
-.municipal-overview .cluster { align-items: stretch; }
 @media (max-width: 499.98px) {
-  .municipal-overview .btn { width: 100%; }
+  .municipal-actions .btn { width: 100%; }
 }
 
 /* ---- hero */
@@ -202,8 +200,17 @@
 
 /* ---- sections */
 /* html already pads anchor scrolling by the header height; add the sticky section nav. */
-.psec {
+.psec,
+.psubsection {
   scroll-margin-top: calc(var(--pnav-h) + 12px);
+}
+.psubsection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+:not(.psec__head) + .psubsection {
+  margin-top: var(--s-6);
 }
 .psec + .psec {
   margin-top: var(--s-8);

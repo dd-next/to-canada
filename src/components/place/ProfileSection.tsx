@@ -33,6 +33,17 @@ export function ProfileSection({ id, num, title, dek, aside, children, className
   );
 }
 
+/** Keep local evidence linkable within a numbered section. */
+export function ProfileSubsection({ id, title, dek, children, className }: Omit<ProfileSectionProps, 'num' | 'aside'>) {
+  return (
+    <section id={id} className={['psubsection', className].filter(Boolean).join(' ')} aria-labelledby={`${id}-h`}>
+      <h3 id={`${id}-h`} className="h3">{title}</h3>
+      {dek && <p className="ppanel__text">{dek}</p>}
+      {children}
+    </section>
+  );
+}
+
 export interface NavItem {
   id: string;
   label: string;

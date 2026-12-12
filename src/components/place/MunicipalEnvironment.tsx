@@ -1,6 +1,8 @@
-import './MunicipalEnvironment.css';
 import type { Place } from '../../types/contract';
 import evidence from '../../data/municipal-environment.json';
+import { MissingValue } from '../ui/EmptyState';
+import { ProfileSubsection } from './ProfileSection';
+import './MunicipalEnvironment.css';
 
 const provinces = {
   BC: {
@@ -21,22 +23,19 @@ const provinces = {
 
 export function MunicipalEnvironment({ place }: { place: Place }) {
   const code = place.province;
-  if (code !== 'BC' && code !== 'AB') return null;
+  if (code !== 'BC' && code !== 'AB') {
+    return <MissingValue label="No local climate data" reason={`This snapshot has no verified station match for ${place.name}.`} />;
+  }
   const province = provinces[code];
   const entry = evidence.find(row => row.id === place.id);
   const station = entry?.station;
   const air = entry?.aqhi ?? `https://weather.gc.ca/airquality/pages/provincial_summary/${code.toLowerCase()}_e.html`;
   return (
-    <section id="environment" className="psec municipal-environment" aria-labelledby="environment-h">
-      <header className="psec__head">
-        <div className="psec__titles">
-          <h2 id="environment-h" className="psec__title">Climate, air quality and wildfires</h2>
-          <p className="psec__dek">Sources checked December 12, 2026. Open the official reports for current conditions.</p>
-        </div>
-      </header>
+    <ProfileSubsection id="environment" title="Climate, air quality and wildfires"
+      dek="Sources checked December 12, 2026. Open the official reports for current conditions.">
       <div className="municipal-environment__columns">
         <div className="ppanel">
-          <h3 className="ppanel__title">Seasonal temperatures</h3>
+          <h4 className="ppanel__title">Seasonal temperatures</h4>
           {station ? (
             <>
               <p className="ppanel__text">Mean daily temperatures at the {station.name} composite station, 1991–2020.</p>
@@ -52,19 +51,19 @@ export function MunicipalEnvironment({ place }: { place: Place }) {
           )}
         </div>
         <div className="ppanel">
-          <h3 className="ppanel__title">Air quality</h3>
+          <h4 className="ppanel__title">Air quality</h4>
           <p className="ppanel__text">
             {entry?.aqhi ? 'Check the observation time and forecast before planning outdoor activity.' : 'No local forecast area matched by name. Check which areas report in the province.'}
           </p>
           <p><a href={air}>{entry?.aqhi ? place.name : province.name} Air Quality Health Index</a></p>
         </div>
         <div className="ppanel">
-          <h3 className="ppanel__title">Wildfires in {province.name}</h3>
+          <h4 className="ppanel__title">Wildfires in {province.name}</h4>
           <p className="ppanel__text">{province.summary}</p>
           <p className="ppanel__note">Provincial records cannot establish fire risk or smoke exposure at an address.</p>
           <p><a href={province.status}>Current wildfire status</a> · <a href={province.history}>{province.archive}</a></p>
         </div>
       </div>
-    </section>
+    </ProfileSubsection>
   );
 }

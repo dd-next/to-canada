@@ -83,16 +83,15 @@ function ShelterExample({ row }: { row: Affordability }) {
 }
 
 /** Both metropolitan and municipal profiles use the principal municipality here. */
-export function MunicipalHousing({ place, embedded = false }: { place: Place; embedded?: boolean }) {
+export function MunicipalHousing({ place }: { place: Place }) {
   const row = affordabilityFor(place);
   if (!row) return null;
   const { csd, nonResponsePercent, shortNonResponse, valueToIncome } = row;
   const profile = 'https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?Lang=E&DGUIDlist=' + csd.dguid;
   const csv = 'https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP,DF_CSD,1.3/A5.' + csd.dguid + '.1.1453+1466.4?format=csv';
-  const Heading = embedded ? 'h3' : 'h2';
   return (
-    <section className="ppanel census-housing" id={embedded ? 'affordability' : 'housing'} aria-labelledby="census-housing-h">
-      <Heading className="ppanel__title" id="census-housing-h">Household income and housing affordability</Heading>
+    <section className="ppanel census-housing" id="affordability" aria-labelledby="census-housing-h">
+      <h3 className="ppanel__title" id="census-housing-h">Household income and housing affordability</h3>
       <p className="ppanel__text">
         <strong>{csd.name} · CSD {csd.id}</strong> · 2021 municipal boundaries.
         In the 2021 Census, <strong>{formatPercent(row.burden)}</strong> of eligible households spent at least 30% of income on shelter.

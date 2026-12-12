@@ -1,10 +1,11 @@
 import { useCore } from '../../data/core';
+import { MissingValue } from '../ui/EmptyState';
 import { ButtonLink } from '../ui/Button';
 
 export function NeighbourhoodSection({ placeId, name }: { placeId: string; name: string }) {
   const { manifest } = useCore();
   const available = !!manifest.files[`neighbourhoods/${placeId}.json`];
-  if (!available) return null;
+  if (!available) return <MissingValue label="No neighbourhood profiles" reason={`This snapshot has no neighbourhood breakdown for ${name}.`} />;
   return (
     <div className="ppanel">
       <h3 className="h3">Find your corner of {name}.</h3>

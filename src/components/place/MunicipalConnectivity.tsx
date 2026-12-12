@@ -1,5 +1,6 @@
 import type { Place } from '../../types/contract';
 import estimates from '../../data/municipal-connectivity.json';
+import { ProfileSubsection } from './ProfileSection';
 
 export function MunicipalConnectivity({ place }: { place: Place }) {
   const row = estimates.find(item => item.csduid === place.geo.principalCsd?.id);
@@ -10,16 +11,9 @@ export function MunicipalConnectivity({ place }: { place: Place }) {
   };
 
   return (
-    <section id="connectivity" className="psec" aria-labelledby="connectivity-h">
-      <header className="psec__head">
-        <div className="psec__titles">
-          <h2 id="connectivity-h" className="psec__title">Home internet availability</h2>
-          <p className="psec__dek">
-            Estimated share of occupied homes in {place.name} with advertised speeds of at least
-            50 Mbps download and 10 Mbps upload. ISED and CRTC data released May 28, 2026.
-          </p>
-        </div>
-      </header>
+    <ProfileSubsection id="connectivity" title="Home internet availability"
+      dek={<>Estimated share of occupied homes in {place.name} with advertised speeds of at least
+        50 Mbps download and 10 Mbps upload. ISED and CRTC data released May 28, 2026.</>}>
       <div className="ppanel">
         <dl className="pdl">
           <dt>Wired or wireless</dt><dd>{share(row.combined)}</dd>
@@ -36,6 +30,6 @@ export function MunicipalConnectivity({ place }: { place: Place }) {
           Wired service counts in both figures. We exclude satellite and mobile service. The release gives no single observation date or measured speeds at individual homes.
         </p>
       </div>
-    </section>
+    </ProfileSubsection>
   );
 }

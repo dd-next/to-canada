@@ -1,6 +1,6 @@
 import type { Place } from '../../types/contract';
 import directory from '../../data/familyServices.json';
-import { ProfileSection } from './ProfileSection';
+import { ProfileSubsection } from './ProfileSection';
 
 const bc = 'https://catalogue.data.gov.bc.ca/dataset/';
 const careExamples: Record<string, [string, string, string]> = {
@@ -10,19 +10,19 @@ const careExamples: Record<string, [string, string, string]> = {
   lethbridge: ['Lethbridge Montessori School · Forestry Campus preschool', 'Provider website', 'https://lethbridgemontessori.ca/'],
 };
 
-export function FamilyServices({ place, num = '01' }: { place: Place; num?: string }) {
+export function FamilyServices({ place }: { place: Place }) {
   const record = directory.places[place.id as keyof typeof directory.places];
   if (!record) return null;
   const example = careExamples[place.id];
   const isBC = place.province === 'BC';
 
   return (
-    <ProfileSection id="family-services" num={num} title="Schools, child care and hospitals"
+    <ProfileSubsection id="family-services" title="Schools, child care and hospitals"
       dek={<>These listings use the locality name {place.name}. Addresses can fall outside the census boundary.</>}>
-      <div className="ppanel" style={{ marginBottom: 'var(--s-6)' }}>
+      <div className="ppanel">
         <div className="pstats" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' }}>
           <div>
-            <h3 className="ppanel__title">Schools</h3>
+            <h4 className="ppanel__title">Schools</h4>
             <p className="ppanel__text">{record.schools} {isBC
               ? `standard school listing${record.schools === 1 ? '' : 's'}`
               : 'listings offering elementary, junior high or senior high grades'}</p>
@@ -31,7 +31,7 @@ export function FamilyServices({ place, num = '01' }: { place: Place; num?: stri
               : <><a href={directory.abSchoolsUrl}>Alberta Education (XLSX)</a> · {directory.abSchools}</>}</p>
           </div>
           <div>
-            <h3 className="ppanel__title">Child care</h3>
+            <h4 className="ppanel__title">Child care</h4>
             {example ? <>
               <p className="ppanel__text">{example[0]}</p>
               <p className="ppanel__note">One example only. <a href={example[2]}>{example[1]}</a> · checked 2026-12-12</p>
@@ -41,7 +41,7 @@ export function FamilyServices({ place, num = '01' }: { place: Place; num?: stri
             </>}
           </div>
           <div>
-            <h3 className="ppanel__title">Hospitals</h3>
+            <h4 className="ppanel__title">Hospitals</h4>
             <p className="ppanel__text">{record.hospitals.join(', ') || 'No matching hospital listing. Other local care may be available.'}</p>
             <p className="ppanel__note">{isBC
               ? <><a href={bc + '383eaf98-afd7-436a-9556-67ecf14f64a7'}>Hospitals in BC</a> · {directory.bcHospitals}</>
@@ -52,6 +52,6 @@ export function FamilyServices({ place, num = '01' }: { place: Place; num?: stri
           Confirm school catchments, child care openings and current hospital services directly.
           Travel times and emergency coverage are unverified.</p>
       </div>
-    </ProfileSection>
+    </ProfileSubsection>
   );
 }

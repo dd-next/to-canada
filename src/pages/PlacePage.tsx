@@ -1,9 +1,8 @@
-import familyServices from '../data/familyServices.json';
-import islandRoutes from '../data/island-transit.json';
 import { useCallback, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { Occupation, Place, ProgramRecord, Series, WageTable } from '../types/contract';
 import type { JobSearchConfig } from '../adapters/jobs';
+import type { CoreData } from '../data/core';
 import { municipalPlaces, useExplorer } from '../data/explorer';
 import { affordabilitySources } from '../data/affordability';
 import { useJSON } from '../data/useJSON';
@@ -45,12 +44,10 @@ export default function PlacePage() {
   const { placeId = '' } = useParams();
   const core = useExplorer();
   const place = core.placeById.get(placeId);
-  if (place && municipalPlaces.has(place.id)) return <MunicipalProfile key={place.id} place={place} core={core} />;
-  return place ? <Profile key={place.id} place={place} /> : <PlaceNotFound id={placeId} />;
+  return place ? <Profile key={place.id} place={place} core={core} /> : <PlaceNotFound id={placeId} core={core} />;
 }
 
-function PlaceNotFound({ id }: { id: string }) {
-  const core = useExplorer();
+function PlaceNotFound({ id, core }: { id: string; core: CoreData }) {
   const matches = useMemo(() => searchPlaces(core.places, id.replace(/[-_+]+/g, ' '), 5), [core.places, id]);
   usePageTitle(`No profile for “${id}”`);
   return (
@@ -89,14 +86,15 @@ function PlaceNotFound({ id }: { id: string }) {
   );
 }
 
-function Profile({ place }: { place: Place }) {
-  const core = useExplorer();
+function Profile({ place, core }: { place: Place; core: CoreData }) {
+  const municipal = municipalPlaces.has(place.id);
   const [noc, setNoc] = useSearchParamState('noc');
   const occupations = useJSON<Occupation[]>('occupations.json');
   const occupation = useMemo(() => (noc ? (occupations.data?.find((o) => o.noc === noc) ?? null) : null), [noc, occupations.data]);
   const wages = useJSON<WageTable>(noc ? 'wages.json' : null);
   const jobs = useJSON<JobSearchConfig>('job_search.json');
-  const seriesState = useJSON<Series[]>(`series/${encodeURIComponent(place.id)}.json`);
+  const seriesPath = `series/${encodeURIComponent(place.id)}.json`;
+  const seriesState = useJSON<Series[]>(core.manifest.files[seriesPath] ? seriesPath : null);
   const series = seriesState.data;
   const showImm = hasImmigrationData(core);
   const showStudy = !!core.manifest.files['study/schools.json'];
@@ -104,12 +102,13 @@ function Profile({ place }: { place: Place }) {
   const index = useJSON<InsightSummary[]>(INDEX_PATH);
   const relatedIds = useMemo(() => (index.data ? index.data.filter((i) => i.relatedPlaceIds.includes(place.id)).map((i) => i.id) : null), [index.data, place.id]);
   const insights = useInsightFiles(relatedIds);
-  usePageTitle(`${place.name} — ${place.statLabel}`);
+  usePageTitle(municipal ? place.name : `${place.name} — ${place.statLabel}`);
   useScrollReset(place.id);
 
-  const showClimate = hasClimateData(core, series);
+  const showClimate = municipal || hasClimateData(core, series);
   const showPeople = hasPeopleData(core);
-  const showNeighbourhoods = !!core.manifest.files[`neighbourhoods/${place.id}.json`];
+  const hasNeighbourhoods = !!core.manifest.files[`neighbourhoods/${place.id}.json`];
+  const showNeighbourhoods = municipal || hasNeighbourhoods;
 
   const sections: NavItem[] = [
     { id: 'facts', label: 'Key facts' },
@@ -163,8 +162,16 @@ function Profile({ place }: { place: Place }) {
       </div>
       <SectionNav items={sections} label={`Sections of the ${place.name} profile`} />
       <div className="page place__body">
-        <ProfileSection id="facts" num={num('facts')} title="Key facts" dek={`The headline numbers for the ${place.statLabel}, each with its period, geography and source.`}>
-          <KeyFacts core={core} place={place} occupation={occupation} wages={wages.data} wagesLoading={wages.loading} onPickProfession={pickProfession} />
+        <ProfileSection id="facts" num={num('facts')} title="Key facts" dek={municipal
+          ? 'Population, commuting and housing use 2021 municipal boundaries. Rental surveys, budget benchmarks and wages can cover larger areas.'
+          : `The headline numbers for the ${place.statLabel}, each with its period, geography and source.`}>
+          <KeyFacts core={core} place={place} municipal={municipal} occupation={occupation} wages={wages.data} wagesLoading={wages.loading} onPickProfession={pickProfession} />
+          {municipal && (
+            <div className="cluster municipal-actions">
+              <ButtonLink to={`/?metric=municipal_population&place=${place.id}`} icon="map">Map municipal population</ButtonLink>
+              <ButtonLink to={`/jobs?area=${place.id}`}>Check local postings</ButtonLink>
+            </div>
+          )}
         </ProfileSection>
 
         <ProfileSection
@@ -173,7 +180,7 @@ function Profile({ place }: { place: Place }) {
           title="Where it sits"
           dek={`How ${place.name} compares with the other places that publish the same measure for the same period. Facts, not a score.`}
         >
-          <Tradeoffs core={core} place={place} />
+          <Tradeoffs core={core} place={place} municipal={municipal} />
         </ProfileSection>
 
         <ProfileSection
@@ -197,37 +204,54 @@ function Profile({ place }: { place: Place }) {
           <LicensingLookup noc={noc} province={place.province} placeId={place.id} />
         </ProfileSection>
 
-        <ProfileSection id="housing" num={num('housing')} title="Housing" dek="What a new lease costs, what sitting tenants pay, vacancy and how rent prices are moving.">
-          <HousingSection core={core} place={place} series={series} seriesLoading={seriesState.loading} />
-          <MunicipalHousing place={place} embedded />
+        <ProfileSection id="housing" num={num('housing')} title="Housing" dek={municipal
+          ? 'Rental surveys and census costs can cover different areas and periods.'
+          : 'What a new lease costs, what sitting tenants pay, vacancy and how rent prices are moving.'}>
+          {municipal
+            ? <MunicipalRents place={place} observations={core.obsIndex.get(place.id)} />
+            : <HousingSection core={core} place={place} series={series} seriesLoading={seriesState.loading} />}
+          <MunicipalHousing place={place} />
         </ProfileSection>
 
-        {showNeighbourhoods && <ProfileSection id="neighbourhoods" num={num('neighbourhoods')} title="Neighbourhoods" dek="Zoom in from the city to the places you might call home.">
-          <NeighbourhoodSection placeId={place.id} name={place.name} />
-        </ProfileSection>}
+        {showNeighbourhoods && (
+          <ProfileSection id="neighbourhoods" num={num('neighbourhoods')} title="Neighbourhoods"
+            dek={hasNeighbourhoods && 'Zoom in from the city to the places you might call home.'}>
+            <NeighbourhoodSection placeId={place.id} name={place.name} />
+          </ProfileSection>
+        )}
 
         <ProfileSection id="cost" num={num('cost')} title="Everyday costs" dek="Statistics Canada’s basic-basket benchmark for the area, scaled to your household.">
           <CostSection core={core} place={place} />
         </ProfileSection>
 
         {showClimate && (
-          <ProfileSection id="climate" num={num('climate')} title="Climate" dek="Thirty-year normals from the nearest long-record weather station.">
-            <ClimateSection core={core} place={place} series={series} />
+          <ProfileSection id="climate" num={num('climate')} title="Climate"
+            dek={!municipal && 'Thirty-year normals from the nearest long-record weather station.'}>
+            {municipal ? <MunicipalEnvironment place={place} /> : <ClimateSection core={core} place={place} series={series} />}
           </ProfileSection>
         )}
 
-        <HealthAccess place={place} num={num('health')} />
+        <HealthAccess place={place} num={num('health')}>
+          {municipal && <>
+            <FamilyServices place={place} />
+            <IslandTransit placeId={place.id} />
+            <MunicipalConnectivity place={place} />
+          </>}
+        </HealthAccess>
         <MunicipalSafety place={place} num={num('community-safety')} />
 
         {showPeople && (
-          <ProfileSection id="people" num={num('people')} title="People & language" dek="Who lives here, the languages they speak and how they get to work — Census 2021.">
-            <PeopleSection core={core} place={place} />
+          <ProfileSection id="people" num={num('people')} title="People & language" dek={municipal
+            ? 'Population and commuting within the 2021 municipal boundary.'
+            : 'Who lives here, the languages they speak and how they get to work — Census 2021.'}>
+            <PeopleSection core={core} place={place} municipal={municipal} />
           </ProfileSection>
         )}
 
         {showImm && (
-          <ProfileSection id="immigration" num={num('immigration')} title="Immigration" dek="New permanent residents who chose this destination, what happened five years on, and the programs that apply.">
-            <ImmigrationSection core={core} place={place} series={series} programs={programs} />
+          <ProfileSection id="immigration" num={num('immigration')} title="Immigration"
+            dek={!municipal && 'New permanent residents who chose this destination, what happened five years on, and the programs that apply.'}>
+            <ImmigrationSection core={core} place={place} series={series} programs={programs} municipal={municipal} />
           </ProfileSection>
         )}
 
@@ -238,46 +262,12 @@ function Profile({ place }: { place: Place }) {
           <PlaceFindings place={place} insights={insights.insights} loading={insights.loading || index.loading} />
         </ProfileSection>
 
-        <ProfileSection id="sources" num={num('sources')} title="Sources & methods" dek="Every source used on this page, with its dates.">
+        <ProfileSection id="sources" num={num('sources')} title="Sources & methods" dek={municipal
+          ? 'Sources for the profile measures. Local reports and directories are linked in their sections.'
+          : 'Every source used on this page, with its dates.'}>
           <PlaceSources core={core} sourceIds={sourceIds} missing={missing} />
         </ProfileSection>
       </div>
-    </div>
-  );
-}
-
-function MunicipalProfile({ place, core }: { place: Place; core: ReturnType<typeof useExplorer> }) {
-  const { places } = core;
-  usePageTitle(place.name);
-  useScrollReset(place.id);
-  const familyNumber = Object.hasOwn(islandRoutes, place.id) ? 2 : 1;
-  const healthNumber = Object.hasOwn(familyServices.places, place.id) ? familyNumber + 1 : familyNumber;
-  return (
-    <div className="page place__top">
-      <PlaceHero place={place} places={places} />
-      <section className="municipal-overview">
-        <h2 className="h2">What you can compare</h2>
-        <p className="dek">
-          Compare population, commuting and housing within 2021 municipal boundaries.
-          Rental surveys and budget benchmarks use the areas shown. Job outlooks and wages cover broader regions where available.
-        </p>
-        <div className="cluster">
-          <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
-          <ButtonLink to={'/jobs?area=' + place.id}>Check local postings</ButtonLink>
-        </div>
-      </section>
-      <LicensingLookup province={place.province} placeId={place.id} />
-      <MunicipalRents place={place} observations={core.obsIndex.get(place.id)} />
-      <MunicipalHousing place={place} />
-      <IslandTransit placeId={place.id} />
-      <FamilyServices place={place} num={String(familyNumber).padStart(2, '0')} />
-      <HealthAccess place={place} num={String(healthNumber).padStart(2, '0')} />
-      <ProfileSection id="study" num={String(healthNumber + 1).padStart(2, '0')} title="Study">
-        <PlaceStudy place={place} />
-      </ProfileSection>
-      <MunicipalEnvironment place={place} />
-      <MunicipalSafety place={place} num={String(healthNumber + 2).padStart(2, '0')} />
-      <MunicipalConnectivity place={place} />
     </div>
   );
 }

@@ -63,6 +63,7 @@ export function ObsStat({
 export interface KeyFactsProps {
   core: CoreData;
   place: Place;
+  municipal: boolean;
   occupation: Occupation | null;
   wages: WageTable | undefined;
   wagesLoading: boolean;
@@ -70,10 +71,10 @@ export interface KeyFactsProps {
 }
 
 /** The profile's headline numbers, each with period, geography qualifier and source. */
-export function KeyFacts({ core, place, occupation, wages, wagesLoading, onPickProfession }: KeyFactsProps) {
+export function KeyFacts({ core, place, municipal, occupation, wages, wagesLoading, onPickProfession }: KeyFactsProps) {
   const rent = findMetric(core, ['rent_asking_1br'], (m) => m.dims?.family === 'rent_asking' && m.dims?.unitType === '1 bedroom');
   const vacancy = findMetric(core, ['rent_vacancy_rate']);
-  const unemployment = findMetric(core, ['lfs_unemployment_rate']);
+  const labour = findMetric(core, [municipal ? 'jvws_vacancy_rate' : 'lfs_unemployment_rate']);
   const pr = findMetric(core, ['imm_pr_admissions']);
   const per1000 = findMetric(core, ['imm_pr_admissions_per_1000']);
   const perObs = per1000 ? core.obsIndex.get(place.id)?.get(per1000.id) : undefined;
@@ -89,19 +90,22 @@ export function KeyFacts({ core, place, occupation, wages, wagesLoading, onPickP
         <ObsStat core={core} place={place} metric={vacancy} label="Rental vacancy rate" />
       </li>
       <li>
-        <ObsStat core={core} place={place} metric={unemployment} label="Unemployment rate" />
+        <ObsStat core={core} place={place} metric={labour} label={municipal ? 'Job vacancy rate' : 'Unemployment rate'} />
       </li>
       <li>
         <WageFact place={place} occupation={occupation} wages={wages} loading={wagesLoading} onPick={onPickProfession} />
       </li>
-      <li>
-        <ClimateFact core={core} place={place} jan={jan} jul={jul} />
-      </li>
-      <li>
-        <ObsStat core={core} place={place} metric={pr} label="New permanent residents">
-          {hasValue(perObs) && per1000 && <p className="pfacts__extra num">{formatValue(perObs.value, per1000.unit, 1)} residents</p>}
-        </ObsStat>
-      </li>
+      {municipal ? <>
+        <li><ObsStat core={core} place={place} metric={core.metricById.get('municipal_transit_share')} /></li>
+        <li><ObsStat core={core} place={place} metric={core.metricById.get('household_income_after_tax')} /></li>
+      </> : <>
+        <li><ClimateFact core={core} place={place} jan={jan} jul={jul} /></li>
+        <li>
+          <ObsStat core={core} place={place} metric={pr} label="New permanent residents">
+            {hasValue(perObs) && per1000 && <p className="pfacts__extra num">{formatValue(perObs.value, per1000.unit, 1)} residents</p>}
+          </ObsStat>
+        </li>
+      </>}
     </ul>
   );
 }
