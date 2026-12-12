@@ -1,0 +1,90 @@
+{
+  "retrieved": "2026-12-12",
+  "bcSchools": "2026-12-11",
+  "bcCare": "2026-11-20",
+  "bcHospitals": "2026-12-01",
+  "abSchools": "2026-11-17",
+  "abSchoolsUrl": "https://education.alberta.ca/media/1626669/authority_and_school.xlsx",
+  "places": {
+    "nanaimo": {
+      "schools": 34,
+      "childcare": 178,
+      "hospitals": [
+        "Nanaimo Regional General Hospital"
+      ]
+    },
+    "tofino": {
+      "schools": 1,
+      "childcare": 1,
+      "hospitals": [
+        "Tofino General Hospital"
+      ]
+    },
+    "ucluelet": {
+      "schools": 2,
+      "childcare": 2,
+      "hospitals": []
+    },
+    "courtenay": {
+      "schools": 10,
+      "childcare": 46,
+      "hospitals": [
+        "North Island Hospital Comox Valley"
+      ]
+    },
+    "campbell-river": {
+      "schools": 16,
+      "childcare": 54,
+      "hospitals": [
+        "North Island Hospital Campbell River and District"
+      ]
+    },
+    "squamish": {
+      "schools": 11,
+      "childcare": 41,
+      "hospitals": [
+        "Squamish General Hospital"
+      ]
+    },
+    "whistler": {
+      "schools": 5,
+      "childcare": 8,
+      "hospitals": []
+    },
+    "kamloops": {
+      "schools": 38,
+      "childcare": 130,
+      "hospitals": [
+        "Royal Inland Hospital"
+      ]
+    },
+    "banff": {
+      "schools": 2,
+      "childcare": null,
+      "hospitals": [
+        "Mineral Springs Hospital"
+      ]
+    },
+    "canmore": {
+      "schools": 7,
+      "childcare": null,
+      "hospitals": [
+        "Canmore General Hospital"
+      ]
+    },
+    "red-deer": {
+      "schools": 51,
+      "childcare": null,
+      "hospitals": [
+        "Red Deer Regional Hospital Centre"
+      ]
+    },
+    "lethbridge": {
+      "schools": 61,
+      "childcare": null,
+      "hospitals": [
+        "Chinook Regional Hospital"
+      ]
+    }
+  }
+}
