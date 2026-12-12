@@ -12,6 +12,7 @@ try {
   buildSync({ stdin: { contents: `
     export * from './src/components/budget/scenario';
     export * from './src/lib/layers';
+    export { formatPeriod } from './src/lib/format';
     export { scoreCity, findCities, defaults } from './src/model/finder';
     export { index as coreIndex } from './src/data/core';
     export * from './src/lib/navigation';
@@ -20,7 +21,7 @@ try {
   `, resolveDir: process.cwd(), loader: 'ts' }, outfile: join(out, 'checks.mjs'),
   bundle: true, format: 'esm', platform: 'node', define: { 'import.meta.env': '{}' }, logLevel: 'error' });
   const { scoreCity, findCities, defaults, coreIndex, DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo, mbmCaveat, buildModel,
-    mbmScale, buildLayerCatalog, resolveLayer, buildMeasures, buildMetricLayer, buildWageLayer, buildRentShareLayer, bestWorst, withNavigationContext } = await import(join(out, 'checks.mjs'));
+    mbmScale, buildLayerCatalog, resolveLayer, buildMeasures, buildMetricLayer, buildWageLayer, buildRentShareLayer, bestWorst, withNavigationContext, formatPeriod } = await import(join(out, 'checks.mjs'));
   const recipient = { ...DEFAULT_SCENARIO, income: 9000, savings: 100000, noc: '21231',
     rent: { key: 'toronto|1 bedroom', value: 999 }, mbm: { food: 700 }, user: { childcare: 2000 }, oneTime: { travel: 4000 } };
   const sender = { ...DEFAULT_SCENARIO, placeId: 'toronto', household: 2, unit: '2 bedroom', noc: '31301' };
@@ -164,6 +165,14 @@ try {
   delete wageTable.metadata;
   assert.equal(buildWageLayer(wageTable, { noc: '31301', title: 'Registered nurses' }, chosen).data.get('toronto').period, null);
   ok('individual wage periods and units survive; edition never substitutes missing metadata');
+
+  const wagePeriods = '2021; 2024-2025; 2025';
+  assert.equal(formatPeriod(wagePeriods), wagePeriods);
+  assert.equal(formatPeriod('2024-2025 (survey data; updated 2026-11-18)'), '2024-2025 (survey data; updated 2026-11-18)');
+  assert.equal(formatPeriod('2025-Q4 to 2026-Q2 (quarterly)'), 'Q4 2025 to Q2 2026 (quarterly)');
+  assert.equal(formatPeriod('2026-11-18'), 'Nov 18, 2026');
+  assert.equal(formatPeriod('2024-2025'), '2024–2025');
+  ok('freshness labels retain all wage periods, publisher notes and dates');
 
   assert.equal(mbmScale(60000, 5, 5), 60000);
   assert.equal(mbmScale(60000, 1, 4), 30000);
