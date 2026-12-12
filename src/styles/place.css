@@ -509,6 +509,7 @@ ul.ppanel__text {
 .pwork__col .ppanel + .ppanel,
 .phousing__main .ppanel + .ppanel,
 .phousing__side .ppanel + .ppanel,
+.pclimate__main .ppanel + .ppanel,
 .pclimate__side .ppanel + .ppanel,
 .pimm__main .ppanel + .ppanel {
   margin-top: 0;

@@ -50,7 +50,7 @@ export function Stat({
 }: StatProps) {
   const missing = value === null || value === undefined || !Number.isFinite(value);
   const { number, suffix } = splitValue(value ?? null, unit, decimals, { compact });
-  const cautions = qualityNotes(flags).filter((n) => !n.startsWith('Published as an annual'));
+  const cautions = qualityNotes(badges ? flags?.filter((f) => f !== 'use_with_caution') : flags).filter((n) => !n.startsWith('Published as an annual'));
   return (
     <div className={['stat', `stat--${size}`, missing && 'stat--missing', className].filter(Boolean).join(' ')}>
       <div className="stat__label label">{label}</div>

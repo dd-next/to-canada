@@ -109,7 +109,7 @@ function layoutFor(width: number, groups: ClimateGroup[], hasPrecip: boolean): L
   const cols = multi ? (width >= 940 ? 3 : width >= 580 ? 2 : 1) : 1;
   const gapX = multi ? 28 : 0;
   const gapY = multi ? 26 : 0;
-  const titleH = multi ? 26 : 22;
+  const titleH = multi ? 26 : 28;
   const tH = multi ? (cols === 1 ? 150 : 132) : width < 520 ? 170 : 200;
   const pH = hasPrecip ? (multi ? 52 : 84) : 0;
   const precipGap = hasPrecip ? (multi ? 22 : 34) : 0;
@@ -315,7 +315,7 @@ function Panel({
           {accent && <tspan fill={accent}> ●</tspan>}
         </text>
       ) : (
-        <text className="ct-axis-title" x={0} y={10}>
+        <text className="ct-axis-title" x={4} y={14}>
           Temperature, °C
         </text>
       )}
@@ -349,7 +349,7 @@ function Panel({
 
       {hasPrecip && (
         <>
-          <text className="ct-axis-title" x={0} y={pTop - (multi ? 8 : 10)}>
+          <text className="ct-axis-title" x={4} y={pTop - (multi ? 8 : 10)}>
             {precipLabel}, mm
           </text>
           {pScale.ticks.map((t) => (

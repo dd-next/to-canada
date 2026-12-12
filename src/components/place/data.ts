@@ -79,7 +79,8 @@ export function rankSentence(c: Comparable): string {
   const n = upper ? c.lower : c.higher;
   const word = upper ? 'higher' : 'lower';
   const tie = c.ties > 0 ? `, the same as ${c.ties === 1 ? '1 other' : `${c.ties} others`}` : '';
-  return `${word} than in ${n} of the ${others} other places with data${tie}`;
+  const count = n === others ? `all ${others}` : `${n} of the ${others}`;
+  return `${word} than in ${count} other places with data${tie}`;
 }
 
 export const rankLabel = (c: Comparable) => `${ordinal(c.rank)} of ${c.peers.length} · ${defaultAscending(c.metric) ? 'lowest' : 'highest'} first`;

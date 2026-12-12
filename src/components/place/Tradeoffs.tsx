@@ -43,7 +43,7 @@ const LABELS: Record<string, string> = {
   cost_mbm_total: 'The basic-basket cost (reference household)',
   lfs_unemployment_rate: 'The unemployment rate',
   lfs_employment_rate: 'The employment rate',
-  imm_pr_admissions_per_1000: 'New permanent residents per 1,000 residents',
+  imm_pr_admissions_per_1000: 'The number of new permanent residents per 1,000 residents',
   commute_transit_share: 'The share commuting by public transit',
   municipal_transit_share: 'The share of municipal commuters using public transit',
   lang_french_knowledge: 'The share who can speak French',
@@ -92,6 +92,7 @@ export function Tradeoffs({ core, place, municipal }: { core: CoreData; place: P
                 <p className="trade__label">{SHORT[m.id] ?? m.shortLabel}</p>
                 <p className="trade__value num">{formatMetric(c.own.value, m)}</p>
                 <p className="trade__sentence">{sentence}</p>
+                {geoQualifier(c.own) && <p className="trade__sentence">{geoQualifier(c.own)}</p>}
                 <p className="trade__rank mono">
                   {rankLabel(c)}
                   {href && (

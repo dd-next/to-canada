@@ -59,22 +59,29 @@ export function SectionNav({ items, label }: { items: NavItem[]; label: string }
       .split('|')
       .map((id) => document.getElementById(id))
       .filter((e): e is HTMLElement => !!e);
-    const visible = new Map<string, number>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) visible.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : Infinity);
-        let best: string | null = null;
-        let bestTop = Infinity;
-        for (const [id, top] of visible) if (top !== Infinity && Math.abs(top) < Math.abs(bestTop)) {
-          best = id;
-          bestTop = top;
+    // Vertical percentage margins resolve against viewport width. Use a narrow
+    // band near the top third of the viewport, even on wide screens.
+    let io: IntersectionObserver;
+    const observe = () => {
+      io?.disconnect();
+      const bottom = Math.max(0, window.innerHeight - Math.max(150, Math.round(window.innerHeight * 0.35)));
+      const visible = new Set<Element>();
+      io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target);
+          else visible.delete(e.target);
         }
-        if (best) setCurrent(best);
-      },
-      { rootMargin: '-120px 0px -55% 0px', threshold: 0 },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+        const active = els.filter((el) => visible.has(el)).at(-1);
+        if (active) setCurrent(active.id);
+      }, { rootMargin: `-100px 0px -${bottom}px 0px`, threshold: 0 });
+      els.forEach((el) => io.observe(el));
+    };
+    observe();
+    window.addEventListener('resize', observe);
+    return () => {
+      window.removeEventListener('resize', observe);
+      io.disconnect();
+    };
   }, [key]);
 
   useEffect(() => {

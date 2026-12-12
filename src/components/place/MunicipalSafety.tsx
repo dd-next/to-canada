@@ -84,6 +84,7 @@ export function MunicipalSafety({ place, num }: { place: Place; num: string }) {
         <div className="pclimate__side">
           <div className="ppanel">
             <h3 className="ppanel__title">{safetyYear} compared with Canada</h3>
+            <p className="ppanel__note">{area.label}</p>
             <dl className="safety__figures">
               {safetyIndices.map(({ option, id }, i) => {
                 const delta = area.data.change[i];

@@ -31,7 +31,8 @@ export function coverageLine(place: Place): string {
         : level === 'cma'
           ? 'the whole census metropolitan area (CMA)'
           : `the ${place.statLabel}`;
-  return list ? `The main figures cover ${area}, including ${list}.` : `The main figures cover ${area}.`;
+  const coverage = list ? `The main figures cover ${area}, including ${list}.` : `The main figures cover ${area}.`;
+  return level === 'cma' || level === 'ca' ? `${coverage} Check each card for figures covering a different area.` : coverage;
 }
 
 export function PlaceHero({ place, places }: { place: Place; places: Place[] }) {
