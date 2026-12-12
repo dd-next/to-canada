@@ -31,8 +31,10 @@ By accessing them you agree to the [ONS Terms of Use](https://ons-sqo.ca/ons-ter
   clearly identify broader rental survey areas and [provincial health data](docs/HEALTH_ACCESS.md).
 * **Find My City** (`/find-my-city`) — adjust a household budget and weights
   for the selected profession, public transit and winter climate. Each result
-  explains the score and missing inputs. The default ranking covers 26 of 31
-  core profiles. The other 112 lack comparable household benchmarks.
+  explains the score and missing inputs. The default budget ranks 36 of 143 places
+  (26 core and 10 extended profiles). The other 107 lack complete budget inputs.
+  Transit scoring uses the full census metropolitan area (CMA) where available
+  and labels principal municipality fallbacks.
 * **Occupation profiles** (`/jobs/occupation/:noc?place=<placeId>`) — new: for one
   NOC 2021 unit group, ESDC's 3-year **employment outlook** (Very limited to Very
   good) for the chosen place's economic region and for every place, Job Bank wages,

@@ -332,7 +332,8 @@ try {
   ok('municipal Study rates rank separately while CMHC comparisons stay metropolitan');
   const cma = household.find(c => c.place.id === 'nanaimo');
   assert.equal(household.length, 143);
-  assert.ok(covered.length > 26);
+  assert.equal(covered.length, 36);
+  assert.equal(covered.filter(c => !snapshot.placeById.has(c.place.id)).length, 10);
   assert.equal(cma.model.mbm[0].obs.geo.id, '49');
   assert.equal(cma.model.rent.sourced.geo.dguid, '2021S0503938');
   assert.equal(cma.transit.geo.dguid, '2021A00055921007');
@@ -340,7 +341,15 @@ try {
   assert.equal(newPlaces.find(c => c.place.id === 'campbellton').model.mbm[0].obs, null);
   assert.ok(newPlaces.some(c => c.reason?.includes('Rent') && c.model.mbm[0].obs));
   assert.ok(covered.every(c => c.model.result.missingRequiredRecurring.length === 0));
-  assert.ok(household.every(c => c.transit?.period === '2021' && c.transit.geo.id === c.place.geo.principalCsd.id));
+  for (const { place, transit, parts } of household) {
+    const observations = expanded.obsIndex.get(place.id);
+    const metro = observations.get('commute_transit_share');
+    const expected = metro?.geo.level === 'cma' ? metro : observations.get('municipal_transit_share');
+    assert.equal(transit, expected, place.id);
+    assert.equal(transit.period, '2021');
+    const part = parts.find(p => p.id === 'transit');
+    assert.equal(part.points, Math.min(1, transit.value / 25) * part.max);
+  }
   const survey = { ...DEFAULT_SCENARIO, rentBasis: 'cmhc' };
   const stock = (place, unit = '1 bedroom') => buildModel(expanded, expanded.placeById.get(place), { ...survey, unit });
   const surveySource = 'cmhc-rms-' + rentalSnapshot.cmhc.period.slice(0, 4);

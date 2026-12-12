@@ -28,7 +28,7 @@ export function OccupationFinder({ occupations, loading, error, placeId, selecte
     <Combobox
       id={id}
       label={label}
-      placeholder={error ? 'Occupation list unavailable' : count ? `Search ${count} occupations or a NOC code` : 'Loading occupations…'}
+      placeholder={error ? 'Occupation list unavailable' : count ? 'Job title or NOC' : 'Loading occupations…'}
       search={search}
       selected={current ? { key: current.noc, label: current.title, item: current } : null}
       onSelect={(option: ComboOption<Occupation> | null) => {

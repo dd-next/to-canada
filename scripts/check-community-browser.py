@@ -112,6 +112,17 @@ def run(browser, base, width, errors):
     expect(status).to_contain_text("112 ranked")
     assert "income=" not in page.url and "savings=" not in page.url
     visit("?metric=jvws_vacancy_rate&place=red-deer", '[data-id="red-deer"][aria-label*="3.6"]')
+    visit("jobs/occupation/21232?place=calgary", ".occ-outlook__groups")
+    outlook = page.locator(".occ-outlook__all")
+    expect(outlook.locator(".occ-chip")).to_have_count(143)
+    regions = outlook.locator("section").first
+    expect(regions.locator("h3")).to_have_text("Economic regions")
+    island = regions.locator(".occ-outlook__groups > div").filter(has_text="Vancouver Island and Coast")
+    expect(island.locator(".occ-chip")).to_contain_text(["Tofino", "Ucluelet"])
+    expect(outlook.locator("section").nth(1).locator("h3")).to_have_text("Province-wide ratings only")
+    if width >= 768:
+        controls = page.locator(".occ__controls")
+        assert controls.locator("select").bounding_box()["y"] == controls.locator("input").bounding_box()["y"]
     visit("jobs/occupation/31301?place=red-deer#vacancies", "#vacancies .occ-vac")
     assert "Red Deer" in page.locator("#vacancies").inner_text()
     visit("jobs/occupation/31301?place=banff#vacancies", "#vacancies")

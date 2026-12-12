@@ -48,7 +48,9 @@ export function findCities(core: CoreData, scenario: Scenario, weights: Weights,
       const o = obs?.get(id);
       return o && !cityRankingReason(o, place, core.metricById.get(id)) && Number.isFinite(o.value) && !o.flags?.some(f => ['too_unreliable', 'suppressed', 'not_available'].includes(f)) ? o : null;
     };
-    const transit = municipalValue(core, place, 'municipal_transit_share');
+    const metro = read('commute_transit_share');
+    const transit = metro?.geo.level === 'cma' && metro.period === '2021'
+      ? metro : municipalValue(core, place, 'municipal_transit_share');
     const station = stationDirectory.find(row => row.id === place.id)?.station;
     const winter = station ? {
       value: station.january, geo: { name: station.name }, period: '1991-2020', url: station.url,
