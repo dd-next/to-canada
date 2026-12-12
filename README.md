@@ -354,7 +354,7 @@ Iqaluit has a municipal estimate and a Census count, with gaps for other Census 
   retained listings show their earlier verification dates. Each source covers
   the locations and occupations published on its own board. Job Bank searches
   open on Job Bank.
-* [Payroll estimates](docs/PAYROLL.md) cover 2026 and 2027 annual salaries in the ten provinces and Yukon. Enter net income manually for other cases.
+* [Payroll estimates](docs/PAYROLL.md) cover 2026 and 2027 annual salaries in all ten provinces and three territories. Enter net income manually for other cases.
 * Asking rents are StatCan's experimental listing-based series; CMHC covers
   purpose-built rentals only; census commuting reflects May 2021 conditions.
 * Some program pages could not be read (bot checks / JavaScript-rendered pages);

@@ -112,7 +112,8 @@ const { payroll, requiredGross } = await import(join(out, 'payroll.mjs'));
 const provincial = {
   AB: [1891.94, 1862.50], BC: [1859.33, 1864.25], MB: [3357.86, 3367.37],
   NB: [3078.90, 3053.80], NL: [3181.24, 2894.01], NS: [4173.70, 4077.69],
-  ON: [2288.18, 2278.89], PE: [3604.27, 3612.63], QC: [4078.62, 3988.74],
+  NT: [1664.99, 1642.22], NU: [1070.37, 1053.45], ON: [2288.18, 2278.89],
+  PE: [3604.27, 3612.63], QC: [4078.62, 3988.74],
   SK: [2733.91, 2635], YT: [1821.78, 1797.58],
 };
 for (const [code, amounts] of Object.entries(provincial)) {
@@ -121,6 +122,8 @@ for (const [code, amounts] of Object.entries(provincial)) {
     const employee = payroll(50000, code, year);
     assert.equal(employee.provincial, expected, code + year);
     if (code !== 'QC') assert.equal(employee.federal, [3985.14, 3932.22][i]);
+    const northern = code === 'NU' || code === 'NT';
+    assert.equal(employee.payrollTax, northern ? 1000 : 0);
     assert.equal(payroll(0, code, year).monthly, 0);
     for (const monthly of [0, 800, 1700, 3100, 5000, 12000, 30000]) {
       const salary = requiredGross(monthly, code, year);
@@ -131,9 +134,23 @@ for (const [code, amounts] of Object.entries(provincial)) {
 }
 assert.equal(requiredGross(10453, 'ON', 2027), 187317);
 assert.equal(requiredGross(7317.47, 'YT', 2026), 118172);
-ok('provincial income tax and salary targets across 11 jurisdictions and two years');
+ok('provincial income tax and salary targets across 13 jurisdictions and two years');
+for (const [code, net, topBracketTax] of [
+  ['NT', [39768.12, 39931.81], [18158.07, 17906.72]],
+  ['NU', [40362.74, 40520.58], [13456.33, 13212.28]],
+]) {
+  for (const [i, expected] of net.entries()) {
+    const year = 2026 + i;
+    assert.equal(payroll(50000, code, year).annual, expected);
+    assert.equal(payroll(5000, code, year).payrollTax, 100);
+    const highSalary = payroll(200000, code, year);
+    assert.equal(highSalary.payrollTax, 4000);
+    assert.equal(highSalary.provincial, topBracketTax[i]);
+  }
+}
+ok('territorial payroll tax applies to full gross pay for local employees');
 assert.deepEqual(payroll(50000, 'QC', 2026), {
-  annual: 38824.16, monthly: 3235.35, pension: 2929.5, insurance: 650, parental: 215, federal: 3302.72, provincial: 4078.62,
+  annual: 38824.16, monthly: 3235.35, pension: 2929.5, insurance: 650, parental: 215, federal: 3302.72, provincial: 4078.62, payrollTax: 0,
 });
 assert.equal(payroll(200000, 'QC', 2027).parental, 455.80);
 assert.equal(payroll(200000, 'QC', 2026).pension, 4895.30);
@@ -143,7 +160,7 @@ assert.equal(payroll(200000, 'ON', 2027).insurance, 1161.12);
 assert.equal(payroll(22000, 'ON', 2026).provincial, 271.62);
 assert.equal(payroll(25000, 'BC', 2026).provincial, 0);
 ok('Quebec abatement and QPIP, pension and EI caps, Ontario health premium and BC reduction');
-for (const args of [[50000, 'NU', 2026], [50000, 'NT', 2026], [1, 'ON', 2025], [-1, 'ON', 2026], [NaN, 'ON', 2026]]) {
+for (const args of [[50000, 'XX', 2026], [50000, 'Federal', 2026], [1, 'ON', 2025], [-1, 'ON', 2026], [NaN, 'ON', 2026]]) {
   assert.equal(payroll(...args), null);
   assert.equal(requiredGross(...args), null);
 }
