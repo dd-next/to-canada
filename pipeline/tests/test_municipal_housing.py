@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from housing.municipal import DIRECTORY, OUTPUT, SCOPE, parse
+from housing.municipal import DIRECTORY, OUTPUT, PRINCIPAL_OUTPUT, SCOPE, parse
 
 
 class MunicipalHousingTests(unittest.TestCase):
@@ -21,6 +21,20 @@ class MunicipalHousingTests(unittest.TestCase):
             for key in ("ownerMedian", "renterMedian"):
                 self.assertIs(type(row[key]), int)
                 self.assertGreaterEqual(row[key], 0)
+
+    def test_principal_boundaries(self):
+        rows = json.loads(PRINCIPAL_OUTPUT.read_text())["byCsd"]
+        places = json.loads((PRINCIPAL_OUTPUT.parents[2] / "public/data/places.json").read_text())
+        self.assertEqual(set(rows), {p["geo"]["principalCsd"]["id"] for p in places})
+        self.assertTrue(set(rows).isdisjoint(json.loads(OUTPUT.read_text())["byCsd"]))
+        self.assertEqual(rows["3520005"], dict(renterMedian=1500, ownerMedian=1740,
+                         renterPercent=40.0, ownerPercent=25.6, nonResponsePercent=4.7))
+        self.assertEqual(rows["6204003"]["ownerMedian"], 2960)
+        for row in rows.values():
+            self.assertTrue(0 <= row["nonResponsePercent"] <= 100)
+            for tenure in ("owner", "renter"):
+                self.assertTrue(0 <= row[tenure + "Percent"] <= 100)
+                self.assertGreaterEqual(row[tenure + "Median"], 0)
 
     def test_published_values(self):
         rows = json.loads(OUTPUT.read_text())["byCsd"]
