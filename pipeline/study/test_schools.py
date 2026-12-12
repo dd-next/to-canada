@@ -50,6 +50,21 @@ class DirectoryTests(unittest.TestCase):
         self.assertTrue(bible_college["pgwpPrograms"][0]["url"].startswith("https://www.canada.ca/"))
         self.assertIn("alberta-bible-college.html", bible_college["pgwpPrograms"][0]["url"])
 
+    def test_quebec_ineligible_details_and_regular_details(self):
+        rows = [{"Province": "Quebec", "Institution": name, "DLI #": number, "City": "Gatineau",
+                 "Campus": "", "Public/Private": "Private institution", "PGWP": "Details",
+                 "HTML": f"<a href='/directory/{page}.html'>Details</a>"}
+                for name, number, page in [("First", "O11", "quebec-details-ineligible-2023"),
+                                           ("Second", "O22", "quebec-details")]]
+        inventory = {dli.inventory_row("Quebec", r["Institution"], r["DLI #"], "Gatineau", "",
+                                       "Details", "Private institution"): 1 for r in rows}
+        parsed = dli.parse_rows({"data": rows}, inventory)
+        self.assertEqual([r["pgwpListed"] for r in parsed], [False, True])
+        self.assertTrue(parsed[0]["pgwpPrograms"][0]["url"].endswith("/quebec-details-ineligible-2023.html"))
+        geo = matching.Geography([("2481017", "Gatineau")], [], [], [])
+        schools, _, _ = matching.catalogue(parsed, geo, UPDATED, RETRIEVED)
+        self.assertEqual([s["pgwpListed"] for s in schools], [False, True])
+
     def test_rejects_changed_tab_contract_or_partial_inventory(self):
         inventory = dli.parse_page(self.html)[2]
         with self.assertRaisesRegex(ValueError, "missing"):

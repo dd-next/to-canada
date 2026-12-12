@@ -147,6 +147,15 @@ async function main() {
       await page.getByText('No schools match these filters').waitFor();
       assert.equal(await listingFilter.isChecked(), true);
     }
+    const excluded = schools.find(s => s.pgwpPrograms.some(p => p.url?.endsWith('/quebec-details-ineligible-2023.html')));
+    assert.equal(excluded.pgwpListed, false);
+    await go('/study/schools?q=' + excluded.dliNumber);
+    const card = page.locator('.study-school');
+    const notice = card.getByRole('link', { name: 'No PGWP-eligible programs since Sept 1, 2023 (IRCC)', exact: true });
+    assert.match(await notice.getAttribute('href'), /\/quebec-details-ineligible-2023\.html$/);
+    assert.doesNotMatch(await card.innerText(), /Details/);
+    await page.getByRole('checkbox', { name: /Listed as offering/ }).check();
+    await page.getByText('No schools match these filters').waitFor();
     for (const [query, campusLabel] of [['Orizon Aviation', 'Orizon Aviation'], ['Collège Laflèche', 'École de Pilotage']]) {
       await go('/study/schools?q=' + encodeURIComponent(query));
       const row = page.locator('article.study-school').first();
