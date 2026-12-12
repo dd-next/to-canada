@@ -9,3 +9,7 @@
 @media (min-width: 681px) {
   .cap-table :is(th, td):not(:first-child) { text-align: right; }
 }
+/* Give long jurisdiction names the full control width on small phones. */
+@media (max-width: 360px) {
+  .cap-page .study-filters { padding-inline: var(--s-2); }
+}
