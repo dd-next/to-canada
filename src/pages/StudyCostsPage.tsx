@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ChartRenderer } from '../charts/ChartRenderer';
+import { Combobox } from '../components/ui/Combobox';
 import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
@@ -8,7 +9,7 @@ import { SourceNote } from '../components/ui/SourceNote';
 import { useJSON } from '../data/useJSON';
 import { usePageTitle } from '../lib/hooks';
 import { formatCAD, formatDate, formatNumber, missingReason, qualityNotes } from '../lib/format';
-import { PROVINCE_ORDER, provinceName } from '../lib/places';
+import { normalize, PROVINCE_ORDER, provinceName } from '../lib/places';
 import { useUrlState } from '../lib/state';
 import type { ChartSpec, Flag } from '../types/contract';
 import type { FieldDirectory } from '../types/study';
@@ -123,7 +124,14 @@ export default function StudyCostsPage() {
   const selection = params.get('field') ?? overall;
   const feesData = fees.data;
   const incomeData = incomes.data;
-  const codes = useMemo(() => [...new Map(directory.data?.rows.map(r => [r.cip, r.title])).entries()].sort(([a], [b]) => a.localeCompare(b)), [directory.data]);
+  const fieldOptions = useMemo(() => {
+    const codes = new Map(directory.data?.rows.map(r => [r.cip, r.title]));
+    return [
+      { key: overall, label: 'All fields of study' },
+      { key: 'groups', label: 'Browse published field groups' },
+      ...[...codes].sort(([a], [b]) => a.localeCompare(b)).map(([key, title]) => ({ key, label: key + ' · ' + title })),
+    ].map(option => ({ ...option, item: normalize(option.label) }));
+  }, [directory.data]);
   const program = qualification === '9' ? params.get('tuitionLevel') : null;
   const level = qualification === '7' || program === 'undergraduate' ? 'undergraduate'
     : ['11', '12'].includes(qualification) || program === 'graduate' ? 'graduate' : undefined;
@@ -144,8 +152,9 @@ export default function StudyCostsPage() {
   const feeName = tGroup === overall ? 'All fields' : tuitionGroups.find(f => f.id === tGroup)?.label ?? '';
   const latest = feesData?.periods.at(-1) ?? '';
   const selectedYear = params.get('year') ?? latest;
-  const codeOptions = codes.map(([value, title]) => ({ value, label: value + ' · ' + title }));
-  if (keyed && !directory.data && /^\d{2}\.\d{4}$/.test(selection)) codeOptions.push({ value: selection, label: 'CIP ' + selection });
+  const selectedField = fieldOptions.find(o => o.key === selection);
+  const fallbackField = !directory.data && /^\d{2}\.\d{4}$/.test(selection)
+    ? { key: selection, label: 'CIP ' + selection, item: selection } : null;
   return <div className="page study">
     <SectionHeader level={1} title={title} dek="Compare university tuition with employment income reported by graduates of Canadian public institutions. Choose a geography, credential and field to see which figures the two surveys publish." />
     {(fees.loading || incomes.loading || directory.loading) && <p role="status">Loading education tables…</p>}
@@ -157,9 +166,13 @@ export default function StudyCostsPage() {
         <Select label="Province or territory" value={geo} options={geoOptions} onChange={province => update({ province, place: null })} />
         <Select label="Graduate qualification" value={qualification} options={qualifications.map(q => ({ value: q.id, label: q.label }))}
           onChange={v => update({ qualification: v, tuitionLevel: null, tuitionField: null })} />
-        <Select label="Field of study" value={selection} onChange={field => update({ field, tuitionField: null, outcomeField: null })}
-          options={[{ value: overall, label: 'All fields of study' }, { value: 'groups', label: 'Browse published field groups' },
-            { group: 'Link the tables by an IRCC program code', options: codeOptions }]} />
+        <Combobox label="Field of study" aria-label="Field of study" openOnFocus selectOnFocus
+          placeholder="Search by field or CIP code" selected={selectedField ?? fallbackField}
+          search={query => {
+            const term = normalize(query);
+            return fieldOptions.filter(o => o.item.includes(term));
+          }}
+          onSelect={option => update({ field: option?.key ?? null, tuitionField: null, outcomeField: null })} />
         {qualification === '9' && <Select label="Tuition level reported by your school" value={program ?? ''} onChange={v => update({ tuitionLevel: v, tuitionField: null })}
           options={[{ value: '', label: 'Choose the school’s reporting level' }, { value: 'undergraduate', label: 'Undergraduate' }, { value: 'graduate', label: 'Graduate' }]} />}
         {custom && <p className="study-note">These sources use different groupings. Choose each published group, or select a six-digit program code above to see the official correspondence.</p>}
@@ -175,7 +188,7 @@ export default function StudyCostsPage() {
         {' '}(updated {formatDate(feesData.classificationUpdated)}). {mapping.credentialEvidence.map(e =>
           e.sourceId === 'statcan-tlac-guide' ? 'TLAC Appendix A · ' + e.text : 'CIP Canada 2021 · ' + e.prefix + ' ' + e.text).join(' · ')}</p>}
       {keyed && <SourceNote sourceId={['statcan-tlac-guide', 'statcan-cip-2021', 'statcan-cip-2021-alternative']} />}
-      {!geoOptions.some(g => g.value === geo) || !qa || (keyed && !mapping && !outcomeMap && !codes.some(([code]) => code === selection))
+      {!geoOptions.some(g => g.value === geo) || !qa || (keyed && !mapping && !outcomeMap && !selectedField)
         ? <EmptyState title="Selection unavailable">Choose a published geography, qualification and field.</EmptyState>
         : <div className="study-cost-pair">
           {feesData && <TuitionResult data={feesData} geo={geo} level={level} group={tGroup} groupName={feeName}

@@ -1,4 +1,4 @@
-/* Run against a production build with an installed Playwright and Chromium. */
+/* Run against a production build with Playwright and Chromium. Use --pages-only for the Study pages. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const base = (process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173').replace(/\/$/, '');
 const output = 'dev/validation/study';
 const capture = process.argv.includes('--screenshots');
+const pagesOnly = process.argv.includes('--pages-only');
 const routes = [
   ['overview', '/study', 'Study in Canada'],
   ['schools', '/study/schools', 'Designated learning institutions'],
@@ -81,9 +82,12 @@ async function main() {
     const partialPlaces = Object.values(flows.byPlace).filter(p => p.wideRange && p.per1000.low !== null).length;
     const unavailablePlaces = Object.values(flows.byPlace).filter(p => p.per1000.low === null).length;
     const populationYears = [...new Set(Object.values(flows.byPlace).map(p => p.population?.period).filter(Boolean))];
+    const permitSources = JSON.parse(fs.readFileSync('public/data/sources.json', 'utf8'))
+      .filter(s => [flows.sourceId, flows.byProvince.ON.sourceId].includes(s.id));
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
       for (const [name, route, heading] of routes) {
+        if (pagesOnly && !route.startsWith('/study')) continue;
         await go(route);
         if (heading) await page.getByRole('heading', { name: heading, exact: true, level: 1 }).waitFor();
         if (route.startsWith('/study')) {
@@ -130,6 +134,19 @@ async function main() {
         console.log(`${width}px ${route}: HTTP 200, no document overflow`);
       }
     }
+    await page.setViewportSize({ width: 500, height: 844 });
+    await go('/study/costs');
+    const tabs = page.getByRole('navigation', { name: 'Study sections' }).locator('ul');
+    assert.ok(await tabs.evaluate(list => {
+      const active = list.querySelector('[aria-current="page"]').getBoundingClientRect();
+      const bounds = list.getBoundingClientRect();
+      return list.scrollLeft > 0 && active.left >= bounds.left - 1 && active.right <= bounds.right + 1;
+    }));
+    assert.equal(await tabs.evaluate(list => getComputedStyle(list).maskImage), 'none');
+    assert.equal(await tabs.evaluate(list => getComputedStyle(list).scrollbarWidth), 'none');
+    await tabs.evaluate(list => { list.scrollLeft = 0; });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.hub-nav ul')).maskImage.includes('linear-gradient'));
+    assert.equal(await tabs.evaluate(list => list.scrollLeft), 0);
     await page.setViewportSize({ width: 1280, height: 900 });
     requested.length = 0;
     await go('/study');
@@ -158,6 +175,15 @@ async function main() {
       await page.getByText('No schools match these filters').waitFor();
       assert.equal(await listingFilter.isChecked(), true);
     }
+    const excluded = schools.find(s => s.pgwpPrograms.some(p => p.url?.endsWith('/quebec-details-ineligible-2023.html')));
+    assert.equal(excluded.pgwpListed, false);
+    await go('/study/schools?q=' + excluded.dliNumber);
+    const card = page.locator('.study-school');
+    const notice = card.getByRole('link', { name: 'No PGWP-eligible programs since Sept 1, 2023 (IRCC)', exact: true });
+    assert.match(await notice.getAttribute('href'), /\/quebec-details-ineligible-2023\.html$/);
+    assert.doesNotMatch(await card.innerText(), /Details/);
+    await page.getByRole('checkbox', { name: /Listed as offering/ }).check();
+    await page.getByText('No schools match these filters').waitFor();
     for (const [query, campusLabel] of [['Orizon Aviation', 'Orizon Aviation'], ['Collège Laflèche', 'École de Pilotage']]) {
       await go('/study/schools?q=' + encodeURIComponent(query));
       const row = page.locator('article.study-school').first();
@@ -167,6 +193,9 @@ async function main() {
       assert.notEqual(await details.first().innerText(), await flight.innerText());
     }
     await go('/study/schools');
+    assert.ok(await page.locator('.study-school').count() > 1);
+    assert.equal(await page.getByText(/A DLI listing cannot guarantee a PGWP/).count(), 1);
+    assert.equal(await page.locator('.study-school').getByText(/A DLI listing cannot guarantee a PGWP/).count(), 0);
     await page.getByLabel('Province or territory').selectOption('NU');
     await page.getByText('No schools match these filters').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('province'), 'NU');
@@ -185,6 +214,11 @@ async function main() {
     await fieldSearch.fill('13.1202');
     await page.getByRole('heading', { name: '1 distinct code · 1 row' }).waitFor();
     await page.locator('.study-field-table time[datetime="2025-06-25"]').first().waitFor();
+    const fieldTable = page.locator('.study-field-table');
+    const headers = ['Study permit application', 'PGWP application'];
+    assert.deepEqual((await fieldTable.locator('thead th').allTextContents()).slice(-2), headers);
+    assert.deepEqual(await fieldTable.locator('tbody td').evaluateAll(cells => cells.slice(-2).map(c => c.dataset.label)), headers);
+    assert.match(await page.locator('#field-dates').innerText(), /PGWP field of study requirement/);
     await fieldSearch.fill('019999');
     await page.getByRole('heading', { name: '1 distinct code · 2 rows' }).waitFor();
     await fieldSearch.fill('unmatched-field-000');
@@ -244,8 +278,15 @@ async function main() {
         assert.ok(locationNote.includes(exclusive[key].toLocaleString('en-CA')));
       }
       const rankingNote = await page.locator('#permit-ranking .study-note').innerText();
+      assert.match(rankingNote, /midpoint/);
       assert.ok(rankingNote.includes(flows.directoryDate) && rankingNote.includes('all years'));
       for (const year of populationYears) assert.ok(rankingNote.includes(year));
+      const sourceLines = (await page.locator('.study-permits .source-note__line').allTextContents()).join(' ');
+      assert.equal(permitSources.length, 2);
+      for (const source of permitSources) {
+        assert.ok(sourceLines.includes(source.title));
+        assert.ok(!sourceLines.includes(source.tableId));
+      }
       await page.getByLabel('Time series').selectOption('monthly');
       await page.getByRole('heading', { name: 'Monthly study permit flows' }).waitFor();
       assert.equal(await page.locator('.ct-event').count(), flows.annotations.length);
@@ -259,8 +300,25 @@ async function main() {
       const csv = fs.readFileSync(await download.path(), 'utf8');
       assert.ok(csv.includes(flows.directoryDate) && csv.includes('2016-01') && csv.includes(flows.latestMonth));
       assert.ok(csv.includes('suppressed_cells') && csv.includes('www.ircc.canada.ca') && csv.includes(flows.annotations[0].url));
-      for (const [id, series] of Object.entries(flows.byPlace)) {
-        if (series.wideRange) assert.equal(await page.locator('.study-rank-table a[href$="/' + id + '#study"]').count(), 0);
+      const tables = await page.locator('.study-rank-table').evaluateAll(tables => tables.map(table =>
+        [...table.tBodies[0].rows].map(row => ({
+          id: row.querySelector('a').pathname.split('/').pop(), rank: Number(row.cells[0].textContent),
+          rate: row.cells[2].textContent, badge: row.querySelector('.badge')?.textContent,
+        }))));
+      const bounded = Object.entries(flows.byPlace).filter(([, { per1000 }]) => per1000.low !== null && per1000.high !== null);
+      assert.deepEqual(tables.flat().map(r => r.id).sort(), bounded.map(([id]) => id).sort());
+      assert.equal(tables.length, 4);
+      for (const rows of tables) {
+        let previous = Infinity;
+        for (const [index, row] of rows.entries()) {
+          const { per1000: { low, high }, wideRange } = flows.byPlace[row.id];
+          const midpoint = (low + high) / 2;
+          assert.ok(midpoint <= previous, row.id);
+          previous = midpoint;
+          assert.equal(row.rank, index + 1);
+          assert.ok(row.rate.includes(low.toFixed(2)) && row.rate.includes(high.toFixed(2)), row.id);
+          assert.equal(row.badge, wideRange ? 'wide range' : undefined);
+        }
       }
       if (width === 390) {
         await go('/study/students?place=brandon&permitSeries=monthly');
@@ -304,7 +362,12 @@ async function main() {
       assert.equal(await page.locator('main h1').first().innerText(),
         JSON.parse(fs.readFileSync('public/data/insights/international-students.json', 'utf8')).title);
     }
-    await require('./check-study-costs-browser.cjs')(browser, base, JSON.parse(fs.readFileSync('public/data/study/student-budget.json', 'utf8')));
+    await require('./check-study-costs-browser.cjs')(browser, base, JSON.parse(fs.readFileSync('public/data/study/student-budget.json', 'utf8')), pagesOnly);
+    if (pagesOnly) {
+      assert.deepEqual(errors, []);
+      console.log('Study tab bar, school listings, fields, permit rankings, sources and costs passed.');
+      return;
+    }
     await require('./check-study-sources-browser.cjs')(page, go);
     for (const width of [1440, 390]) await checkCityStudyLoading(browser, width);
     const retained = await browser.newPage();

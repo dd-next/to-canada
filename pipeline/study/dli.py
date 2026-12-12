@@ -180,6 +180,14 @@ class ProgramCell(HTMLParser):
             self.url = None
 
 
+def pgwp_listed(programs: list[dict]) -> bool:
+    # IRCC also uses "Details" to link to Quebec's notice of ineligibility.
+    return any(p["text"] == "Yes" or (
+        p["text"] == "Details" and p["url"]
+        and not urlsplit(p["url"]).path.endswith("/quebec-details-ineligible-2023.html")
+    ) for p in programs)
+
+
 def parse_rows(payload: dict, html_inventory: Counter) -> list[dict]:
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list) or not payload["data"]:
         raise ValueError("IRCC DLI source has no campus rows")
@@ -197,11 +205,11 @@ def parse_rows(payload: dict, html_inventory: Counter) -> list[dict]:
             programs.close()
             programs.flush()
             visible = " ".join(p["text"] for p in programs.programs)
-            listed = bool(re.search(r"Details|Yes", visible))
+            positive_label = bool(re.search(r"Details|Yes", visible))
             if (not re.fullmatch(r"O\d+", number) or not name or province not in PROVINCES
                     or ownership not in ("Private institution", "Public institution")
                     or indicator not in ("Yes", "Details", "No") or not visible or indicator not in visible
-                    or listed != (indicator != "No")
+                    or positive_label != (indicator != "No")
                     or (indicator == "Details" and not any(p["url"] for p in programs.programs))):
                 raise ValueError("unexpected number, institution, province, ownership or PGWP cell")
         except (AttributeError, KeyError, TypeError, ValueError) as error:
@@ -209,7 +217,7 @@ def parse_rows(payload: dict, html_inventory: Counter) -> list[dict]:
         inventory[inventory_row(province, name, number, city, campus, indicator, ownership)] += 1
         result.append({"dliNumber": number, "name": name, "province": PROVINCES[province],
                        "city": city, "campus": campus, "publicPrivate": ownership,
-                       "pgwpListed": listed, "pgwpPrograms": programs.programs})
+                       "pgwpListed": pgwp_listed(programs.programs), "pgwpPrograms": programs.programs})
     if inventory != html_inventory:
         raise ValueError("IRCC DLI JSON and HTML campus inventories disagree")
     if not any(r["city"] for r in result):

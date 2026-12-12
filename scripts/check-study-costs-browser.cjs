@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 
-module.exports = async function checkStudyCosts(browser, base, data) {
+module.exports = async function checkStudyCosts(browser, base, data, pagesOnly = false) {
   const due = Date.parse(data.sources.funds.reviewDue + 'T00:00:00Z');
   const publicKeys = new Set(['place', 'student', 'unit', 'noc', 'compare']);
   const onlyPublic = url => [...new URL(url, base).searchParams].every(([key, value]) =>
@@ -22,9 +22,16 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       await feeSection.getByText(/Ontario · graduate degree programs · Social and behavioural sciences, and legal studies/).waitFor();
       await page.getByText(/Geomatics BA\/BSc, Geographic Information Systems\/Science BA\/BSc/).waitFor();
       await page.getByText(/degrees shown beside named programs apply only to those programs/).waitFor();
-      const geography = page.getByLabel('Field of study', { exact: true });
-      assert.equal(await geography.inputValue(), '45.0701');
-      assert.match(await geography.locator('option:checked').innerText(), /Geography/);
+      const field = page.getByRole('combobox', { name: 'Field of study', exact: true });
+      const options = page.getByRole('listbox', { name: 'Field of study' }).getByRole('option');
+      async function selectField(code) {
+        await field.fill(code === 'all' ? 'All fields' : code.replace('.', ''));
+        await options.first().waitFor();
+        await field.press('Enter');
+        await page.waitForFunction(code => new URLSearchParams(location.search).get('field') === code, code);
+      }
+      await page.getByRole('button', { name: /^Clear 45\.0701 .*Geography/ }).waitFor();
+      assert.match(await field.inputValue(), /^45\.0701 .*Geography/);
       assert.equal(await page.getByLabel('Graduate qualification').inputValue(), '11');
       const year = feeSection.getByRole('combobox', { name: 'Academic year', exact: true });
       if (await year.inputValue() !== '2026/2027') await year.selectOption('2026/2027');
@@ -32,8 +39,30 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       await feeSection.getByText(/37-10-0006-01/).first().waitFor();
       assert.equal(await page.getByText(/undergraduate tuition group only/).count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
-      await geography.selectOption('45.0603');
+      await field.click();
+      await field.pressSequentially('economic');
+      assert.ok(await options.count() > 1);
+      const first = await field.getAttribute('aria-activedescendant');
+      await field.press('ArrowDown');
+      assert.notEqual(await field.getAttribute('aria-activedescendant'), first);
+      await field.press('ArrowUp');
+      assert.equal(await field.getAttribute('aria-activedescendant'), first);
+      await field.fill('no-such-field-123456');
+      assert.equal(await options.count(), 0);
+      assert.equal(await field.getAttribute('aria-activedescendant'), null);
+      await field.press('Escape');
+      assert.equal(await field.getAttribute('aria-expanded'), 'false');
+      assert.match(await field.inputValue(), /^45\.0701 .*Geography/);
+      assert.equal(new URL(page.url()).searchParams.get('field'), '45.0701');
+      await field.fill('Econometrics');
+      assert.equal(await options.count(), 1);
+      await field.press('Enter');
       await page.getByText(/CIP 45\.0603\. Figures describe/).waitFor();
+      assert.equal(new URL(page.url()).searchParams.get('field'), '45.0603');
+      await page.reload();
+      await page.getByText(/CIP 45\.0603\. Figures describe/).waitFor();
+      await page.getByRole('button', { name: /^Clear 45\.0603 .*Econometrics/ }).waitFor();
+      assert.match(await field.inputValue(), /Econometrics/);
       assert.equal(await page.getByText(/Geomatics BA\/BSc/).count(), 0);
       assert.equal(await tuition.innerText(), '$23,079');
 
@@ -45,34 +74,38 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       assert.ok(/Canadian and international students/.test(await earnings.innerText()));
       await page.getByRole('combobox', { name: 'Academic year', exact: true }).selectOption('2016/2017');
       assert.equal(new URL(page.url()).searchParams.get('year'), '2016/2017');
-      await page.getByLabel('Field of study', { exact: true }).selectOption('51.3808');
+      await selectField('51.3808');
       await page.getByText(/The listed degree credentials support the graduate tuition group only/).waitFor();
       await page.getByText(/TLAC Appendix A · 51\.3808 Nursing science \(MS, MSc, PhD\)/).waitFor();
       assert.equal(await tuition.count(), 0);
       await page.getByLabel('Graduate qualification').selectOption('11');
       await tuition.waitFor();
       assert.notEqual(await tuition.innerText(), 'Unavailable');
-      await page.getByLabel('Field of study', { exact: true }).selectOption('51.1201');
+      await selectField('51.1201');
       await page.getByLabel('Graduate qualification').selectOption('8');
       await earnings.getByText(/Post-baccalaureate non-graduate diploma/).waitFor();
       const international = earnings.getByRole('row', { name: /^International students/ });
       assert.equal(await international.count(), 2);
       assert.ok((await international.allInnerTexts()).every(t => t.includes('Not published') && !t.includes('Suppressed')));
-      await page.getByLabel('Field of study', { exact: true }).selectOption('51.3801');
+      await selectField('51.3801');
       await page.getByRole('link', { name: 'See this code in the IRCC field list' }).waitFor();
       await page.getByLabel('Graduate qualification').selectOption('4');
       await page.getByText('These fee tables cover full-time undergraduate and graduate degree programs.', { exact: false }).waitFor();
-      await page.getByLabel('Field of study', { exact: true }).selectOption('all');
+      await selectField('all');
       await page.getByLabel('Graduate qualification').selectOption('7');
       await page.getByLabel('Province or territory').selectOption('NU');
       await page.getByText(/Territories.*location of the public institution/).waitFor();
       await tuition.filter({ hasText: /^Unavailable$/ }).waitFor();
       assert.ok((await earnings.innerText()).includes('Suppressed') || /suppressed/i.test(await earnings.innerText()));
-      await page.getByLabel('Field of study', { exact: true }).selectOption('51.3801');
+      await selectField('51.3801');
       await feeSection.getByText(/37-10-0005-01/).first().waitFor();
       await page.getByLabel('Graduate qualification').selectOption('11');
       await feeSection.getByText(/37-10-0006-01/).first().waitFor();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+      if (pagesOnly) {
+        assert.deepEqual(errors, []);
+        continue;
+      }
 
       requests.length = 0;
       await page.goto(base + '/budget?place=halifax');
@@ -141,6 +174,7 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       console.log(width + 'px Ontario graduate Geography, tuition, cohorts, northern coverage, family costs, keyboard inputs and private budget sharing passed');
     } finally { await context.close(); }
   }
+  if (pagesOnly) return;
   const expired = await browser.newPage();
   try {
     // Simulate an unchanged published snapshot at midnight on its 90-day review deadline.
@@ -185,17 +219,16 @@ module.exports = async function checkStudyCosts(browser, base, data) {
     await partial.route('**/data/study/pgwp-fields.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
     await partial.goto(base + '/study/costs?province=ON&qualification=9&tuitionLevel=undergraduate&field=51.1201');
     await partial.getByText('Graduate earnings table could not be loaded', { exact: true }).waitFor();
-    const field = partial.getByLabel('Field of study', { exact: true });
+    const field = partial.getByRole('combobox', { name: 'Field of study', exact: true });
     const fee = partial.getByTestId('international-tuition');
     await fee.waitFor();
     assert.equal(await partial.getByLabel('Graduate qualification').inputValue(), '9');
     assert.equal(await partial.getByLabel('Tuition level reported by your school').inputValue(), 'undergraduate');
-    assert.equal(await field.inputValue(), '51.1201');
+    assert.equal(await field.inputValue(), 'CIP 51.1201');
     assert.equal(await fee.innerText(), '$98,967');
     await partial.goto(base + '/study/costs?province=ON&field=13.0101');
     await fee.waitFor();
-    assert.equal(await field.inputValue(), '13.0101');
-    assert.match(await field.locator('option:checked').innerText(), /13\.0101/);
+    assert.equal(await field.inputValue(), 'CIP 13.0101');
     console.log('Professional tuition and selected CIP remain available when the graduate and directory requests fail');
   } finally { await partial.close(); }
 

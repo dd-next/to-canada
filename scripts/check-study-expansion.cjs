@@ -104,7 +104,8 @@ async function run() {
       await nurse.getByRole('link', { name: 'Tuition and graduate earnings' }).press('Enter');
       await page.locator('.study-earnings-table').first().waitFor();
       assert.equal(await page.getByLabel('Province or territory', { exact: true }).inputValue(), 'BC');
-      assert.equal(await page.getByLabel('Field of study', { exact: true }).inputValue(), '51.3801');
+      assert.match(await page.getByRole('combobox', { name: 'Field of study', exact: true }).inputValue(), /51\.3801/);
+      assert.equal(new URL(page.url()).searchParams.get('field'), '51.3801');
       await check();
       await page.getByRole('link', { name: 'Browse schools by location' }).press('Enter');
       await page.getByText(/You looked up CIP 51.3801/).waitFor();
