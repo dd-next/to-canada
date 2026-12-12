@@ -7,6 +7,7 @@ import {
 } from '../../data/affordability';
 import { formatCAD, formatNumber, formatPercent } from '../../lib/format';
 import type { Place } from '../../types/contract';
+import { Badge } from '../ui/Badge';
 import { Disclosure } from '../ui/Disclosure';
 import { Select } from '../ui/Select';
 import { SourceNote } from '../ui/SourceNote';
@@ -91,6 +92,7 @@ export function MunicipalHousing({ place }: { place: Place }) {
   const csv = 'https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP,DF_CSD,1.3/A5.' + csd.dguid + '.1.1453+1466.4?format=csv';
   return (
     <section className="ppanel census-housing" id="affordability" aria-labelledby="census-housing-h">
+      {place.geo.cma && place.geo.cma.level !== 'csd' && <Badge variant="neutral">Municipality only · {csd.name}</Badge>}
       <h3 className="ppanel__title" id="census-housing-h">Household income and housing affordability</h3>
       <p className="ppanel__text">
         <strong>{csd.name} · CSD {csd.id}</strong> · 2021 municipal boundaries.

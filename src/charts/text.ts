@@ -74,8 +74,10 @@ export function missingNote(spec: ChartSpec, periodType?: MetricDef['periodType'
     for (const s of spec.series)
       for (const p of s.points) if (p.y === null && (spec.type !== 'range' || (p.y0 == null && p.y1 == null))) missing.push(spec.series.length > 1 ? `${p.x} (${s.label})` : String(p.x));
     if (missing.length) {
-      const list = missing.length <= 6 ? missing.join(', ') : `${missing.slice(0, 5).join(', ')} and ${missing.length - 5} more`;
-      parts.push(`No data: ${list}. Marked “No data” in the chart, never drawn as zero.`);
+      const list = spec.type === 'dot_compare' || missing.length <= 6 ? missing.join(', ') : `${missing.slice(0, 5).join(', ')} and ${missing.length - 5} more`;
+      parts.push(spec.type === 'dot_compare'
+        ? `No data: ${list}. Missing values have no dot.`
+        : `No data: ${list}. Marked “No data” in the chart, never drawn as zero.`);
     }
   }
   return parts.length ? parts.join(' ') : null;

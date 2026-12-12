@@ -69,7 +69,7 @@ export function LineChart({ spec, width, ctx, height: hProp }: LineChartProps) {
 
   const { kind, xs, series, ys, refs, decimals } = model;
   const narrow = width < 520;
-  const top = 22;
+  const top = 28;
   const bottom = 24 + (spec.xLabel ? 16 : 0);
 
   // y scale first (left margin depends on tick labels)
@@ -209,7 +209,7 @@ export function LineChart({ spec, width, ctx, height: hProp }: LineChartProps) {
     >
       <g aria-hidden="true">
         {yTitle && (
-          <text className="ct-axis-title" x={0} y={10}>
+          <text className="ct-axis-title" x={4} y={14}>
             {yTitle}
           </text>
         )}

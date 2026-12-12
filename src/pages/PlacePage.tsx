@@ -110,21 +110,22 @@ function Profile({ place, core }: { place: Place; core: CoreData }) {
   const hasNeighbourhoods = !!core.manifest.files[`neighbourhoods/${place.id}.json`];
   const showNeighbourhoods = municipal || hasNeighbourhoods;
 
+  const healthTitle = municipal ? 'Quality of life' : 'Health care';
   const sections: NavItem[] = [
     { id: 'facts', label: 'Key facts' },
     { id: 'tradeoffs', label: 'Tradeoffs' },
     { id: 'work', label: 'Work' },
     { id: 'housing', label: 'Housing' },
     ...(showNeighbourhoods ? [{ id: 'neighbourhoods', label: 'Neighbourhoods' }] : []),
-    { id: 'cost', label: 'Cost' },
+    { id: 'cost', label: 'Everyday costs' },
     ...(showClimate ? [{ id: 'climate', label: 'Climate' }] : []),
-    { id: 'health', label: 'Quality of life' },
-    { id: 'community-safety', label: 'Safety' },
-    ...(showPeople ? [{ id: 'people', label: 'People' }] : []),
+    { id: 'health', label: healthTitle },
+    { id: 'community-safety', label: 'Community Safety' },
+    ...(showPeople ? [{ id: 'people', label: 'People & language' }] : []),
     ...(showImm ? [{ id: 'immigration', label: 'Immigration' }] : []),
     ...(showStudy ? [{ id: 'study', label: 'Study' }] : []),
-    { id: 'findings', label: 'Findings' },
-    { id: 'sources', label: 'Sources' },
+    { id: 'findings', label: 'In the insights' },
+    { id: 'sources', label: 'Sources & methods' },
   ];
   const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 
@@ -177,7 +178,7 @@ function Profile({ place, core }: { place: Place; core: CoreData }) {
         <ProfileSection
           id="tradeoffs"
           num={num('tradeoffs')}
-          title="Where it sits"
+          title="Tradeoffs"
           dek={`How ${place.name} compares with the other places that publish the same measure for the same period. Facts, not a score.`}
         >
           <Tradeoffs core={core} place={place} municipal={municipal} />
@@ -231,7 +232,7 @@ function Profile({ place, core }: { place: Place; core: CoreData }) {
           </ProfileSection>
         )}
 
-        <HealthAccess place={place} num={num('health')}>
+        <HealthAccess place={place} num={num('health')} title={healthTitle}>
           {municipal && <>
             <FamilyServices place={place} />
             <IslandTransit placeId={place.id} />

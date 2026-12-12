@@ -26,12 +26,10 @@ export function HousingSection({ core, place, series, seriesLoading }: { core: C
       series: grid.fams.map((f) => ({
         id: f.family,
         label: `${f.short}${f.period ? ` · ${formatPeriod(f.period, f.periodType)}` : ''}`,
-        points: grid.unitTypes
-          .filter((u) => f.cells.has(u))
-          .map((u) => {
-            const c = f.cells.get(u)!;
-            return { x: unitTypeShort(u), y: hasValue(c.obs) ? c.obs.value : null, f: c.obs ? c.obs.flags : ['not_available' as const] };
-          }),
+        points: grid.unitTypes.map((u) => {
+          const obs = f.cells.get(u)?.obs;
+          return { x: unitTypeShort(u), y: hasValue(obs) ? obs.value : null, f: obs?.flags ?? ['not_available' as const] };
+        }),
       })),
       sourceIds: [...new Set(grid.fams.map((f) => f.sourceId).filter((s): s is string => !!s))],
     }),
