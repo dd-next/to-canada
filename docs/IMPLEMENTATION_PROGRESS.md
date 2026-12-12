@@ -26,8 +26,8 @@ The count in the heading of Sources includes the municipal and regional layers. 
 |---|---:|---:|
 | Unique principal municipalities | 143 | 143 |
 | Metrics including runtime supplements | 93 | 112 |
-| Observation rows including missing values | 2,982 | 6,245 |
-| Numeric observations | 2,780 | 5,814 |
+| Observation rows including missing values | 2,982 | 6,512 |
+| Numeric observations | 2,780 | 6,081 |
 | Source records in Sources and Methods | 234 | 376 |
 | Places ranked for the default one-bedroom budget | 26 | 36 |
 | Regional baskets linked to places | 31 | 99 |
@@ -38,13 +38,15 @@ The count in the heading of Sources includes the municipal and regional layers. 
 | NOCs with all 13 licensing jurisdictions | 15 | 36 |
 | Open jobs at the checked snapshot | 641 | 632 |
 
+The integrated vacancy survey now covers 55 economic regions and 120 places. It preserves previous data cells, labels provincial and occupation group fallbacks and withholds single-region values for 23 places in pooled areas.
+
 The [planning methods](CITY_PLANNING.md) explain the additional 68 regional baskets, municipal commuting measure and economic regions. The reviewer checked 286 Census inputs, including 21 published zeroes, 112 CSD assignments in 50 economic regions and 140 cells across 20 basket regions. On the Census list, a minimum 80% regional provider share returns 84 places. Requiring a policing CMA index at or below the national index returns 21. Applying both returns 13. Requiring only a listed PGWP campus returns 112. No area filter changes the score. Back navigation restores the comparison method and filters. Household amounts stay out of ordinary navigation links.
 
 ### Combined validation
 
 - Rebuilt the generated files from the merged processed inputs. The 340 central sources and 36 supplemental records have unique IDs and corresponding checks. See [refresh evidence](SOURCE_REFRESH.md) for the split and retained failures.
-- Ran the application and data checks in [validate.yml](../.github/workflows/validate.yml), the regional health and merged catalogue checks, TypeScript and a production build under `/to-canada/`. The regulatory badge check covered 142 badges on 632 listings. The initial JavaScript file shrank from 180.79 to 167.75 kB gzipped after separating map code. Direct map visits request the map concurrently. The size excludes route chunks and downloaded data.
-- [Chromium regression](../scripts/check-community-browser.py) covered 24 direct routes per width, keyboard and mobile navigation, four map layers, Toronto, Nanaimo, Pond Inlet and Gatineau, two Finder modes, area exclusions, Compare, Budget, jobs and nursing, Study, Immigration, both new Insights and Sources. Verified internal route targets against the production output. All four widths passed without document overflow, clipped visible text in the tested elements, duplicate IDs, console errors or failed application responses. [Source search and focus checks](../scripts/check-sources-browser.py) passed at all four widths.
+- Ran the application and data checks in [validate.yml](../.github/workflows/validate.yml), the regional health and merged catalogue checks, TypeScript and a production build under `/to-canada/`. The unittest runs reported 472 tests plus 12 source monitor tests. The regulatory badge check covered 142 badges on 632 listings. The initial JavaScript file shrank from 180.79 to 168.20 kB gzipped after separating map code. Direct map visits request the map concurrently. The size excludes route chunks and downloaded data.
+- [Chromium regression](../scripts/check-community-browser.py) covered 27 direct routes per width, keyboard and mobile navigation, five map layers, Toronto, Nanaimo, Pond Inlet and Gatineau, two Finder modes, area exclusions, Compare, Budget, jobs and nursing, Study, Immigration, both new Insights and Sources. Verified internal route targets against the production output. All four widths passed without document overflow, clipped visible text in the tested elements, duplicate IDs, console errors or failed application responses. [Source search and focus checks](../scripts/check-sources-browser.py) passed at all four widths.
 - The independent reviewer also opened all 143 profiles at 320 px and verified one copy of each new section and the correct jurisdiction on every allocation link. A simulated failed municipal Study request exposed the error, retained 30 verified original matches and restored all 143 places after the filter was cleared.
 - Corrections include boundary-specific shading, territorial chart and CSV labelling, the Toronto search alias description, claim scope in the cap study, narrow selectors and headers, source geography, a duplicate Study import and the protection against lost hospital or child care coverage. The independent reviewer rechecked the corrections in their scope.
 

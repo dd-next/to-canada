@@ -1,6 +1,18 @@
 # Source refresh and recovery
 
-## Audit on December 12, 2026
+## Combined registry and weekly checks
+
+The release adds 106 central sources to the original 234. A live check of the resulting 340 records returned 113 current editions, 16 fixed references (13 with verified release metadata) and 211 manual items. A content fingerprint is a separate signal. The [citation report](../public/data/manual-checks.json) covers 249 records across 246 distinct URLs, including manual entries, fixed editions without comparable metadata, and Quebec profiles whose PDF may change in place. Do not add those counts to the release checks.
+
+Of the 249 citations, 116 were unchanged and 103 had a first readable baseline. The other 30 include 15 unrecognized robots files, ten unsuccessful robots requests, three explicit exclusions, one challenge or possible sign-in page and one HTTP 403. The monitor stops when permission cannot be established. An earlier Northwest Territories medical licensing request returned HTTP 504 and succeeded on retry. A dedicated parser verified the NOC elements CSV header, 44,037 rows, 516 unit groups and 2,122 employment requirement records before accepting its fingerprint. The first pass on the enlarged registry included 98-10-0403-01, now verified as a fixed edition through the release checker. The final list excludes that duplicate task.
+
+The additional [runtime catalogue](../src/data/supplementSources.ts) contains 36 sources. Five Census income, housing and commuting records use fixed editions. Nine Statistics Canada crime tables, nine regional health records and 13 allocation or outcome records are covered by weekly checks. This brings the combined registry to 376. The [coverage check](../scripts/check-community.mjs) fails on duplicate IDs, absent sources and broken observation references.
+
+[Seven supplementary checks](../pipeline/refresh_supplements.py) run after the core job under the Monday schedule. They cover municipal rents, MBM baskets, family services, provincial access and imaging, health regions and facilities, police reporting, and the study cap. Every group matched during the release review. The original data retrieval date stays in place on an unchanged result. The [check log](../src/data/supplement-checks.json) stores the attempt and most recent success separately. If one member of a group fails, the previous data for that whole group survive. A definition change in a dated health series or changed allocation evidence needs review. The IRCC allocation check reads the published sources without writing a new cap table. New data cannot be inferred from the previous year's allocations.
+
+Reproduce all seven with `python3 -I pipeline/refresh_supplements.py`, or one with `--only services`. The review found a failure mode in which missing hospital rows or renamed care categories could produce false zeroes. Coverage and label checks now reject that result. The reviewer simulated 67 failures across all 12 municipalities and verified the original data bytes and last success dates. The live service check passed again. These checks supplement the more frequent employment, immigration and service feed workflows.
+
+## Initial audit on December 12, 2026
 
 The starting point for `source-refresh-reliability` was `40c3aab`. The counts here describe that branch before integration of new sources. Use the current [registry](../public/data/sources.json), [release checks](../public/data/freshness-checks.json), [manual comparisons](../public/data/manual-checks.json) and [statistical run report](../public/data/refresh-status.json) for later runs.
 

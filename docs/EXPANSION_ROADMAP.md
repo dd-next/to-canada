@@ -16,7 +16,7 @@ The baseline is [#68](https://github.com/dd-next/to-canada/pull/68). [Implementa
 
 ### Cross-stage work
 
-[Find My City](CITY_PLANNING.md) supports 36 default budget comparisons and a separate Census sort for 143 municipalities. The next coverage priority is matching more current advertised rents to the correct areas. Review missing economic region series after the next accessible Job Bank release. Keep the household scenario and historic Census comparisons separate.
+[Find My City](CITY_PLANNING.md) supports 36 default budget comparisons and a separate Census sort for 143 municipalities. The next coverage priority is matching more current advertised rents to the correct areas. The vacancy survey covers 55 separate economic regions. Check for a usable crosswalk to its seven pooled areas and review missing pay and outlook series after the next accessible Job Bank release. Keep the household scenario and historic Census comparisons separate.
 
 [Release checks and publication](IMPLEMENTATION_PROGRESS.md) cover all seven stages. The [source audit](SOURCE_REFRESH.md) distinguishes the original source population, the enlarged registry and the separate feed schedules. Recheck every changed or unavailable citation before upgrading an eligibility claim.
 
