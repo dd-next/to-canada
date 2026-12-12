@@ -56,6 +56,7 @@ jobs:
       - name: Validate the retained or updated application snapshot
         run: |
           python3 -I pipeline/check_app_data.py
+          node scripts/check-community.mjs
           npm run build
       - name: Commit data and check reports
         id: commit

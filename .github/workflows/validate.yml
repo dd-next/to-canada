@@ -38,6 +38,7 @@ jobs:
         run: |
           npm run check:model
           node scripts/check-regional-health.mjs
+          node scripts/check-community.mjs
           npm run data:check
           npm run neighbourhoods:check
           python3 -I -m unittest discover -s pipeline/neighbourhoods -p 'test_*.py'

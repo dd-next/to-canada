@@ -3,7 +3,12 @@ import { Route, Routes } from 'react-router-dom';
 import { CoreProvider, useCoreState } from './data/core';
 import Layout from './components/Layout';
 import HubLayout, { LegacyRedirect } from './components/HubLayout';
-import ExplorePage from './pages/ExplorePage';
+
+// Only the map needs its projection, geometry and interaction code. Start that request
+// alongside core data on a direct visit, leaving Jobs and other deep links independent.
+const loadMap = () => import('./pages/ExplorePage');
+if (window.location.pathname === import.meta.env.BASE_URL) void loadMap().catch(() => undefined);
+const ExplorePage = lazy(loadMap);
 
 const PlacePage = lazy(() => import('./pages/PlacePage'));
 const NeighbourhoodsPage = lazy(() => import('./pages/NeighbourhoodsPage'));

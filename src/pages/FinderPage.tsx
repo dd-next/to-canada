@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useUrlState } from '../lib/state';
 import { Link } from 'react-router-dom';
 import { useExplorer } from '../data/explorer';
 import { regionalCare } from '../data/regionalCare';
@@ -26,6 +27,7 @@ const orderNames: Record<Order, string> = {
   shelter_cost_burden: 'Housing cost burden', core_housing_need: 'Core housing need',
   municipal_transit_share: 'Transit use',
 };
+const thresholds = [60, 70, 75, 80, 85, 90, 95];
 const labels = { budget: 'Affordability', outlook: 'Job outlook', transit: 'Transit use', winter: 'Milder winters' };
 type City = ReturnType<typeof findCities>[number];
 
@@ -92,11 +94,30 @@ function Result({ city, rank, children }: { city: City; rank: number; children: 
 
 export default function FinderPage() {
   const core = useExplorer();
-  const [mode, setMode] = useState<'budget' | 'census'>('budget');
-  const budget = mode === 'budget';
-  const [order, setOrder] = useState<Order>('renter_cost_burden');
-  const [filters, setFilters] = useState(allAreas);
+  // Keep the public comparison view with this history entry. Private amounts stay in the scenario store.
+  const [params, setParams] = useUrlState();
   const [limit, setLimit] = useState(10);
+  const mode = params.get('basis') === 'census' ? 'census' : 'budget';
+  const budget = mode === 'budget';
+  const by = params.get('by') as Order | null;
+  const order = by && Object.hasOwn(orders, by) ? by : 'renter_cost_burden';
+  const provider = Number(params.get('care'));
+  // React Router can defer navigation. Commit controlled inputs immediately on click.
+  const [filters, showFilters] = useState<typeof allAreas>(() => ({
+    province: PROVINCE_ORDER.find(code => code === params.get('region')) ?? '',
+    provider: thresholds.includes(provider) ? provider : 0,
+    csi: params.get('csi') === '1', school: params.get('pgwp') === '1',
+  }));
+  function setMode(value: 'budget' | 'census') {
+    setParams({ basis: value === 'census' ? value : null }, { replace: true });
+    setLimit(10);
+  }
+  function setFilters(next: typeof allAreas) {
+    showFilters(next);
+    setParams({ region: next.province, care: next.provider || null, csi: next.csi ? 1 : null,
+      pgwp: next.school ? 1 : null }, { replace: true });
+    setLimit(10);
+  }
   const [s, update] = useScenario();
   const [weights, setWeights] = useState(defaults);
   const occupations = useJSON<Occupation[]>('occupations.json');
@@ -125,10 +146,10 @@ export default function FinderPage() {
         <section className="finder-form" aria-label="Your scenario">
           <SegmentedControl label="Comparison method" size="sm" block value={mode}
             options={[{ value: 'budget', label: 'My budget' }, { value: 'census', label: 'Census' }]}
-            onChange={v => { setMode(v); setLimit(10); }} />
+            onChange={setMode} />
           {budget ? <p>Compare estimated costs using your household settings. Changes also apply in Budget and Compare on this browser.</p>
             : <label>Compare municipalities by
-              <select value={order} onChange={e => setOrder(e.target.value as Order)}>
+              <select value={order} onChange={e => setParams({ by: e.target.value }, { replace: true })}>
                 {Object.entries(orderNames).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
               </select>
             </label>}
@@ -144,7 +165,7 @@ export default function FinderPage() {
           <label>Adults with a primary care provider
             <select value={filters.provider} onChange={e => setFilters({ ...filters, provider: Number(e.target.value) })}>
               <option value={0}>Any health region</option>
-              {[60, 70, 75, 80, 85, 90, 95].map(n => <option key={n} value={n}>At least {n}%</option>)}
+              {thresholds.map(n => <option key={n} value={n}>At least {n}%</option>)}
             </select>
           </label>
           <label className="finder-check"><input type="checkbox" checked={filters.csi}
