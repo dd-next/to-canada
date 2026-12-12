@@ -10,12 +10,12 @@ const measures = [
 ] as const;
 const scans = ['CT', 'MRI'] as const;
 
-function SurveySource() {
-  return <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310096201">Statistics Canada 13-10-0962-01 · Dec 19, 2025</a>;
+export function SurveySource() {
+  return <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310096201">Statistics Canada 13-10-0962-01 · released Dec 19, 2025</a>;
 }
 
-function WaitSource() {
-  return <a href="https://www.cihi.ca/sites/default/files/document/wait-times-priority-province-canada-2008-2025-data-tables-en.xlsx">CIHI tables 1 and 2 · Nov 26, 2026 (XLSX)</a>;
+export function WaitSource() {
+  return <a href="https://www.cihi.ca/sites/default/files/document/wait-times-priority-province-canada-2008-2025-data-tables-en.xlsx">CIHI tables 1 and 2 · released Nov 26, 2026 (XLSX)</a>;
 }
 
 export function HealthAccess({ place, num }: { place: Place; num: string }) {
