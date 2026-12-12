@@ -115,7 +115,7 @@
   ],
   "jobOfferRequired": "varies",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html",
-  "lastChecked": "2026-11-05",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-pnp",
   "shortName": "PNP",
   "placeIds": [],
@@ -141,27 +141,35 @@
   "jurisdiction": "federal",
   "operator": "IRCC",
   "category": "atlantic",
-  "purpose": "Pathway to permanent residence for skilled foreign workers and international graduates who want to work and live in New Brunswick, Nova Scotia, Prince Edward Island or Newfoundland and Labrador; helps employers fill jobs they cannot fill locally.",
+  "purpose": "Pathway to permanent residence for skilled foreign workers and international graduates who want to work and live in New Brunswick, Nova Scotia, Prince Edward Island or Newfoundland and Labrador; helps employers fill jobs they cannot fill locally. Only the Nova Scotia list was verified here. For NB, NL and PE, follow IRCC’s provincial links to check designation.",
   "audience": "Skilled workers and recent graduates of recognized Atlantic post-secondary institutions, abroad or in Canada as temporary residents.",
   "geography": "NB, NS, PE and NL.",
   "majorConditions": [
-   "Requires a job offer from an employer designated by the Atlantic province.",
-   "Candidate must be a recent graduate of a recognized post-secondary institution in Atlantic Canada or a skilled worker.",
+   "Requires a full-time (at least 30 hours a week), non-seasonal offer from an employer designated by the Atlantic province. The job must last at least one year after permanent residence for TEER 0–3, or have no set end date for TEER 4.",
+   "Qualifying work experience is required unless an Atlantic graduate exemption applies. Check the education, language test and settlement funds requirements.",
    "Province issues an endorsement (after a settlement plan) before the permanent residence application to IRCC.",
    "Applicants may apply for a work permit while waiting if they have a qualifying job offer and a referral letter from the province."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration.html",
-  "lastChecked": "2026-11-05",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-aip",
   "shortName": "AIP",
   "placeIds": [],
   "status": {
    "value": "open",
-   "note": "IRCC's 'Immigrate through the Atlantic Immigration Program' page shows 'Status Open' (page dated 2026-06-22).",
+   "note": "Federal applications are open. Check provincial endorsement availability separately.",
    "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/how-to-immigrate.html"
   },
   "links": [
+   {
+    "label": "Provincial employer pages via IRCC",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/how-to-immigrate/job-offer.html"
+   },
+   {
+    "label": "Nova Scotia designated employers (PDF)",
+    "url": "https://liveinnovascotia.com/sites/default/files/2024-07/Designated_AIP_employers.pdf"
+   },
    {
     "label": "How to immigrate (AIP)",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/how-to-immigrate.html"
@@ -182,26 +190,43 @@
   "audience": "Skilled workers with a job offer in a participating community.",
   "geography": "14 participating communities across NS, ON, MB, SK, AB and BC (see community records).",
   "majorConditions": [
-   "Valid job offer from a designated employer in the community.",
-   "At least 1 year (1,560 hours) of related work experience in the past 3 years.",
-   "Approved language test; Canadian educational credential or foreign equivalent; proof of enough money to support yourself and your family.",
+   "Valid job offer from a designated employer in the community. The employer submits the recommendation request. The community checks the offer and local priority sector or occupation.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
+   "Canadian educational credential or foreign equivalent; proof of enough money to support yourself and your family.",
    "Community-specific requirements and community recommendation also apply (published by each community)."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration.html",
-  "lastChecked": "2026-11-05",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rcip",
   "shortName": "RCIP",
   "placeIds": [],
   "status": {
    "value": "open",
-   "note": "IRCC's pilot page shows 'Status Open' (page dated 2026-04-30).",
+   "note": "The pilot closes January 1, 2027. With a recommendation dated December 31, 2026 or earlier, apply for permanent residence before it expires. Without one, see the permanent program opening January 1, 2027.",
    "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration.html"
   },
   "links": [
    {
+    "label": "Permanent Rural Community Immigration Program",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program.html"
+   },
+   {
     "label": "Who can apply",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility.html"
+   },
+   {
+    "label": "Graduate exemption",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/work-experience.html"
+   },
+   {
+    "label": "Language requirements",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/language-test.html"
+   },
+   {
+    "label": "Job offer and community recommendation",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/job-offer.html"
    },
    {
     "label": "Participating communities",
@@ -219,26 +244,43 @@
   "audience": "Skilled workers with a job offer in a participating Francophone-minority community.",
   "geography": "6 participating communities in NB, ON, MB and BC (see community records).",
   "majorConditions": [
-   "Valid job offer from a designated employer in the community.",
-   "At least 1 year (1,560 hours) of related work experience in the past 3 years.",
-   "Approved language test; Canadian educational credential or foreign equivalent; proof of enough money.",
-   "Community-specific requirements apply (for example, Kelowna's page states a French level of CLB 5)."
+   "Valid job offer from a designated employer in the community. The employer submits the recommendation request. The community checks the offer and local priority sector or occupation.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved French test with at least NCLC 5 in each ability (reading, writing, listening and speaking).",
+   "Canadian educational credential or foreign equivalent; proof of enough money.",
+   "A community recommendation is required. Check the local selection criteria."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration.html",
-  "lastChecked": "2026-11-05",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-fcip",
   "shortName": "FCIP",
   "placeIds": [],
   "status": {
    "value": "open",
-   "note": "IRCC's pilot page shows 'Status Open' (page dated 2026-04-30).",
+   "note": "Federal applications are open. Check recommendation intake with the Francophone community.",
    "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration.html"
   },
   "links": [
    {
     "label": "Who can apply",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility.html"
+   },
+   {
+    "label": "Graduate exemption",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/work-experience.html"
+   },
+   {
+    "label": "Language requirements",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/language-test.html"
+   },
+   {
+    "label": "Job offer and community recommendation",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/job-offer.html"
+   },
+   {
+    "label": "Participating communities",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
    }
   ]
  },
@@ -277,7 +319,7 @@
   ],
   "jobOfferRequired": "unknown",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers.html",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-caregivers",
   "placeIds": [],
   "status": {
@@ -300,7 +342,7 @@
   ],
   "jobOfferRequired": "unknown",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/agri-food-pilot.html",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-closed-pilots",
   "placeIds": [],
   "status": {
@@ -323,7 +365,7 @@
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-northern-immigration-pilot.html",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-closed-pilots",
   "placeIds": [],
   "status": {
@@ -346,7 +388,7 @@
   ],
   "jobOfferRequired": "unknown",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/tr-pr-pathway.html",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-closed-pilots",
   "placeIds": [],
   "status": {
@@ -370,7 +412,7 @@
   ],
   "jobOfferRequired": "not_applicable",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html",
-  "lastChecked": "2026-11-05",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-startup-self",
   "placeIds": [],
   "status": {
@@ -393,7 +435,7 @@
   ],
   "jobOfferRequired": "not_applicable",
   "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/self-employed.html",
-  "lastChecked": "2026-11-05",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-startup-self",
   "placeIds": [],
   "status": {
@@ -1109,7 +1151,9 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Pictou County and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
@@ -1119,6 +1163,10 @@
   "parentId": "rcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=45.57992000000006%2C-62.65305&z=10"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1135,16 +1183,26 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "North Bay and Area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://nbrcip.ca/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "rcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Designated employers",
+    "url": "https://nbrcip.ca/designated-employers/"
+   },
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=46.14576000000001%2C-79.38053&z=8"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1157,17 +1215,19 @@
   "jurisdiction": "ON",
   "operator": "Greater Sudbury community organization (RCIP)",
   "category": "community_pilot",
-  "purpose": "Community recommendation and employer designation for the Rural Community Immigration Pilot in Greater Sudbury.",
+  "purpose": "Community recommendation and employer designation for the Rural Community Immigration Pilot in Greater Sudbury. See Designated Employers on the official page. Check the list for RCIP.",
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Greater Sudbury and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Sudbury's page: delivered by the City of Greater Sudbury Economic Development; employers are expected to look locally before recruiting foreign nationals; approved candidates can apply for PR and an LMIA-exempt work permit.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "comm-sudbury",
   "parentId": "rcip",
   "placeIds": [
@@ -1175,10 +1235,19 @@
   ],
   "links": [
    {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=46.412539239533174%2C-80.86227684570312&z=7"
+   },
+   {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
    }
-  ]
+  ],
+  "status": {
+   "value": "closed",
+   "note": "Sudbury assigned all 2026 rural recommendations. The Francophone pilot has separate rules.",
+   "sourceUrl": "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/"
+  }
  },
  {
   "id": "rcip-timmins",
@@ -1190,16 +1259,26 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Timmins and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://timminsedc.com/immigration/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "rcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Designated employers for one or both pilots (PDF)",
+    "url": "https://timminsedc.com/wp-content/uploads/2026/10/Designated-Employer-List-Timmins-Regional-RCIP-FCIP.pdf"
+   },
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?ll=48.840049999999984%2C-81.43760000000002&z=8&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1216,21 +1295,36 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Sault Ste. Marie and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://welcometossm.com/rcip/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "rcip",
   "placeIds": [],
   "links": [
    {
+    "label": "Designated employers",
+    "url": "https://welcometossm.com/designated-employers/"
+   },
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?ll=46.54846%2C-84.25018&z=10&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE"
+   },
+   {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
    }
-  ]
+  ],
+  "status": {
+   "value": "closed",
+   "note": "Sault Ste. Marie says its next intake will be in 2027.",
+   "sourceUrl": "https://welcometossm.com/rcip/"
+  }
  },
  {
   "id": "rcip-thunder-bay",
@@ -1242,12 +1336,14 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Thunder Bay and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://gotothunderbay.ca/immigration/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "rcip",
   "placeIds": [
@@ -1255,10 +1351,19 @@
   ],
   "links": [
    {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?ll=48.37472000000003%2C-89.27537&z=9&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE"
+   },
+   {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
    }
-  ]
+  ],
+  "status": {
+   "value": "closed",
+   "note": "Thunder Bay filled its 2026 allocation for community recommendations.",
+   "sourceUrl": "https://gotothunderbay.ca/immigration/"
+  }
  },
  {
   "id": "rcip-steinbach",
@@ -1270,7 +1375,9 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Steinbach and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
@@ -1280,6 +1387,10 @@
   "parentId": "rcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.36050000000005%2C-96.10829&z=10"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1296,16 +1407,26 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Altona/Rhineland and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://ared-rpga.com/immigration/rcip/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "rcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Designated employers",
+    "url": "https://ared-rpga.com/immigration/rcip-employers/"
+   },
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.123580000000004%2C-97.66563999999998&z=11"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1322,7 +1443,9 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Brandon and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Brandon's own RCIP page (economicdevelopmentbrandon.com) could not be read: its TLS certificate chain could not be verified from our fetcher (re-tried 2026-11-05; verification not bypassed). Only IRCC's pilot-wide conditions and its listing of Brandon are recorded here.",
    "Community-specific requirements are published on the community's own website."
   ],
@@ -1335,6 +1458,10 @@
    "brandon"
   ],
   "links": [
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?ll=49.83800000000001%2C-99.96090000000001&z=10&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1351,16 +1478,26 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Moose Jaw and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://rcip.mjchamber.com/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "rcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Designated employers (PDF)",
+    "url": "https://rcip.mjchamber.com/wp-content/uploads/2026/08/designated-employer-list-AUG-26.pdf"
+   },
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=50.226830000000035%2C-106.10696999999999&z=9"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1373,25 +1510,36 @@
   "jurisdiction": "AB",
   "operator": "Claresholm community organization (RCIP)",
   "category": "community_pilot",
-  "purpose": "Community recommendation and employer designation for the Rural Community Immigration Pilot in Claresholm.",
+  "purpose": "Community recommendation and employer designation for the Rural Community Immigration Pilot in Claresholm. The official page lists designated employers as of June 30, 2025. Confirm designation before applying.",
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Claresholm and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://claresholm-rcip.ca/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "rcip",
   "placeIds": [],
   "links": [
    {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.92839266109565%2C-113.12633946529051&z=9"
+   },
+   {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
    }
-  ]
+  ],
+  "status": {
+   "value": "closed",
+   "note": "Claresholm closed its 2026 intake after issuing all allocations.",
+   "sourceUrl": "https://claresholm-rcip.ca/"
+  }
  },
  {
   "id": "rcip-west-kootenay",
@@ -1403,21 +1551,32 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "West Kootenay and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://westkootenayimmigration.ca/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "rcip",
   "placeIds": [],
   "links": [
    {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?ll=49.75329000000002%2C-117.52695&z=8&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE"
+   },
+   {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
    }
-  ]
+  ],
+  "status": {
+   "value": "closed",
+   "note": "September was the last community recommendation intake for 2026. Dates for 2027 were pending.",
+   "sourceUrl": "https://westkootenayimmigration.ca/"
+  }
  },
  {
   "id": "rcip-north-okanagan-shuswap",
@@ -1429,7 +1588,9 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "North Okanagan Shuswap and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
@@ -1439,6 +1600,10 @@
   "parentId": "rcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?ll=50.690460000000016%2C-118.89964&z=9&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1455,7 +1620,9 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Peace Liard and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
@@ -1465,6 +1632,10 @@
   "parentId": "rcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=57.96990000000002%2C-123.39098000000001&z=6"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1481,16 +1652,26 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Acadian Peninsula and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see FCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The FCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved French test with at least NCLC 5 in each ability (reading, writing, listening and speaking).",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://inspirepeninsuleacadienne.ca/programme-pilote-immigration-communautes-francophones/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "fcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Designated employers (French PDF)",
+    "url": "https://inspirepeninsuleacadienne.ca/wp-content/uploads/2026/11/Liste-des-employeurs-designes-PPICF-19-novembre-2026.pdf"
+   },
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?ll=47.61057%2C-64.99064&z=10&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1503,23 +1684,29 @@
   "jurisdiction": "ON",
   "operator": "Greater Sudbury community organization (FCIP)",
   "category": "community_pilot",
-  "purpose": "Community recommendation and employer designation for the Francophone Community Immigration Pilot in Greater Sudbury.",
+  "purpose": "Community recommendation and employer designation for the Francophone Community Immigration Pilot in Greater Sudbury. See Designated Employers on the official page. Check the list for FCIP.",
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Greater Sudbury and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see FCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The FCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved French test with at least NCLC 5 in each ability (reading, writing, listening and speaking).",
    "Sudbury's page: the FCIP is delivered by the City of Greater Sudbury Economic Development together with the RCIP.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "comm-sudbury",
   "parentId": "fcip",
   "placeIds": [
    "sudbury"
   ],
   "links": [
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=46.412539239533174%2C-80.86227684570312&z=7"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1536,16 +1723,26 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Timmins and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see FCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The FCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved French test with at least NCLC 5 in each ability (reading, writing, listening and speaking).",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://timminsedc.com/immigration/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "ircc-rural-franco",
   "parentId": "fcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Designated employers for one or both pilots (PDF)",
+    "url": "https://timminsedc.com/wp-content/uploads/2026/10/Designated-Employer-List-Timmins-Regional-RCIP-FCIP.pdf"
+   },
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?ll=48.840049999999984%2C-81.43760000000002&z=8&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1562,7 +1759,9 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Superior East Region and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see FCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The FCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved French test with at least NCLC 5 in each ability (reading, writing, listening and speaking).",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
@@ -1572,6 +1771,10 @@
   "parentId": "fcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?ll=48.5423%2C-84.72259000000001&z=9&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1588,7 +1791,9 @@
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "St. Pierre Jolys and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see FCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
+   "The FCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved French test with at least NCLC 5 in each ability (reading, writing, listening and speaking).",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
@@ -1598,6 +1803,10 @@
   "parentId": "fcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.42718000000002%2C-96.96678&z=12"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
@@ -1610,23 +1819,29 @@
   "jurisdiction": "BC",
   "operator": "Kelowna community organization (FCIP)",
   "category": "community_pilot",
-  "purpose": "Community recommendation and employer designation for the Francophone Community Immigration Pilot in Kelowna.",
+  "purpose": "Community recommendation and employer designation for the Francophone Community Immigration Pilot in Kelowna. Use the dedicated recruitment page linked by SDECB. Direct employer contact can prevent a recommendation.",
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Kelowna and area (boundary map on IRCC's page).",
   "majorConditions": [
-   "Pilot-wide conditions apply (see FCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds.",
-   "Kelowna's page (SDECB): French level of CLB 5; diploma equivalent or superior to a Canadian high school diploma; eligible-profession experience; intention to settle in Kelowna; bona fide job offer from a designated employer; referral from SDECB before the IRCC application.",
+   "The FCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved French test with at least NCLC 5 in each ability (reading, writing, listening and speaking).",
+   "Kelowna's page (SDECB): diploma equivalent or superior to a Canadian high school diploma; eligible-profession experience; intention to settle in Kelowna; bona fide job offer from a designated employer; referral from SDECB before the IRCC application.",
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
   "officialUrl": "https://www.sdecb.com/en/pilot-program/",
-  "lastChecked": "2026-11-04",
+  "lastChecked": "2026-12-12",
   "sourceId": "comm-kelowna",
   "parentId": "fcip",
   "placeIds": [
    "kelowna"
   ],
   "links": [
+   {
+    "label": "Community boundary map",
+    "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.892770000000034%2C-119.5141&z=11"
+   },
    {
     "label": "IRCC participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
