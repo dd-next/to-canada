@@ -1,0 +1,35 @@
+name: Monitor manual source changes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 8 * * 2,5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-source-watch
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r pipeline/source_watch/requirements.txt
+      - run: python3 -I -m unittest discover -s pipeline/source_watch -p 'test_*.py'
+      - uses: actions/cache@v4
+        with:
+          path: data/raw/manual-sources.json
+          key: manual-watch-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: manual-watch-v1-
+      - name: Compare citations and list review needs
+        run: python3 -I pipeline/source_watch/run.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
