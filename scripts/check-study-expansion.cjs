@@ -1,6 +1,9 @@
 /* Run against a production preview with Playwright and Chromium installed. */
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+const permits = require('../public/data/study/permits.json');
+const flows = { ...permits.byPlace, ...permits.municipal.byPlace };
+const chartLine = '.study-permits .chart__svg path[stroke][d*="L"]';
 const base = process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173';
 
 async function run() {
@@ -24,7 +27,7 @@ async function run() {
         await page.locator(selector).first().waitFor({ state: 'attached' });
         await check();
       }
-      await navigate('/place/nanaimo#study', '#study .study-permits .chart svg');
+      await navigate('/place/nanaimo#study', '#study ' + chartLine);
       await page.locator('#study .study-group summary').first().press('Enter');
       await page.locator('#study .study-school').first().waitFor();
       await check();
@@ -38,8 +41,26 @@ async function run() {
       await page.getByLabel('Time series').selectOption('monthly');
       await page.getByRole('heading', { name: 'Monthly study permit flows' }).waitFor();
       await check();
-      await navigate('/study/students?place=tofino', '.study-permits .chart svg');
+      await navigate('/study/students?place=tofino', chartLine);
       await page.getByText(/No school in the permit workbook/).waitFor();
+      if (width === 320) {
+        const select = page.getByLabel('Choose a place');
+        const choices = await select.locator('option').evaluateAll(options => options.map(o => [o.value, o.textContent.replace(/, [A-Z]{2}$/, '')]));
+        assert.deepEqual(choices.map(([id]) => id).sort(), Object.keys(flows).sort());
+        let measured = 0;
+        for (const [id, name] of choices) {
+          await select.selectOption(id);
+          await page.getByRole('heading', { name: 'Study permits in ' + name, exact: true }).waitFor();
+          await page.locator(chartLine).first().waitFor({ state: 'attached' });
+          const local = flows[id].includedSchools > 0;
+          const panel = page.locator('.study-permits');
+          assert.equal(await panel.locator('.study-kpis').count(), local ? 1 : 0, id);
+          assert.equal((await panel.innerText()).includes('The chart below covers'), !local, id);
+          if (local) measured++;
+          await check();
+        }
+        console.log(`Verified ${measured} local charts and ${choices.length - measured} provincial fallback charts`);
+      }
       await navigate('/jobs/occupation/31301?place=nanaimo#study-routes', 'a[href*="q=51.38"]');
       await page.locator('a[href*="q=51.38"]').first().press('Enter');
       await page.getByRole('heading', { name: 'Occupations reported for CIP 51.38' }).waitFor();
