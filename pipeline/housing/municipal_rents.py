@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import asking
 import cmhc
+from cmhc import cell, find_row, number, provincial_tables, stock_record
 from common.fetch import fetch, fetch_text, meta_for
 from common.statcan import cube_metadata, table_url, table_zip
 from geo.places import T_CSD_HIER, csd_hierarchy
@@ -27,63 +28,6 @@ PROVINCES = {
 MUNICIPAL_ROWS = {"5931020": "Whistler DM", "5929011": "Sechelt DM", "2403005": "Gaspé V"}
 ASKING_UNITS = {name: asking.METRIC_IDS[key] for key, name in asking.UNIT_TYPES.items()}
 ASKING_UNITS.update({name: key for key, name in asking.HOUSES.items()})
-
-
-def number(raw, rate=False):
-    text = str(raw)
-    if not re.fullmatch(r'\d+\.\d' if rate else r'\d+|\d{1,3}(?:,\d{3})+', text):
-        raise ValueError(f"Unexpected survey number {text!r}")
-    if rate and float(text) > 100:
-        raise ValueError(f"Invalid vacancy rate {text}")
-    return float(text) if rate else int(text.replace(",", ""))
-
-
-def cell(row, index, rate=False):
-    value, quality = row[index:index + 2]
-    if value == "**" and quality is None:
-        return {"value": None, "quality": "**"}
-    if quality not in ("a", "b", "c", "d"):
-        raise ValueError(f"Unexpected CMHC quality code {quality!r} for {value!r}")
-    return {"value": number(value, rate), "quality": quality}
-
-
-def find_row(rows, name):
-    matches = [row for row in rows if row[0] == name]
-    if len(matches) != 1:
-        raise ValueError(f"Expected one survey centre named {name}, found {len(matches)}")
-    return matches[0]
-
-
-def provincial_tables(book, province, period):
-    """Verify the indicator, bedroom groups and current October columns before indexing them."""
-    tables = []
-    for key, title, span, offset in (
-        ("1.1.1", "Private Apartment Vacancy Rates (%)", 5, 2),
-        ("1.1.2", "Private Apartment Average Rents ($)", 4, 2),
-        ("1.1.3", "Number of Private Apartment Units in the Universe", 2, 1),
-    ):
-        rows = list(book["Table " + key].values)
-        expected = f"{key} {title}, by Bedroom Type - {province} 10,000+"
-        if rows[2][0] != expected or rows[6][0] != "Centre":
-            raise ValueError(f"Unexpected CMHC table for {province}: {rows[2][0]}")
-        for n, (group, _) in enumerate(cmhc.GROUPS):
-            start = 1 + n * span
-            if rows[5][start] != group or rows[6][start + offset] != period:
-                raise ValueError(f"Missing {group} for {period} in {expected}")
-        if not any("based on the 2021 census geographic definitions" in str(r[0]) for r in rows):
-            raise ValueError(f"Review changed survey boundaries for {province}")
-        tables.append(rows[7:])
-    return tables
-
-
-def stock_record(tables, centre):
-    vacancy, rent, units = [find_row(rows, centre) for rows in tables]
-    return {
-        "centre": centre,
-        "units": number(units[10]),
-        "stock": {key: cell(rent, 3 + i * 4) for i, (_, key) in enumerate(cmhc.GROUPS)},
-        "vacancy": cell(vacancy, 23, rate=True),
-    }
 
 
 def turnover_record(rows, centre, period):

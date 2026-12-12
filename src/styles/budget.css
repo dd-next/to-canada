@@ -218,10 +218,13 @@
 }
 
 /* ---- rent line */
+.budget__rec .rent-basis, .rent-line {
+  max-width: 420px;
+  min-width: 0;
+}
 .rent-line {
   display: grid;
   gap: var(--s-2);
-  max-width: 420px;
 }
 .rent-line__meta {
   font-size: var(--fs-xs);
@@ -237,6 +240,8 @@
   gap: var(--s-2);
 }
 .rent-line__ref {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
   padding-top: var(--s-2);
   border-top: var(--rule-hair);
   color: var(--ink-2);

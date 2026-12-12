@@ -28,10 +28,11 @@ export interface Measure {
 
 const SHOW_MONTHS = new Set([1, 7]);
 
-export function buildMeasures(core: CoreData, unitType: string, occupation: Pick<Occupation, 'noc' | 'title'> | null, wages: WageTable | undefined): Measure[] {
+export function buildMeasures(core: CoreData, unitType: string, occupation: Pick<Occupation, 'noc' | 'title'> | null,
+    wages: WageTable | undefined, rentFamily: 'rent_asking' | 'rent_cmhc_avg' = 'rent_asking'): Measure[] {
   const out: Measure[] = [];
   const places = core.places;
-  const rentMetric = core.metrics.find((m) => m.dims?.family === 'rent_asking' && m.dims?.unitType === unitType);
+  const rentMetric = core.metrics.find((m) => m.dims?.family === rentFamily && m.dims?.unitType === unitType);
 
   for (const m of core.metrics) {
     const t = m.dims?.unitType;
@@ -75,15 +76,15 @@ export function buildMeasures(core: CoreData, unitType: string, occupation: Pick
       const data = buildRentShareLayer(rl, wl, occupation, places).data;
       out.push({
         id: 'rent_share',
-        label: `Rent as share of gross pay: ${occupation.title}`,
-        shortLabel: 'Rent ÷ gross pay',
+        label: `${rentFamily === 'rent_cmhc_avg' ? 'CMHC average rent' : 'Asking rent'} as share of gross pay · ${occupation.title}`,
+        shortLabel: rentFamily === 'rent_cmhc_avg' ? 'CMHC rent ÷ gross pay' : 'Asking rent ÷ gross pay',
         category: 'housing',
         unit: 'percent',
         decimals: 0,
         higherIs: 'worse',
         periodType: rentMetric.periodType,
         sourceIds: [...rentMetric.sourceIds, ...wl.metric.sourceIds],
-        description: `Asking rent (${unitType.toLowerCase()}) ÷ gross monthly median wage (${FULL_TIME_HOURS_PER_WEEK} h/week). Gross, before tax — not take-home.`,
+        description: `Published rent (${unitType.toLowerCase()}) ÷ gross monthly median wage (${FULL_TIME_HOURS_PER_WEEK} h/week). Personal overrides only affect the budget rows.`,
         calculation: true,
         data,
       });

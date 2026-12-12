@@ -9,7 +9,7 @@ import { MissingValue } from '../ui/EmptyState';
 import { SegmentedControl } from '../ui/SegmentedControl';
 import { SourceNote } from '../ui/SourceNote';
 import { ObsStat } from './KeyFacts';
-import { findMetric, findSeries, geoName, hasValue, lineSpec, rentGrid, toChartSeries } from './data';
+import { findMetric, findSeries, geoName, hasValue, lineSpec, rentGrid, surveyBudgetTarget, toChartSeries } from './data';
 
 export function HousingSection({ core, place, series, seriesLoading }: { core: CoreData; place: Place; series: Series[] | undefined; seriesLoading: boolean }) {
   const grid = useMemo(() => rentGrid(core, place.id), [core, place.id]);
@@ -38,6 +38,7 @@ export function HousingSection({ core, place, series, seriesLoading }: { core: C
     [grid],
   );
   const anyRent = grid.fams.some((f) => [...f.cells.values()].some((c) => hasValue(c.obs)));
+  const survey = surveyBudgetTarget(place.id, core.obsIndex.get(place.id));
   const anyAsking = grid.fams.some((f) => f.family === 'rent_asking' && [...f.cells.values()].some((c) => hasValue(c.obs)));
   const missingNotes = grid.fams
     .map((f) => {
@@ -164,10 +165,13 @@ export function HousingSection({ core, place, series, seriesLoading }: { core: C
           <p className="ppanel__title">Plan the first months</p>
           <p className="ppanel__text">Start with basic-basket costs for {place.name}. {anyAsking
             ? 'Use published asking rent where available for your unit type, or enter your own quote.'
-            : 'No asking rent is available here. Enter a monthly rent from a local listing or lease.'}</p>
+            : 'There is no asking rent in this snapshot. Enter a local quote or check the available benchmarks.'}</p>
           <ButtonLink to={`/budget?place=${encodeURIComponent(place.id)}`} variant="primary" iconRight="arrowRight">
             Budget for {place.name}
           </ButtonLink>
+          {survey && <ButtonLink to={survey.href} variant="outline" size="sm">
+            Try the CMHC survey average
+          </ButtonLink>}
         </div>
         {!anyRent && grid.fams.length > 0 && <SourceNote sourceId={rentSpec.sourceIds} lead="Checked" />}
       </div>

@@ -1,5 +1,16 @@
 # Implementation progress
 
+## Rental budget coverage · December 12, 2026
+
+[PR #78](https://github.com/dd-next/to-canada/pull/78) on `rental-survey-budget-coverage` follows [#77](https://github.com/dd-next/to-canada/pull/77) at `93f862b`. See the [implementation](https://github.com/dd-next/to-canada/commit/52b03ef4d847700e9b9524b19bedd077d9105069), [PR checks](https://github.com/dd-next/to-canada/pull/78/checks), [Pages runs](https://github.com/dd-next/to-canada/actions/workflows/deploy-pages.yml) and [deployed revision](https://dd-next.github.io/to-canada/revision.txt). After a scheduled update, compare the deployed revision to the current main branch.
+
+The original default comparison covered 36 one-bedroom budgets. CMHC prices were visible in profiles, with no option to compare complete budgets across the survey areas. The [separate survey scenario](CITY_PLANNING.md#choose-a-rent-benchmark) now covers 95 one-bedroom budgets with no manual edits. Listings still cover 36. The two counts overlap. Monthly costs, the selected benchmark, keyboard controls and private edits work across Find My City, Budget and Compare. The Census mode still covers 143 municipalities.
+
+- Rebuilt the housing pipeline and checked 437 values and quality codes against the ten provincial workbooks, including Brandon CA. Only five core observations changed. The combined catalogue rose from 6,081 to 6,393 numeric observations across the same 143 places, 112 metrics and 376 sources. It contains 6,867 rows including gaps. The [pipeline notes](../pipeline/housing/README.md#cmhc-budget-choice) cover regeneration.
+- Ran the validation workflow locally, including 474 Python tests and 12 source-monitor tests, 25 scenario groups, TypeScript and the production build. The entry file measured 168.94 kB gzip. The [browser checks](../scripts/check-rental-budgets.py) cover room exclusions, suppressed figures, caution flags, swaps, manual overrides, selected geography, sharing and cross-page totals. These and the 28 community routes passed at 320, 390, 768 and 1,440 px.
+- The first coverage test counted five original profiles as supplemental because they also carried the extended tier. It now uses membership in the base place index. The survey import rejects duplicate centre rows, unrecognized flags and changed periods. The build retains the existing fallback for unavailable source releases.
+- Next, verify new advertised-rent areas, unresolved basket classes, territorial releases and any publication covering both parts of Campbellton. Keep room prices, housing stock, turnover and current listings separate.
+
 ## Community data release · December 12, 2026
 
 The new baseline is [#68](https://github.com/dd-next/to-canada/pull/68) at `40c3aab2057b1149f2c041b854f8ce43b9724fdc`. No open pull requests at kickoff. Counted 31 original profiles and 112 additional municipalities with 143 distinct principal CSDs, 1,350 neighbourhoods in nine cities, 92 core metrics, 2,755 observations, 641 job listings from 26 employers, 459 Express Entry rounds and 234 source records. The registry identified 68 automated release checks, 15 fixed editions and 151 manual entries. The previous manual report listed 41 unreachable items.

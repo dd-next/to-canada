@@ -109,6 +109,57 @@ class MunicipalRentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "turnover columns"):
             turnover_record(rows, "Town CMA", "Oct-26")
 
+    def test_brandon_provincial_workbook(self):
+        # A second CA follows Brandon. Choosing the last row would use its prices.
+        import openpyxl
+        from housing.municipal_rents import cmhc
+        book = openpyxl.Workbook()
+        for key, title, span, offset in [
+            ("1.1.1", "Private Apartment Vacancy Rates (%)", 5, 2),
+            ("1.1.2", "Private Apartment Average Rents ($)", 4, 2),
+            ("1.1.3", "Number of Private Apartment Units in the Universe", 2, 1),
+        ]:
+            sheet = book.create_sheet("Table " + key)
+            sheet["A3"] = f"{key} {title}, by Bedroom Type - Manitoba 10,000+"
+            sheet["A7"], sheet["A8"], sheet["A9"] = "Centre", "Brandon CA", "Other CA"
+            for i, group in enumerate(["Studio", "1 Bedroom", "2 Bedroom", "3 Bedroom +", "Total"]):
+                col = 2 + span * i
+                sheet.cell(6, col, group)
+                sheet.cell(7, col, "Oct-25")
+                sheet.cell(7, col + offset, "Oct-26")
+                sheet.cell(8, col + offset, "1.9" if key == "1.1.1" else "860")
+                sheet.cell(9, col + offset, "99")
+                if span > 2:
+                    sheet.cell(8, col + offset + 1, "a")
+            sheet["A10"] = "§ based on the 2021 census geographic definitions"
+        place = dict(id="brandon", province="MB", cma=dict(id="610", level="ca", name="Brandon"), part=None)
+        rent, vacancy = cmhc.read_centre(book, place, "Oct-26")
+        self.assertEqual(rent["1br"]["Oct-26"], ("860", "a"))
+        self.assertEqual(vacancy["total"]["Oct-26"], ("1.9", "a"))
+        with self.assertRaisesRegex(ValueError, "geography"):
+            cmhc.read_centre(book, place | {"province": "ON"}, "Oct-26")
+        with self.assertRaisesRegex(ValueError, "Missing Studio"):
+            cmhc.read_centre(book, place, "Oct-27")
+        prices = book["Table 1.1.2"]
+        prices["I8"] = "z"
+        with self.assertRaisesRegex(ValueError, "quality code"):
+            cmhc.read_centre(book, place, "Oct-26")
+        prices["I8"], prices["A9"] = "a", "Brandon CA"
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            cmhc.read_centre(book, place, "Oct-26")
+        book.close()
+
+    def test_brandon_snapshot(self):
+        observations = json.loads((Path(__file__).resolve().parents[2] / "public/data/observations.json").read_text())
+        rows = [o for o in observations if o["placeId"] == "brandon" and o["sourceId"].startswith("cmhc-rms-")]
+        self.assertEqual(len(rows), 5)
+        self.assertTrue(all(o["geo"]["dguid"] == "2021S0504610" and "Brandon CA" in o["note"] for o in rows))
+        if rows[0]["period"] == "2026-10":
+            self.assertEqual({o["metricId"]: o["value"] for o in rows}, {
+                "rent_cmhc_avg_studio": 639, "rent_cmhc_avg_1br": 860, "rent_cmhc_avg_2br": 1121,
+                "rent_cmhc_avg_3br": 1465, "rent_vacancy_rate": 1.9,
+            })
+
     def test_asking_guards(self):
         rows = [{"REF_DATE": "2026-04", "GEO": "Nanaimo, Census metropolitan area (CMA)",
                  "Estimates": "Average asking rent", "UOM": "Dollars", "SCALAR_FACTOR": "units",

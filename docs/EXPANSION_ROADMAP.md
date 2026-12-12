@@ -1,5 +1,9 @@
 # Expansion roadmap
 
+## Rental coverage · December 12, 2026
+
+[Rental budget methods](CITY_PLANNING.md#choose-a-rent-benchmark) record a separate CMHC comparison for 95 one-bedroom budgets. The default listing comparison still covers 36. Keep expanding current advertised rents when Statistics Canada releases eligible areas. Check updated regional baskets, official coverage for Whitehorse and Iqaluit, and complete Campbellton geography before adding any of those inputs. Recheck the 2026 release counts when the source editions change.
+
 ## Community data · scope and remaining work
 
 All seven sections were published in [#76](https://github.com/dd-next/to-canada/pull/76) on December 12, 2026. [Production checks](IMPLEMENTATION_PROGRESS.md#publication-and-production-verification) include the subsequent automatic immigration update and PEI failure alert. The baseline is [#68](https://github.com/dd-next/to-canada/pull/68). [Implementation progress](IMPLEMENTATION_PROGRESS.md) records reviewed branches, checks, delivery and deployment. Follow each linked methods page for official tables, vintages and field definitions.

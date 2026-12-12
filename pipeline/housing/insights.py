@@ -210,7 +210,7 @@ def build(ask_ctx, cmhc_ctx, cpi_ctx, mbm_ctx, today: str):
             "StatCan flags 2025-Q2 and Q3 estimates as modelled (one platform unavailable); comparisons involving those quarters require caution.",
             "Experimental series starting 2019: early-2019 estimates may be less well-covered; percentage rises since 2019 are nominal.",
             "CMHC covers purpose-built rental structures of 3+ units only; asking rents cover all listed rental apartments in the CMA. The two are not the same population and the gap is not an error measure.",
-            "Not covered by StatCan asking rents: Charlottetown, Brandon, Whitehorse, Yellowknife, Iqaluit (this CMHC import covers Charlottetown and Yellowknife among these five). CPI is a price-change measure and is published for only some cities.",
+            "The StatCan asking rent table excludes Charlottetown, Brandon, Whitehorse, Yellowknife and Iqaluit. CMHC covers Charlottetown, Brandon and Yellowknife. CPI measures price changes and covers select cities.",
         ],
         "sourceIds": [AS, cm_source, CP], "relatedPlaceIds": sorted(set(sum([f["placeIds"] for f in (f1, f2, f3, f4, f5)], []))), "computedAt": today,
     }

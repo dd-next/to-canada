@@ -37,6 +37,8 @@ export function cityRankingReason(o: Observation, place: Place, metric?: Pick<Me
   }
   if (o.flags?.some((f) => ['regional_value', 'provincial_value', 'national_value', 'station_proxy', 'cma_wide'].includes(f)))
     return 'Broader area or station proxy — shown as context, not ranked as a city value';
+  if (metric?.geoLevel === 'cma' && o.geo.level === 'csd')
+    return 'Municipal survey area outside the metropolitan comparison';
   const expected = { cma: place.geo.cma, ca: place.geo.cma, cma_part: place.geo.cmaPart, csd: place.geo.principalCsd };
   const local = expected[o.geo.level as keyof typeof expected];
   if (!local || local.level !== o.geo.level || local.id !== o.geo.id)

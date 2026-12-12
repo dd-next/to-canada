@@ -60,7 +60,8 @@ export function findCities(core: CoreData, scenario: Scenario, weights: Weights,
       transit: transit?.value == null ? null : transit.value / 25,
       winter: winter?.value == null ? null : (winter.value + 25) / 30,
     }, active);
-    const reason = missing.length ? 'Missing costs · ' + missing.join(', ')
+    const reason = missing.length ? 'Missing costs · ' + missing.join(', ') +
+      (!model.buying && model.rent.value === null ? ' · ' + model.rent.missingWhy : '')
       : savingsAfterArrival !== null && savingsAfterArrival < 0 ? 'Cash shortfall on arrival'
       : !rating.coverage ? 'No data for selected priorities' : null;
     return { place, model, outlook, edition: outlooks?.edition, transit, winter, ...rating, reason };

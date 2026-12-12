@@ -1,4 +1,4 @@
-import { economicRegion, municipalTransit, municipalCommute, regionalBasket } from './planning';
+import { basketArea, economicRegion, municipalTransit, municipalCommute, regionalBasket } from './planning';
 import { healthContext, healthMetrics, healthObservations } from './regionalCare';
 import { useMemo } from 'react';
 import { PROVINCES } from '../lib/places';
@@ -36,8 +36,7 @@ export const municipalPlaces = new Map(municipalities.map(({ id, name, province,
   return [id, place];
 }));
 
-// Only advertised prices from the same StatCan edition can seed an editable budget.
-// The geographic flag also keeps CMA amounts out of municipal rankings.
+// Only advertised prices from the same StatCan edition can seed the default budget.
 function municipalAskingRents(core: CoreData): Observation[] {
   const sourceId = 'statcan-46-10-0092-01';
   const { period, released } = rentals.asking;
@@ -64,7 +63,41 @@ function municipalAskingRents(core: CoreData): Observation[] {
   return rows;
 }
 
-// Keep the directory separate from tools that require a precomputed wage, rent or cost matrix.
+// Match survey centres independently of advertised rents. Never assign a provincial
+// part of a cross-border CA to the full area or blend different survey editions.
+function municipalSurvey(core: CoreData, place: Place, csd: GeoRef): Observation[] {
+  const { period, released } = rentals.cmhc;
+  const sourceId = 'cmhc-rms-' + period.slice(0, 4);
+  const source = core.sourceById.get(sourceId);
+  if (source?.releaseDate !== released || source.referencePeriod?.split(' ')[0] !== period) return [];
+  const survey = rentals.byCsd[csd.id as keyof typeof rentals.byCsd];
+  if (!survey || survey.province !== place.province || 'coverage' in survey) return [];
+  const dguid = survey.censusDguid;
+  let geo = csd;
+  const area = /^2021S050([34])(\d{3})$/.exec(dguid);
+  if (area) {
+    const level = area[1] === '3' ? 'cma' : 'ca';
+    if (basketArea(csd.id) !== dguid || !survey.centre.endsWith(' ' + level.toUpperCase())) return [];
+    geo = { level, id: area[2], dguid, vintage: '2021', name: survey.centre.replace(/ (CMA|CA)$/, '') };
+  } else if (csd.dguid !== dguid) return [];
+  const rows: Observation[] = [];
+  const add = (metricId: string, cell: { value: number | null; quality: string }) => {
+    if (!core.metricById.get(metricId)?.sourceIds.includes(sourceId)) return;
+    const flags: Flag[] = geo.level === 'csd' ? [] : ['regional_value'];
+    if (cell.value == null) flags.push('suppressed');
+    if (cell.quality === 'd') flags.push('use_with_caution');
+    rows.push({
+      placeId: place.id, metricId, value: cell.value, flags, period, sourceId, geo,
+      note: `CMHC · ${survey.province} · ${survey.centre} · ${cell.value == null ? 'Suppressed' : 'Quality ' + cell.quality}`,
+    });
+  };
+  for (const [unit, cell] of Object.entries(survey.stock)) {
+    if (unit !== 'total') add('rent_cmhc_avg_' + unit, cell);
+  }
+  add('rent_vacancy_rate', survey.vacancy);
+  return rows;
+}
+
 const vacancyMetrics = {
   rate: 'jvws_vacancy_rate', vacancies: 'jvws_job_vacancies', wage: 'jvws_offered_wage',
 } as const;
@@ -116,6 +149,7 @@ export function withMunicipalities(core: CoreData, study: Observation[] = [], va
     observations.push(...municipalCommute(place));
     if (municipalPlaces.has(place.id)) {
       observations.push(...regionalBasket(core, place));
+      observations.push(...municipalSurvey(core, place, geo));
       if (vacancies) observations.push(...vacancyRows(core, vacancies, place));
     }
     observations.push(...affordabilityObservations(place));
