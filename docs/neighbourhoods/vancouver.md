@@ -47,7 +47,8 @@ are rounded custom-geography counts and are not reconciled to a municipal total.
 
 All downloads use `common.fetch.fetch` with the shared ignored `data/raw/` cache.
 Source records use the actual cached response's `retrievedAt`, not the build time.
-The initial downloads were made on 2026-11-07. The exact timestamps remain in the
+The first download was on November 7, 2026. The park inventory was refreshed
+on December 12, 2026. The exact timestamps remain in the
 bundle and raw `.meta.json` files. Retrieval time and dataset modification date
 are distinct from the observation period.
 
@@ -55,7 +56,7 @@ are distinct from the observation period.
 | --- | --- | --- |
 | [Local area boundary](https://opendata.vancouver.ca/explore/dataset/local-area-boundary/) | Permanent boundaries; dataset modified 2023-06-24 | 22 polygons, exact name join to the 2016 custom census |
 | [Census local area profiles 2016](https://opendata.vancouver.ca/explore/dataset/census-local-area-profiles-2016/) | May 2016 census; catalogue modified 2018-04-10 | [Legacy CSV](https://webtransfer.vancouver.ca/opendata/csv/CensusLocalAreaProfiles2016.csv), decoded as CP1252; 5,493 custom row IDs |
-| [Parks — polygon representation](https://opendata.vancouver.ca/explore/dataset/parks-polygon-representation/) | Dataset modified 2026-09-28 | 254 original park/site polygons; one unnamed site retained with its source address |
+| [Parks — polygon representation](https://opendata.vancouver.ca/explore/dataset/parks-polygon-representation/) | Dataset modified 2026-12-07 | 256 park polygons including one unnamed site identified by its source address |
 | [Rapid transit stations](https://opendata.vancouver.ca/explore/dataset/rapid-transit-stations/) | Dataset modified 2023-02-22 | 22 points → 20 distinct exact station names; City of Vancouver stations only |
 | [Libraries](https://opendata.vancouver.ca/explore/dataset/libraries/) | Dataset modified 2020-11-19; metadata also says data updated July 2009 | 22 source records → 21 branch records after excluding `Outreach Services`; publisher's `geo_local_area` assignment |
 | [Community centres](https://opendata.vancouver.ca/explore/dataset/community-centres/) | Dataset modified 2020-11-19 | 27 named facility records, including Carnegie and community-service centres; publisher's `geo_local_area` assignment |
@@ -66,6 +67,13 @@ Complete spatial/facility exports use the same path plus `/exports/json`. Export
 counts must match the metadata record count. Empty datasets, absent geometry,
 duplicate parks or facilities and unknown facility local areas fail the build
 instead of producing false zeroes.
+
+The December park export contains question marks in place of letters at two
+addresses. We checked the [City's park page](https://vancouver.ca/parks-recreation-culture/rainbow-park.aspx)
+for the name at 860 Richards Street and [Parks directory](https://opendata.vancouver.ca/explore/dataset/parks/)
+record 115 for the site at 3215 Point Grey Road. Both the address and the
+readable part of the label must match. The original polygons still determine
+all park counts and area shares.
 
 Library and community-centre counts are explicitly **mapped historical inventory
 records**, not promises of current public access. Oakridge Library and other

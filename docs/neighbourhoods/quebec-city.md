@@ -92,7 +92,7 @@ October 2026 profile maps and the current municipal GIS agree on the correct
 code/name mapping. This anomaly is also disclosed in the bundle's boundary note
 and bylaw source record.
 
-The GeoJSON resource was last modified on **2026-11-01**. This is a current
+The GeoJSON resource was last modified on **2026-12-06**. This is a current
 municipal polygon extract for the administratively matching definitions; it is
 not represented as an archived 2021 vertex dataset. Cartographic corrections
 remain possible. The parser checks all 35 numeric GIS IDs and their expected
@@ -111,7 +111,7 @@ assigned once, to the lowest stable neighbourhood code.
 - [Lieux publics metadata, CC-BY 4.0](https://www.donneesquebec.ca/recherche/dataset/vque_14)
 - [Lieux publics GeoJSON](https://www.donneesquebec.ca/recherche/dataset/daa10606-5fdd-4c9b-b5ef-235081690b6e/resource/8902c982-bbb6-4e84-814a-550d094c0bae/download/vdq-lieupublic.geojson)
 
-The resource was last modified on **2026-11-06**. Its geometries are points.
+The resource was last modified on **2026-12-11**. Its geometries are points.
 Its description includes municipally administered infrastructure and some
 private institutions. Only explicit `DESCRIPTION` categories are selected:
 
@@ -152,10 +152,10 @@ establish opening hours, capacity or unrestricted public access.
 - [GTFS metadata, CC-BY 4.0](https://www.donneesquebec.ca/recherche/dataset/rtc-gtfs-arrets-et-les-parcours)
 - [Official GTFS ZIP](https://cdn.rtcquebec.ca/Site_Internet/DonneesOuvertes/googletransit.zip)
 
-`feed_info.txt` gives validity **2026-11-06 to 2027-03-19**. The adapter reads
+`feed_info.txt` gives validity **2026-12-11 to 2027-06-07**. The adapter reads
 `stops.txt` and counts distinct stop IDs whose `location_type` is zero or blank.
-Of 4,318 feed records, 4,042 are inside the City of Québec neighbourhood polygons;
-276 outside points are excluded. Opposite-direction stops count separately.
+Of 4,222 feed records, 3,963 are inside the City of Québec neighbourhood polygons.
+The adapter excludes the other 259 points. Opposite-direction stops count separately.
 
 This is a feed inventory, not the number of stops active on any particular day,
 a route-frequency calculation, an accessibility score or a walking-distance
@@ -177,8 +177,8 @@ arrondissement or city comparison column.
 The 35 published population values sum to 549,380; households sum to 265,730;
 occupied dwellings sum to 265,705. These are sums of independently published,
 rounded neighbourhood observations, not a substituted census subdivision total.
-Saint-Roch has 53 RTC stop locations, two selected park sites, Bibliothèque
-Gabrielle-Roy and the YMCA-Saint-Roch community centre. Cap-Rouge has 152 RTC
+Saint-Roch has 55 RTC stop locations, two selected park sites, Bibliothèque
+Gabrielle-Roy and the YMCA-Saint-Roch community centre. Cap-Rouge has 141 RTC
 stops, three selected school-park sites, one library and two community centres.
 
 ## Reproduction and tests

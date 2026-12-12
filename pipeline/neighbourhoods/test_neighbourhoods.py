@@ -1,4 +1,5 @@
-"""Regression checks for missing census cells, denominators and park overlaps."""
+"""Regression checks for census cells, park overlaps and inventory dates."""
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -10,6 +11,27 @@ from shapely.geometry import box, mapping
 
 
 class NeighbourhoodTests(unittest.TestCase):
+    def test_published_inventories_match_source_dates_and_manifest(self):
+        root = Path(__file__).resolve().parents[2] / "public/data"
+        manifest = json.loads((root / "manifest.json").read_text())["files"]
+        sources = {s["id"]: s for s in json.loads((root / "sources.json").read_text())}
+        checks = {c["sourceId"]: c for c in json.loads((root / "freshness-checks.json").read_text())}
+        for path in sorted((root / "neighbourhoods").glob("*.json")):
+            bundle = json.loads(path.read_text())
+            with self.subTest(city=path.stem):
+                self.assertEqual(manifest[f"neighbourhoods/{path.name}"], {
+                    "records": len(bundle["neighbourhoods"]), "bytes": path.stat().st_size})
+                for record in bundle["sources"]:
+                    sid = record["id"]
+                    self.assertEqual(sources[sid], record, sid)
+                    self.assertEqual(checks[sid]["ourPeriod"], record["referencePeriod"], sid)
+                    if checks[sid]["status"] == "current":
+                        self.assertEqual(checks[sid]["latestRelease"], record["releaseDate"], sid)
+                for key in ("parks", "parkland", "rail", "busStops", "tramStops", "libraries", "communityCentres"):
+                    if definition := bundle["definitions"].get(key):
+                        source = sources[definition["sourceId"]]
+                        self.assertIn(definition["period"], (source["referencePeriod"], source.get("releaseDate")), key)
+
     def test_suppressed_cells_stay_missing_and_zero_survives(self):
         for value in (None, "", "x", "F", "..", "...", "-"):
             self.assertIsNone(run.number(value))

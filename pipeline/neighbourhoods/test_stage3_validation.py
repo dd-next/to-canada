@@ -126,8 +126,10 @@ class QuebecSourceReconciliation(unittest.TestCase):
         self.assertEqual(sum(r["metrics"]["libraries"]["value"] for r in self.rows.values()), 27)
         # Maison de la Littérature appears twice in the source, 21.094 m apart.
         self.assertEqual(self.rows["1-1"]["metrics"]["libraries"]["value"], 1)
-        self.assertEqual(sum(r["metrics"]["busStops"]["value"] for r in self.rows.values()), 4042)
-        self.assertEqual(self.oracle["inventoryCounts"]["busStops"]["outside"], 276)
+        self.assertEqual(self.bundle["definitions"]["busStops"]["period"], self.oracle["busFeedPeriod"])
+        stops = self.oracle["inventoryCounts"]["busStops"]
+        self.assertEqual(sum(r["metrics"]["busStops"]["value"] for r in self.rows.values()), stops["selected"] - stops["outside"])
+        self.assertEqual(stops, {"selected": 4222, "outside": 259, "ties": 0})
         self.assertIn("School, dog and linear", self.bundle["definitions"]["parks"]["label"])
         self.assertNotIn("parkland", self.bundle["definitions"])
         self.assertNotIn("rail", self.bundle["definitions"])
