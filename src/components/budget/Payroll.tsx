@@ -34,6 +34,7 @@ export function Payroll({ code, spending, household, apply }: Props) {
             <SegmentedControl label="Tax year" options={['2026', '2027'].map(value => ({ value, label: value }))}
               value={String(year)} onChange={value => setYear(Number(value) as TaxYear)} block />
           </div>
+          {year === 2027 && <p className="field__hint">The CRA’s 2027 tables include proposed changes that may still need legislative approval.</p>}
           <p role="status">{spending === null ? 'Complete monthly costs to estimate the salary you need.' :
             target === null ? 'Monthly costs exceed the supported salary range.' : <>
               One earner would need about <strong>{formatCAD(target)} gross per year</strong> to cover {formatCAD(spending, 2)} a month. This excludes arrival costs.
