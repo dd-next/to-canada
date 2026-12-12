@@ -8,6 +8,7 @@ import { affordabilityMetrics, affordabilityObservations } from './affordability
 import municipalities from './municipalities.json';
 import rentals from './municipal-rents.json';
 import principalCounts from './principal-populations.json';
+import { safetyMetrics, safetyObservations } from './safety';
 
 const sourceId = 'statcan-98-10-0002-01';
 export const municipalPopulation: MetricDef = {
@@ -82,7 +83,8 @@ export function withMunicipalities(core: CoreData) {
       placeId: place.id, metricId: municipalPopulation.id, value, period: '2021', geo, sourceId,
     });
   }
-  return index(core.manifest, places, [...core.metrics, municipalPopulation, municipalTransit, ...affordabilityMetrics, ...healthMetrics], [...core.observations, ...observations], core.sources);
+  return index(core.manifest, places, [...core.metrics, municipalPopulation, municipalTransit, ...affordabilityMetrics, ...healthMetrics, ...safetyMetrics],
+    [...core.observations, ...observations, ...safetyObservations(places)], core.sources);
 }
 
 export function useExplorer() {

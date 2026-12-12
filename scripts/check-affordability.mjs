@@ -8,7 +8,8 @@ const built = buildSync({
     export * from './src/data/affordability';
     export { withMunicipalities } from './src/data/explorer';
     export { index } from './src/data/core';
-    export { buildMetricLayer, buildLayerCatalog, resolveLayer, mapAreaLabel } from './src/lib/layers';
+    export { buildMetricLayer, buildLayerCatalog, resolveLayer } from './src/lib/layers';
+    export { mapAreaLabel } from './src/components/map/boundaries';
     export { buildMeasures } from './src/components/compare/measures';
     export { incomeInsight } from './src/components/insights/affordability';
   `, resolveDir: process.cwd(), loader: 'ts' },

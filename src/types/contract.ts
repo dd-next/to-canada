@@ -26,6 +26,7 @@ export type GeoLevel =
   | 'health_region'
   | 'economic_region'
   | 'cma'        // census metropolitan area
+  | 'policing_cma' // UCR metropolitan area based on policing boundaries
   | 'ca'         // census agglomeration
   | 'cma_part'   // provincial part of a CMA (Ottawa–Gatineau)
   | 'csd'        // census subdivision (municipality)
@@ -121,7 +122,7 @@ export interface Place {
   blurb?: string;
 }
 
-export type MetricCategory = 'housing' | 'work' | 'cost' | 'immigration' | 'study' | 'climate' | 'people';
+export type MetricCategory = 'housing' | 'work' | 'cost' | 'immigration' | 'study' | 'climate' | 'people' | 'safety';
 
 export interface MetricDef {
   /** e.g. 'rent_asking_1br' */

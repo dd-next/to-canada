@@ -249,6 +249,7 @@ export default function ComparePage() {
             <p className="cmp-lede">
               Best and worst are marked only when every place has a comparable value — same period, same type of geography. Regional and province-wide values are labelled, and never ranked against local ones.
               Budget rows combine your household inputs with available regional benchmarks.
+              {' '}<a href="#compare-safety" className="link">Jump to community safety</a>
             </p>
             <CompareTable
               places={selected}

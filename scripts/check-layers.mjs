@@ -38,3 +38,4 @@ for (const m of ['clim_jan_mean_temp', 'imm_retention_5y']) {
 console.log(layers.size + ' map metrics checked for routing, coverage and comparable geographies');
 
 await import('./check-affordability.mjs');
+await import('./check-safety.mjs');
