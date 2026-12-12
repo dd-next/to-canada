@@ -1,0 +1,4598 @@
+{
+ "reviewedAt": "2026-12-12",
+ "sources": {
+  "noc-requirements": {
+   "title": "Statistics Canada · NOC 2021 employment requirements (CSV, 5 MB)",
+   "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv",
+   "publisher": "Statistics Canada",
+   "referencePeriod": "NOC 2021 Version 1.0",
+   "licence": "Statistics Canada Open Licence Agreement"
+  },
+  "rnrules": {
+   "publisher": "Canadian Council of Registered Nurse Regulators",
+   "title": "Registered Nurses",
+   "url": "https://www.ccrnr.ca/registered-nurses"
+  },
+  "lpnb": {
+   "publisher": "Canadian Council for Practical Nurse Regulators",
+   "title": "Become A LPN/RPN",
+   "url": "https://ccpnr.ca/become-a-lpn-rpn/"
+  },
+  "nps": {
+   "publisher": "Canadian Council of Registered Nurse Regulators",
+   "title": "Nurse Practitioners",
+   "url": "https://www.ccrnr.ca/nurse-practitioners"
+  },
+  "regabb": {
+   "publisher": "British Columbia College of Nurses and Midwives",
+   "title": "British Columbia College of Nurses and Midwives · Internationally educated nurses",
+   "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx"
+  },
+  "bcfees": {
+   "publisher": "British Columbia College of Nurses and Midwives",
+   "title": "British Columbia College of Nurses and Midwives · Fees · RN",
+   "url": "https://www.bccnm.ca/RN/applications_registration/fees/Pages/Default.aspx"
+  },
+  "cnoreq": {
+   "publisher": "College of Nurses of Ontario",
+   "title": "College of Nurses of Ontario · Outside Canada",
+   "url": "https://cno.org/become-a-nurse/registration-guides/outside-canada"
+  },
+  "cno": {
+   "publisher": "College of Nurses of Ontario",
+   "title": "Become a Nurse",
+   "url": "https://cno.org/become-a-nurse/become-a-nurse"
+  },
+  "cnofee": {
+   "publisher": "College of Nurses of Ontario",
+   "title": "College of Nurses of Ontario · Application Fees",
+   "url": "https://cno.org/become-a-nurse/fees/application-membership-fees"
+  },
+  "cnotime": {
+   "publisher": "College of Nurses of Ontario",
+   "title": "College of Nurses of Ontario · Timelines for registration processes",
+   "url": "https://cno.org/become-a-nurse/timelines-for-registration-processes"
+  },
+  "cnonp": {
+   "publisher": "College of Nurses of Ontario",
+   "title": "College of Nurses of Ontario · Nurse Practitioner",
+   "url": "https://cno.org/become-a-nurse/registration-guides/nurse-practitioner"
+  },
+  "cntien": {
+   "publisher": "College of Nurses of the Northwest Territories and Nunavut",
+   "title": "Internationally Educated Nurses — College of Nurses of the Northwest Territories and Nunavut",
+   "url": "https://cannn.ca/resources/internationally-educated-nurses/"
+  },
+  "rns": {
+   "publisher": "Canadian Council of Registered Nurse Regulators",
+   "title": "Canadian Council of Registered Nurse Regulators · Our Members",
+   "url": "https://www.ccrnr.ca/our-members",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "cnt": {
+   "publisher": "College of Nurses of the Northwest Territories and Nunavut",
+   "title": "CNNN | Nursing Regulation in Northwest Territories & Nunavut",
+   "url": "https://cannn.ca/"
+  },
+  "lpna": {
+   "publisher": "Canadian Council for Practical Nurse Regulators",
+   "title": "Canadian Council for Practical Nurse Regulators · Membership",
+   "url": "https://ccpnr.ca/about/membership/",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "mdroute": {
+   "publisher": "Medical Council of Canada",
+   "title": "Pathways for international medical graduates",
+   "url": "https://mcc.ca/credentials-and-services/pathways-to-licensure/pathways-for-international-medical-graduates/"
+  },
+  "mdfee": {
+   "publisher": "Medical Council of Canada",
+   "title": "Examination and service fees",
+   "url": "https://mcc.ca/fees/"
+  },
+  "mds": {
+   "publisher": "Medical Council of Canada",
+   "title": "Medical Council of Canada · Medical regulatory authorities",
+   "url": "https://mcc.ca/about/partner-organizations/medical-regulatory-authorities/",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "dint": {
+   "publisher": "National Dental Examining Board of Canada",
+   "title": "National Dental Examining Board of Canada · How to become a dentist in Canada",
+   "url": "https://ndeb-bned.ca/how-to-become-a-dentist-in-canada/"
+  },
+  "befee": {
+   "publisher": "National Dental Examining Board of Canada",
+   "title": "NDEB certification fees",
+   "url": "https://ndeb-bned.ca/certification-process/fees/"
+  },
+  "dfee": {
+   "publisher": "National Dental Examining Board of Canada",
+   "title": "NDEB equivalency fees",
+   "url": "https://ndeb-bned.ca/equivalency-process/fees/"
+  },
+  "ykd": {
+   "publisher": "Government of Yukon",
+   "title": "Apply for a dentist licence | Yukon.ca",
+   "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-dentist-licence"
+  },
+  "da": {
+   "publisher": "Canadian Dental Regulatory Authorities Federation",
+   "title": "Canadian Dental Regulatory Authorities Federation · Dental Regulators",
+   "url": "https://www.cdraf.org/dental-regulators",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "nt": {
+   "publisher": "Government of the Northwest Territories",
+   "title": "Professional Licensing | Health and Social Services",
+   "url": "https://www.hss.gov.nt.ca/en/services/professional-licensing"
+  },
+  "nursbc": {
+   "publisher": "British Columbia College of Nurses and Midwives",
+   "title": "British Columbia College of Nurses and Midwives · Fees · LPN",
+   "url": "https://www.bccnm.ca/LPN/applications_registration/fees/Pages/Default.aspx"
+  },
+  "phlang": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities",
+   "title": "Language Requirements - Pharmacists’ Gateway Canada",
+   "url": "https://www.pharmacistsgatewaycanada.ca/before-you-start/language-requirements/"
+  },
+  "napra": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities",
+   "title": "National Association of Pharmacy Regulatory Authorities · Pharmacy Regulatory Authorities in Canada",
+   "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "ph-new-brunswick": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · New Brunswick",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/new-brunswick/"
+  },
+  "ph-nova-scotia": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · Nova Scotia",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/nova-scotia/"
+  },
+  "ti": {
+   "publisher": "Pathways to Teach Canada",
+   "title": "Get Certified to Teach - Pathways to Teach Canada",
+   "url": "https://pathwaystoteach.ca/get-certified-to-teach",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "abteacher": {
+   "publisher": "Government of Alberta",
+   "title": "Teacher certification | Alberta.ca",
+   "url": "https://www.alberta.ca/teacher-certification"
+  },
+  "onteacher": {
+   "publisher": "Ontario College of Teachers",
+   "title": "Ontario College of Teachers · Overview",
+   "url": "https://www.oct.ca/en-ca/becoming-a-teacher/requirements/internationally-educated-teachers/overview"
+  },
+  "octfee": {
+   "publisher": "Ontario College of Teachers",
+   "title": "Ontario College of Teachers · Fees and Payments",
+   "url": "https://www.oct.ca/en-ca/becoming-a-teacher/fees-and-payments"
+  },
+  "ykteacher": {
+   "publisher": "Government of Yukon",
+   "title": "Apply for a Yukon teacher certificate | Yukon.ca",
+   "url": "https://yukon.ca/en/employment/jobs-schools/apply-yukon-teacher-certificate"
+  },
+  "pyint": {
+   "publisher": "Association of Canadian Psychology Regulatory Organizations",
+   "title": "Association of Canadian Psychology Regulatory Organizations · Application Process",
+   "url": "https://acpro-aocrp.ca/internationally-educated-applicants/application-process/"
+  },
+  "pyreq": {
+   "publisher": "Association of Canadian Psychology Regulatory Organizations",
+   "title": "Association of Canadian Psychology Regulatory Organizations · Jurisdictional Application Requirements",
+   "url": "https://acpro-aocrp.ca/internationally-educated-applicants/jurisdictional-application-requirements/"
+  },
+  "pyfaq": {
+   "publisher": "Association of Canadian Psychology Regulatory Organizations",
+   "title": "Association of Canadian Psychology Regulatory Organizations · FAQs",
+   "url": "https://acpro-aocrp.ca/internationally-educated-applicants/faqs/"
+  },
+  "pya": {
+   "publisher": "Association of Canadian Psychology Regulatory Organizations",
+   "title": "Canadian Psychology Regulatory Organizations",
+   "url": "https://acpro-aocrp.ca/about-acpro/canadian-psychology-regulatory-organizations/",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "ykpy": {
+   "publisher": "Government of Yukon",
+   "title": "Practice as a psychologist in the Yukon | Yukon.ca",
+   "url": "https://yukon.ca/en/doing-business/professional-licensing/practice-psychologist-yukon"
+  },
+  "swf": {
+   "publisher": "Canadian Association of Social Workers",
+   "title": "International social work assessment FAQ",
+   "url": "https://www.casw-acts.ca/en/internationally-educated/assessment-international-credentials-questions-and-answers"
+  },
+  "swd": {
+   "publisher": "Canadian Association of Social Workers",
+   "title": "Social work regulatory bodies",
+   "url": "https://www.casw-acts.ca/en/regulation-association-education/regulatory-bodies",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "ptreq": {
+   "publisher": "Canadian Alliance of Physiotherapy Regulators",
+   "title": "Comparability Pathway: Assessment Requirements",
+   "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-assessment-requirements/"
+  },
+  "pttime": {
+   "publisher": "Canadian Alliance of Physiotherapy Regulators",
+   "title": "Comparability Pathway: Timelines",
+   "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-timelines/"
+  },
+  "ptfee": {
+   "publisher": "Canadian Alliance of Physiotherapy Regulators",
+   "title": "Canadian Alliance of Physiotherapy Regulators · Fees & Payment",
+   "url": "https://alliancept.org/new-comparability-pathway/how-to-apply/fees-payment/"
+  },
+  "ykp": {
+   "publisher": "Government of Yukon",
+   "title": "Apply for a physiotherapist certificate | Yukon.ca",
+   "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-physiotherapist-certificate"
+  },
+  "physio": {
+   "publisher": "Canadian Alliance of Physiotherapy Regulators",
+   "title": "Physiotherapy regulators by province and territory",
+   "url": "https://alliancept.org/",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "otf": {
+   "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
+   "title": "Association of Canadian Occupational Therapy Regulatory Organizations · Were You Educated Outside of Canada?",
+   "url": "https://acotro-acore.org/registering-in-canada/were-you-educated-outside-of-canada/"
+  },
+  "ota": {
+   "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
+   "title": "Association of Canadian Occupational Therapy Regulatory Organizations · SEAS Fees",
+   "url": "https://acotro-acore.org/seas/seas-fees/"
+  },
+  "otsf": {
+   "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
+   "title": "SEAS Steps",
+   "url": "https://acotro-acore.org/seas/seas-steps/"
+  },
+  "otl": {
+   "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
+   "title": "Association of Canadian Occupational Therapy Regulatory Organizations · Links",
+   "url": "https://acotro-acore.org/links/",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "mltreg": {
+   "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
+   "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Registration and Employment",
+   "url": "https://camlpr.org/become-an-mlt/registration-and-employment/"
+  },
+  "mltint": {
+   "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
+   "title": "Internationally and Non-Traditionally Educated Applicants",
+   "url": "https://camlpr.org/become-an-mlt/internationally-educated-mlts-and-non-traditionally-educated-applicants/"
+  },
+  "mltfee": {
+   "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
+   "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Fees",
+   "url": "https://camlpr.org/become-an-mlt/application-fees/"
+  },
+  "abmlt": {
+   "publisher": "College of Medical Laboratory Technologists of Alberta",
+   "title": "College of Medical Laboratory Technologists of Alberta (CMLTA)",
+   "url": "https://www.cmlta.org/"
+  },
+  "mltm": {
+   "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
+   "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Member Organizations",
+   "url": "https://camlpr.org/camlpr/member-organizations/",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "arcf": {
+   "publisher": "Regulatory Organizations of Architecture in Canada",
+   "title": "Regulatory Organizations of Architecture in Canada · Foreign Graduates",
+   "url": "https://roac.ca/foreign-trained-architects/foreign-graduates/"
+  },
+  "arcbf": {
+   "publisher": "Regulatory Organizations of Architecture in Canada",
+   "title": "Regulatory Organizations of Architecture in Canada · Broadly Experienced Foreign Architect (BEFA)",
+   "url": "https://roac.ca/foreign-trained-architects/broadly-experienced-foreign-architect-befa/"
+  },
+  "roaci": {
+   "publisher": "Regulatory Organizations of Architecture in Canada",
+   "title": "Regulatory Organizations of Architecture in Canada · Examination (ExAC)",
+   "url": "https://roac.ca/become-an-architect/examination-exac/"
+  },
+  "arca": {
+   "publisher": "Regulatory Organizations of Architecture in Canada",
+   "title": "Regulatory Organizations of Architecture in Canada · Member Organizations",
+   "url": "https://roac.ca/about-cala/member-organizations/",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "cpaad": {
+   "publisher": "CPA Western School of Business",
+   "title": "CPA Western School of Business · Admission Requirements",
+   "url": "https://www.cpawsb.ca/cpa-pep-overview/admission-requirements/"
+  },
+  "cpapr": {
+   "publisher": "CPA Alberta",
+   "title": "CPA Alberta · Practical Experience",
+   "url": "https://www.cpaalberta.ca/Become-a-CPA/Practical-Experience"
+  },
+  "cpaont": {
+   "publisher": "CPA Ontario",
+   "title": "CPA Ontario | Internationally Trained Accountants",
+   "url": "https://www.cpaontario.ca/become-a-cpa/internationally-trained-accountant"
+  },
+  "cpacont": {
+   "publisher": "CPA Western School of Business",
+   "title": "CPA Western School of Business · Contact Us",
+   "url": "https://www.cpawsb.ca/contact-us/"
+  },
+  "cpaab": {
+   "publisher": "CPA Alberta",
+   "title": "CPA Alberta · Members and applicants",
+   "url": "https://www.cpaalberta.ca/"
+  },
+  "cpask": {
+   "publisher": "CPA Saskatchewan",
+   "title": "CPA Saskatchewan · Members and applicants",
+   "url": "https://www.cpask.ca/"
+  },
+  "cpamb": {
+   "publisher": "CPA Manitoba",
+   "title": "CPA Manitoba · Members and applicants",
+   "url": "https://cpamb.ca/"
+  },
+  "cpaqc": {
+   "publisher": "Quebec CPA Order",
+   "title": "Quebec CPA Order · Members and applicants",
+   "url": "https://www.cpaquebec.ca/en/"
+  },
+  "cpanb": {
+   "publisher": "CPA New Brunswick",
+   "title": "CPA New Brunswick · Members and applicants",
+   "url": "https://www.cpanewbrunswick.ca/"
+  },
+  "cpans": {
+   "publisher": "CPA Nova Scotia",
+   "title": "CPA Nova Scotia · Members and applicants",
+   "url": "https://www.cpans.ca/"
+  },
+  "cpape": {
+   "publisher": "CPA Prince Edward Island",
+   "title": "CPA Prince Edward Island · Members and applicants",
+   "url": "https://www.cpapei.ca/"
+  },
+  "cpanl": {
+   "publisher": "CPA Newfoundland and Labrador",
+   "title": "CPA Newfoundland and Labrador · Members and applicants",
+   "url": "https://www.cpanl.ca/"
+  },
+  "cpan": {
+   "publisher": "CPA Northwest Territories and Nunavut",
+   "title": "CPA Northwest Territories and Nunavut · Members and applicants",
+   "url": "https://cpa-nwt-nu.ca/"
+  },
+  "enreq": {
+   "publisher": "Engineers Canada",
+   "title": "Engineers Canada · Overview of the Licensing Process | Engineers Canada",
+   "url": "https://engineerscanada.ca/become-an-engineer/overview-of-licensing-process"
+  },
+  "peoapp": {
+   "publisher": "Professional Engineers Ontario",
+   "title": "Become a Professional Engineer | Professional Engineers Ontario",
+   "url": "https://www.peo.on.ca/apply/become-professional-engineer"
+  },
+  "redr": {
+   "publisher": "Canadian Council of Directors of Apprenticeship",
+   "title": "Register for your Red Seal Examination",
+   "url": "https://red-seal.ca/eng/resources/register.shtml"
+  },
+  "redie": {
+   "publisher": "Skilled Trades Ontario",
+   "title": "Trade Equivalency Assessment - Skilled Trades Ontario",
+   "url": "https://www.skilledtradesontario.ca/experienced-workers/trade-equivalency-assessment/"
+  },
+  "redc": {
+   "publisher": "Canadian Council of Directors of Apprenticeship",
+   "title": "Provincial and Territorial Apprenticeship and Certification Authorities",
+   "url": "https://red-seal.ca/eng/contact/contact.shtml",
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  },
+  "pebtint": {
+   "publisher": "Pharmacy Examining Board of Canada",
+   "title": "Pharmacy Examining Board of Canada · Application - PEBC",
+   "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-international-evaluation/application/"
+  },
+  "pebtexam": {
+   "publisher": "Pharmacy Examining Board of Canada",
+   "title": "Pharmacy Examining Board of Canada · About the Examination - PEBC",
+   "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-qualifying-examination/about-the-examination"
+  },
+  "pebtfees": {
+   "publisher": "Pharmacy Examining Board of Canada",
+   "title": "Pharmacy Examining Board of Canada · Examination Dates and Fees - PEBC",
+   "url": "https://pebc.ca/general-informations/examination-dates-and-fees/"
+  },
+  "ukn": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities",
+   "title": "Pharmacy registration statistics by jurisdiction",
+   "url": "https://www.napra.ca/resources/national-statistics/",
+   "referencePeriod": "January 1, 2026"
+  },
+  "sktech": {
+   "publisher": "Skilled Trades Ontario",
+   "title": "Electrician - Construction and Maintenance - Skilled Trades Ontario",
+   "url": "https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/"
+  },
+  "pltech": {
+   "publisher": "Skilled Trades Ontario",
+   "title": "Plumber - Skilled Trades Ontario",
+   "url": "https://www.skilledtradesontario.ca/trade-information/plumber/"
+  },
+  "indtech": {
+   "publisher": "Skilled Trades Ontario",
+   "title": "Industrial Electrician - Skilled Trades Ontario",
+   "url": "https://www.skilledtradesontario.ca/trade-information/industrial-electrician/"
+  },
+  "rede": {
+   "publisher": "Canadian Council of Directors of Apprenticeship",
+   "title": "Construction Electrician",
+   "url": "https://red-seal.ca/eng/trades/const-elect.shtml"
+  },
+  "redp": {
+   "publisher": "Canadian Council of Directors of Apprenticeship",
+   "title": "Plumber",
+   "url": "https://red-seal.ca/eng/trades/plumber.shtml"
+  },
+  "redind": {
+   "publisher": "Canadian Council of Directors of Apprenticeship",
+   "title": "Industrial Electrician",
+   "url": "https://red-seal.ca/eng/trades/indust-elect.shtml"
+  },
+  "ykph": {
+   "publisher": "Government of Yukon",
+   "title": "Apply for a pharmacist licence | Yukon.ca",
+   "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-pharmacist-licence"
+  },
+  "altnt": {
+   "publisher": "Government of the Northwest Territories",
+   "title": "Medical Licence | Health and Social Services",
+   "url": "https://www.hss.gov.nt.ca/en/services/medical-licence"
+  },
+  "numn": {
+   "publisher": "Nunavut Department of Justice",
+   "title": "Psychologists Act, official consolidation",
+   "url": "https://www.nunavutlegislation.ca/en/consolidated-law/psychologists-act-official-consolidation",
+   "referencePeriod": "Consolidation current to June 11, 2026"
+  },
+  "nuact": {
+   "publisher": "Nunavut Department of Justice",
+   "title": "Dental Profession Act, consolidation",
+   "url": "https://www.nunavutlegislation.ca/en/consolidated-law/dental-profession-act-consolidation",
+   "note": "Nunavut flags subsequent amendments to this consolidation. Verify current requirements with the territorial authority."
+  },
+  "nuer": {
+   "publisher": "Nunavut Department of Justice",
+   "title": "Child Day Care Standards Regulations, Consolidation of | Legislation",
+   "url": "https://www.nunavutlegislation.ca/en/consolidated-law/child-day-care-standards-regulations-consolidation",
+   "note": "Nunavut flags subsequent amendments to this consolidation. Verify current requirements with the territorial authority."
+  },
+  "nu20": {
+   "title": "Legislation Act, 2020, section 142",
+   "url": "https://www.nunavutlegislation.ca/en/statutes/legislation-act-c15",
+   "publisher": "Nunavut Department of Justice"
+  },
+  "nu24": {
+   "title": "An Act to Amend the Dental Profession Act, 2024",
+   "url": "https://www.nunavutlegislation.ca/en/statutes/dental-profession-act-act-amend-c7",
+   "publisher": "Nunavut Department of Justice"
+  },
+  "nu25": {
+   "title": "Miscellaneous Statutes Amendment Act, 2025, section 10",
+   "url": "https://www.nunavutlegislation.ca/en/statutes/miscellaneous-statutes-amendment-act-c15",
+   "publisher": "Nunavut Department of Justice"
+  },
+  "ph-bc": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · British Columbia",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/british-columbia/"
+  },
+  "ph-ab": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · Alberta",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/alberta/"
+  },
+  "ph-mb": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · Manitoba",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/manitoba/"
+  },
+  "ph-on": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · Ontario",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/ontario/"
+  },
+  "ph-qc": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · Quebec",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/quebec/"
+  },
+  "ph-sk": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · Saskatchewan",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/saskatchewan/"
+  },
+  "ph-pe": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · Prince Edward Island",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/prince-edward-island/"
+  },
+  "ph-nl": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · Newfoundland and Labrador",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/newfoundland-and-labrador/"
+  },
+  "ph-territories": {
+   "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+   "title": "International pharmacists · Territories (Northwest Territories, Nunavut & Yukon)",
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/territories-northwest-territories-nunavut-yukon/"
+  }
+ },
+ "pathways": {
+  "nurse": {
+   "title": "Registered nurse entry requirements",
+   "recognition": "Ask the nursing regulator where you plan to work to assess your training. Requirements depend on the jurisdiction and previous registration.",
+   "language": "Meet the regulator’s English or French requirements.",
+   "exams": "The CCRNR identifies the NCLEX-RN for first registration outside Quebec. Other conditions apply.",
+   "evidence": [
+    "rnrules"
+   ]
+  },
+  "qc-rn": {
+   "title": "Registered nurse entry in Quebec",
+   "recognition": "Apply to the OIIQ for an assessment of your nursing education. Quebec is excluded from the CCRNR’s NCLEX-RN rule. Confirm its own examination and language requirements.",
+   "evidence": [
+    "rnrules"
+   ]
+  },
+  "practical-nurse": {
+   "title": "Practical nurse entry",
+   "recognition": "The practical nursing authority checks eligibility for registration. Confirm how it assesses an overseas qualification before paying an assessment service.",
+   "exams": "NOC 2021 lists a registration exam. Verify the accepted exam for your route.",
+   "evidence": [
+    "lpnb",
+    "noc-requirements"
+   ]
+  },
+  "np": {
+   "title": "Nurse practitioner entry",
+   "recognition": "Nurse practitioner registration builds on registered nursing and additional advanced education. Confirm acceptance of your nursing qualifications with the local regulator.",
+   "practice": "Additional experience is required. The regulator sets the standard.",
+   "exams": "The Canadian Nurse Practitioner Licensure Exam launched in 2026. Confirm the exam for your jurisdiction, graduation date and specialty, particularly for neonatal practice.",
+   "evidence": [
+    "nps",
+    "noc-requirements"
+   ]
+  },
+  "bc-nursing": {
+   "title": "International nursing assessment in BC",
+   "recognition": "Apply to Inspire Global Assessments and BCCNM. Most internationally educated nurses can be assessed for both RN and LPN in one application.",
+   "language": "Inspire evaluates English proficiency.",
+   "practice": "BCCNM reviews practice history and competencies. Additional education or experience may be required.",
+   "exams": "REx-PN for LPN or NCLEX-RN for RN after any required coursework.",
+   "abroad": "BCCNM recommends obtaining the permits needed to work in Canada before applying. Confirm whether you can start from abroad.",
+   "evidence": [
+    "regabb"
+   ]
+  },
+  "bc-rn": {
+   "title": "BC registered nurse fees",
+   "fees": "International RN application assessment CAD 690. Practising RN fee CAD 781.10 for April 2026 to March 2027. Check applicable taxes and other charges.",
+   "evidence": [
+    "bcfees"
+   ]
+  },
+  "on-nursing": {
+   "title": "Ontario General Class for internationally educated nurses",
+   "recognition": "Arrange an approved educational credential assessment. CNO must receive the report before you submit your application.",
+   "language": "Demonstrate English or French proficiency.",
+   "practice": "Show evidence of practice in the requested category in the last three years and meet transition-to-practice requirements.",
+   "exams": "Complete the separate online jurisprudence exam as well as the registration exam.",
+   "fees": "2026 General Class application CAD 433 and initial registration CAD 69, both plus 13% HST. Annual fees and third-party costs are separate.",
+   "timing": "CNO allows up to 15 days for the initial review after submission and payment. Requirements must be met within two years of opening and paying for the application.",
+   "evidence": [
+    "cnoreq",
+    "cno",
+    "cnofee",
+    "cnotime"
+   ]
+  },
+  "on-np": {
+   "title": "Ontario Extended Class",
+   "recognition": "Review the Extended Class route with CNO. Its guide distinguishes new graduates from NPs already registered in Canada.",
+   "exams": "New applicants should check the approved NP registration exam and the separate NP jurisprudence exam. Ontario moved to a single NP class in July 2026.",
+   "fees": "2026 Extended Class application CAD 433 plus 13% HST. Other charges apply.",
+   "evidence": [
+    "cnonp",
+    "cnofee"
+   ],
+   "practice": "Provide evidence of recent advanced clinical practice with direct patient care. An approved NP program completed within three years can satisfy this requirement."
+  },
+  "north-nursing": {
+   "title": "Internationally educated nurses in the Northwest Territories and Nunavut",
+   "recognition": "CNNN describes three routes based on recent work, approved Canadian bridging or a referred Inspire competency assessment. Confirm that your nursing category qualifies.",
+   "practice": "The recent practice route requires 1,125 hours in five years or 450 hours in two years in Canada, the US, Australia, New Zealand or the UK.",
+   "language": "English proficiency is required for the recent practice route.",
+   "fees": "On the competency assessment route the CNNN application costs CAD 2,415 including GST. Inspire assessment costs are separate.",
+   "evidence": [
+    "cntien"
+   ]
+  },
+  "medicine": {
+   "title": "International medical graduates",
+   "recognition": "Check that your medical school and degree are acceptable. Use physiciansapply.ca for credential verification and exams. Residency, specialty recognition and practice-ready assessment have different criteria.",
+   "language": "If your degree is from a country whose first language is neither English nor French, expect to demonstrate proficiency in one of them.",
+   "exams": "The MCC lists the MCCQE. Confirm other examinations, including the NAC where applicable, for your route.",
+   "practice": "A Canadian residency may be needed. Some provincial practice-ready programs assess doctors with previous residency and independent practice.",
+   "fees": "physiciansapply.ca account setup CAD 150. MCCQE application CAD 1,500. These exclude credential verification and local registration.",
+   "timing": "Participating practice-ready programs have a 12-week clinical assessment. Availability varies and this excludes application processing.",
+   "abroad": "The MCC confirms that some steps can be completed outside Canada.",
+   "evidence": [
+    "mdroute",
+    "mdfee"
+   ]
+  },
+  "dental": {
+   "title": "General dentistry outside an accredited program",
+   "recognition": "Check accreditation with NDEB. Graduates of non-accredited programs can pursue the Equivalency Process or an accredited degree completion program before certification.",
+   "exams": "The equivalency route includes the Assessment of Fundamental Knowledge, Assessment of Clinical Judgement and NDECC clinical assessment. The certification stage uses the Virtual OSCE. Obtain a separate local licence.",
+   "fees": "The equivalency application costs CAD 900. The certification application costs CAD 450 and the Virtual OSCE CAD 1,750. Other examination and registration costs apply.",
+   "evidence": [
+    "dint",
+    "befee",
+    "dfee"
+   ]
+  },
+  "yt-dental": {
+   "title": "General dentist licence in Yukon",
+   "fees": "General resident licence registration CAD 400 once and annual licence CAD 200. Non-resident and specialist licences have their own rates.",
+   "evidence": [
+    "ykd"
+   ]
+  },
+  "bc-lpn": {
+   "title": "BC practical nurse fees",
+   "fees": "International LPN application assessment CAD 690. Practising LPN fee CAD 781.10 for April 2026 to March 2027. Check applicable taxes and other charges.",
+   "evidence": [
+    "nursbc"
+   ]
+  },
+  "pharmacy": {
+   "title": "Choosing language evidence",
+   "language": "Each jurisdiction sets its language standard. Check the current tests, exemptions and validity period with the regulator.",
+   "evidence": [
+    "phlang"
+   ]
+  },
+  "pharmacy-bc": {
+   "title": "Provincial pharmacy licence",
+   "recognition": "Enrol in Pharmacists’ Gateway Canada and request PEBC document evaluation. Verify eligibility for any streamlined route.",
+   "exams": "Check PEBC Qualifying Examination parts I and II and local jurisprudence rules. Gateway lists the Evaluating Examination as discontinued effective January 2027. Confirm which rules apply to your sitting.",
+   "language": "Demonstrate English proficiency before applying to the regulator. Check accepted evidence and exemptions.",
+   "practice": "The CP3 route includes 500 hours of structured practical training. Special rules apply to US graduates.",
+   "fees": "Annual fee CAD 1,122 plus tax and criminal record check.",
+   "timing": "PEBC document evaluation can take up to eight weeks after all required documents arrive.",
+   "evidence": [
+    "ph-bc"
+   ]
+  },
+  "pharmacy-ab": {
+   "title": "Provincial pharmacy licence",
+   "recognition": "Enrol in Pharmacists’ Gateway Canada and request PEBC document evaluation. Verify eligibility for any streamlined route.",
+   "exams": "Check PEBC Qualifying Examination parts I and II and local jurisprudence rules. Gateway lists the Evaluating Examination as discontinued effective January 2027. Confirm which rules apply to your sitting.",
+   "language": "Demonstrate English proficiency before applying to the regulator. Check accepted evidence and exemptions.",
+   "practice": "Complete the ethics and jurisprudence exam, online modules and two practical experiences of at least 320 hours each.",
+   "fees": "Annual permit CAD 995.",
+   "timing": "PEBC document evaluation can take up to eight weeks after all required documents arrive.",
+   "evidence": [
+    "ph-ab"
+   ]
+  },
+  "pharmacy-sk": {
+   "title": "Provincial pharmacy licence",
+   "recognition": "Enrol in Pharmacists’ Gateway Canada and request PEBC document evaluation. Verify eligibility for any streamlined route.",
+   "exams": "Check PEBC Qualifying Examination parts I and II and local jurisprudence rules. Gateway lists the Evaluating Examination as discontinued effective January 2027. Confirm which rules apply to your sitting.",
+   "language": "Demonstrate English proficiency before applying to the regulator. Check accepted evidence and exemptions.",
+   "practice": "The appraisal phase requires 800 to 4,000 hours, followed by an 80-hour assessment.",
+   "fees": "Gateway lists CAD 1,599 for the licensing and registration stage.",
+   "timing": "PEBC document evaluation can take up to eight weeks after all required documents arrive.",
+   "evidence": [
+    "ph-sk"
+   ]
+  },
+  "pharmacy-mb": {
+   "title": "Provincial pharmacy licence",
+   "recognition": "Enrol in Pharmacists’ Gateway Canada and request PEBC document evaluation. Verify eligibility for any streamlined route.",
+   "exams": "Check PEBC Qualifying Examination parts I and II and local jurisprudence rules. Gateway lists the Evaluating Examination as discontinued effective January 2027. Confirm which rules apply to your sitting.",
+   "language": "English or French accepted.",
+   "practice": "The internship requires 600 hours.",
+   "fees": "Gateway lists CAD 1,170 for the licensing and registration stage.",
+   "timing": "PEBC document evaluation can take up to eight weeks after all required documents arrive.",
+   "evidence": [
+    "ph-mb"
+   ]
+  },
+  "pharmacy-on": {
+   "title": "Provincial pharmacy licence",
+   "recognition": "Enrol in Pharmacists’ Gateway Canada and request PEBC document evaluation. Verify eligibility for any streamlined route.",
+   "exams": "Check PEBC Qualifying Examination parts I and II and local jurisprudence rules. Gateway lists the Evaluating Examination as discontinued effective January 2027. Confirm which rules apply to your sitting.",
+   "language": "English or French accepted.",
+   "practice": "PACE tests competence in a practice setting. Coaching and reassessment may be needed.",
+   "fees": "Application CAD 111.10 and annual registration CAD 886.40 before any proration.",
+   "timing": "PEBC document evaluation can take up to eight weeks after all required documents arrive.",
+   "evidence": [
+    "ph-on"
+   ]
+  },
+  "pharmacy-qc": {
+   "title": "Quebec pharmacy licence",
+   "recognition": "Submit an education and training equivalency application to OPQ. Additional studies may be required.",
+   "language": "French proficiency is required. An OQLF exam may be needed unless a listed education condition is met.",
+   "practice": "The structured training route includes 600 hours following the jurisprudence course.",
+   "fees": "Initial registration CAD 362.79. Gateway estimates the annual licence at about CAD 1,264.",
+   "evidence": [
+    "ph-qc",
+    "phlang"
+   ]
+  },
+  "pharmacy-nb": {
+   "title": "Provincial pharmacy licence",
+   "recognition": "Enrol in Pharmacists’ Gateway Canada and request PEBC document evaluation. Verify eligibility for any streamlined route.",
+   "exams": "Check PEBC Qualifying Examination parts I and II and local jurisprudence rules. Gateway lists the Evaluating Examination as discontinued effective January 2027. Confirm which rules apply to your sitting.",
+   "language": "English or French accepted.",
+   "practice": "Eight weeks of practice and a two-week independent assessment if expectations are met. Additional practice may be required.",
+   "fees": "Annual pharmacist dues CAD 1,141.",
+   "timing": "PEBC document evaluation can take up to eight weeks after all required documents arrive.",
+   "evidence": [
+    "ph-new-brunswick"
+   ]
+  },
+  "pharmacy-ns": {
+   "title": "Provincial pharmacy licence",
+   "recognition": "Enrol in Pharmacists’ Gateway Canada and request PEBC document evaluation. Verify eligibility for any streamlined route.",
+   "exams": "Check PEBC Qualifying Examination parts I and II and local jurisprudence rules. Gateway lists the Evaluating Examination as discontinued effective January 2027. Confirm which rules apply to your sitting.",
+   "language": "Demonstrate English proficiency before applying to the regulator. Check accepted evidence and exemptions.",
+   "practice": "Complete a 20-week practical program and one-week assessment.",
+   "fees": "Initial registration CAD 525 and pharmacist registration application CAD 1,398.",
+   "timing": "PEBC document evaluation can take up to eight weeks after all required documents arrive.",
+   "evidence": [
+    "ph-nova-scotia"
+   ]
+  },
+  "pharmacy-pe": {
+   "title": "Provincial pharmacy licence",
+   "recognition": "Enrol in Pharmacists’ Gateway Canada and request PEBC document evaluation. Verify eligibility for any streamlined route.",
+   "exams": "Check PEBC Qualifying Examination parts I and II and local jurisprudence rules. Gateway lists the Evaluating Examination as discontinued effective January 2027. Confirm which rules apply to your sitting.",
+   "language": "Demonstrate English proficiency before applying to the regulator. Check accepted evidence and exemptions.",
+   "practice": "Practice depends on PEBC results. Candidates who have not attempted both parts or did not pass both on the first attempt complete 280 hours.",
+   "fees": "Registration application CAD 1,490.",
+   "timing": "PEBC document evaluation can take up to eight weeks after all required documents arrive.",
+   "evidence": [
+    "ph-pe"
+   ]
+  },
+  "pharmacy-nl": {
+   "title": "Provincial pharmacy licence",
+   "recognition": "Enrol in Pharmacists’ Gateway Canada and request PEBC document evaluation. Verify eligibility for any streamlined route.",
+   "exams": "Check PEBC Qualifying Examination parts I and II and local jurisprudence rules. Gateway lists the Evaluating Examination as discontinued effective January 2027. Confirm which rules apply to your sitting.",
+   "language": "Demonstrate English proficiency before applying to the regulator. Check accepted evidence and exemptions.",
+   "practice": "At least 560 hours of practical training in two 280-hour blocks.",
+   "fees": "Registration application CAD 261.52 and annual dues CAD 1,279.83.",
+   "timing": "PEBC document evaluation can take up to eight weeks after all required documents arrive.",
+   "evidence": [
+    "ph-nl"
+   ]
+  },
+  "pharmacy-yt": {
+   "title": "Territorial pharmacy licence",
+   "recognition": "International graduates must first obtain a licence in a Canadian province. The territories do not assess foreign pharmacy education directly. Obtain proof of good standing and review the territorial documents.",
+   "fees": "Registration and annual licence CAD 100.",
+   "evidence": [
+    "ph-territories",
+    "ykph"
+   ],
+   "exams": "Pass the Yukon jurisprudence exam with at least 80%.",
+   "practice": "Yukon requires practice in another Canadian jurisdiction within the preceding two years. Check with Yukon about the duration because Gateway describes this differently."
+  },
+  "pharmacy-nt": {
+   "title": "Territorial pharmacy licence",
+   "recognition": "International graduates must first obtain a licence in a Canadian province. The territories do not assess foreign pharmacy education directly. Obtain proof of good standing and review the territorial documents.",
+   "fees": "Application for registration and licence CAD 268.",
+   "evidence": [
+    "ph-territories"
+   ]
+  },
+  "pharmacy-nu": {
+   "title": "Territorial pharmacy licence",
+   "recognition": "International graduates must first obtain a licence in a Canadian province. The territories do not assess foreign pharmacy education directly. Obtain proof of good standing and review the territorial documents.",
+   "fees": "Registration CAD 150 and annual licence CAD 100.",
+   "evidence": [
+    "ph-territories"
+   ]
+  },
+  "pathways-teach": {
+   "title": "Pathways to Teach Canada",
+   "recognition": "Complete the assessments indicated for your destination. Send the reports through the portal and apply separately to the teaching authority for certification.",
+   "language": "Depending on your training and destination you may need the Language Competency Assessment for the Teaching Profession, a credential assessment or both.",
+   "evidence": [
+    "ti"
+   ]
+  },
+  "teacher-ab": {
+   "title": "Alberta Interim Professional Certification",
+   "recognition": "Apply through TWINS for assessment of your teacher preparation and submit official documents and practicum details.",
+   "language": "Demonstrate proficiency in English or French.",
+   "practice": "Teacher preparation must include ten weeks of supervised student teaching at elementary or secondary level.",
+   "fees": "Application CAD 250 if trained outside Canada.",
+   "timing": "Alberta lists up to 120 business days for internationally educated applicants with a complete file.",
+   "evidence": [
+    "abteacher"
+   ]
+  },
+  "teacher-on": {
+   "title": "Ontario College of Teachers application",
+   "recognition": "Apply to the College and follow its document requirements for your country of education.",
+   "fees": "Registration fee CAD 140 and evaluation fee CAD 222 for applicants educated outside Ontario. Membership fees are separate.",
+   "timing": "Applications are valid for one year.",
+   "abroad": "The College accepts applications from outside Canada.",
+   "evidence": [
+    "onteacher",
+    "octfee"
+   ]
+  },
+  "teacher-yt": {
+   "title": "Yukon public school certification",
+   "recognition": "Most applicants need a valid teaching qualification from another Canadian jurisdiction. International graduates need a course-by-course assessment for salary placement.",
+   "practice": "Conditions may apply if you have not taught in the last two years.",
+   "evidence": [
+    "ykteacher"
+   ]
+  },
+  "psych": {
+   "title": "Psychologists educated outside Canada and the US",
+   "recognition": "Apply for an ICD advisory report for participating jurisdictions. Your school must send the education form directly. The regulator decides on equivalency.",
+   "language": "When your first language is neither English nor French, submit recent language test results if available. The regulator may require further testing.",
+   "evidence": [
+    "pyint",
+    "pyreq",
+    "pyfaq"
+   ]
+  },
+  "psych-direct": {
+   "title": "Direct psychology applications",
+   "recognition": "ACPRO excludes this jurisdiction from its shared international assessment process. Ask the local regulator for its own credential review procedure.",
+   "evidence": [
+    "pyreq"
+   ]
+  },
+  "social": {
+   "title": "International social work credentials",
+   "recognition": "Ask the regulator whether to request CASW assessment of equivalence to a Canadian social work degree. An immigration assessment does not replace it.",
+   "practice": "CASW examines field education. Requirements vary by degree and program length.",
+   "fees": "CASW assessment CAD 395.50 including HST. Local registration is separate.",
+   "timing": "CASW estimates 6–12 weeks after receiving all required documents.",
+   "evidence": [
+    "swf"
+   ]
+  },
+  "social-direct": {
+   "title": "Local assessment",
+   "recognition": "CASW assessments are not accepted in British Columbia or Quebec. Contact the local regulator before obtaining an assessment.",
+   "evidence": [
+    "swf"
+   ]
+  },
+  "pt": {
+   "title": "CAPR Comparability Pathway",
+   "recognition": "For this pathway submit the WES ICAP report and other required documents, complete a Canadian practice course and take the Physiotherapy Evaluation Tool (PET). Other pathways exist.",
+   "language": "Demonstrate English or French proficiency. Approved language test results must be less than two years old unless both classroom and clinical education qualify for an exemption.",
+   "exams": "Eligibility for the Canadian Physiotherapy Examination (CPTE) follows successful assessment and any required remediation.",
+   "fees": "Qualifications assessment CAD 550 and PET application CAD 900. CPTE and local fees are separate.",
+   "timing": "CAPR lists under two weeks for the qualification assessment decision once documentation is complete. Other stages take additional time.",
+   "evidence": [
+    "ptreq",
+    "pttime",
+    "ptfee"
+   ],
+   "practice": "Your entry-to-practice education must include supervised clinical placements."
+  },
+  "pt-yt": {
+   "title": "Yukon physiotherapy certificate",
+   "fees": "Full certificate registration CAD 40 once and annual fee CAD 200. Other certificate categories differ.",
+   "evidence": [
+    "ykp"
+   ]
+  },
+  "ot": {
+   "title": "Substantial Equivalency Assessment System (SEAS)",
+   "recognition": "Apply to ACOTRO for SEAS before provincial registration. It assesses education and competencies.",
+   "exams": "Plan for the National Occupational Therapy Certification Examination. Some regulators offer a restricted licence while you await the exam.",
+   "language": "SEAS assesses English or French readiness. The local regulator may also require proof of proficiency.",
+   "fees": "SEAS costs CAD 4,120 plus applicable taxes. Additional external charges and local fees can apply.",
+   "evidence": [
+    "otf",
+    "ota",
+    "otsf"
+   ]
+  },
+  "ot-qc": {
+   "title": "Quebec occupational therapy assessment",
+   "recognition": "Use the provincial assessment process instead of SEAS.",
+   "exams": "Quebec applicants are exempt from the national OT certification exam.",
+   "language": "Demonstrate French fluency. A temporary licence may be possible while studying French.",
+   "evidence": [
+    "otf"
+   ]
+  },
+  "mlt": {
+   "title": "CAMLPR Flexible Pathways",
+   "recognition": "Choose fields of practice and complete prior learning assessment (PLA) and professional practice orientation. Apply separately to your regulator.",
+   "practice": "The assessment reviews education, clinical training, work experience and currency.",
+   "language": "Meet CAMLPR language proficiency requirements for assessment.",
+   "exams": "Complete the applicable fields-of-practice competency exams.",
+   "fees": "PLA costs CAD 900 per package, including when only some fields are selected. Other fees apply.",
+   "evidence": [
+    "mltreg",
+    "mltint",
+    "mltfee"
+   ]
+  },
+  "architect": {
+   "title": "Architects trained or licensed abroad",
+   "recognition": "For the internship route, first request academic certification from CACB. Eligible architects already licensed abroad can consider the Broadly Experienced Foreign Architect route with online self-assessment and an interview.",
+   "practice": "Internship includes supervised experience under a registered architect with a mentor.",
+   "exams": "The Examination for Architects in Canada (ExAC) assesses interns. Confirm accepted alternatives for your route.",
+   "evidence": [
+    "arcf",
+    "arcbf",
+    "roaci"
+   ]
+  },
+  "cpa-west": {
+   "title": "Western CPA Professional Education Program (PEP)",
+   "recognition": "International degree holders and IFAC member applicants must supply a third-party evaluation for Canadian degree equivalence on this route. Check entry criteria and which program is accepting applications.",
+   "abroad": "PEP enrolment requires citizenship, permanent residence or other legal permission to work and study in Canada.",
+   "evidence": [
+    "cpaad"
+   ]
+  },
+  "cpa-ab": {
+   "title": "Alberta practical experience",
+   "practice": "CPA Alberta lists a minimum of 30 months, including an allowance of up to 20 weeks away from work.",
+   "evidence": [
+    "cpapr"
+   ]
+  },
+  "cpa-on": {
+   "title": "Internationally trained accountants in Ontario",
+   "recognition": "Identify your professional accounting body and membership status to check the recognition agreements. Ontario lists a new CPA Professional Program for students registering from January 2027.",
+   "evidence": [
+    "cpaont"
+   ]
+  },
+  "engineering": {
+   "title": "Engineering licensure",
+   "language": "Applicants demonstrate ability to work in English or French according to the regulator.",
+   "practice": "Meet the local engineering work experience requirement.",
+   "exams": "The professional practice exam covers law, ethics and professional standards.",
+   "evidence": [
+    "enreq"
+   ]
+  },
+  "eng-on": {
+   "title": "Professional engineer application in Ontario",
+   "exams": "Check eligibility for the National Professional Practice Exam (NPPE).",
+   "fees": "Application CAD 360 plus CAD 46.80 HST. Registration costs extra.",
+   "timing": "PEO checks completeness within ten business days. The assessment stage takes up to 90 days.",
+   "evidence": [
+    "peoapp"
+   ]
+  },
+  "red-seal": {
+   "title": "Red Seal endorsement",
+   "recognition": "Ask the apprenticeship authority about eligibility as an experienced trade qualifier. Local certification rules and Red Seal endorsement are separate.",
+   "language": "Confirm English or French exam arrangements with the authority.",
+   "exams": "Eligible candidates apply to the local authority to write the interprovincial examination. Fees vary by jurisdiction.",
+   "evidence": [
+    "redr"
+   ]
+  },
+  "on-trades": {
+   "title": "Ontario Trade Equivalency Assessment",
+   "recognition": "Experienced workers can submit evidence of overseas experience and equivalent skills to Skilled Trades Ontario for an eligible trade.",
+   "practice": "Document experience matching at least the trade’s total apprenticeship training time, including classroom hours.",
+   "exams": "Approval allows you to challenge the certifying exam.",
+   "fees": "Assessment CAD 235 plus HST. Reassessment CAD 100 plus HST. Exam and certificate fees are separate.",
+   "evidence": [
+    "redie"
+   ]
+  },
+  "ece-yukon": {
+   "title": "Yukon early childhood education certification",
+   "recognition": "Submit a comprehensive educational credential assessment for postsecondary studies outside Canada, including courses and converted credits.",
+   "language": "Provide evidence of English or French proficiency if studies were in another language.",
+   "fees": "No application fee. Credential assessment costs may apply.",
+   "timing": "Assessment results within 20 business days of receiving the complete application and required documents.",
+   "abroad": "You can apply if you live in Yukon or intend to relocate there.",
+   "evidence": [
+    "ece-yt"
+   ]
+  },
+  "pharmacy-tech": {
+   "title": "International pharmacy technician evaluation",
+   "recognition": "Check eligibility for PEBC International Evaluation and arrange the required education documents. Confirm the provincial steps separately.",
+   "exams": "Pharmacy Technician Qualifying Examination Part I (MCQ) and Part II (OSPE).",
+   "fees": "PEBC lists 2027 exam fees of CAD 585 for Part I and CAD 1,240 for Part II. Evaluation and local fees are separate.",
+   "timing": "The evaluation application and fee expire if documents are incomplete two years after payment.",
+   "evidence": [
+    "pebtint",
+    "pebtexam",
+    "pebtfees"
+   ]
+  },
+  "nu-psych": {
+   "title": "Psychologists Act, sections 5–7, 11 and 16",
+   "recognition": "Apply in writing to the Registrar. The ordinary route accepts a Canadian master’s in psychology or studies equivalent in content. Other conditions and exceptions apply.",
+   "practice": "The ordinary psychologist registration route includes one year of practical experience after completing the degree requirements.",
+   "timing": "A licence expires the following March 31.",
+   "evidence": [
+    "numn"
+   ]
+  },
+  "medicine-nt": {
+   "title": "Northwest Territories medical licence",
+   "fees": "Registration CAD 128. Annual renewal CAD 255 for April to March. Partial-year renewals and permits have other rates.",
+   "evidence": [
+    "altnt"
+   ]
+  },
+  "on-rn": {
+   "title": "Ontario registration exam",
+   "exams": "NCLEX-RN for the international General Class entry route. Confirm recognized prior exams with CNO.",
+   "evidence": [
+    "cnoreq"
+   ]
+  },
+  "on-rpn": {
+   "title": "Ontario registration exam",
+   "exams": "REx-PN for the international General Class entry route. Confirm recognized prior exams with CNO.",
+   "evidence": [
+    "cnoreq"
+   ]
+  }
+ },
+ "recordSets": [
+  {
+   "id": "nurse",
+   "group": "Registered nurses",
+   "nocs": [
+    "31301"
+   ],
+   "commonNotes": "This profile covers registered nurses (RN). Registered psychiatric nursing has separate rules even though it shares this NOC.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "British Columbia College of Nurses and Midwives"
+     },
+     "pathways": [
+      "nurse",
+      "bc-nursing",
+      "bc-rn"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Registered Nurses of Alberta"
+     },
+     "pathways": [
+      "nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Registered Nurses of Saskatchewan"
+     },
+     "pathways": [
+      "nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Registered Nurses of Manitoba"
+     },
+     "pathways": [
+      "nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nurses of Ontario",
+      "url": "https://cno.org/become-a-nurse/become-a-nurse"
+     },
+     "pathways": [
+      "nurse",
+      "on-nursing",
+      "on-rn"
+     ],
+     "protectedTitles": [
+      "Nurse"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "cno"
+     ]
+    },
+    "QC": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ordre des infirmières et infirmiers du Québec"
+     },
+     "pathways": [
+      "qc-rn"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nursing of New Brunswick"
+     },
+     "pathways": [
+      "nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Nova Scotia Nursing & Midwifery Regulator"
+     },
+     "pathways": [
+      "nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Prince Edward Island College of Nursing & Midwifery"
+     },
+     "pathways": [
+      "nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Newfoundland and Labrador College of Nurses"
+     },
+     "pathways": [
+      "nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Yukon Registered Nurses Association"
+     },
+     "pathways": [
+      "nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nurses of the Northwest Territories and Nunavut",
+      "url": "https://cannn.ca/"
+     },
+     "pathways": [
+      "nurse",
+      "north-nursing"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "cnt"
+     ]
+    },
+    "NU": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nurses of the Northwest Territories and Nunavut",
+      "url": "https://cannn.ca/"
+     },
+     "pathways": [
+      "nurse",
+      "north-nursing"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "cnt"
+     ]
+    }
+   }
+  },
+  {
+   "id": "practical-nurse",
+   "group": "Licensed practical nurses",
+   "nocs": [
+    "32101"
+   ],
+   "commonNotes": "Ontario uses registered practical nurse (RPN). The same initials can mean registered psychiatric nurse elsewhere.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "British Columbia College of Nurses and Midwives"
+     },
+     "pathways": [
+      "practical-nurse",
+      "bc-nursing",
+      "bc-lpn"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Licensed Practical Nurses and Health Care Aides of Alberta"
+     },
+     "pathways": [
+      "practical-nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Licensed Practical Nurses of Saskatchewan"
+     },
+     "pathways": [
+      "practical-nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Licensed Practical Nurses of Manitoba"
+     },
+     "pathways": [
+      "practical-nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nurses of Ontario",
+      "url": "https://cno.org/become-a-nurse/become-a-nurse"
+     },
+     "pathways": [
+      "practical-nurse",
+      "on-nursing",
+      "on-rpn"
+     ],
+     "protectedTitles": [
+      "Nurse"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "cno"
+     ]
+    },
+    "QC": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ordre des infirmières et infirmiers auxiliaires du Québec"
+     },
+     "pathways": [
+      "practical-nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Association of New Brunswick Licensed Practical Nurses"
+     },
+     "pathways": [
+      "practical-nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Nova Scotia Nursing & Midwifery Regulator"
+     },
+     "pathways": [
+      "practical-nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Prince Edward Island College of Nursing & Midwifery"
+     },
+     "pathways": [
+      "practical-nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Newfoundland and Labrador College of Nurses"
+     },
+     "pathways": [
+      "practical-nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Government of Yukon, Professional Licensing and Regulatory Affairs"
+     },
+     "pathways": [
+      "practical-nurse"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nurses of the Northwest Territories and Nunavut",
+      "url": "https://cannn.ca/"
+     },
+     "pathways": [
+      "practical-nurse",
+      "north-nursing"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "cnt"
+     ]
+    },
+    "NU": {
+     "sourceId": "lpna",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nurses of the Northwest Territories and Nunavut",
+      "url": "https://cannn.ca/"
+     },
+     "pathways": [
+      "practical-nurse",
+      "north-nursing"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "cnt"
+     ]
+    }
+   }
+  },
+  {
+   "id": "np",
+   "group": "Nurse practitioners",
+   "nocs": [
+    "31302"
+   ],
+   "commonNotes": "Check your specific advanced-practice category. Requirements can change during the transition to a new exam.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "British Columbia College of Nurses and Midwives"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Registered Nurses of Alberta"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Registered Nurses of Saskatchewan"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Registered Nurses of Manitoba"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nurses of Ontario",
+      "url": "https://cno.org/become-a-nurse/become-a-nurse"
+     },
+     "pathways": [
+      "np",
+      "on-np"
+     ],
+     "protectedTitles": [
+      "Nurse Practitioner"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "cno"
+     ]
+    },
+    "QC": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ordre des infirmières et infirmiers du Québec"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nursing of New Brunswick"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Nova Scotia Nursing & Midwifery Regulator"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Prince Edward Island College of Nursing & Midwifery"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Newfoundland and Labrador College of Nurses"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Yukon Registered Nurses Association"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nurses of the Northwest Territories and Nunavut",
+      "url": "https://cannn.ca/"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "cnt"
+     ]
+    },
+    "NU": {
+     "sourceId": "rns",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Nurses of the Northwest Territories and Nunavut",
+      "url": "https://cannn.ca/"
+     },
+     "pathways": [
+      "np"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "cnt"
+     ]
+    }
+   }
+  },
+  {
+   "id": "physicians",
+   "group": "Physicians",
+   "nocs": [
+    "31100",
+    "31101",
+    "31102"
+   ],
+   "commonNotes": "Physicians require a licence from the jurisdiction of practice. Specialty certification, postgraduate training and restricted licences have separate criteria.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physicians and Surgeons of British Columbia"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physicians & Surgeons of Alberta"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physicians and Surgeons of Saskatchewan"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physicians and Surgeons of Manitoba"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physicians and Surgeons of Ontario"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Collège des médecins du Québec"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physicians and Surgeons of New Brunswick"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physicians & Surgeons of Nova Scotia"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physicians & Surgeons of Prince Edward Island"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physicians and Surgeons of Newfoundland & Labrador"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Yukon Medical Council"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "altnt",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Government of the Northwest Territories"
+     },
+     "pathways": [
+      "medicine",
+      "medicine-nt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "mds",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Government of Nunavut"
+     },
+     "pathways": [
+      "medicine"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dentists",
+   "group": "Dentists",
+   "nocs": [
+    "31110"
+   ],
+   "commonNotes": "National dental certification and a licence to practise are separate. Specialists should verify the route for their specialty.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "British Columbia College of Oral Health Professionals"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Dental Surgeons of Alberta"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Dental Surgeons of Saskatchewan"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Manitoba Dental Association"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Royal College of Dental Surgeons of Ontario"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Ordre des dentistes du Québec"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "New Brunswick Dental Society"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Nova Scotia Regulator of Dentistry and Dental Assisting"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Prince Edward Island Dental College"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "da",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Newfoundland Dental Board"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "ykd",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Government of Yukon"
+     },
+     "pathways": [
+      "dental",
+      "yt-dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "nt",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Government of the Northwest Territories"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "nuact",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Nunavut dental Registration Committee"
+     },
+     "pathways": [
+      "dental"
+     ],
+     "protectedTitles": [
+      "Dentist",
+      "Dental surgeon"
+     ],
+     "notes": "Sections 2 and 89 restrict practice and titles. The published consolidation is outdated. The listed 2020, 2024 and 2025 amendments affect other sections. Confirm current licence conditions.",
+     "supporting": [
+      "noc-requirements",
+      "nu20",
+      "nu24",
+      "nu25"
+     ]
+    }
+   }
+  },
+  {
+   "id": "pharmacists",
+   "group": "Pharmacists",
+   "nocs": [
+    "31120"
+   ],
+   "commonNotes": "Community and hospital pharmacists require a licence. These are examples from the international graduate routes, which may differ for recognized credentials. Check fees and exam dates before applying.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Pharmacists of British Columbia",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/british-columbia/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-bc"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Alberta College of Pharmacy",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/alberta/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-ab"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Saskatchewan College of Pharmacy Professionals",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/saskatchewan/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-sk"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Pharmacists of Manitoba",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/manitoba/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-mb"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Ontario College of Pharmacists",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/ontario/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-on"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Ordre des pharmaciens du Québec",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/quebec/"
+     },
+     "pathways": [
+      "pharmacy-qc"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "New Brunswick College of Pharmacists",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/new-brunswick/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-nb"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Nova Scotia Pharmacy Regulator",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/nova-scotia/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-ns"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Prince Edward Island College of Pharmacy",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/prince-edward-island/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-pe"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Pharmacy of Newfoundland and Labrador",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/newfoundland-and-labrador/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-nl"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "ykph",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Government of Yukon"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-yt"
+     ],
+     "protectedTitles": [
+      "Pharmacist"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Government of the Northwest Territories",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/territories-northwest-territories-nunavut-yukon/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-nt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "napra",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Government of Nunavut",
+      "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/territories-northwest-territories-nunavut-yukon/"
+     },
+     "pathways": [
+      "pharmacy",
+      "pharmacy-nu"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "teachers",
+   "group": "School teachers",
+   "nocs": [
+    "41220",
+    "41221"
+   ],
+   "commonNotes": "Public elementary and secondary school teaching. Verify the school type, teaching level and subject. Private school and special authorizations can differ.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "BC teacher certification"
+     },
+     "pathways": [
+      "pathways-teach"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "abteacher",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Alberta Education"
+     },
+     "pathways": [
+      "teacher-ab"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Saskatchewan Professional Teachers Regulatory Board"
+     },
+     "pathways": [
+      "pathways-teach"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Manitoba Professional Certification Unit"
+     },
+     "pathways": [
+      "pathways-teach"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "onteacher",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Ontario College of Teachers"
+     },
+     "pathways": [
+      "teacher-on"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Ministère de l’Éducation du Québec"
+     },
+     "notes": "Apply directly to the Quebec teaching authority. Pathways to Teach Canada does not assess for Quebec.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "New Brunswick Office of Teacher Certification"
+     },
+     "pathways": [
+      "pathways-teach"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Nova Scotia Office of Teacher Certification"
+     },
+     "pathways": [
+      "pathways-teach"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Prince Edward Island teacher certification"
+     },
+     "pathways": [
+      "pathways-teach"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Newfoundland and Labrador teacher certification"
+     },
+     "pathways": [
+      "pathways-teach"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "ykteacher",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Government of Yukon"
+     },
+     "pathways": [
+      "teacher-yt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Northwest Territories Education, Culture and Employment"
+     },
+     "pathways": [
+      "pathways-teach"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "ti",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Government of Nunavut"
+     },
+     "pathways": [
+      "pathways-teach"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "psychologists",
+   "group": "Psychologists",
+   "nocs": [
+    "31200"
+   ],
+   "commonNotes": "Psychologist and psychological associate are distinct designations. NOC 2021 describes supervised experience and the EPPP examination in many jurisdictions. Check local applicability.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Health and Care Professionals of BC"
+     },
+     "pathways": [
+      "psych-direct"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Alberta Psychologists"
+     },
+     "pathways": [
+      "psych-direct"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Saskatchewan College of Psychologists"
+     },
+     "pathways": [
+      "psych"
+     ],
+     "notes": "A master’s in psychology is the listed entry standard. Confirm equivalence and supervised practice requirements.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Psychological Association of Manitoba"
+     },
+     "pathways": [
+      "psych"
+     ],
+     "notes": "The psychologist route requires a doctorate and two years of supervised practice. The psychological associate route has different criteria.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Psychologists and Behaviour Analysts of Ontario"
+     },
+     "pathways": [
+      "psych"
+     ],
+     "notes": "The international route for psychologist requires a doctorate. Confirm supervised practice and any remaining assessments.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ordre des psychologues du Québec"
+     },
+     "pathways": [
+      "psych-direct"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Psychologists of New Brunswick"
+     },
+     "pathways": [
+      "psych"
+     ],
+     "notes": "The international route for psychologist requires a doctorate. Confirm supervised practice and any remaining assessments.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Nova Scotia Board of Examiners in Psychology"
+     },
+     "pathways": [
+      "psych"
+     ],
+     "notes": "A master’s in psychology is the listed entry standard. Confirm equivalence and supervised practice requirements.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Prince Edward Island Psychologists Registration Board"
+     },
+     "pathways": [
+      "psych"
+     ],
+     "notes": "A doctorate in psychology is the listed entry standard. Confirm equivalence and supervised practice requirements.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Newfoundland and Labrador Psychology Board"
+     },
+     "pathways": [
+      "psych"
+     ],
+     "notes": "A master’s in psychology is the listed entry standard. Confirm equivalence and supervised practice requirements.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "ykpy",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Yukon Professional Licensing and Regulatory Affairs"
+     },
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "pya",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Northwest Territories Professional Licensing"
+     },
+     "pathways": [
+      "psych-direct"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "numn",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Nunavut Registrar under the Psychologists Act"
+     },
+     "pathways": [
+      "nu-psych"
+     ],
+     "protectedTitles": [
+      "Psychologist",
+      "Psychotherapist",
+      "Psychoanalyst"
+     ],
+     "notes": "Section 16 protects these public designations subject to exceptions, including for interns. Consolidation current to June 11, 2026.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "social-workers",
+   "group": "Social workers",
+   "nocs": [
+    "41300"
+   ],
+   "commonNotes": "Use of a title and scope of practice are distinct. Confirm any exemptions for your employer or setting, especially in British Columbia.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "swd",
+     "status": "varies",
+     "requirement": "title_protection",
+     "regulator": {
+      "name": "British Columbia College of Social Workers"
+     },
+     "pathways": [
+      "social-direct"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "swd",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Alberta College of Social Workers"
+     },
+     "pathways": [
+      "social"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "swd",
+     "status": "regulated",
+     "requirement": "title_protection",
+     "regulator": {
+      "name": "Saskatchewan Association of Social Workers"
+     },
+     "pathways": [
+      "social"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "swd",
+     "status": "regulated",
+     "requirement": "title_protection",
+     "regulator": {
+      "name": "Manitoba College of Social Workers"
+     },
+     "pathways": [
+      "social"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "swd",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ontario College of Social Workers and Social Service Workers"
+     },
+     "pathways": [
+      "social"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "swd",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ordre des travailleurs sociaux et thérapeutes conjugaux et familiaux du Québec"
+     },
+     "pathways": [
+      "social-direct"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "swd",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "New Brunswick Association of Social Workers"
+     },
+     "pathways": [
+      "social"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "swd",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Nova Scotia College of Social Workers"
+     },
+     "pathways": [
+      "social"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "swd",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Prince Edward Island Social Work Registration Board"
+     },
+     "pathways": [
+      "social"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "swd",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Newfoundland and Labrador College of Social Workers"
+     },
+     "pathways": [
+      "social"
+     ],
+     "protectedTitles": [
+      "Social Worker",
+      "Registered Social Worker"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "nt",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Northwest Territories Health and Social Services"
+     },
+     "pathways": [
+      "social"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "swd",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "The national directory does not identify a local regulator. Verify territorial and employer rules.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "swd",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "The national directory does not identify a local regulator. Verify territorial and employer rules.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "physiotherapists",
+   "group": "Physiotherapists",
+   "nocs": [
+    "31202"
+   ],
+   "commonNotes": "Registration is jurisdiction-specific. Confirm the assessment pathway applicable to your education and application date.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Health and Care Professionals of BC"
+     },
+     "pathways": [
+      "pt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physiotherapists of Alberta",
+      "url": "https://www.cpta.ab.ca/"
+     },
+     "pathways": [
+      "pt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Saskatchewan College of Physical Therapists",
+      "url": "https://www.scpt.org/"
+     },
+     "pathways": [
+      "pt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physiotherapists of Manitoba",
+      "url": "https://manitobaphysio.com/"
+     },
+     "pathways": [
+      "pt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physiotherapists of Ontario",
+      "url": "https://collegept.org/"
+     },
+     "pathways": [
+      "pt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Ordre professionnel de la physiothérapie du Québec",
+      "url": "https://oppq.qc.ca/en/"
+     },
+     "notes": "Check the equivalence procedure directly with the Quebec order.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "College of Physiotherapists of New Brunswick",
+      "url": "https://cptnb.ca/language/en/"
+     },
+     "pathways": [
+      "pt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Nova Scotia College of Physiotherapists",
+      "url": "https://nsphysio.com/"
+     },
+     "pathways": [
+      "pt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "PEI College of Physiotherapy",
+      "url": "https://www.peicpt.com/"
+     },
+     "pathways": [
+      "pt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "physio",
+     "status": "regulated",
+     "requirement": "licence",
+     "regulator": {
+      "name": "Newfoundland and Labrador College of Physiotherapists",
+      "url": "https://nlcpt.com/"
+     },
+     "pathways": [
+      "pt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "ykp",
+     "status": "regulated",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Government of Yukon"
+     },
+     "pathways": [
+      "pt",
+      "pt-yt"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "physio",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "NOC 2021 describes licensure across Canada. CAPR does not list this territory. Verify the local rule and whether another jurisdiction’s registration is required.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "physio",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "NOC 2021 describes licensure across Canada. CAPR does not list this territory. Verify the local rule and whether another jurisdiction’s registration is required.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "occupational-therapists",
+   "group": "Occupational therapists",
+   "nocs": [
+    "31203"
+   ],
+   "commonNotes": "Check local requirements in addition to national assessments. NOC 2021 describes an occupational therapy degree including supervised fieldwork.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Health and Care Professionals of British Columbia"
+     },
+     "pathways": [
+      "ot"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Alberta College of Occupational Therapists"
+     },
+     "pathways": [
+      "ot"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Saskatchewan College of Occupational Therapists"
+     },
+     "pathways": [
+      "ot"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Occupational Therapists of Manitoba"
+     },
+     "pathways": [
+      "ot"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Occupational Therapists of Ontario"
+     },
+     "pathways": [
+      "ot"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ordre des ergothérapeutes du Québec"
+     },
+     "pathways": [
+      "ot-qc"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "New Brunswick Association of Occupational Therapists"
+     },
+     "pathways": [
+      "ot"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Nova Scotia Occupational Therapy Regulator"
+     },
+     "pathways": [
+      "ot"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Prince Edward Island College of Occupational Therapists"
+     },
+     "pathways": [
+      "ot"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "otl",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Newfoundland and Labrador Occupational Therapy Board"
+     },
+     "pathways": [
+      "ot"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "otl",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "NOC 2021 describes licensure across Canada. ACOTRO lists ten provincial authorities. Confirm local requirements and recognition of provincial registration.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "otl",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "NOC 2021 describes licensure across Canada. ACOTRO lists ten provincial authorities. Confirm local requirements and recognition of provincial registration.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "otl",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "NOC 2021 describes licensure across Canada. ACOTRO lists ten provincial authorities. Confirm local requirements and recognition of provincial registration.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "medical-lab",
+   "group": "Medical laboratory technologists",
+   "nocs": [
+    "32120"
+   ],
+   "commonNotes": "Medical laboratory assistants have a different NOC. Exam requirements alone do not establish local licensing status.",
+   "byJurisdiction": {
+    "AB": {
+     "sourceId": "abmlt",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Medical Laboratory Technologists of Alberta"
+     },
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "mltm",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Medical Laboratory Professionals of Saskatchewan"
+     },
+     "pathways": [
+      "mlt"
+     ],
+     "protectedTitles": [
+      "Medical Laboratory Technologist"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "mltm",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Medical Laboratory Technologists of Manitoba"
+     },
+     "pathways": [
+      "mlt"
+     ],
+     "protectedTitles": [
+      "Medical Laboratory Technologist"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "mltm",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Medical Laboratory Technologists of Ontario"
+     },
+     "pathways": [
+      "mlt"
+     ],
+     "protectedTitles": [
+      "Medical Laboratory Technologist"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "mltm",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ordre professionnel des technologistes médicaux du Québec"
+     },
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "mltm",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "New Brunswick Society of Medical Laboratory Technologists"
+     },
+     "pathways": [
+      "mlt"
+     ],
+     "protectedTitles": [
+      "Medical Laboratory Technologist"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "mltm",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Nova Scotia Regulator of Medical Laboratory Sciences"
+     },
+     "pathways": [
+      "mlt"
+     ],
+     "protectedTitles": [
+      "Medical Laboratory Technologist"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "mltm",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Allied Health Professionals of Prince Edward Island"
+     },
+     "pathways": [
+      "mlt"
+     ],
+     "protectedTitles": [
+      "Medical Laboratory Technologist"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "mltm",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Newfoundland and Labrador College of Medical Laboratory Sciences"
+     },
+     "pathways": [
+      "mlt"
+     ],
+     "protectedTitles": [
+      "Medical Laboratory Technologist"
+     ],
+     "notes": "Check the division of responsibilities with the Newfoundland and Labrador Council of Health Professionals.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "BC": {
+     "sourceId": "mltreg",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "CAMLPR discusses competency exams here but does not establish a local registration requirement. Check the effective date and employer requirements.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "mltreg",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "CAMLPR discusses competency exams here but does not establish a local registration requirement. Check the effective date and employer requirements.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "mltreg",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "CAMLPR discusses competency exams here but does not establish a local registration requirement. Check the effective date and employer requirements.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "mltreg",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "CAMLPR discusses competency exams here but does not establish a local registration requirement. Check the effective date and employer requirements.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "architects",
+   "group": "Architects",
+   "nocs": [
+    "21200"
+   ],
+   "commonNotes": "Architectural registration is separate from registration of an architectural practice or firm.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Architectural Institute of British Columbia"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Alberta Association of Architects"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Saskatchewan Association of Architects"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Manitoba Association of Architects"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ontario Association of Architects"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ordre des architectes du Québec"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Architects’ Association of New Brunswick"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Nova Scotia Association of Architects"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Architects Association of Prince Edward Island"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Architects Licensing Board of Newfoundland and Labrador"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "arca",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Northwest Territories Association of Architects"
+     },
+     "pathways": [
+      "architect"
+     ],
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "arca",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "ROAC does not list a separate authority for this territory. Check the rules for your project before practising.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "arca",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "ROAC does not list a separate authority for this territory. Check the rules for your project before practising.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "accountants",
+   "group": "Chartered professional accountants",
+   "nocs": [
+    "11100"
+   ],
+   "commonNotes": "The CPA designation and public accounting are distinct from general accounting jobs in this NOC. Public accounting may need a separate licence. Verify the services you plan to provide.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "cpacont",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA British Columbia"
+     },
+     "pathways": [
+      "cpa-west"
+     ],
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "AB": {
+     "sourceId": "cpaab",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA Alberta"
+     },
+     "pathways": [
+      "cpa-west",
+      "cpa-ab"
+     ],
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "SK": {
+     "sourceId": "cpask",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA Saskatchewan"
+     },
+     "pathways": [
+      "cpa-west"
+     ],
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "MB": {
+     "sourceId": "cpamb",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA Manitoba"
+     },
+     "pathways": [
+      "cpa-west"
+     ],
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "ON": {
+     "sourceId": "cpaont",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA Ontario"
+     },
+     "pathways": [
+      "cpa-on"
+     ],
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "QC": {
+     "sourceId": "cpaqc",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "Quebec CPA Order"
+     },
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NB": {
+     "sourceId": "cpanb",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA New Brunswick"
+     },
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NS": {
+     "sourceId": "cpans",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA Nova Scotia"
+     },
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "PE": {
+     "sourceId": "cpape",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA Prince Edward Island"
+     },
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NL": {
+     "sourceId": "cpanl",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA Newfoundland and Labrador"
+     },
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "YT": {
+     "sourceId": "cpacont",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA British Columbia · Yukon contact"
+     },
+     "pathways": [
+      "cpa-west"
+     ],
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NT": {
+     "sourceId": "cpan",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA Northwest Territories and Nunavut"
+     },
+     "pathways": [
+      "cpa-west"
+     ],
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    },
+    "NU": {
+     "sourceId": "cpan",
+     "status": "varies",
+     "requirement": "certification",
+     "regulator": {
+      "name": "CPA Northwest Territories and Nunavut"
+     },
+     "pathways": [
+      "cpa-west"
+     ],
+     "notes": "NOC 2021 describes certification for designated accountants. Confirm the membership pathway for your accounting designation and any public practice permit.",
+     "supporting": [
+      "noc-requirements"
+     ]
+    }
+   }
+  },
+  {
+   "id": "pharmacy-technicians",
+   "group": "Pharmacy technicians",
+   "nocs": [
+    "32124"
+   ],
+   "commonNotes": "Pharmacy technicians and assistants are separate occupations. NAPRA’s January 2026 statistics describe regulator records. A missing count cannot establish a legal exemption.",
+   "byJurisdiction": {
+    "BC": {
+     "sourceId": "ukn",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Pharmacists of British Columbia",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+     },
+     "pathways": [
+      "pharmacy-tech"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "AB": {
+     "sourceId": "ukn",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Alberta College of Pharmacy",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+     },
+     "pathways": [
+      "pharmacy-tech"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "SK": {
+     "sourceId": "ukn",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Saskatchewan College of Pharmacy Professionals",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+     },
+     "pathways": [
+      "pharmacy-tech"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "MB": {
+     "sourceId": "ukn",
+     "status": "regulated",
+     "requirement": "listing",
+     "regulator": {
+      "name": "College of Pharmacists of Manitoba",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+     },
+     "pathways": [
+      "pharmacy-tech"
+     ],
+     "notes": "Manitoba regulates technicians by listing them with the College. It does not issue a technician registration or licence.",
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "ON": {
+     "sourceId": "ukn",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Ontario College of Pharmacists",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+     },
+     "pathways": [
+      "pharmacy-tech"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "QC": {
+     "sourceId": "ukn",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "NAPRA reports no comparable technician registration count here. The reviewed sources do not confirm a current requirement.",
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "NB": {
+     "sourceId": "ukn",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "New Brunswick College of Pharmacists",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+     },
+     "pathways": [
+      "pharmacy-tech"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "NS": {
+     "sourceId": "ukn",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Nova Scotia Pharmacy Regulator",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+     },
+     "pathways": [
+      "pharmacy-tech"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "PE": {
+     "sourceId": "ukn",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "Prince Edward Island College of Pharmacy",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+     },
+     "pathways": [
+      "pharmacy-tech"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "NL": {
+     "sourceId": "ukn",
+     "status": "regulated",
+     "requirement": "registration",
+     "regulator": {
+      "name": "College of Pharmacy of Newfoundland and Labrador",
+      "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
+     },
+     "pathways": [
+      "pharmacy-tech"
+     ],
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "YT": {
+     "sourceId": "ukn",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "NAPRA reports no comparable technician registration count here. The reviewed sources do not confirm a current requirement.",
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "NT": {
+     "sourceId": "ukn",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "NAPRA reports no comparable technician registration count here. The reviewed sources do not confirm a current requirement.",
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    },
+    "NU": {
+     "sourceId": "ukn",
+     "status": "unknown",
+     "requirement": null,
+     "notes": "NAPRA reports no comparable technician registration count here. The reviewed sources do not confirm a current requirement.",
+     "supporting": [
+      "noc-requirements",
+      "napra"
+     ]
+    }
+   }
+  }
+ ],
+ "trades": {
+  "72200": {
+   "SK": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Saskatchewan Apprenticeship and Trade Certification Commission"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "MB": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Apprenticeship Manitoba"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "ON": {
+    "sourceId": "sktech",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Skilled Trades Ontario"
+    },
+    "pathways": [
+     "red-seal",
+     "on-trades"
+    ],
+    "notes": "Ontario requires a registered training agreement, provisional certificate or certificate of qualification and a public register entry. Apprenticeship training totals 9,000 hours.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "QC": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Centre administratif de la qualification professionnelle"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "NB": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Apprenticeship and Occupational Certification Branch"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "NS": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Nova Scotia Apprenticeship Agency"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "PE": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Prince Edward Island Apprenticeship Section"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "NL": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Apprenticeship and Trades Certification Division"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "YT": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Yukon Apprenticeship Training"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "NT": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Apprenticeship, Trades and Occupations"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   },
+   "NU": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Apprenticeship, Trade and Occupations Certification"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "rede"
+    ]
+   }
+  },
+  "72201": {
+   "AB": {
+    "sourceId": "redc",
+    "status": "unknown",
+    "requirement": null,
+    "notes": "The reviewed sources do not establish a current certification requirement for this trade. Ask the local apprenticeship authority.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "SK": {
+    "sourceId": "redc",
+    "status": "unknown",
+    "requirement": null,
+    "notes": "The reviewed sources do not establish a current certification requirement for this trade. Ask the local apprenticeship authority.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "MB": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Apprenticeship Manitoba"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "ON": {
+    "sourceId": "indtech",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Skilled Trades Ontario"
+    },
+    "pathways": [
+     "red-seal",
+     "on-trades"
+    ],
+    "notes": "Ontario lists this trade as non-compulsory, with about 9,000 training hours and a certifying exam.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "QC": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Centre administratif de la qualification professionnelle"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "NB": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Apprenticeship and Occupational Certification Branch"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "NS": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Nova Scotia Apprenticeship Agency"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "PE": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Prince Edward Island Apprenticeship Section"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "NL": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Apprenticeship and Trades Certification Division"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "YT": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Yukon Apprenticeship Training"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "NT": {
+    "sourceId": "redc",
+    "status": "unknown",
+    "requirement": null,
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "The reviewed sources do not establish a current certification requirement for this trade. Ask the local apprenticeship authority.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   },
+   "NU": {
+    "sourceId": "redc",
+    "status": "unknown",
+    "requirement": null,
+    "notes": "The reviewed sources do not establish a current certification requirement for this trade. Ask the local apprenticeship authority.",
+    "supporting": [
+     "noc-requirements",
+     "redind"
+    ]
+   }
+  },
+  "72300": {
+   "BC": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "SkilledTradesBC"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "SK": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Saskatchewan Apprenticeship and Trade Certification Commission"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "MB": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Apprenticeship Manitoba"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "ON": {
+    "sourceId": "pltech",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Skilled Trades Ontario"
+    },
+    "pathways": [
+     "red-seal",
+     "on-trades"
+    ],
+    "notes": "Ontario requires a registered training agreement, provisional certificate or certificate of qualification and a public register entry. Apprenticeship training totals 9,000 hours.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "QC": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Centre administratif de la qualification professionnelle"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "NB": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Apprenticeship and Occupational Certification Branch"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "NS": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Nova Scotia Apprenticeship Agency"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "PE": {
+    "sourceId": "redc",
+    "status": "regulated",
+    "requirement": "compulsory_trade",
+    "regulator": {
+     "name": "Prince Edward Island Apprenticeship Section"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 lists compulsory certification for the named trade. Ask the authority about apprentices, exemptions and any separate construction-sector rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "NL": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Apprenticeship and Trades Certification Division"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "YT": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Yukon Apprenticeship Training"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "NT": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Apprenticeship, Trades and Occupations"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   },
+   "NU": {
+    "sourceId": "redc",
+    "status": "varies",
+    "requirement": null,
+    "regulator": {
+     "name": "Apprenticeship, Trade and Occupations Certification"
+    },
+    "pathways": [
+     "red-seal"
+    ],
+    "notes": "NOC 2021 describes voluntary trade certification here. This does not establish permission to perform restricted tasks. Check current local qualifications and permit rules.",
+    "supporting": [
+     "noc-requirements",
+     "redp"
+    ]
+   }
+  }
+ }
+}

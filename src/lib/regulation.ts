@@ -36,7 +36,7 @@ export function badgeText(table: RegulationTable, r: RegulationRecord): string |
     const need: Record<string, string> = {
       licence: 'Licence required', registration: 'Registration required', certification: 'Certification required',
       classification: 'Classification required', qualification: 'Qualification rules apply', compulsory_trade: 'Compulsory trade',
-      mandatory_training: 'Mandatory training', title_protection: 'Protected title', none: 'No requirement',
+      mandatory_training: 'Mandatory training', title_protection: 'Protected title', listing: 'Professional listing', none: 'No requirement',
     };
     return `${need[r.requirement ?? ''] ?? label} in ${r.jurisdiction}`;
   }
@@ -66,8 +66,8 @@ export function postingProvinces(job: DirectoryPosting, places: Map<string, Plac
  *  - postings whose title names a behaviour analyst or BCBA -> 41301, variant behaviour-analyst.
  * Anything else gets no regulation badge.
  */
-/** ECE roles the Ontario registration rule does not cover: assistants (ECA) and anything not clearly an ECE role. */
-const ON_ECE_ROLE = /\b(early childhood educator|RECE|ECE)\b/i;
+/** Exclude assistant roles from educator-only badges: assistants (ECA) and anything not clearly an ECE role. */
+const EDUCATOR_ROLE = /\b(early childhood educator|RECE|ECE)\b/i;
 const ASSISTANT_ROLE = /\bassistants?\b|\bECA\b/i;
 
 /**
@@ -75,8 +75,8 @@ const ASSISTANT_ROLE = /\bassistants?\b|\bECA\b/i;
  * ECE badge on assistant postings or on a group header that covers educators and assistants (title null).
  */
 export function recordAppliesToRole(record: RegulationRecord, title: string | null): boolean {
-  if (record.noc === '42202' && record.jurisdiction === 'ON') {
-    return title !== null && ON_ECE_ROLE.test(title) && !ASSISTANT_ROLE.test(title);
+  if (record.noc === '42202' && ['ON', 'YT', 'PE'].includes(record.jurisdiction)) {
+    return title !== null && EDUCATOR_ROLE.test(title) && !ASSISTANT_ROLE.test(title);
   }
   return true;
 }

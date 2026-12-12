@@ -38,3 +38,13 @@ assert.equal(lib.recordAppliesToRole(on, 'Registered Early Childhood Educator (R
 assert.equal(lib.recordAppliesToRole(bc, 'Early Childhood Assistant'), true);
 assert.equal(lib.regulationTarget({ title: 'Supervisor', collections: ['sndl-cannabis-careers'], fields: ['cannabis'] }), null);
 console.log(`ok regulation badges (${badges} badges checked over ${jobs.length} postings)`);
+
+for (const province of ['YT', 'PE']) {
+  const educator = lib.recordsFor(table, '42202').find(r => r.jurisdiction === province);
+  assert.equal(lib.recordAppliesToRole(educator, 'Early Childhood Assistant'), false);
+  assert.equal(lib.recordAppliesToRole(educator, 'Early Childhood Educator'), true);
+}
+const ntOccupationalTherapist = lib.recordsFor(table, '31203').find(r => r.jurisdiction === 'NT');
+assert.equal(lib.badgeText(table, ntOccupationalTherapist), null);
+assert.equal(lib.recordsFor(table, '72200').length, 0, 'Trade findings must remain variant-specific');
+assert.equal(lib.recordsFor(table, '72200', 'trade-72200').length, 13);

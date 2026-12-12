@@ -1,6 +1,10 @@
+import { Fragment } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useCore } from '../../data/core';
+import '../../styles/licensing.css';
 import type { Occupation, Place, ProvinceCode } from '../../types/contract';
 import type { Loadable } from '../../data/useJSON';
-import type { RegulationOccupation, RegulationRecord, RegulationTable } from '../../types/regulation';
+import type { LicensingPathway, RegulationOccupation, RegulationRecord, RegulationTable } from '../../types/regulation';
 import { formatDate } from '../../lib/format';
 import { PROVINCES } from '../../lib/places';
 import { isReviewDue, requirementLabel, requirementMeaning, STATUS_LABEL, UNKNOWN_TEXT } from '../../lib/regulation';
@@ -24,10 +28,38 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
   return <a className="link" href={href} target="_blank" rel="noreferrer noopener">{children}</a>;
 }
 
+function Evidence({ ids }: { ids: string[] }) {
+  const { sourceById } = useCore();
+  return <ul className="lic-path__sources">{ids.map(id => {
+    const source = sourceById.get(id);
+    return source && <li key={id}>
+      <ExternalLink href={source.url}>{source.title}</ExternalLink>
+      {source.retrievedAt && <> · Read {formatDate(source.retrievedAt)}{isReviewDue(source.retrievedAt) && ' · Review due'}</>}
+    </li>;
+  })}</ul>;
+}
+
+const topics = [
+  ['recognition', 'Credentials earned abroad'], ['exams', 'Exams'], ['language', 'Language'],
+  ['practice', 'Practice and training'], ['fees', 'Published fees'], ['timing', 'Timing'], ['abroad', 'Before arrival'],
+] as const;
+
+function Pathway({ route }: { route: LicensingPathway }) {
+  return <div className="lic-path">
+    <h4>{route.title}</h4>
+    <dl className="lic-detail__facts">{topics.map(([key, label]) => route[key] && <Fragment key={key}>
+      <dt className="label">{label}</dt><dd>{route[key]}</dd>
+    </Fragment>)}</dl>
+    <Evidence ids={route.evidence} />
+  </div>;
+}
+
 function RecordDetail({ table, record, headingLevel }: { table: RegulationTable; record: RegulationRecord; headingLevel?: boolean }) {
   const label = requirementLabel(table, record);
   const route = record.tradeRoute;
-  const meaning = route?.rule ?? requirementMeaning(table, record);
+  const meaning = record.status === 'varies'
+    ? 'Check the specific job, workplace and activities with the regulator.'
+    : route?.rule ?? requirementMeaning(table, record);
   const due = isReviewDue(record.lastChecked);
   return (
     <div className="lic-detail">
@@ -90,6 +122,8 @@ function RecordDetail({ table, record, headingLevel }: { table: RegulationTable;
           </>
         )}
       </dl>
+      {record.pathways?.map(id => <Pathway key={id} route={table.pathways[id]} />)}
+      {record.supporting && <Evidence ids={record.supporting} />}
       <p className="lic-detail__checked mono">
         {record.sourceRead ? `Page read ${formatDate(record.lastChecked)}` : `Checked ${formatDate(record.lastChecked)}: the official page refused automated access, so it was not read`}
         {due && <span className="lic-detail__due"> · Review due: checked more than 180 days ago</span>}
@@ -103,21 +137,24 @@ function RecordDetail({ table, record, headingLevel }: { table: RegulationTable;
 function Group({ table, entry, place }: { table: RegulationTable; entry: RegulationOccupation; place: Place | null }) {
   const records = table.records.filter((r) => r.noc === entry.noc && (r.variant ?? '') === (entry.variant ?? ''));
   const byJur = new Map(records.map((r) => [r.jurisdiction, r]));
-  const chosen = place ? byJur.get(place.province) : undefined;
+  const [params] = useSearchParams();
+  const province = place?.province ?? table.jurisdictions.find(code => code === params.get('jurisdiction'));
+  const chosen = province ? byJur.get(province) : undefined;
   const sourceIds = [...new Set(records.filter((r) => r.sourceRead).flatMap((r) => [
     r.sourceId, ...(r.tradeRoute?.sources.map((s) => s.id) ?? []),
   ]))];
   const unread = [...new Set(records.filter((r) => !r.sourceRead).map((r) => r.jurisdiction))].map((c) => PROVINCES[c].name);
   return (
     <div className="lic-group">
-      {entry.variant && <h3 className="lic-group__title">{entry.variantLabel ?? entry.group}</h3>}
+      <h3 className="lic-group__title">{entry.variantLabel ?? entry.group} · NOC {entry.noc}</h3>
+      <p className="lic-group__note">Fees and timelines cover the named steps only. Missing information does not mean there are no requirements. Follow the official directory to confirm your route, total cost and what you can start before arrival.</p>
       {entry.note && <p className="lic-group__note">{entry.note}</p>}
       <div className="ppanel lic-place">
-        <p className="ppanel__title">{place ? `In ${PROVINCES[place.province].name}` : 'Choose a place'}</p>
-        {!place && <p className="ppanel__text">Pick a place above to see the rule for its province or territory. Every province and territory is listed below.</p>}
-        {place && chosen && <RecordDetail table={table} record={chosen} />}
-        {place && !chosen && (
-          <MissingValue label="Not researched yet" reason={`We have not yet looked up this rule for ${PROVINCES[place.province].name}. Check with the regulator or the Government of Canada guidance below.`} />
+        <p className="ppanel__title">{province ? `In ${PROVINCES[province].name}` : 'Choose a place'}</p>
+        {!province && <p className="ppanel__text">Pick a place above to see the rule for its province or territory. Every province and territory is listed below.</p>}
+        {province && chosen && <RecordDetail table={table} record={chosen} />}
+        {province && !chosen && (
+          <MissingValue label="Not researched yet" reason={`We have not yet looked up this rule for ${PROVINCES[province].name}. Check with the regulator or the Government of Canada guidance below.`} />
         )}
       </div>
       <div className="ppanel lic-all">
@@ -127,7 +164,7 @@ function Group({ table, entry, place }: { table: RegulationTable; entry: Regulat
             const r = byJur.get(code);
             const label = r ? requirementLabel(table, r) : null;
             return (
-              <li key={code} className={['lic-cell', place?.province === code && 'is-current'].filter(Boolean).join(' ')}>
+              <li key={code} className={['lic-cell', province === code && 'is-current'].filter(Boolean).join(' ')}>
                 <details>
                   <summary>
                     <span className="lic-cell__name">{PROVINCES[code].name}</span>
@@ -142,7 +179,10 @@ function Group({ table, entry, place }: { table: RegulationTable; entry: Regulat
         </ul>
       </div>
       <div className="lic-group__source">
-        <SourceNote lead="Sources" sourceId={sourceIds} />
+        <details>
+          <summary>Sources for all jurisdictions</summary>
+          <SourceNote lead="Sources" sourceId={sourceIds} />
+        </details>
         {unread.length > 0 && <p className="lic-group__unread">Official pages that refused automated access and were not read: {unread.join(', ')}.</p>}
       </div>
     </div>

@@ -1,0 +1,16 @@
+.lic-lookup {
+  margin-block: var(--s-4);
+  padding: var(--s-4);
+  border: var(--rule-hair);
+  background: var(--paper-hi);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.lic-lookup summary { cursor: pointer; font-weight: 600; }
+.lic-lookup__body { font-size: var(--fs-sm); }
+.lic-lookup__body p { margin-block: var(--s-3); max-width: 75ch; }
+.lic-lookup__controls { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.lic-lookup__controls > *, .lic-lookup select { min-width: 0; max-width: 100%; }
+.lic-path { border-top: var(--rule-hair); padding-top: var(--s-3); }
+.lic-path h4 { font-weight: 600; margin: 0; }
+.lic-path__sources { padding: 0; margin: var(--s-2) 0 0; list-style: none; font-size: var(--fs-xs); color: var(--ink-2); }

@@ -17,6 +17,7 @@ import { OccupationFinder } from '../components/jobs/OccupationFinder';
 import { occupationForJobFilters, occupationProfilePath, PROFILE_LINK_TEXT } from '../lib/occupationLinks';
 import type { Occupation } from '../types/contract';
 import type { DirectoryPosting, JobsSnapshot } from '../types/jobs';
+import { LicensingLookup } from '../components/occupation/LicensingLookup';
 import type { RegulationTable } from '../types/regulation';
 import { badgeText, postingProvinces, recordAppliesToRole, recordsFor, regulationTarget } from '../lib/regulation';
 import type { ProvinceCode } from '../types/contract';
@@ -103,6 +104,7 @@ function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) 
         Open to applicants outside Canada
       </label>}
     </section>
+    <LicensingLookup province={areaProvince} placeId={area} noc={curated?.noc} />
     {curated && <p className="jobs__occupation">
       <Link className="link" to={occupationProfilePath(curated.noc, area || null)}>{PROFILE_LINK_TEXT} →</Link>
       <span> {curated.title} (NOC {curated.noc})</span>

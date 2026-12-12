@@ -80,11 +80,11 @@
   },
   {
    "id": "eng-peo",
-   "title": "Professional Engineers Ontario (home page, as listed by Engineers Canada)",
+   "title": "Home | Professional Engineers Ontario",
    "publisher": "Professional Engineers Ontario",
-   "url": "http://www.peo.on.ca/",
-   "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); not worked around."
+   "url": "https://www.peo.on.ca/",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
   },
   {
    "id": "eng-egbc",
@@ -113,14 +113,14 @@
    "id": "ece-ab",
    "title": "Apply for ECE certification",
    "publisher": "Government of Alberta",
-   "url": "https://www.alberta.ca/early-childhood-educator-certification",
+   "url": "https://www.alberta.ca/apply-for-certification",
    "automatedAccess": "ok"
   },
   {
    "id": "ece-sk",
    "title": "Early Childhood Educators (ECEs) in Saskatchewan",
    "publisher": "Government of Saskatchewan",
-   "url": "https://www.saskatchewan.ca/en/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan",
+   "url": "https://www.saskatchewan.ca/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan",
    "automatedAccess": "ok"
   },
   {
@@ -197,33 +197,33 @@
   },
   {
    "id": "ece-pei",
-   "title": "Join a Profession (Early Years PEI)",
+   "title": "Future Professionals | Early Years PEI",
    "publisher": "Government of Prince Edward Island",
    "url": "https://earlyyearspei.princeedwardisland.ca/join-profession",
-   "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); not worked around."
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
   },
   {
    "id": "ece-yt",
-   "title": "Apply for early childhood educator certification",
+   "title": "Apply for early childhood educator certification | Yukon.ca",
    "publisher": "Government of Yukon",
    "url": "https://yukon.ca/en/apply-early-childhood-educator-certification",
-   "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); not worked around."
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
   },
   {
    "id": "ece-nu",
-   "title": "Early Learning and Child Care",
+   "title": "Early Learning and Child Care | Government of Nunavut",
    "publisher": "Government of Nunavut",
-   "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
-   "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); not worked around."
+   "url": "https://www.gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
   },
   {
    "id": "can-on",
    "title": "Educational requirements (cannabis retail)",
    "publisher": "Alcohol and Gaming Commission of Ontario",
-   "url": "https://agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
+   "url": "https://www.agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
    "automatedAccess": "ok"
   },
   {
@@ -252,7 +252,7 @@
    "id": "can-mb",
    "title": "Smart Choices Certification",
    "publisher": "Liquor, Gaming and Cannabis Authority of Manitoba",
-   "url": "https://lgcamb.ca/social-responsibility/smart-choices-certification/",
+   "url": "https://lgcamb.ca/smart-choices-certification/",
    "automatedAccess": "ok"
   },
   {
@@ -310,7 +310,7 @@
    "id": "ba-on-college-faq",
    "title": "Reflection questions for any employer of behavioural services to consider (College guidance on the restricted title)",
    "publisher": "College of Psychologists and Behaviour Analysts of Ontario",
-   "url": "https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services",
+   "url": "https://cpbao.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services/",
    "automatedAccess": "ok"
   },
   {
@@ -373,11 +373,11 @@
   },
   {
    "id": "can-nu",
-   "title": "Cannabis (Nunavut Department of Finance)",
+   "title": "Cannabis Retailer Training | Government of Nunavut",
    "publisher": "Government of Nunavut",
-   "url": "https://gov.nu.ca/en/finance/cannabis",
-   "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); not worked around."
+   "url": "https://www.gov.nu.ca/en/liquor-and-cannabis/cannabis-retailer-training",
+   "automatedAccess": "ok",
+   "retrievedAt": "2026-12-12"
   },
   {
    "id": "bc-trades",
@@ -483,7 +483,10 @@
       "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
       "url": "https://engineerhere.ca/"
      },
-     "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide."
+     "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide.",
+     "pathways": [
+      "engineering"
+     ]
     },
     "AB": {
      "sourceId": "eng-apega",
@@ -494,7 +497,10 @@
      "internationalRoute": {
       "summary": "APEGA offers resources for internationally trained engineers covering academic credential evaluation, application requirements and steps to licensure. It does not give pre-evaluations; its Board of Examiners decides after a full application review and may require exams or more experience.",
       "url": "https://www.apega.ca/apply/membership"
-     }
+     },
+     "pathways": [
+      "engineering"
+     ]
     },
     "SK": {
      "sourceId": "eng-apegs",
@@ -506,7 +512,10 @@
       "summary": "Registration is by application to APEGS. The overview page read does not describe a separate international-graduate route; see APEGS 'How to Apply' pages, and EngineerHere.ca for the national guide.",
       "url": "https://www.apegs.ca/apply/how-to-apply"
      },
-     "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer."
+     "notes": "APEGS says unlicensed people may do engineering work only under the direct supervision of a registered professional engineer.",
+     "pathways": [
+      "engineering"
+     ]
     },
     "MB": {
      "sourceId": "eng-egm",
@@ -517,20 +526,26 @@
      "internationalRoute": {
       "summary": "Internationally educated applicants must register with Engineers Geoscientists Manitoba before using the title or taking responsibility for engineering work. For engineering intern status, EGM says it will tell the applicant whether an academic assessment is required after receiving the applicant's World Education Services (WES) credential assessment.",
       "url": "https://www.enggeomb.ca/IEP.html"
-     }
+     },
+     "pathways": [
+      "engineering"
+     ]
     },
     "ON": {
-     "sourceId": "eng-canada-regulators",
+     "sourceId": "eng-peo",
      "regulator": {
-      "name": "Professional Engineers Ontario (PEO)",
-      "url": "http://www.peo.on.ca/",
-      "notReadable": true
+      "name": "Professional Engineers Ontario",
+      "url": "https://www.peo.on.ca/"
      },
      "internationalRoute": {
-      "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
-      "url": "https://engineerhere.ca/"
+      "summary": "Check your academic credentials and experience in the PEO application guide.",
+      "url": "https://www.peo.on.ca/apply/become-professional-engineer"
      },
-     "notes": "The regulator's own website could not be read automatically, so its name and the title protection come from Engineers Canada's pages. The route for people trained abroad points to Engineers Canada's EngineerHere.ca guide."
+     "notes": "Confirm eligibility before paying for the examination.",
+     "pathways": [
+      "engineering",
+      "eng-on"
+     ]
     },
     "QC": {
      "sourceId": "eng-oiq",
@@ -546,7 +561,10 @@
       "engineer (Eng.)",
       "ingénieur (ing.)"
      ],
-     "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll."
+     "notes": "OIQ says that to practise engineering in Quebec and use the reserved title of 'engineer' (Eng.) you must hold a permit and be on its roll.",
+     "pathways": [
+      "engineering"
+     ]
     },
     "NB": {
      "sourceId": "eng-apegnb",
@@ -557,7 +575,10 @@
      "internationalRoute": {
       "summary": "APEGNB runs its own academic and competency assessment. Applicants educated outside Canada are advised to request a WES ICAP course-by-course report early, even before starting the APEGNB application; an International Pathways Coordinator is available for help.",
       "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/"
-     }
+     },
+     "pathways": [
+      "engineering"
+     ]
     },
     "NS": {
      "sourceId": "eng-ens",
@@ -568,7 +589,10 @@
      "internationalRoute": {
       "summary": "Applicants must be academically qualified, have acceptable engineering experience, pass a Competency Based Assessment, be competent in English, be of good character and show understanding of professional practice and ethics. The Board of Examiners assesses academic qualifications when, among other cases, the engineering degree was obtained outside Canada.",
       "url": "https://engineersnovascotia.ca/registration/"
-     }
+     },
+     "pathways": [
+      "engineering"
+     ]
     },
     "PE": {
      "sourceId": "eng-epei",
@@ -579,7 +603,10 @@
      "internationalRoute": {
       "summary": "First step is a WES Course-by-Course (ICAP) evaluation sent directly to Engineers PEI, then an EIT application and Agree to Abide form. An applicant not living in PEI can start but cannot be approved as an EIT until living in PEI.",
       "url": "https://www.engineerspei.com/node/403"
-     }
+     },
+     "pathways": [
+      "engineering"
+     ]
     },
     "NL": {
      "sourceId": "eng-pegnl",
@@ -590,7 +617,10 @@
      "internationalRoute": {
       "summary": "Registration with PEGNL is mandatory to practise engineering. Categories are professional licensure, professional licensure mobility, limited licensure and member-in-training; requirements are in PEGNL's Registration Policy.",
       "url": "https://pegnl.ca/applicants/"
-     }
+     },
+     "pathways": [
+      "engineering"
+     ]
     },
     "YT": {
      "sourceId": "eng-canada-regulators",
@@ -602,7 +632,10 @@
       "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
       "url": "https://engineerhere.ca/"
      },
-     "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route."
+     "notes": "Regulator listed by Engineers Canada; its application pages were not read for an international route.",
+     "pathways": [
+      "engineering"
+     ]
     },
     "NT": {
      "sourceId": "eng-canada-regulators",
@@ -614,7 +647,10 @@
       "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
       "url": "https://engineerhere.ca/"
      },
-     "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut."
+     "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
+     "pathways": [
+      "engineering"
+     ]
     },
     "NU": {
      "sourceId": "eng-canada-regulators",
@@ -626,7 +662,10 @@
       "summary": "The regulator's own page could not be read for this route. Engineers Canada directs internationally educated engineers to EngineerHere.ca, its national guide to licensure, education, immigration and employment.",
       "url": "https://engineerhere.ca/"
      },
-     "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut."
+     "notes": "NAPEG is listed by Engineers Canada as the regulator for both the Northwest Territories and Nunavut.",
+     "pathways": [
+      "engineering"
+     ]
     }
    }
   },
@@ -683,8 +722,8 @@
     "ON": {
      "sourceId": "eng-canada-title",
      "regulator": {
-      "name": "Professional Engineers Ontario (PEO)",
-      "url": "http://www.peo.on.ca/"
+      "name": "Professional Engineers Ontario",
+      "url": "https://www.peo.on.ca/"
      },
      "notes": "Engineers Canada states that, in most provinces, anyone not licensed with a provincial or territorial engineering regulator cannot use the title engineer or any variation, even if the employer assigns it. Alternative titles it lists include data analyst, data scientist and software specialist. Whether a given software role counts as practising engineering is decided by the regulator, not by the NOC code."
     },
@@ -782,11 +821,11 @@
      "notes": "Certification as an ECE is required to work in a licensed daycare, preschool program, family day home under a licensed agency or out-of-school care; staff must be certified within 6 months of employment. Levels 1 to 3 depend on education.",
      "regulator": {
       "name": "Government of Alberta, Childcare Staff Certification Office",
-      "url": "https://www.alberta.ca/early-childhood-educator-certification"
+      "url": "https://www.alberta.ca/apply-for-certification"
      },
      "internationalRoute": {
       "summary": "If education was completed outside Canada, the Certification Guide says whether a language proficiency assessment or other documents are needed; credentials from outside Alberta may be referred to another body for equivalency assessment.",
-      "url": "https://www.alberta.ca/early-childhood-educator-certification"
+      "url": "https://www.alberta.ca/apply-for-certification"
      }
     },
     "SK": {
@@ -796,7 +835,7 @@
      "notes": "Saskatchewan requires educators working in child care centres to hold ECE certification from the Ministry of Education (levels I, II and III). Under The Child Care Regulations, 2015, people working fewer than 65 hours per month in a centre are not required to have ECE training.",
      "regulator": {
       "name": "Government of Saskatchewan, Ministry of Education",
-      "url": "https://www.saskatchewan.ca/en/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan"
+      "url": "https://www.saskatchewan.ca/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan"
      }
     },
     "MB": {
@@ -892,34 +931,40 @@
      }
     },
     "PE": {
-     "status": "unknown",
-     "requirement": null,
+     "status": "varies",
+     "requirement": "certification",
      "sourceId": "ece-pei",
-     "notes": "PEI pages and legislation PDFs refused automated access so no statement could be read directly: official page refused automated access; check the regulator. The regulator link is kept.",
+     "notes": "The Early Learning and Child Care Board offers five certification types, including a route for international graduates. Certificates are valid for three years. Confirm the required level for your job.",
      "regulator": {
       "name": "Early Learning and Child Care Board (Government of Prince Edward Island)",
       "url": "https://earlyyearspei.princeedwardisland.ca/join-profession"
      }
     },
     "YT": {
-     "status": "unknown",
-     "requirement": null,
+     "status": "regulated",
+     "requirement": "certification",
      "sourceId": "ece-yt",
-     "notes": "Yukon pages (certification application, guide, guidelines) and legislation refused automated access: official page refused automated access; check the regulator. ",
+     "notes": "Educators working in licensed early learning and child care programs must apply for certification.",
      "regulator": {
       "name": "Government of Yukon, Early Learning and Child Care Branch",
       "url": "https://yukon.ca/en/apply-early-childhood-educator-certification"
-     }
+     },
+     "pathways": [
+      "ece-yukon"
+     ]
     },
     "NU": {
      "status": "unknown",
      "requirement": null,
      "sourceId": "ece-nu",
-     "notes": "Nunavut pages and the nunavutlegislation.ca regulation downloads refused automated access: official page refused automated access; check the regulator. ",
+     "notes": "The Child Day Care Standards Regulations discuss staff qualifications and training. Nunavut flags the consolidation as outdated. An individual certification requirement is unconfirmed.",
      "regulator": {
       "name": "Government of Nunavut, Department of Education, Early Learning and Child Care",
-      "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0"
-     }
+      "url": "https://www.gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0"
+     },
+     "supporting": [
+      "nuer"
+     ]
     }
    }
   },
@@ -1053,14 +1098,14 @@
      "notes": "Yukon pages refused automated access: official page refused automated access; check the regulator. Retail is by licensed private retailers."
     },
     "NU": {
-     "status": "unknown",
-     "requirement": null,
+     "status": "regulated",
+     "requirement": "mandatory_training",
      "regulator": {
       "name": "Government of Nunavut, Department of Finance (Nunavut Liquor and Cannabis Commission)",
-      "url": "https://gov.nu.ca/en/finance/cannabis"
+      "url": "https://www.gov.nu.ca/en/liquor-and-cannabis/cannabis-retailer-training"
      },
      "sourceId": "can-nu",
-     "notes": "Nunavut page refused automated access: official page refused automated access; check the regulator. "
+     "notes": "Retailers and their public-facing employees must complete free training. Nunavut estimates four to six hours. Certification requires at least 75% on the final exam."
     }
    },
    "variantLabel": "Workers in licensed cannabis retail stores"
@@ -1155,6 +1200,11 @@
    "id": "none",
    "label": "None",
    "meaning": "No requirement, stated by an official source."
+  },
+  {
+   "id": "listing",
+   "label": "Professional listing",
+   "meaning": "The regulator lists qualified professionals. Confirm its listing requirements before practising."
   }
  ],
  "statusTypes": [

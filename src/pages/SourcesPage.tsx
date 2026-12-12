@@ -100,6 +100,13 @@ export default function SourcesPage() {
             volume of schools with campuses both inside and outside it. The same directory edition supplies the campus locations for
             earlier years. Students may live elsewhere.
           </p>
+          <h3>Professional licensing</h3>
+          <p>
+            Licensing follows the province or territory of practice. We review regulatory directories, local authorities and the
+            Statistics Canada NOC 2021 employment requirements by hand. A NOC can cover multiple jobs. A protected title,
+            mandatory registration and voluntary certification have different consequences. Fees and waiting periods describe
+            named steps only. Check current rules and exemptions with the regulator. Missing details do not mean a requirement is waived.
+          </p>
           <h3>Wages are not take-home pay</h3>
           <p>
             Job Bank wages are <em>gross</em> wages of people employed in an occupation, before income tax and deductions. They are not advertised pay and not take-home. Hourly medians become monthly gross pay with an explicit assumption of 37.5 paid hours a week × 52 weeks ÷ 12. The Budget calculator asks for your own take-home income and never uses a gross benchmark in its arithmetic.
