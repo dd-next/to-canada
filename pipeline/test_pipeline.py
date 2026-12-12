@@ -50,6 +50,15 @@ class RefreshTests(unittest.TestCase):
             self.assertEqual(fetch_module.meta_for(path), before)
             self.assertTrue(Path(str(path) + '.error.json').exists())
 
+    def test_download_failure_does_not_publish_signed_redirects(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(fetch_module, 'RAW', Path(temp)):
+            denied = fetch_module.requests.ConnectionError("asset?sig=temporary-secret")
+            with patch.object(fetch_module.requests, "get", side_effect=denied):
+                with self.assertRaises(fetch_module.FetchError) as caught:
+                    fetch_module.fetch("https://publisher.example/file.csv", retries=1)
+            self.assertNotIn("temporary-secret", str(caught.exception))
+            self.assertNotIn("temporary-secret", next(Path(temp).rglob("*.error.json")).read_text())
+
     def test_derived_cache_invalidates_source_and_transformation(self):
         with tempfile.TemporaryDirectory() as temp:
             source, output = Path(temp) / 'source.csv', Path(temp) / 'filtered.csv'

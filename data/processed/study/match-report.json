@@ -1,7 +1,7 @@
 {
  "sourceId": "ircc-dli",
  "sourceUpdated": "2026-11-23",
- "retrievedAt": "2026-12-10T23:26:34+00:00",
+ "retrievedAt": "2026-12-12T10:42:04+00:00",
  "institutionTypeSourceId": "ircc-dli-institution-types",
  "summary": {
   "sourceRows": 1415,
@@ -11,44 +11,130 @@
   "uniqueProvinceCityLabels": 446,
   "cityLabelsByStatus": {
    "ambiguous": 24,
-   "matched": 117,
-   "outside_coverage": 295,
+   "matched": 208,
+   "outside_coverage": 204,
    "unresolved": 10
   },
-  "dliNumbersInCoverage": 868,
+  "dliNumbersInCoverage": 958,
   "placeIdsWithCampuses": [
    "abbotsford-mission",
+   "antigonish",
+   "baie-comeau",
+   "banff",
+   "barrie",
+   "belleville",
+   "bonavista",
    "brandon",
+   "brockville",
+   "brooks",
    "calgary",
+   "campbell-river",
+   "campbellton",
+   "camrose",
    "charlottetown",
+   "chibougamau",
+   "cold-lake",
+   "corner-brook",
+   "cornwall",
+   "courtenay",
+   "cranbrook",
+   "dawson",
+   "dawson-creek",
+   "drummondville",
+   "dryden",
    "edmonton",
+   "edmundston",
+   "estevan",
+   "fernie",
+   "fort-frances",
+   "fort-smith",
+   "fort-st-john",
    "fredericton",
+   "gander",
+   "gaspe",
    "gatineau",
+   "golden",
+   "grand-falls-windsor",
+   "grande-prairie",
+   "guelph",
+   "haines-junction",
    "halifax",
    "hamilton",
+   "happy-valley-goose-bay",
+   "inuvik",
+   "kamloops",
    "kelowna",
+   "kenora",
+   "kingston",
    "kitchener-waterloo",
+   "labrador-city",
+   "lethbridge",
    "london",
+   "medicine-hat",
+   "miramichi",
    "moncton",
    "montreal",
+   "moose-jaw",
+   "nanaimo",
+   "nelson",
+   "north-bay",
+   "orillia",
    "ottawa",
+   "owen-sound",
+   "parksville",
+   "penticton",
+   "peterborough",
+   "port-alberni",
+   "powell-river",
+   "prince-albert",
+   "prince-george",
+   "prince-rupert",
    "quebec-city",
+   "red-deer",
    "regina",
+   "revelstoke",
+   "rimouski",
+   "rouyn-noranda",
+   "saguenay",
    "saint-john",
+   "salmon-arm",
+   "sarnia",
    "saskatoon",
+   "sault-ste-marie",
+   "sechelt",
+   "sept-iles",
+   "shawinigan",
    "sherbrooke",
+   "smithers",
    "st-johns",
+   "steinbach",
+   "stratford",
    "sudbury",
+   "summerside",
+   "swift-current",
+   "terrace",
+   "the-pas",
    "thunder-bay",
+   "timmins",
    "toronto",
+   "trois-rivieres",
+   "ucluelet",
+   "val-dor",
    "vancouver",
+   "vernon",
    "victoria",
+   "watson-lake",
+   "whistler",
    "whitehorse",
    "windsor",
    "winnipeg",
-   "yellowknife"
+   "wolfville",
+   "yellowknife",
+   "yorkton"
   ],
-  "schoolsWithInstitutionType": 876
+  "schoolsWithInstitutionType": 876,
+  "municipalProfiles": 112,
+  "municipalPermitProfiles": 87
  },
  "fields": {
   "sourceId": "ircc-pgwp-fields",
@@ -61,7 +147,7 @@
    "id": "11124",
    "name": "Canada"
   },
-  "retrievedAt": "2026-12-10T23:26:39+00:00",
+  "retrievedAt": "2026-12-12T10:42:05+00:00",
   "sourceRows": 1107,
   "uniqueCodes": 1096,
   "classifiedCodes": 1095,
@@ -147,18 +233,6 @@
     "suppressedCells": 0,
     "missingCells": 0,
     "visible": 590,
-    "candidateDliNumbers": []
-   },
-   {
-    "province": "ON",
-    "workbookName": "Confederation College of Applied Arts and Technology",
-    "administrativeType": "Public Institution",
-    "method": "unmatched",
-    "low": 405,
-    "high": 405,
-    "suppressedCells": 0,
-    "missingCells": 0,
-    "visible": 405,
     "candidateDliNumbers": []
    },
    {
@@ -2621,18 +2695,6 @@
     "low": 0,
     "high": 5,
     "suppressedCells": 1,
-    "missingCells": 0,
-    "visible": 0,
-    "candidateDliNumbers": []
-   },
-   {
-    "province": "MB",
-    "workbookName": "Steinbach Bible College",
-    "administrativeType": "Private Institution",
-    "method": "unmatched",
-    "low": 0,
-    "high": 20,
-    "suppressedCells": 4,
     "missingCells": 0,
     "visible": 0,
     "candidateDliNumbers": []
@@ -7867,6 +7929,13 @@
    },
    {
     "province": "ON",
+    "workbookName": "Confederation College of Applied Arts and Technology",
+    "administrativeType": "Public Institution",
+    "method": "alias",
+    "dliNumber": "O19376986752"
+   },
+   {
+    "province": "ON",
     "workbookName": "Durham College of Applied Arts and Technology",
     "administrativeType": "Public Institution",
     "method": "alias",
@@ -9726,6 +9795,13 @@
     "administrativeType": "Private Institution",
     "method": "exact",
     "dliNumber": "O211919169393"
+   },
+   {
+    "province": "MB",
+    "workbookName": "Steinbach Bible College",
+    "administrativeType": "Private Institution",
+    "method": "alias",
+    "dliNumber": "O19208275702"
    },
    {
     "province": "SK",
@@ -11770,37 +11846,37 @@
     "missingCells": 0
    },
    "matched": {
-    "low": 3103055,
-    "high": 3221710,
-    "suppressedCells": 23731,
+    "low": 3110905,
+    "high": 3229755,
+    "suppressedCells": 23770,
     "missingCells": 0,
-    "visible": 3103055
+    "visible": 3110905
    },
    "unmatched": {
-    "low": 146760,
-    "high": 184310,
-    "suppressedCells": 7510,
+    "low": 138910,
+    "high": 176265,
+    "suppressedCells": 7471,
     "missingCells": 0,
-    "visible": 146760
+    "visible": 138910
    },
    "matchedPercent": {
-    "low": 93.81732702453478,
-    "high": 97.40472555214585
+    "low": 94.05466281688864,
+    "high": 97.64795694698493
    },
    "targetPercent": 95,
    "rowsByMethod": {
-    "alias": 19,
+    "alias": 21,
     "ambiguous": 2,
     "exact": 886,
-    "unmatched": 438
+    "unmatched": 436
    },
    "volumeByMethod": {
     "alias": {
-     "low": 571035,
-     "high": 571595,
-     "suppressedCells": 112,
+     "low": 578885,
+     "high": 579640,
+     "suppressedCells": 151,
      "missingCells": 0,
-     "visible": 571035
+     "visible": 578885
     },
     "ambiguous": {
      "low": 570,
@@ -11817,11 +11893,11 @@
      "visible": 2532020
     },
     "unmatched": {
-     "low": 146190,
-     "high": 183345,
-     "suppressedCells": 7431,
+     "low": 138340,
+     "high": 175300,
+     "suppressedCells": 7392,
      "missingCells": 0,
-     "visible": 146190
+     "visible": 138340
     }
    }
   },
@@ -11840,37 +11916,37 @@
     "missingCells": 0
    },
    "matched": {
-    "low": 229845,
-    "high": 240050,
-    "suppressedCells": 2041,
+    "low": 230250,
+    "high": 240475,
+    "suppressedCells": 2045,
     "missingCells": 0,
-    "visible": 229845
+    "visible": 230250
    },
    "unmatched": {
-    "low": 5450,
-    "high": 6935,
-    "suppressedCells": 297,
+    "low": 5045,
+    "high": 6510,
+    "suppressedCells": 293,
     "missingCells": 0,
-    "visible": 5450
+    "visible": 5045
    },
    "matchedPercent": {
-    "low": 95.86861313868613,
-    "high": 100.12513034410844
+    "low": 96.03753910323253,
+    "high": 100.30239833159541
    },
    "targetPercent": 95,
    "rowsByMethod": {
-    "alias": 19,
+    "alias": 21,
     "ambiguous": 2,
     "exact": 886,
-    "unmatched": 438
+    "unmatched": 436
    },
    "volumeByMethod": {
     "alias": {
-     "low": 43015,
-     "high": 43055,
-     "suppressedCells": 8,
+     "low": 43420,
+     "high": 43480,
+     "suppressedCells": 12,
      "missingCells": 0,
-     "visible": 43015
+     "visible": 43420
     },
     "ambiguous": {
      "low": 30,
@@ -11887,46 +11963,46 @@
      "visible": 186830
     },
     "unmatched": {
-     "low": 5420,
-     "high": 6875,
-     "suppressedCells": 291,
+     "low": 5015,
+     "high": 6450,
+     "suppressedCells": 287,
      "missingCells": 0,
-     "visible": 5420
+     "visible": 5015
     }
    },
    "locationVolumes": {
     "exclusiveToOnePlace": {
-     "low": 130220,
-     "high": 137950,
-     "suppressedCells": 1546,
+     "low": 136115,
+     "high": 144280,
+     "suppressedCells": 1633,
      "missingCells": 0,
-     "visible": 130220
+     "visible": 136115
     },
     "outsideCoveredPlaces": {
-     "low": 21620,
-     "high": 22910,
-     "suppressedCells": 258,
+     "low": 6390,
+     "high": 7195,
+     "suppressedCells": 161,
      "missingCells": 0,
-     "visible": 21620
+     "visible": 6390
     },
     "sharedOrPartlyLocated": {
-     "low": 77590,
-     "high": 78610,
-     "suppressedCells": 204,
+     "low": 87540,
+     "high": 88710,
+     "suppressedCells": 234,
      "missingCells": 0,
-     "visible": 77590
+     "visible": 87540
     },
     "unresolvedWithoutLocatedCampus": {
-     "low": 415,
-     "high": 580,
-     "suppressedCells": 33,
+     "low": 205,
+     "high": 290,
+     "suppressedCells": 17,
      "missingCells": 0,
-     "visible": 415
+     "visible": 205
     }
    }
   },
   "detailRows": 1345,
-  "matchedDliNumbers": 900,
+  "matchedDliNumbers": 902,
   "unresolvedSchoolLocations": [
    {
     "dliNumber": "O19220114112",
@@ -11953,7 +12029,8 @@
      "Tignish, PE"
     ],
     "knownPlaceIds": [
-     "charlottetown"
+     "charlottetown",
+     "summerside"
     ],
     "low": 240,
     "high": 240,
@@ -11972,7 +12049,10 @@
      "Yarmouth, NS"
     ],
     "knownPlaceIds": [
-     "halifax"
+     "amherst",
+     "bridgewater",
+     "halifax",
+     "truro"
     ],
     "low": 445,
     "high": 445,
@@ -12001,6 +12081,8 @@
      "Shippagan, NB"
     ],
     "knownPlaceIds": [
+     "campbellton",
+     "edmundston",
      "moncton"
     ],
     "low": 785,
@@ -12045,6 +12127,7 @@
     ],
     "knownPlaceIds": [
      "fredericton",
+     "miramichi",
      "moncton",
      "saint-john"
     ],
@@ -12061,6 +12144,7 @@
      "Shippagan, NB"
     ],
     "knownPlaceIds": [
+     "edmundston",
      "moncton"
     ],
     "low": 1000,
@@ -12130,10 +12214,12 @@
      "Niagara, ON"
     ],
     "knownPlaceIds": [
+     "barrie",
      "hamilton",
      "london",
      "ottawa",
      "sudbury",
+     "timmins",
      "toronto",
      "windsor"
     ],
@@ -12166,6 +12252,9 @@
      "South Georgian Bay, ON"
     ],
     "knownPlaceIds": [
+     "barrie",
+     "orillia",
+     "owen-sound",
      "toronto"
     ],
     "low": 1470,
@@ -12235,7 +12324,9 @@
     "unresolvedCities": [
      "Weyburn Estevan, ON"
     ],
-    "knownPlaceIds": [],
+    "knownPlaceIds": [
+     "estevan"
+    ],
     "low": 5,
     "high": 40,
     "suppressedCells": 7,
@@ -12248,7 +12339,9 @@
     "unresolvedCities": [
      "Wabasca, AB"
     ],
-    "knownPlaceIds": [],
+    "knownPlaceIds": [
+     "grande-prairie"
+    ],
     "low": 0,
     "high": 40,
     "suppressedCells": 8,
@@ -12261,7 +12354,12 @@
     "unresolvedCities": [
      "Comox Valley, BC"
     ],
-    "knownPlaceIds": [],
+    "knownPlaceIds": [
+     "campbell-river",
+     "courtenay",
+     "port-alberni",
+     "ucluelet"
+    ],
     "low": 205,
     "high": 210,
     "suppressedCells": 1,
@@ -12288,6 +12386,9 @@
      "Teslin, YT"
     ],
     "knownPlaceIds": [
+     "dawson",
+     "haines-junction",
+     "watson-lake",
      "whitehorse"
     ],
     "low": 70,
@@ -12299,31 +12400,137 @@
   ],
   "partialPlaces": [
    "abbotsford-mission",
+   "amherst",
+   "arviat",
+   "baie-comeau",
+   "banff",
+   "barrie",
+   "bathurst",
+   "belleville",
+   "bonavista",
    "brandon",
+   "bridgewater",
+   "brockville",
+   "brooks",
+   "cambridge-bay",
+   "campbell-river",
+   "campbellton",
+   "camrose",
+   "canmore",
    "charlottetown",
+   "chibougamau",
+   "churchill",
+   "cold-lake",
+   "collingwood",
+   "corner-brook",
+   "cornwall",
+   "courtenay",
+   "cranbrook",
+   "dauphin",
+   "dawson",
+   "dawson-creek",
+   "drumheller",
+   "drummondville",
+   "dryden",
    "edmonton",
+   "edmundston",
+   "elliot-lake",
+   "estevan",
+   "fernie",
+   "fort-frances",
+   "fort-smith",
+   "fort-st-john",
    "fredericton",
+   "gander",
+   "gaspe",
    "gatineau",
+   "golden",
+   "grand-falls-windsor",
+   "grande-prairie",
+   "guelph",
+   "haines-junction",
    "halifax",
    "hamilton",
+   "happy-valley-goose-bay",
+   "hay-river",
+   "hinton",
+   "inuvik",
    "iqaluit",
+   "jasper",
+   "kamloops",
    "kelowna",
+   "kenora",
+   "kingston",
    "kitchener-waterloo",
+   "kuujjuaq",
+   "la-ronge",
+   "labrador-city",
+   "lethbridge",
    "london",
+   "lunenburg",
+   "medicine-hat",
+   "miramichi",
    "moncton",
+   "moose-jaw",
+   "nanaimo",
+   "nelson",
+   "north-battleford",
+   "north-bay",
+   "orillia",
    "ottawa",
+   "owen-sound",
+   "parksville",
+   "penticton",
+   "peterborough",
+   "pond-inlet",
+   "port-alberni",
+   "portage-la-prairie",
+   "powell-river",
+   "prince-albert",
+   "prince-george",
+   "prince-rupert",
+   "rankin-inlet",
    "regina",
+   "revelstoke",
    "saint-john",
+   "salmon-arm",
+   "sarnia",
    "saskatoon",
+   "sault-ste-marie",
+   "sechelt",
+   "sept-iles",
+   "shawinigan",
+   "smithers",
+   "souris",
+   "squamish",
    "st-johns",
+   "steinbach",
+   "stratford",
    "sudbury",
+   "summerside",
+   "swift-current",
+   "terrace",
+   "the-pas",
+   "thompson",
    "thunder-bay",
+   "timmins",
+   "tofino",
    "toronto",
+   "trois-rivieres",
+   "truro",
+   "tuktoyaktuk",
+   "ucluelet",
+   "val-dor",
    "vancouver",
+   "vernon",
    "victoria",
+   "watson-lake",
+   "whistler",
    "whitehorse",
    "windsor",
-   "yellowknife"
+   "yarmouth",
+   "yellowknife",
+   "yorkton"
   ],
   "reviewedNameAliases": [
    {
@@ -12374,6 +12581,24 @@
     "directoryName": "Toronto Metropolitan University (TMU)",
     "dliNumber": "O19395677651",
     "reason": "The directory adds the abbreviation TMU in parentheses. Its international college holds a separate DLI number."
+   },
+   {
+    "province": "ON",
+    "workbookName": "Confederation College of Applied Arts and Technology",
+    "directoryName": "Confederation College",
+    "dliNumber": "O19376986752",
+    "reason": "The college’s Board of Governors policy GP-2 spells out the full legal name used in the workbook. The Ontario DLI record groups the Thunder Bay, Dryden, Fort Frances, Geraldton and Kenora campuses.",
+    "evidenceUrl": "https://cdn.sanity.io/files/ci2ld4sd/production/c7fe7f9d5d5513c3865d0b24aa13cd5485250efc.pdf",
+    "sourceId": "study-confederation-governance"
+   },
+   {
+    "province": "MB",
+    "workbookName": "Steinbach Bible College",
+    "directoryName": "Steinbach Bible College (Steinbach Bible College Inc.)",
+    "dliNumber": "O19208275702",
+    "reason": "IRCC lists the exact workbook name before a parenthetical repeat with the corporate suffix. The Manitoba listing identifies a single DLI and a single city, Steinbach.",
+    "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+    "sourceId": "ircc-dli"
    },
    {
     "province": "ON",
@@ -14155,7 +14380,9 @@
     "4617048",
     "4617050"
    ],
-   "candidatePlaceIds": [],
+   "candidatePlaceIds": [
+    "dauphin"
+   ],
    "placeId": null,
    "outsideCoveragePossible": true
   },
@@ -14170,7 +14397,9 @@
     "1315008",
     "1315011"
    ],
-   "candidatePlaceIds": [],
+   "candidatePlaceIds": [
+    "bathurst"
+   ],
    "placeId": null,
    "outsideCoveragePossible": true
   },
@@ -14242,7 +14471,9 @@
     "1206001",
     "1206006"
    ],
-   "candidatePlaceIds": [],
+   "candidatePlaceIds": [
+    "lunenburg"
+   ],
    "placeId": null,
    "outsideCoveragePossible": true
   },
@@ -14284,7 +14515,9 @@
     "1101035",
     "1101036"
    ],
-   "candidatePlaceIds": [],
+   "candidatePlaceIds": [
+    "souris"
+   ],
    "placeId": null,
    "outsideCoveragePossible": true
   },
@@ -14354,7 +14587,9 @@
     "2499095",
     "2499893"
    ],
-   "candidatePlaceIds": [],
+   "candidatePlaceIds": [
+    "kuujjuaq"
+   ],
    "placeId": null,
    "outsideCoveragePossible": true
   },
@@ -14440,7 +14675,9 @@
     "4716027",
     "4716029"
    ],
-   "candidatePlaceIds": [],
+   "candidatePlaceIds": [
+    "north-battleford"
+   ],
    "placeId": null,
    "outsideCoveragePossible": true
   },
@@ -14479,31 +14716,6 @@
   },
   {
    "province": "AB",
-   "city": "Banff",
-   "dliNumbers": [
-    "O129951946077"
-   ],
-   "csdId": "4815035"
-  },
-  {
-   "province": "AB",
-   "city": "Brooks",
-   "dliNumbers": [
-    "O18795445892"
-   ],
-   "csdId": "4802034"
-  },
-  {
-   "province": "AB",
-   "city": "Camrose",
-   "dliNumbers": [
-    "O19257171832",
-    "O268324301272"
-   ],
-   "csdId": "4810011"
-  },
-  {
-   "province": "AB",
    "city": "Caroline",
    "dliNumbers": [
     "O268629217542"
@@ -14517,14 +14729,6 @@
     "O269322839472"
    ],
    "csdId": "4803022"
-  },
-  {
-   "province": "AB",
-   "city": "Cold Lake",
-   "dliNumbers": [
-    "O111010246767"
-   ],
-   "csdId": "4812002"
   },
   {
    "province": "AB",
@@ -14557,23 +14761,6 @@
     "O19391056848"
    ],
    "csdId": "4817095"
-  },
-  {
-   "province": "AB",
-   "city": "Grand Prairie",
-   "dliNumbers": [
-    "O19391056654"
-   ],
-   "csdId": "4819012"
-  },
-  {
-   "province": "AB",
-   "city": "Grande Prairie",
-   "dliNumbers": [
-    "O140240413612",
-    "O19391056848"
-   ],
-   "csdId": "4819012"
   },
   {
    "province": "AB",
@@ -14625,34 +14812,12 @@
   },
   {
    "province": "AB",
-   "city": "Lethbridge",
-   "dliNumbers": [
-    "O140845267032",
-    "O18776949622",
-    "O19391056756",
-    "O260902561272"
-   ],
-   "csdId": "4802012"
-  },
-  {
-   "province": "AB",
    "city": "Lloydminster",
    "dliNumbers": [
     "O140845267032",
     "O18777577472"
    ],
    "csdId": "4810039"
-  },
-  {
-   "province": "AB",
-   "city": "Medicine Hat",
-   "dliNumbers": [
-    "O110657012357",
-    "O18795445892",
-    "O19273743562",
-    "O242536283107"
-   ],
-   "csdId": "4801006"
   },
   {
    "province": "AB",
@@ -14685,22 +14850,6 @@
     "O110116403397"
    ],
    "csdId": "4808009"
-  },
-  {
-   "province": "AB",
-   "city": "Red Deer",
-   "dliNumbers": [
-    "O110206814387",
-    "O145426260722",
-    "O19273743562",
-    "O19283886842",
-    "O19391056880",
-    "O2107562912572",
-    "O262084414542",
-    "O266174955722",
-    "O285681840312"
-   ],
-   "csdId": "4808011"
   },
   {
    "province": "AB",
@@ -14800,15 +14949,6 @@
   },
   {
    "province": "BC",
-   "city": "Campbell River",
-   "dliNumbers": [
-    "O19301182602",
-    "O19351714242"
-   ],
-   "csdId": "5924034"
-  },
-  {
-   "province": "BC",
    "city": "Castlegar",
    "dliNumbers": [
     "O19360990072",
@@ -14837,38 +14977,11 @@
   },
   {
    "province": "BC",
-   "city": "Courtenay",
-   "dliNumbers": [
-    "O130389245177",
-    "O19301182602",
-    "O19351714242",
-    "O19394940966"
-   ],
-   "csdId": "5926010"
-  },
-  {
-   "province": "BC",
-   "city": "Cranbrook",
-   "dliNumbers": [
-    "O19377233362"
-   ],
-   "csdId": "5901022"
-  },
-  {
-   "province": "BC",
    "city": "Creston",
    "dliNumbers": [
     "O19377233362"
    ],
    "csdId": "5903004"
-  },
-  {
-   "province": "BC",
-   "city": "Dawson Creek",
-   "dliNumbers": [
-    "O19395299444"
-   ],
-   "csdId": "5955014"
   },
   {
    "province": "BC",
@@ -14881,27 +14994,11 @@
   },
   {
    "province": "BC",
-   "city": "Fernie",
-   "dliNumbers": [
-    "O19377233362"
-   ],
-   "csdId": "5901012"
-  },
-  {
-   "province": "BC",
    "city": "Fort Nelson",
    "dliNumbers": [
     "O19395299444"
    ],
    "csdId": "5959007"
-  },
-  {
-   "province": "BC",
-   "city": "Fort St John",
-   "dliNumbers": [
-    "O19395299444"
-   ],
-   "csdId": "5955034"
   },
   {
    "province": "BC",
@@ -14913,27 +15010,11 @@
   },
   {
    "province": "BC",
-   "city": "Fort St. John",
-   "dliNumbers": [
-    "O19283889692"
-   ],
-   "csdId": "5955034"
-  },
-  {
-   "province": "BC",
    "city": "Fraser Lake",
    "dliNumbers": [
     "O19360977332"
    ],
    "csdId": "5951009"
-  },
-  {
-   "province": "BC",
-   "city": "Golden",
-   "dliNumbers": [
-    "O19377233362"
-   ],
-   "csdId": "5939007"
   },
   {
    "province": "BC",
@@ -14974,20 +15055,6 @@
     "O19377233362"
    ],
    "csdId": "5901039"
-  },
-  {
-   "province": "BC",
-   "city": "Kamloops",
-   "dliNumbers": [
-    "O110207076237",
-    "O19275426742",
-    "O19278865162",
-    "O19283910772",
-    "O19395299610",
-    "O19395300024",
-    "O19395639387"
-   ],
-   "csdId": "5933042"
   },
   {
    "province": "BC",
@@ -15039,26 +15106,6 @@
   },
   {
    "province": "BC",
-   "city": "Nanaimo",
-   "dliNumbers": [
-    "O116736261697",
-    "O19278865162",
-    "O19351714242",
-    "O19395299688",
-    "O19395300024"
-   ],
-   "csdId": "5921007"
-  },
-  {
-   "province": "BC",
-   "city": "Nelson",
-   "dliNumbers": [
-    "O19360990072"
-   ],
-   "csdId": "5903015"
-  },
-  {
-   "province": "BC",
    "city": "Oliver",
    "dliNumbers": [
     "O19395299488"
@@ -15075,63 +15122,11 @@
   },
   {
    "province": "BC",
-   "city": "Parksville",
-   "dliNumbers": [
-    "O19351714242",
-    "O19395299688"
-   ],
-   "csdId": "5921018"
-  },
-  {
-   "province": "BC",
-   "city": "Penticton",
-   "dliNumbers": [
-    "O19278865162",
-    "O19395299488"
-   ],
-   "csdId": "5907041"
-  },
-  {
-   "province": "BC",
-   "city": "Port Alberni",
-   "dliNumbers": [
-    "O19301182602"
-   ],
-   "csdId": "5923008"
-  },
-  {
-   "province": "BC",
    "city": "Port Hardy",
    "dliNumbers": [
     "O19301182602"
    ],
    "csdId": "5943023"
-  },
-  {
-   "province": "BC",
-   "city": "Powell River",
-   "dliNumbers": [
-    "O19395299688"
-   ],
-   "csdId": "5927008"
-  },
-  {
-   "province": "BC",
-   "city": "Prince George",
-   "dliNumbers": [
-    "O19283889692",
-    "O19360977332",
-    "O19396094295"
-   ],
-   "csdId": "5953023"
-  },
-  {
-   "province": "BC",
-   "city": "Prince Rupert",
-   "dliNumbers": [
-    "O110095977911"
-   ],
-   "csdId": "5947012"
   },
   {
    "province": "BC",
@@ -15152,53 +15147,11 @@
   },
   {
    "province": "BC",
-   "city": "Revelstoke",
-   "dliNumbers": [
-    "O19395299488"
-   ],
-   "csdId": "5939019"
-  },
-  {
-   "province": "BC",
-   "city": "Salmon Arm",
-   "dliNumbers": [
-    "O19395299488"
-   ],
-   "csdId": "5939032"
-  },
-  {
-   "province": "BC",
-   "city": "Sechelt",
-   "dliNumbers": [
-    "O19280078102",
-    "O264573530022"
-   ],
-   "csdId": "5929011"
-  },
-  {
-   "province": "BC",
-   "city": "Smithers",
-   "dliNumbers": [
-    "O110095977911"
-   ],
-   "csdId": "5951043"
-  },
-  {
-   "province": "BC",
    "city": "Summerland",
    "dliNumbers": [
     "O19395299488"
    ],
    "csdId": "5907035"
-  },
-  {
-   "province": "BC",
-   "city": "Terrace",
-   "dliNumbers": [
-    "O110095977911",
-    "O19283889692"
-   ],
-   "csdId": "5949011"
   },
   {
    "province": "BC",
@@ -15226,14 +15179,6 @@
   },
   {
    "province": "BC",
-   "city": "Ucluelet",
-   "dliNumbers": [
-    "O19301182602"
-   ],
-   "csdId": "5923019"
-  },
-  {
-   "province": "BC",
    "city": "Valemount",
    "dliNumbers": [
     "O19360977332"
@@ -15247,23 +15192,6 @@
     "O19360977332"
    ],
    "csdId": "5951007"
-  },
-  {
-   "province": "BC",
-   "city": "Vernon",
-   "dliNumbers": [
-    "O19283910772",
-    "O19395299488"
-   ],
-   "csdId": "5937014"
-  },
-  {
-   "province": "BC",
-   "city": "Whistler",
-   "dliNumbers": [
-    "O19395300110"
-   ],
-   "csdId": "5931020"
   },
   {
    "province": "BC",
@@ -15291,29 +15219,11 @@
   },
   {
    "province": "MB",
-   "city": "Steinbach",
-   "dliNumbers": [
-    "O125192431487",
-    "O19208275702",
-    "O19361304312"
-   ],
-   "csdId": "4602044"
-  },
-  {
-   "province": "MB",
    "city": "Swan River",
    "dliNumbers": [
     "O213392219317"
    ],
    "csdId": "4620048"
-  },
-  {
-   "province": "MB",
-   "city": "The Pas",
-   "dliNumbers": [
-    "O19283880122"
-   ],
-   "csdId": "4621045"
   },
   {
    "province": "MB",
@@ -15330,31 +15240,6 @@
     "O113889884617"
    ],
    "csdId": "4603050"
-  },
-  {
-   "province": "NB",
-   "city": "Campbellton",
-   "dliNumbers": [
-    "O19391556654"
-   ],
-   "csdId": "1314014"
-  },
-  {
-   "province": "NB",
-   "city": "Edmundston",
-   "dliNumbers": [
-    "O19391556532",
-    "O19391556654"
-   ],
-   "csdId": "1313027"
-  },
-  {
-   "province": "NB",
-   "city": "Miramichi",
-   "dliNumbers": [
-    "O19391556439"
-   ],
-   "csdId": "1309050"
   },
   {
    "province": "NB",
@@ -15390,14 +15275,6 @@
   },
   {
    "province": "NL",
-   "city": "Bonavista",
-   "dliNumbers": [
-    "O19441088976"
-   ],
-   "csdId": "1007023"
-  },
-  {
-   "province": "NL",
    "city": "Burin Bay Arm",
    "dliNumbers": [
     "O19441088976"
@@ -15419,59 +15296,6 @@
     "O19441088976"
    ],
    "csdId": "1007013"
-  },
-  {
-   "province": "NL",
-   "city": "Corner Brook",
-   "dliNumbers": [
-    "O19440995346",
-    "O19441148519",
-    "O19441333188"
-   ],
-   "csdId": "1005018"
-  },
-  {
-   "province": "NL",
-   "city": "Cornerbrook",
-   "dliNumbers": [
-    "O19441088976"
-   ],
-   "csdId": "1005018"
-  },
-  {
-   "province": "NL",
-   "city": "Gander",
-   "dliNumbers": [
-    "O19441088976",
-    "O19441196787",
-    "O19441276742"
-   ],
-   "csdId": "1006009"
-  },
-  {
-   "province": "NL",
-   "city": "Grand Falls-Windsor",
-   "dliNumbers": [
-    "O19441088976",
-    "O19441276742"
-   ],
-   "csdId": "1006017"
-  },
-  {
-   "province": "NL",
-   "city": "Happy Valley-Goose Bay",
-   "dliNumbers": [
-    "O19441088976"
-   ],
-   "csdId": "1010025"
-  },
-  {
-   "province": "NL",
-   "city": "Labrador City",
-   "dliNumbers": [
-    "O19441088976"
-   ],
-   "csdId": "1010032"
   },
   {
    "province": "NL",
@@ -15508,14 +15332,6 @@
   },
   {
    "province": "NS",
-   "city": "Antigonish",
-   "dliNumbers": [
-    "O19391556899"
-   ],
-   "csdId": "1214002"
-  },
-  {
-   "province": "NS",
    "city": "Church Point",
    "dliNumbers": [
     "O19391556726"
@@ -15543,30 +15359,6 @@
    "csdId": "1217030"
   },
   {
-   "province": "NS",
-   "city": "Wolfville",
-   "dliNumbers": [
-    "O19391556792"
-   ],
-   "csdId": "1207024"
-  },
-  {
-   "province": "NT",
-   "city": "Fort Smith",
-   "dliNumbers": [
-    "O19348462392"
-   ],
-   "csdId": "6105001"
-  },
-  {
-   "province": "NT",
-   "city": "Inuvik",
-   "dliNumbers": [
-    "O19348462392"
-   ],
-   "csdId": "6101017"
-  },
-  {
    "province": "ON",
    "city": "Alfred",
    "dliNumbers": [
@@ -15586,31 +15378,11 @@
   },
   {
    "province": "ON",
-   "city": "Barrie",
-   "dliNumbers": [
-    "O19375414252",
-    "O19395677361",
-    "O19395678039",
-    "O244926829077"
-   ],
-   "csdId": "3543042"
-  },
-  {
-   "province": "ON",
    "city": "Barry’s Bay",
    "dliNumbers": [
     "O19331501342"
    ],
    "csdId": "3547030"
-  },
-  {
-   "province": "ON",
-   "city": "Belleville",
-   "dliNumbers": [
-    "O132633122837",
-    "O19359011572"
-   ],
-   "csdId": "3512005"
   },
   {
    "province": "ON",
@@ -15637,14 +15409,6 @@
   },
   {
    "province": "ON",
-   "city": "Brockville",
-   "dliNumbers": [
-    "O19332845222"
-   ],
-   "csdId": "3507015"
-  },
-  {
-   "province": "ON",
    "city": "Chatham",
    "dliNumbers": [
     "O19395083703"
@@ -15658,22 +15422,6 @@
     "O19303189722"
    ],
    "csdId": "3514021"
-  },
-  {
-   "province": "ON",
-   "city": "Cornwall",
-   "dliNumbers": [
-    "O19332845222"
-   ],
-   "csdId": "3501012"
-  },
-  {
-   "province": "ON",
-   "city": "Dryden",
-   "dliNumbers": [
-    "O19376986752"
-   ],
-   "csdId": "3560027"
   },
   {
    "province": "ON",
@@ -15694,28 +15442,11 @@
   },
   {
    "province": "ON",
-   "city": "Fort Frances",
-   "dliNumbers": [
-    "O19376986752"
-   ],
-   "csdId": "3559012"
-  },
-  {
-   "province": "ON",
    "city": "Geraldton",
    "dliNumbers": [
     "O19376986752"
    ],
    "csdId": "3558075"
-  },
-  {
-   "province": "ON",
-   "city": "Guelph",
-   "dliNumbers": [
-    "O19305391192",
-    "O19376158572"
-   ],
-   "csdId": "3523008"
   },
   {
    "province": "ON",
@@ -15758,25 +15489,6 @@
     "O19395678039"
    ],
    "csdId": "3556066"
-  },
-  {
-   "province": "ON",
-   "city": "Kenora",
-   "dliNumbers": [
-    "O19376986752"
-   ],
-   "csdId": "3560010"
-  },
-  {
-   "province": "ON",
-   "city": "Kingston",
-   "dliNumbers": [
-    "O19303790322",
-    "O19332845222",
-    "O19376023352",
-    "O19993856974"
-   ],
-   "csdId": "3510010"
   },
   {
    "province": "ON",
@@ -15828,31 +15540,11 @@
   },
   {
    "province": "ON",
-   "city": "North Bay",
-   "dliNumbers": [
-    "O19395535239",
-    "O19395535971",
-    "O212628957297",
-    "O244926829077"
-   ],
-   "csdId": "3548044"
-  },
-  {
-   "province": "ON",
    "city": "Ohsweken",
    "dliNumbers": [
     "O19395164991"
    ],
    "csdId": "3529020"
-  },
-  {
-   "province": "ON",
-   "city": "Orillia",
-   "dliNumbers": [
-    "O19395677361",
-    "O19396019447"
-   ],
-   "csdId": "3543052"
   },
   {
    "province": "ON",
@@ -15867,16 +15559,6 @@
     "O19532727322"
    ],
    "csdId": "3518013"
-  },
-  {
-   "province": "ON",
-   "city": "Owen Sound",
-   "dliNumbers": [
-    "O132628724777",
-    "O19395677361",
-    "O260328722832"
-   ],
-   "csdId": "3542059"
   },
   {
    "province": "ON",
@@ -15906,17 +15588,6 @@
   },
   {
    "province": "ON",
-   "city": "Peterborough",
-   "dliNumbers": [
-    "O19303189722",
-    "O19395164223",
-    "O19395535645",
-    "O19395536013"
-   ],
-   "csdId": "3515014"
-  },
-  {
-   "province": "ON",
    "city": "Port Hope",
    "dliNumbers": [
     "O19359011572"
@@ -15941,32 +15612,6 @@
   },
   {
    "province": "ON",
-   "city": "Sarnia",
-   "dliNumbers": [
-    "O19305293332"
-   ],
-   "csdId": "3538030"
-  },
-  {
-   "province": "ON",
-   "city": "Sault Ste. Marie",
-   "dliNumbers": [
-    "O19395422197",
-    "O19395677683",
-    "O244926829077"
-   ],
-   "csdId": "3557061"
-  },
-  {
-   "province": "ON",
-   "city": "South Porcupine",
-   "dliNumbers": [
-    "O19315830082"
-   ],
-   "csdId": "3556027"
-  },
-  {
-   "province": "ON",
    "city": "St. Catharines",
    "dliNumbers": [
     "O19394569014",
@@ -15975,16 +15620,6 @@
     "O19532727322"
    ],
    "csdId": "3526053"
-  },
-  {
-   "province": "ON",
-   "city": "Stratford",
-   "dliNumbers": [
-    "O119062742467",
-    "O19305471522",
-    "O19376158572"
-   ],
-   "csdId": "3531011"
   },
   {
    "province": "ON",
@@ -16009,17 +15644,6 @@
     "O19315830082"
    ],
    "csdId": "3554020"
-  },
-  {
-   "province": "ON",
-   "city": "Timmins",
-   "dliNumbers": [
-    "O19304259382",
-    "O19395422197",
-    "O19395677925",
-    "O19395678039"
-   ],
-   "csdId": "3556027"
   },
   {
    "province": "ON",
@@ -16087,22 +15711,6 @@
   },
   {
    "province": "PE",
-   "city": "Slemon Park",
-   "dliNumbers": [
-    "O19220082122"
-   ],
-   "csdId": "1103025"
-  },
-  {
-   "province": "PE",
-   "city": "Summerside",
-   "dliNumbers": [
-    "O19220082122"
-   ],
-   "csdId": "1103025"
-  },
-  {
-   "province": "PE",
    "city": "Vernon Bridge",
    "dliNumbers": [
     "O275896907902"
@@ -16134,15 +15742,6 @@
     "O246878951530"
    ],
    "csdId": "2407047"
-  },
-  {
-   "province": "QC",
-   "city": "Baie-Comeau",
-   "dliNumbers": [
-    "O19359201369",
-    "O246880671219"
-   ],
-   "csdId": "2496020"
   },
   {
    "province": "QC",
@@ -16186,22 +15785,6 @@
   },
   {
    "province": "QC",
-   "city": "Chibougamau",
-   "dliNumbers": [
-    "O246878246010"
-   ],
-   "csdId": "2499025"
-  },
-  {
-   "province": "QC",
-   "city": "Chicoutimi",
-   "dliNumbers": [
-    "O246881326224"
-   ],
-   "csdId": "2494068"
-  },
-  {
-   "province": "QC",
    "city": "Coaticook",
    "dliNumbers": [
     "O246878245788"
@@ -16234,17 +15817,6 @@
   },
   {
    "province": "QC",
-   "city": "Drummondville",
-   "dliNumbers": [
-    "O19358462934",
-    "O19359201445",
-    "O246881575963",
-    "O246882793069"
-   ],
-   "csdId": "2449058"
-  },
-  {
-   "province": "QC",
    "city": "Dégelis",
    "dliNumbers": [
     "O246878951530"
@@ -16274,16 +15846,6 @@
     "O246881576329"
    ],
    "csdId": "2484060"
-  },
-  {
-   "province": "QC",
-   "city": "Gaspé",
-   "dliNumbers": [
-    "O19359201512",
-    "O246878732150",
-    "O246879963143"
-   ],
-   "csdId": "2403005"
   },
   {
    "province": "QC",
@@ -16468,55 +16030,12 @@
   },
   {
    "province": "QC",
-   "city": "Rimouski",
-   "dliNumbers": [
-    "O19359010910",
-    "O19359011159",
-    "O19359201769",
-    "O246879456298"
-   ],
-   "csdId": "2410043"
-  },
-  {
-   "province": "QC",
    "city": "Rivière-du-Loup",
    "dliNumbers": [
     "O19359201780",
     "O246881575978"
    ],
    "csdId": "2412072"
-  },
-  {
-   "province": "QC",
-   "city": "Rouyn-Noranda",
-   "dliNumbers": [
-    "O19359011109",
-    "O19359201318",
-    "O246881964314"
-   ],
-   "csdId": "2486042"
-  },
-  {
-   "province": "QC",
-   "city": "Saguenay",
-   "dliNumbers": [
-    "O19338390153",
-    "O19359010858",
-    "O19359011122",
-    "O19359201420",
-    "O19359201614",
-    "O246879963248",
-    "O246881134904"
-   ],
-   "csdId": "2494068"
-  },
-  {
-   "province": "QC",
-   "city": "Saguenay Jonquière",
-   "dliNumbers": [
-    "O246881135474"
-   ],
-   "csdId": "2494068"
   },
   {
    "province": "QC",
@@ -16613,26 +16132,6 @@
   },
   {
    "province": "QC",
-   "city": "Sept-Îles",
-   "dliNumbers": [
-    "O19359201806",
-    "O246877186029",
-    "O246879455741",
-    "O246882793194"
-   ],
-   "csdId": "2497007"
-  },
-  {
-   "province": "QC",
-   "city": "Shawinigan",
-   "dliNumbers": [
-    "O19359201819",
-    "O246875758063"
-   ],
-   "csdId": "2436033"
-  },
-  {
-   "province": "QC",
    "city": "Shawville",
    "dliNumbers": [
     "O246876617355"
@@ -16660,35 +16159,11 @@
   },
   {
    "province": "QC",
-   "city": "Trois-Rivières",
-   "dliNumbers": [
-    "O19358462934",
-    "O19358462973",
-    "O19359010924",
-    "O19359011172",
-    "O19359201871",
-    "O246877186054",
-    "O246881576464",
-    "O246882793069"
-   ],
-   "csdId": "2437067"
-  },
-  {
-   "province": "QC",
    "city": "Témiscouata-sur-le-Lac",
    "dliNumbers": [
     "O246880670744"
    ],
    "csdId": "2413073"
-  },
-  {
-   "province": "QC",
-   "city": "Val-d'Or",
-   "dliNumbers": [
-    "O19359010937",
-    "O246881963863"
-   ],
-   "csdId": "2489008"
   },
   {
    "province": "QC",
@@ -16742,14 +16217,6 @@
   },
   {
    "province": "SK",
-   "city": "Estevan",
-   "dliNumbers": [
-    "O145024872092"
-   ],
-   "csdId": "4701024"
-  },
-  {
-   "province": "SK",
    "city": "Eston",
    "dliNumbers": [
     "O110032269317"
@@ -16798,15 +16265,6 @@
   },
   {
    "province": "SK",
-   "city": "Moose Jaw",
-   "dliNumbers": [
-    "O132526861247",
-    "O19425521849"
-   ],
-   "csdId": "4707039"
-  },
-  {
-   "province": "SK",
    "city": "Moosomin",
    "dliNumbers": [
     "O145024872092"
@@ -16847,22 +16305,6 @@
   },
   {
    "province": "SK",
-   "city": "Prince Albert",
-   "dliNumbers": [
-    "O19425521849"
-   ],
-   "csdId": "4715066"
-  },
-  {
-   "province": "SK",
-   "city": "Swift Current",
-   "dliNumbers": [
-    "O214383061827"
-   ],
-   "csdId": "4708004"
-  },
-  {
-   "province": "SK",
    "city": "Tisdale",
    "dliNumbers": [
     "O19425521569"
@@ -16886,14 +16328,6 @@
    "csdId": "4705034"
   },
   {
-   "province": "SK",
-   "city": "Yorkton",
-   "dliNumbers": [
-    "O19425521569"
-   ],
-   "csdId": "4709012"
-  },
-  {
    "province": "YT",
    "city": "Carcross",
    "dliNumbers": [
@@ -16911,27 +16345,11 @@
   },
   {
    "province": "YT",
-   "city": "Dawson City",
-   "dliNumbers": [
-    "O19604209351"
-   ],
-   "csdId": "6001029"
-  },
-  {
-   "province": "YT",
    "city": "Faro",
    "dliNumbers": [
     "O19604209351"
    ],
    "csdId": "6001004"
-  },
-  {
-   "province": "YT",
-   "city": "Haines Junction",
-   "dliNumbers": [
-    "O19604209351"
-   ],
-   "csdId": "6001018"
   },
   {
    "province": "YT",
@@ -16964,14 +16382,6 @@
     "O19604209351"
    ],
    "csdId": "6001037"
-  },
-  {
-   "province": "YT",
-   "city": "Watson Lake",
-   "dliNumbers": [
-    "O19604209351"
-   ],
-   "csdId": "6001003"
   }
  ],
  "schoolsWithMultipleProvinces": [

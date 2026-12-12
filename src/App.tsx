@@ -3,7 +3,12 @@ import { Route, Routes } from 'react-router-dom';
 import { CoreProvider, useCoreState } from './data/core';
 import Layout from './components/Layout';
 import HubLayout, { LegacyRedirect } from './components/HubLayout';
-import ExplorePage from './pages/ExplorePage';
+
+// Only the map needs its projection, geometry and interaction code. Start that request
+// alongside core data on a direct visit, leaving Jobs and other deep links independent.
+const loadMap = () => import('./pages/ExplorePage');
+if (window.location.pathname === import.meta.env.BASE_URL) void loadMap().catch(() => undefined);
+const ExplorePage = lazy(loadMap);
 
 const PlacePage = lazy(() => import('./pages/PlacePage'));
 const NeighbourhoodsPage = lazy(() => import('./pages/NeighbourhoodsPage'));
@@ -18,6 +23,7 @@ const ExpressEntryRoundsPage = lazy(() => import('./pages/ExpressEntryRoundsPage
 const UpdatesPage = lazy(() => import('./pages/UpdatesPage'));
 const LmiaPage = lazy(() => import('./pages/LmiaPage'));
 const JobsPage = lazy(() => import('./pages/JobsPage'));
+const StudyAllocationsPage = lazy(() => import('./pages/StudyAllocationsPage'));
 const StudyCostsPage = lazy(() => import('./pages/StudyCostsPage'));
 const StudyPage = lazy(() => import('./pages/StudyPage'));
 const StudyStudentsPage = lazy(() => import('./pages/StudyStudentsPage'));
@@ -64,6 +70,7 @@ export default function App() {
                 <Route path="schools" element={<StudySchoolsPage />} />
                 <Route path="fields" element={<StudyFieldsPage />} />
                 <Route path="students" element={<StudyStudentsPage />} />
+                <Route path="allocations" element={<StudyAllocationsPage />} />
                 <Route path="costs" element={<StudyCostsPage />} />
               </Route>
               <Route path="/insights" element={<InsightsPage />} />
@@ -72,6 +79,7 @@ export default function App() {
                 <Route index element={<LegacyRedirect to="/immigration/programs" />} />
                 <Route path="programs" element={<ImmigrationPage />} />
                 <Route path="study" element={<StudySchoolsPage immigration />} />
+                <Route path="allocations" element={<StudyAllocationsPage />} />
                 <Route path="express-entry" element={<ExpressEntryPage />} />
                 <Route path="express-entry/rounds" element={<ExpressEntryRoundsPage />} />
                 <Route path="updates" element={<UpdatesPage />} />

@@ -193,7 +193,7 @@ class FreshnessIntegration(unittest.TestCase):
         for sid, table in ((v.SRC_ER, v.T_ER), (v.SRC_OCC, v.T_OCC)):
             src = {'id': sid, 'tableId': table, 'releaseDate': '2026-09-15', 'referencePeriod': '2022-Q3 to 2026-Q2'}
             from unittest.mock import patch
-            meta = [{'status': 'SUCCESS', 'object': {'releaseTime': '2026-12-15T08:30', 'cubeEndDate': '2026-07-01'}}]
+            meta = [{'status': 'SUCCESS', 'object': {'productId': int(freshness.pid_of(table)), 'releaseTime': '2026-12-01T08:30', 'cubeEndDate': '2026-07-01'}}]
             with patch.object(freshness, 'fetch_json', return_value=meta):
                 row = freshness.check(src)
             self.assertEqual(row['status'], 'newer_available')

@@ -43,6 +43,7 @@ function Cell({ m, d, mark }: { m: Measure; d: LayerDatum | undefined; mark: 'be
       <div className="cmp__sub">
         {period}
         {d.qualifier && <> · {d.qualifier}</>}
+        {d.obs.geo.level === 'health_region' && d.obs.bounds && <> · Confidence interval {d.obs.bounds.low}–{d.obs.bounds.high}%</>}
         {d.obs.methodology && <> · {d.obs.methodology}</>}
       </div>
       {d.value === null && d.reason && <div className="cmp__sub">{d.reason}</div>}
@@ -197,10 +198,19 @@ export function CompareTable({ places, measures, scenario, onRemove }: Props) {
             return null;
           }
           return (
-            <tbody key={c}>
+            <tbody key={c} id={c === 'safety' ? 'compare-safety' : undefined}>
               <tr className="cmp__group">
                 <th colSpan={cols}>{CATEGORY_LABELS[c]}</th>
               </tr>
+              {c === 'safety' && <tr>
+                <td colSpan={cols}>
+                  <p className="cmp__safety-note">
+                    Crime Severity Index (CSI) values reflect police reports. Policing CMAs can differ from census areas.
+                    Province and territory values are shared. These figures cannot establish neighbourhood safety.
+                    {' '}<Link to="/sources#community-safety" className="link">Methods and limits</Link>
+                  </p>
+                </td>
+              </tr>}
               {rows.map((m) => {
                 const cells = places.map((p) => m.data.get(p.id));
                 const present = cells.filter((x): x is LayerDatum => !!x);

@@ -29,3 +29,38 @@
     font-size: var(--fs-xs);
   }
 }
+.health-context,
+.health-history {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  margin-bottom: var(--s-6);
+  overflow-wrap: anywhere;
+}
+.health-results,
+.health-links {
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--fs-sm);
+}
+.health-links {
+  justify-items: start;
+  list-style: none;
+  padding: 0;
+}
+.health-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  justify-content: space-between;
+  padding-block: var(--s-2);
+  border-bottom: var(--rule);
+}
+.health-result dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.health-result span {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}

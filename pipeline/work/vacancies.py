@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common.contract import geo, load_places, obs, PROCESSED  # noqa: E402
 from common.statcan import read_table, source_record, cube_metadata, table_zip  # noqa: E402
-from wages import PRUID  # noqa: E402
+from wages import PRUID, municipal_ers  # noqa: E402
 
 T_ER, T_OCC = "14-10-0441-01", "14-10-0444-01"
 SRC_ER, SRC_OCC = f"statcan-{T_ER}", f"statcan-{T_OCC}"
@@ -95,6 +95,15 @@ def region_keys(places: list[dict]) -> dict[str, dict]:
     for p in places:
         er = p["geo"]["economicRegions"][0]
         out[str(er["id"])] = {"name": er["name"], "province": p["province"]}
+    # Additional profile areas need the lookup table, without adding any
+    # synthetic municipal observations to the generated metro series.
+    # The survey reports seven pooled areas without a single-region DGUID.
+    # Keep these out of all single-region lookups. New omissions must stop the import.
+    pooled = {"1040", "2480", "2490", "4640", "4670", "4680", "4750", "4760",
+              "4840", "4870", "5960", "5970"}
+    for code, (name, province) in municipal_ers().items():
+        if code not in pooled:
+            out.setdefault(code, {"name": name, "province": province})
     return out
 
 
@@ -202,10 +211,10 @@ def build_occupations(cells: dict, titles: dict, keys: dict[str, dict], nocs: li
 # ---------------------------------------------------------------------------------------------------- output
 def metrics() -> list[dict]:
     base = dict(category="work", geoLevel="economic_region", periodType="quarter", seasonalAdjustment="unadjusted", sourceIds=[SRC_ER])
-    note = ("Statistics Canada Job Vacancy and Wage Survey (Table 14-10-0441-01), quarterly, not seasonally adjusted: compare places in the same quarter, "
-            "or the same quarter in different years. Values are for the place's economic region (Statistics Canada does not publish JVWS estimates for "
-            "cities); several places can share a region. Where a few small regions were combined for reliability, the combined estimate is shown only if a "
-            "place sits in one of them. Quality letters A-E come from Statistics Canada; F (too unreliable) is withheld.")
+    note = ("Statistics Canada Job Vacancy and Wage Survey (Table 14-10-0441-01), quarterly, unadjusted. "
+            "Compare the same quarter across regions or years. Several places can share one economic region. "
+            "Pooled areas without an individual region DGUID are excluded. Statistics Canada quality letters "
+            "A to E are retained. F means too unreliable to publish.")
     return [
         {**base, "id": METRIC_RATE, "label": "Job vacancy rate (JVWS, economic region, all occupations)", "shortLabel": "Job vacancy rate",
          "unit": "percent", "decimals": 1, "higherIs": "neutral", "mapLayer": True,
@@ -332,15 +341,15 @@ def sources(table: dict, stats: dict) -> list[dict]:
         "Quality indicators A (excellent) to E (use with caution) are kept; F (too unreliable to publish), suppressed (x) and not available (..) cells are stored as missing, never 0.",
         "Offered wage: the average hourly wage employers offer for vacant positions, excluding overtime, tips, commissions and bonuses. Where an employer advertises a range, or wages differ among vacancies for the same occupation, the lowest value is reported, so the average sits toward the low end of advertised pay. It can differ from the wage actually paid once the job is filled.",
         "Data for the second and third quarters of 2020 are unavailable (pandemic suspension); not part of the window shown here.",
-        "Statistics Canada combines some small economic regions in the survey for reliability; places in a combined region would show the combined estimate. None of our places is in one.",
+        "Statistics Canada pools some small economic regions for reliability. Seven pooled areas have no individual economic region DGUID and are excluded.",
     ]
     return [
         source_record(T_ER, reference_period=f"{first} to {last} (quarterly)",
-                      transformations=[f"Selected the economic region of every place plus its province; kept {len(table['periods'])} quarters ({first} to {last}) of job vacancies, payroll employees, job vacancy rate and average offered hourly wage with their quality indicators.",
+                      transformations=[f"Selected individual economic regions with matching 2021 DGUIDs and their provinces. Excluded seven pooled geographies. Kept {len(table['periods'])} quarters ({first} to {last}) of job vacancies, payroll employees, job vacancy rate and average offered hourly wage with their quality indicators.",
                                        "Placed each value on the place whose primary economic region it describes (flag regional_value); the survey does not publish cities."],
                       notes=common + ["The job vacancy rate is Statistics Canada's own: vacancies / (vacancies + payroll employees)."]),
         source_record(T_OCC, reference_period=f"{table['occupationPeriod']} (latest quarter used)",
-                      transformations=["Kept the latest quarter for the economic region of every place and its province, for every NOC 2021 level (unit group up to broad occupational category).",
+                      transformations=["Kept the latest quarter for each matched individual economic region and its province, for every NOC 2021 level (unit group up to broad occupational category).",
                                        "For each NOC 2021 unit group in occupations.json chose the most detailed level with a published value: the unit group itself, else its parent minor group, sub-major group, major group or broad category; at each level the economic region is used before the province. The level and geography used are stored with every value and shown in the app.",
                                        "The vacancy count and the offered wage are each resolved on their own, because Statistics Canada often publishes the offered wage for a unit group whose vacancy count is too unreliable (and the other way round)."],
                       notes=common + [

@@ -1,5 +1,6 @@
 import snapshot from '../../data/health-access.json';
 import type { Place } from '../../types/contract';
+import { RegionalHealth } from './RegionalHealth';
 import { ProfileSection } from './ProfileSection';
 import './HealthAccess.css';
 
@@ -26,6 +27,7 @@ export function HealthAccess({ place, num }: { place: Place; num: string }) {
     <ProfileSection id="health" num={num} title="Quality of life" dek={data
       ? `Health care across ${name}. These provincial figures can differ from local conditions in ${place.name}.`
       : `Health care in ${name}`}>
+      <RegionalHealth place={place} />
       {!data ? (
         <div className="ppanel">
           <p>The adult care survey and the provincial CT and MRI wait tables exclude the territories. Neither provides a local estimate for {place.name}.</p>
@@ -34,7 +36,7 @@ export function HealthAccess({ place, num }: { place: Place; num: string }) {
       ) : (
         <div className="ppeople">
           <div className="ppanel">
-            <h3 className="ppanel__title">Access to care · 2024</h3>
+            <h3 className="ppanel__title">{name} · Access to care · 2024</h3>
             <p className="ppanel__text">Adults aged 18 and older reported whether they had a regular provider and any difficulty or unmet needs in the previous 12 months.</p>
             <table className="health-table" aria-label={`Adult care survey in ${name}, 2024`}>
               <thead><tr><th scope="col">Experience</th><th scope="col">Share</th><th scope="col">95% interval</th></tr></thead>
@@ -43,11 +45,11 @@ export function HealthAccess({ place, num }: { place: Place; num: string }) {
                 return <tr key={key}><th scope="row">{label}</th><td>{value.toFixed(1)}%</td><td>{low.toFixed(1)}–{high.toFixed(1)}%</td></tr>;
               })}</tbody>
             </table>
-            <p className="ppanel__note">A regular provider can be a specialist or another health professional. The 95% confidence interval shows the uncertainty in each survey estimate.</p>
+            <p className="ppanel__note">A regular provider can be a specialist or another health professional. The estimated share without one was <strong>{(100 - data.provider.value).toFixed(1)}%</strong> (100% minus the published share). The 95% confidence interval shows the uncertainty in each survey estimate.</p>
             <p className="ppanel__note"><SurveySource /></p>
           </div>
           <div className="ppanel">
-            <h3 className="ppanel__title">Scan waits · Apr–Sep 2025</h3>
+            <h3 className="ppanel__title">{name} · Scan waits · Apr–Sep 2025</h3>
             {data.CT || data.MRI ? (
               <>
                 <p className="ppanel__text">Days from receipt of the order to the completed scan. Half of patients had their scan by the median wait and 9 in 10 by the 90th percentile.</p>

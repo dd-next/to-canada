@@ -1,4 +1,5 @@
 import type { MetricDef, Observation, Place } from '../types/contract';
+import { policingMetroId } from '../data/safety';
 
 /**
  * Eligibility for a city ranking. Context values remain visible outside it.
@@ -10,6 +11,12 @@ export function cityRankingReason(o: Observation, place: Place, metric?: Pick<Me
   if (o.flags?.includes('partial_coverage')) return 'Wide or open school-location range; shown outside the city ranking';
   // A station or province can be compared only on its own dedicated layer.
   // A proxy on a city-level layer must still stay out of the ranking.
+  if (metric?.geoLevel === 'policing_cma') {
+    const expected = policingMetroId(place);
+    if (!expected || o.geo.level !== 'policing_cma' || o.geo.dguid !== expected || o.geo.id !== expected.slice(9))
+      return 'Different policing CMA';
+    return o.flags?.includes('use_with_caution') ? o.note ?? 'Possible undercount' : null;
+  }
   if (metric?.geoLevel === 'station') {
     return o.geo.level === 'station' && place.climateStation?.climateId === o.geo.id
       ? null : 'Different climate station';
@@ -17,6 +24,12 @@ export function cityRankingReason(o: Observation, place: Place, metric?: Pick<Me
   if (metric?.geoLevel === 'province') {
     return o.geo.level === 'province' && place.geo.province.id === o.geo.id
       ? null : 'Different province or territory';
+  }
+  if (metric?.geoLevel === 'health_region') {
+    if (o.geo.level !== 'health_region' || !place.geo.healthRegions?.includes(o.geo.id))
+      return 'Different service area. Shown as context only.';
+    if (o.flags?.includes('incomplete_reporting')) return 'Partial hospital coverage.';
+    return null;
   }
   const er = place.geo.economicRegions[0];
   if (metric?.geoLevel === 'economic_region') {

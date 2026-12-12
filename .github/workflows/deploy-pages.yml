@@ -44,6 +44,8 @@ jobs:
         env:
           # '/to-canada' for a project site, '' with a custom domain.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+      - name: Record the checked-out revision for publication checks
+        run: git rev-parse HEAD > dist/revision.txt
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

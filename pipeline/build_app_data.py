@@ -242,7 +242,7 @@ def build() -> int:
     schools = read("study", "schools")
     if schools is not None:
         dump("study/schools.json", schools, files, records=len(schools["schools"]))
-        for name in ("policies", "match-report", "pgwp-fields", "occupation-fields", "permits", "tuition", "outcomes", "student-budget"):
+        for name in ("municipal", "detailed-fields", "policies", "match-report", "pgwp-fields", "occupation-fields", "permits", "tuition", "outcomes", "student-budget"):
             bundle = read("study", name)
             if bundle is None:
                 errors.append(f"Study snapshot is missing {name}")
@@ -324,6 +324,19 @@ def build() -> int:
                     if (part[1] is None or part[3] not in (0, 1) or not noc.startswith(part[0])):
                         errors.append(f"vacancy cell {noc}/{key} part {part!r} is not a published value of the occupation or a parent group")
         dump("vacancies.json", vacancies, files, records=len(vacancies.get("byNoc", {})))
+        # A small latest-quarter lookup avoids loading every occupation on the map.
+        regional = {}
+        for key, values in vacancies["region"].items():
+            if not key.isdigit():
+                continue
+            ref = vacancies["geos"][key]
+            if ref["level"] != "economic_region" or ref["dguid"] != "2021S0500" + key:
+                errors.append(f"Unexpected vacancy region identifier {key}")
+                continue
+            regional[ref["dguid"]] = {stat: [values[stat][-1], values[stat + "Q"][-1]]
+                                      for stat in ("rate", "vacancies", "wage")}
+        dump("vacancy-regions.json", {"sourceId": vacancies["sourceId"], "period": vacancies["latest"],
+                                     "regions": regional}, files, records=len(regional))
     job_search = read("work", "job_search")
     if job_search is not None:
         dump("job_search.json", job_search, files, records=len(job_search.get("boards", [])))
@@ -406,7 +419,7 @@ def build() -> int:
         ("ircc-pgwp-fields", "IRCC PGWP field-of-study list", "CIP", ["ircc-pgwp-fields"],
          sources.get("ircc-pgwp-fields", {}).get("releaseDate"), None),
         ("study-census-fields", "Fields studied by occupation (2021 Census)", "Census fields",
-         ["statcan-98-10-0447-01"], "2021", "census"),
+         ["statcan-98-10-0447-01", "statcan-98-10-0403-01"], "2021", "census"),
         ("ircc-study-permits", "IRCC study permit holders (monthly)", "study permits",
          ["ircc-study-permits-dli", "ircc-study-permits-province"], sources.get("ircc-study-permits-dli", {}).get("latestMonth"), None),
         ("study-tuition", "University tuition fees (academic year)", "tuition",

@@ -319,7 +319,8 @@ class PermitLocationTests(unittest.TestCase):
         references = json.loads(permits.REVIEWED.read_text())
         with patch.object(permits, "fetch", side_effect=permits.FetchError("HTTP 403")):
             sources = permits.institution_sources(references)
-        self.assertEqual(len(sources), 6)
+        self.assertEqual({s["id"] for s in sources}, {s["id"] for s in references["sources"]})
+        self.assertIn("study-confederation-governance", {s["id"] for s in sources})
         self.assertEqual({r["status"] for r in sources}, {"partial"})
         self.assertEqual([r["retrievedAt"] for r in sources], [r["reviewedRetrievedAt"] for r in references["sources"]])
 

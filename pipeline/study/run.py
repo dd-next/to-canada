@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.contract import PROCESSED, load_places, obs, validate, write_processed
 from common.statcan import table_url, table_zip
 from geo.places import T_CSD_ALL, T_CSD_HIER
-from study import dli, fields, matching, occupation_fields, outcomes, permits, policy, tuition
+from study import detailed_fields, dli, fields, matching, municipal, occupation_fields, outcomes, permits, policy, tuition
 from study.source_receipts import source_input
 
 DLI_ID = "ircc-dli"
@@ -54,7 +54,7 @@ def metrics():
                                                   "nrcan-cgn-study", "statcan-cbf-2021"],
               "basis": "Distinct IRCC DLI numbers with a published campus city in the measured geography",
               "comparabilityNote": "Ottawa and Gatineau use their respective provincial CMA parts. Iqaluit uses "
-                                   "its city (census subdivision). Some published city names have unresolved locations."}
+                                   "its city. Additional profiles use 2021 municipalities. Some city names remain unresolved."}
     return [{**common, "id": TOTAL, "label": "Designated learning institutions", "shortLabel": "DLIs",
              "description": "Post-secondary institutions listed by IRCC with a campus city in this area.",
              "mapLayer": False},
@@ -111,7 +111,8 @@ def build(rebuild_census=False):
     workbook, type_source = dli.read_types()
     places = load_places()
     aliases = matching.read_aliases()
-    geography = matching.read_geography(places, aliases)
+    extra = municipal.places()
+    geography = matching.read_geography([*places, *extra], aliases)
     schools, locations, report = matching.catalogue(rows, geography, updated, retrieved)
     names = matching.SchoolNames(rows, aliases["institutionNames"])
     report.update(matching.assign_types(schools, names, workbook))
@@ -127,22 +128,33 @@ def build(rebuild_census=False):
     records, policy_sources = policy.build()
     directory, field_sources, field_report = fields.build()
     occupations, census_sources = census_snapshot(rebuild_census)
+    details, detail_source = detailed_fields.snapshot(occupations["byNoc"], rebuild_census)
     population = [o for o in json.loads((PROCESSED / "geo/observations.json").read_text(encoding="utf-8"))
                   if o["metricId"] == "pop_estimate"]
-    flows = permits.build(schools, updated, places, population, institution_inventory=(workbook, type_source),
-                          geography=geography)
+    municipal_pop, population_source = municipal.population(extra)
+    flows = permits.build(schools, updated, [*places, *extra], [*population, *municipal_pop],
+                          institution_inventory=(workbook, type_source), geography=geography,
+                          insight_ids={p["id"] for p in places})
+    by_place = flows["bundle"]["byPlace"]
+    additional = {p["id"]: by_place.pop(p["id"]) for p in extra}
+    flows["bundle"]["municipal"] = municipal.pack(additional)
+    supplemental = [*observations(schools, locations, extra, updated),
+                    *(o for o in flows["observations"] if o["placeId"] in additional)]
+    summary["municipalProfiles"] = len(extra)
+    summary["municipalPermitProfiles"] = sum(bool(f["includedSchools"]) for f in additional.values())
     fees = tuition.build(directory)
     earnings = outcomes.build(directory)
-    return {"pgwp-fields": directory, "occupation-fields": occupations, "schools": {**meta, "schools": schools},
+    return {"municipal": supplemental, "detailed-fields": details,
+            "pgwp-fields": directory, "occupation-fields": occupations, "schools": {**meta, "schools": schools},
             "tuition": fees["bundle"], "student-budget": fees["budget"], "outcomes": earnings["bundle"],
             "permits": flows["bundle"], "insights": flows["insights"],
             "match-report": {**meta, "institutionTypeSourceId": dli.TYPE_ID, "summary": summary,
                              "fields": field_report, "permits": flows["report"],
                              "tuition": fees["report"], "outcomes": earnings["report"], **report},
             "policies": records, "metrics": [*metrics(), *flows["metrics"]],
-            "observations": [*observations_by_place, *flows["observations"]],
+            "observations": [*observations_by_place, *(o for o in flows["observations"] if o["placeId"] in by_place)],
             "sources": [*sources(updated, retrieved, data_url, type_source, aliases["geographySourceRecord"]),
-                        *policy_sources, *field_sources, *census_sources, *flows["sources"], *fees["sources"], *earnings["sources"]]}
+                        population_source, detail_source, *policy_sources, *field_sources, *census_sources, *flows["sources"], *fees["sources"], *earnings["sources"]]}
 
 
 def main():

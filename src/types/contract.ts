@@ -23,8 +23,10 @@ export type RegionCode = 'west' | 'prairies' | 'ontario' | 'quebec' | 'atlantic'
 export type GeoLevel =
   | 'country'
   | 'province'
+  | 'health_region'
   | 'economic_region'
   | 'cma'        // census metropolitan area
+  | 'policing_cma' // UCR metropolitan area based on policing boundaries
   | 'ca'         // census agglomeration
   | 'cma_part'   // provincial part of a CMA (Ottawa–Gatineau)
   | 'csd'        // census subdivision (municipality)
@@ -49,11 +51,12 @@ export type Unit =
   | 'CAD' | 'CAD_hour' | 'CAD_month' | 'CAD_year'
   | 'percent' | 'pp'          // percent, percentage points
   | 'degC' | 'mm' | 'cm' | 'days' | 'hours'
-  | 'count' | 'persons' | 'index' | 'ratio' | 'minutes' | 'km' | 'months' | 'per_1000'
+  | 'count' | 'persons' | 'index' | 'ratio' | 'minutes' | 'km' | 'months' | 'per_1000' | 'per_100000'
   | 'rating';                 // ordered rating published as words (employment outlook): value 1 = lowest step
 
 /** Quality / provenance flags. Keep the source's own meaning. */
 export type Flag =
+  | 'incomplete_reporting' // only a subset of facilities reported
   | 'suppressed'          // source suppressed (confidentiality / reliability)
   | 'not_available'       // source has no value for this cell
   | 'use_with_caution'    // e.g. StatCan quality E, CMHC 'c' / 'd'
@@ -92,6 +95,8 @@ export interface Place {
     cmaPart?: GeoRef;
     /** Economic regions the CMA/CA overlaps; [0] is primary (used for Job Bank wages). */
     economicRegions: GeoRef[];
+    /** Unique health region codes for the reviewed service and survey boundaries. */
+    healthRegions?: string[];
     province: GeoRef;
     /** Principal municipality (CSD). */
     principalCsd?: GeoRef;
@@ -117,7 +122,7 @@ export interface Place {
   blurb?: string;
 }
 
-export type MetricCategory = 'housing' | 'work' | 'cost' | 'immigration' | 'study' | 'climate' | 'people';
+export type MetricCategory = 'housing' | 'work' | 'cost' | 'immigration' | 'study' | 'climate' | 'people' | 'safety';
 
 export interface MetricDef {
   /** e.g. 'rent_asking_1br' */
@@ -313,6 +318,8 @@ export interface SourceRecord {
   retrievedAt: string;
   /** Reference period covered by the data we kept. */
   referencePeriod?: string;
+  /** Publisher scope for reference pages with no corresponding numeric observations. */
+  geographyLabel?: string;
   /** Next scheduled review of a manually verified source claim. */
   reviewDue?: string;
   /** CKAN modification timestamp and final month from the workbook itself, when both apply. */
@@ -434,6 +441,8 @@ export interface InsightSummary {
 
 /** A publisher check is separate from retrieval of the statistical snapshot. */
 export interface SourceCheck {
+  comparisonUrl?: string;
+  comparisonTitle?: string;
   sourceId: string;
   title?: string;
   ourPeriod: string | null;
@@ -446,7 +455,7 @@ export interface SourceCheck {
 }
 
 export interface RefreshStatus {
-  status: 'updated' | 'no_changes' | 'error';
+  status: 'updated' | 'no_changes' | 'partial' | 'error';
   startedAt: string;
   finishedAt: string;
   lastSuccessfulUpdateAt: string | null;

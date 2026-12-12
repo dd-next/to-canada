@@ -5,7 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import type { Occupation, Place, ProgramRecord, Series, WageTable } from '../types/contract';
 import type { JobSearchConfig } from '../adapters/jobs';
 import { municipalPlaces, useExplorer } from '../data/explorer';
-import { useCore } from '../data/core';
+import { affordabilitySources } from '../data/affordability';
 import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
 import { describeMatch, searchPlaces } from '../lib/places';
@@ -14,12 +14,14 @@ import { INDEX_PATH, useInsightFiles, type InsightSummary } from '../components/
 import { useScrollReset } from '../components/insights/scroll';
 import { ClimateSection, hasClimateData } from '../components/place/ClimateSection';
 import { MunicipalEnvironment } from '../components/place/MunicipalEnvironment';
-import { MunicipalSafety } from '../components/place/MunicipalSafety';
+import { safetySourceId } from '../data/safety';
+import { MunicipalSafety, policeService } from '../components/place/MunicipalSafety';
 import { MunicipalConnectivity } from '../components/place/MunicipalConnectivity';
 import { CostSection } from '../components/place/CostSection';
 import { HousingSection } from '../components/place/HousingSection';
 import { NeighbourhoodSection } from '../components/place/NeighbourhoodSection';
 import { ImmigrationSection, hasImmigrationData, programsFor } from '../components/place/ImmigrationSection';
+import { latestPlan, noticeId } from '../data/permitAllocations';
 import PlaceStudy from '../components/study/PlaceStudy';
 import { KeyFacts } from '../components/place/KeyFacts';
 import { PeopleSection, hasPeopleData } from '../components/place/PeopleSection';
@@ -33,6 +35,7 @@ import { FamilyServices } from '../components/place/FamilyServices';
 import { PlaceSources } from '../components/place/PlaceSources';
 import { ProfileSection, SectionNav, type NavItem } from '../components/place/ProfileSection';
 import { Tradeoffs } from '../components/place/Tradeoffs';
+import { LicensingLookup } from '../components/occupation/LicensingLookup';
 import { WorkSection } from '../components/place/WorkSection';
 import { ButtonLink } from '../components/ui/Button';
 import { Kicker } from '../components/ui/SectionHeader';
@@ -97,7 +100,7 @@ function PlaceNotFound({ id }: { id: string }) {
 }
 
 function Profile({ place }: { place: Place }) {
-  const core = useCore();
+  const core = useExplorer();
   const [noc, setNoc] = useSearchParamState('noc');
   const occupations = useJSON<Occupation[]>('occupations.json');
   const occupation = useMemo(() => (noc ? (occupations.data?.find((o) => o.noc === noc) ?? null) : null), [noc, occupations.data]);
@@ -127,6 +130,7 @@ function Profile({ place }: { place: Place }) {
     { id: 'cost', label: 'Cost' },
     ...(showClimate ? [{ id: 'climate', label: 'Climate' }] : []),
     { id: 'health', label: 'Quality of life' },
+    { id: 'community-safety', label: 'Safety' },
     ...(showPeople ? [{ id: 'people', label: 'People' }] : []),
     ...(showImm ? [{ id: 'immigration', label: 'Immigration' }] : []),
     ...(showStudy ? [{ id: 'study', label: 'Study' }] : []),
@@ -142,7 +146,10 @@ function Profile({ place }: { place: Place }) {
   ].filter((x): x is string => !!x);
 
   const sourceIds = useMemo(() => {
-    const ids = new Set<string>();
+    const ids = new Set<string>([safetySourceId(), ...affordabilitySources.map(source => source.id)]);
+    const service = policeService(place);
+    if (service) ids.add(safetySourceId(service.data.table));
+    if (showStudy) ids.add(noticeId(latestPlan.year));
     for (const o of core.obsIndex.get(place.id)?.values() ?? []) ids.add(o.sourceId);
     for (const s of series ?? []) ids.add(s.sourceId);
     if (place.population) ids.add(place.population.sourceId);
@@ -151,7 +158,7 @@ function Profile({ place }: { place: Place }) {
     if (programs.data) for (const p of programsFor(programs.data, place)) ids.add(p.sourceId);
     for (const ins of insights.insights) for (const f of ins.findings) if (f.placeIds.includes(place.id)) f.sourceIds.forEach((id) => ids.add(id));
     return [...ids];
-  }, [core.obsIndex, place, series, noc, wages.data, programs.data, insights.insights]);
+  }, [core.obsIndex, place, series, noc, wages.data, programs.data, insights.insights, showStudy]);
 
   const pickProfession = useCallback(() => {
     const input = document.querySelector<HTMLInputElement>('#work input[role="combobox"]');
@@ -197,10 +204,12 @@ function Profile({ place }: { place: Place }) {
             series={series}
             seriesLoading={seriesState.loading}
           />
+          <LicensingLookup noc={noc} province={place.province} placeId={place.id} />
         </ProfileSection>
 
         <ProfileSection id="housing" num={num('housing')} title="Housing" dek="What a new lease costs, what sitting tenants pay, vacancy and how rent prices are moving.">
           <HousingSection core={core} place={place} series={series} seriesLoading={seriesState.loading} />
+          <MunicipalHousing place={place} embedded />
         </ProfileSection>
 
         {showNeighbourhoods && <ProfileSection id="neighbourhoods" num={num('neighbourhoods')} title="Neighbourhoods" dek="Zoom in from the city to the places you might call home.">
@@ -218,6 +227,7 @@ function Profile({ place }: { place: Place }) {
         )}
 
         <HealthAccess place={place} num={num('health')} />
+        <MunicipalSafety place={place} num={num('community-safety')} />
 
         {showPeople && (
           <ProfileSection id="people" num={num('people')} title="People & language" dek="Who lives here, the languages they speak and how they get to work — Census 2021.">
@@ -248,6 +258,7 @@ function Profile({ place }: { place: Place }) {
 
 function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) {
   usePageTitle(place.name + ' — ' + PRODUCT.name);
+  useScrollReset(place.id);
   const familyNumber = Object.hasOwn(islandRoutes, place.id) ? 2 : 1;
   const healthNumber = Object.hasOwn(familyServices.places, place.id) ? familyNumber + 1 : familyNumber;
   return (
@@ -255,19 +266,22 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
       <PlaceHero place={place} places={places} />
       <h2 className="h2">What you can compare</h2>
       <p className="dek">
-        Compare population and shelter costs within 2021 municipal boundaries.
-        Rental surveys use the areas shown below. Current household costs and job demand remain unverified.
-        Provincial wage estimates may be available when you choose an occupation.
+        Compare population, commuting and housing within 2021 municipal boundaries.
+        Rental surveys and budget benchmarks use the areas shown. Job outlooks and wages cover broader regions where available.
       </p>
       <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
       <ButtonLink to={'/jobs?area=' + place.id} variant="outline">Check local postings</ButtonLink>
+      <LicensingLookup province={place.province} placeId={place.id} />
       <MunicipalRents place={place} />
       <MunicipalHousing place={place} />
       <IslandTransit placeId={place.id} />
       <FamilyServices place={place} num={String(familyNumber).padStart(2, '0')} />
       <HealthAccess place={place} num={String(healthNumber).padStart(2, '0')} />
+      <ProfileSection id="study" num={String(healthNumber + 1).padStart(2, '0')} title="Study">
+        <PlaceStudy place={place} />
+      </ProfileSection>
       <MunicipalEnvironment place={place} />
-      <MunicipalSafety place={place} />
+      <MunicipalSafety place={place} num={String(healthNumber + 2).padStart(2, '0')} />
       <MunicipalConnectivity place={place} />
     </div>
   );

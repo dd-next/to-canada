@@ -8,7 +8,7 @@ import type { Place } from '../../types/contract';
 import { useElementSize, usePrefersReducedMotion } from '../../lib/hooks';
 import { CANADA_FRAME, type MapFrame } from '../../lib/places';
 import { IconButton } from '../ui/Button';
-import { frameTransform, graticule, makeProjection, noInsets, type CanadaGeo, type Insets } from './geo';
+import { frameTransform, graticule, makeProjection, noInsets, type CanadaGeo, type CmaProps, type Insets } from './geo';
 import { dodge, placeLabels, resetMeasureCache, type LayoutNode } from './layout';
 
 export interface MapMarker {
@@ -52,8 +52,8 @@ export interface CanadaMapProps {
   fitPadding?: Partial<Insets>;
   /** Accessible name of the map. */
   label: string;
-  /** Fill for CMA polygons (drawn when zoomed in, if the geometry has `cmas`). */
-  cmaFill?: (placeId: string) => string | null;
+  /** Undefined hides an incompatible boundary. Null draws a compatible area with missing data. */
+  cmaFill?: (shape: CmaProps) => string | null | undefined;
   /** Overlays (legend, banners) positioned inside the map frame. */
   children?: ReactNode;
   className?: string;
@@ -144,7 +144,7 @@ export function CanadaMap({
   }, [path, geo]);
 
   const cmaPaths = useMemo(
-    () => (path && geo?.cmas ? geo.cmas.features.map((f) => ({ id: f.properties?.placeId ?? '', name: f.properties?.name ?? '', d: path(f) ?? '' })) : []),
+    () => (path && geo?.cmas ? geo.cmas.features.map((f) => ({ shape: f.properties ?? {}, id: f.properties?.placeId ?? '', d: path(f) ?? '' })) : []),
     [path, geo],
   );
 
@@ -472,7 +472,7 @@ export function CanadaMap({
       }
     : undefined;
 
-  const showCmas = cmaPaths.length > 0 && t.k >= CMA_ZOOM;
+  const showCmas = !!cmaFill && cmaPaths.length > 0 && t.k >= CMA_ZOOM;
 
   return (
     <div ref={containerRef} className={['map', className].filter(Boolean).join(' ')} data-zoomed={t.k > 1.05 ? 'true' : undefined}>
@@ -494,10 +494,12 @@ export function CanadaMap({
           {showCmas && (
             <g className="map__cmas">
               {cmaPaths.map((c) => {
-                const fill = cmaFill?.(c.id);
+                const fill = cmaFill?.(c.shape);
+                if (fill === undefined) return null;
                 return (
                   <path
-                    key={c.id + c.name}
+                    key={c.id}
+                    data-place={c.id}
                     d={c.d}
                     className={['map__cma', !fill && 'is-missing', c.id === selectedId && 'is-selected', dimmedIds?.has(c.id) && 'is-filtered'].filter(Boolean).join(' ')}
                     style={fill ? { fill } : undefined}

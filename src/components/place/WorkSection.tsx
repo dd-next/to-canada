@@ -149,7 +149,7 @@ function WagePanel({ core, place, occupation, noc, wages }: { core: CoreData; pl
           unit={unit}
           period={primary?.referencePeriod ?? 'Not recorded'}
           periodType="period"
-          qualifier={primary ? (primary.fallback === 'province' ? `Province-wide value (${geoName(primary.geo.name)}) — no economic-region wage` : `Economic region: ${geoName(primary.geo.name)}`) : null}
+          qualifier={primary ? (primary.fallback === 'province' ? `Province-wide value (${geoName(primary.geo.name)}) — no economic-region wage in this snapshot` : `Economic region: ${geoName(primary.geo.name)}`) : null}
           flags={primary ? [primary.fallback === 'province' ? 'provincial_value' : 'regional_value'] : ['not_available']}
           missingReason={primary ? null : noWageReason(place)}
         >
@@ -181,10 +181,10 @@ function WagePanel({ core, place, occupation, noc, wages }: { core: CoreData; pl
       )}
       {primary?.fallback === 'province' && (
         <p className="ppanel__note">
-          Job Bank publishes no wage for this occupation in the {er ? geoName(er.name) : ''} economic region, so the province-wide value stands in (flagged).
+          This snapshot has no verified wage for this occupation in the {er ? geoName(er.name) : ''} economic region, so the province-wide value stands in (flagged).
         </p>
       )}
-      {territoryNoProvince && <p className="ppanel__note">Job Bank publishes no separate territory-wide row; the economic region covers the whole territory.</p>}
+      {territoryNoProvince && <p className="ppanel__note">The economic region covers the whole territory. This snapshot has no separate territory-wide row.</p>}
 
       <div className="pwage__calc">
         <div className="pwage__calc-head">

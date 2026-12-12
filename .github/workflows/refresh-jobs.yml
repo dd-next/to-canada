@@ -29,10 +29,11 @@ jobs:
           python-version: '3.12'
       - run: pip install 'requests>=2.31'
       - name: Check import behaviour and refresh employer listings
+        shell: bash
         run: |
           python3 -I pipeline/jobs/test_jobs.py
           python3 -I pipeline/jobs/run.py
-          python3 -I pipeline/jobs/run.py --check
+          python3 -I pipeline/jobs/run.py --check | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Publish the verified snapshot
         id: commit
         run: |

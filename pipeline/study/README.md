@@ -3,7 +3,7 @@
 Run these commands from the repository root with the project’s Python requirements
 installed. `run.py` reads official sources through the shared fetcher and builds
 `data/processed/study/`. The application build merges four shared domain files
-and publishes nine Study detail files. The source audit lists the official URLs,
+and publishes eleven Study detail files. The source audit lists the official URLs,
 editions, reported gaps and examples that can be repeated against the originals.
 [Source audit](../../docs/STUDY.md) · [Output fields and flags](../../docs/DATA_CONTRACT.md#study)
 
@@ -19,7 +19,12 @@ python3 -I -m unittest discover -s pipeline/study -p 'test_*.py'
 data build. The routine refresh reuses the verified national 2021 Census slice
 and its source records. To replace that slice or fill a fresh original-source
 cache, use the explicit Census command. It streams the 22.5 GB CSV inside the
-1.85 GB official archive.
+1.85 GB official archive. The same explicit refresh also streams the [98-10-0403-01 archive](https://www150.statcan.gc.ca/n1/tbl/csv/98100403-eng.zip)
+for the four-digit CIP cross-tabulation. Both static Census files must be present for a scheduled refresh.
+
+The 31-place core observation contract is unchanged. The same geography resolver indexes all 143 independent areas before matching. `municipal.json` holds five supplemental observations per additional municipality. The supplemental permit series use the `municipal.points` dictionary in `permits.json` to avoid repeating ranges. The numeric monthly and rolling entries in `municipal.byPlace` refer to dictionary positions. Index zero means no window. A published zero has its own point. The browser expands only the selected series.
+
+With Chromium and Playwright installed, run `CHROMIUM_PATH=/usr/bin/chromium node scripts/check-study-expansion.cjs` against the production preview on port 4173. Set `NORTHWARD_BROWSER_BASE` to use a different preview.
 
 ```sh
 npm run study:refresh:census

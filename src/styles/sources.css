@@ -267,3 +267,33 @@
 .srcgroup__items { background: var(--paper-hi); border: var(--rule); }
 .src { padding: var(--s-4) var(--s-5); }
 .src:last-child { border-bottom: 0; }
+
+.srcfilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: end;
+}
+.srcfilters label {
+  display: grid;
+  gap: var(--s-1);
+  flex: 1 1 225px;
+  min-width: 0;
+  font-size: var(--fs-sm);
+}
+.srcfilters input, .srcfilters select {
+  width: 100%;
+  min-width: 0;
+  padding: var(--s-2);
+  background: var(--paper-hi);
+  color: var(--ink);
+  border: var(--rule);
+  min-height: 44px;
+}
+.srcfilters button, .srcfilters p { min-height: 44px; display: flex; align-items: center; font-size: var(--fs-sm); }
+.src__result { color: var(--ink-2); font-size: var(--fs-sm); }
+.srcgroups, .srcgroup, .srcgroup__items, .src, .src__more { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .src__head { flex-direction: column; }
+  .src { padding: var(--s-3); }
+}

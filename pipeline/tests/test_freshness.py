@@ -47,9 +47,46 @@ class FreshnessIntegrity(unittest.TestCase):
             self.assertEqual(freshness.check_statcan(STATCAN)['status'], 'unknown')
 
     def test_invalid_or_older_release_is_not_current(self):
-        for release in ('2026-99-99', '2025-04-29'):
-            with patch.object(freshness, 'fetch_json', return_value=[{'status': 'SUCCESS', 'object': {'releaseTime': release, 'cubeEndDate': '2025-01-01'}}]):
+        for release in ('2026-99-99', '2025-04-29', '2099-01-01'):
+            with patch.object(freshness, 'fetch_json', return_value=[{'status': 'SUCCESS', 'object': {'productId': 11100066, 'releaseTime': release, 'cubeEndDate': '2025-01-01'}}]):
                 self.assertEqual(freshness.check_statcan(STATCAN)['status'], 'unknown')
+
+    def test_statcan_wrong_table_cannot_verify_a_matching_date(self):
+        obj = {'productId': 98100014, 'releaseTime': STATCAN['releaseDate'], 'cubeEndDate': '2025-01-01'}
+        with patch.object(freshness, 'fetch_json', return_value=[{'status': 'SUCCESS', 'object': obj}]):
+            self.assertEqual(freshness.check_statcan(STATCAN)['status'], 'unknown')
+
+    def test_ircc_pgwp_conditions_can_change_without_a_new_publication_date(self):
+        source = {"id": "ircc-pgwp-fields", "releaseDate": "2026-11-23", "url": "https://www.canada.ca/"}
+        current = {"cip": "01.0000", "pgwpEligibility": "Your CIP code is eligible."}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "study").mkdir()
+            (root / "study/pgwp-fields.json").write_text(json.dumps({"rows": [current]}))
+            with (patch.object(freshness, "PROCESSED", root), patch.object(freshness, "fetch"),
+                  patch("study.fields.parse_page") as parse):
+                parse.return_value = (source["releaseDate"], [current])
+                self.assertEqual(freshness.check(source)["status"], "current")
+                parse.return_value = (source["releaseDate"], [dict(current, pgwpEligibility="Condition changed")])
+                self.assertEqual(freshness.check(source)["status"], "unknown")
+                parse.return_value = (source["releaseDate"], [])
+                self.assertEqual(freshness.check(source)["status"], "failed")
+
+    def test_ircc_campus_and_program_changes_under_same_page_date_need_review(self):
+        source = {"id": "ircc-dli", "releaseDate": "2026-11-23", "downloadUrl": "https://www.canada.ca/dli.json"}
+        campus = {"province": "ON", "campus": "Main", "pgwpListed": True, "pgwpPrograms": [{"text": "Yes"}]}
+        row = dict(campus, dliNumber="O123", name="Example College", city="London")
+        school = {"dliNumber": row["dliNumber"],
+                  "campuses": [dict(campus, institutionName=row["name"], sourceCity=row["city"])]}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "study").mkdir()
+            (root / "study/schools.json").write_text(json.dumps({"schools": [school]}))
+            with patch.object(freshness, "PROCESSED", root), patch("study.dli.read_directory") as read:
+                for change in ({}, {"campus": "New"}, {"pgwpListed": False}, {"pgwpPrograms": []}, {"city": "Ottawa"}):
+                    read.return_value = (source["releaseDate"], None, [dict(row, **change)], source["downloadUrl"])
+                    with self.subTest(change=change):
+                        self.assertEqual(freshness.check(source)["status"], "unknown" if change else "current")
 
     def test_ircc_without_update_date_is_unknown(self):
         with patch.object(freshness, 'ckan', return_value={'resources': []}):
@@ -133,7 +170,7 @@ class MunicipalFreshness(unittest.TestCase):
 
     def test_municipal_only_preserves_other_results_and_last_success_on_failure(self):
         source = self.sources["winnipeg-bt47-pkkm"]
-        unrelated = {"id": "winnipeg-transit-gtfs"}
+        unrelated = {"id": "victoria-boundary-decisions-2022"}
         previous = [{"sourceId": source["id"], "lastSuccessfulCheckAt": "2026-10-01T00:00:00Z"},
                     {"sourceId": unrelated["id"], "status": "manual_update_required"}]
         with tempfile.TemporaryDirectory() as folder:
@@ -149,9 +186,10 @@ class MunicipalFreshness(unittest.TestCase):
                 self.assertEqual(freshness.main(), 2)
             rows = json.loads(path.read_text())
             self.assertEqual(rows, json.loads((root / "freshness-checks.json").read_text()))
-            self.assertEqual(rows[1], previous[1])
-            self.assertEqual(rows[0]["lastSuccessfulCheckAt"], previous[0]["lastSuccessfulCheckAt"])
-            self.assertEqual(rows[0]["status"], "failed")
+            by_id = {r["sourceId"]: r for r in rows}
+            self.assertEqual(by_id[unrelated["id"]], previous[1])
+            self.assertEqual(by_id[source["id"]]["lastSuccessfulCheckAt"], previous[0]["lastSuccessfulCheckAt"])
+            self.assertEqual(by_id[source["id"]]["status"], "failed")
 
 
 if __name__ == '__main__':

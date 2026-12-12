@@ -6,7 +6,8 @@
   "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
   "retrievedAt": "2026-12-12",
   "referencePeriod": "Page read on 2026-12-12",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -21,7 +22,8 @@
   "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
   "retrievedAt": "2026-12-12",
   "referencePeriod": "Page read on 2026-12-12",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -36,7 +38,8 @@
   "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
   "retrievedAt": "2026-12-12",
   "referencePeriod": "Page read on 2026-12-12",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -51,7 +54,8 @@
   "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
   "retrievedAt": "2026-12-12",
   "referencePeriod": "Page read on 2026-12-12",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -66,8 +70,107 @@
   "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
   "retrievedAt": "2026-12-12",
   "referencePeriod": "Page read on 2026-12-12",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-abmlt",
+  "title": "College of Medical Laboratory Technologists of Alberta (CMLTA)",
+  "publisher": "College of Medical Laboratory Technologists of Alberta",
+  "url": "https://www.cmlta.org/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: College of Medical Laboratory Technologists of Alberta, https://www.cmlta.org/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-abteacher",
+  "title": "Teacher certification | Alberta.ca",
+  "publisher": "Government of Alberta",
+  "url": "https://www.alberta.ca/teacher-certification",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Alberta, https://www.alberta.ca/teacher-certification",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-altnt",
+  "title": "Medical Licence | Health and Social Services",
+  "publisher": "Government of the Northwest Territories",
+  "url": "https://www.hss.gov.nt.ca/en/services/medical-licence",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Northwest Territories",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of the Northwest Territories, https://www.hss.gov.nt.ca/en/services/medical-licence",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-arca",
+  "title": "Regulatory Organizations of Architecture in Canada · Member Organizations",
+  "publisher": "Regulatory Organizations of Architecture in Canada",
+  "url": "https://roac.ca/about-cala/member-organizations/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Regulatory Organizations of Architecture in Canada, https://roac.ca/about-cala/member-organizations/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-arcbf",
+  "title": "Regulatory Organizations of Architecture in Canada · Broadly Experienced Foreign Architect (BEFA)",
+  "publisher": "Regulatory Organizations of Architecture in Canada",
+  "url": "https://roac.ca/foreign-trained-architects/broadly-experienced-foreign-architect-befa/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Regulatory Organizations of Architecture in Canada, https://roac.ca/foreign-trained-architects/broadly-experienced-foreign-architect-befa/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-arcf",
+  "title": "Regulatory Organizations of Architecture in Canada · Foreign Graduates",
+  "publisher": "Regulatory Organizations of Architecture in Canada",
+  "url": "https://roac.ca/foreign-trained-architects/foreign-graduates/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Regulatory Organizations of Architecture in Canada, https://roac.ca/foreign-trained-architects/foreign-graduates/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -78,11 +181,12 @@
   "id": "reg-ba-on-college-faq",
   "title": "Reflection questions for any employer of behavioural services to consider (College guidance on the restricted title)",
   "publisher": "College of Psychologists and Behaviour Analysts of Ontario",
-  "url": "https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services",
+  "url": "https://cpbao.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: College of Psychologists and Behaviour Analysts of Ontario, https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: College of Psychologists and Behaviour Analysts of Ontario, https://cpbao.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -96,7 +200,8 @@
   "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
   "retrievedAt": "2026-12-12",
   "referencePeriod": "Page read on 2026-12-12",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: SkilledTradesBC, https://skilledtradesbc.ca/experienced-workers-stc-trades",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -111,7 +216,8 @@
   "url": "https://skilledtradesbc.ca/exam-rewrites",
   "retrievedAt": "2026-12-12",
   "referencePeriod": "Page read on 2026-12-12",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: SkilledTradesBC, https://skilledtradesbc.ca/exam-rewrites",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -126,8 +232,41 @@
   "url": "https://skilledtradesbc.ca/skilledtradescertification",
   "retrievedAt": "2026-12-12",
   "referencePeriod": "Page read on 2026-12-12",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: SkilledTradesBC, https://skilledtradesbc.ca/skilledtradescertification",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-bcfees",
+  "title": "British Columbia College of Nurses and Midwives · Fees · RN",
+  "publisher": "British Columbia College of Nurses and Midwives",
+  "url": "https://www.bccnm.ca/RN/applications_registration/fees/Pages/Default.aspx",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: British Columbia College of Nurses and Midwives, https://www.bccnm.ca/RN/applications_registration/fees/Pages/Default.aspx",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-befee",
+  "title": "NDEB certification fees",
+  "publisher": "National Dental Examining Board of Canada",
+  "url": "https://ndeb-bned.ca/certification-process/fees/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Dental Examining Board of Canada, https://ndeb-bned.ca/certification-process/fees/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -141,7 +280,8 @@
   "url": "https://aglc.ca/cannabis/working-cannabis-industry/requirements-retail-staff",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Alberta Gaming, Liquor and Cannabis (AGLC), https://aglc.ca/cannabis/working-cannabis-industry/requirements-retail-staff",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -156,7 +296,8 @@
   "url": "https://news.gov.bc.ca/releases/2021PSSG0051-001120",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of British Columbia, https://news.gov.bc.ca/releases/2021PSSG0051-001120",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -168,11 +309,12 @@
   "id": "reg-can-mb",
   "title": "Smart Choices Certification",
   "publisher": "Liquor, Gaming and Cannabis Authority of Manitoba",
-  "url": "https://lgcamb.ca/social-responsibility/smart-choices-certification/",
+  "url": "https://lgcamb.ca/smart-choices-certification/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Liquor, Gaming and Cannabis Authority of Manitoba, https://lgcamb.ca/social-responsibility/smart-choices-certification/",
+  "geographyLabel": "Manitoba",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Liquor, Gaming and Cannabis Authority of Manitoba, https://lgcamb.ca/smart-choices-certification/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -186,7 +328,8 @@
   "url": "https://www.cannabis-nb.com/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "New Brunswick",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Cannabis NB, https://www.cannabis-nb.com/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -201,7 +344,8 @@
   "url": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Newfoundland and Labrador",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Newfoundland and Labrador, https://www.gov.nl.ca/cannabis/purchasing-cannabis/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -216,7 +360,8 @@
   "url": "https://novascotia.ca/cannabis/laws/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Nova Scotia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Nova Scotia, https://novascotia.ca/cannabis/laws/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -231,7 +376,8 @@
   "url": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Northwest Territories",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of the Northwest Territories (Finance; site marked no longer updated), https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -241,30 +387,30 @@
  },
  {
   "id": "reg-can-nu",
-  "title": "Cannabis (Nunavut Department of Finance)",
+  "title": "Cannabis Retailer Training | Government of Nunavut",
   "publisher": "Government of Nunavut",
-  "url": "https://gov.nu.ca/en/finance/cannabis",
-  "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Government of Nunavut, https://gov.nu.ca/en/finance/cannabis",
+  "url": "https://www.gov.nu.ca/en/liquor-and-cannabis/cannabis-retailer-training",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Nunavut, https://www.gov.nu.ca/en/liquor-and-cannabis/cannabis-retailer-training",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
-  "notes": [
-   "Automated request refused (HTTP 403); not worked around."
-  ],
-  "status": "partial"
+  "notes": [],
+  "status": "ok"
  },
  {
   "id": "reg-can-on",
   "title": "Educational requirements (cannabis retail)",
   "publisher": "Alcohol and Gaming Commission of Ontario",
-  "url": "https://agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
+  "url": "https://www.agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Alcohol and Gaming Commission of Ontario, https://agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Alcohol and Gaming Commission of Ontario, https://www.agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -278,7 +424,8 @@
   "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page requested on 2026-12-10; refused automated access",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Prince Edward Island",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Prince Edward Island, https://www.princeedwardisland.ca/en/information/selling-cannabis",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -295,7 +442,8 @@
   "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Quebec",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Gouvernement du Québec, https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -310,7 +458,8 @@
   "url": "https://www.slga.com/-/media/slga/files/permits-and-licences/cannabis/cannabis-regulatory-policy-manual-june-23.pdf",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Saskatchewan",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Saskatchewan Liquor and Gaming Authority, https://www.slga.com/-/media/slga/files/permits-and-licences/cannabis/cannabis-regulatory-policy-manual-june-23.pdf",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -325,7 +474,8 @@
   "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page requested on 2026-12-10; refused automated access",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Yukon",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Yukon, https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -336,14 +486,385 @@
   "status": "partial"
  },
  {
+  "id": "reg-cno",
+  "title": "Become a Nurse",
+  "publisher": "College of Nurses of Ontario",
+  "url": "https://cno.org/become-a-nurse/become-a-nurse",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: College of Nurses of Ontario, https://cno.org/become-a-nurse/become-a-nurse",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cnofee",
+  "title": "College of Nurses of Ontario · Application Fees",
+  "publisher": "College of Nurses of Ontario",
+  "url": "https://cno.org/become-a-nurse/fees/application-membership-fees",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: College of Nurses of Ontario, https://cno.org/become-a-nurse/fees/application-membership-fees",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cnonp",
+  "title": "College of Nurses of Ontario · Nurse Practitioner",
+  "publisher": "College of Nurses of Ontario",
+  "url": "https://cno.org/become-a-nurse/registration-guides/nurse-practitioner",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: College of Nurses of Ontario, https://cno.org/become-a-nurse/registration-guides/nurse-practitioner",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cnoreq",
+  "title": "College of Nurses of Ontario · Outside Canada",
+  "publisher": "College of Nurses of Ontario",
+  "url": "https://cno.org/become-a-nurse/registration-guides/outside-canada",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: College of Nurses of Ontario, https://cno.org/become-a-nurse/registration-guides/outside-canada",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cnotime",
+  "title": "College of Nurses of Ontario · Timelines for registration processes",
+  "publisher": "College of Nurses of Ontario",
+  "url": "https://cno.org/become-a-nurse/timelines-for-registration-processes",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: College of Nurses of Ontario, https://cno.org/become-a-nurse/timelines-for-registration-processes",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cnt",
+  "title": "CNNN | Nursing Regulation in Northwest Territories & Nunavut",
+  "publisher": "College of Nurses of the Northwest Territories and Nunavut",
+  "url": "https://cannn.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Northwest Territories and Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: College of Nurses of the Northwest Territories and Nunavut, https://cannn.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cntien",
+  "title": "Internationally Educated Nurses — College of Nurses of the Northwest Territories and Nunavut",
+  "publisher": "College of Nurses of the Northwest Territories and Nunavut",
+  "url": "https://cannn.ca/resources/internationally-educated-nurses/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Northwest Territories and Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: College of Nurses of the Northwest Territories and Nunavut, https://cannn.ca/resources/internationally-educated-nurses/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpaab",
+  "title": "CPA Alberta · Members and applicants",
+  "publisher": "CPA Alberta",
+  "url": "https://www.cpaalberta.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Alberta, https://www.cpaalberta.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpaad",
+  "title": "CPA Western School of Business · Admission Requirements",
+  "publisher": "CPA Western School of Business",
+  "url": "https://www.cpawsb.ca/cpa-pep-overview/admission-requirements/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Western Canada and the territories",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Western School of Business, https://www.cpawsb.ca/cpa-pep-overview/admission-requirements/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpacont",
+  "title": "CPA Western School of Business · Contact Us",
+  "publisher": "CPA Western School of Business",
+  "url": "https://www.cpawsb.ca/contact-us/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Western Canada and the territories",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Western School of Business, https://www.cpawsb.ca/contact-us/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpamb",
+  "title": "CPA Manitoba · Members and applicants",
+  "publisher": "CPA Manitoba",
+  "url": "https://cpamb.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Manitoba",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Manitoba, https://cpamb.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpan",
+  "title": "CPA Northwest Territories and Nunavut · Members and applicants",
+  "publisher": "CPA Northwest Territories and Nunavut",
+  "url": "https://cpa-nwt-nu.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Northwest Territories and Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Northwest Territories and Nunavut, https://cpa-nwt-nu.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpanb",
+  "title": "CPA New Brunswick · Members and applicants",
+  "publisher": "CPA New Brunswick",
+  "url": "https://www.cpanewbrunswick.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "New Brunswick",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA New Brunswick, https://www.cpanewbrunswick.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpanl",
+  "title": "CPA Newfoundland and Labrador · Members and applicants",
+  "publisher": "CPA Newfoundland and Labrador",
+  "url": "https://www.cpanl.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Newfoundland and Labrador",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Newfoundland and Labrador, https://www.cpanl.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpans",
+  "title": "CPA Nova Scotia · Members and applicants",
+  "publisher": "CPA Nova Scotia",
+  "url": "https://www.cpans.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Nova Scotia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Nova Scotia, https://www.cpans.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpaont",
+  "title": "CPA Ontario | Internationally Trained Accountants",
+  "publisher": "CPA Ontario",
+  "url": "https://www.cpaontario.ca/become-a-cpa/internationally-trained-accountant",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Ontario, https://www.cpaontario.ca/become-a-cpa/internationally-trained-accountant",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpape",
+  "title": "CPA Prince Edward Island · Members and applicants",
+  "publisher": "CPA Prince Edward Island",
+  "url": "https://www.cpapei.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Prince Edward Island",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Prince Edward Island, https://www.cpapei.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpapr",
+  "title": "CPA Alberta · Practical Experience",
+  "publisher": "CPA Alberta",
+  "url": "https://www.cpaalberta.ca/Become-a-CPA/Practical-Experience",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Alberta, https://www.cpaalberta.ca/Become-a-CPA/Practical-Experience",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpaqc",
+  "title": "Quebec CPA Order · Members and applicants",
+  "publisher": "Quebec CPA Order",
+  "url": "https://www.cpaquebec.ca/en/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Quebec",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Quebec CPA Order, https://www.cpaquebec.ca/en/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-cpask",
+  "title": "CPA Saskatchewan · Members and applicants",
+  "publisher": "CPA Saskatchewan",
+  "url": "https://www.cpask.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Saskatchewan",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: CPA Saskatchewan, https://www.cpask.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-da",
+  "title": "Canadian Dental Regulatory Authorities Federation · Dental Regulators",
+  "publisher": "Canadian Dental Regulatory Authorities Federation",
+  "url": "https://www.cdraf.org/dental-regulators",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Dental Regulatory Authorities Federation, https://www.cdraf.org/dental-regulators",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-dfee",
+  "title": "NDEB equivalency fees",
+  "publisher": "National Dental Examining Board of Canada",
+  "url": "https://ndeb-bned.ca/equivalency-process/fees/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Dental Examining Board of Canada, https://ndeb-bned.ca/equivalency-process/fees/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-dint",
+  "title": "National Dental Examining Board of Canada · How to become a dentist in Canada",
+  "publisher": "National Dental Examining Board of Canada",
+  "url": "https://ndeb-bned.ca/how-to-become-a-dentist-in-canada/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Dental Examining Board of Canada, https://ndeb-bned.ca/how-to-become-a-dentist-in-canada/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
   "id": "reg-ece-ab",
   "title": "Apply for ECE certification",
   "publisher": "Government of Alberta",
-  "url": "https://www.alberta.ca/early-childhood-educator-certification",
+  "url": "https://www.alberta.ca/apply-for-certification",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Government of Alberta, https://www.alberta.ca/early-childhood-educator-certification",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Alberta, https://www.alberta.ca/apply-for-certification",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -357,7 +878,8 @@
   "url": "https://www2.gov.bc.ca/gov/content/education-training/early-learning/teach/training-and-professional-development/become-an-early-childhood-educator",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of British Columbia, https://www2.gov.bc.ca/gov/content/education-training/early-learning/teach/training-and-professional-development/become-an-early-childhood-educator",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -372,7 +894,8 @@
   "url": "https://gov.mb.ca/education/childcare/students_workforce/classification.html",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Manitoba",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Manitoba, https://gov.mb.ca/education/childcare/students_workforce/classification.html",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -387,7 +910,8 @@
   "url": "https://laws.gnb.ca/en/document/cr/2018-11",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "New Brunswick",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of New Brunswick (laws.gnb.ca), https://laws.gnb.ca/en/document/cr/2018-11",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -402,7 +926,8 @@
   "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Newfoundland and Labrador",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Newfoundland and Labrador (House of Assembly, official regulations), https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -417,7 +942,8 @@
   "url": "https://novascotia.ca/just/regulations/regs/elcc.htm",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Nova Scotia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Nova Scotia (Office of the Registrar of Regulations), https://novascotia.ca/just/regulations/regs/elcc.htm",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -434,7 +960,8 @@
   "url": "https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Northwest Territories",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of the Northwest Territories (Education, Culture and Employment), https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -444,20 +971,19 @@
  },
  {
   "id": "reg-ece-nu",
-  "title": "Early Learning and Child Care",
+  "title": "Early Learning and Child Care | Government of Nunavut",
   "publisher": "Government of Nunavut",
-  "url": "https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
-  "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Government of Nunavut, https://gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
+  "url": "https://www.gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Nunavut, https://www.gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
-  "notes": [
-   "Automated request refused (HTTP 403); not worked around."
-  ],
-  "status": "partial"
+  "notes": [],
+  "status": "ok"
  },
  {
   "id": "reg-ece-on",
@@ -466,7 +992,8 @@
   "url": "https://www.ontario.ca/page/become-registered-early-childhood-educator",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Ontario, https://www.ontario.ca/page/become-registered-early-childhood-educator",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -476,20 +1003,19 @@
  },
  {
   "id": "reg-ece-pei",
-  "title": "Join a Profession (Early Years PEI)",
+  "title": "Future Professionals | Early Years PEI",
   "publisher": "Government of Prince Edward Island",
   "url": "https://earlyyearspei.princeedwardisland.ca/join-profession",
-  "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Prince Edward Island",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Prince Edward Island, https://earlyyearspei.princeedwardisland.ca/join-profession",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
-  "notes": [
-   "Automated request refused (HTTP 403); not worked around."
-  ],
-  "status": "partial"
+  "notes": [],
+  "status": "ok"
  },
  {
   "id": "reg-ece-qc",
@@ -498,7 +1024,8 @@
   "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Quebec",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Gouvernement du Québec, https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -510,11 +1037,12 @@
   "id": "reg-ece-sk",
   "title": "Early Childhood Educators (ECEs) in Saskatchewan",
   "publisher": "Government of Saskatchewan",
-  "url": "https://www.saskatchewan.ca/en/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan",
+  "url": "https://www.saskatchewan.ca/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Government of Saskatchewan, https://www.saskatchewan.ca/en/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan",
+  "geographyLabel": "Saskatchewan",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Saskatchewan, https://www.saskatchewan.ca/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
@@ -523,20 +1051,19 @@
  },
  {
   "id": "reg-ece-yt",
-  "title": "Apply for early childhood educator certification",
+  "title": "Apply for early childhood educator certification | Yukon.ca",
   "publisher": "Government of Yukon",
   "url": "https://yukon.ca/en/apply-early-childhood-educator-certification",
-  "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page updated 2026-08-13",
+  "geographyLabel": "Yukon",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Government of Yukon, https://yukon.ca/en/apply-early-childhood-educator-certification",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
-  "notes": [
-   "Automated request refused (HTTP 403); not worked around."
-  ],
-  "status": "partial"
+  "notes": [],
+  "status": "ok"
  },
  {
   "id": "reg-eng-apega",
@@ -545,7 +1072,8 @@
   "url": "https://www.apega.ca/apply/membership",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Association of Professional Engineers and Geoscientists of Alberta, https://www.apega.ca/apply/membership",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -560,7 +1088,8 @@
   "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "New Brunswick",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Engineers and Geoscientists New Brunswick (APEGNB), https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -575,7 +1104,8 @@
   "url": "https://www.apegs.ca/apply/about-registration-for-individuals",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Saskatchewan",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Association of Professional Engineers and Geoscientists of Saskatchewan, https://www.apegs.ca/apply/about-registration-for-individuals",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -590,7 +1120,8 @@
   "url": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Engineers Canada, https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -605,7 +1136,8 @@
   "url": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Engineers Canada, https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -620,7 +1152,8 @@
   "url": "https://www.egbc.ca",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page requested on 2026-12-10; refused automated access",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Engineers and Geoscientists British Columbia, https://www.egbc.ca",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -637,7 +1170,8 @@
   "url": "https://www.enggeomb.ca/IEP.html",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Manitoba",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Engineers Geoscientists Manitoba, https://www.enggeomb.ca/IEP.html",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -652,7 +1186,8 @@
   "url": "https://engineersnovascotia.ca/registration/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Nova Scotia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Engineers Nova Scotia, https://engineersnovascotia.ca/registration/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -667,7 +1202,8 @@
   "url": "https://www.engineerspei.com/node/403",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Prince Edward Island",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Engineers PEI, https://www.engineerspei.com/node/403",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -682,7 +1218,8 @@
   "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Quebec",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Ordre des ingénieurs du Québec, https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -697,7 +1234,8 @@
   "url": "https://pegnl.ca/applicants/",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Page read on 2026-12-10",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "geographyLabel": "Newfoundland and Labrador",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "attribution": "Source: Professional Engineers and Geoscientists Newfoundland and Labrador, https://pegnl.ca/applicants/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
@@ -707,29 +1245,1223 @@
  },
  {
   "id": "reg-eng-peo",
-  "title": "Professional Engineers Ontario (home page, as listed by Engineers Canada)",
+  "title": "Home | Professional Engineers Ontario",
   "publisher": "Professional Engineers Ontario",
-  "url": "http://www.peo.on.ca/",
-  "retrievedAt": "2026-12-10",
-  "referencePeriod": "Page requested on 2026-12-10; refused automated access",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
-  "attribution": "Source: Professional Engineers Ontario, http://www.peo.on.ca/",
+  "url": "https://www.peo.on.ca/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Professional Engineers Ontario, https://www.peo.on.ca/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-enreq",
+  "title": "Engineers Canada · Overview of the Licensing Process | Engineers Canada",
+  "publisher": "Engineers Canada",
+  "url": "https://engineerscanada.ca/become-an-engineer/overview-of-licensing-process",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Engineers Canada, https://engineerscanada.ca/become-an-engineer/overview-of-licensing-process",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-indtech",
+  "title": "Industrial Electrician - Skilled Trades Ontario",
+  "publisher": "Skilled Trades Ontario",
+  "url": "https://www.skilledtradesontario.ca/trade-information/industrial-electrician/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Skilled Trades Ontario, https://www.skilledtradesontario.ca/trade-information/industrial-electrician/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-lpna",
+  "title": "Canadian Council for Practical Nurse Regulators · Membership",
+  "publisher": "Canadian Council for Practical Nurse Regulators",
+  "url": "https://ccpnr.ca/about/membership/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council for Practical Nurse Regulators, https://ccpnr.ca/about/membership/",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],
   "notes": [
-   "Automated request refused (HTTP 403); not worked around."
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
   ],
-  "status": "partial"
+  "status": "ok"
  },
  {
+  "id": "reg-lpnb",
+  "title": "Become A LPN/RPN",
+  "publisher": "Canadian Council for Practical Nurse Regulators",
+  "url": "https://ccpnr.ca/become-a-lpn-rpn/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council for Practical Nurse Regulators, https://ccpnr.ca/become-a-lpn-rpn/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-mdfee",
+  "title": "Examination and service fees",
+  "publisher": "Medical Council of Canada",
+  "url": "https://mcc.ca/fees/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Medical Council of Canada, https://mcc.ca/fees/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-mdroute",
+  "title": "Pathways for international medical graduates",
+  "publisher": "Medical Council of Canada",
+  "url": "https://mcc.ca/credentials-and-services/pathways-to-licensure/pathways-for-international-medical-graduates/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Medical Council of Canada, https://mcc.ca/credentials-and-services/pathways-to-licensure/pathways-for-international-medical-graduates/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-mds",
+  "title": "Medical Council of Canada · Medical regulatory authorities",
+  "publisher": "Medical Council of Canada",
+  "url": "https://mcc.ca/about/partner-organizations/medical-regulatory-authorities/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Medical Council of Canada, https://mcc.ca/about/partner-organizations/medical-regulatory-authorities/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-mltfee",
+  "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Fees",
+  "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
+  "url": "https://camlpr.org/become-an-mlt/application-fees/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Alliance of Medical Laboratory Professionals Regulators, https://camlpr.org/become-an-mlt/application-fees/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-mltint",
+  "title": "Internationally and Non-Traditionally Educated Applicants",
+  "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
+  "url": "https://camlpr.org/become-an-mlt/internationally-educated-mlts-and-non-traditionally-educated-applicants/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Alliance of Medical Laboratory Professionals Regulators, https://camlpr.org/become-an-mlt/internationally-educated-mlts-and-non-traditionally-educated-applicants/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-mltm",
+  "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Member Organizations",
+  "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
+  "url": "https://camlpr.org/camlpr/member-organizations/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Alliance of Medical Laboratory Professionals Regulators, https://camlpr.org/camlpr/member-organizations/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-mltreg",
+  "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Registration and Employment",
+  "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
+  "url": "https://camlpr.org/become-an-mlt/registration-and-employment/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Alliance of Medical Laboratory Professionals Regulators, https://camlpr.org/become-an-mlt/registration-and-employment/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-napra",
+  "title": "National Association of Pharmacy Regulatory Authorities · Pharmacy Regulatory Authorities in Canada",
+  "publisher": "National Association of Pharmacy Regulatory Authorities",
+  "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities, https://www.napra.ca/resources/pharmacy-regulatory-authorities/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-noc-requirements",
+  "title": "Statistics Canada · NOC 2021 employment requirements (CSV, 5 MB)",
+  "publisher": "Statistics Canada",
+  "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "NOC 2021 Version 1.0",
+  "geographyLabel": "Canada",
+  "licence": "Statistics Canada Open Licence Agreement",
+  "attribution": "Source: Statistics Canada, https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-nps",
+  "title": "Nurse Practitioners",
+  "publisher": "Canadian Council of Registered Nurse Regulators",
+  "url": "https://www.ccrnr.ca/nurse-practitioners",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council of Registered Nurse Regulators, https://www.ccrnr.ca/nurse-practitioners",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-nt",
+  "title": "Professional Licensing | Health and Social Services",
+  "publisher": "Government of the Northwest Territories",
+  "url": "https://www.hss.gov.nt.ca/en/services/professional-licensing",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Northwest Territories",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of the Northwest Territories, https://www.hss.gov.nt.ca/en/services/professional-licensing",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-nu20",
+  "title": "Legislation Act, 2020, section 142",
+  "publisher": "Nunavut Department of Justice",
+  "url": "https://www.nunavutlegislation.ca/en/statutes/legislation-act-c15",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Nunavut Department of Justice, https://www.nunavutlegislation.ca/en/statutes/legislation-act-c15",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-nu24",
+  "title": "An Act to Amend the Dental Profession Act, 2024",
+  "publisher": "Nunavut Department of Justice",
+  "url": "https://www.nunavutlegislation.ca/en/statutes/dental-profession-act-act-amend-c7",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Nunavut Department of Justice, https://www.nunavutlegislation.ca/en/statutes/dental-profession-act-act-amend-c7",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-nu25",
+  "title": "Miscellaneous Statutes Amendment Act, 2025, section 10",
+  "publisher": "Nunavut Department of Justice",
+  "url": "https://www.nunavutlegislation.ca/en/statutes/miscellaneous-statutes-amendment-act-c15",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Nunavut Department of Justice, https://www.nunavutlegislation.ca/en/statutes/miscellaneous-statutes-amendment-act-c15",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-nuact",
+  "title": "Dental Profession Act, consolidation",
+  "publisher": "Nunavut Department of Justice",
+  "url": "https://www.nunavutlegislation.ca/en/consolidated-law/dental-profession-act-consolidation",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Nunavut Department of Justice, https://www.nunavutlegislation.ca/en/consolidated-law/dental-profession-act-consolidation",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "Nunavut flags subsequent amendments to this consolidation. Verify current requirements with the territorial authority."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-nuer",
+  "title": "Child Day Care Standards Regulations, Consolidation of | Legislation",
+  "publisher": "Nunavut Department of Justice",
+  "url": "https://www.nunavutlegislation.ca/en/consolidated-law/child-day-care-standards-regulations-consolidation",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Nunavut Department of Justice, https://www.nunavutlegislation.ca/en/consolidated-law/child-day-care-standards-regulations-consolidation",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "Nunavut flags subsequent amendments to this consolidation. Verify current requirements with the territorial authority."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-numn",
+  "title": "Psychologists Act, official consolidation",
+  "publisher": "Nunavut Department of Justice",
+  "url": "https://www.nunavutlegislation.ca/en/consolidated-law/psychologists-act-official-consolidation",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Consolidation current to June 11, 2026",
+  "geographyLabel": "Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Nunavut Department of Justice, https://www.nunavutlegislation.ca/en/consolidated-law/psychologists-act-official-consolidation",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-nursbc",
+  "title": "British Columbia College of Nurses and Midwives · Fees · LPN",
+  "publisher": "British Columbia College of Nurses and Midwives",
+  "url": "https://www.bccnm.ca/LPN/applications_registration/fees/Pages/Default.aspx",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: British Columbia College of Nurses and Midwives, https://www.bccnm.ca/LPN/applications_registration/fees/Pages/Default.aspx",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-octfee",
+  "title": "Ontario College of Teachers · Fees and Payments",
+  "publisher": "Ontario College of Teachers",
+  "url": "https://www.oct.ca/en-ca/becoming-a-teacher/fees-and-payments",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Ontario College of Teachers, https://www.oct.ca/en-ca/becoming-a-teacher/fees-and-payments",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-onteacher",
+  "title": "Ontario College of Teachers · Overview",
+  "publisher": "Ontario College of Teachers",
+  "url": "https://www.oct.ca/en-ca/becoming-a-teacher/requirements/internationally-educated-teachers/overview",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Ontario College of Teachers, https://www.oct.ca/en-ca/becoming-a-teacher/requirements/internationally-educated-teachers/overview",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ota",
+  "title": "Association of Canadian Occupational Therapy Regulatory Organizations · SEAS Fees",
+  "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
+  "url": "https://acotro-acore.org/seas/seas-fees/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Association of Canadian Occupational Therapy Regulatory Organizations, https://acotro-acore.org/seas/seas-fees/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-otf",
+  "title": "Association of Canadian Occupational Therapy Regulatory Organizations · Were You Educated Outside of Canada?",
+  "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
+  "url": "https://acotro-acore.org/registering-in-canada/were-you-educated-outside-of-canada/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Association of Canadian Occupational Therapy Regulatory Organizations, https://acotro-acore.org/registering-in-canada/were-you-educated-outside-of-canada/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-otl",
+  "title": "Association of Canadian Occupational Therapy Regulatory Organizations · Links",
+  "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
+  "url": "https://acotro-acore.org/links/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Association of Canadian Occupational Therapy Regulatory Organizations, https://acotro-acore.org/links/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-otsf",
+  "title": "SEAS Steps",
+  "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
+  "url": "https://acotro-acore.org/seas/seas-steps/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Association of Canadian Occupational Therapy Regulatory Organizations, https://acotro-acore.org/seas/seas-steps/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-pebtexam",
+  "title": "Pharmacy Examining Board of Canada · About the Examination - PEBC",
+  "publisher": "Pharmacy Examining Board of Canada",
+  "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-qualifying-examination/about-the-examination",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Pharmacy Examining Board of Canada, https://pebc.ca/pharmacy-technicians/pharmacy-technician-qualifying-examination/about-the-examination",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-pebtfees",
+  "title": "Pharmacy Examining Board of Canada · Examination Dates and Fees - PEBC",
+  "publisher": "Pharmacy Examining Board of Canada",
+  "url": "https://pebc.ca/general-informations/examination-dates-and-fees/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Pharmacy Examining Board of Canada, https://pebc.ca/general-informations/examination-dates-and-fees/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-pebtint",
+  "title": "Pharmacy Examining Board of Canada · Application - PEBC",
+  "publisher": "Pharmacy Examining Board of Canada",
+  "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-international-evaluation/application/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Pharmacy Examining Board of Canada, https://pebc.ca/pharmacy-technicians/pharmacy-technician-international-evaluation/application/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-peoapp",
+  "title": "Become a Professional Engineer | Professional Engineers Ontario",
+  "publisher": "Professional Engineers Ontario",
+  "url": "https://www.peo.on.ca/apply/become-professional-engineer",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Professional Engineers Ontario, https://www.peo.on.ca/apply/become-professional-engineer",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-ab",
+  "title": "International pharmacists · Alberta",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/alberta/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Alberta",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/alberta/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-bc",
+  "title": "International pharmacists · British Columbia",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/british-columbia/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/british-columbia/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-mb",
+  "title": "International pharmacists · Manitoba",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/manitoba/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Manitoba",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/manitoba/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-new-brunswick",
+  "title": "International pharmacists · New Brunswick",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/new-brunswick/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "New Brunswick",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/new-brunswick/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-nl",
+  "title": "International pharmacists · Newfoundland and Labrador",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/newfoundland-and-labrador/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Newfoundland and Labrador",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/newfoundland-and-labrador/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-nova-scotia",
+  "title": "International pharmacists · Nova Scotia",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/nova-scotia/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Nova Scotia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/nova-scotia/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-on",
+  "title": "International pharmacists · Ontario",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/ontario/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/ontario/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-pe",
+  "title": "International pharmacists · Prince Edward Island",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/prince-edward-island/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Prince Edward Island",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/prince-edward-island/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-qc",
+  "title": "International pharmacists · Quebec",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/quebec/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Quebec",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/quebec/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-sk",
+  "title": "International pharmacists · Saskatchewan",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/saskatchewan/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Saskatchewan",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/saskatchewan/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ph-territories",
+  "title": "International pharmacists · Territories (Northwest Territories, Nunavut & Yukon)",
+  "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
+  "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/territories-northwest-territories-nunavut-yukon/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Yukon, Northwest Territories and Nunavut",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada, https://www.pharmacistsgatewaycanada.ca/how-to-apply/territories-northwest-territories-nunavut-yukon/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-phlang",
+  "title": "Language Requirements - Pharmacists’ Gateway Canada",
+  "publisher": "National Association of Pharmacy Regulatory Authorities",
+  "url": "https://www.pharmacistsgatewaycanada.ca/before-you-start/language-requirements/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities, https://www.pharmacistsgatewaycanada.ca/before-you-start/language-requirements/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-physio",
+  "title": "Physiotherapy regulators by province and territory",
+  "publisher": "Canadian Alliance of Physiotherapy Regulators",
+  "url": "https://alliancept.org/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Alliance of Physiotherapy Regulators, https://alliancept.org/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-pltech",
+  "title": "Plumber - Skilled Trades Ontario",
+  "publisher": "Skilled Trades Ontario",
+  "url": "https://www.skilledtradesontario.ca/trade-information/plumber/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Skilled Trades Ontario, https://www.skilledtradesontario.ca/trade-information/plumber/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ptfee",
+  "title": "Canadian Alliance of Physiotherapy Regulators · Fees & Payment",
+  "publisher": "Canadian Alliance of Physiotherapy Regulators",
+  "url": "https://alliancept.org/new-comparability-pathway/how-to-apply/fees-payment/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Alliance of Physiotherapy Regulators, https://alliancept.org/new-comparability-pathway/how-to-apply/fees-payment/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ptreq",
+  "title": "Comparability Pathway: Assessment Requirements",
+  "publisher": "Canadian Alliance of Physiotherapy Regulators",
+  "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-assessment-requirements/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Alliance of Physiotherapy Regulators, https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-assessment-requirements/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-pttime",
+  "title": "Comparability Pathway: Timelines",
+  "publisher": "Canadian Alliance of Physiotherapy Regulators",
+  "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-timelines/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Alliance of Physiotherapy Regulators, https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-timelines/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-pya",
+  "title": "Canadian Psychology Regulatory Organizations",
+  "publisher": "Association of Canadian Psychology Regulatory Organizations",
+  "url": "https://acpro-aocrp.ca/about-acpro/canadian-psychology-regulatory-organizations/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Association of Canadian Psychology Regulatory Organizations, https://acpro-aocrp.ca/about-acpro/canadian-psychology-regulatory-organizations/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-pyfaq",
+  "title": "Association of Canadian Psychology Regulatory Organizations · FAQs",
+  "publisher": "Association of Canadian Psychology Regulatory Organizations",
+  "url": "https://acpro-aocrp.ca/internationally-educated-applicants/faqs/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Association of Canadian Psychology Regulatory Organizations, https://acpro-aocrp.ca/internationally-educated-applicants/faqs/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-pyint",
+  "title": "Association of Canadian Psychology Regulatory Organizations · Application Process",
+  "publisher": "Association of Canadian Psychology Regulatory Organizations",
+  "url": "https://acpro-aocrp.ca/internationally-educated-applicants/application-process/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Association of Canadian Psychology Regulatory Organizations, https://acpro-aocrp.ca/internationally-educated-applicants/application-process/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-pyreq",
+  "title": "Association of Canadian Psychology Regulatory Organizations · Jurisdictional Application Requirements",
+  "publisher": "Association of Canadian Psychology Regulatory Organizations",
+  "url": "https://acpro-aocrp.ca/internationally-educated-applicants/jurisdictional-application-requirements/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Association of Canadian Psychology Regulatory Organizations, https://acpro-aocrp.ca/internationally-educated-applicants/jurisdictional-application-requirements/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-redc",
+  "title": "Provincial and Territorial Apprenticeship and Certification Authorities",
+  "publisher": "Canadian Council of Directors of Apprenticeship",
+  "url": "https://red-seal.ca/eng/contact/contact.shtml",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council of Directors of Apprenticeship, https://red-seal.ca/eng/contact/contact.shtml",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-rede",
+  "title": "Construction Electrician",
+  "publisher": "Canadian Council of Directors of Apprenticeship",
+  "url": "https://red-seal.ca/eng/trades/const-elect.shtml",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council of Directors of Apprenticeship, https://red-seal.ca/eng/trades/const-elect.shtml",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-redie",
+  "title": "Trade Equivalency Assessment - Skilled Trades Ontario",
+  "publisher": "Skilled Trades Ontario",
+  "url": "https://www.skilledtradesontario.ca/experienced-workers/trade-equivalency-assessment/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Skilled Trades Ontario, https://www.skilledtradesontario.ca/experienced-workers/trade-equivalency-assessment/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-redind",
+  "title": "Industrial Electrician",
+  "publisher": "Canadian Council of Directors of Apprenticeship",
+  "url": "https://red-seal.ca/eng/trades/indust-elect.shtml",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council of Directors of Apprenticeship, https://red-seal.ca/eng/trades/indust-elect.shtml",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-redp",
+  "title": "Plumber",
+  "publisher": "Canadian Council of Directors of Apprenticeship",
+  "url": "https://red-seal.ca/eng/trades/plumber.shtml",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council of Directors of Apprenticeship, https://red-seal.ca/eng/trades/plumber.shtml",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-redr",
+  "title": "Register for your Red Seal Examination",
+  "publisher": "Canadian Council of Directors of Apprenticeship",
+  "url": "https://red-seal.ca/eng/resources/register.shtml",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council of Directors of Apprenticeship, https://red-seal.ca/eng/resources/register.shtml",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-regabb",
+  "title": "British Columbia College of Nurses and Midwives · Internationally educated nurses",
+  "publisher": "British Columbia College of Nurses and Midwives",
+  "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "British Columbia",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: British Columbia College of Nurses and Midwives, https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-rnrules",
+  "title": "Registered Nurses",
+  "publisher": "Canadian Council of Registered Nurse Regulators",
+  "url": "https://www.ccrnr.ca/registered-nurses",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council of Registered Nurse Regulators, https://www.ccrnr.ca/registered-nurses",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-rns",
+  "title": "Canadian Council of Registered Nurse Regulators · Our Members",
+  "publisher": "Canadian Council of Registered Nurse Regulators",
+  "url": "https://www.ccrnr.ca/our-members",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Council of Registered Nurse Regulators, https://www.ccrnr.ca/our-members",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-roaci",
+  "title": "Regulatory Organizations of Architecture in Canada · Examination (ExAC)",
+  "publisher": "Regulatory Organizations of Architecture in Canada",
+  "url": "https://roac.ca/become-an-architect/examination-exac/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Regulatory Organizations of Architecture in Canada, https://roac.ca/become-an-architect/examination-exac/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-sktech",
+  "title": "Electrician - Construction and Maintenance - Skilled Trades Ontario",
+  "publisher": "Skilled Trades Ontario",
+  "url": "https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Ontario",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Skilled Trades Ontario, https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-swd",
+  "title": "Social work regulatory bodies",
+  "publisher": "Canadian Association of Social Workers",
+  "url": "https://www.casw-acts.ca/en/regulation-association-education/regulatory-bodies",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Association of Social Workers, https://www.casw-acts.ca/en/regulation-association-education/regulatory-bodies",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-swf",
+  "title": "International social work assessment FAQ",
+  "publisher": "Canadian Association of Social Workers",
+  "url": "https://www.casw-acts.ca/en/internationally-educated/assessment-international-credentials-questions-and-answers",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Canadian Association of Social Workers, https://www.casw-acts.ca/en/internationally-educated/assessment-international-credentials-questions-and-answers",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ti",
+  "title": "Get Certified to Teach - Pathways to Teach Canada",
+  "publisher": "Pathways to Teach Canada",
+  "url": "https://pathwaystoteach.ca/get-certified-to-teach",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Pathways to Teach Canada, https://pathwaystoteach.ca/get-certified-to-teach",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [
+   "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+  ],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ukn",
+  "title": "Pharmacy registration statistics by jurisdiction",
+  "publisher": "National Association of Pharmacy Regulatory Authorities",
+  "url": "https://www.napra.ca/resources/national-statistics/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "January 1, 2026",
+  "geographyLabel": "Canada",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: National Association of Pharmacy Regulatory Authorities, https://www.napra.ca/resources/national-statistics/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ykd",
+  "title": "Apply for a dentist licence | Yukon.ca",
+  "publisher": "Government of Yukon",
+  "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-dentist-licence",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page updated 2026-10-26",
+  "geographyLabel": "Yukon",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Yukon, https://yukon.ca/en/doing-business/professional-licensing/apply-dentist-licence",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ykp",
+  "title": "Apply for a physiotherapist certificate | Yukon.ca",
+  "publisher": "Government of Yukon",
+  "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-physiotherapist-certificate",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page updated 2025-09-11",
+  "geographyLabel": "Yukon",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Yukon, https://yukon.ca/en/doing-business/professional-licensing/apply-physiotherapist-certificate",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ykph",
+  "title": "Apply for a pharmacist licence | Yukon.ca",
+  "publisher": "Government of Yukon",
+  "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-pharmacist-licence",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page updated 2026-11-25",
+  "geographyLabel": "Yukon",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Yukon, https://yukon.ca/en/doing-business/professional-licensing/apply-pharmacist-licence",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ykpy",
+  "title": "Practice as a psychologist in the Yukon | Yukon.ca",
+  "publisher": "Government of Yukon",
+  "url": "https://yukon.ca/en/doing-business/professional-licensing/practice-psychologist-yukon",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page updated 2026-11-23",
+  "geographyLabel": "Yukon",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Yukon, https://yukon.ca/en/doing-business/professional-licensing/practice-psychologist-yukon",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ykteacher",
+  "title": "Apply for a Yukon teacher certificate | Yukon.ca",
+  "publisher": "Government of Yukon",
+  "url": "https://yukon.ca/en/employment/jobs-schools/apply-yukon-teacher-certificate",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page updated 2026-04-13",
+  "geographyLabel": "Yukon",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
+  "attribution": "Source: Government of Yukon, https://yukon.ca/en/employment/jobs-schools/apply-yukon-teacher-certificate",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "geographyLabel": "Canada",
   "id": "reg-cicic-dop",
   "title": "Directory of Occupational Profiles (search form; not queried)",
   "publisher": "Canadian Information Centre for International Credentials (CICIC)",
   "url": "https://www.cicic.ca/934/search_the_directory_of_occupational_profiles.canada",
   "retrievedAt": "2026-12-10",
   "referencePeriod": "Not queried",
-  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "licence": "Publisher website content. Short factual paraphrases with a link to the original page.",
   "notes": [
    "Dynamic search form; not queried in this pass. Listed as the pan-Canadian reference for future verification."
   ],

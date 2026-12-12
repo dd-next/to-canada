@@ -9,7 +9,7 @@ import json
 import shutil
 from pathlib import Path
 
-FEEDS = ("updates.json", "services", "lmia", "jobs.json")
+FEEDS = ("updates.json", "services", "lmia", "jobs.json", "manual-checks.json")
 REPORTS = ("freshness-checks.json", "refresh-status.json")
 
 

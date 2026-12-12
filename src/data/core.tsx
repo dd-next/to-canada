@@ -1,3 +1,4 @@
+import { supplementSources } from './supplementSources';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { DataManifest, MetricDef, Observation, Place, SourceRecord } from '../types/contract';
 import { loadJSON } from './api';
@@ -81,7 +82,7 @@ export function CoreProvider({ children }: { children: ReactNode }) {
       loadJSON<SourceRecord[]>('sources.json'),
     ]).then(
       ([manifest, places, metrics, observations, sources]) =>
-        setState({ status: 'ready', data: index(manifest, places, metrics, observations, sources) }),
+        setState({ status: 'ready', data: index(manifest, places, metrics, observations, [...sources, ...supplementSources]) }),
       (error: Error) => setState({ status: 'error', error }),
     );
   }, []);

@@ -1,4 +1,5 @@
 import type { FreshnessEntry, RefreshStatus, SourceCheck, SourceRecord } from '../../types/contract';
+import { checkLabels } from './checks';
 import { useCore } from '../../data/core';
 import { formatDate, formatPeriod, formatPopulationPeriod } from '../../lib/format';
 import tlac from '../../../pipeline/study/tlac-source.json';
@@ -48,7 +49,6 @@ function incidentLink(source: SourceRecord, url?: string): string | undefined {
 /** Check times describe publisher probes, never the age of the values themselves. */
 export function SourceChecks({ entries, refresh }: { entries: SourceCheck[]; refresh?: RefreshStatus }) {
   const { sourceById } = useCore();
-  const labels = { current: 'No newer release found', newer_available: 'New release available', static: 'Fixed reference vintage', unknown: 'Could not check source', failed: 'Source check failed', manual_update_required: 'Manual review required' };
   const issues = entries.filter((entry) => !['current', 'static', 'manual_update_required'].includes(entry.status));
   const manual = entries.filter((entry) => entry.status === 'manual_update_required').length;
   const reported = new Set(entries.map((entry) => entry.sourceId));
@@ -56,13 +56,15 @@ export function SourceChecks({ entries, refresh }: { entries: SourceCheck[]; ref
   return (
     <div className="source-checks">
       <h3 className="h3">Publisher checks and update issues</h3>
-      <p>Automatic checks compare supported releases. For manual and fixed sources the date records classification only. See the registry for the original retrieval date.</p>
+      <p>Automatic checks compare supported releases. Fixed editions can still receive corrections. A classification date alone records no successful release check. See the registry for the original retrieval date.</p>
       {missing.length > 0 && <details>
         <summary>{missing.length} registered sources have no check record</summary>
         <ul>{missing.map((source) => <li key={source.id}><a className="link" href={`#${source.id}`}>{source.title}</a></li>)}</ul>
       </details>}
-      {refresh?.status === 'error' && <div role="status">
-        <p>The update attempted on {formatDate(refresh.finishedAt)} failed. The previous validated snapshot is retained.</p>
+      {(refresh?.status === 'error' || refresh?.status === 'partial') && <div role="status">
+        <p>{refresh.status === 'partial'
+          ? `The update on ${formatDate(refresh.finishedAt)} was incomplete. See the checks and retained data below.`
+          : `The update attempted on ${formatDate(refresh.finishedAt)} failed. The previous validated snapshot is retained.`}</p>
         <ul>{refresh.errors.map((error, i) => <li key={error.step + i}>
           {error.step}{error.error && ' · ' + error.error}
           {error.sourceFailures?.map(failure => {
@@ -83,8 +85,9 @@ export function SourceChecks({ entries, refresh }: { entries: SourceCheck[]; ref
           {[...entries].sort((a, b) => Number(['current', 'static'].includes(a.status)) - Number(['current', 'static'].includes(b.status))).map((entry) => (
             <li key={entry.sourceId}>
               <a href={`#${entry.sourceId}`} className="link">{entry.title || entry.sourceId}</a>
-              <p><strong>{labels[entry.status]}</strong> · {['manual_update_required', 'static'].includes(entry.status) ? 'Classified' : 'Last checked'} {entry.checkedAt ? formatDate(entry.checkedAt) : 'not recorded'}{entry.lastSuccessfulCheckAt ? ` · Last successful check ${formatDate(entry.lastSuccessfulCheckAt)}` : ''}</p>
+              <p><strong>{checkLabels[entry.status]}</strong> · {entry.status === 'manual_update_required' || (entry.status === 'static' && !entry.latestRelease) ? 'Classified' : 'Last checked'} {entry.checkedAt ? formatDate(entry.checkedAt) : 'not recorded'}{entry.lastSuccessfulCheckAt ? ` · Last successful check ${formatDate(entry.lastSuccessfulCheckAt)}` : ''}</p>
               <p>{entry.note}</p>
+              {entry.comparisonUrl?.startsWith('https://www150.statcan.gc.ca/') && <a className="link" href={entry.comparisonUrl}>{entry.comparisonTitle}</a>}
             </li>
           ))}
         </ul>

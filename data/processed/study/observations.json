@@ -4005,7 +4005,7 @@
   "note": "Lower bound for matched schools. School locations from the 2026-11-23 DLI list are applied to all years. A person with a renewed permit can contribute in more than one month.",
   "bounds": {
    "low": 0,
-   "high": 835
+   "high": 1240
   },
   "firstMonth": "2025-10",
   "lastMonth": "2026-09",
@@ -4032,7 +4032,7 @@
   "note": "Lower bound for matched schools. School locations from the 2026-11-23 DLI list are applied to all years. Population estimate for the same geography in 2025: 133,765.",
   "bounds": {
    "low": 0.0,
-   "high": 6.242290584233544
+   "high": 9.269988412514484
   },
   "firstMonth": "2025-10",
   "lastMonth": "2026-09",
@@ -4075,8 +4075,8 @@
    "baseline": {
     "low": 0,
     "exclusiveHigh": 0,
-    "inclusiveLow": 1235,
-    "high": 1235,
+    "inclusiveLow": 2665,
+    "high": 2665,
     "suppressedCells": 0,
     "missingCells": 0,
     "flags": [
@@ -4088,8 +4088,8 @@
    "latest": {
     "low": 0,
     "exclusiveHigh": 0,
-    "inclusiveLow": 835,
-    "high": 835,
+    "inclusiveLow": 1240,
+    "high": 1240,
     "suppressedCells": 0,
     "missingCells": 0,
     "flags": [
@@ -4635,7 +4635,7 @@
    "preliminary",
    "rounded"
   ],
-  "note": "Lower bound for matched schools. School locations from the 2026-11-23 DLI list are applied to all years. A population estimate at this geography is unavailable.",
+  "note": "Lower bound for matched schools. School locations from the 2026-11-23 DLI list are applied to all years. Population estimate for the same geography in 2025: 8,612.",
   "bounds": {
    "low": null,
    "high": null
@@ -4644,9 +4644,9 @@
   "lastMonth": "2026-09",
   "directoryDate": "2026-11-23",
   "population": {
-   "value": null,
-   "period": null,
-   "sourceId": "statcan-17-10-0148-01"
+   "value": 8612.0,
+   "period": "2025",
+   "sourceId": "statcan-17-10-0155-01"
   }
  },
  {

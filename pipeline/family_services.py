@@ -49,9 +49,12 @@ def snapshot():
     if len(dates) != 1:
         raise ValueError("Inconsistent school extract dates")
     ahs = json.loads(fetch(HOSPITALS))
-    if ahs.get("exceededTransferLimit"):
+    if ahs.get("exceededTransferLimit") or not ahs.get("features"):
         raise ValueError("Incomplete AHS hospital layer")
     ab_hospitals = [feature["attributes"] for feature in ahs["features"]]
+    if not all(any(provider["SERVICE_TYPE_DESC"] == service for provider in care)
+               for service in ("Licensed Group", "Licensed Family")):
+        raise ValueError("Missing licensed child care category")
     places = {}
     for place in json.loads((ROOT / "src/data/municipalities.json").read_text()):
         key, city = place["id"], place["name"]
@@ -69,6 +72,12 @@ def snapshot():
             places[key] = dict(schools=len(selected), childcare=None, hospitals=names)
     if places.keys() != BC | AB or not all(row["schools"] for row in places.values()):
         raise ValueError("Check municipality and school matches")
+    if any(not places[key]["childcare"] for key in BC):
+        raise ValueError("Review loss of licensed child care coverage")
+    if any(not places[key]["hospitals"] for key in AB):
+        raise ValueError("Review missing Alberta hospital coverage")
+    if any(not isinstance(name, str) or not name.strip() for row in places.values() for name in row["hospitals"]):
+        raise ValueError("Review unnamed hospital")
     return dict(retrieved=date.today().isoformat(), bcSchools=school_date, bcCare=care_date,
                 bcHospitals=hospital_date, abSchools=dates.pop(), abSchoolsUrl=SCHOOLS, places=places)
 

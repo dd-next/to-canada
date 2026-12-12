@@ -4,6 +4,8 @@ import type { StudentBudgetData } from '../types/study-costs';
 import { buildModel, type Scenario } from '../components/budget/scenario';
 import { studentRates } from '../components/budget/studentRates';
 import { lookupOutlook } from '../lib/outlook';
+import stationDirectory from '../data/municipal-environment.json';
+import { municipalValue } from './shortlist';
 import { cityRankingReason } from '../lib/comparability';
 
 export const factors = ['budget', 'outlook', 'transit', 'winter'] as const;
@@ -46,8 +48,11 @@ export function findCities(core: CoreData, scenario: Scenario, weights: Weights,
       const o = obs?.get(id);
       return o && !cityRankingReason(o, place, core.metricById.get(id)) && Number.isFinite(o.value) && !o.flags?.some(f => ['too_unreliable', 'suppressed', 'not_available'].includes(f)) ? o : null;
     };
-    const transit = read('commute_transit_share');
-    const winter = read('clim_jan_mean_temp');
+    const transit = municipalValue(core, place, 'municipal_transit_share');
+    const station = stationDirectory.find(row => row.id === place.id)?.station;
+    const winter = station ? {
+      value: station.january, geo: { name: station.name }, period: '1991-2020', url: station.url,
+    } : read('clim_jan_mean_temp');
     const rating = scoreCity({
       budget: missing.length || (savingsAfterArrival !== null && savingsAfterArrival < 0) ? null
         : monthlyBalance === null ? (6000 - monthlySpending) / 5000 : (monthlyBalance + 1500) / 3000,

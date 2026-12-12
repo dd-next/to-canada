@@ -8,11 +8,11 @@
  */
 import type { Flag, GeoRef, MetricCategory, MetricDef, Observation, Occupation, Place, Unit, WageTable } from '../types/contract';
 import type { OutlookTable } from '../types/outlooks';
-import { LOW_EMPLOYMENT_NOTE, lookupOutlook, noOutlookReason } from './outlook';
+import { lookupOutlook, noOutlookReason } from './outlook';
 import { cityRankingReason, comparisonKey } from './comparability';
 import { cleanGeoName, englishGeoName, formatPeriod, geoQualifier, missingReason } from './format';
 
-export const CATEGORY_ORDER: MetricCategory[] = ['housing', 'work', 'cost', 'immigration', 'study', 'climate', 'people'];
+export const CATEGORY_ORDER: MetricCategory[] = ['housing', 'work', 'cost', 'immigration', 'study', 'climate', 'people', 'safety'];
 export const CATEGORY_LABELS: Record<MetricCategory, string> = {
   study: 'Study',
   housing: 'Housing',
@@ -21,6 +21,7 @@ export const CATEGORY_LABELS: Record<MetricCategory, string> = {
   immigration: 'Immigration',
   climate: 'Climate',
   people: 'People',
+  safety: 'Safety',
 };
 
 /** Canonical order + short labels for dims.unitType (Canadian terms). */
@@ -219,6 +220,7 @@ export interface LayerDatum {
   /** National rank among comparable values for the layer's main period (1 = first in the default order). */
   rank?: number;
   comparisonKey?: string;
+  showStudyContext?: boolean;
 }
 
 export interface LayerData {
@@ -240,6 +242,8 @@ export interface LayerData {
 /** A partial school-location flow has a measured lower bound, displayed with a dashed outline. */
 export function mapValue(datum?: LayerDatum): number | null {
   if (datum?.flags.includes('partial_coverage')) return datum.shown;
+  // Include measured school markers across the directory. Different boundaries remain outside the ranking.
+  if (datum?.showStudyContext) return datum.shown;
   return datum?.value ?? null;
 }
 
@@ -255,6 +259,7 @@ function finalize(metric: MetricDef, data: Map<string, LayerDatum>, caveat?: str
     d.status = 'not_comparable';
     d.value = null;
     d.reason = 'Different geography or methodology — shown but not ranked';
+    if (metric.category === 'study') d.showStudyContext = true;
   }
   const periodCount = new Map<string, number>();
   for (const d of data.values()) if (d.value !== null && d.period) periodCount.set(d.period, (periodCount.get(d.period) ?? 0) + 1);
@@ -313,8 +318,29 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
     });
   }
   const layer = finalize(metric, data);
+  if (metric.id.startsWith('jvws_')) {
+    layer.caveat = 'Job vacancies and offered wages cover economic regions. Places in one region share its estimate. Pooled areas are excluded.';
+    for (const datum of data.values()) delete datum.rank;
+    layer.counts.ranked = 0;
+  }
+  if (metric.geoLevel === 'health_region') {
+    layer.caveat = 'Markers show the health region serving the principal municipality. Several places can share a region. Survey intervals can overlap.';
+    for (const datum of data.values()) delete datum.rank;
+    layer.counts.ranked = 0;
+  }
   if (metric.geoLevel === 'station') layer.caveat = 'Values compare reference stations. Stations can be outside the city or shared by several places.';
   if (metric.geoLevel === 'province') layer.caveat = 'Values compare provinces. Places in the same province share one result.';
+  if (metric.category === 'safety') {
+    // Several places can share one UCR geography. Avoid city ranks for regional figures.
+    for (const datum of layer.data.values()) delete datum.rank;
+    layer.counts.ranked = 0;
+    layer.measurementNote = metric.basis;
+    layer.caveat = metric.geoLevel === 'policing_cma'
+      ? 'Policing CMA boundaries can differ from census boundaries. Ottawa and Gatineau share one CMA. Possible undercounts are shown without colour.'
+      : 'Province or territory totals apply to all markers in the same jurisdiction.';
+  } else if (metric.id === 'study_dli_pgwp_count') {
+    layer.caveat = 'Each marker counts listed schools in its stated area. Municipalities and metro areas differ in size. Only the largest comparable group is ranked. Verify the specific program and campus with IRCC.';
+  }
   if (metric.id === 'study_permits_per_1000') {
     const populationYears = new Set<string>();
     const directoryDates = new Set<string>();
@@ -329,7 +355,7 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
       years && `Population estimates for July 1, ${years}.`,
       dates && `Campus locations from the DLI directory dated ${dates} are applied to all years.`,
     ].filter(Boolean).join(' ');
-    layer.caveat = 'Colour shows the lower bound at matched schools. Dashed coloured markers show partial ranges, which are excluded from the ranking.';
+    layer.caveat = 'Colour shows the lower bound at matched schools in the stated area. Only the largest comparable geography group is ranked. Dashed markers indicate partial ranges outside the ranking.';
   }
   return layer;
 }
@@ -430,7 +456,7 @@ export function buildWageLayer(table: WageTable, occupation: Pick<Occupation, 'n
         period: period,
         qualifier: er ? `Economic region: ${cleanGeoName(er.name)}` : null,
         reason: er
-          ? `Job Bank publishes no median wage for this occupation in ${cleanGeoName(er.name)} or ${p.geo.province.name}`
+          ? `This snapshot has no verified median wage for this occupation in ${cleanGeoName(er.name)} or ${p.geo.province.name}`
           : `No economic region is linked to ${p.name}. No provincial or territorial median is available for this occupation in ${p.geo.province.name}.`,
         flags: ['not_available'],
       });
@@ -452,7 +478,7 @@ export function buildWageLayer(table: WageTable, occupation: Pick<Occupation, 'n
       comparisonKey: comparisonKey(metric, o),
       qualifier:
         c.fallback === 'province'
-          ? `Province-wide value (${cleanGeoName(c.geo.name)}) — ${er ? 'no economic-region wage' : 'no regional match'} · ${c.methodology ?? 'Method not recorded'}`
+          ? `Province-wide value (${cleanGeoName(c.geo.name)}) — ${er ? 'no economic-region wage in this snapshot' : 'no regional match'} · ${c.methodology ?? 'Method not recorded'}`
           : `Economic region: ${cleanGeoName(c.geo.name)} · ${c.methodology ?? 'Method not recorded'}`,
       reason: !c.referencePeriod || !c.methodology ? 'Per-record reference period or methodology is not recorded — not ranked' : 'Regional wage context — not ranked as a city value',
       flags,
@@ -525,9 +551,9 @@ export function buildOutlookLayer(table: OutlookTable, occupation: Pick<Occupati
       period: table.edition,
       comparisonKey: comparisonKey(metric, o),
       qualifier: province
-        ? `Province-wide rating (${englishGeoName(c.geo.name)}) — no economic-region rating`
+        ? `Province-wide rating (${englishGeoName(c.geo.name)}) — no economic-region rating in this snapshot`
         : `Economic region: ${englishGeoName(c.geo.name)}`,
-      reason: province ? `Province-wide rating stands in for an unrated region and may not reflect it — shown, not coloured. ${LOW_EMPLOYMENT_NOTE}` : null,
+      reason: province ? `Province-wide ratings may differ from local conditions. The map uses colour only for verified regional ratings.` : null,
       flags,
     });
   }

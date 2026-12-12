@@ -142,12 +142,12 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410044101",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/14100441-eng.zip",
   "releaseDate": "2026-09-15",
-  "retrievedAt": "2026-12-10T06:56:15+00:00",
+  "retrievedAt": "2026-12-12T11:28:23+00:00",
   "referencePeriod": "2022-Q3 to 2026-Q2 (quarterly)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 14-10-0441-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
   "transformations": [
-   "Selected the economic region of every place plus its province; kept 16 quarters (2022-Q3 to 2026-Q2) of job vacancies, payroll employees, job vacancy rate and average offered hourly wage with their quality indicators.",
+   "Selected individual economic regions with matching 2021 DGUIDs and their provinces. Excluded seven pooled geographies. Kept 16 quarters (2022-Q3 to 2026-Q2) of job vacancies, payroll employees, job vacancy rate and average offered hourly wage with their quality indicators.",
    "Placed each value on the place whose primary economic region it describes (flag regional_value); the survey does not publish cities."
   ],
   "notes": [
@@ -156,7 +156,7 @@
    "Quality indicators A (excellent) to E (use with caution) are kept; F (too unreliable to publish), suppressed (x) and not available (..) cells are stored as missing, never 0.",
    "Offered wage: the average hourly wage employers offer for vacant positions, excluding overtime, tips, commissions and bonuses. Where an employer advertises a range, or wages differ among vacancies for the same occupation, the lowest value is reported, so the average sits toward the low end of advertised pay. It can differ from the wage actually paid once the job is filled.",
    "Data for the second and third quarters of 2020 are unavailable (pandemic suspension); not part of the window shown here.",
-   "Statistics Canada combines some small economic regions in the survey for reliability; places in a combined region would show the combined estimate. None of our places is in one.",
+   "Statistics Canada pools some small economic regions for reliability. Seven pooled areas have no individual economic region DGUID and are excluded.",
    "The job vacancy rate is Statistics Canada's own: vacancies / (vacancies + payroll employees)."
   ],
   "status": "ok"
@@ -169,12 +169,12 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410044401",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/14100444-eng.zip",
   "releaseDate": "2026-09-15",
-  "retrievedAt": "2026-12-10T06:56:23+00:00",
+  "retrievedAt": "2026-12-12T11:29:28+00:00",
   "referencePeriod": "2026-Q2 (latest quarter used)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 14-10-0444-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
   "transformations": [
-   "Kept the latest quarter for the economic region of every place and its province, for every NOC 2021 level (unit group up to broad occupational category).",
+   "Kept the latest quarter for each matched individual economic region and its province, for every NOC 2021 level (unit group up to broad occupational category).",
    "For each NOC 2021 unit group in occupations.json chose the most detailed level with a published value: the unit group itself, else its parent minor group, sub-major group, major group or broad category; at each level the economic region is used before the province. The level and geography used are stored with every value and shown in the app.",
    "The vacancy count and the offered wage are each resolved on their own, because Statistics Canada often publishes the offered wage for a unit group whose vacancy count is too unreliable (and the other way round)."
   ],
@@ -184,9 +184,9 @@
    "Quality indicators A (excellent) to E (use with caution) are kept; F (too unreliable to publish), suppressed (x) and not available (..) cells are stored as missing, never 0.",
    "Offered wage: the average hourly wage employers offer for vacant positions, excluding overtime, tips, commissions and bonuses. Where an employer advertises a range, or wages differ among vacancies for the same occupation, the lowest value is reported, so the average sits toward the low end of advertised pay. It can differ from the wage actually paid once the job is filled.",
    "Data for the second and third quarters of 2020 are unavailable (pandemic suspension); not part of the window shown here.",
-   "Statistics Canada combines some small economic regions in the survey for reliability; places in a combined region would show the combined estimate. None of our places is in one.",
-   "Occupation-by-region combinations: 15,480. Vacancy count levels used: unit group 5,280, minor group 4,565, sub-major group 2,121, broad occupational category 1,567, major group 1,264. Offered wage levels used: unit group 8,203, minor group 4,046, sub-major group 1,312, broad occupational category 756, major group 616. Neither published at any level for 422 combinations (shown as missing).",
-   "8,373 vacancy counts and 6,533 offered wages are province-wide because the economic region has no published value at that level.",
+   "Statistics Canada pools some small economic regions for reliability. Seven pooled areas have no individual economic region DGUID and are excluded.",
+   "Occupation-by-region combinations: 28,380. Vacancy count levels used: unit group 9,863, minor group 8,991, sub-major group 4,262, broad occupational category 2,243, major group 2,222. Offered wage levels used: unit group 15,582, minor group 7,925, sub-major group 2,321, broad occupational category 1,075, major group 872. Neither published at any level for 455 combinations (shown as missing).",
+   "18,436 vacancy counts and 16,085 offered wages are province-wide because the economic region has no published value at that level.",
    "Published vacancy counts are multiples of 5 (rounded); a published 0 is an estimate that rounds to zero and is kept as published with its quality letter, not treated as missing.",
    "Only an average offered wage is published; there is no median offered wage and no occupation-level job vacancy rate or payroll count, so none is shown.",
    "Occupations are coded from employers' write-in job titles; incomplete descriptions can affect accuracy at the most detailed levels (Statistics Canada footnote)."

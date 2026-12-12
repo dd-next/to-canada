@@ -4,7 +4,7 @@ import type { Flag, MetricCategory } from '../../types/contract';
 import { CATEGORY_LABELS } from '../../lib/layers';
 import { provinceAbbr } from '../../lib/places';
 
-const DOMAINS: MetricCategory[] = ['housing', 'work', 'cost', 'climate', 'people', 'immigration', 'study'];
+const DOMAINS: MetricCategory[] = ['housing', 'work', 'cost', 'climate', 'people', 'immigration', 'study', 'safety'];
 const REGIONAL: Flag[] = ['regional_value', 'provincial_value', 'national_value', 'cma_wide', 'station_proxy'];
 type Status = 'filled' | 'partial' | 'regional' | 'missing';
 
@@ -31,7 +31,7 @@ function compute(core: CoreData) {
         const o = core.obsIndex.get(p.id)?.get(id);
         if (o && o.value !== null) {
           have++;
-          if (o.flags?.includes('partial_coverage')) limited++;
+          if (o.flags?.some(flag => flag === 'partial_coverage' || flag === 'incomplete_reporting')) limited++;
           const cityArea = ['cma', 'ca', 'cma_part', 'csd'].includes(o.geo.level);
           if (cityArea && !(o.flags ?? []).some((f) => REGIONAL.includes(f))) local++;
         }

@@ -11,6 +11,7 @@ export interface ProfessionPickerProps {
   onChange: (noc: string | null) => void;
   /** Coverage / qualifier line under the picker. */
   summary?: ReactNode;
+  compact?: boolean;
 }
 
 interface Indexed {
@@ -71,7 +72,7 @@ export function useOccupationSearch(occupations: Occupation[] | undefined) {
 }
 
 /** Profession lens: type-ahead over ~500 NOC occupations. */
-export function ProfessionPicker({ occupations, loading, error, noc, onChange, summary }: ProfessionPickerProps) {
+export function ProfessionPicker({ occupations, loading, error, noc, onChange, summary, compact }: ProfessionPickerProps) {
   const search = useOccupationSearch(occupations);
   const current = noc ? occupations?.find((o) => o.noc === noc) : undefined;
   const selected: ComboOption<Occupation> | null = current ? { key: current.noc, label: current.title, item: current, meta: `NOC ${current.noc}` } : null;
@@ -80,7 +81,7 @@ export function ProfessionPicker({ occupations, loading, error, noc, onChange, s
     <div className="profession">
       <Combobox
         label="Your profession"
-        placeholder={error ? 'Occupation list unavailable' : count ? `Search ${count} occupations or a NOC code` : 'Loading occupations…'}
+        placeholder={error ? 'List unavailable' : compact && count ? 'Job or NOC' : count ? `Search ${count} occupations or a NOC code` : 'Loading occupations…'}
         search={search}
         selected={selected}
         onSelect={(o) => onChange(o ? o.key : null)}

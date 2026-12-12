@@ -1,0 +1,580 @@
+{
+  "plans": [
+    {
+      "year": 2024,
+      "start": "2024-01-22",
+      "end": "2025-01-21",
+      "maximum": 606250,
+      "issuance": 485000,
+      "newArrivals": null,
+      "extensions": null,
+      "regions": {
+        "AB": {
+          "spaces": 40894,
+          "target": 24537
+        },
+        "BC": {
+          "spaces": 83000,
+          "target": 49800
+        },
+        "MB": {
+          "spaces": 18652,
+          "target": 9140
+        },
+        "NB": {
+          "spaces": 14651,
+          "target": 5567
+        },
+        "NL": {
+          "spaces": 3153,
+          "target": 1419
+        },
+        "NT": {
+          "spaces": 333,
+          "target": 200
+        },
+        "NS": {
+          "spaces": 20378,
+          "target": 7744
+        },
+        "NU": {
+          "spaces": 333,
+          "target": 200
+        },
+        "ON": {
+          "spaces": 235000,
+          "target": 141000
+        },
+        "PE": {
+          "spaces": 2312,
+          "target": 1202
+        },
+        "QC": {
+          "spaces": 117917,
+          "target": 43629
+        },
+        "SK": {
+          "spaces": 15054,
+          "target": 7226
+        },
+        "YT": {
+          "spaces": 417,
+          "target": 250
+        },
+        "CA": {
+          "spaces": 552095,
+          "target": 291914
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "start": "2025-01-22",
+      "end": "2025-12-31",
+      "maximum": 550162,
+      "issuance": 437000,
+      "newArrivals": null,
+      "extensions": null,
+      "regions": {
+        "AB": {
+          "spaces": 47338,
+          "target": 32660,
+          "graduate": 5256,
+          "other": 42082
+        },
+        "BC": {
+          "spaces": 76087,
+          "target": 53589,
+          "graduate": 28333,
+          "other": 47754
+        },
+        "MB": {
+          "spaces": 18591,
+          "target": 10021,
+          "graduate": 1980,
+          "other": 16611
+        },
+        "NB": {
+          "spaces": 14785,
+          "target": 6430,
+          "graduate": 3112,
+          "other": 11673
+        },
+        "NL": {
+          "spaces": 9182,
+          "target": 4664,
+          "graduate": 2648,
+          "other": 6534
+        },
+        "NT": {
+          "spaces": 705,
+          "target": 220,
+          "graduate": 0,
+          "other": 705
+        },
+        "NS": {
+          "spaces": 18602,
+          "target": 8297,
+          "graduate": 4191,
+          "other": 14411
+        },
+        "NU": {
+          "spaces": 0,
+          "target": 220,
+          "graduate": 0,
+          "other": 0
+        },
+        "ON": {
+          "spaces": 181590,
+          "target": 116740,
+          "graduate": 32579,
+          "other": 149011
+        },
+        "PE": {
+          "spaces": 2435,
+          "target": 1250,
+          "graduate": 391,
+          "other": 2044
+        },
+        "QC": {
+          "spaces": 162742,
+          "target": 72977,
+          "graduate": 38786,
+          "other": 123956
+        },
+        "SK": {
+          "spaces": 17641,
+          "target": 8869,
+          "graduate": 2791,
+          "other": 14850
+        },
+        "YT": {
+          "spaces": 464,
+          "target": 339,
+          "graduate": 1,
+          "other": 463
+        },
+        "CA": {
+          "spaces": 550162,
+          "target": 316276,
+          "graduate": 120068,
+          "other": 430094
+        }
+      }
+    },
+    {
+      "year": 2026,
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "maximum": 309670,
+      "issuance": 408000,
+      "newArrivals": 155000,
+      "extensions": 253000,
+      "regions": {
+        "AB": {
+          "spaces": 32271,
+          "target": 21582
+        },
+        "BC": {
+          "spaces": 32596,
+          "target": 24786
+        },
+        "MB": {
+          "spaces": 11196,
+          "target": 6534
+        },
+        "NB": {
+          "spaces": 8004,
+          "target": 3726
+        },
+        "NL": {
+          "spaces": 5507,
+          "target": 2358
+        },
+        "NT": {
+          "spaces": 785,
+          "target": 198
+        },
+        "NS": {
+          "spaces": 8480,
+          "target": 4680
+        },
+        "NU": {
+          "spaces": 0,
+          "target": 180
+        },
+        "ON": {
+          "spaces": 104780,
+          "target": 70074
+        },
+        "PE": {
+          "spaces": 1376,
+          "target": 774
+        },
+        "QC": {
+          "spaces": 93069,
+          "target": 39474
+        },
+        "SK": {
+          "spaces": 11349,
+          "target": 5436
+        },
+        "YT": {
+          "spaces": 257,
+          "target": 198
+        },
+        "CA": {
+          "spaces": 309670,
+          "target": 180000
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "start": "2027-01-01",
+      "end": "2027-12-31",
+      "maximum": 309670,
+      "issuance": 403000,
+      "newArrivals": 150000,
+      "extensions": 253000,
+      "regions": {
+        "AB": {
+          "spaces": 32271,
+          "target": null
+        },
+        "BC": {
+          "spaces": 32596,
+          "target": null
+        },
+        "MB": {
+          "spaces": 11196,
+          "target": null
+        },
+        "NB": {
+          "spaces": 8004,
+          "target": null
+        },
+        "NL": {
+          "spaces": 5507,
+          "target": null
+        },
+        "NT": {
+          "spaces": 785,
+          "target": null
+        },
+        "NS": {
+          "spaces": 8480,
+          "target": null
+        },
+        "NU": {
+          "spaces": 0,
+          "target": null
+        },
+        "ON": {
+          "spaces": 104780,
+          "target": null
+        },
+        "PE": {
+          "spaces": 1376,
+          "target": null
+        },
+        "QC": {
+          "spaces": 93069,
+          "target": null
+        },
+        "SK": {
+          "spaces": 11349,
+          "target": null
+        },
+        "YT": {
+          "spaces": 257,
+          "target": null
+        },
+        "CA": {
+          "spaces": 309670,
+          "target": null
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "period": "2023",
+      "processed": 860410,
+      "arrivals": null,
+      "holders": 994660
+    },
+    {
+      "period": "2024",
+      "processed": 578780,
+      "arrivals": 292830,
+      "holders": 928175
+    },
+    {
+      "period": "2025",
+      "processed": 281745,
+      "arrivals": 114900,
+      "holders": 687645
+    },
+    {
+      "period": "Jan–Sep 2026",
+      "processed": 164680,
+      "arrivals": 83110,
+      "holders": 562325
+    }
+  ],
+  "approximateIssued2025": 403600,
+  "sources": [
+    {
+      "id": "ircc-allocations-2024",
+      "title": "2024 international student cap and allocations",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2024/04/minister-miller-issues-statement-on-international-student-allocations-for-provinces-and-territories.html",
+      "referencePeriod": "2024",
+      "geographyLabel": "Canada, provinces and territories",
+      "transformations": [
+        "Read final application spaces and separately published permit projections for Canada, provinces and territories."
+      ],
+      "notes": [
+        "The national allocation exceeds the sum of the final provincial and territorial rows by one.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T10:59:48+00:00",
+      "sha256": "79923946cc645841430cd29bc4ad82e627fec5ac228cafefd2ed0bd0a52a86f4",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2024-04-05"
+    },
+    {
+      "id": "gazette-study-cap-2024",
+      "title": "Canada Gazette · 2024 study permit ministerial instructions",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://gazette.gc.ca/rp-pr/p1/2024/2024-02-03/html/notice-avis-eng.html",
+      "referencePeriod": "2024-01-22 to 2025-01-21",
+      "geographyLabel": "Canada",
+      "transformations": [
+        "Read the national maximum for applications accepted for processing."
+      ],
+      "notes": [
+        "The instructions exempt certain applicants. An intake ceiling does not measure applications received.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T11:01:47+00:00",
+      "sha256": "52eb88167bb26beb513ffce10a27d57f08557e8735f689245e2687a6b54ed15b",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2024-02-03"
+    },
+    {
+      "id": "ircc-allocations-2025",
+      "title": "2025 international student cap and allocations",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/2025-provincial-territorial-allocations-under-international-student-cap.html",
+      "referencePeriod": "2025",
+      "geographyLabel": "Canada, provinces and territories",
+      "transformations": [
+        "Read final application spaces and separately published permit projections for Canada, provinces and territories."
+      ],
+      "notes": [
+        "The target table totals 316,276. The accompanying text says 316,267.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T10:59:08+00:00",
+      "sha256": "6d3c849f94f406b3e7e041411f559e969536d6325f03891667556f059a89a837",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2025-01-24"
+    },
+    {
+      "id": "gazette-study-cap-2025",
+      "title": "Canada Gazette · 2025 study permit ministerial instructions",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://gazette.gc.ca/rp-pr/p1/2025/2025-01-18/html/notice-avis-eng.html",
+      "referencePeriod": "2025-01-22 to 2025-12-31",
+      "geographyLabel": "Canada",
+      "transformations": [
+        "Read the national maximum for applications accepted for processing."
+      ],
+      "notes": [
+        "The instructions exempt certain applicants. An intake ceiling does not measure applications received.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T11:01:47+00:00",
+      "sha256": "5b01b805279cff9c0fda1abdf8d0f8315ac1844139d34ff30ab3abea8a326dd5",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2025-01-18"
+    },
+    {
+      "id": "ircc-allocations-2026",
+      "title": "2026 international student cap and allocations",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/2026-provincial-territorial-allocations-under-international-student-cap.html",
+      "referencePeriod": "2026",
+      "geographyLabel": "Canada, provinces and territories",
+      "transformations": [
+        "Read final application spaces and separately published permit projections for Canada, provinces and territories."
+      ],
+      "notes": [
+        "Nunavut has no allocated spaces despite a published issuance target.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T10:59:08+00:00",
+      "sha256": "d933d39d00b77205863f1660f8a559cb65e0f3b629d2e6a6ef8908668060138e",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2025-11-25"
+    },
+    {
+      "id": "gazette-study-cap-2026",
+      "title": "Canada Gazette · 2026 study permit ministerial instructions",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://gazette.gc.ca/rp-pr/p1/2025/2025-12-20/html/notice-avis-eng.html",
+      "referencePeriod": "2026-01-01 to 2026-12-31",
+      "geographyLabel": "Canada",
+      "transformations": [
+        "Read the national maximum for applications accepted for processing."
+      ],
+      "notes": [
+        "The instructions exempt certain applicants. An intake ceiling does not measure applications received.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T11:02:07+00:00",
+      "sha256": "fe91d30d8f9ec29ea996857b60c8650033b3f84062466faeb1c4f2c3b524912e",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2025-12-20"
+    },
+    {
+      "id": "ircc-allocations-2027",
+      "title": "2027 international student cap and allocations",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/2027-provincial-territorial-allocations-international-student-cap.html",
+      "referencePeriod": "2027",
+      "geographyLabel": "Canada, provinces and territories",
+      "transformations": [
+        "Read final application spaces and separately published permit projections for Canada, provinces and territories."
+      ],
+      "notes": [
+        "The notice gives no jurisdiction-level issuance targets.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T10:58:45+00:00",
+      "sha256": "03707c082267d1046ed326bae38eea0f6d92fea4fb11ba71c7979803a616f627",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2026-12-01"
+    },
+    {
+      "id": "ircc-study-processed",
+      "title": "New study permit applications processed by IRCC",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
+      "referencePeriod": "January 2023 to September 2026",
+      "geographyLabel": "Canada",
+      "transformations": [
+        "Use the national Total row and annual columns in persons. The final year is partial."
+      ],
+      "notes": [
+        "Includes approved, refused and withdrawn cases. Counts are rounded to five. Processing may follow submission in a previous year.",
+        "Weekly content verification. Changes require manual review.",
+        "The edition date records the catalogue update. The workbook cites October 6, 2026 as its data source date."
+      ],
+      "retrievedAt": "2026-12-12T11:00:41+00:00",
+      "sha256": "ae1811c11f9e8279c67285563d80641e61e96b68061ddcd5ac289d19e94ad96c",
+      "licence": "Open Government Licence – Canada",
+      "releaseDate": "2026-11-17",
+      "downloadUrl": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/Open%20Data%20-%20OPS%20SP%20Processed%20en.xlsx",
+      "datasetModified": "2026-11-17T12:53:26.713014"
+    },
+    {
+      "id": "ircc-student-arrivals",
+      "title": "Student arrivals and people holding a study permit in Canada",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data/immigration-stats/students-workers.html",
+      "referencePeriod": "December 2023 to September 2026",
+      "geographyLabel": "Canada",
+      "transformations": [
+        "Read annual arrivals and separate month-end counts of study permit holders for Canada."
+      ],
+      "notes": [
+        "Arrivals exclude extensions and asylum claimants. Stocks exclude asylum claimants, protected persons and related groups.",
+        "Weekly content verification. Changes require manual review.",
+        "First published 2025-08-22. The edition date records the latest update."
+      ],
+      "retrievedAt": "2026-12-12T11:00:41+00:00",
+      "sha256": "0b6fc7c694adba0df40b4dce5701c06431c344d615f38878ed5c8e7f9640bc4e",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2026-11-17"
+    },
+    {
+      "id": "ircc-permits-issued-2025",
+      "title": "International students · briefing for May 4, 2026",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-may-04-2026/international-students.html",
+      "referencePeriod": "2025",
+      "geographyLabel": "Canada",
+      "transformations": [
+        "Use IRCC’s approximate national count of permits issued."
+      ],
+      "notes": [
+        "Includes new arrivals and extensions. Separate from the count of individual holders.",
+        "Weekly content verification. Changes require manual review.",
+        "First published 2026-09-02. The edition date records the latest update."
+      ],
+      "retrievedAt": "2026-12-12T11:00:11+00:00",
+      "sha256": "e636428e38f595362c3b11857e9fbc246388eb058cbc491d52efbe396922d776",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2026-09-04"
+    },
+    {
+      "id": "ircc-study-cap-impacts",
+      "title": "Student cap impacts on institutions · briefing for May 28, 2026",
+      "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cow-may-28-2026/student-cap-impacts-institutions.html",
+      "referencePeriod": "2024 and 2025",
+      "geographyLabel": "Canada",
+      "transformations": [
+        "Check whether all available spaces were used across Canada."
+      ],
+      "notes": [
+        "The briefing gives no count of unused spaces.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T11:00:12+00:00",
+      "sha256": "b5184d37a35c9e95edb23600bafa00ae159e0a2af749bfd4838ee3e696066f82",
+      "licence": "Government of Canada website terms and conditions",
+      "releaseDate": "2026-09-25"
+    },
+    {
+      "id": "bc-study-attestation",
+      "title": "International education · provincial attestation letters",
+      "publisher": "Government of British Columbia",
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/post-secondary-education/international-education",
+      "referencePeriod": "April 2025 guidance",
+      "geographyLabel": "British Columbia",
+      "transformations": [
+        "Identify how students obtain a letter in British Columbia."
+      ],
+      "notes": [
+        "Check current federal exemptions separately.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T10:58:23+00:00",
+      "sha256": "12f262f55f0477de4216efa136c66002657b08deca84b2fed4039009c16a8d40",
+      "licence": "Provincial website terms",
+      "releaseDate": "2025-04-23"
+    },
+    {
+      "id": "mb-study-attestation",
+      "title": "Manitoba’s provincial attestation letters for new international students",
+      "publisher": "Manitoba Advanced Education and Training",
+      "url": "https://www.edu.gov.mb.ca/ie/study/att_letters.html",
+      "referencePeriod": "Undated guidance on the 2024 process",
+      "geographyLabel": "Manitoba",
+      "transformations": [
+        "Identify who provides a letter in Manitoba."
+      ],
+      "notes": [
+        "Use only for delivery instructions. Federal exemption rules have changed.",
+        "Weekly content verification. Changes require manual review."
+      ],
+      "retrievedAt": "2026-12-12T11:02:07+00:00",
+      "sha256": "621718893a2476ca65befe4cf7a1085c234453c23f83cb7680a391f5b298006e",
+      "licence": "Provincial website terms"
+    }
+  ]
+}

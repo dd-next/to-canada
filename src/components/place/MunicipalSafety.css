@@ -1,0 +1,25 @@
+.safety .ppanel {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.safety .seg__opt {
+  white-space: normal;
+  min-width: 0;
+}
+.safety__figures > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-2);
+  padding-block: var(--s-2);
+  border-bottom: var(--rule-hair);
+}
+.safety__figures dt {
+  font-weight: var(--weight-heading);
+}
+.safety__figures .num {
+  font-size: var(--fs-lg);
+}
+.safety__figures .ppanel__note {
+  grid-column: 1 / -1;
+}

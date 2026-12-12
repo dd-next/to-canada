@@ -98,7 +98,7 @@ def fetch(
                 age_days = (time.time() - path.stat().st_mtime) / 86400
                 if max_age_days is None or age_days < max_age_days:
                     return path
-            last_err: Exception | None = None
+            last_err: Exception | str | None = None
             for attempt in range(retries):
                 try:
                     h = {"User-Agent": UA, **(headers or {})}
@@ -142,7 +142,8 @@ def fetch(
                     Path(str(path) + ".error.json").unlink(missing_ok=True)
                     return path
                 except (requests.RequestException, FetchError) as e:  # bounded retry
-                    last_err = e
+                    # Redirected asset URLs can contain signed query strings in proxy errors.
+                    last_err = type(e).__name__ if isinstance(e, requests.RequestException) else e
                     if isinstance(e, FetchError) and "HTTP 4" in str(e) and "HTTP 429" not in str(e):
                         break
                     if attempt + 1 < retries:

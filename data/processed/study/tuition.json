@@ -1,7 +1,7 @@
 {
  "sourceId": "statcan-37-10-0045-01",
  "sourceUpdated": "2026-09-16",
- "retrievedAt": "2026-12-10T20:00:02+00:00",
+ "retrievedAt": "2026-12-12T10:42:03+00:00",
  "priceBasis": "Current dollars",
  "geographies": {
   "CA": {
@@ -82,7 +82,7 @@
   "statcan-37-10-0045-01": {
    "sourceUpdated": "2026-09-16",
    "releaseTime": "2026-09-16T08:30",
-   "retrievedAt": "2026-12-10T20:00:02+00:00",
+   "retrievedAt": "2026-12-12T10:42:03+00:00",
    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710004501",
    "latestPeriod": "2026/2027",
    "preliminaryPeriods": [
@@ -92,7 +92,7 @@
   "statcan-37-10-0005-01": {
    "sourceUpdated": "2026-09-16",
    "releaseTime": "2026-09-16T08:30",
-   "retrievedAt": "2026-12-10T20:00:02+00:00",
+   "retrievedAt": "2026-12-12T10:44:03+00:00",
    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000501",
    "latestPeriod": "2026/2027",
    "preliminaryPeriods": [
@@ -102,7 +102,7 @@
   "statcan-37-10-0006-01": {
    "sourceUpdated": "2026-09-16",
    "releaseTime": "2026-09-16T08:30",
-   "retrievedAt": "2026-12-10T20:00:03+00:00",
+   "retrievedAt": "2026-12-12T10:44:04+00:00",
    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000601",
    "latestPeriod": "2026/2027",
    "preliminaryPeriods": [

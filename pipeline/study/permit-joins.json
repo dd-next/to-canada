@@ -1,6 +1,24 @@
 {
-  "reviewedOn": "2026-12-10",
+  "reviewedOn": "2026-12-12",
   "institutionNames": [
+    {
+      "province": "ON",
+      "workbookName": "Confederation College of Applied Arts and Technology",
+      "directoryName": "Confederation College",
+      "dliNumber": "O19376986752",
+      "reason": "The college’s Board of Governors policy GP-2 spells out the full legal name used in the workbook. The Ontario DLI record groups the Thunder Bay, Dryden, Fort Frances, Geraldton and Kenora campuses.",
+      "evidenceUrl": "https://cdn.sanity.io/files/ci2ld4sd/production/c7fe7f9d5d5513c3865d0b24aa13cd5485250efc.pdf",
+      "sourceId": "study-confederation-governance"
+    },
+    {
+      "province": "MB",
+      "workbookName": "Steinbach Bible College",
+      "directoryName": "Steinbach Bible College (Steinbach Bible College Inc.)",
+      "dliNumber": "O19208275702",
+      "reason": "IRCC lists the exact workbook name before a parenthetical repeat with the corporate suffix. The Manitoba listing identifies a single DLI and a single city, Steinbach.",
+      "evidenceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
+      "sourceId": "ircc-dli"
+    },
     {
       "province": "ON",
       "workbookName": "Seneca College of Applied Arts and Technology",
@@ -321,6 +339,15 @@
     }
   ],
   "sources": [
+    {
+      "id": "study-confederation-governance",
+      "title": "GP-2 Board Job Description",
+      "publisher": "Confederation College",
+      "url": "https://cdn.sanity.io/files/ci2ld4sd/production/c7fe7f9d5d5513c3865d0b24aa13cd5485250efc.pdf",
+      "reviewedRetrievedAt": "2026-12-12T10:53:10+00:00",
+      "reviewedSha256": "dfa9971fdade181d7bcfe8a380d6c7e34bcda9c7defcef90e4ca180695f9be61",
+      "transformation": "The college’s official Board of Governors policy names Confederation College of Applied Arts and Technology. Use the matching Ontario DLI once in each affected campus area’s upper bound."
+    },
     {
       "id": "study-seneca-governance",
       "title": "Governance",

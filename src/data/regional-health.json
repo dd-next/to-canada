@@ -1,0 +1,2544 @@
+{
+  "areas": {
+    "1020": {
+      "name": "Eastern–Urban Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 29.2,
+        "low": 13.3,
+        "value": 20.1
+      },
+      "physicians": 141.5,
+      "provider": {
+        "caution": false,
+        "high": 89.4,
+        "low": 74.8,
+        "value": 83.3
+      }
+    },
+    "1021": {
+      "name": "Eastern–Rural Zone",
+      "nextDay": {
+        "caution": true,
+        "high": 42.2,
+        "low": 18.3,
+        "value": 28.8
+      },
+      "physicians": 87.1,
+      "provider": {
+        "caution": false,
+        "high": 84,
+        "low": 63.8,
+        "value": 75.3
+      }
+    },
+    "1022": {
+      "name": "Central Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 18.6,
+        "low": 6.4,
+        "value": 11.1
+      },
+      "physicians": 115.6,
+      "provider": {
+        "caution": false,
+        "high": 84.2,
+        "low": 64.4,
+        "value": 75.7
+      }
+    },
+    "1023": {
+      "name": "Western Zone",
+      "nextDay": {
+        "caution": true,
+        "high": 36.3,
+        "low": 13,
+        "value": 22.6
+      },
+      "physicians": 137.3,
+      "provider": {
+        "caution": false,
+        "high": 84.6,
+        "low": 68.8,
+        "value": 77.7
+      }
+    },
+    "1024": {
+      "name": "Labrador–Grenfell Zone",
+      "nextDay": {
+        "caution": true,
+        "high": 71.1,
+        "low": 45.1,
+        "value": 58.7
+      },
+      "physicians": 98.7,
+      "provider": {
+        "caution": true,
+        "high": 34,
+        "low": 10.6,
+        "value": 19.8
+      }
+    },
+    "1100": {
+      "emergency": {
+        "p90": 8.1,
+        "partial": true
+      },
+      "name": "Health PEI",
+      "physicians": 120.4
+    },
+    "1201": {
+      "name": "Western Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 24.5,
+        "low": 12.8,
+        "value": 17.9
+      },
+      "physicians": 123.8,
+      "provider": {
+        "caution": false,
+        "high": 89,
+        "low": 78.7,
+        "value": 84.6
+      }
+    },
+    "1202": {
+      "name": "Northern Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 35.3,
+        "low": 19.3,
+        "value": 26.5
+      },
+      "physicians": 106.2,
+      "provider": {
+        "caution": false,
+        "high": 91.3,
+        "low": 78.7,
+        "value": 86.1
+      }
+    },
+    "1203": {
+      "name": "Eastern Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 18.8,
+        "low": 7.5,
+        "value": 12.1
+      },
+      "physicians": 125.8,
+      "provider": {
+        "caution": false,
+        "high": 89.8,
+        "low": 78.4,
+        "value": 85
+      }
+    },
+    "1204": {
+      "name": "Central Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 30.5,
+        "low": 16.7,
+        "value": 22.9
+      },
+      "physicians": 134.4,
+      "provider": {
+        "caution": false,
+        "high": 87.7,
+        "low": 76,
+        "value": 82.6
+      }
+    },
+    "1301": {
+      "name": "Zone 1 (Moncton Area)",
+      "nextDay": {
+        "caution": true,
+        "high": 43.7,
+        "low": 20.3,
+        "value": 30.8
+      },
+      "physicians": 130.9,
+      "provider": {
+        "caution": false,
+        "high": 87.4,
+        "low": 71.3,
+        "value": 80.6
+      }
+    },
+    "1302": {
+      "name": "Zone 2 (Saint John Area)",
+      "nextDay": {
+        "caution": false,
+        "high": 34.6,
+        "low": 17.9,
+        "value": 25.3
+      },
+      "physicians": 120.4,
+      "provider": {
+        "caution": false,
+        "high": 89.4,
+        "low": 76.2,
+        "value": 83.9
+      }
+    },
+    "1303": {
+      "name": "Zone 3 (Fredericton Area)",
+      "nextDay": {
+        "caution": false,
+        "high": 44.3,
+        "low": 24.8,
+        "value": 33.9
+      },
+      "physicians": 130.9,
+      "provider": {
+        "caution": false,
+        "high": 77.6,
+        "low": 59.3,
+        "value": 69.2
+      }
+    },
+    "1304": {
+      "name": "Zone 4 (Edmundston Area)",
+      "nextDay": {
+        "caution": true,
+        "high": 49.1,
+        "low": 19.7,
+        "value": 32.7
+      },
+      "physicians": 169.7,
+      "provider": {
+        "caution": true,
+        "high": 82.2,
+        "low": 56.2,
+        "value": 70.9
+      }
+    },
+    "1305": {
+      "name": "Zone 5 (Campbellton Area)",
+      "nextDay": {
+        "reason": "Suppressed",
+        "value": null
+      },
+      "physicians": 177.5,
+      "provider": {
+        "caution": true,
+        "high": 86.8,
+        "low": 64,
+        "value": 77.4
+      }
+    },
+    "1306": {
+      "name": "Zone 6 (Bathurst Area)",
+      "nextDay": {
+        "caution": true,
+        "high": 28.6,
+        "low": 6.9,
+        "value": 14.7
+      },
+      "physicians": 139.3,
+      "provider": {
+        "caution": false,
+        "high": 95.6,
+        "low": 83.1,
+        "value": 91.1
+      }
+    },
+    "1307": {
+      "name": "Zone 7 (Miramichi Area)",
+      "nextDay": {
+        "caution": true,
+        "high": 37.7,
+        "low": 11.1,
+        "value": 21.5
+      },
+      "physicians": 149.8,
+      "provider": {
+        "caution": true,
+        "high": 93.3,
+        "low": 75.5,
+        "value": 86.8
+      }
+    },
+    "2401": {
+      "emergency": {
+        "p90": 5.2,
+        "partial": false
+      },
+      "name": "Bas-Saint-Laurent Region",
+      "nextDay": {
+        "caution": false,
+        "high": 38.6,
+        "low": 21.6,
+        "value": 29.4
+      },
+      "physicians": 149.0,
+      "provider": {
+        "caution": false,
+        "high": 91.2,
+        "low": 83.5,
+        "value": 87.8
+      }
+    },
+    "2402": {
+      "emergency": {
+        "p90": 6.6,
+        "partial": false
+      },
+      "name": "Saguenay–Lac-Saint-Jean Region",
+      "nextDay": {
+        "caution": false,
+        "high": 30.1,
+        "low": 15,
+        "value": 21.6
+      },
+      "physicians": 151.9,
+      "provider": {
+        "caution": false,
+        "high": 87.7,
+        "low": 75.6,
+        "value": 82.5
+      }
+    },
+    "2403": {
+      "emergency": {
+        "p90": 5,
+        "partial": false
+      },
+      "name": "Capitale-Nationale Region",
+      "nextDay": {
+        "caution": false,
+        "high": 30,
+        "low": 17.8,
+        "value": 23.3
+      },
+      "physicians": 153.9,
+      "provider": {
+        "caution": false,
+        "high": 75.9,
+        "low": 65,
+        "value": 70.8
+      }
+    },
+    "2404": {
+      "emergency": {
+        "p90": 7.1,
+        "partial": false
+      },
+      "name": "Mauricie et Centre-du-Québec Region",
+      "nextDay": {
+        "caution": false,
+        "high": 32.2,
+        "low": 18.7,
+        "value": 24.9
+      },
+      "physicians": 119.6,
+      "provider": {
+        "caution": false,
+        "high": 83.2,
+        "low": 71.2,
+        "value": 77.8
+      }
+    },
+    "2405": {
+      "emergency": {
+        "p90": 8.2,
+        "partial": false
+      },
+      "name": "Estrie Region",
+      "nextDay": {
+        "caution": false,
+        "high": 33.9,
+        "low": 17.5,
+        "value": 24.8
+      },
+      "physicians": 133.1,
+      "provider": {
+        "caution": false,
+        "high": 78.5,
+        "low": 67.7,
+        "value": 73.5
+      }
+    },
+    "2406": {
+      "emergency": {
+        "p90": 6.4,
+        "partial": false
+      },
+      "name": "Montréal Region",
+      "nextDay": {
+        "caution": false,
+        "high": 28.2,
+        "low": 17.1,
+        "value": 22.2
+      },
+      "physicians": 143.1,
+      "provider": {
+        "caution": false,
+        "high": 69.4,
+        "low": 60.7,
+        "value": 65.2
+      }
+    },
+    "2407": {
+      "emergency": {
+        "p90": 10.6,
+        "partial": false
+      },
+      "name": "Outaouais Region",
+      "nextDay": {
+        "caution": false,
+        "high": 26.6,
+        "low": 13.7,
+        "value": 19.4
+      },
+      "physicians": 118.0,
+      "provider": {
+        "caution": false,
+        "high": 76.6,
+        "low": 65.7,
+        "value": 71.5
+      }
+    },
+    "2408": {
+      "emergency": {
+        "p90": 6.6,
+        "partial": false
+      },
+      "name": "Abitibi-Témiscamingue Region",
+      "nextDay": {
+        "caution": false,
+        "high": 42.1,
+        "low": 21.3,
+        "value": 30.8
+      },
+      "physicians": 171.3,
+      "provider": {
+        "caution": false,
+        "high": 84,
+        "low": 71.2,
+        "value": 78.3
+      }
+    },
+    "2409": {
+      "emergency": {
+        "p90": 7.1,
+        "partial": false
+      },
+      "name": "Côte-Nord Region",
+      "nextDay": {
+        "caution": false,
+        "high": 24.8,
+        "low": 9.6,
+        "value": 15.8
+      },
+      "physicians": 191.9,
+      "provider": {
+        "caution": false,
+        "high": 86,
+        "low": 71.2,
+        "value": 79.6
+      }
+    },
+    "2410": {
+      "emergency": {
+        "p90": null,
+        "partial": false
+      },
+      "name": "Nord-du-Québec Region",
+      "nextDay": {
+        "caution": true,
+        "high": 45.1,
+        "low": 22.7,
+        "value": 33
+      },
+      "physicians": 237.3,
+      "provider": {
+        "caution": false,
+        "high": 91.5,
+        "low": 74.7,
+        "value": 85
+      }
+    },
+    "2411": {
+      "emergency": {
+        "p90": 4.8,
+        "partial": false
+      },
+      "name": "Gaspésie–Îles-de-la-Madeleine Region",
+      "nextDay": {
+        "caution": true,
+        "high": 43,
+        "low": 19.7,
+        "value": 30.1
+      },
+      "physicians": 230.2,
+      "provider": {
+        "caution": false,
+        "high": 85.5,
+        "low": 75.9,
+        "value": 81.2
+      }
+    },
+    "2412": {
+      "emergency": {
+        "p90": 4.6,
+        "partial": false
+      },
+      "name": "Chaudière-Appalaches Region",
+      "nextDay": {
+        "caution": false,
+        "high": 31.8,
+        "low": 15.9,
+        "value": 22.9
+      },
+      "physicians": 107.1,
+      "provider": {
+        "caution": false,
+        "high": 76.8,
+        "low": 64.1,
+        "value": 70.8
+      }
+    },
+    "2413": {
+      "emergency": {
+        "p90": 9,
+        "partial": false
+      },
+      "name": "Laval Region",
+      "nextDay": {
+        "caution": false,
+        "high": 21,
+        "low": 10.4,
+        "value": 14.9
+      },
+      "physicians": 109.0,
+      "provider": {
+        "caution": false,
+        "high": 81.2,
+        "low": 70.9,
+        "value": 76.4
+      }
+    },
+    "2414": {
+      "emergency": {
+        "p90": 8.2,
+        "partial": false
+      },
+      "name": "Lanaudière Region",
+      "nextDay": {
+        "caution": false,
+        "high": 25.2,
+        "low": 13.8,
+        "value": 18.8
+      },
+      "physicians": 97.5,
+      "provider": {
+        "caution": false,
+        "high": 87.8,
+        "low": 78.2,
+        "value": 83.6
+      }
+    },
+    "2415": {
+      "emergency": {
+        "p90": 8.7,
+        "partial": false
+      },
+      "name": "Laurentides Region",
+      "nextDay": {
+        "caution": false,
+        "high": 26.9,
+        "low": 14.1,
+        "value": 19.7
+      },
+      "physicians": 114.0,
+      "provider": {
+        "caution": false,
+        "high": 76,
+        "low": 64.7,
+        "value": 70.6
+      }
+    },
+    "2416": {
+      "emergency": {
+        "p90": 9.9,
+        "partial": false
+      },
+      "name": "Montérégie Region",
+      "nextDay": {
+        "caution": false,
+        "high": 35.1,
+        "low": 21.6,
+        "value": 27.9
+      },
+      "physicians": 106.2,
+      "provider": {
+        "caution": false,
+        "high": 74.8,
+        "low": 66.7,
+        "value": 70.9
+      }
+    },
+    "2417": {
+      "name": "Nunavik Region",
+      "nextDay": {
+        "reason": "Not available",
+        "value": null
+      },
+      "physicians": 410.1,
+      "provider": {
+        "reason": "Not available",
+        "value": null
+      }
+    },
+    "2418": {
+      "name": "Terres-Cries-de-la-Baie-James Region",
+      "nextDay": {
+        "reason": "Not available",
+        "value": null
+      },
+      "physicians": 360.3,
+      "provider": {
+        "reason": "Not available",
+        "value": null
+      }
+    },
+    "3501": {
+      "emergency": {
+        "p90": 4.6,
+        "partial": false
+      },
+      "name": "West Region",
+      "nextDay": {
+        "caution": false,
+        "high": 30.8,
+        "low": 25.3,
+        "value": 28
+      },
+      "physicians": null,
+      "provider": {
+        "caution": false,
+        "high": 92.7,
+        "low": 89.7,
+        "value": 91.3
+      }
+    },
+    "3502": {
+      "emergency": {
+        "p90": 3.3,
+        "partial": false
+      },
+      "name": "Central Region",
+      "nextDay": {
+        "caution": false,
+        "high": 38.9,
+        "low": 31.1,
+        "value": 34.9
+      },
+      "physicians": null,
+      "provider": {
+        "caution": false,
+        "high": 91.8,
+        "low": 87.6,
+        "value": 89.9
+      }
+    },
+    "3503": {
+      "emergency": {
+        "p90": 3.6,
+        "partial": false
+      },
+      "name": "Toronto Region",
+      "nextDay": {
+        "caution": false,
+        "high": 42,
+        "low": 28.7,
+        "value": 35.1
+      },
+      "physicians": null,
+      "provider": {
+        "caution": false,
+        "high": 88.3,
+        "low": 79.4,
+        "value": 84.4
+      }
+    },
+    "3504": {
+      "emergency": {
+        "p90": 5.5,
+        "partial": false
+      },
+      "name": "East Region",
+      "nextDay": {
+        "caution": false,
+        "high": 28.5,
+        "low": 21.9,
+        "value": 25
+      },
+      "physicians": null,
+      "provider": {
+        "caution": false,
+        "high": 91.4,
+        "low": 87.7,
+        "value": 89.7
+      }
+    },
+    "3505": {
+      "emergency": {
+        "p90": 4.9,
+        "partial": false
+      },
+      "name": "North East Region",
+      "nextDay": {
+        "caution": false,
+        "high": 26.7,
+        "low": 17.4,
+        "value": 21.7
+      },
+      "physicians": null,
+      "provider": {
+        "caution": false,
+        "high": 88.2,
+        "low": 82.2,
+        "value": 85.5
+      }
+    },
+    "3506": {
+      "emergency": {
+        "p90": 3.4,
+        "partial": false
+      },
+      "name": "North West Region",
+      "nextDay": {
+        "caution": false,
+        "high": 24.5,
+        "low": 12.7,
+        "value": 17.8
+      },
+      "physicians": null,
+      "provider": {
+        "caution": false,
+        "high": 87.6,
+        "low": 75.9,
+        "value": 82.5
+      }
+    },
+    "4601": {
+      "emergency": {
+        "p90": 11.5,
+        "partial": false
+      },
+      "name": "Winnipeg–Churchill Health Region",
+      "nextDay": {
+        "caution": false,
+        "high": 38.2,
+        "low": 23.5,
+        "value": 30.4
+      },
+      "physicians": 130.7,
+      "provider": {
+        "caution": false,
+        "high": 91.2,
+        "low": 82.1,
+        "value": 87.3
+      }
+    },
+    "4602": {
+      "emergency": {
+        "p90": null,
+        "partial": false
+      },
+      "name": "Prairie Mountain Health Region",
+      "nextDay": {
+        "caution": false,
+        "high": 35.3,
+        "low": 17.9,
+        "value": 25.7
+      },
+      "physicians": 115.4,
+      "provider": {
+        "caution": false,
+        "high": 87.6,
+        "low": 76.4,
+        "value": 82.7
+      }
+    },
+    "4603": {
+      "emergency": {
+        "p90": null,
+        "partial": false
+      },
+      "name": "Interlake–Eastern Health Region",
+      "nextDay": {
+        "caution": false,
+        "high": 44.7,
+        "low": 23.8,
+        "value": 33.4
+      },
+      "physicians": 95.9,
+      "provider": {
+        "caution": false,
+        "high": 95.6,
+        "low": 88.6,
+        "value": 92.9
+      }
+    },
+    "4604": {
+      "emergency": {
+        "p90": 4.9,
+        "partial": true
+      },
+      "name": "Northern Health Region",
+      "nextDay": {
+        "caution": true,
+        "high": 40.4,
+        "low": 14.9,
+        "value": 25.6
+      },
+      "physicians": 114.5,
+      "provider": {
+        "caution": false,
+        "high": 81.8,
+        "low": 60,
+        "value": 72.2
+      }
+    },
+    "4605": {
+      "emergency": {
+        "p90": 6.5,
+        "partial": true
+      },
+      "name": "Southern Health Region",
+      "nextDay": {
+        "caution": false,
+        "high": 30,
+        "low": 16.2,
+        "value": 22.4
+      },
+      "physicians": 91.6,
+      "provider": {
+        "caution": false,
+        "high": 83.2,
+        "low": 68.7,
+        "value": 76.7
+      }
+    },
+    "4721": {
+      "emergency": {
+        "p90": null,
+        "partial": false
+      },
+      "name": "Far North Zone",
+      "nextDay": {
+        "reason": "Suppressed",
+        "value": null
+      },
+      "physicians": 108.2,
+      "provider": {
+        "reason": "Suppressed",
+        "value": null
+      }
+    },
+    "4722": {
+      "emergency": {
+        "p90": null,
+        "partial": false
+      },
+      "name": "North Central West Zone",
+      "nextDay": {
+        "caution": true,
+        "high": 54.6,
+        "low": 22.2,
+        "value": 36.9
+      },
+      "physicians": 96.7,
+      "provider": {
+        "caution": true,
+        "high": 89.9,
+        "low": 69.2,
+        "value": 81.7
+      }
+    },
+    "4723": {
+      "emergency": {
+        "p90": 3.7,
+        "partial": false
+      },
+      "name": "North Central East Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 41.1,
+        "low": 21,
+        "value": 30.1
+      },
+      "physicians": 102.9,
+      "provider": {
+        "caution": false,
+        "high": 90.2,
+        "low": 75.5,
+        "value": 84.2
+      }
+    },
+    "4724": {
+      "emergency": {
+        "p90": 5.5,
+        "partial": false
+      },
+      "name": "Saskatoon Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 37,
+        "low": 20.8,
+        "value": 28.2
+      },
+      "physicians": 125.8,
+      "provider": {
+        "caution": false,
+        "high": 90.6,
+        "low": 81,
+        "value": 86.5
+      }
+    },
+    "4725": {
+      "emergency": {
+        "p90": null,
+        "partial": false
+      },
+      "name": "South West Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 33.1,
+        "low": 16,
+        "value": 23.5
+      },
+      "physicians": 86.1,
+      "provider": {
+        "caution": false,
+        "high": 85.8,
+        "low": 71.8,
+        "value": 79.7
+      }
+    },
+    "4726": {
+      "emergency": {
+        "p90": null,
+        "partial": false
+      },
+      "name": "South East Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 27.2,
+        "low": 11.7,
+        "value": 18.2
+      },
+      "physicians": 63.5,
+      "provider": {
+        "caution": false,
+        "high": 88.8,
+        "low": 74.8,
+        "value": 82.9
+      }
+    },
+    "4727": {
+      "emergency": {
+        "p90": 5.8,
+        "partial": false
+      },
+      "name": "Regina Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 39.2,
+        "low": 20.1,
+        "value": 28.7
+      },
+      "physicians": 122.4,
+      "provider": {
+        "caution": false,
+        "high": 84.9,
+        "low": 69.8,
+        "value": 78.3
+      }
+    },
+    "4831": {
+      "name": "South Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 27.4,
+        "low": 15.2,
+        "value": 20.6
+      },
+      "provider": {
+        "caution": false,
+        "high": 91.6,
+        "low": 82.3,
+        "value": 87.7
+      }
+    },
+    "4832": {
+      "name": "Calgary Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 33.9,
+        "low": 24.8,
+        "value": 29.2
+      },
+      "provider": {
+        "caution": false,
+        "high": 93.8,
+        "low": 87.8,
+        "value": 91.2
+      }
+    },
+    "4833": {
+      "name": "Central Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 29.9,
+        "low": 18.7,
+        "value": 23.9
+      },
+      "provider": {
+        "caution": false,
+        "high": 89.3,
+        "low": 82.3,
+        "value": 86.2
+      }
+    },
+    "4834": {
+      "name": "Edmonton Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 30.9,
+        "low": 21.3,
+        "value": 25.8
+      },
+      "provider": {
+        "caution": false,
+        "high": 86.1,
+        "low": 79.7,
+        "value": 83.1
+      }
+    },
+    "4835": {
+      "name": "North Zone",
+      "nextDay": {
+        "caution": false,
+        "high": 41.9,
+        "low": 26.2,
+        "value": 33.6
+      },
+      "provider": {
+        "caution": false,
+        "high": 78.4,
+        "low": 68,
+        "value": 73.5
+      }
+    },
+    "4841": {
+      "emergency": {
+        "p90": 3.9,
+        "partial": false
+      },
+      "name": "Southwest Corridor",
+      "physicians": 106.5
+    },
+    "4842": {
+      "emergency": {
+        "p90": 4.5,
+        "partial": false
+      },
+      "name": "Southeast Corridor",
+      "physicians": 100.1
+    },
+    "4843": {
+      "emergency": {
+        "p90": 5.7,
+        "partial": false
+      },
+      "name": "Calgary Corridor",
+      "physicians": 138.2
+    },
+    "4844": {
+      "emergency": {
+        "p90": 4.3,
+        "partial": false
+      },
+      "name": "Central Corridor",
+      "physicians": 117.9
+    },
+    "4845": {
+      "emergency": {
+        "p90": 6.7,
+        "partial": false
+      },
+      "name": "Edmonton Corridor",
+      "physicians": 111.9
+    },
+    "4846": {
+      "emergency": {
+        "p90": 2.6,
+        "partial": false
+      },
+      "name": "Northwest Corridor",
+      "physicians": 91.4
+    },
+    "4847": {
+      "emergency": {
+        "p90": 3.2,
+        "partial": false
+      },
+      "name": "Northeast Corridor",
+      "physicians": 82.8
+    },
+    "5910": {
+      "emergency": {
+        "p90": null,
+        "partial": false
+      },
+      "name": "Interior Health",
+      "nextDay": {
+        "caution": false,
+        "high": 20.6,
+        "low": 11.7,
+        "value": 15.7
+      },
+      "provider": {
+        "caution": false,
+        "high": 86.9,
+        "low": 79.4,
+        "value": 83.5
+      }
+    },
+    "5911": {
+      "name": "East Kootenay HSDA",
+      "physicians": 192.9
+    },
+    "5912": {
+      "name": "Kootenay–Boundary HSDA",
+      "physicians": 190.3
+    },
+    "5913": {
+      "name": "Okanagan HSDA",
+      "physicians": 154.5
+    },
+    "5914": {
+      "name": "Thompson/Cariboo HSDA",
+      "physicians": 140.1
+    },
+    "5920": {
+      "emergency": {
+        "p90": 5.5,
+        "partial": false
+      },
+      "name": "Fraser Health",
+      "nextDay": {
+        "caution": false,
+        "high": 21.8,
+        "low": 13.9,
+        "value": 17.5
+      },
+      "provider": {
+        "caution": false,
+        "high": 90.7,
+        "low": 84.5,
+        "value": 87.9
+      }
+    },
+    "5921": {
+      "name": "Fraser East HSDA",
+      "physicians": 114.3
+    },
+    "5922": {
+      "name": "Fraser North HSDA",
+      "physicians": 106.5
+    },
+    "5923": {
+      "name": "Fraser South HSDA",
+      "physicians": 94.8
+    },
+    "5930": {
+      "emergency": {
+        "p90": 3.4,
+        "partial": true
+      },
+      "name": "Vancouver Coastal Health",
+      "nextDay": {
+        "caution": false,
+        "high": 23.5,
+        "low": 16,
+        "value": 19.5
+      },
+      "provider": {
+        "caution": false,
+        "high": 88.9,
+        "low": 82.7,
+        "value": 86.1
+      }
+    },
+    "5931": {
+      "name": "Richmond HSDA",
+      "physicians": 129.8
+    },
+    "5932": {
+      "name": "Vancouver HSDA",
+      "physicians": 184.6
+    },
+    "5933": {
+      "name": "North Shore/Coast Garibaldi HSDA",
+      "physicians": 188.7
+    },
+    "5940": {
+      "emergency": {
+        "p90": 5.6,
+        "partial": true
+      },
+      "name": "Island Health",
+      "nextDay": {
+        "caution": false,
+        "high": 27.9,
+        "low": 17.5,
+        "value": 22.3
+      },
+      "provider": {
+        "caution": false,
+        "high": 78.5,
+        "low": 70.7,
+        "value": 74.8
+      }
+    },
+    "5941": {
+      "name": "South Vancouver Island HSDA",
+      "physicians": 194.1
+    },
+    "5942": {
+      "name": "Central Vancouver Island HSDA",
+      "physicians": 156.7
+    },
+    "5943": {
+      "name": "North Vancouver Island HSDA",
+      "physicians": 221.2
+    },
+    "5950": {
+      "emergency": {
+        "p90": null,
+        "partial": false
+      },
+      "name": "Northern Health",
+      "nextDay": {
+        "caution": false,
+        "high": 22.9,
+        "low": 13.3,
+        "value": 17.6
+      },
+      "provider": {
+        "caution": false,
+        "high": 84.3,
+        "low": 74.8,
+        "value": 80
+      }
+    },
+    "5951": {
+      "name": "Northwest HSDA",
+      "physicians": 185.1
+    },
+    "5952": {
+      "name": "Northern Interior HSDA",
+      "physicians": 161.4
+    },
+    "5953": {
+      "name": "Northeast HSDA",
+      "physicians": 102.5
+    },
+    "6001": {
+      "emergency": {
+        "p90": 3.6,
+        "partial": false
+      },
+      "name": "Yukon",
+      "physicians": 159.5
+    },
+    "6101": {
+      "name": "Northwest Territories",
+      "physicians": 102.3
+    },
+    "6201": {
+      "name": "Nunavut",
+      "physicians": 52.6
+    }
+  },
+  "byCsd": {
+    "1001519": {
+      "region": [
+        "1020"
+      ]
+    },
+    "1005018": {
+      "region": [
+        "1023"
+      ]
+    },
+    "1006009": {
+      "region": [
+        "1022"
+      ]
+    },
+    "1006017": {
+      "region": [
+        "1022"
+      ]
+    },
+    "1007023": {
+      "region": [
+        "1021"
+      ]
+    },
+    "1010025": {
+      "region": [
+        "1024"
+      ]
+    },
+    "1010032": {
+      "region": [
+        "1024"
+      ]
+    },
+    "1101036": {
+      "region": [
+        "1100"
+      ]
+    },
+    "1102075": {
+      "region": [
+        "1100"
+      ]
+    },
+    "1103025": {
+      "region": [
+        "1100"
+      ]
+    },
+    "1202006": {
+      "region": [
+        "1201"
+      ]
+    },
+    "1206004": {
+      "region": [
+        "1201"
+      ]
+    },
+    "1206006": {
+      "region": [
+        "1201"
+      ]
+    },
+    "1207024": {
+      "region": [
+        "1201"
+      ]
+    },
+    "1209034": {
+      "region": [
+        "1201",
+        "1202",
+        "1204"
+      ]
+    },
+    "1210006": {
+      "region": [
+        "1202"
+      ]
+    },
+    "1211011": {
+      "region": [
+        "1202"
+      ]
+    },
+    "1214002": {
+      "region": [
+        "1203"
+      ]
+    },
+    "1301006": {
+      "region": [
+        "1302"
+      ]
+    },
+    "1307022": {
+      "region": [
+        "1301"
+      ]
+    },
+    "1309050": {
+      "region": [
+        "1307"
+      ]
+    },
+    "1310032": {
+      "region": [
+        "1303"
+      ]
+    },
+    "1313027": {
+      "region": [
+        "1304"
+      ]
+    },
+    "1314014": {
+      "region": [
+        "1305"
+      ]
+    },
+    "1315011": {
+      "region": [
+        "1306"
+      ]
+    },
+    "2403005": {
+      "region": [
+        "2411"
+      ]
+    },
+    "2410043": {
+      "region": [
+        "2401"
+      ]
+    },
+    "2423027": {
+      "region": [
+        "2403"
+      ]
+    },
+    "2436033": {
+      "region": [
+        "2404"
+      ]
+    },
+    "2437067": {
+      "region": [
+        "2404"
+      ]
+    },
+    "2443027": {
+      "region": [
+        "2405"
+      ]
+    },
+    "2449058": {
+      "region": [
+        "2404"
+      ]
+    },
+    "2466023": {
+      "region": [
+        "2406"
+      ]
+    },
+    "2481017": {
+      "region": [
+        "2407"
+      ]
+    },
+    "2486042": {
+      "region": [
+        "2408"
+      ]
+    },
+    "2489008": {
+      "region": [
+        "2408"
+      ]
+    },
+    "2494068": {
+      "region": [
+        "2402"
+      ]
+    },
+    "2496020": {
+      "region": [
+        "2409"
+      ]
+    },
+    "2497007": {
+      "region": [
+        "2409"
+      ]
+    },
+    "2499025": {
+      "region": [
+        "2410"
+      ]
+    },
+    "2499095": {
+      "region": [
+        "2417"
+      ]
+    },
+    "3501012": {
+      "region": [
+        "3504"
+      ]
+    },
+    "3506008": {
+      "region": [
+        "3504"
+      ]
+    },
+    "3507015": {
+      "region": [
+        "3504"
+      ]
+    },
+    "3510010": {
+      "region": [
+        "3504"
+      ]
+    },
+    "3512005": {
+      "region": [
+        "3504"
+      ]
+    },
+    "3515014": {
+      "region": [
+        "3504"
+      ]
+    },
+    "3520005": {
+      "region": [
+        "3503"
+      ]
+    },
+    "3523008": {
+      "region": [
+        "3501"
+      ]
+    },
+    "3525005": {
+      "region": [
+        "3501"
+      ]
+    },
+    "3530013": {
+      "region": [
+        "3501"
+      ]
+    },
+    "3531011": {
+      "region": [
+        "3501"
+      ]
+    },
+    "3537039": {
+      "region": [
+        "3501"
+      ]
+    },
+    "3538030": {
+      "region": [
+        "3501"
+      ]
+    },
+    "3539036": {
+      "region": [
+        "3501"
+      ]
+    },
+    "3542059": {
+      "region": [
+        "3501"
+      ]
+    },
+    "3543031": {
+      "region": [
+        "3502"
+      ]
+    },
+    "3543042": {
+      "region": [
+        "3502"
+      ]
+    },
+    "3543052": {
+      "region": [
+        "3502"
+      ]
+    },
+    "3548044": {
+      "region": [
+        "3505"
+      ]
+    },
+    "3553005": {
+      "region": [
+        "3505"
+      ]
+    },
+    "3556027": {
+      "region": [
+        "3505"
+      ]
+    },
+    "3557041": {
+      "region": [
+        "3505"
+      ]
+    },
+    "3557061": {
+      "region": [
+        "3505"
+      ]
+    },
+    "3558004": {
+      "region": [
+        "3506"
+      ]
+    },
+    "3559012": {
+      "region": [
+        "3506"
+      ]
+    },
+    "3560010": {
+      "region": [
+        "3506"
+      ]
+    },
+    "3560027": {
+      "region": [
+        "3506"
+      ]
+    },
+    "4602044": {
+      "region": [
+        "4605"
+      ]
+    },
+    "4607062": {
+      "region": [
+        "4602"
+      ]
+    },
+    "4609029": {
+      "region": [
+        "4605"
+      ]
+    },
+    "4611040": {
+      "region": [
+        "4601"
+      ]
+    },
+    "4617050": {
+      "region": [
+        "4602"
+      ]
+    },
+    "4621045": {
+      "region": [
+        "4604"
+      ]
+    },
+    "4622026": {
+      "region": [
+        "4604"
+      ]
+    },
+    "4623056": {
+      "region": [
+        "4601"
+      ]
+    },
+    "4701024": {
+      "region": [
+        "4726"
+      ]
+    },
+    "4706027": {
+      "region": [
+        "4727"
+      ]
+    },
+    "4707039": {
+      "region": [
+        "4725"
+      ]
+    },
+    "4708004": {
+      "region": [
+        "4725"
+      ]
+    },
+    "4709012": {
+      "region": [
+        "4726"
+      ]
+    },
+    "4711066": {
+      "region": [
+        "4724"
+      ]
+    },
+    "4715066": {
+      "region": [
+        "4723"
+      ]
+    },
+    "4716029": {
+      "region": [
+        "4722"
+      ]
+    },
+    "4718041": {
+      "region": [
+        "4721"
+      ]
+    },
+    "4801006": {
+      "alberta": [
+        "4831"
+      ],
+      "region": [
+        "4842"
+      ]
+    },
+    "4802012": {
+      "alberta": [
+        "4831"
+      ],
+      "region": [
+        "4841"
+      ]
+    },
+    "4802034": {
+      "alberta": [
+        "4831"
+      ],
+      "region": [
+        "4842"
+      ]
+    },
+    "4805026": {
+      "alberta": [
+        "4833"
+      ],
+      "region": [
+        "4844"
+      ]
+    },
+    "4806016": {
+      "alberta": [
+        "4832"
+      ],
+      "region": [
+        "4843"
+      ]
+    },
+    "4808011": {
+      "alberta": [
+        "4833"
+      ],
+      "region": [
+        "4844"
+      ]
+    },
+    "4810011": {
+      "alberta": [
+        "4833"
+      ],
+      "region": [
+        "4845"
+      ]
+    },
+    "4811061": {
+      "alberta": [
+        "4834"
+      ],
+      "region": [
+        "4845"
+      ]
+    },
+    "4812002": {
+      "alberta": [
+        "4835"
+      ],
+      "region": [
+        "4845"
+      ]
+    },
+    "4814019": {
+      "alberta": [
+        "4835"
+      ],
+      "region": [
+        "4845"
+      ]
+    },
+    "4815023": {
+      "alberta": [
+        "4832"
+      ],
+      "region": [
+        "4843"
+      ]
+    },
+    "4815033": {
+      "alberta": [
+        "4835"
+      ],
+      "region": [
+        "4845"
+      ]
+    },
+    "4815035": {
+      "alberta": [
+        "4832"
+      ],
+      "region": [
+        "4843"
+      ]
+    },
+    "4819012": {
+      "alberta": [
+        "4835"
+      ],
+      "region": [
+        "4846"
+      ]
+    },
+    "5901012": {
+      "bc": [
+        "5911"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5901022": {
+      "bc": [
+        "5911"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5903015": {
+      "bc": [
+        "5912"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5907041": {
+      "bc": [
+        "5913"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5909052": {
+      "bc": [
+        "5921"
+      ],
+      "region": [
+        "5920"
+      ]
+    },
+    "5915022": {
+      "bc": [
+        "5932"
+      ],
+      "region": [
+        "5930"
+      ]
+    },
+    "5917034": {
+      "bc": [
+        "5941"
+      ],
+      "region": [
+        "5940"
+      ]
+    },
+    "5921007": {
+      "bc": [
+        "5942"
+      ],
+      "region": [
+        "5940"
+      ]
+    },
+    "5921018": {
+      "bc": [
+        "5942"
+      ],
+      "region": [
+        "5940"
+      ]
+    },
+    "5923008": {
+      "bc": [
+        "5942"
+      ],
+      "region": [
+        "5940"
+      ]
+    },
+    "5923019": {
+      "bc": [
+        "5942"
+      ],
+      "region": [
+        "5940"
+      ]
+    },
+    "5923025": {
+      "bc": [
+        "5942"
+      ],
+      "region": [
+        "5940"
+      ]
+    },
+    "5924034": {
+      "bc": [
+        "5943"
+      ],
+      "region": [
+        "5940"
+      ]
+    },
+    "5926010": {
+      "bc": [
+        "5943"
+      ],
+      "region": [
+        "5940"
+      ]
+    },
+    "5927008": {
+      "bc": [
+        "5933"
+      ],
+      "region": [
+        "5930"
+      ]
+    },
+    "5929011": {
+      "bc": [
+        "5933"
+      ],
+      "region": [
+        "5930"
+      ]
+    },
+    "5931006": {
+      "bc": [
+        "5933"
+      ],
+      "region": [
+        "5930"
+      ]
+    },
+    "5931020": {
+      "bc": [
+        "5933"
+      ],
+      "region": [
+        "5930"
+      ]
+    },
+    "5933042": {
+      "bc": [
+        "5914"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5935010": {
+      "bc": [
+        "5913"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5937014": {
+      "bc": [
+        "5913"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5939007": {
+      "bc": [
+        "5911"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5939019": {
+      "bc": [
+        "5914"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5939032": {
+      "bc": [
+        "5914"
+      ],
+      "region": [
+        "5910"
+      ]
+    },
+    "5947012": {
+      "bc": [
+        "5951"
+      ],
+      "region": [
+        "5950"
+      ]
+    },
+    "5949011": {
+      "bc": [
+        "5951"
+      ],
+      "region": [
+        "5950"
+      ]
+    },
+    "5951043": {
+      "bc": [
+        "5951"
+      ],
+      "region": [
+        "5950"
+      ]
+    },
+    "5953023": {
+      "bc": [
+        "5952"
+      ],
+      "region": [
+        "5950"
+      ]
+    },
+    "5955014": {
+      "bc": [
+        "5953"
+      ],
+      "region": [
+        "5950"
+      ]
+    },
+    "5955034": {
+      "bc": [
+        "5953"
+      ],
+      "region": [
+        "5950"
+      ]
+    },
+    "6001003": {
+      "region": [
+        "6001"
+      ]
+    },
+    "6001009": {
+      "region": [
+        "6001"
+      ]
+    },
+    "6001018": {
+      "region": [
+        "6001"
+      ]
+    },
+    "6001029": {
+      "region": [
+        "6001"
+      ]
+    },
+    "6101017": {
+      "region": [
+        "6101"
+      ]
+    },
+    "6101036": {
+      "region": [
+        "6101"
+      ]
+    },
+    "6105001": {
+      "region": [
+        "6101"
+      ]
+    },
+    "6105016": {
+      "region": [
+        "6101"
+      ]
+    },
+    "6106023": {
+      "region": [
+        "6101"
+      ]
+    },
+    "6204003": {
+      "region": [
+        "6201"
+      ]
+    },
+    "6204020": {
+      "region": [
+        "6201"
+      ]
+    },
+    "6205015": {
+      "region": [
+        "6201"
+      ]
+    },
+    "6205017": {
+      "region": [
+        "6201"
+      ]
+    },
+    "6208073": {
+      "region": [
+        "6201"
+      ]
+    }
+  },
+  "checked": "2026-12-12",
+  "family": {
+    "2016A000210": {
+      "high": 90.9,
+      "low": 86.2,
+      "name": "Newfoundland and Labrador",
+      "value": 88.5
+    },
+    "2016A000211": {
+      "high": 91.9,
+      "low": 86.3,
+      "name": "Prince Edward Island",
+      "value": 89.1
+    },
+    "2016A000212": {
+      "high": 92.9,
+      "low": 88.8,
+      "name": "Nova Scotia",
+      "value": 90.9
+    },
+    "2016A000213": {
+      "high": 94.3,
+      "low": 91.3,
+      "name": "New Brunswick",
+      "value": 92.8
+    },
+    "2016A000224": {
+      "high": 77.2,
+      "low": 73.6,
+      "name": "Quebec",
+      "value": 75.4
+    },
+    "2016A000235": {
+      "high": 92.7,
+      "low": 90.6,
+      "name": "Ontario",
+      "value": 91.7
+    },
+    "2016A000246": {
+      "high": 86.7,
+      "low": 81.6,
+      "name": "Manitoba",
+      "value": 84.1
+    },
+    "2016A000247": {
+      "high": 83.2,
+      "low": 78.4,
+      "name": "Saskatchewan",
+      "value": 80.8
+    },
+    "2016A000248": {
+      "high": 83.3,
+      "low": 78.9,
+      "name": "Alberta",
+      "value": 81.1
+    },
+    "2016A000259": {
+      "high": 86.3,
+      "low": 81.8,
+      "name": "British Columbia",
+      "value": 84.0
+    }
+  },
+  "hospitals": {
+    "1001519": 4,
+    "1005018": 1,
+    "1006009": 1,
+    "1006017": 1,
+    "1007023": 1,
+    "1010025": 1,
+    "1010032": 1,
+    "1101036": 1,
+    "1102075": 3,
+    "1103025": 1,
+    "1202006": 1,
+    "1206004": 1,
+    "1206006": 1,
+    "1209034": 12,
+    "1210006": 1,
+    "1214002": 1,
+    "1301006": 4,
+    "1307022": 2,
+    "1309050": 1,
+    "1310032": 2,
+    "1313027": 1,
+    "1314014": 2,
+    "1315011": 1,
+    "2403005": 3,
+    "2410043": 2,
+    "2423027": 24,
+    "2436033": 5,
+    "2437067": 5,
+    "2443027": 8,
+    "2449058": 3,
+    "2466023": 88,
+    "2481017": 13,
+    "2486042": 2,
+    "2489008": 2,
+    "2494068": 5,
+    "2496020": 3,
+    "2497007": 3,
+    "2499025": 2,
+    "2499095": 1,
+    "3501012": 2,
+    "3506008": 10,
+    "3507015": 2,
+    "3510010": 4,
+    "3512005": 1,
+    "3515014": 1,
+    "3520005": 36,
+    "3523008": 2,
+    "3525005": 9,
+    "3530013": 2,
+    "3531011": 1,
+    "3537039": 4,
+    "3538030": 1,
+    "3539036": 7,
+    "3542059": 1,
+    "3543031": 1,
+    "3543042": 1,
+    "3543052": 1,
+    "3548044": 2,
+    "3553005": 3,
+    "3556027": 1,
+    "3557041": 1,
+    "3557061": 2,
+    "3558004": 2,
+    "3559012": 1,
+    "3560010": 1,
+    "3560027": 1,
+    "4602044": 1,
+    "4607062": 1,
+    "4609029": 1,
+    "4611040": 10,
+    "4617050": 1,
+    "4622026": 1,
+    "4623056": 1,
+    "4701024": 1,
+    "4706027": 3,
+    "4707039": 2,
+    "4708004": 1,
+    "4709012": 1,
+    "4711066": 5,
+    "4715066": 2,
+    "4716029": 3,
+    "4718041": 1,
+    "4801006": 2,
+    "4802012": 1,
+    "4802034": 1,
+    "4805026": 1,
+    "4806016": 7,
+    "4808011": 2,
+    "4810011": 1,
+    "4811061": 10,
+    "4812002": 1,
+    "4814019": 1,
+    "4815023": 1,
+    "4815033": 1,
+    "4815035": 1,
+    "4819012": 2,
+    "5901012": 1,
+    "5901022": 1,
+    "5903015": 1,
+    "5907041": 1,
+    "5909052": 3,
+    "5915022": 11,
+    "5917034": 2,
+    "5921007": 1,
+    "5923008": 1,
+    "5923025": 1,
+    "5924034": 1,
+    "5926010": 1,
+    "5927008": 1,
+    "5931006": 1,
+    "5933042": 1,
+    "5935010": 1,
+    "5937014": 1,
+    "5939007": 1,
+    "5939019": 1,
+    "5939032": 1,
+    "5947012": 1,
+    "5949011": 1,
+    "5951043": 1,
+    "5953023": 1,
+    "5955014": 1,
+    "5955034": 1,
+    "6001003": 1,
+    "6001009": 1,
+    "6001029": 1,
+    "6101017": 1,
+    "6105001": 1,
+    "6105016": 1,
+    "6106023": 1,
+    "6204003": 1,
+    "6205017": 1,
+    "6208073": 1
+  },
+  "regular": {
+    "2011S050524505": {
+      "high": 85.5,
+      "low": 79.3,
+      "name": "Ottawa-Gatineau, Quebec part",
+      "value": 82.6
+    },
+    "2011S050535505": {
+      "high": 89.5,
+      "low": 84.7,
+      "name": "Ottawa-Gatineau, Ontario part",
+      "value": 87.3
+    },
+    "2016A000260": {
+      "high": 82.4,
+      "low": 72.0,
+      "name": "Yukon",
+      "value": 77.6
+    },
+    "2016A000261": {
+      "high": 64.3,
+      "low": 53.0,
+      "name": "Northwest Territories",
+      "value": 58.8
+    },
+    "2016A000262": {
+      "high": 49.5,
+      "low": 34.0,
+      "name": "Nunavut",
+      "value": 41.5
+    },
+    "2016S050310001": {
+      "high": 92.6,
+      "low": 88.4,
+      "name": "St. John's, Newfoundland and Labrador",
+      "value": 90.7
+    },
+    "2016S050312205": {
+      "high": 88.4,
+      "low": 83.7,
+      "name": "Halifax, Nova Scotia",
+      "value": 86.2
+    },
+    "2016S050313305": {
+      "high": 93.9,
+      "low": 88.8,
+      "name": "Moncton, New Brunswick",
+      "value": 91.7
+    },
+    "2016S050313310": {
+      "high": 95.4,
+      "low": 90.8,
+      "name": "Saint John, New Brunswick",
+      "value": 93.5
+    },
+    "2016S050324408": {
+      "high": 87.7,
+      "low": 78.7,
+      "name": "Saguenay, Quebec",
+      "value": 83.7
+    },
+    "2016S050324421": {
+      "high": 80.0,
+      "low": 74.9,
+      "name": "Québec, Quebec",
+      "value": 77.6
+    },
+    "2016S050324433": {
+      "high": 81.3,
+      "low": 72.9,
+      "name": "Sherbrooke, Quebec",
+      "value": 77.4
+    },
+    "2016S050324442": {
+      "high": 90.3,
+      "low": 81.8,
+      "name": "Trois-Rivières, Quebec",
+      "value": 86.6
+    },
+    "2016S050324462": {
+      "high": 76.0,
+      "low": 73.0,
+      "name": "Montréal, Quebec",
+      "value": 74.5
+    },
+    "2016S050335521": {
+      "high": 91.6,
+      "low": 82.7,
+      "name": "Kingston, Ontario",
+      "value": 87.8
+    },
+    "2016S050335529": {
+      "high": 91.6,
+      "low": 83.3,
+      "name": "Peterborough, Ontario",
+      "value": 88.1
+    },
+    "2016S050335532": {
+      "high": 95.0,
+      "low": 90.0,
+      "name": "Oshawa, Ontario",
+      "value": 92.9
+    },
+    "2016S050335535": {
+      "high": 90.6,
+      "low": 88.4,
+      "name": "Toronto, Ontario",
+      "value": 89.6
+    },
+    "2016S050335537": {
+      "high": 94.7,
+      "low": 90.2,
+      "name": "Hamilton, Ontario",
+      "value": 92.8
+    },
+    "2016S050335539": {
+      "high": 91.9,
+      "low": 86.3,
+      "name": "St. Catharines-Niagara, Ontario",
+      "value": 89.4
+    },
+    "2016S050335541": {
+      "high": 91.2,
+      "low": 85.9,
+      "name": "Kitchener-Cambridge-Waterloo, Ontario",
+      "value": 88.8
+    },
+    "2016S050335543": {
+      "high": 96.2,
+      "low": 91.7,
+      "name": "Brantford, Ontario",
+      "value": 94.4
+    },
+    "2016S050335550": {
+      "high": 95.4,
+      "low": 88.8,
+      "name": "Guelph, Ontario",
+      "value": 92.8
+    },
+    "2016S050335555": {
+      "high": 92.1,
+      "low": 87.3,
+      "name": "London, Ontario",
+      "value": 90.0
+    },
+    "2016S050335559": {
+      "high": 92.5,
+      "low": 85.2,
+      "name": "Windsor, Ontario",
+      "value": 89.4
+    },
+    "2016S050335568": {
+      "high": 96.1,
+      "low": 88.2,
+      "name": "Barrie, Ontario",
+      "value": 93.1
+    },
+    "2016S050335580": {
+      "high": 93.9,
+      "low": 87.2,
+      "name": "Greater Sudbury, Ontario",
+      "value": 91.1
+    },
+    "2016S050335595": {
+      "high": 91.1,
+      "low": 84.5,
+      "name": "Thunder Bay, Ontario",
+      "value": 88.2
+    },
+    "2016S050346602": {
+      "high": 90.0,
+      "low": 86.7,
+      "name": "Winnipeg, Manitoba",
+      "value": 88.4
+    },
+    "2016S050347705": {
+      "high": 88.7,
+      "low": 82.9,
+      "name": "Regina, Saskatchewan",
+      "value": 86.0
+    },
+    "2016S050347725": {
+      "high": 89.1,
+      "low": 83.9,
+      "name": "Saskatoon, Saskatchewan",
+      "value": 86.7
+    },
+    "2016S050348825": {
+      "high": 92.5,
+      "low": 89.6,
+      "name": "Calgary, Alberta",
+      "value": 91.2
+    },
+    "2016S050348835": {
+      "high": 89.0,
+      "low": 85.9,
+      "name": "Edmonton, Alberta",
+      "value": 87.5
+    },
+    "2016S050359915": {
+      "high": 90.7,
+      "low": 80.0,
+      "name": "Kelowna, British Columbia",
+      "value": 86.2
+    },
+    "2016S050359932": {
+      "high": 90.4,
+      "low": 81.0,
+      "name": "Abbotsford-Mission, British Columbia",
+      "value": 86.4
+    },
+    "2016S050359933": {
+      "high": 84.8,
+      "low": 81.8,
+      "name": "Vancouver, British Columbia",
+      "value": 83.4
+    },
+    "2016S050359935": {
+      "high": 78.1,
+      "low": 71.4,
+      "name": "Victoria, British Columbia",
+      "value": 74.9
+    }
+  }
+}

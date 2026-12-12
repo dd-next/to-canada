@@ -1,7 +1,7 @@
 {
  "sourceId": "statcan-37-10-0045-01",
  "sourceUpdated": "2026-09-16",
- "retrievedAt": "2026-12-10T20:00:02+00:00",
+ "retrievedAt": "2026-12-12T10:42:03+00:00",
  "priceBasis": "Current dollars",
  "period": "2026/2027",
  "byProvince": {
@@ -227,34 +227,34 @@
    "sourceId": "ircc-study-policy-fees",
    "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
    "sourceUpdated": "2026-12-01",
-   "retrievedAt": "2026-12-10T19:32:17+00:00",
+   "retrievedAt": "2026-12-12T10:42:06+00:00",
    "status": "ok",
    "needsReview": false,
-   "reviewDue": "2027-03-10"
+   "reviewDue": "2027-03-12"
   },
   "funds": {
    "sourceId": "ircc-study-policy-funds",
    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
    "sourceUpdated": "2026-08-28",
-   "retrievedAt": "2026-12-10T19:32:16+00:00",
+   "retrievedAt": "2026-12-12T10:42:04+00:00",
    "status": "ok",
    "needsReview": false,
-   "reviewDue": "2027-03-10"
+   "reviewDue": "2027-03-12"
   },
   "work": {
    "sourceId": "ircc-study-policy-work",
    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
    "sourceUpdated": "2026-04-15",
-   "retrievedAt": "2026-12-10T19:32:16+00:00",
+   "retrievedAt": "2026-12-12T10:42:04+00:00",
    "status": "ok",
    "needsReview": false,
-   "reviewDue": "2027-03-10"
+   "reviewDue": "2027-03-12"
   },
   "biometrics": {
    "sourceId": "ircc-study-biometrics",
    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/biometrics/need-biometrics.html",
    "sourceUpdated": "2026-11-19",
-   "retrievedAt": "2026-12-10T21:32:57+00:00",
+   "retrievedAt": "2026-12-12T10:45:23+00:00",
    "status": "ok"
   },
   "quebec": {
@@ -265,12 +265,12 @@
    "status": "partial",
    "referralUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
    "referralUpdated": "2026-08-28",
-   "referralRetrievedAt": "2026-12-10T19:32:16+00:00"
+   "referralRetrievedAt": "2026-12-12T10:42:04+00:00"
   },
   "tuition": {
    "sourceId": "statcan-37-10-0045-01",
    "sourceUpdated": "2026-09-16",
-   "retrievedAt": "2026-12-10T20:00:02+00:00",
+   "retrievedAt": "2026-12-12T10:42:03+00:00",
    "priceBasis": "Current dollars",
    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710004501",
    "status": "ok"

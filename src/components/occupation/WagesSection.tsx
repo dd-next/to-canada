@@ -41,7 +41,7 @@ export function WagesSection({ occupation, place, wages }: WagesSectionProps) {
         unit={unit}
         period={cell?.referencePeriod ?? 'Not recorded'}
         periodType="period"
-        qualifier={cell ? (cell.fallback === 'province' ? `Province-wide value (${geoName(cell.geo.name)}) — no economic-region wage` : `Economic region: ${geoName(cell.geo.name)}`) : null}
+        qualifier={cell ? (cell.fallback === 'province' ? `Province-wide value (${geoName(cell.geo.name)}) — no economic-region wage in this snapshot` : `Economic region: ${geoName(cell.geo.name)}`) : null}
         flags={cell ? [cell.fallback === 'province' ? 'provincial_value' : 'regional_value'] : ['not_available']}
         missingReason={cell ? null : noWageReason(place)}
       >

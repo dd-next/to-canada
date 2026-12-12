@@ -57,7 +57,18 @@ def place_ers(places):
         ers = p.get("economicRegions") or p.get("geo", {}).get("economicRegions") or []
         for e in ers:
             out[str(e["id"])] = (e["name"], p["province"])
+    for code, region in municipal_ers().items():
+        out.setdefault(code, region)
     return out
+
+
+def municipal_ers():
+    """Economic region names and jurisdiction codes for the additional municipal profiles."""
+
+    geography = Path(__file__).resolve().parents[2] / "src/data/planning-geography.json"
+    regions = json.loads(geography.read_text())["economicRegions"]
+    provinces = {uid: code for code, uid in PRUID.items()}
+    return {er: (name, provinces[er[:2]]) for er, name in regions["names"].items()}
 
 
 def catalog_from_html(html: str) -> dict:

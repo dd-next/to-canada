@@ -1,0 +1,591 @@
+{
+  "referencePeriod": "2025",
+  "releaseDate": "2026-04-29",
+  "retrievedAt": "2026-12-12T10:43:15+00:00",
+  "hierarchyRetrievedAt": "2026-12-12T10:43:15+00:00",
+  "referenceHouseholdSize": 4,
+  "regions": {
+    "2": {
+      "name": "Newfoundland and Labrador, population under 30,000",
+      "values": {
+        "total": 52422,
+        "food": 17302,
+        "clothing": 2708,
+        "transport": 6410,
+        "shelter": 14108,
+        "communication": 1958,
+        "other": 9935
+      }
+    },
+    "5": {
+      "name": "Prince Edward Island, population under 30,000",
+      "values": {
+        "total": 54134,
+        "food": 16746,
+        "clothing": 2734,
+        "transport": 6668,
+        "shelter": 16561,
+        "communication": 1774,
+        "other": 9650
+      }
+    },
+    "9": {
+      "name": "Nova Scotia, population 30,000 to 99,999",
+      "values": {
+        "total": 51142,
+        "food": 16802,
+        "clothing": 2692,
+        "transport": 5581,
+        "shelter": 14505,
+        "communication": 1770,
+        "other": 9792
+      }
+    },
+    "13": {
+      "name": "New Brunswick, population under 30,000",
+      "values": {
+        "total": 50975,
+        "food": 16635,
+        "clothing": 2860,
+        "transport": 6694,
+        "shelter": 13196,
+        "communication": 1895,
+        "other": 9696
+      }
+    },
+    "14": {
+      "name": "New Brunswick, population 30,000 to 99,999",
+      "values": {
+        "total": 50463,
+        "food": 16795,
+        "clothing": 2860,
+        "transport": 6694,
+        "shelter": 12445,
+        "communication": 1895,
+        "other": 9774
+      }
+    },
+    "20": {
+      "name": "Quebec, population 30,000 to 99,999",
+      "values": {
+        "total": 46852,
+        "food": 16278,
+        "clothing": 3222,
+        "transport": 5019,
+        "shelter": 10817,
+        "communication": 1552,
+        "other": 9964
+      }
+    },
+    "21": {
+      "name": "Quebec, population 100,000 to 499,999",
+      "values": {
+        "total": 47414,
+        "food": 16039,
+        "clothing": 3222,
+        "transport": 5268,
+        "shelter": 11489,
+        "communication": 1552,
+        "other": 9844
+      }
+    },
+    "19": {
+      "name": "Quebec, population under 30,000",
+      "values": {
+        "total": 47106,
+        "food": 16027,
+        "clothing": 3222,
+        "transport": 6135,
+        "shelter": 10332,
+        "communication": 1552,
+        "other": 9838
+      }
+    },
+    "26": {
+      "name": "Ontario, population 30,000 to 99,999",
+      "values": {
+        "total": 51047,
+        "food": 15592,
+        "clothing": 3064,
+        "transport": 5493,
+        "shelter": 16030,
+        "communication": 1464,
+        "other": 9404
+      }
+    },
+    "27": {
+      "name": "Ontario, population 100,000 to 499,999",
+      "values": {
+        "total": 54744,
+        "food": 15152,
+        "clothing": 3064,
+        "transport": 5916,
+        "shelter": 19964,
+        "communication": 1464,
+        "other": 9185
+      }
+    },
+    "25": {
+      "name": "Ontario, population under 30,000",
+      "values": {
+        "total": 52873,
+        "food": 15835,
+        "clothing": 3064,
+        "transport": 7398,
+        "shelter": 15587,
+        "communication": 1464,
+        "other": 9525
+      }
+    },
+    "32": {
+      "name": "Manitoba, population under 30,000",
+      "values": {
+        "total": 53873,
+        "food": 16786,
+        "clothing": 3161,
+        "transport": 7054,
+        "shelter": 15396,
+        "communication": 1610,
+        "other": 9866
+      }
+    },
+    "36": {
+      "name": "Saskatchewan, population under 30,000",
+      "values": {
+        "total": 51502,
+        "food": 16458,
+        "clothing": 2733,
+        "transport": 6528,
+        "shelter": 14718,
+        "communication": 1618,
+        "other": 9446
+      }
+    },
+    "37": {
+      "name": "Saskatchewan, population 30,000 to 99,999",
+      "values": {
+        "total": 50682,
+        "food": 16573,
+        "clothing": 2733,
+        "transport": 5248,
+        "shelter": 15008,
+        "communication": 1618,
+        "other": 9502
+      }
+    },
+    "42": {
+      "name": "Alberta, population 30,000 to 99,999",
+      "values": {
+        "total": 56246,
+        "food": 17037,
+        "clothing": 2567,
+        "transport": 5464,
+        "shelter": 19939,
+        "communication": 1485,
+        "other": 9754
+      }
+    },
+    "43": {
+      "name": "Alberta, population 100,000 to 499,999",
+      "values": {
+        "total": 55427,
+        "food": 17075,
+        "clothing": 2567,
+        "transport": 5538,
+        "shelter": 18989,
+        "communication": 1485,
+        "other": 9773
+      }
+    },
+    "41": {
+      "name": "Alberta, population under 30,000",
+      "values": {
+        "total": 55854,
+        "food": 17098,
+        "clothing": 2567,
+        "transport": 6531,
+        "shelter": 18389,
+        "communication": 1485,
+        "other": 9784
+      }
+    },
+    "47": {
+      "name": "British Columbia, population under 30,000",
+      "values": {
+        "total": 54687,
+        "food": 16665,
+        "clothing": 2895,
+        "transport": 6635,
+        "shelter": 17168,
+        "communication": 1540,
+        "other": 9784
+      }
+    },
+    "48": {
+      "name": "British Columbia, population 30,000 to 99,999",
+      "values": {
+        "total": 54086,
+        "food": 16490,
+        "clothing": 2895,
+        "transport": 5282,
+        "shelter": 18182,
+        "communication": 1540,
+        "other": 9697
+      }
+    },
+    "49": {
+      "name": "British Columbia, population 100,000 to 499,999",
+      "values": {
+        "total": 59363,
+        "food": 16463,
+        "clothing": 2895,
+        "transport": 5272,
+        "shelter": 23510,
+        "communication": 1540,
+        "other": 9684
+      }
+    }
+  },
+  "byCsd": {
+    "1005018": {
+      "area": "2021S0504015",
+      "population": 29762,
+      "region": "2"
+    },
+    "1006009": {
+      "area": "2021S0504011",
+      "population": 13414,
+      "region": "2"
+    },
+    "1006017": {
+      "area": "2021S0504010",
+      "population": 13853,
+      "region": "2"
+    },
+    "1103025": {
+      "area": "2021S0504110",
+      "population": 18157,
+      "region": "5"
+    },
+    "1210006": {
+      "area": "2021S0504215",
+      "population": 46157,
+      "region": "9"
+    },
+    "1309050": {
+      "area": "2021S0504329",
+      "population": 27593,
+      "region": "13"
+    },
+    "1313027": {
+      "area": "2021S0504335",
+      "population": 22144,
+      "region": "13"
+    },
+    "1315011": {
+      "area": "2021S0504328",
+      "population": 31387,
+      "region": "14"
+    },
+    "2410043": {
+      "area": "2021S0504404",
+      "population": 53944,
+      "region": "20"
+    },
+    "2436033": {
+      "area": "2021S0504444",
+      "population": 49620,
+      "region": "20"
+    },
+    "2437067": {
+      "area": "2021S0503442",
+      "population": 161489,
+      "region": "21"
+    },
+    "2449058": {
+      "area": "2021S0503447",
+      "population": 101610,
+      "region": "21"
+    },
+    "2486042": {
+      "area": "2021S0504485",
+      "population": 42313,
+      "region": "20"
+    },
+    "2489008": {
+      "area": "2021S0504480",
+      "population": 34037,
+      "region": "20"
+    },
+    "2494068": {
+      "area": "2021S0503408",
+      "population": 161567,
+      "region": "21"
+    },
+    "2496020": {
+      "area": "2021S0504406",
+      "population": 26643,
+      "region": "19"
+    },
+    "2497007": {
+      "area": "2021S0504412",
+      "population": 27729,
+      "region": "19"
+    },
+    "3501012": {
+      "area": "2021S0504501",
+      "population": 61415,
+      "region": "26"
+    },
+    "3507015": {
+      "area": "2021S0504512",
+      "population": 31661,
+      "region": "26"
+    },
+    "3510010": {
+      "area": "2021S0503521",
+      "population": 172546,
+      "region": "27"
+    },
+    "3512005": {
+      "area": "2021S0503522",
+      "population": 111184,
+      "region": "27"
+    },
+    "3515014": {
+      "area": "2021S0503529",
+      "population": 128624,
+      "region": "27"
+    },
+    "3523008": {
+      "area": "2021S0503550",
+      "population": 165588,
+      "region": "27"
+    },
+    "3531011": {
+      "area": "2021S0504553",
+      "population": 33232,
+      "region": "26"
+    },
+    "3538030": {
+      "area": "2021S0504562",
+      "population": 97592,
+      "region": "26"
+    },
+    "3542059": {
+      "area": "2021S0504566",
+      "population": 32712,
+      "region": "26"
+    },
+    "3543031": {
+      "area": "2021S0504567",
+      "population": 24811,
+      "region": "25"
+    },
+    "3543042": {
+      "area": "2021S0503568",
+      "population": 212856,
+      "region": "27"
+    },
+    "3543052": {
+      "area": "2021S0504569",
+      "population": 33411,
+      "region": "26"
+    },
+    "3548044": {
+      "area": "2021S0504575",
+      "population": 71736,
+      "region": "26"
+    },
+    "3556027": {
+      "area": "2021S0504586",
+      "population": 41145,
+      "region": "26"
+    },
+    "3557041": {
+      "area": "2021S0504582",
+      "population": 11372,
+      "region": "25"
+    },
+    "3557061": {
+      "area": "2021S0504590",
+      "population": 76731,
+      "region": "26"
+    },
+    "3560010": {
+      "area": "2021S0504598",
+      "population": 14967,
+      "region": "25"
+    },
+    "4602044": {
+      "area": "2021S0504605",
+      "population": 17806,
+      "region": "32"
+    },
+    "4609029": {
+      "area": "2021S0504607",
+      "population": 13270,
+      "region": "32"
+    },
+    "4622026": {
+      "area": "2021S0504640",
+      "population": 13035,
+      "region": "32"
+    },
+    "4701024": {
+      "area": "2021S0504750",
+      "population": 12798,
+      "region": "36"
+    },
+    "4707039": {
+      "area": "2021S0504715",
+      "population": 34872,
+      "region": "37"
+    },
+    "4708004": {
+      "area": "2021S0504720",
+      "population": 18745,
+      "region": "36"
+    },
+    "4709012": {
+      "area": "2021S0504710",
+      "population": 19859,
+      "region": "36"
+    },
+    "4715066": {
+      "area": "2021S0504745",
+      "population": 45718,
+      "region": "37"
+    },
+    "4716029": {
+      "area": "2021S0504735",
+      "population": 19374,
+      "region": "36"
+    },
+    "4801006": {
+      "area": "2021S0504805",
+      "population": 76376,
+      "region": "42"
+    },
+    "4802012": {
+      "area": "2021S0503810",
+      "population": 123847,
+      "region": "43"
+    },
+    "4802034": {
+      "area": "2021S0504806",
+      "population": 14924,
+      "region": "41"
+    },
+    "4808011": {
+      "area": "2021S0503830",
+      "population": 100844,
+      "region": "43"
+    },
+    "4810011": {
+      "area": "2021S0504833",
+      "population": 18772,
+      "region": "41"
+    },
+    "4815023": {
+      "area": "2021S0504828",
+      "population": 15990,
+      "region": "41"
+    },
+    "4819012": {
+      "area": "2021S0504850",
+      "population": 64141,
+      "region": "42"
+    },
+    "5901022": {
+      "area": "2021S0504905",
+      "population": 27040,
+      "region": "47"
+    },
+    "5903015": {
+      "area": "2021S0504907",
+      "population": 19119,
+      "region": "47"
+    },
+    "5907041": {
+      "area": "2021S0504913",
+      "population": 47380,
+      "region": "48"
+    },
+    "5921007": {
+      "area": "2021S0503938",
+      "population": 115459,
+      "region": "49"
+    },
+    "5921018": {
+      "area": "2021S0504939",
+      "population": 31054,
+      "region": "48"
+    },
+    "5923008": {
+      "area": "2021S0504940",
+      "population": 25786,
+      "region": "47"
+    },
+    "5924034": {
+      "area": "2021S0504944",
+      "population": 40704,
+      "region": "48"
+    },
+    "5926010": {
+      "area": "2021S0504943",
+      "population": 63282,
+      "region": "48"
+    },
+    "5927008": {
+      "area": "2021S0504945",
+      "population": 17825,
+      "region": "47"
+    },
+    "5931006": {
+      "area": "2021S0504934",
+      "population": 24232,
+      "region": "47"
+    },
+    "5933042": {
+      "area": "2021S0503925",
+      "population": 114142,
+      "region": "49"
+    },
+    "5937014": {
+      "area": "2021S0504918",
+      "population": 67086,
+      "region": "48"
+    },
+    "5939032": {
+      "area": "2021S0504920",
+      "population": 19705,
+      "region": "47"
+    },
+    "5947012": {
+      "area": "2021S0504955",
+      "population": 13442,
+      "region": "47"
+    },
+    "5949011": {
+      "area": "2021S0504965",
+      "population": 19606,
+      "region": "47"
+    },
+    "5953023": {
+      "area": "2021S0504970",
+      "population": 89490,
+      "region": "48"
+    },
+    "5955014": {
+      "area": "2021S0504975",
+      "population": 17878,
+      "region": "47"
+    },
+    "5955034": {
+      "area": "2021S0504977",
+      "population": 28729,
+      "region": "47"
+    }
+  }
+}

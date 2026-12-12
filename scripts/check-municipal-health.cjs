@@ -7,7 +7,7 @@ const base = process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173';
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
-    for (const width of [320, 1440]) {
+    for (const width of [320, 390, 768, 1440]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -26,7 +26,13 @@ const base = process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173';
         await section.waitFor({ timeout: 15000 });
         const body = await section.innerText();
         assert.ok(body.includes(name), id);
-        assert.equal(await section.locator('a[href^="https://"]').count(), 2, id);
+        assert.ok(await section.locator('.health-links a[href^="https://"]').count() >= 2, id);
+        assert.ok(body.includes('Primary care · 2025'), id);
+        const history = section.getByRole('button', { name: 'Historical hospital and provider records' });
+        await history.focus();
+        await page.keyboard.press('Enter');
+        assert.ok((await section.innerText()).includes('2019–2020'), id);
+        await page.keyboard.press('Enter');
         const numbers = await page.locator('.psec__num').allTextContents();
         assert.deepEqual(numbers, numbers.map((_, i) => String(i + 1).padStart(2, '0')), id);
         if (['NT', 'NU', 'YT'].includes(province)) {

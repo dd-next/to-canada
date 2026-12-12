@@ -1,9 +1,12 @@
+import { SupplementChecks, supplementalChecks } from '../components/sources/SupplementChecks';
 import { PRODUCT } from '../config';
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { useCore } from '../data/core';
+import { useEffect, useMemo } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useExplorer } from '../data/explorer';
+import { safetyCoverage, safetyFreshness } from '../data/safety';
 import { CoverageMatrix } from '../components/sources/CoverageMatrix';
 import { FreshnessTable, SourceChecks } from '../components/sources/FreshnessTable';
+import type { Citation } from '../components/sources/checks';
 import { SourceRegistry } from '../components/sources/SourceRegistry';
 import { Badge } from '../components/ui/Badge';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -14,10 +17,12 @@ import { useJSON } from '../data/useJSON';
 import type { SourceCheck, RefreshStatus } from '../types/contract';
 
 export default function SourcesPage() {
-  const core = useCore();
+  const core = useExplorer();
   const built = core.manifest.builtAt;
   const checks = useJSON<SourceCheck[]>('freshness-checks.json');
+  const entries = useMemo(() => checks.data && [...checks.data, ...supplementalChecks()], [checks.data]);
   const refresh = useJSON<RefreshStatus>('refresh-status.json');
+  const citations = useJSON<Record<string, Citation>>('manual-checks.json');
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -29,7 +34,7 @@ export default function SourcesPage() {
       if (target?.matches('article.src')) target.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [hash]);
+  }, [hash, checks.data, citations.data, refresh.data]);
   return (
     <div className="page srcpage">
       <SectionHeader
@@ -49,6 +54,11 @@ export default function SourcesPage() {
         Snapshot built {formatDate(built)} · {core.sources.length} sources · {core.places.length} places · {core.observations.length.toLocaleString('en-CA')} observations
       </p>
 
+      <p>
+        Statistics are scheduled every Monday. <Link className="link" to="/jobs">Job listings</Link> and{' '}
+        <Link className="link" to="/immigration/updates">immigration notices and draws</Link> have separate six-hour checks.
+      </p>
+
       {core.manifest.freshness && core.manifest.freshness.length > 0 && (
         <section id="freshness" className="srcpage__sec" aria-labelledby="freshness-h">
           <h2 id="freshness-h" className="h2">
@@ -57,10 +67,12 @@ export default function SourcesPage() {
           <p className="srcpage__lede">
             The newest period in this snapshot for each kind of data, the date its publisher released it, and when we retrieved it. The weekly pipeline checks supported releases. Fixed editions and sources requiring manual review are listed separately below.
           </p>
-          <FreshnessTable entries={core.manifest.freshness} />
+          <FreshnessTable entries={[...core.manifest.freshness, safetyFreshness]} />
           {checks.loading && <p role="status">Loading publisher checks…</p>}
           {checks.error && <p role="status">Publisher check results are unavailable; snapshot dates above remain unchanged.</p>}
-          {checks.data && <SourceChecks entries={checks.data} refresh={refresh.data} />}
+          {refresh.error && <p role="status">Snapshot update diagnostics could not be loaded.</p>}
+          {entries && <SourceChecks entries={entries} refresh={refresh.data} />}
+          <SupplementChecks />
         </section>
       )}
 
@@ -69,7 +81,10 @@ export default function SourcesPage() {
           Source registry
         </h2>
         <p className="srcpage__lede">Each record identifies the edition we read, its coverage, licence and transformations. The publisher checks above show when that edition was last compared with the official source.</p>
-        <SourceRegistry sources={core.sources} />
+        <p>On Tuesdays and Fridays we compare readable citations with their previous copies. A content match cannot verify eligibility, fees or other policy details. A failed check keeps the date of the last readable copy.</p>
+        {citations.loading && <p role="status">Loading citation comparisons…</p>}
+        {citations.error && <p role="status">Citation checks are unavailable. Consult the publisher directly.</p>}
+        <SourceRegistry key={hash} sources={core.sources} observations={core.observations} checks={entries} citations={citations.data} />
       </section>
 
       <section id="coverage" className="srcpage__sec" aria-labelledby="coverage-h">
@@ -87,11 +102,43 @@ export default function SourcesPage() {
         <div className="srcpage__methods prose">
           <h3>Geography</h3>
           <p>
-            Most place statistics cover a wider area than the municipality. The principal municipality population layer uses census subdivision boundaries. Iqaluit uses its municipal boundary for population estimates. A place such as Toronto means the Toronto census metropolitan area (CMA); Mississauga or Markham are search names inside it, not separate statistics. Smaller centres use census agglomerations (CA). Ottawa and Gatineau are the Ontario and Quebec parts of one CMA: we use part-level values where they are published, otherwise the whole-CMA value, labelled as such. Wages come from Job Bank for the primary <em>economic region</em> the place sits in. If a value describes a region or the province, the interface says so (“Regional value”, “Province-wide”) and never ranks it against local values. Dedicated province, economic region and weather station layers compare their own geographies. Places sharing a geography share its value.
+            Check the geography on each measure. Municipal figures such as the 2021 population count refer to the principal census subdivision (CSD). For Toronto, that means the City of Toronto. Other measures cover the wider Toronto census metropolitan area (CMA). Searches for Mississauga or Markham open the Toronto profile. Neither has a separate profile here.
+          </p>
+          <p>
+            Smaller centres may use census agglomerations. Iqaluit uses its municipal boundary for population estimates. Ottawa and Gatineau are the Ontario and Quebec parts of one CMA. We use part-level figures where available and label whole-CMA values when we use them.
+          </p>
+          <p>
+            Job Bank wages refer to the primary economic region for each place. Provincial, regional and weather station layers compare values at their own geographic level. Places sharing that geography share the same value.
+          </p>
+          <h3>Comparing places in Find My City</h3>
+          <p>Budget results require a complete household scenario. Missing optional measures earn zero points and keep their original weight.
+            Census comparisons use one published share at a time. The 30% threshold uses positive 2020 household income before tax
+            and 2021 shelter costs for owners and renters outside farms and reserves. Regional filters require evidence for the named area.</p>
+          <h3 id="community-safety">Community safety</h3>
+          <p>
+            Statistics Canada weights police-reported offences using court sentences and adjusts for residents.
+            Canada in 2006 is the base of 100. The national benchmark is the published Canadian index.
+            Annual changes use the publisher’s percentages before rounding. The map and comparison table keep
+            policing metropolitan areas and province or territory totals separate. Police service records appear
+            only in profiles, under the service’s own name. Boundaries, tourism and reporting practices affect
+            comparisons. These data cannot establish safety on a particular street.
+          </p>
+          <p>
+            All ten provinces and three territories have figures. {safetyCoverage.metros} profiles link to a policing
+            metropolitan area and {safetyCoverage.services} offer separate service area figures. Ottawa and Gatineau share
+            the full metropolitan area on the map. The profiles also show each provincial part. Potential undercounts
+            in Kingston and Saint John are excluded from colour scales and Find My City.
           </p>
           <h3>Missing data</h3>
           <p>
             If a source does not publish a value, or suppresses it for confidentiality or reliability, it stays missing and the reason is shown. We do not fill gaps with zeros, averages or estimates from other places. Rankings and “best/worst” marks use only values for the same period and the same kind of geography.
+          </p>
+          <h3>Campuses and fields of study</h3>
+          <p>
+            We match the province and city in each IRCC row to a 2021 census subdivision, keeping the published campus and PGWP notes together.
+            Each area counts a school number once. An institution listing cannot establish an individual program’s eligibility.
+            Census table 98-10-0403-01 links occupations to four-digit fields of workers’ highest credentials across Canada.
+            The six-digit IRCC classes share those fields. The Census does not identify an exact program, school or licence.
           </p>
           <h3>Study permits by school location</h3>
           <p>
@@ -100,6 +147,13 @@ export default function SourcesPage() {
             volume of schools with campuses both inside and outside it. The same directory edition supplies the campus locations for
             earlier years. Students may live elsewhere.
           </p>
+          <h3>Professional licensing</h3>
+          <p>
+            Licensing follows the province or territory of practice. We review regulatory directories, local authorities and the
+            Statistics Canada NOC 2021 employment requirements by hand. A NOC can cover multiple jobs. A protected title,
+            mandatory registration and voluntary certification have different consequences. Fees and waiting periods describe
+            named steps only. Check current rules and exemptions with the regulator. Missing details do not mean a requirement is waived.
+          </p>
           <h3>Wages are not take-home pay</h3>
           <p>
             Job Bank wages are <em>gross</em> wages of people employed in an occupation, before income tax and deductions. They are not advertised pay and not take-home. Hourly medians become monthly gross pay with an explicit assumption of 37.5 paid hours a week × 52 weeks ÷ 12. The Budget calculator asks for your own take-home income and never uses a gross benchmark in its arithmetic.
@@ -107,6 +161,14 @@ export default function SourcesPage() {
           <h3>Asking rent and paid rent</h3>
           <p>
             Asking rent is the advertised rent of units listed in a quarter; it is usually higher than what people already living in rental homes pay. Paid rent (and CMHC’s average rent) describe existing tenancies. They answer different questions, so they are shown separately and labelled, and one is never substituted for the other without saying so.
+          </p>
+          <h3>Household income and housing affordability</h3>
+          <p>
+            The 2021 Census uses 2020 income and 2021 shelter costs for each principal municipality.
+            Statistics Canada publishes separate shares of eligible households, renters and owners spending at least 30% of positive before-tax income.
+            The 25% sample excludes farms and reserves. Core housing need also requires a shelter-cost ratio under 100% for assessment.
+            Profile comparisons and Budget examples subtract a separate cost from median after-tax household income divided by twelve.
+            These illustrations cannot measure the median balance of actual renters or current affordability.
           </p>
           <h3>Price changes versus price levels</h3>
           <p>
@@ -149,12 +211,13 @@ export default function SourcesPage() {
           <p>
             The app reads a snapshot in <code>public/data/</code> built by the pipeline in <code>pipeline/</code>. From the repository root:
           </p>
-          <pre className="srcpage__code">{`npm run data:refresh   # re-run every source pipeline, then rebuild the snapshot
+          <pre className="srcpage__code">{`npm run data:refresh -- --weekly-cities   # update statistics and scheduled cities
+python3 -I pipeline/refresh_supplements.py   # check local, regional and study data
 npm run data:build     # rebuild the snapshot from data/processed/ only
 npm run data:check     # validate the snapshot against the data contract
 npm run data:freshness # compare each source with the publisher's latest release`}</pre>
           <p>
-            If any selected pipeline or validation fails, the complete previous validated statistical snapshot is kept with its original retrieval dates — a broken upstream never replaces good data with blanks. Set <code>NORTHWARD_REFRESH=1</code> to force fresh downloads instead of using cached files.
+            A failed statistical import or validation keeps the previous snapshot and its original retrieval dates. Individual weekly municipal imports can retain a city while others update. Set <code>NORTHWARD_REFRESH=1</code> to force fresh downloads instead of using cached files.
           </p>
         </div>
       </section>

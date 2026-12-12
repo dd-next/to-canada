@@ -3,7 +3,7 @@ import type { ProvinceCode } from './contract';
 export type RegulationStatus = 'regulated' | 'not_regulated' | 'varies' | 'unknown';
 export type RegulationRequirement =
   | 'licence' | 'registration' | 'certification' | 'classification' | 'qualification'
-  | 'compulsory_trade' | 'mandatory_training' | 'title_protection' | 'none';
+  | 'compulsory_trade' | 'mandatory_training' | 'title_protection' | 'listing' | 'none';
 
 /** One (occupation, province or territory[, variant]) record: public/data/regulation.json. */
 export interface RegulationRecord {
@@ -17,6 +17,9 @@ export interface RegulationRecord {
   regulator?: { name: string; url: string; notReadable?: boolean };
   protectedTitles?: string[];
   internationalRoute?: { summary: string; url: string };
+  /** References to shared, independently sourced guidance for this role and jurisdiction. */
+  pathways?: string[];
+  supporting?: string[];
   tradeRoute?: {
     rule: string;
     recognition: string;
@@ -48,7 +51,20 @@ export interface RegulationOccupation {
   jurisdictionsNotResearched: ProvinceCode[];
 }
 
+export interface LicensingPathway {
+  title: string;
+  recognition?: string;
+  exams?: string;
+  language?: string;
+  practice?: string;
+  fees?: string;
+  timing?: string;
+  abroad?: string;
+  evidence: string[];
+}
+
 export interface RegulationTable {
+  pathways: Record<string, LicensingPathway>;
   schemaVersion: 1;
   generatedAt: string;
   asOf: string;

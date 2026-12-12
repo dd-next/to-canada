@@ -47,7 +47,7 @@ export function VacanciesSection({ occupation, place, vacancies, wages }: Vacanc
   const { vacancies: vac, wage, info, status } = lookupVacancy(table, occupation, place);
   if (!info)
     return (
-      <MissingValue label="No vacancy data for this place" reason={`Statistics Canada’s Job Vacancy and Wage Survey has no estimate for the economic region ${place.name} sits in.`} />
+      <MissingValue label="No vacancy data for this place" reason={`This snapshot has no separate vacancy estimate for the economic region that includes ${place.name}. Some survey areas combine several regions.`} />
     );
   const erName = geoName(info.regionGeo.name).split(',')[0];
   const regionWhere = info.wholeProvince ? englishGeoName(info.regionGeo.name).split(',')[0] : `the ${erName} economic region`;

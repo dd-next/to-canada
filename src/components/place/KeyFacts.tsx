@@ -133,7 +133,7 @@ function WageFact({ place, occupation, wages, loading, onPick }: { place: Place;
       unit={cell?.annual ? 'CAD_year' : 'CAD_hour'}
       period={cell?.referencePeriod ?? 'Not recorded'}
       periodType="period"
-      qualifier={cell ? (cell.fallback === 'province' ? `Province-wide value (${geoName(cell.geo.name)}) — no economic-region wage` : `Economic region: ${geoName(cell.geo.name)}`) : null}
+      qualifier={cell ? (cell.fallback === 'province' ? `Province-wide value (${geoName(cell.geo.name)}) — no economic-region wage in this snapshot` : `Economic region: ${geoName(cell.geo.name)}`) : null}
       flags={cell ? [cell.fallback === 'province' ? 'provincial_value' : 'regional_value', ...(cell.annual ? (['annual_wage'] as const) : [])] : ['not_available']}
       missingReason={cell ? null : noWageReason(place)}
       sourceId={wages.sourceId}

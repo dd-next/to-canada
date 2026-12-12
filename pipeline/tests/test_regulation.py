@@ -58,10 +58,18 @@ class RegulationData(unittest.TestCase):
 
     def test_sources_are_source_records(self):
         for s in self.sources:
-            for k in ('id', 'title', 'publisher', 'url', 'retrievedAt', 'licence'):
+            for k in ('id', 'title', 'publisher', 'url', 'retrievedAt', 'licence', 'geographyLabel'):
                 self.assertTrue(s.get(k), (k, s))
             self.assertIn(s['status'], ('ok', 'stale_snapshot', 'partial', 'failed'))
         self.assertEqual(len(self.source_ids), len(self.sources))
+
+    def test_publisher_scope_distinguishes_national_and_local_guidance(self):
+        scopes = {s['id']: s['geographyLabel'] for s in self.sources}
+        self.assertEqual(scopes['reg-mdfee'], 'Canada')
+        self.assertEqual(scopes['reg-cnofee'], 'Ontario')
+        self.assertEqual(scopes['reg-cntien'], 'Northwest Territories and Nunavut')
+        self.assertEqual(scopes['reg-ph-territories'], 'Yukon, Northwest Territories and Nunavut')
+        self.assertEqual(scopes['reg-numn'], 'Nunavut')
 
     def test_engineering_coverage(self):
         eng = {r['noc'] for r in self.doc['records'] if r['groupId'] == 'engineers'}
@@ -121,6 +129,69 @@ class RegulationData(unittest.TestCase):
         for r in self.doc['records']:
             if r['status'] == 'unknown':
                 self.assertTrue(r.get('notes'), r)
+
+    def test_priority_coverage_includes_explicit_gaps(self):
+        priority = {
+            '11100', '21200', '31100', '31101', '31102', '31110', '31120', '31200',
+            '31202', '31203', '31301', '31302', '32101', '32120', '32124', '41220',
+            '41221', '41300', '42202', '72200', '72201', '72300',
+        }
+        for noc in priority:
+            rows = [r for r in self.doc['records'] if r['noc'] == noc]
+            self.assertEqual(len(rows), 13, noc)
+            self.assertEqual({r['jurisdiction'] for r in rows}, JURISDICTIONS)
+            for r in rows:
+                if r['status'] == 'unknown':
+                    self.assertIsNone(r['requirement'])
+                    self.assertNotIn('protectedTitles', r)
+                self.assertNotEqual(r['status'], 'not_regulated', r)
+
+    def test_guidance_references_and_source_dates(self):
+        sources = {s['id']: s for s in self.sources}
+        cited = set()
+        for r in self.doc['records']:
+            cited.update(r.get('pathways', []))
+            self.assertEqual(sources[r['sourceId']]['url'], r['sourceUrl'])
+            self.assertEqual(sources[r['sourceId']]['retrievedAt'], r['lastChecked'])
+            for sid in r.get('supporting', []):
+                self.assertEqual(sources[sid]['status'], 'ok')
+        self.assertEqual(cited, set(self.doc['pathways']))
+        for guide in self.doc['pathways'].values():
+            self.assertTrue(guide['title'] and guide['evidence'])
+            self.assertTrue(guide.keys() & {'recognition', 'practice', 'fees', 'timing', 'exams', 'language', 'abroad'})
+            for sid in guide['evidence']:
+                self.assertEqual(sources[sid]['status'], 'ok')
+                self.assertLessEqual(sources[sid]['retrievedAt'], self.doc['asOf'])
+                self.assertTrue(sources[sid]['url'].startswith('https://'))
+
+    def test_regulator_specific_pathways_do_not_leak_across_borders(self):
+        lookup = {(r['noc'], r['jurisdiction']): r for r in self.doc['records']}
+
+        def guidance(noc, jurisdiction, topic):
+            return ' '.join(self.doc['pathways'][key].get(topic, '')
+                            for key in lookup[noc, jurisdiction].get('pathways', []))
+
+        self.assertIn('CAD 433', guidance('31301', 'ON', 'fees'))
+        self.assertIn('CAD 690', guidance('32101', 'BC', 'fees'))
+        self.assertNotIn('CAD 433', guidance('31301', 'BC', 'fees'))
+        self.assertEqual(guidance('31301', 'QC', 'exams'), '')
+        self.assertIn('1,125', guidance('31301', 'NU', 'practice'))
+        self.assertIn('March 31', guidance('31200', 'NU', 'timing'))
+        self.assertIn('CAD 150', guidance('31120', 'NU', 'fees'))
+        self.assertIn('CAD 268', guidance('31120', 'NT', 'fees'))
+        self.assertIn('80%', guidance('31120', 'YT', 'exams'))
+        self.assertIn('French', guidance('31120', 'QC', 'language'))
+        self.assertEqual(guidance('31203', 'QC', 'fees'), '')
+        self.assertEqual(guidance('31203', 'NU', 'fees'), '')
+        self.assertIn('4,120', guidance('31203', 'ON', 'fees'))
+        self.assertEqual(lookup['32124', 'MB']['requirement'], 'listing')
+        self.assertEqual(lookup['72200', 'ON']['requirement'], 'compulsory_trade')
+        self.assertIsNone(lookup['72201', 'ON']['requirement'])
+        self.assertIn('CAD 235', guidance('72300', 'ON', 'fees'))
+        self.assertEqual(lookup['42202', 'NU']['status'], 'unknown')
+        self.assertEqual(lookup['42202', 'YT']['status'], 'regulated')
+        self.assertIn('20 business days', guidance('42202', 'YT', 'timing'))
+        self.assertNotIn('pathways', lookup['21231', 'ON'])
 
     def test_committed_output_matches_builder(self):
         if not (OUT / 'regulation.json').exists():

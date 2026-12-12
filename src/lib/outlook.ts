@@ -39,7 +39,7 @@ export const LOW_EMPLOYMENT_NOTE = 'ESDC most often leaves a regional rating und
 
 /** Why a place has no rating. */
 export const noOutlookReason = (place: Place) =>
-  `ESDC published no rating (“Undetermined”) for this occupation in ${outlookWhere(place)}. ${LOW_EMPLOYMENT_NOTE} None is shown rather than a guess.`;
+  `There is no verified rating in this snapshot for this occupation in ${outlookWhere(place)}. ${LOW_EMPLOYMENT_NOTE} None is shown rather than a guess.`;
 
 /** Rating for a place: its primary economic region, else its province (flagged), else null. */
 export function lookupOutlook(table: OutlookTable, noc: string, place: Place): OutlookCell | null {

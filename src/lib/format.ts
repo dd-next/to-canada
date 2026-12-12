@@ -90,6 +90,8 @@ export function unitSuffix(unit: Unit): string {
       return 'index';
     case 'ratio':
       return '×';
+    case 'per_100000':
+      return 'per 100k';
     case 'per_1000':
       return 'per 1,000';
     case 'months':
@@ -120,6 +122,8 @@ export function unitLabel(unit: Unit): string {
       return 'people';
     case 'count':
       return 'count';
+    case 'per_100000':
+      return 'per 100,000 residents';
     case 'per_1000':
       return 'per 1,000 residents';
     case 'months':
@@ -300,6 +304,7 @@ export function geoQualifier(o: Pick<Observation, 'geo' | 'flags'> | null | unde
     const kind = isTerritory(g) ? 'Territory-wide value' : 'Province-wide value';
     return g?.name ? `${kind} (${cleanGeoName(g.name)})` : kind;
   }
+  if (g?.level === 'policing_cma') return cleanGeoName(g.name);
   if (g?.level === 'csd') return `Municipality: ${cleanGeoName(g.name)}`;
   if (flags.includes('national_value')) return 'Canada-wide value';
   if (flags.includes('cma_wide')) return g?.name ? `Whole ${cleanGeoName(g.name)} CMA` : 'Whole CMA value';
@@ -308,7 +313,7 @@ export function geoQualifier(o: Pick<Observation, 'geo' | 'flags'> | null | unde
   return null;
 }
 
-function isTerritory(g: GeoRef | undefined): boolean {
+export function isTerritory(g: GeoRef | undefined): boolean {
   return !!g && (['60', '61', '62'].includes(g.id) || /Yukon|Northwest Territories|Nunavut/i.test(g.name));
 }
 
@@ -316,6 +321,8 @@ function regionQualifier(g: GeoRef | undefined): string {
   if (!g) return 'Regional value';
   const name = cleanGeoName(g.name);
   switch (g.level) {
+    case 'health_region':
+      return `Health region · ${name}`;
     case 'economic_region':
       return `Economic region: ${name}`;
     case 'mbm_region':

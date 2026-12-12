@@ -16,7 +16,7 @@ export function VerificationLinks() {
 }
 
 export function ProgramCaveat() {
-  return <p className="study-note">Not every program at a listed school qualifies. Check its type and length, the field of study for most college programs, language test requirements and how the program is delivered. <VerificationLinks /></p>;
+  return <p className="study-note">A DLI listing cannot guarantee a PGWP. Eligibility varies by program and campus. Check its type and length, the field of study for most college programs, language test requirements and how the program is delivered. <VerificationLinks /></p>;
 }
 
 function CampusRows({ campuses }: { campuses: Campus[] }) {

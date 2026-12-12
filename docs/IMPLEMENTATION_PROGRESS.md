@@ -1,8 +1,66 @@
 # Implementation progress
 
+## Community data release · December 12, 2026
+
+The new baseline is [#68](https://github.com/dd-next/to-canada/pull/68) at `40c3aab2057b1149f2c041b854f8ce43b9724fdc`. No open pull requests at kickoff. Counted 31 original profiles and 112 additional municipalities with 143 distinct principal CSDs, 1,350 neighbourhoods in nine cities, 92 core metrics, 2,755 observations, 641 job listings from 26 employers, 459 Express Entry rounds and 234 source records. The registry identified 68 automated release checks, 15 fixed editions and 151 manual entries. The previous manual report listed 41 unreachable items.
+
+Each implementation has a separate branch, worktree, author checks and independent review. The integration branch is `community-data-release`. A check on an individual PR covers that branch against the common #68 baseline. The release check covers the combined tree, generated files and shared application paths. Each stage ships with the same release.
+
+| Stage and branch | Reviewed tip | PR and validation | Review evidence |
+|---|---|---|---|
+| 1 · `household-affordability` | `21fb73775a66418b84449361638bdeef60601b23` | [#69](https://github.com/dd-next/to-canada/pull/69) · [passed](https://github.com/dd-next/to-canada/actions/runs/48965987009) | Verified 2,860 Census Profile values and 2,002 cells including flags. Recomputed the 138-place sample and checked the two leading estimates. Four Python tests, model checks and seven browser routes passed. |
+| 2 · `regional-crime-severity` | `4c80800ba8183314e78680928434ff05e89735b9` | [#70](https://github.com/dd-next/to-canada/pull/70) · [passed](https://github.com/dd-next/to-canada/actions/runs/48966874105) | Verified 3,315 index values, 558 changes and 33 gaps. After review the author constrained map shapes to matching Census boundaries. Independent keyboard zoom and label checks at four widths confirmed the fix. |
+| 3 · `study-campus-expansion` | `9ed3b66feeb90bd19019d859e110484530a56c3f` | [#73](https://github.com/dd-next/to-canada/pull/73) · [passed](https://github.com/dd-next/to-canada/actions/runs/48967527477) | Recounted all IRCC rows, checked 16,874 rolling intervals, 1,677 provincial months, eight rules and 225,351 Census cells. Passed 66 tests and seven browser flows. Rechecked charts and CSV geography for three territories and BC after correction. |
+| 4 · `study-permit-allocations` | `70cf3060794a156ff36116146fe0d77dbc31aedc` | [#75](https://github.com/dd-next/to-canada/pull/75) · [passed](https://github.com/dd-next/to-canada/actions/runs/48967760157) | Verified 13 official sources live, the 2025 cohort split, 52 allocations, 39 targets and separate national outcomes. Rechecked applicant category wording, all four browser widths and the narrow Newfoundland and Labrador selector. 68 Study tests passed. |
+| 5 · `professional-licensing` | `a0e5d4418e9c10d96d082c9861b1c32f450f89bf` | [#74](https://github.com/dd-next/to-canada/pull/74) · [passed](https://github.com/dd-next/to-canada/actions/runs/48966757545) | Reconciled codes with the NOC file, checked 103 new source archives and sampled regulators, fees, exams and title rules. Sixteen licensing tests, job badges and seven browser flows passed. This was a data review, with no legal opinion on individual eligibility. |
+| 6 · `regional-healthcare` | `c74c0f4916705b71b9a1f56633753016e508f0c1` | [#71](https://github.com/dd-next/to-canada/pull/71) · [passed](https://github.com/dd-next/to-canada/actions/runs/48966074007) | Reconciled 143 geography links, 124 CIHI estimates and intervals, 48 wait and 79 supply rows, historic percentages and 430 hospital records. Python, model and eight browser routes passed. |
+| 7 · `source-refresh-reliability` | `6133e6a3ea01ee3e51b38c4ea9e550a5c1c87fe4` | [#72](https://github.com/dd-next/to-canada/pull/72) · [passed](https://github.com/dd-next/to-canada/actions/runs/48968730927) | Verified original registry statuses, 99 Halifax tracts, transit feeds, failure retention, all 26 employer boards and blocked PEI content. Rechecked source geography, workflow failure handling and the NOC CSV, including seven malformed copies and 12 monitor tests. Final registry counts appear below. |
+
+See the [current roadmap](EXPANSION_ROADMAP.md) for changes, coverage, source methods, exclusions and next checks. Each implementation was tested at 320, 390, 768 and 1,440 px, with TypeScript and a production build. Publication is pending the combined checks.
+
+### Combined application
+
+The count in the heading of Sources includes the municipal and regional layers. The original snapshot in the first paragraph counts only the generated core. Running the same application-level count on #68 and on the integrated build gives the following comparison.
+
+| Measure | #68 | Community release |
+|---|---:|---:|
+| Unique principal municipalities | 143 | 143 |
+| Metrics including runtime supplements | 93 | 112 |
+| Observation rows including missing values | 2,982 | 6,512 |
+| Numeric observations | 2,780 | 6,081 |
+| Source records in Sources and Methods | 234 | 376 |
+| Places ranked for the default one-bedroom budget | 26 | 36 |
+| Regional baskets linked to places | 31 | 99 |
+| Municipalities comparable by Census renter burden | 0 | 143 |
+| Study profiles | 31 | 143 |
+| Mapped DLI numbers | 868 | 958 |
+| Profiles with a linked permit series | 31 | 117 |
+| NOCs with all 13 licensing jurisdictions | 15 | 36 |
+| Open jobs at the checked snapshot | 641 | 632 |
+
+The integrated vacancy survey now covers 55 economic regions and 120 places. It preserves previous data cells, labels provincial and occupation group fallbacks and withholds single-region values for 23 places in pooled areas.
+
+The [planning methods](CITY_PLANNING.md) explain the additional 68 regional baskets, municipal commuting measure and economic regions. The reviewer checked 286 Census inputs, including 21 published zeroes, 112 CSD assignments in 50 economic regions and 140 cells across 20 basket regions. On the Census list, a minimum 80% regional provider share returns 84 places. Requiring a policing CMA index at or below the national index returns 21. Applying both returns 13. Requiring only a listed PGWP campus returns 112. No area filter changes the score. Back navigation restores the comparison method and filters. Household amounts stay out of ordinary navigation links.
+
+### Combined validation
+
+- Rebuilt the generated files from the merged processed inputs. The 340 central sources and 36 supplemental records have unique IDs and corresponding checks. See [refresh evidence](SOURCE_REFRESH.md) for the split and retained failures.
+- Ran the application and data checks in [validate.yml](../.github/workflows/validate.yml), the regional health and merged catalogue checks, TypeScript and a production build under `/to-canada/`. The unittest runs reported 472 tests plus 12 source monitor tests. The regulatory badge check covered 142 badges on 632 listings. The initial JavaScript file shrank from 180.79 to 168.19 kB gzipped after separating map code. Direct map visits request the map concurrently. The size excludes route chunks and downloaded data.
+- [Chromium regression](../scripts/check-community-browser.py) covered 28 direct routes per width, keyboard and mobile navigation, six map layers, Toronto, Nanaimo, Pond Inlet and Gatineau, two Finder modes, area exclusions, Compare, Budget, jobs and nursing, Study, Immigration, both new Insights and Sources. Verified internal route targets against the production output. All four widths passed without document overflow, clipped visible text in the tested elements, duplicate IDs, console errors or failed application responses. [Source search and focus checks](../scripts/check-sources-browser.py) passed at all four widths.
+- The independent reviewer also opened all 143 profiles at 320 px and verified one copy of each new section and the correct jurisdiction on every allocation link. A simulated failed municipal Study request exposed the error, retained 30 verified original matches and restored all 143 places after the filter was cleared.
+- Corrections include boundary-specific shading, territorial chart and CSV labelling, the Toronto search alias description, claim scope in the cap study, narrow selectors and headers, source geography, a duplicate Study import and the protection against lost hospital or child care coverage. The independent reviewer rechecked the corrections in their scope.
+
+### Reproducing the release
+
+Install the locked Node dependencies with `npm ci --ignore-scripts` and use Python 3.12 with `pipeline/requirements.txt` and `pipeline/source_watch/requirements.txt`. Follow the validation workflow. For the browser checks, install Playwright with Chromium, run `BASE_PATH=/to-canada/ npm run build` and serve the build with `BASE_PATH=/to-canada/ npm run preview`. From the repository root, run `python3 scripts/check-community-browser.py http://localhost:4173/to-canada`. Set `CHROMIUM_PATH` for a system browser. Replace the base with the [published site](https://dd-next.github.io/to-canada/) for production checks. The numerical assertions refer to this release and should be reviewed against official data after a new edition.
+
+[Pages](../.github/workflows/deploy-pages.yml) now records the actual checked-out commit in [revision.txt](https://dd-next.github.io/to-canada/revision.txt). Compare it to the main branch after both ordinary deployments and automatic feed updates. The latest publication can be a scheduled data commit following a release.
+
+## Previous releases
+
 Resume by fetching main, checking open and merged PRs and their head SHAs and CI, then reconciling this log with the [roadmap](EXPANSION_ROADMAP.md). Entries describe the named branches until merged.
 
-**Current release.** [GitHub Pages](https://dd-next.github.io/to-canada/) published #33–60. The [release notes below](#publication-and-follow-up) supersede the earlier pre-merge status entries.
+**Previous release.** [GitHub Pages](https://dd-next.github.io/to-canada/) published #33–60. The [release notes below](#publication-and-follow-up) supersede the earlier pre-merge status entries.
 
 ## 2026-12-12 · Baseline
 

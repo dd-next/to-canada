@@ -487,7 +487,8 @@ def population_for(place, observations):
                   and all(o["geo"].get(key) == geo.get(key) for key in ("level", "id", "dguid", "vintage"))
                   and re.fullmatch(r"[0-9]{4}", o["period"]) and o["value"] is not None and o["value"] > 0]
     if not candidates:
-        return {"value": None, "period": None, "sourceId": POPULATION}
+        sid = "statcan-17-10-0155-01" if geo["level"] == "csd" else POPULATION
+        return {"value": None, "period": None, "sourceId": sid}
     latest = max(candidates, key=lambda o: o["period"])
     return {k: latest[k] for k in ("value", "period", "sourceId")}
 
@@ -531,7 +532,7 @@ def metrics():
         {**common, "id": RATE, "label": "Study permits per 1,000 residents (lower bound)",
          "shortLabel": "Permits per 1,000", "description": "Latest 12 months of post-secondary permit holders at "
          "matched schools, divided by the July 1 population estimate for the same area.",
-         "sourceIds": [SOURCE, DIRECTORY, POPULATION], "unit": "per_1000", "decimals": 2, "mapLayer": True},
+         "sourceIds": [SOURCE, DIRECTORY, POPULATION, "statcan-17-10-0155-01"], "unit": "per_1000", "decimals": 2, "mapLayer": True},
         {**common, "id": CHANGE, "label": "Change in study permits since calendar 2023 (lower bound)",
          "shortLabel": "Study permit change", "description": "Percent change in the latest 12 monthly counts "
          "relative to the published 2023 calendar total. The interval allows for shared campuses in both periods.",
@@ -579,7 +580,8 @@ def observations_for(place, flow, bundle):
     return result
 
 
-def insights(bundle, retrieved):
+def insights(bundle, retrieved, insight_ids=None):
+    ids = [pid for pid in bundle["byPlace"] if insight_ids is None or pid in insight_ids]
     national = bundle["national"]
     coverage = bundle["coverage"]
     first, last = coverage["firstMonth"], coverage["lastMonth"]
@@ -635,7 +637,7 @@ def insights(bundle, retrieved):
                          "calc": f"Sum {first} through {last} for workbook records matched to {chosen['dliNumber']}, "
                          f"using zero to five per suppressed cell. Include its upper bound of {chosen['high']} once in "
                          "each area with a listed campus and exclude the college from those areas’ exclusive lower counts.",
-                         "sourceIds": [SOURCE, DIRECTORY], "placeIds": chosen["placeIds"], "metricId": RATE})
+                         "sourceIds": [SOURCE, DIRECTORY], "placeIds": [pid for pid in chosen["placeIds"] if pid in ids], "metricId": RATE})
     note = ("Canadian administrative workbook, all post-secondary study permit holders by month permits took effect. "
             "Counts include renewals and are rounded and preliminary.")
     chart = {"id": "national-monthly-permits", "type": "line", "title": "Canadian post-secondary permit holders by effective month",
@@ -647,7 +649,7 @@ def insights(bundle, retrieved):
              "question": "How have study permit flows changed, and how confidently can a permit be assigned to a city?",
              "dek": f"Monthly post-secondary permit holders from {bundle['months'][0]} through {last}, with city ranges "
              "based on listed school campuses and provincial context by intended destination.",
-             "findings": findings, "charts": [chart], "relatedPlaceIds": list(bundle["byPlace"]),
+             "findings": findings, "charts": [chart], "relatedPlaceIds": ids,
              "sourceIds": [SOURCE, DIRECTORY, PROV_SOURCE], "computedAt": retrieved,
              "interpretation": ["People can live outside their school’s metropolitan area. The counts reflect the "
                                 "effective dates of permits, including renewals."],
@@ -670,7 +672,7 @@ def verify_name_inventory(admin, inventory):
         raise ValueError("Administrative and institution-type workbooks disagree on their provincial name inventory")
 
 
-def build(schools, directory_date, places, population_observations, *, institution_inventory=None, geography=None):
+def build(schools, directory_date, places, population_observations, *, institution_inventory=None, geography=None, insight_ids=None):
     with source_input((SOURCE, PROV_SOURCE), dli.PACKAGE_URL, "The catalogue metadata for the two IRCC permit workbooks could not be verified."):
         metadata = fetch(dli.PACKAGE_API, params={"id": dli.PACKAGE_ID})
         response = json.loads(metadata.read_text(encoding="utf-8"))
@@ -755,4 +757,4 @@ def build(schools, directory_date, places, population_observations, *, instituti
                              "campuses with no verified location remain outside the area sums."]})
     observations = [o for p in places for o in observations_for(p, by_place[p["id"]], bundle)]
     return {"bundle": bundle, "metrics": metrics(), "observations": observations, "sources": [admin_source, provincial_source, *annotation_sources, *institutional],
-            "report": report, "insights": insights(bundle, admin_source["retrievedAt"])}
+            "report": report, "insights": insights(bundle, admin_source["retrievedAt"], insight_ids)}

@@ -36,7 +36,7 @@ from common.contract import obs, geo, load_places, write_processed
 Domain extras: geo → `places.json` (`Place[]`, verified), `canada.topo.json`;
 work → `occupations.json` (`Occupation[]`), `wages.json` (`WageTable`), `outlooks.json` (`OutlookTable`), `vacancies.json` (`VacancyTable`);
 immigration → `programs.json` (`ProgramRecord[]`).
-The [Study contract](#study) covers the nine detail files used by school,
+The [Study contract](#study) covers the eleven detail files used by school,
 occupation, permit, cost and student-budget views.
 
 ## Rules
@@ -220,15 +220,16 @@ mixed levels and layer coverage. The freshness family is `jvws` (both tables are
 ## Regulated professions (`regulation.json`)
 
 `data/processed/regulation/{regulation,sources}.json` are built offline by `pipeline/regulation/run.py` from the curated,
-citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publishes `public/data/regulation.json` (plus
+citation-carrying `pipeline/regulation/records.json` and `pipeline/regulation/professions.json`. See [Professional licensing](PROFESSIONAL_LICENSING.md). The publisher `build_app_data.py` writes `public/data/regulation.json` (plus
 `generatedAt`) and merges the SourceRecords (ids `reg-*`). Types: `src/types/regulation.ts`.
 
 ```
 { schemaVersion: 1, generatedAt, asOf, jurisdictions: ProvinceCode[13],
+  pathways: {[id]: {title, recognition?, practice?, exams?, language?, fees?, timing?, abroad?, evidence: sourceId[]}},
   requirementTypes: [{id, label, meaning}], statusTypes: [{id, meaning}],
   occupations: [{noc, title, group, groupId, variant?, variantLabel?, note?, jurisdictionsCovered[], jurisdictionsNotResearched[]}],
   records: [{noc, jurisdiction, variant?, status, requirement|null, regulator?{name,url,notReadable?}, protectedTitles?[],
-             internationalRoute?{summary,url}, tradeRoute?{rule, recognition, exams, fees, timing,
+             supporting?: sourceId[], pathways?: pathwayId[], internationalRoute?{summary,url}, tradeRoute?{rule, recognition, exams, fees, timing,
                sources:[{id,title,url,lastChecked}]}, notes?, sourceId, sourceUrl, sourceRead, lastChecked, groupId}] }
 ```
 
@@ -244,7 +245,7 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
   `varies` (depends on role/employer or covers part of the workforce), `not_regulated` (an official source says no requirement; none
   recorded yet) and `unknown` (not confirmed from an official page we could read; `notes` says why, the regulator link is kept when known).
   `unknown` is never shown as unregulated. `requirement` values and labels are in `requirementTypes`
-  (licence, registration, certification, classification, qualification, compulsory_trade, mandatory_training, title_protection, none).
+  (licence, registration, certification, classification, qualification, compulsory_trade, mandatory_training, title_protection, listing, none).
 * `sourceRead` is false when the cited page refused automated access; such a record can only be `unknown`, and `regulator.notReadable` marks a regulator whose own site could not be read (identity and title protection then come from a page that was read, e.g. Engineers Canada). The UI says "checked", not "page read", for them.
 * Facts come only from pages the pipeline could read; search-engine snippets are never a source. Pages that refused automated access
   (HTTP 403) are recorded in `sources.json` with status `partial`, and never worked around.
@@ -254,7 +255,7 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
   NOCs exist, 13 jurisdictions, sourceUrl + lastChecked, regulated -> regulator, unique keys, unknown explains itself).
 * UI: the occupation page section `licensing` (province of the chosen place highlighted, all 13 listed; occupations with no records say
   so and link to Government of Canada foreign credential recognition guidance). Jobs-page badges come from per-posting mapping in
-  `src/lib/regulation.ts` (`regulationTarget`/`recordAppliesToRole`: ECE field -> 42202, but never an Ontario badge on assistant (ECA) roles or on a header that covers assistants, because Ontario registers educators; SNDL keyholder/store supervisor/store manager -> cannabis variant, never bare 'supervisor';
+  `src/lib/regulation.ts` (`regulationTarget`/`recordAppliesToRole`: ECE field -> 42202, but no Ontario, Yukon or PEI educator badge on assistant (ECA) roles or on a header that covers assistants, because Ontario registers educators; SNDL keyholder/store supervisor/store manager -> cannabis variant, never bare 'supervisor';
   titles naming a behaviour analyst or BCBA -> behaviour-analyst variant) and only appear for `regulated` or `varies` records in the posting's province.
 
 ## Application routes (jobs)
@@ -275,7 +276,9 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
 
 ## Study
 
-The shared build merges the domain’s `sources.json`, `metrics.json`, `observations.json` and `insights.json` into application data. The five Study metrics have neutral polarity and refer to the actual measured CMA, provincial CMA part, CA or CSD. The manifest lists the nine additional files under `public/data/study/`. Pages request the details they use. Budget, Compare and city profiles read the provincial or territorial international tuition mean, where published, from the compact `student-budget.json`. The `international-students` insight publishes each finding’s source IDs and calculation. [Study types](../src/types/study.ts) · [Cost types](../src/types/study-costs.ts) · [Sources and coverage](STUDY.md)
+The shared build merges the domain’s `sources.json`, `metrics.json`, `observations.json` and `insights.json` into application data. The five Study metrics have neutral polarity and refer to the actual measured CMA, provincial CMA part, CA or CSD. The manifest lists the eleven additional files under `public/data/study/`. Pages request the details they use. Budget, Compare and city profiles read the provincial or territorial international tuition mean, where published, from the compact `student-budget.json`. The `international-students` insight publishes each finding’s source IDs and calculation. [Study types](../src/types/study.ts) · [Cost types](../src/types/study-costs.ts) · [Sources and coverage](STUDY.md)
+
+`study/municipal.json` carries five standard observations for each additional CSD. Join by `placeId`, `metricId` and the principal CSD DGUID. The original 31 profiles keep their Study observations in the shared matrix. The map and Compare use the combined explorer index of 143 places.
 
 City profiles request the school and permit files when the Study section approaches the viewport, when a visitor activates its loading control or when a link opens the profile at `#study`.
 
@@ -287,7 +290,7 @@ Each campus keeps its `institutionName`, `province`, original `sourceCity` and `
 
 `study_dli_count` and the map layer `study_dli_pgwp_count` count distinct DLI numbers within each place, including the separate provincial parts of Ottawa–Gatineau. Where an unresolved label could add a school, an observed count carries `use_with_caution`, and an otherwise unobserved count is null with `not_available`. Iqaluit has a verified zero for both school counts in this edition. `match-report.json` distinguishes matched, outside-coverage, ambiguous and unresolved city labels and records unmatched institution types. `/study/schools` and `/immigration/study` accept `q`, `province`, `place`, `sector`, `type`, `pgwp` and `page`. The Immigration entry selects the listed-program filter by default.
 
-`policies.json` records each claim’s `sourceId`, IRCC URL, supporting quotes, source page date, human review date (`checkedAt`), `reviewDue` 90 days later and `needsReview`. The eight claims in this edition were reviewed December 10, 2026, with review due March 10, 2027. The `ircc-study-policy-*` source IDs distinguish manual interpretations from automated directory checks. The official link remains available when a changed edition requires review.
+`policies.json` records each claim’s `sourceId`, IRCC URL, supporting quotes, source page date, human review date (`checkedAt`), `reviewDue` 90 days later and `needsReview`. The eight claims in this edition were reviewed December 12, 2026, with review due March 12, 2027. The `ircc-study-policy-*` source IDs distinguish manual interpretations from automated directory checks. The official link remains available when a changed edition requires review.
 
 ### Fields and education by occupation
 
@@ -297,21 +300,25 @@ Join on the six-digit `cip` (printed `NN.NNNN`) for the program class and on `ca
 
 `study/occupation-fields.json` holds Canada-wide estimates from the 2021 Census for ages 25–64. `byNoc` separates college/CEGEP or other non-university credentials from bachelor’s degrees or higher. Each series has a count, a share of all fields for that occupation and credential, confidence bounds for the count, and verified CIP prefixes for its membership. The published minimum is 25 people and 1%. IRCC’s dated list and the Census describe separate populations. The UI links exact codes within a series, including the published split members of series 30. On a weekly refresh the pipeline reuses the static Census slice. `npm run study:refresh:census` rebuilds it from the original archive.
 
-`/study/fields` accepts `?noc=`, `?q=`, `?category=` and `?page=`. `/jobs/occupation/:noc#study-routes` links to the selected occupation’s national fields.
+`study/detailed-fields.json` is a separate national 2021 Census slice from `statcan-98-10-0403-01` across qualifications, ages 25–64. The tuples in `pairs` hold NOC, four-digit CIP, count, lower and upper 95% confidence limits. It retains the union of the five leading fields per occupation and the five leading occupations per field with a minimum count of 25. Sort by count in the requested direction and reapply the limit. The field links use the verified four-digit parent of a listed six-digit IRCC class. The Census cannot identify the exact program or determine licensing.
+
+`/study/fields` accepts `?noc=`, `?q=`, `?category=`, `?place=` and `?page=`. `/jobs/occupation/:noc#study-routes` links to the selected occupation’s national fields.
 
 The source is `statcan-98-10-0447-01`. `byNoc[noc].college` and `.bachelors` each have a nullable `total` and a list of retained field estimates. `countFlags` records source rounding. `unavailableSeries` identifies source-missing counts independently of the display thresholds. A missing confidence limit is null with its own flags. `cipPrefixes` selects only classified IRCC members nested within that Census group. The official alternative classification supplies the boundaries for split fields. The Census groups NOCs 00011–00015 into 00018, precluding an individual breakdown for those five occupations. The crosswalk gives broad educational context across credentials. The school can confirm the actual qualification and program code.
 
 ### School-location permit flows
 
-`study/permits.json` holds monthly post-secondary permit flows from January 2016. `ircc-study-permits-dli` measures holders whose permit took effect, including renewals, by the institution’s province. The monthly sum can count one person more than once. Student residence and enrolment cannot be recovered from this workbook. `months` indexes each place's `monthly` and `rolling12` arrays and each province's intended-destination series (`ircc-study-permits-province`). The first eleven rolling points are null. `annual` uses IRCC's separately published institution totals for complete calendar years. All historical school-location estimates use the campus directory identified by `directoryDate`.
+`study/permits.json` holds monthly post-secondary permit flows from January 2016. `ircc-study-permits-dli` measures holders whose permit took effect, including renewals, by the institution’s province or territory. The monthly sum can count one person more than once. Student residence and enrolment cannot be recovered from this workbook. `months` indexes each place's `monthly` and `rolling12` arrays and each province or territory’s intended-destination series (`ircc-study-permits-province`). The first eleven rolling points are null. `annual` uses IRCC's separately published institution totals for complete calendar years. All historical school-location estimates use the campus directory identified by `directoryDate`.
+
+For the 112 additional municipalities, `municipal.byPlace` uses the same fields as `byPlace`. The two series arrays hold offsets into the shared `municipal.points` dictionary. Offset zero references null for an incomplete rolling window. A measured zero is a separate point with its own flags.
 
 For a place, `low` is the visible count from exclusively local schools. `exclusiveHigh` adds their suppressed cells at five each. `inclusiveLow` includes visible counts from schools with a shared or uncertain footprint, and `high` includes all their possible suppressed counts. The limits describe the matched schools. The upper limits for different cities can overlap. `multiCampus` lists each contributing institution and its whole-school volume. A missing source cell leaves its affected endpoint open. A place without matched school rows has null endpoints. `suppressedCells` and `missingCells` retain the distinction.
 
 The observations `study_permits_12m`, `study_permits_per_1000` and `study_permits_change` publish their lower bounds. Rates use the same-area `pop_estimate`, with its source and period. Change compares the rolling flow against the published calendar 2023 count and propagates uncertainty in both periods. IRCC values carry `preliminary` and `rounded`. A suppressed contribution adds `suppressed`. Suppression wider than 10% of the inclusive upper bound adds `use_with_caution`. An open range or a width above 25% of the upper bound adds `partial_coverage`. The map uses dashed outlines for partial places with a measured lower bound. These are listed separately from ranked rates. `/study/students?place=toronto&permitSeries=monthly` selects a place and series. The table and CSV carry the campus edition used for historical matches.
 
-The permit section of `study/match-report.json` identifies unmatched workbook names and their volume. Coverage divides matched school rows (with a suppression interval) by the sum of published national monthly totals over the latest twelve months. IRCC rounds each cell separately. National flow and the sum of school details can therefore differ. Provincial context comes from a separate IRCC file grouped by intended destination.
+The permit section of `study/match-report.json` identifies unmatched workbook names and their volume. Coverage divides matched school rows (with a suppression interval) by the sum of published national monthly totals over the latest twelve months. IRCC rounds each cell separately. National flow and the sum of school details can therefore differ. A separate IRCC file groups holders by their province or territory of intended destination. Existing links use `permitSeries=province` for all 13 jurisdictions. In chart downloads, the CSV series, geography and filename distinguish `territory` (YT, NT and NU) from `province`.
 
-An explicit workbook zero stays zero. Each `--` contributes the interval 0–5. A blank makes the affected aggregate unknown. Values and flags travel together into the table and CSV. Per-1,000 rates multiply each flow endpoint by 1,000 and divide by the latest positive July 1 estimate from `statcan-17-10-0148-01` for the same geography and vintage. Change uses `100 × (latest.low / baseline.high − 1)` through `100 × (latest.high / baseline.low − 1)` and requires a positive lower baseline and complete bounds. The map distinguishes a coloured, dashed lower-bound marker from a hollow marker with no measured rate.
+An explicit workbook zero stays zero. Each `--` contributes the interval 0–5. A blank makes the affected aggregate unknown. Values and flags travel together into the table and CSV. Per-1,000 rates multiply each flow endpoint by 1,000 and divide by the latest positive July 1 estimate from `statcan-17-10-0148-01` for metropolitan areas and agglomerations or `statcan-17-10-0155-01` for CSDs of the same geography and vintage. Change uses `100 × (latest.low / baseline.high − 1)` through `100 × (latest.high / baseline.low − 1)` and requires a positive lower baseline and complete bounds. The map distinguishes a coloured, dashed lower-bound marker from a hollow marker with no measured rate.
 
 The reviewed legal-name and campus evidence used to attribute permit flows is part of the source contract. If a required supporting document becomes unavailable or changes so its recorded evidence cannot be verified, the refresh reports that source and retains the last valid Study snapshot.
 

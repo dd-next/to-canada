@@ -6,7 +6,8 @@ import type { MetricDef, Occupation, Place, ProvinceCode, RegionCode, WageTable 
 import type { OutlookTable } from '../types/outlooks';
 import { CanadaMap, populationRadius, type MapMarker } from '../components/map/CanadaMap';
 import { MapLegend } from '../components/map/MapLegend';
-import { useCanadaGeo } from '../components/map/geo';
+import { useCanadaGeo, type CmaProps } from '../components/map/geo';
+import { mapAreaLabel, matchesCensusBoundary } from '../components/map/boundaries';
 import { MetricSwitcher, type VariantControl, type VirtualLayer } from '../components/explore/MetricSwitcher';
 import { ProfessionPicker } from '../components/explore/ProfessionPicker';
 import { QuestionPresets, type QuestionPreset } from '../components/explore/QuestionPresets';
@@ -123,7 +124,8 @@ export default function ExplorePage() {
     return buildRentShareLayer(buildMetricLayer(rentMetric, core.places, core.obsIndex), wageLayer, occupation, core.places);
   }, [shareActive, rentMetric, wageLayer, occupation, core.places, core.obsIndex]);
 
-  const pending = (outlookActive ? !outlookLayer && !outlooks.error : virtualActive && !wageLayer && !wages.error);
+  const vacancyLayer = resolved.metric?.id.startsWith('jvws_');
+  const pending = (vacancyLayer && core.regionalVacancies.loading) || (resolved.metric?.category === 'study' && core.municipalStudy.loading) || (outlookActive ? !outlookLayer && !outlooks.error : virtualActive && !wageLayer && !wages.error);
   const layer: LayerData | null = wageActive ? wageLayer : shareActive ? shareLayer : outlookActive ? outlookLayer : metricLayer;
   const metric: MetricDef | null = useMemo(() => {
     if (wageActive) return wageLayer?.metric ?? wageMetric(occLike!, PLACEHOLDER_TABLE, false);
@@ -268,7 +270,7 @@ export default function ExplorePage() {
         let valueText = 'no comparable data';
         if (pending) valueText = 'loading';
         else if (d && d.shown !== null && metric)
-          valueText = `${formatValue(d.shown, d.shownUnit, d.shownUnit === metric.unit ? metric.decimals : undefined)}, ${formatPeriod(d.period, metric.periodType)}${d.qualifier ? `, ${d.qualifier}` : ''}${d.status !== 'ok' && d.reason ? ` (${d.reason})` : ''}`;
+          valueText = `${formatValue(d.shown, d.shownUnit, d.shownUnit === metric.unit ? metric.decimals : undefined)}, ${formatPeriod(d.period, metric.periodType)}${d.status !== 'ok' && d.reason ? ` (${d.reason})` : ''}`;
         else if (d?.reason) valueText = `no comparable data (${d.reason})`;
         return {
           id: p.id,
@@ -279,7 +281,7 @@ export default function ExplorePage() {
           fill,
           partial: d?.flags.includes('partial_coverage'),
           priority: p.population?.value ?? 0,
-          ariaLabel: `${p.name}, ${p.statLabel}. ${metric?.shortLabel ?? ''}: ${valueText}`,
+          ariaLabel: `${p.name}, ${mapAreaLabel(p, d)}. ${metric?.shortLabel ?? ''}: ${valueText}`,
         };
       }),
     [mapPlaces, layer, scale, pending, metric, radius],
@@ -292,11 +294,15 @@ export default function ExplorePage() {
     [core.placeById, metric, layer, pending],
   );
   const cmaFill = useCallback(
-    (id: string) => {
-      const value = mapValue(layer?.data.get(id));
+    (shape: CmaProps) => {
+      const id = shape.placeId;
+      if (!id) return undefined;
+      const datum = layer?.data.get(id);
+      if (!matchesCensusBoundary(shape, core.placeById.get(id), datum)) return undefined;
+      const value = mapValue(datum);
       return value !== null && scale ? scale.color(value) : null;
     },
-    [layer, scale],
+    [core.placeById, layer, scale],
   );
 
   const place = placeId ? core.placeById.get(placeId)! : null;
@@ -381,7 +387,7 @@ export default function ExplorePage() {
         <div className="xp__intro">
           <p className="xp__kicker">
             <span className="xp__intro-title">{plural(core.places.length, 'Canadian place', 'Canadian places')}</span>{' '}
-            · Choose Municipal population for census coverage. Hollow markers show gaps.
+            · Choose municipal population, household income or shelter costs for census coverage. Hollow markers show gaps.
           </p>
         </div>
 
@@ -432,6 +438,10 @@ export default function ExplorePage() {
             {unitParam === 'room' && !virtualActive && resolved.unitType && resolved.unitType !== 'Room' && (
               <p className="variant-switch__note">This layer has no room figures. Showing {resolved.unitType.toLowerCase()} rents.</p>
             )}
+            {metric?.category === 'study' && core.municipalStudy.error &&
+              <p role="alert">Municipal school and permit data could not be loaded. Reload to try again.</p>}
+            {vacancyLayer && core.regionalVacancies.error &&
+              <p role="alert">Additional economic region data could not be loaded. Reload to try again.</p>}
             {metric && <p className="xp__desc">{metric.description}</p>}
           </section>
 
@@ -517,7 +527,7 @@ export default function ExplorePage() {
           insets={insets}
           fitPadding={isMobile ? { top: MOBILE_LEGEND_H, bottom: 20, left: 16, right: 16 } : undefined}
           label={`Map of Canada: ${metric?.label ?? 'places'}`}
-          cmaFill={cmaFill}
+          cmaFill={metric?.geoLevel === 'csd' ? undefined : cmaFill}
           className={highlightIds ? 'has-banner' : undefined}
         >
           <div className="map-title">
@@ -600,9 +610,9 @@ function coverageLine(layer: LayerData) {
   for (const d of layer.data.values()) if (d.shown !== null && d.flags.includes('provincial_value')) province++;
   const withValue = [...layer.data.values()].filter((d) => d.shown !== null).length;
   const parts = [`Values for ${withValue} of ${layer.counts.total} places`];
-  if (province) parts.push(`${province} use a province-wide value (no ER cell)`);
+  if (province) parts.push(`${province} use a province-wide value because this snapshot has no regional figure`);
   if (layer.counts.notComparable) parts.push(`${layer.counts.notComparable} shown as context, outside city rankings`);
-  return parts.join('; ') + '.';
+  return parts.join(' · ') + '.';
 }
 
 function outlookCoverage(layer: LayerData) {
@@ -610,6 +620,6 @@ function outlookCoverage(layer: LayerData) {
   const province = [...layer.data.values()].filter((d) => d.flags.includes('provincial_value')).length;
   const parts = [`Rated in ${rated} of ${layer.counts.total} places’ regions`];
   if (province) parts.push(`${province} shown with a province-wide rating, not coloured`);
-  if (layer.counts.missing) parts.push(`${layer.counts.missing} unrated (“Undetermined”)`);
-  return parts.join('; ') + '.';
+  if (layer.counts.missing) parts.push(`${layer.counts.missing} without a verified rating in this snapshot`);
+  return parts.join(' · ') + '.';
 }

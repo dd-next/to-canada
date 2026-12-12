@@ -56,6 +56,15 @@
   flex-wrap: wrap;
   gap: var(--s-2);
 }
+.phero__text > *, .phero__tags li { min-width: 0; }
+.phero__tags .chip {
+  height: auto;
+  min-height: 28px;
+  padding-block: var(--s-1);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
 .phero__actions {
   display: flex;
   flex-wrap: wrap;
