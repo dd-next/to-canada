@@ -129,7 +129,7 @@ export default function OccupationPage() {
     {
       id: 'study-routes',
       title: 'Study routes',
-      render: () => <OccupationStudy occupation={occupation} compact />,
+      render: () => <OccupationStudy occupation={occupation} place={place} compact />,
     },
     {
       id: 'openings',

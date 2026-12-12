@@ -77,6 +77,7 @@ async function main() {
       await page.waitForLoadState('networkidle');
     }
     const flows = JSON.parse(fs.readFileSync('public/data/study/permits.json', 'utf8'));
+    Object.assign(flows.byPlace, flows.municipal.byPlace);
     const partialPlaces = Object.values(flows.byPlace).filter(p => p.wideRange && p.per1000.low !== null).length;
     const unavailablePlaces = Object.values(flows.byPlace).filter(p => p.per1000.low === null).length;
     const populationYears = [...new Set(Object.values(flows.byPlace).map(p => p.population?.period).filter(Boolean))];
@@ -286,7 +287,8 @@ async function main() {
       await page.getByLabel('Time series').selectOption('province');
       await page.getByRole('heading', { name: 'Provincial monthly permit holders' }).waitFor();
       await page.getByLabel('Choose a place').selectOption('iqaluit');
-      await page.getByText('Population estimate unavailable for this geography', { exact: true }).waitFor();
+      await page.getByText('No school in the permit workbook could be assigned to this place. Its permit count and rate are unavailable.', { exact: true }).waitFor();
+      await page.getByText(/The chart below covers Nunavut by intended destination/).waitFor();
       await go('/insights/international-students');
       assert.equal(await page.locator('main h1').first().innerText(),
         JSON.parse(fs.readFileSync('public/data/insights/international-students.json', 'utf8')).title);

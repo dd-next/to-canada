@@ -111,6 +111,11 @@ export default function StudyCostsPage() {
   const directory = useJSON<FieldDirectory>('study/pgwp-fields.json');
   const [params, update] = useUrlState();
   const geo = params.get('province') ?? 'CA';
+  const place = params.get('place');
+  const noc = params.get('noc');
+  const context = new URLSearchParams();
+  if (noc) context.set('noc', noc);
+  if (place) context.set('place', place);
   const qualification = params.get('qualification') ?? '7';
   const selection = params.get('field') ?? overall;
   const feesData = fees.data;
@@ -146,7 +151,7 @@ export default function StudyCostsPage() {
     {directory.error && <p role="status">The IRCC code directory could not be loaded. You can still browse the published field groups.</p>}
     {(feesData || incomeData) && <>
       <div className="study-cost-filters">
-        <Select label="Province or territory" value={geo} options={geoOptions} onChange={province => update({ province })} />
+        <Select label="Province or territory" value={geo} options={geoOptions} onChange={province => update({ province, place: null })} />
         <Select label="Graduate qualification" value={qualification} options={qualifications.map(q => ({ value: q.id, label: q.label }))}
           onChange={v => update({ qualification: v, tuitionLevel: null, tuitionField: null })} />
         <Select label="Field of study" value={selection} onChange={field => update({ field, tuitionField: null, outcomeField: null })}
@@ -161,7 +166,8 @@ export default function StudyCostsPage() {
           options={[choose, ...outChoices.map(f => ({ value: f.id, label: groupLabel(f, graduateGroups) }))]} />}
       </div>
       {keyed && <p className="study-note">CIP {selection}. Figures describe the published groups that contain this code. {mapping?.reason} {outcomeMap?.reason !== mapping?.reason && outcomeMap?.reason} {outcomeMap?.qualificationNote}{' '}
-        <Link to={'/study/fields?q=' + encodeURIComponent(selection)}>See this code in the IRCC field list</Link>.</p>}
+        <Link to={'/study/fields?' + context + '&q=' + encodeURIComponent(selection) + '#fields-table'}>See this code in the IRCC field list</Link>.{' '}
+        <Link to={'/study/schools?' + context + '&field=' + encodeURIComponent(selection) + (geo === 'CA' ? '' : '&province=' + geo)}>Browse schools by location</Link>.</p>}
       {mapping?.credentialEvidence && feesData && <p className="study-note">Credential evidence for the {feesData.classificationPeriod} tuition guide
         {' '}(updated {formatDate(feesData.classificationUpdated)}). {mapping.credentialEvidence.map(e =>
           e.sourceId === 'statcan-tlac-guide' ? 'TLAC Appendix A · ' + e.text : 'CIP Canada 2021 · ' + e.prefix + ' ' + e.text).join(' · ')}</p>}

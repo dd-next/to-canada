@@ -24,6 +24,21 @@ def validate(directory, places, metrics, observations, manifest):
         return json.loads(file.read_text(encoding="utf-8"))
 
     sources = {s["id"]: s for s in json.loads((directory / "sources.json").read_text())}
+    from common.contract import validate as check_contract
+    from geo.popest import CSD_SID
+    from study import detailed_fields, municipal
+    extra = {p["id"]: p for p in municipal.places()}
+    require(not extra.keys() & places.keys(), "Overlapping Study profile IDs")
+    places = {**places, **extra}
+    supplemental = read("municipal")
+    require(not check_contract("observations", supplemental), "Bad supplemental Study observations")
+    require({(o["placeId"], o["metricId"]) for o in supplemental} ==
+            {(pid, mid) for pid in extra for mid, m in metrics.items() if m["category"] == "study"},
+            "Missing or unexpected municipal Study observation")
+    for o in supplemental:
+        require(o["geo"] == extra[o["placeId"]]["geo"]["principalCsd"] and o["sourceId"] in sources,
+                "Municipal Study CSD or source mismatch")
+    observations = [*observations, *supplemental]
     bundle = read("schools")
     schools = bundle["schools"]
     sid = bundle["sourceId"]
@@ -54,6 +69,8 @@ def validate(directory, places, metrics, observations, manifest):
                         possible_listed[candidate].add(number)
                 continue
             require(pid in places and c["province"] == places[pid]["province"], f"{number}: campus/place province mismatch")
+            if pid in extra:
+                require(c["csdId"] == extra[pid]["geo"]["principalCsd"]["id"], f"{number}: campus/CSD mismatch")
             if c["csdId"]:
                 csd_places[c["csdId"]].add(pid)
             totals[pid].add(number)
@@ -80,11 +97,23 @@ def validate(directory, places, metrics, observations, manifest):
     require(metrics["study_dli_pgwp_count"].get("mapLayer"), "Missing DLI map layer")
     require(all(listed[pid] <= totals[pid] for pid in places), "Listed campus count exceeds all DLIs")
     fields = read("pgwp-fields")
-    validate_fields(directory, fields, read("occupation-fields"), report["fields"], sources)
+    occupations = read("occupation-fields")
+    validate_fields(directory, fields, occupations, report["fields"], sources)
+    details = read("detailed-fields")
+    detailed_fields.validate(details, occupations["byNoc"])
+    require(details["sourceId"] in sources, "Missing four-digit field source")
     from study import cost_checks
     cost_checks.validate(read("tuition"), read("outcomes"), read("student-budget"), fields, sources, report)
     from study import permit_checks
     permits = read("permits")
+    local = municipal.unpack(permits["municipal"])
+    require(set(local) == set(extra) and not set(local) & set(permits["byPlace"]), "Wrong municipal permit scope")
+    permits["byPlace"].update(local)
+    for pid, flow in local.items():
+        pop = flow["population"]
+        require(flow["geo"] == extra[pid]["geo"]["principalCsd"] and pop["sourceId"] == CSD_SID,
+                f"{pid}: missing municipal population provenance")
+        observations.append({**pop, "placeId": pid, "metricId": "pop_estimate", "geo": flow["geo"]})
     permit_checks.validate(permits, bundle["sourceUpdated"], places, metrics, observations, sources,
                            json.loads((directory / "insights/international-students.json").read_text()))
     require(report["permits"].get("coverage") == permits["coverage"], "Public permit matching report differs from permit coverage")
@@ -208,7 +237,16 @@ def verify_sources(directory):
     from study import cost_checks
     cost_checks.verify_sources(directory, sources)
     from study import permit_checks
-    permit_checks.verify_sources(json.loads((directory / "study/permits.json").read_text()), {s["id"]: s for s in sources},
+    from study import detailed_fields, municipal
+    details = json.loads((directory / "study/detailed-fields.json").read_text())
+    verified, _ = detailed_fields.snapshot(json.loads((directory / "study/occupation-fields.json").read_text())["byNoc"], True)
+    require(details == verified, "Census four-digit field links differ from the original table")
+    flows = json.loads((directory / "study/permits.json").read_text())
+    local = municipal.unpack(flows["municipal"])
+    for p in municipal.population(municipal.places())[0]:
+        require(local[p["placeId"]]["population"]["value"] == p["value"], "Wrong municipal estimate")
+    flows["byPlace"].update(local)
+    permit_checks.verify_sources(flows, {s["id"]: s for s in sources},
                                  json.loads((directory / "study/match-report.json").read_text())["permits"])
     print(f"Official IRCC table reconciled: {len(rows)} rows, {len(ids)} distinct DLI numbers, {len(listed)} with listed programs")
 

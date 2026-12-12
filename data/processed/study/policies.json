@@ -10,26 +10,27 @@
   "sourceId": "ircc-study-policy-dli",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare/designated-learning-institutions-list.html",
   "sourceUpdated": "2026-11-23",
-  "checkedAt": "2026-12-10",
-  "reviewDue": "2027-03-10",
+  "checkedAt": "2026-12-12",
+  "reviewDue": "2027-03-12",
   "needsReview": false
  },
  {
   "id": "program",
   "title": "Program length and delivery",
-  "text": "IRCC generally requires at least eight months of study (900 hours for Quebec programs), full-time status except in the final semester, and an application within 180 days of confirmation of completion. For lock-in dates on or after September 1, 2024, at least half the program must be in class in Canada. Check the rules for curriculum-licensing agreements and flight schools.",
+  "text": "IRCC generally requires at least eight months of study (900 hours for Quebec programs), full-time status except in the final semester, and an application within 180 days of confirmation of completion. Your study permit must have been valid at some point in the 180 days after completion. For lock-in dates on or after September 1, 2024, at least half the program must be in class in Canada. Check the rules for curriculum-licensing agreements and flight schools.",
   "quotes": [
    "at least 8 months long (or 900 hours for Quebec programs)",
    "You may study part-time during your final semester.",
    "within 180 days of confirmation that you completed your program of study",
    "at least 50% of your program in class within Canada",
+   "your study permit was valid at some point during the 180 days after you completed your program of study",
    "Curriculum licensing agreements"
   ],
   "sourceId": "ircc-study-policy-eligibility",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
   "sourceUpdated": "2026-06-24",
-  "checkedAt": "2026-12-10",
-  "reviewDue": "2027-03-10",
+  "checkedAt": "2026-12-12",
+  "reviewDue": "2027-03-12",
   "needsReview": false
  },
  {
@@ -45,8 +46,8 @@
   "sourceId": "ircc-study-policy-eligibility",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
   "sourceUpdated": "2026-06-24",
-  "checkedAt": "2026-12-10",
-  "reviewDue": "2027-03-10",
+  "checkedAt": "2026-12-12",
+  "reviewDue": "2027-03-12",
   "needsReview": false
  },
  {
@@ -66,23 +67,25 @@
   "sourceId": "ircc-study-policy-fields",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility/field-of-study.html",
   "sourceUpdated": "2026-03-09",
-  "checkedAt": "2026-12-10",
-  "reviewDue": "2027-03-10",
+  "checkedAt": "2026-12-12",
+  "reviewDue": "2027-03-12",
   "needsReview": false
  },
  {
   "id": "pal",
   "title": "Provincial or territorial attestation",
-  "text": "Most study permit applicants need a provincial or territorial attestation letter (PAL/TAL). From January 1, 2026, degree-granting master’s and doctoral programs at public DLIs are among the exemptions. Quebec generally requires an attestation of issuance of a Quebec Acceptance Certificate (CAQ).",
+  "text": "Most study permit applicants need a provincial or territorial attestation letter (PAL/TAL). From January 1, 2026, degree-granting master’s and doctoral programs at public DLIs are among the exemptions. Applicants already in Canada extending their study permit at the same DLI and level can also qualify for an exemption. Most students in Quebec still need a valid attestation of issuance of a Quebec Acceptance Certificate (CAQ), even with a PAL/TAL exemption. Check IRCC’s full list before applying.",
   "quotes": [
    "at the master’s or doctoral level at a public DLI starting January 1, 2026",
-   "you need an attestation of issuance of your Quebec Acceptance Certificate"
+   "you need an attestation of issuance of your Quebec Acceptance Certificate",
+   "Most students who don’t need a PAL or TAL and want to study in Quebec must still get a CAQ.",
+   "You’re applying for a study permit extension at the same DLI and level of study as your current study permit."
   ],
   "sourceId": "ircc-study-policy-attestation",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html",
   "sourceUpdated": "2026-09-02",
-  "checkedAt": "2026-12-10",
-  "reviewDue": "2027-03-10",
+  "checkedAt": "2026-12-12",
+  "reviewDue": "2027-03-12",
   "needsReview": false
  },
  {
@@ -97,8 +100,8 @@
   "sourceId": "ircc-study-policy-funds",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
   "sourceUpdated": "2026-08-28",
-  "checkedAt": "2026-12-10",
-  "reviewDue": "2027-03-10",
+  "checkedAt": "2026-12-12",
+  "reviewDue": "2027-03-12",
   "needsReview": false
  },
  {
@@ -114,8 +117,8 @@
   "sourceId": "ircc-study-policy-fees",
   "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
   "sourceUpdated": "2026-12-01",
-  "checkedAt": "2026-12-10",
-  "reviewDue": "2027-03-10",
+  "checkedAt": "2026-12-12",
+  "reviewDue": "2027-03-12",
   "needsReview": false
  },
  {
@@ -129,8 +132,8 @@
   "sourceId": "ircc-study-policy-work",
   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
   "sourceUpdated": "2026-04-15",
-  "checkedAt": "2026-12-10",
-  "reviewDue": "2027-03-10",
+  "checkedAt": "2026-12-12",
+  "reviewDue": "2027-03-12",
   "needsReview": false
  }
 ]

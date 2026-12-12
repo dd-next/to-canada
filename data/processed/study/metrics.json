@@ -14,7 +14,7 @@
    "statcan-cbf-2021"
   ],
   "basis": "Distinct IRCC DLI numbers with a published campus city in the measured geography",
-  "comparabilityNote": "Ottawa and Gatineau use their respective provincial CMA parts. Iqaluit uses its city (census subdivision). Some published city names have unresolved locations.",
+  "comparabilityNote": "Ottawa and Gatineau use their respective provincial CMA parts. Iqaluit uses its city. Additional profiles use 2021 municipalities. Some city names remain unresolved.",
   "id": "study_dli_count",
   "label": "Designated learning institutions",
   "shortLabel": "DLIs",
@@ -36,7 +36,7 @@
    "statcan-cbf-2021"
   ],
   "basis": "Distinct IRCC DLI numbers with a published campus city in the measured geography",
-  "comparabilityNote": "Ottawa and Gatineau use their respective provincial CMA parts. Iqaluit uses its city (census subdivision). Some published city names have unresolved locations.",
+  "comparabilityNote": "Ottawa and Gatineau use their respective provincial CMA parts. Iqaluit uses its city. Additional profiles use 2021 municipalities. Some city names remain unresolved.",
   "id": "study_dli_pgwp_count",
   "label": "DLIs listed as offering PGWP-eligible programs",
   "shortLabel": "DLIs with listed PGWP programs",
@@ -72,7 +72,8 @@
   "sourceIds": [
    "ircc-study-permits-dli",
    "ircc-dli",
-   "statcan-17-10-0148-01"
+   "statcan-17-10-0148-01",
+   "statcan-17-10-0155-01"
   ],
   "basis": "Lower bound for matched post-secondary study permits effective at listed school locations",
   "comparabilityNote": "Use the same dated school directory for all years. Residents can study elsewhere. Exclude open ranges and ranges wider than 25% of the upper bound from place rankings.",

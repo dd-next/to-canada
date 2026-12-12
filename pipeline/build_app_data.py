@@ -242,7 +242,7 @@ def build() -> int:
     schools = read("study", "schools")
     if schools is not None:
         dump("study/schools.json", schools, files, records=len(schools["schools"]))
-        for name in ("policies", "match-report", "pgwp-fields", "occupation-fields", "permits", "tuition", "outcomes", "student-budget"):
+        for name in ("municipal", "detailed-fields", "policies", "match-report", "pgwp-fields", "occupation-fields", "permits", "tuition", "outcomes", "student-budget"):
             bundle = read("study", name)
             if bundle is None:
                 errors.append(f"Study snapshot is missing {name}")
@@ -406,7 +406,7 @@ def build() -> int:
         ("ircc-pgwp-fields", "IRCC PGWP field-of-study list", "CIP", ["ircc-pgwp-fields"],
          sources.get("ircc-pgwp-fields", {}).get("releaseDate"), None),
         ("study-census-fields", "Fields studied by occupation (2021 Census)", "Census fields",
-         ["statcan-98-10-0447-01"], "2021", "census"),
+         ["statcan-98-10-0447-01", "statcan-98-10-0403-01"], "2021", "census"),
         ("ircc-study-permits", "IRCC study permit holders (monthly)", "study permits",
          ["ircc-study-permits-dli", "ircc-study-permits-province"], sources.get("ircc-study-permits-dli", {}).get("latestMonth"), None),
         ("study-tuition", "University tuition fees (academic year)", "tuition",

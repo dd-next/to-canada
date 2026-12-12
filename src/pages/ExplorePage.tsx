@@ -123,7 +123,7 @@ export default function ExplorePage() {
     return buildRentShareLayer(buildMetricLayer(rentMetric, core.places, core.obsIndex), wageLayer, occupation, core.places);
   }, [shareActive, rentMetric, wageLayer, occupation, core.places, core.obsIndex]);
 
-  const pending = (outlookActive ? !outlookLayer && !outlooks.error : virtualActive && !wageLayer && !wages.error);
+  const pending = (resolved.metric?.category === 'study' && core.municipalStudy.loading) || (outlookActive ? !outlookLayer && !outlooks.error : virtualActive && !wageLayer && !wages.error);
   const layer: LayerData | null = wageActive ? wageLayer : shareActive ? shareLayer : outlookActive ? outlookLayer : metricLayer;
   const metric: MetricDef | null = useMemo(() => {
     if (wageActive) return wageLayer?.metric ?? wageMetric(occLike!, PLACEHOLDER_TABLE, false);
@@ -432,6 +432,8 @@ export default function ExplorePage() {
             {unitParam === 'room' && !virtualActive && resolved.unitType && resolved.unitType !== 'Room' && (
               <p className="variant-switch__note">This layer has no room figures. Showing {resolved.unitType.toLowerCase()} rents.</p>
             )}
+            {metric?.category === 'study' && core.municipalStudy.error &&
+              <p role="alert">Municipal school and permit data could not be loaded. Reload to try again.</p>}
             {metric && <p className="xp__desc">{metric.description}</p>}
           </section>
 

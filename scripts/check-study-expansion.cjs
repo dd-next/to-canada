@@ -1,0 +1,71 @@
+/* Run against a production preview with Playwright and Chromium installed. */
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const base = process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173';
+
+async function run() {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  try {
+    for (const width of [320, 390, 768, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 890 } });
+      page.setDefaultTimeout(10000);
+      const failures = [];
+      page.on('pageerror', error => failures.push(error.message));
+      page.on('console', m => { if (m.type() === 'error') failures.push(m.text()); });
+      page.on('response', r => { if (r.status() >= 400) failures.push(r.url()); });
+      async function check() {
+        await page.evaluate(() => document.fonts.ready);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        assert.ok(overflow <= 1, width + 'px overflow of ' + overflow + ' on ' + page.url());
+        assert.deepEqual(failures, []);
+      }
+      async function navigate(path, selector) {
+        await page.goto(base + path);
+        await page.locator(selector).first().waitFor({ state: 'attached' });
+        await check();
+      }
+      await navigate('/place/nanaimo#study', '#study .study-permits .chart svg');
+      await page.locator('#study .study-group summary').first().press('Enter');
+      await page.locator('#study .study-school').first().waitFor();
+      await check();
+      await page.getByRole('link', { name: 'Check PGWP listings', exact: true }).first().press('Enter');
+      await page.locator('.study-school').first().waitFor();
+      assert.equal(await page.getByLabel('Place', { exact: true }).inputValue(), 'nanaimo');
+      assert.equal(await page.getByLabel('Place', { exact: true }).locator('option').count(), 144);
+      assert.equal(await page.getByRole('checkbox', { name: /Listed as offering/ }).isChecked(), true);
+      await check();
+      await navigate('/study/students?place=wolfville', '.study-rank-table a[href*="wolfville"]');
+      await page.getByLabel('Time series').selectOption('monthly');
+      await page.getByRole('heading', { name: 'Monthly study permit flows' }).waitFor();
+      await check();
+      await navigate('/study/students?place=tofino', '.study-permits .chart svg');
+      await page.getByText(/No school in the permit workbook/).waitFor();
+      await navigate('/jobs/occupation/31301?place=nanaimo#study-routes', 'a[href*="q=51.38"]');
+      await page.locator('a[href*="q=51.38"]').first().press('Enter');
+      await page.getByRole('heading', { name: 'Occupations reported for CIP 51.38' }).waitFor();
+      assert.equal(await page.locator('a[href="/jobs/occupation/31301?place=nanaimo#licensing"]').count() > 0, true);
+      await check();
+      const nurse = page.locator('tr').filter({ hasText: '51.3801' }).first();
+      await nurse.getByRole('link', { name: 'Tuition and graduate earnings' }).press('Enter');
+      await page.locator('.study-earnings-table').first().waitFor();
+      assert.equal(await page.getByLabel('Province or territory', { exact: true }).inputValue(), 'BC');
+      assert.equal(await page.getByLabel('Field of study', { exact: true }).inputValue(), '51.3801');
+      await check();
+      await page.getByRole('link', { name: 'Browse schools by location' }).press('Enter');
+      await page.getByText(/You looked up CIP 51.3801/).waitFor();
+      await check();
+      await navigate('/?metric=study_dli_pgwp_count&place=nanaimo', '[data-id="nanaimo"][aria-label*="listed PGWP programs:"]');
+      const expand = page.locator('.sheet__handle[aria-expanded="false"]');
+      if (await expand.count()) await expand.press('Enter');
+      await page.locator('a[href="/place/nanaimo#study"]').first().waitFor();
+      await check();
+      await navigate('/compare?compare=nanaimo,saguenay,red-deer', 'table');
+      await page.getByText(/DLIs with listed PGWP/).first().waitFor({ state: 'attached' });
+      await check();
+      await page.close();
+      console.log(width + 'px passed campus, PGWP, monthly series, licence, cost, school, map and compare checks');
+    }
+  } finally { await browser.close(); }
+}
+
+run().catch(e => { console.error(e); process.exitCode = 1; });

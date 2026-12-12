@@ -219,6 +219,7 @@ export interface LayerDatum {
   /** National rank among comparable values for the layer's main period (1 = first in the default order). */
   rank?: number;
   comparisonKey?: string;
+  showStudyContext?: boolean;
 }
 
 export interface LayerData {
@@ -240,6 +241,8 @@ export interface LayerData {
 /** A partial school-location flow has a measured lower bound, displayed with a dashed outline. */
 export function mapValue(datum?: LayerDatum): number | null {
   if (datum?.flags.includes('partial_coverage')) return datum.shown;
+  // Include measured school markers across the directory. Different boundaries remain outside the ranking.
+  if (datum?.showStudyContext) return datum.shown;
   return datum?.value ?? null;
 }
 
@@ -255,6 +258,7 @@ function finalize(metric: MetricDef, data: Map<string, LayerDatum>, caveat?: str
     d.status = 'not_comparable';
     d.value = null;
     d.reason = 'Different geography or methodology — shown but not ranked';
+    if (metric.category === 'study') d.showStudyContext = true;
   }
   const periodCount = new Map<string, number>();
   for (const d of data.values()) if (d.value !== null && d.period) periodCount.set(d.period, (periodCount.get(d.period) ?? 0) + 1);
@@ -315,6 +319,9 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
   const layer = finalize(metric, data);
   if (metric.geoLevel === 'station') layer.caveat = 'Values compare reference stations. Stations can be outside the city or shared by several places.';
   if (metric.geoLevel === 'province') layer.caveat = 'Values compare provinces. Places in the same province share one result.';
+  if (metric.id === 'study_dli_pgwp_count') {
+    layer.caveat = 'Each marker counts listed schools in its stated area. Municipalities and metro areas differ in size. Only the largest comparable group is ranked. Verify the specific program and campus with IRCC.';
+  }
   if (metric.id === 'study_permits_per_1000') {
     const populationYears = new Set<string>();
     const directoryDates = new Set<string>();
@@ -329,7 +336,7 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
       years && `Population estimates for July 1, ${years}.`,
       dates && `Campus locations from the DLI directory dated ${dates} are applied to all years.`,
     ].filter(Boolean).join(' ');
-    layer.caveat = 'Colour shows the lower bound at matched schools. Dashed coloured markers show partial ranges, which are excluded from the ranking.';
+    layer.caveat = 'Colour shows the lower bound at matched schools in the stated area. Only the largest comparable geography group is ranked. Dashed markers indicate partial ranges outside the ranking.';
   }
   return layer;
 }

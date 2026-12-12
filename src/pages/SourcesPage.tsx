@@ -1,7 +1,7 @@
 import { PRODUCT } from '../config';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useCore } from '../data/core';
+import { useExplorer } from '../data/explorer';
 import { CoverageMatrix } from '../components/sources/CoverageMatrix';
 import { FreshnessTable, SourceChecks } from '../components/sources/FreshnessTable';
 import { SourceRegistry } from '../components/sources/SourceRegistry';
@@ -14,7 +14,7 @@ import { useJSON } from '../data/useJSON';
 import type { SourceCheck, RefreshStatus } from '../types/contract';
 
 export default function SourcesPage() {
-  const core = useCore();
+  const core = useExplorer();
   const built = core.manifest.builtAt;
   const checks = useJSON<SourceCheck[]>('freshness-checks.json');
   const refresh = useJSON<RefreshStatus>('refresh-status.json');
@@ -92,6 +92,13 @@ export default function SourcesPage() {
           <h3>Missing data</h3>
           <p>
             If a source does not publish a value, or suppresses it for confidentiality or reliability, it stays missing and the reason is shown. We do not fill gaps with zeros, averages or estimates from other places. Rankings and “best/worst” marks use only values for the same period and the same kind of geography.
+          </p>
+          <h3>Campuses and fields of study</h3>
+          <p>
+            We match the province and city in each IRCC row to a 2021 census subdivision, keeping the published campus and PGWP notes together.
+            Each area counts a school number once. An institution listing cannot establish an individual program’s eligibility.
+            Census table 98-10-0403-01 links occupations to four-digit fields of workers’ highest credentials across Canada.
+            The six-digit IRCC classes share those fields. The Census does not identify an exact program, school or licence.
           </p>
           <h3>Study permits by school location</h3>
           <p>

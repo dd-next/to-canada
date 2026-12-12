@@ -7,7 +7,7 @@ import { formatNumber, formatPeriod } from '../../lib/format';
 import { provinceName } from '../../lib/places';
 import { useSearchParamState } from '../../lib/state';
 import type { ChartSpec, Flag, Place } from '../../types/contract';
-import type { PermitCount, PermitRange, StudyPermits } from '../../types/study';
+import type { PermitCount, PermitRange, PlacePermitFlow, StudyPermits } from '../../types/study';
 import { Button } from '../ui/Button';
 import { EmptyState } from '../ui/EmptyState';
 import { Select } from '../ui/Select';
@@ -33,11 +33,23 @@ function downloadSeries(name: string, rows: (string | number | null | undefined)
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Rehydrate the point dictionary for the selected municipality only. */
+export function schoolFlow(data: StudyPermits, id: string): PlacePermitFlow | undefined {
+  const packed = data.municipal;
+  const local = packed?.byPlace[id];
+  if (!packed || !local) return data.byPlace[id];
+  return {
+    ...local,
+    monthly: local.monthly.map(i => packed.points[i]!),
+    rolling12: local.rolling12.map(i => packed.points[i]),
+  };
+}
+
 export function PlacePermitDetail({ place, data }: { place: Place; data: StudyPermits }) {
   const { sourceById } = useCore();
   const [period, setPeriod] = useSearchParamState('permitSeries', 'rolling12');
-  const view = period === 'monthly' || period === 'province' ? period : 'rolling12';
-  const flow = data.byPlace[place.id];
+  const flow = useMemo(() => schoolFlow(data, place.id), [data, place.id]);
+  const view = !flow?.includedSchools ? 'province' : period === 'monthly' || period === 'province' ? period : 'rolling12';
   const province = data.byProvince[place.province];
   const current = flow?.rolling12.at(-1);
   const previous = flow?.rolling12.at(-13);
@@ -78,6 +90,7 @@ export function PlacePermitDetail({ place, data }: { place: Place; data: StudyPe
     <h3 className="h3">Study permits in {place.name}</h3>
     <p className="study-note">IRCC counts holders whose post-secondary study permits took effect at matched schools in {place.statLabel}, including renewals. A person can appear in more than one month or at more than one school. IRCC rounds the preliminary counts to five.</p>
     {!flow.includedSchools && <p className="study-note">No school in the permit workbook could be assigned to this place. Its permit count and rate are unavailable.</p>}
+    {!!flow.includedSchools && <>
     <p className="study-version">{formatPeriod(data.months.at(-12))} to {formatPeriod(data.latestMonth)} · {flow.wideRange ? 'Partial coverage · Wide or open range' : 'Latest 12 published months'}</p>
     <dl className="study-kpis">
       <div><dt>Permits taking effect</dt><dd>{permitRange(current)}
@@ -88,18 +101,20 @@ export function PlacePermitDetail({ place, data }: { place: Place; data: StudyPe
         <small>Sum of 12 months compared with IRCC’s separate annual count for 2023 · {permitRange(flow.annual['2023'])}</small></dd></div>
     </dl>
     <p className="study-note">{directoryNote} {!!flow.includedSchools && current && <>{formatNumber(current.suppressedCells)} suppressed cells in the latest range. Each can contribute zero to five.</>}</p>
-    <ChartRenderer spec={spec} linkPlaces={false} controls={<Select label="Time series" value={view} onChange={setPeriod}
+    </>}
+    {!flow.includedSchools && <p className="study-note">The chart below covers {provinceName(place.province)} by intended destination. It cannot identify where a student lives.</p>}
+    {counts.some(point => point?.low != null || point?.high != null) ? <ChartRenderer spec={spec} linkPlaces={false} controls={!!flow.includedSchools && <Select label="Time series" value={view} onChange={setPeriod}
       options={[{ value: 'rolling12', label: 'Place · Rolling 12 months' }, { value: 'monthly', label: 'Place · Monthly' },
         { value: 'province', label: 'Province · Monthly intended destination' }]} />}
-      footer={<Button size="sm" variant="ghost" onClick={csv}>Download chart data (CSV)</Button>} />
+      footer={<Button size="sm" variant="ghost" onClick={csv}>Download chart data (CSV)</Button>} /> : <p>No published permit series for this selection.</p>}
     {province && <p className="study-note">Provincial context · {provinceName(place.province)} recorded {permitRange(province.monthly.at(-1))} post-secondary permit holders by intended destination in {formatPeriod(data.latestMonth)}.</p>}
-    <details className="study-group"><summary>Schools with campuses in several areas ({flow.multiCampus.length})</summary>
+    {!!flow.includedSchools && <details className="study-group"><summary>Schools with campuses in several areas ({flow.multiCampus.length})</summary>
       <p className="study-note">Each total covers the whole institution over the latest 12 months. IRCC does not publish a campus split. The same school can contribute to more than one place’s upper bound.</p>
       {flow.multiCampus.length ? <ul className="study-campus-flows">{flow.multiCampus.map(s => <li key={s.dliNumber}>
         <Link to={'/study/schools?q=' + encodeURIComponent(s.dliNumber)}>{s.name}</Link> · {permitRange(s)}<small>{s.cities.join(', ')}</small></li>)}</ul>
         : <p>No matched shared school contributes to this range.</p>}
-    </details>
-    <SourceNote sourceId={[data.sourceId, ...(flow.population?.sourceId ? [flow.population.sourceId] : [])]} period={data.latestMonth} />
+    </details>}
+    <SourceNote sourceId={[data.sourceId, 'ircc-dli', ...(province ? [province.sourceId] : []), ...(flow.population?.sourceId ? [flow.population.sourceId] : [])]} period={data.latestMonth} />
   </div>;
 }
 

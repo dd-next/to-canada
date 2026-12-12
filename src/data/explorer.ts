@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { PROVINCES } from '../lib/places';
 import type { GeoRef, MetricDef, Observation, Place, ProvinceCode } from '../types/contract';
 import { index, useCore, type CoreData } from './core';
+import { useJSON } from './useJSON';
 import municipalities from './municipalities.json';
 import rentals from './municipal-rents.json';
 import principalCounts from './principal-populations.json';
@@ -60,10 +61,16 @@ function municipalAskingRents(core: CoreData): Observation[] {
 }
 
 // Keep the directory separate from tools that require a precomputed wage, rent or cost matrix.
-export function withMunicipalities(core: CoreData) {
+export function withMunicipalities(core: CoreData, study: Observation[] = []) {
   const places = [...core.places, ...municipalPlaces.values()];
   const counts: Record<string, number> = principalCounts;
   const observations = municipalAskingRents(core);
+  for (const row of study) {
+    const place = municipalPlaces.get(row.placeId);
+    if (place && row.geo.dguid === place.geo.principalCsd?.dguid && core.metricById.get(row.metricId)?.category === 'study') {
+      observations.push(row);
+    }
+  }
   for (const place of places) {
     const geo = place.geo.principalCsd;
     if (!geo) continue;
@@ -77,5 +84,6 @@ export function withMunicipalities(core: CoreData) {
 
 export function useExplorer() {
   const core = useCore();
-  return useMemo(() => withMunicipalities(core), [core]);
+  const study = useJSON<Observation[]>(core.manifest.files['study/municipal.json'] ? 'study/municipal.json' : null);
+  return useMemo(() => ({ ...withMunicipalities(core, study.data), municipalStudy: study }), [core, study]);
 }

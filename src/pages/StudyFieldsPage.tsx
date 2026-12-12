@@ -1,7 +1,8 @@
 import { studyReviewCurrent } from '../lib/studyReview';
 import { useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { useCore } from '../data/core';
+import { useExplorer } from '../data/explorer';
+import { RelatedOccupations } from '../components/study/DetailedFields';
 import { useJSON } from '../data/useJSON';
 import { formatDate, formatNumber } from '../lib/format';
 import { useUrlState } from '../lib/state';
@@ -31,13 +32,17 @@ export default function StudyFieldsPage() {
   const directory = useJSON<FieldDirectory>('study/pgwp-fields.json');
   const policies = useJSON<PolicyClaim[]>('study/policies.json');
   const occupations = useJSON<Occupation[]>('occupations.json');
-  const { sourceById } = useCore();
+  const { sourceById, placeById, places } = useExplorer();
   const [params, update] = useUrlState();
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const query = params.get('q') ?? '';
   const category = params.get('category') ?? '';
   const noc = params.get('noc') ?? '';
   const occupation = occupations.data?.find(o => o.noc === noc);
+  const place = placeById.get(params.get('place') ?? '');
+  const context = new URLSearchParams();
+  if (occupation) context.set('noc', occupation.noc);
+  if (place) context.set('place', place.id);
   const claim = policies.data?.find(p => p.id === 'field');
   const fieldUrl = sourceById.get(directory.data?.sourceId ?? 'ircc-pgwp-fields')?.url ?? officialFieldUrl;
   const reviewed = claim && studyReviewCurrent(claim) && directory.data?.sourceUpdated === claim.sourceUpdated;
@@ -48,6 +53,8 @@ export default function StudyFieldsPage() {
       (!q || [row.title, row.category, row.cip].some(v => normalize(v).includes(q)) ||
         (/^\d+$/.test(compact) && row.cip.replace('.', '').startsWith(compact))));
   }, [directory.data, query, category]);
+  const selectedField = rows[0]?.subseries?.code;
+  const oneField = selectedField && rows.every(r => r.subseries?.code === selectedField);
   const categories = [...new Set(directory.data?.rows.map(r => r.category) ?? [])].sort();
   const codes = new Set(rows.map(r => r.cip)).size;
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
@@ -69,10 +76,12 @@ export default function StudyFieldsPage() {
     {!reviewed && (policies.error || (policies.data && directory.data)) && <p className="study-note">Check the current field requirement and application dates with <a href={fieldUrl}>IRCC</a>.</p>}
     <section id="by-occupation" className="study-block" aria-labelledby="by-occupation-h">
       <h2 className="h2" id="by-occupation-h">By occupation</h2>
+      <Select label="Campus area for school and licensing links" value={place?.id ?? ''} onChange={v => update({ place: v || null })}
+        options={[{ value: '', label: 'All places' }, ...places.map(p => ({ value: p.id, label: p.name + ', ' + p.province })).sort((a,b) => a.label.localeCompare(b.label))]} />
       <OccupationFinder occupations={occupations.data} loading={occupations.loading} error={occupations.error} selectedNoc={noc}
-        label="Find an occupation" hint="See which fields people in this occupation studied in the 2021 Census." onChange={v => update({ noc: v })} />
+        label="Find an occupation" hint="See which fields people in this occupation studied in the 2021 Census." onChange={v => update({ noc: v, q: null, category: null, page: null })} />
       {noc && occupations.data && !occupation && <EmptyState title="Occupation code unavailable">Choose a five-digit NOC from the list.</EmptyState>}
-      {occupation && <OccupationStudy occupation={occupation} directory={directory} />}
+      {occupation && <OccupationStudy occupation={occupation} directory={directory} place={place} />}
     </section>
     <section id="fields-table" className="study-block" aria-labelledby="fields-table-h">
       <h2 className="h2" id="fields-table-h">IRCC field list</h2>
@@ -91,12 +100,17 @@ export default function StudyFieldsPage() {
           {formatNumber(codes)} {codes === 1 ? 'distinct code' : 'distinct codes'} · {formatNumber(rows.length)} {rows.length === 1 ? 'row' : 'rows'}</h3>
           {(query || category) && <Button variant="ghost" size="sm" onClick={() => update({ q: null, category: null, page: null })}>Clear field filters</Button>}
         </div>
+        {oneField && occupations.data && <RelatedOccupations field={selectedField} occupations={occupations.data} place={place} />}
+        {!!rows.length && <p className="study-note">School links open a directory by location. IRCC does not identify which campus offers each CIP code. Confirm the program with the school. Tuition and earnings describe larger published groups.</p>}
         {rows.length ? <div className="study-table-wrap" role="region" aria-label="Official field list" tabIndex={0}>
           <table className="data-table study-field-table"><thead><tr>
             <th scope="col">CIP code and title</th><th scope="col">IRCC category</th><th scope="col">Study permit eligibility</th><th scope="col">PGWP eligibility</th>
           </tr></thead><tbody>{rows.slice((page - 1) * pageSize, page * pageSize).map((r, i) => <tr key={i}>
             <th scope="row"><span className="mono">{r.cip}</span><br/>{r.title}
-              <small>{r.subseries ? r.subseries.code + ' · ' + r.subseries.title : 'CIP 2021 classification match unavailable'}</small></th>
+              <small>{r.subseries ? r.subseries.code + ' · ' + r.subseries.title : 'CIP 2021 classification match unavailable'}</small>
+              <small><Link to={'/study/costs?' + context + '&field=' + r.cip + (place ? '&province=' + place.province : '')}>Tuition and graduate earnings</Link>
+              {' · '}<Link to={'/study/schools?' + context + '&field=' + r.cip}>Find schools</Link>
+              {!oneField && r.subseries && <> · <Link to={'/study/fields?' + context + '&q=' + r.cip + '#fields-table'}>Related occupations</Link></>}</small></th>
             <td data-label="IRCC category">{r.category}</td><td data-label="Study permit eligibility"><Condition text={r.studyPermitEligibility} windows={r.studyPermitWindows} /></td>
             <td data-label="PGWP eligibility"><Condition text={r.pgwpEligibility} windows={r.pgwpWindows} /></td>
           </tr>)}</tbody></table></div> : <EmptyState title="No fields match these filters">Try a different CIP code, title or category.</EmptyState>}

@@ -182,6 +182,12 @@ export function PlaceDetail({
 
       {metric && <ActiveStat metric={metric} datum={datum} layer={layer} scale={scale} pending={pending} />}
 
+      {metric?.category === 'study' && <div className="study-actions">
+        <Link to={'/place/' + place.id + '#study'}>Study in {place.name}</Link>
+        <Link to={'/immigration/study?place=' + place.id}>Check PGWP listings</Link>
+        <Link to={'/study/students?place=' + place.id}>View permit trends</Link>
+      </div>}
+
       {occupation && (!wageActive || !outlookActive) && (
         <section className="detail__section">
           <h3 className="detail__h label">Your profession</h3>
