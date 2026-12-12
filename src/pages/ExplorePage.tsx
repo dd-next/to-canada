@@ -33,6 +33,7 @@ import {
   CATEGORY_LABELS,
   HOURS_PER_WEEK,
   keyObservations,
+  mapAreaLabel,
   mapValue,
   monthIndex,
   MONTHS_LONG,
@@ -279,7 +280,7 @@ export default function ExplorePage() {
           fill,
           partial: d?.flags.includes('partial_coverage'),
           priority: p.population?.value ?? 0,
-          ariaLabel: `${p.name}, ${p.statLabel}. ${metric?.shortLabel ?? ''}: ${valueText}`,
+          ariaLabel: `${p.name}, ${mapAreaLabel(p, d)}. ${metric?.shortLabel ?? ''}: ${valueText}`,
         };
       }),
     [mapPlaces, layer, scale, pending, metric, radius],
@@ -381,7 +382,7 @@ export default function ExplorePage() {
         <div className="xp__intro">
           <p className="xp__kicker">
             <span className="xp__intro-title">{plural(core.places.length, 'Canadian place', 'Canadian places')}</span>{' '}
-            · Choose Municipal population for census coverage. Hollow markers show gaps.
+            · Choose municipal population, household income or shelter costs for census coverage. Hollow markers show gaps.
           </p>
         </div>
 
@@ -517,7 +518,7 @@ export default function ExplorePage() {
           insets={insets}
           fitPadding={isMobile ? { top: MOBILE_LEGEND_H, bottom: 20, left: 16, right: 16 } : undefined}
           label={`Map of Canada: ${metric?.label ?? 'places'}`}
-          cmaFill={cmaFill}
+          cmaFill={metric?.geoLevel === 'csd' ? undefined : cmaFill}
           className={highlightIds ? 'has-banner' : undefined}
         >
           <div className="map-title">

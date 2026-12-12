@@ -108,6 +108,14 @@ export default function SourcesPage() {
           <p>
             Asking rent is the advertised rent of units listed in a quarter; it is usually higher than what people already living in rental homes pay. Paid rent (and CMHC’s average rent) describe existing tenancies. They answer different questions, so they are shown separately and labelled, and one is never substituted for the other without saying so.
           </p>
+          <h3>Household income and housing affordability</h3>
+          <p>
+            The 2021 Census uses 2020 income and 2021 shelter costs for each principal municipality.
+            Statistics Canada publishes separate shares of eligible households, renters and owners spending at least 30% of positive before-tax income.
+            The 25% sample excludes farms and reserves. Core housing need also requires a shelter-cost ratio under 100% for assessment.
+            Profile comparisons and Budget examples subtract a separate cost from median after-tax household income divided by twelve.
+            These illustrations cannot measure the median balance of actual renters or current affordability.
+          </p>
           <h3>Price changes versus price levels</h3>
           <p>
             The Consumer Price Index measures how prices changed over time in each area. It says nothing about how expensive one place is compared with another. Use rent and basket values to compare levels, and CPI only to see change.

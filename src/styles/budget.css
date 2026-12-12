@@ -115,6 +115,9 @@
   grid-area: one;
 }
 .budget__bench {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
   grid-area: bench;
 }
 .budget__res {

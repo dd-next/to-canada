@@ -1,0 +1,45 @@
+.census-housing {
+  margin-block: var(--s-5);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.census-housing__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--s-5);
+}
+.census-housing__grid > div,
+.census-example {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.census-example {
+  border-left: var(--rule-accent);
+  padding-left: var(--s-4);
+}
+.census-example .select { max-width: 24rem; }
+.census-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.census-table caption {
+  text-align: left;
+  font-weight: var(--weight-heading);
+  padding-bottom: var(--s-2);
+}
+.census-table :is(td, th) {
+  border-bottom: var(--rule-hair);
+  padding: var(--s-2) var(--s-1);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.census-table th:first-child { text-align: left; }
+.census-table tbody th { font-weight: normal; }
+@media (max-width: 420px) {
+  .census-table { font-size: var(--fs-xs); }
+  .census-table td { min-width: 4.2rem; }
+}

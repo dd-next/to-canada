@@ -2,7 +2,7 @@ import type { MetricDef, Observation, Occupation, Place } from '../../types/cont
 import { Link } from 'react-router-dom';
 import type { ClassScale } from '../../lib/colors';
 import { formatNumber, formatPeriod, formatPopulationPeriod, formatValue, ordinal } from '../../lib/format';
-import { defaultAscending, type LayerData, type LayerDatum } from '../../lib/layers';
+import { defaultAscending, mapAreaLabel, type LayerData, type LayerDatum } from '../../lib/layers';
 import { provinceName, regionLabel } from '../../lib/places';
 import type { CompareTray, Favourites } from '../../lib/state';
 import { ObservationList } from '../data/ObservationList';
@@ -169,8 +169,8 @@ export function PlaceDetail({
             {place.name}
           </h2>
           <p className="detail__statlabel">
-            {place.statLabel}
-            {place.population && (
+            {mapAreaLabel(place, datum)}
+            {place.population && (datum?.obs?.geo.level !== 'csd' || place.population.geo.level === 'csd') && (
               <>
                 {' · '}
                 <span className="num">pop. {formatNumber(place.population.value, 0, { compact: true })}</span> ({formatPopulationPeriod(place.population.period)})
@@ -265,7 +265,7 @@ export function PlacePeek({
       <div className="peek__head">
         <div>
           <p className="peek__name">{place.name}</p>
-          <p className="peek__label">{place.statLabel}</p>
+          <p className="peek__label">{mapAreaLabel(place, datum)}</p>
         </div>
         <div className="peek__value">
           {swatch && <span className="detail__swatch detail__swatch--sm" style={{ background: swatch }} aria-hidden="true" />}
@@ -285,7 +285,7 @@ export function PlaceTooltip({ place, metric, datum, layer, pending }: { place: 
   return (
     <>
       <p className="tip__name">{place.name}</p>
-      <p className="tip__label">{place.statLabel}</p>
+      <p className="tip__label">{mapAreaLabel(place, datum)}</p>
       {metric && <p className="tip__metric">{metric.shortLabel}</p>}
       {pending ? (
         <p className="tip__value num">…</p>

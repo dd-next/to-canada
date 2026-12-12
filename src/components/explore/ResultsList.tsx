@@ -46,6 +46,7 @@ export function qualifierTag(d: LayerDatum | undefined): string | null {
   if (!d?.obs) return null;
   const f = d.flags;
   if (f.includes('partial_coverage')) return 'Partial';
+  if (d.obs.geo.level === 'csd') return 'CSD';
   if (f.includes('provincial_value')) return f.includes('cma_wide') ? 'CMA + province' : 'Province';
   if (f.includes('national_value')) return 'Canada';
   if (f.includes('cma_wide')) return 'CMA-wide';

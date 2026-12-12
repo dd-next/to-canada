@@ -30,7 +30,7 @@ const SUGGESTIONS: { label: string; ids: string[] }[] = [
   { label: 'Montréal · Ottawa · Québec City', ids: ['montreal', 'ottawa', 'quebec-city'] },
   { label: 'Kitchener-Waterloo · London · Windsor', ids: ['kitchener-waterloo', 'london', 'windsor'] },
 ];
-const STRIP_PREFERENCE = ['municipal_population', 'noc_wage', 'rent_share', 'rent_vacancy_rate', 'lfs_unemployment_rate', 'cost_mbm_total', 'cpi_rent_change_1y', 'imm_retention_5y'];
+const STRIP_PREFERENCE = ['municipal_population', 'household_income_after_tax', 'shelter_cost_burden', 'noc_wage', 'rent_share', 'rent_vacancy_rate', 'lfs_unemployment_rate', 'cost_mbm_total', 'cpi_rent_change_1y', 'imm_retention_5y'];
 
 function pickStripMeasures(measures: Measure[], unit: string): Measure[] {
   const out: Measure[] = [];
