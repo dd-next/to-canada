@@ -1,8 +1,23 @@
 # Implementation progress
 
+## Community data release · December 12, 2026
+
+The new baseline is [#68](https://github.com/dd-next/to-canada/pull/68) at `40c3aab2057b1149f2c041b854f8ce43b9724fdc`. No open pull requests at kickoff. Counted 31 original profiles and 112 additional municipalities with 143 distinct principal CSDs, 1,350 neighbourhoods in nine cities, 92 core metrics, 2,755 observations, 641 job listings from 26 employers, 459 Express Entry rounds and 234 source records. The registry identified 68 automated release checks, 15 fixed editions and 151 manual entries. The previous manual report listed 41 unreachable items.
+
+Each implementation has a separate branch, worktree, author checks and independent review. The integration branch is `community-data-release`. A check on an individual PR covers that branch against the common #68 baseline. The release check covers the combined tree, generated files and shared application paths. Each stage ships with the same release.
+
+| Stage and branch | Reviewed tip | PR and validation | Review evidence |
+|---|---|---|---|
+| 1 · `household-affordability` | `21fb73775a66418b84449361638bdeef60601b23` | [#69](https://github.com/dd-next/to-canada/pull/69) · [passed](https://github.com/dd-next/to-canada/actions/runs/48965987009) | Verified 2,860 Census Profile values and 2,002 cells including flags. Recomputed the 138-place sample and checked the two leading estimates. Four Python tests, model checks and seven browser routes passed. |
+| 6 · `regional-healthcare` | `c74c0f4916705b71b9a1f56633753016e508f0c1` | [#71](https://github.com/dd-next/to-canada/pull/71) · [passed](https://github.com/dd-next/to-canada/actions/runs/48966074007) | Reconciled 143 geography links, 124 CIHI estimates and intervals, 48 wait and 79 supply rows, historic percentages and 430 hospital records. Python, model and eight browser routes passed. |
+
+See the [current roadmap](EXPANSION_ROADMAP.md) for changes, coverage, source methods, exclusions and next checks. Each implementation was tested at 320, 390, 768 and 1,440 px, with TypeScript and a production build. Publication is pending the combined checks.
+
+## Previous releases
+
 Resume by fetching main, checking open and merged PRs and their head SHAs and CI, then reconciling this log with the [roadmap](EXPANSION_ROADMAP.md). Entries describe the named branches until merged.
 
-**Current release.** [GitHub Pages](https://dd-next.github.io/to-canada/) published #33–60. The [release notes below](#publication-and-follow-up) supersede the earlier pre-merge status entries.
+**Previous release.** [GitHub Pages](https://dd-next.github.io/to-canada/) published #33–60. The [release notes below](#publication-and-follow-up) supersede the earlier pre-merge status entries.
 
 ## 2026-12-12 · Baseline
 

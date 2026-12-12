@@ -1,5 +1,16 @@
 # Expansion roadmap
 
+## Community data · scope and remaining work
+
+The baseline is [#68](https://github.com/dd-next/to-canada/pull/68). [Implementation progress](IMPLEMENTATION_PROGRESS.md) records reviewed branches, checks, delivery and deployment. Follow each linked methods page for official tables, vintages and field definitions.
+
+| Stage | Previous coverage | New coverage and evidence | Limitations and next work |
+|---|---|---|---|
+| [1 · Income and housing](HOUSEHOLD_AFFORDABILITY.md) | Broad-area income and rents, no equivalent municipal layers | Census Profile and Statistics Canada 98-10-0057 and 98-10-0255 supply six layers across 143 CSDs. Keep household, family and individual income separate. 569 of 572 renter groups are usable. The Insights calculation uses 138 comparable places. | Preserve suppressed medians in Pond Inlet and exclude five high non-response areas from the study. Replace 2020 income and 2021 shelter measures together when new Census data arrive. |
+| [6 · Healthcare](HEALTH_ACCESS.md) | Province-level access and imaging | CIHI, CCHS, Statistics Canada geography and facility files connect 123 places to regular primary care and 122 to same-day or next-day estimates. Regional physician supply covers 98 and emergency waits cover 78. Historical hospital records cover 132. | Keep PEI and territorial totals separate. The family doctor series ends in 2013 and hospital records date to 2019–20. Follow up on Ontario supply, regional CT/MRI data and updated facility lists. Walk-in and waitlist links do not establish real-time availability. |
+
+## Previous roadmap
+
 Baseline [audit](PLATFORM_AUDIT.md) and [work log](IMPLEMENTATION_PROGRESS.md). Each row has its own review and validation gate. Independent imports and calculations can proceed in parallel. Dependent changes should be reviewed in order. The owner authorized merging and publishing this release on December 12, 2026.
 
 | Stage | Depends on | Acceptance criteria |
