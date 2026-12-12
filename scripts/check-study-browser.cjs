@@ -121,6 +121,19 @@ async function main() {
         console.log(`${width}px ${route}: HTTP 200, no document overflow`);
       }
     }
+    await page.setViewportSize({ width: 500, height: 844 });
+    await go('/study/costs');
+    const tabs = page.getByRole('navigation', { name: 'Study sections' }).locator('ul');
+    assert.ok(await tabs.evaluate(list => {
+      const active = list.querySelector('[aria-current="page"]').getBoundingClientRect();
+      const bounds = list.getBoundingClientRect();
+      return list.scrollLeft > 0 && active.left >= bounds.left - 1 && active.right <= bounds.right + 1;
+    }));
+    assert.equal(await tabs.evaluate(list => getComputedStyle(list).maskImage), 'none');
+    assert.equal(await tabs.evaluate(list => getComputedStyle(list).scrollbarWidth), 'none');
+    await tabs.evaluate(list => { list.scrollLeft = 0; });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.hub-nav ul')).maskImage.includes('linear-gradient'));
+    assert.equal(await tabs.evaluate(list => list.scrollLeft), 0);
     await page.setViewportSize({ width: 1280, height: 900 });
     requested.length = 0;
     await go('/study');
