@@ -28,18 +28,39 @@ export const MBM_LINES = [
   { id: 'other', metricId: 'cost_mbm_other', label: 'Other necessities', component: 'other necessities' },
 ] as const;
 
+export const OWNER_LINES = [
+  { id: 'mortgage', label: 'Mortgage payment' },
+  { id: 'property_tax', label: 'Property tax' },
+  { id: 'home_insurance', label: 'Home insurance' },
+  { id: 'upkeep', label: 'Condo fees and maintenance' },
+] as const;
+
+export const TRANSPORT_LINES = [
+  { id: 'transit', label: 'Public transit and other fares' },
+  { id: 'car_payment', label: 'Car loan or lease' },
+  { id: 'auto_insurance', label: 'Car insurance' },
+  { id: 'driving', label: 'Fuel, parking and maintenance' },
+] as const;
+
 export const USER_LINES = [
-  { id: 'utilities', label: 'Utilities billed separately from rent' },
+  { id: 'utilities', label: 'Heat, electricity and water billed separately' },
   { id: 'childcare', label: 'Childcare' },
-  { id: 'debt', label: 'Debt payments' },
+  { id: 'children', label: 'School and children’s activities' },
+  { id: 'medical', label: 'Out-of-pocket medical and dental care' },
+  { id: 'debt', label: 'Other debt payments' },
   { id: 'remittances', label: 'Money sent to family (remittances)' },
-  { id: 'insurance', label: 'Insurance' },
+  { id: 'insurance', label: 'Insurance not listed elsewhere' },
   { id: 'other_monthly', label: 'Other monthly costs' },
 ] as const;
 
+export const PURCHASE_LINES = [
+  { id: 'down_payment', label: 'Down payment', hint: 'For a cash purchase, enter the entire purchase price here.' },
+  { id: 'closing', label: 'Closing costs', hint: 'Include applicable taxes, legal fees and inspection costs.' },
+] as const;
+
 export const ONE_TIME_LINES = [
-  { id: 'travel', label: 'Travel to your new city', hint: 'Flights, moving or shipping your belongings.' },
-  { id: 'temp_stay', label: 'Temporary accommodation', hint: 'Hotel or short-term rental before your lease starts.' },
+  { id: 'travel', label: 'Travel and moving', hint: 'Include flights and shipping your belongings.' },
+  { id: 'temp_stay', label: 'Temporary accommodation', hint: 'Hotel or short-term rental before you move in.' },
   {
     id: 'deposit',
     label: 'Rent deposit',
@@ -51,6 +72,8 @@ export const ONE_TIME_LINES = [
 ] as const;
 
 export interface Scenario {
+  buying: boolean;
+  itemizedTransport: boolean;
   student: boolean;
   study: StudentInputs;
   placeId: string | null;
@@ -69,6 +92,8 @@ export interface Scenario {
 }
 
 export const DEFAULT_SCENARIO: Scenario = {
+  buying: false,
+  itemizedTransport: false,
   student: false,
   study: DEFAULT_STUDENT,
   placeId: null,
@@ -145,6 +170,8 @@ export function sanitizeScenario(raw: unknown): Scenario {
   const rentVal = rent ? num(rent.value) : null;
   const placeId = typeof r.placeId === 'string' && /^[a-z0-9-]{1,40}$/.test(r.placeId) ? r.placeId : null;
   return {
+    buying: r.buying === true,
+    itemizedTransport: r.itemizedTransport === true,
     student: r.student === true,
     study: sanitizeStudent(r.study, placeId),
     placeId,
@@ -207,7 +234,7 @@ export function useScenario(): [Scenario, (fn: (s: Scenario) => Scenario) => voi
 
 // ------------------------------------------------------------------ share links
 
-const SHARE_KEYS = ['scenario', 'hh', 'income', 'savings', 'rent'];
+const SHARE_KEYS = ['buying', 'fares', 'scenario', 'hh', 'income', 'savings', 'rent'];
 export const hasSharedNumbers = (p: URLSearchParams) => SHARE_KEYS.some((k) => p.has(k)) || [...p.keys()].some((k) => /^(m|u|o|st)_/.test(k));
 
 /** Remove every personal-number key (used after a shared link has been read). */
@@ -228,7 +255,7 @@ export function publicBudgetParams(s: Scenario): URLSearchParams {
 /** Complete scenario for an explicitly requested share link. */
 export function encodeScenario(s: Scenario, opts: { lines?: boolean; placeIds?: readonly string[] } = {}): URLSearchParams {
   const places = opts.placeIds ?? (s.placeId ? [s.placeId] : []);
-  const rentPlace = places.find(id => s.rent?.key === rentKey(id, s.unit));
+  const rentPlace = !s.buying ? places.find(id => s.rent?.key === rentKey(id, s.unit)) : undefined;
   const unassignedRent = !opts.placeIds && !s.placeId && s.rent?.key === rentKey(null, s.unit);
   // Legacy shared rent is keyed to the public place. It may belong to a secondary Compare column.
   const placeId = rentPlace ?? (s.placeId && places.includes(s.placeId) ? s.placeId : places[0] ?? null);
@@ -254,10 +281,16 @@ export function encodeScenario(s: Scenario, opts: { lines?: boolean; placeIds?: 
   if (s.income !== null) p.set('income', String(s.income));
   if (s.savings !== null) p.set('savings', String(s.savings));
   if (opts.lines !== false) {
-    if (s.rent && (rentPlace || unassignedRent)) p.set('rent', String(s.rent.value));
-    for (const [k, v] of Object.entries(s.mbm)) p.set(`m_${k}`, String(v));
-    for (const [k, v] of Object.entries(s.user)) p.set(`u_${k}`, String(v));
-    for (const [k, v] of Object.entries(s.oneTime)) p.set(`o_${k}`, String(v));
+    // Keep inactive alternatives private when sharing the current scenario.
+    if (s.buying) p.set('buying', '1');
+    else if (s.rent && (rentPlace || unassignedRent)) p.set('rent', String(s.rent.value));
+    if (s.itemizedTransport) p.set('fares', '1');
+    for (const { id } of MBM_LINES) {
+      if (id === 'transport' && s.itemizedTransport) continue;
+      if (s.mbm[id] !== undefined) p.set(`m_${id}`, String(s.mbm[id]));
+    }
+    for (const { id } of monthlyLines(s)) if (s.user[id] !== undefined) p.set(`u_${id}`, String(s.user[id]));
+    for (const { id } of arrivalLines(s)) if (s.oneTime[id] !== undefined) p.set(`o_${id}`, String(s.oneTime[id]));
   }
   return p;
 }
@@ -289,6 +322,8 @@ export function decodeScenario(p: URLSearchParams, base: Scenario): Scenario {
   const rent = n('rent');
   return sanitizeScenario({
     ...base,
+    buying: shared ? p.get('buying') === '1' : base.buying,
+    itemizedTransport: shared ? p.get('fares') === '1' : base.itemizedTransport,
     student: p.has('student') ? p.get('student') === '1' : base.student,
     study: shared ? {
       level: p.get('st_level'), biometrics: p.get('st_bio'), reserve: p.get('st_reserve') !== '0',
@@ -378,10 +413,26 @@ export function mbmCaveat(infos: MbmInfo[], place: Place | null): string | null 
 }
 
 export function mbmAssumption(region: string | null, household: number, referenceSize: number, period?: string): string {
-  return `MBM ${period ?? ''} basket for ${region ?? 'the place’s basket region'}, from a ${referenceSize}-person reference household, scaled to ${household} ${household === 1 ? 'person' : 'people'} with the square-root scale; MBM shelter excluded because rent is entered separately.`;
+  return `MBM ${period ?? ''} basket for ${region ?? 'the place’s basket region'}, from a ${referenceSize}-person reference household, scaled to ${household} ${household === 1 ? 'person' : 'people'} with the square-root scale. Housing is counted separately.`;
+}
+
+function monthlyLines(s: Scenario) {
+  return [
+    ...(s.buying ? OWNER_LINES : []),
+    ...(s.itemizedTransport ? TRANSPORT_LINES : []),
+    ...USER_LINES,
+  ];
+}
+
+export function arrivalLines(s: Scenario) {
+  return [
+    ...(s.buying ? PURCHASE_LINES.map(l => ({ ...l, required: true })) : []),
+    ...ONE_TIME_LINES.filter(l => !s.buying || l.id !== 'deposit').map(l => ({ ...l, required: false })),
+  ];
 }
 
 export interface ScenarioModel {
+  buying: boolean;
   inputs: BudgetInputs;
   result: BudgetResult;
   rent: RentInfo;
@@ -395,7 +446,7 @@ export function buildModel(core: CoreData, place: Place | null, s: Scenario, opt
   const rent = rentInfo(core, place, s, useOverrides);
   const mbm = mbmInfo(core, place, s.household);
   const recurring: BudgetLine[] = [];
-  recurring.push({
+  if (!s.buying) recurring.push({
     id: 'rent',
     label: 'Rent',
     amount: rent.value,
@@ -405,6 +456,7 @@ export function buildModel(core: CoreData, place: Place | null, s: Scenario, opt
     note: rent.sourced ? `Average asking rent, ${rent.unit.toLowerCase()}` : undefined,
   });
   for (const m of mbm) {
+    if (s.itemizedTransport && m.id === 'transport') continue;
     const over = useOverrides ? s.mbm[m.id] : undefined;
     recurring.push({
       id: m.id,
@@ -416,18 +468,24 @@ export function buildModel(core: CoreData, place: Place | null, s: Scenario, opt
       period: m.obs?.period,
     });
   }
-  for (const u of USER_LINES) {
+  for (const u of monthlyLines(s)) {
     const v = s.user[u.id];
-    if (v !== undefined) recurring.push({ id: `user_${u.id}`, label: u.label, amount: v, origin: 'user' });
+    const required = OWNER_LINES.some(l => l.id === u.id) || TRANSPORT_LINES.some(l => l.id === u.id);
+    if (required || v !== undefined) recurring.push({ id: `user_${u.id}`, label: u.label, amount: v ?? null, required, origin: 'user' });
   }
-  const oneTime: BudgetLine[] = ONE_TIME_LINES.flatMap((l) => (s.oneTime[l.id] !== undefined ? [{ id: l.id, label: l.label, amount: s.oneTime[l.id], origin: 'user' as const }] : []));
+  const oneTime: BudgetLine[] = [];
+  for (const l of arrivalLines(s)) {
+    const amount = s.oneTime[l.id];
+    const required = l.required;
+    if (required || amount !== undefined) oneTime.push({ id: l.id, label: l.label, amount: amount ?? null, required, origin: 'user' });
+  }
   const study = s.student ? studentCosts(s.study, place?.province ?? null, s.household, opts.studyRates ?? studentRates(undefined, place?.province, s.study.level), place?.id ?? null) : null;
   if (study) {
     recurring.push(...study.recurring);
     oneTime.push(...study.oneTime);
   }
   const inputs: BudgetInputs = { takeHomeMonthly: s.income, savings: s.savings, recurring, oneTime };
-  return { inputs, result: computeBudget(inputs), rent, mbm, study };
+  return { buying: s.buying, inputs, result: computeBudget(inputs), rent, mbm, study };
 }
 
 /** Qualifier for an observation's geography (adds the MBM basket region). */

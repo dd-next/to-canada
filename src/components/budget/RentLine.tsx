@@ -20,6 +20,7 @@ export function RentLine({ info, placeName, onChange, onReset }: Props) {
   return (
     <div className="rent-line">
       <NumberField
+        required
         label={`Rent per month (${unit})`}
         value={info.value}
         onChange={onChange}
