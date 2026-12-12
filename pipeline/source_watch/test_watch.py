@@ -25,7 +25,7 @@ class Content(unittest.TestCase):
 
     def test_bad_responses_do_not_become_baselines(self):
         for body in (HTML[:-8], HTML.replace(b"Apply", b"Verify you are human"),
-                     HTML.replace(b"Apply", b"Access denied"), HTML.replace(b"Rules " * 50, b"")):
+                     HTML.replace(b"Apply", b"Access denied"), HTML.replace(b"Apply", b"Radware Page"), HTML.replace(b"Rules " * 50, b"")):
             with self.subTest(body=body), self.assertRaises(run.Unavailable):
                 run.fingerprint(URL, "text/html", body)
         with self.assertRaises(run.Unavailable):

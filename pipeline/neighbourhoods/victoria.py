@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import io
+import hashlib
 import json
 import math
 import re
@@ -31,6 +32,14 @@ PARKS = "https://maps.victoria.ca/server/rest/services/OpenData/OpenData_Parks/M
 FACILITIES = "https://maps.victoria.ca/server/rest/services/OpenData/OpenData_Facilities/MapServer/7"
 GTFS = "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=48"
 CHANGES = "https://engage.victoria.ca/neighbourhood-boundaries"
+PARK_FILTER = "ParkClassCode NOT IN ('SC','SCH','CE')"
+DATASETS = {
+    "victoria-neighbourhood-boundaries": ("6aede472420644c98a80f1f8e2ebfce9", LAND),
+    "victoria-parks-open-spaces": ("6aa80a4df66144cf839447040f519de4", PARKS),
+    "victoria-community-facilities": ("36ce9ffd00124fd495bb6710b83451b5", FACILITIES),
+    "victoria-census-2021-short": ("804bf4a2fd1346da92e631e43f2288c2", None),
+    "victoria-census-2021-long": ("5eaa36372a7646d2945abfb4c3ea7828", None),
+}
 GROUPS = {
     "Burnside/Gorge": ("Burnside/Gorge",),
     "Downtown / Fairfield": ("Downtown", "Fairfield"),
@@ -96,15 +105,17 @@ def source_record(sid, title, publisher, url, download, paths, period, *, releas
     }
 
 
-def arcgis_layer(url, item_id, sid, publisher, *, where="1=1", period=None, notes=()):
+def arcgis_layer(url, item_id, sid, publisher, *, where="1=1", period=None, notes=(), max_age_days=None):
     """Count-checked pagination; retain source dates instead of catalog edit dates."""
-    item_path = fetch(ITEM + item_id, params={"f": "json"}, timeout=60)
+    item_path = fetch(ITEM + item_id, params={"f": "json"}, timeout=60, max_age_days=max_age_days)
     item = json.loads(item_path.read_text())
-    layer_path = fetch(url, params={"f": "json"}, timeout=60)
+    if item["id"] != item_id or (sid in DATASETS and item["url"] != url):
+        raise ValueError("Unexpected ArcGIS service item")
+    layer_path = fetch(url, params={"f": "json"}, timeout=60, max_age_days=max_age_days)
     layer = json.loads(layer_path.read_text())
     if "error" in layer:
         raise ValueError(f"ArcGIS layer error: {url}: {layer['error']}")
-    count_path = fetch(url + "/query", params={"f": "json", "where": where, "returnCountOnly": "true"}, timeout=60)
+    count_path = fetch(url + "/query", params={"f": "json", "where": where, "returnCountOnly": "true"}, timeout=60, max_age_days=max_age_days)
     count = json.loads(count_path.read_text())["count"]
     if not 0 < count <= 100000:
         raise ValueError(f"Unexpected record count {count}: {url}")
@@ -112,7 +123,7 @@ def arcgis_layer(url, item_id, sid, publisher, *, where="1=1", period=None, note
     rows, paths = [], [item_path, layer_path, count_path]
     while len(rows) < count:
         path = fetch(url + "/query", params={"f": "geojson", "where": where, "outFields": "*", "outSR": 4326,
-                                             "orderByFields": oid, "resultOffset": len(rows), "resultRecordCount": 1000}, timeout=90)
+                                             "orderByFields": oid, "resultOffset": len(rows), "resultRecordCount": 1000}, timeout=90, max_age_days=max_age_days)
         page = json.loads(path.read_text()).get("features", [])
         if not page:
             raise ValueError(f"Incomplete ArcGIS download {len(rows)}/{count}: {url}")
@@ -127,6 +138,8 @@ def arcgis_layer(url, item_id, sid, publisher, *, where="1=1", period=None, note
                            paths, period or (f"Dataset updated {release}" if release else snapshot), release=release,
                            notes=[*notes, "Catalogue item modified dates are not treated as data update dates."],
                            transformations=[f"Select {where}; download all {count} features; retain original geometry for calculations."])
+    if sid in DATASETS:
+        source["contentSha256"] = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
     return rows, source
 
 
@@ -150,10 +163,10 @@ def read_census(text):
     return result
 
 
-def census_source(item_id, sid):
-    metadata_path = fetch(ITEM + item_id, params={"f": "json"}, timeout=60)
+def census_source(item_id, sid, *, max_age_days=None):
+    metadata_path = fetch(ITEM + item_id, params={"f": "json"}, timeout=60, max_age_days=max_age_days)
     metadata = json.loads(metadata_path.read_text())
-    path = fetch(ITEM + item_id + "/data", timeout=90)
+    path = fetch(ITEM + item_id + "/data", timeout=90, max_age_days=max_age_days)
     data = read_census(path.read_text(encoding="cp1252"))
     source = source_record(sid, metadata["title"], "City of Victoria / Statistics Canada", f"https://www.arcgis.com/home/item.html?id={item_id}",
                            ITEM + item_id + "/data", [path, metadata_path], "2021", release=date_ms(metadata["created"]),
@@ -161,6 +174,9 @@ def census_source(item_id, sid):
                                   "Release date is the catalogue publication date. Counts are randomly rounded; the 25% sample carries sampling uncertainty."],
                            transformations=["Parse the publisher's named columns; sum counts for boundary-safe comparison areas. Recompute proportions from counts; do not average medians."],
                            licence="Statistics Canada Open Licence; City of Victoria Open Data Licence")
+    if metadata["id"] != item_id or metadata["type"] != "CSV" or metadata["size"] != path.stat().st_size:
+        raise ValueError("Unexpected Victoria Census file")
+    source["contentSha256"] = meta_for(path)["sha256"]
     return data, source
 
 
@@ -190,7 +206,11 @@ def comparison_metrics(short, long, members):
 def read_gtfs(path):
     with zipfile.ZipFile(path) as z:
         stops = list(csv.DictReader(io.TextIOWrapper(z.open("stops.txt"), encoding="utf-8-sig")))
-        info = next(csv.DictReader(io.TextIOWrapper(z.open("feed_info.txt"), encoding="utf-8-sig")))
+        info, = csv.DictReader(io.TextIOWrapper(z.open("feed_info.txt"), encoding="utf-8-sig"))
+    if info["feed_publisher_url"].rstrip("/") != "https://consat.se" or not info.get("feed_version"):
+        raise ValueError("Unrecognized BC Transit feed")
+    if datetime.strptime(info["feed_start_date"], "%Y%m%d") > datetime.strptime(info["feed_end_date"], "%Y%m%d"):
+        raise ValueError("Invalid BC Transit validity dates")
     unique = {}
     for r in stops:
         if r.get("location_type", "") not in {"", "0"}:
@@ -199,6 +219,8 @@ def read_gtfs(path):
         if sid in unique:
             raise ValueError(f"Duplicate bus stop ID {sid}")
         unique[sid] = {"id": sid, "name": r["stop_name"], "lon": float(r["stop_lon"]), "lat": float(r["stop_lat"])}
+    if len(unique) < 1000 or any(not (-124.5 < r["lon"] < -122.5 and 48 < r["lat"] < 49.5) for r in unique.values()):
+        raise ValueError("Incomplete or unexpected Victoria stop coverage")
     return list(unique.values()), info
 
 
@@ -266,7 +288,7 @@ def build():
         "transit": definition("Commutes by public transit", "percent", ls['id'], "Employed people 15+ with a usual workplace or no fixed workplace; excludes working at home. 25% sample; May 2021 pandemic conditions.", scope),
         "walkCycle": definition("Commutes on foot or by bike", "percent", ls['id'], "Walking plus cycling among the same commuting population; excludes working at home. 25% sample; pandemic-era travel.", scope),
     }
-    parks_raw, ps = arcgis_layer(PARKS, "6aa80a4df66144cf839447040f519de4", "victoria-parks-open-spaces", "City of Victoria", where="ParkClassCode NOT IN ('SC','SCH','CE')",
+    parks_raw, ps = arcgis_layer(PARKS, "6aa80a4df66144cf839447040f519de4", "victoria-parks-open-spaces", "City of Victoria", where=PARK_FILTER,
                                 notes=["Inventory includes parks, beaches, docks, squares, pathways and green spaces. Schools and cemeteries are excluded. Not all green space or tree canopy."])
     park_groups = {}
     for feature in parks_raw:

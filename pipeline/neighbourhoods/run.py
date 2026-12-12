@@ -213,12 +213,47 @@ def finish(city, records, defs, boundary_source, parks, park_source, stations, s
                       "profiles": "https://www.edmonton.ca/residential_neighbourhoods/neighbourhoods/neighbourhood-profiles" if city == "edmonton" else "https://www.calgary.ca/communities/profiles.html"}}
 
 
+def validate_continuity(previous, candidate):
+    """A scheduled rebuild cannot silently change area identities, boundaries or the fixed census."""
+    for key in ("placeId", "boundaryVintage", "boundarySourceId"):
+        if candidate[key] != previous[key]:
+            raise ValueError("Municipal geography needs review")
+    old = {r["id"]: r for r in previous["neighbourhoods"]}
+    if set(old) != {r["id"] for r in candidate["neighbourhoods"]}:
+        raise ValueError("Review changed municipal area coverage")
+    if set(candidate["definitions"]) != set(previous["definitions"]):
+        raise ValueError("Review changed municipal measures")
+    for row in candidate["neighbourhoods"]:
+        prior = old[row["id"]]
+        if row["name"] != prior["name"] or json.loads(json.dumps(row["geometry"])) != prior["geometry"]:
+            raise ValueError("Review municipal boundary changes before using Census values")
+        for key, cell in row["metrics"].items():
+            if cell["value"] is None and prior["metrics"][key]["value"] is not None:
+                raise ValueError("Municipal value became unavailable")
+            if previous["definitions"][key]["period"] in ("2016", "2021") and cell != prior["metrics"][key]:
+                raise ValueError("Review revised Census cells")
+    sources = {s["id"]: s for s in previous["sources"]}
+    if sources.keys() != {s["id"] for s in candidate["sources"]}:
+        raise ValueError("Municipal sources changed")
+    for source in candidate["sources"]:
+        prior = sources[source["id"]]
+        if ((source.get("releaseDate") or "") < (prior.get("releaseDate") or "")
+                or source.get("downloadUrl") != prior.get("downloadUrl")):
+            raise ValueError("An older or different municipal source was returned")
+        if source["id"] in ("winnipeg-transit-gtfs", "victoria-bc-transit-stops"):
+            latest = source["referencePeriod"].split(" to ")
+            stored = prior["referencePeriod"].split(" to ")
+            if any(a < b for a, b in zip(latest, stored, strict=True)):
+                raise ValueError("Older schedule returned")
+
+
 def main():
     from neighbourhoods.check import validate
     out = PROCESSED / "neighbourhoods"
     existing = {p.stem for p in out.glob("*.json") if p.name != "sources.json"}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cities", nargs="+", default=sorted(existing | {"edmonton", "calgary"}))
+    parser.add_argument("--weekly", action="store_true", help="Check continuity and retain the fixed Halifax Census snapshot")
     args = parser.parse_args()
     SOURCES.clear()
     bundles = []
@@ -228,16 +263,25 @@ def main():
         else:
             if not city.replace("-", "").isalnum():
                 raise ValueError(f"Invalid city slug: {city}")
-            bundles.append(importlib.import_module(f"neighbourhoods.{city.replace('-', '_')}").build())
+            adapter = importlib.import_module(f"neighbourhoods.{city.replace('-', '_')}")
+            if args.weekly and city == "halifax":
+                bundles.append(adapter.build(retain_census=json.loads((out / "halifax.json").read_text())))
+            else:
+                bundles.append(adapter.build())
         if bundles[-1]["placeId"] != city:
             raise ValueError(f"Adapter returned the wrong geography: {city}")
     for bundle in bundles:
         validate(bundle)
+        if args.weekly:
+            validate_continuity(json.loads((out / f"{bundle['placeId']}.json").read_text()), bundle)
     out.mkdir(parents=True, exist_ok=True)
     for bundle in bundles:
         path = out / f"{bundle['placeId']}.json"
         path.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
         print(f"{bundle['cityName']}: {len(bundle['neighbourhoods'])} neighbourhoods; {path.stat().st_size // 1024} KiB")
+    # These weekly city adapters store their source records in the bundle.
+    if args.weekly:
+        return
     # A scoped refresh must retain the provenance of every untouched city.
     all_sources = {}
     for path in sorted(out.glob("*.json")):

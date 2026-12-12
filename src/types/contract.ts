@@ -434,6 +434,8 @@ export interface InsightSummary {
 
 /** A publisher check is separate from retrieval of the statistical snapshot. */
 export interface SourceCheck {
+  comparisonUrl?: string;
+  comparisonTitle?: string;
   sourceId: string;
   title?: string;
   ourPeriod: string | null;
@@ -446,7 +448,7 @@ export interface SourceCheck {
 }
 
 export interface RefreshStatus {
-  status: 'updated' | 'no_changes' | 'error';
+  status: 'updated' | 'no_changes' | 'partial' | 'error';
   startedAt: string;
   finishedAt: string;
   lastSuccessfulUpdateAt: string | null;

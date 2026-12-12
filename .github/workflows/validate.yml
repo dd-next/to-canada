@@ -30,6 +30,10 @@ jobs:
           cache-dependency-path: pipeline/requirements.txt
       - run: npm ci --ignore-scripts
       - run: pip install -r pipeline/requirements.txt
+      - name: Validate source monitoring and retention
+        run: |
+          pip install -r pipeline/source_watch/requirements.txt
+          python3 -I -m unittest discover -s pipeline/source_watch -p 'test_*.py'
       - name: Check calculations, snapshots and failure handling
         run: |
           npm run check:model

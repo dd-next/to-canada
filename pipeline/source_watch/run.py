@@ -1,4 +1,4 @@
-"""Collect change signals for manual citations without updating published data."""
+"""Collect change signals for manual citations without changing the underlying claims."""
 import argparse
 import hashlib
 import json
@@ -20,7 +20,7 @@ from common.fetch import CA_BUNDLE, RAW, ROOT, UA, now_iso
 BASELINE = Path(__file__).with_name("baseline.json")
 REPORT = RAW / "manual-sources.json"
 BLOCKED = re.compile(
-    r"access denied|request (?:rejected|blocked)|just a moment|attention required|"
+    r"radware page|access denied|request (?:rejected|blocked)|just a moment|attention required|"
     r"human verification|verify (?:that )?you(?: are|'re) (?:a )?human|are you a robot|"
     r"checking your browser|security check|enable javascript and cookies|"
     r"page not found|service unavailable|403 forbidden|404 not found", re.I
@@ -142,7 +142,10 @@ def sources():
     folder = ROOT / "public" / "data"
     records = {s["id"]: s["url"] for s in json.loads((folder / "sources.json").read_text())}
     checks = json.loads((folder / "freshness-checks.json").read_text())
-    return {r["sourceId"]: records[r["sourceId"]] for r in checks if r["status"] == "manual_update_required"}
+    # The Quebec index signals new editions, but amended PDFs can keep the same URL.
+    return {r["sourceId"]: records[r["sourceId"]] for r in checks
+            if r["status"] == "manual_update_required" or (r["status"] == "static" and not r.get("latestRelease"))
+            or r["sourceId"].startswith("quebec-city-profile-")}
 
 
 def compare(url, attempt, prior):

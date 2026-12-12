@@ -32,7 +32,7 @@ jobs:
         run: |
           python3 -I pipeline/jobs/test_jobs.py
           python3 -I pipeline/jobs/run.py
-          python3 -I pipeline/jobs/run.py --check
+          python3 -I pipeline/jobs/run.py --check | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Publish the verified snapshot
         id: commit
         run: |

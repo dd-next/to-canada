@@ -10,12 +10,12 @@ Checks (all read-only, through common.fetch: cached, honest User-Agent, no bot-p
     WDS getCubeMetadata -> cubeEndDate / releaseTime vs our referencePeriod / releaseDate.
   * open.canada.ca datasets (Job Bank wages and 3-year employment outlooks, IRCC PR admissions): CKAN package_show ->
     metadata_modified and resource names/last_modified (a newer yearly edition shows up as a new resource).
-  * CMHC Rental Market Survey: does the next edition's workbook URL (pattern in housing/cmhc.py) exist?
-  * Municipal datasets: Socrata, Vancouver, Halifax ArcGIS, Toronto and Quebec City CKAN.
+  * CMHC Rental Market Survey: compare editions linked by the official catalogue.
+  * Municipal datasets: Socrata, ArcGIS, CKAN, GTFS, profile indexes and tract population comparisons.
   * Census 2021, climate normals 1991-2020, NOC 2021, boundary files: 'static' (fixed reference vintage).
-  * Web pages read by hand (program pages, community sites): 'unknown' (no machine-readable release signal).
+  * Web pages read by hand: 'manual_update_required', monitored separately for content changes.
 
-status: current | newer_available | static | unknown
+status: current | newer_available | static | manual_update_required | failed | unknown
 """
 from __future__ import annotations
 
@@ -27,6 +27,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Independent city probes reuse the exact importers and published geography.
+from neighbourhoods import editions
 from common.contract import PROCESSED, ROOT  # noqa: E402
 from common.fetch import FetchError, fetch, fetch_json, fetch_text, now_iso  # noqa: E402
 from common.statcan import WDS, pid_of  # noqa: E402
@@ -82,12 +84,14 @@ def check_statcan(s: dict) -> dict:
     if item.get("status") != "SUCCESS":
         return result(s, "unknown", None, None, f"getCubeMetadata did not succeed: {str(item)[:120]}")
     o = item.get("object")
-    if not isinstance(o, dict):
-        return result(s, "unknown", None, None, "Publisher metadata lacks a valid cube object.")
+    if not isinstance(o, dict) or str(o.get("productId")) != pid_of(tid):
+        return result(s, "unknown", None, None, "Publisher metadata lacks the requested table identity.")
     latest_rel, our_rel = day(o.get("releaseTime")), day(s.get("releaseDate"))
     end = day(o.get("cubeEndDate"))
     if not latest_rel or not end:
         return result(s, "unknown", end or None, latest_rel or None, "Publisher metadata lacks a valid release date or observation end date.")
+    if latest_rel > datetime.now(timezone.utc).date().isoformat():
+        return result(s, "unknown", end, latest_rel, "The release date is in the future.")
     if not our_rel:
         return result(s, "unknown", end, latest_rel, "Our record has no releaseDate to compare.")
     if latest_rel > our_rel:
@@ -250,6 +254,8 @@ def municipal_metadata(url: str, params: dict | None = None) -> dict:
 def municipal_provider(s: dict) -> str | None:
     sid = s["id"]
     url = s.get("url") or ""
+    if name := editions.provider(sid):
+        return name
     if SOCRATA_ID.fullmatch(sid):
         return "Socrata"
     if sid.startswith("vancouver-") and url.startswith("https://opendata.vancouver.ca/explore/dataset/"):
@@ -322,6 +328,8 @@ def municipal_date(s: dict, provider: str) -> str:
 
 def check_municipal(s: dict, provider: str) -> dict:
     try:
+        if editions.provider(s["id"]):
+            return editions.check(s, provider, result)
         latest = municipal_date(s, provider)
     except FetchError:
         return result(s, "failed", None, None, f"Could not download {provider} release metadata.")
@@ -337,6 +345,26 @@ def check_municipal(s: dict, provider: str) -> dict:
                   "This check covers only the cited dataset and its release date.")
 
 
+def check_cip(s):
+    from study import fields, occupation_fields
+    fetch(fields.CIP_INDEX, max_age_days=0)
+    path = fetch(fields.CIP_URL, max_age_days=0)
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        hierarchy, counts = fields.parse_structure(source)
+    if counts != fields.CIP_COUNTS:
+        raise ValueError("Incomplete CIP hierarchy")
+    if s["id"] == occupation_fields.ALT_ID:
+        path = fetch(occupation_fields.ALT_URL, max_age_days=0)
+        with path.open(encoding="utf-8-sig", newline="") as source:
+            occupation_fields.alternative_groups(source, hierarchy)
+    candidate = fields.cip_source(s["id"], s["title"], path, [])
+    if candidate["downloadUrl"] != s["downloadUrl"] or candidate["releaseDate"] != s["releaseDate"]:
+        raise ValueError("The CIP edition changed. Review the hierarchy and dependent joins.")
+    return result(s, "static", s["referencePeriod"], s["releaseDate"],
+                  f"Verified {len(hierarchy):,} classes and their published hierarchy in CIP Canada 2021 version 1.0. "
+                  "Moving to a new classification requires review.")
+
+
 def check(s: dict) -> dict:
     sid = s["id"]
     if provider := municipal_provider(s):
@@ -344,7 +372,18 @@ def check(s: dict) -> dict:
     if sid == "ircc-dli":
         from study.dli import read_directory
         try:
-            latest = read_directory(max_age_days=0)[0]
+            latest, _, rows, endpoint = read_directory(max_age_days=0)
+            stored = json.loads((PROCESSED / "study/schools.json").read_text())["schools"]
+            def campus_key(number, name, province, city, campus, listed, programs):
+                return number, name, province, city, campus, listed, json.dumps(programs, sort_keys=True)
+            published = {campus_key(row["dliNumber"], row["name"], row["province"], row["city"], row["campus"],
+                                     row["pgwpListed"], row["pgwpPrograms"]) for row in rows}
+            snapshot = {campus_key(school["dliNumber"], c["institutionName"], c["province"], c["sourceCity"],
+                                   c["campus"], c["pgwpListed"], c["pgwpPrograms"])
+                        for school in stored for c in school["campuses"]}
+            if latest == s.get("releaseDate") and (endpoint != s.get("downloadUrl") or published != snapshot):
+                return result(s, "unknown", latest, latest,
+                              "IRCC changed a school, campus or eligible-program listing without changing its page date.")
         except (RuntimeError, ValueError, KeyError, OSError) as exc:
             return result(s, "failed", None, None, f"Could not verify the official DLI directory ({type(exc).__name__}).")
         ours = day(s.get("releaseDate"))
@@ -358,6 +397,11 @@ def check(s: dict) -> dict:
             latest, rows = parse_page(fetch(s["url"], max_age_days=0).read_text(encoding="utf-8-sig"))
             if not rows:
                 raise ValueError("Empty official field table")
+            snapshot = json.loads((PROCESSED / "study/pgwp-fields.json").read_text())["rows"]
+            if latest == s.get("releaseDate") and (len(rows) != len(snapshot) or any(
+                    any(stored.get(k) != value for k, value in row.items()) for row, stored in zip(rows, snapshot))):
+                return result(s, "unknown", latest, latest,
+                              "The IRCC field table changed without a new page date. Review the application conditions.")
         except (RuntimeError, ValueError, KeyError, OSError) as exc:
             return result(s, "failed", None, None, f"Could not verify the IRCC field table ({type(exc).__name__}).")
         ours = day(s.get("releaseDate"))
@@ -384,6 +428,14 @@ def check(s: dict) -> dict:
         return check_study_workbook(s, study_workbooks[sid])
     if sid.startswith("reg-"):
         return check_regulation(s)
+    if sid.startswith("statcan-98-10-") and TABLE_RE.fullmatch(s.get("tableId") or ""):
+        row = check_statcan(s)
+        if row["status"] == "current":
+            row["status"] = "static"
+        row["note"] += " The 2021 Census vintage remains fixed."
+        return row
+    if sid in {"statcan-cip-2021", "statcan-cip-2021-alternative"}:
+        return check_cip(s)
     for pre, note in STATIC_NOTES.items():
         if sid.startswith(pre):
             return result(s, "static", s.get("referencePeriod"), None, note)
@@ -416,12 +468,15 @@ def main() -> int:
         try:
             out.append(check(s))
         except Exception as e:  # a failed probe must not hide the other sources
-            out.append(result(s, "unknown", None, None, f"Check failed: {type(e).__name__}: {str(e)[:140]}"))
-    checked_at = now_iso()
+            # Exception text can contain a signed download URL or local paths.
+            out.append(result(s, "failed" if isinstance(e, FetchError) else "unknown", None, None,
+                              f"Publisher check did not complete ({type(e).__name__}). Review the source before use."))
+        out[-1]["checkedAt"] = now_iso()
     for row in out:
-        row["checkedAt"] = checked_at
+        checked_at = row["checkedAt"]
         old = previous.get(row["sourceId"], {})
-        row["lastSuccessfulCheckAt"] = checked_at if row["status"] in ("current", "newer_available") else old.get("lastSuccessfulCheckAt")
+        verified = row["status"] in ("current", "newer_available") or (row["status"] == "static" and row["latestRelease"])
+        row["lastSuccessfulCheckAt"] = checked_at if verified else old.get("lastSuccessfulCheckAt")
     combined = {**(previous if study_only or municipal_only else {}), **{r["sourceId"]: r for r in out}}
     records = [combined[k] for k in sorted(combined)]
     body = json.dumps(records, ensure_ascii=False, indent=1) + "\n"

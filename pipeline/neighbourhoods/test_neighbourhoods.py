@@ -26,7 +26,12 @@ class NeighbourhoodTests(unittest.TestCase):
                     self.assertEqual(sources[sid], record, sid)
                     self.assertEqual(checks[sid]["ourPeriod"], record["referencePeriod"], sid)
                     if checks[sid]["status"] == "current":
-                        self.assertEqual(checks[sid]["latestRelease"], record["releaseDate"], sid)
+                        self.assertEqual(checks[sid]["latestRelease"], record.get("releaseDate"), sid)
+                        if not record.get("releaseDate"):
+                            if sid in ("victoria-bc-transit-stops", "quebec-city-rtc-gtfs"):
+                                self.assertEqual(checks[sid]["latestPeriod"], record["referencePeriod"].removeprefix("Feed "))
+                            else:
+                                self.assertRegex(record["contentSha256"], r"^[a-f0-9]{64}$")
                 for key in ("parks", "parkland", "rail", "busStops", "tramStops", "libraries", "communityCentres"):
                     if definition := bundle["definitions"].get(key):
                         source = sources[definition["sourceId"]]
