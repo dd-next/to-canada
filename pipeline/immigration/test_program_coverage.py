@@ -83,7 +83,7 @@ class ProgramCoverage(unittest.TestCase):
         self.assertIn("approved", pre["audience"])
         local = self.records["ircc-newcomer-services"]
         rules = " ".join(local["majorConditions"])
-        for phrase in ("economic class", "April 2, 2020", "April 1, 2027", "six years", "five years", "citizenship"):
+        for phrase in ("economic class", "April 2, 2020", "April 1, 2027", "six years", "five years", "June 30, 2027", "citizenship"):
             self.assertIn(phrase, rules)
         for entry in (pre, local):
             self.assertTrue(entry["links"][0]["url"].endswith("/eligibility.html"))
