@@ -1,5 +1,6 @@
 """Offline checks for Winnipeg source parsing, denominator rules and attribution."""
 import copy
+import csv
 import io
 import json
 import sys
@@ -10,8 +11,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from neighbourhoods.winnipeg import (
     census_index, census_metrics, gtfs_stops, nearby_stops, number,
-    park_inventory, park_overlap, share,
+    park_inventory, park_overlap, share, refresh_census,
 )
+from neighbourhoods.winnipeg_audit import name_differences
 from shapely.geometry import Point, box, shape, mapping
 from shapely.strtree import STRtree
 
@@ -130,6 +132,36 @@ class TransitTest(unittest.TestCase):
 
 
 class SnapshotTest(unittest.TestCase):
+    def test_housing_measures_match_city_counts(self):
+        path = Path(__file__).resolve().parents[2] / "data/processed/neighbourhoods/winnipeg.json"
+        bundle = json.loads(path.read_text())
+        with FIXTURE.with_name("housing-2016.csv").open() as stream:
+            source = {r["boundary_code"].lower(): r for r in csv.DictReader(stream)}
+        self.assertEqual(set(source), {r["id"] for r in bundle["neighbourhoods"]})
+        for key, numerator, denominator in (("unsuitableHousing", "1693", "1691"), ("shelterBurden", "1754", "1752")):
+            self.assertEqual(bundle["definitions"][key]["period"], "2016")
+            self.assertEqual(bundle["definitions"][key]["sourceId"], "winnipeg-ckim-fid6")
+            for area in bundle["neighbourhoods"]:
+                raw = source[area["id"]]
+                total = int(raw[denominator])
+                expected = round(100 * int(raw[numerator]) / total, 1) if total else None
+                self.assertEqual(area["metrics"][key]["value"], expected, area["name"])
+        bundle["neighbourhoods"][0]["quality"]["censusYear"] = "2021"
+        with self.assertRaisesRegex(ValueError, "2016"):
+            refresh_census(bundle)
+
+    def test_listing_never_maps_by_similar_name(self):
+        bundle = {"boundaryVintage": "2016", "boundarySourceId": "winnipeg-re9d-6c9j",
+                  "neighbourhoods": [{"name": "Kil-Cona Park", "id": "ne073073"}]}
+        html = '<a href="/Census/2021/Alpha/K/Kil-cona Park.asp">Kil-cona Park</a>'
+        report = name_differences(bundle, html)
+        self.assertEqual(report["identicalNamesOnly"], 0)
+        self.assertEqual(report["onlyInBoundaries"], {"Kil-Cona Park": "ne073073"})
+        self.assertEqual(report["onlyInListing"], ["Kil-cona Park"])
+        for bad in ("", html * 2, html + html.replace("Kil-cona Park</a>", "<b>Park</b></a>")):
+            with self.assertRaises(ValueError):
+                name_differences(bundle, bad)
+
     def test_published_bundle_contract_and_vintage(self):
         path = Path(__file__).resolve().parents[2] / "data" / "processed" / "neighbourhoods" / "winnipeg.json"
         bundle = json.loads(path.read_text())

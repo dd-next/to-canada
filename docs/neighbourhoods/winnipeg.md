@@ -1,10 +1,10 @@
 # Winnipeg neighbourhood evidence
 
-Verified 2026-11-07. Adapter: `pipeline/neighbourhoods/winnipeg.py`.
+Census values and coverage checked 2026-12-12. Inventories retained from 2026-11-07. Adapter: `pipeline/neighbourhoods/winnipeg.py`.
 Output: `data/processed/neighbourhoods/winnipeg.json` (schema version 1).
 
 The bundle contains **194 neighbourhoods with matched 2016 census values and
-2016 polygons**, 15 measures, named parks and civic amenities, and bus-stop
+2016 polygons**, 17 measures, named parks and civic amenities, and bus-stop
 coverage counts.
 It covers the City of Winnipeg's published 2016 census neighbourhoods, not
 the Winnipeg CMA and not every present-day neighbourhood. It deliberately
@@ -20,7 +20,7 @@ the source registry and public-data publication are owned by the lead.
 | Source | Geography / use | Observation or inventory period | Publisher update | Retrieval |
 | --- | --- | --- | --- | --- |
 | [Census Boundaries, re9d-6c9j](https://data.winnipeg.ca/d/re9d-6c9j) | 194 rows selected by `year=2016 AND boundary_type='Neighbourhood'` | 2016 census geography | 2021-03-16 | 2026-11-07 |
-| [Census Values, ckim-fid6](https://data.winnipeg.ca/d/ckim-fid6) | 16 selected characteristics, same year and boundary codes, `sex='All'` | 2016 Census custom tabulation | 2020-12-07 | 2026-11-07 |
+| [Census Values, ckim-fid6](https://data.winnipeg.ca/d/ckim-fid6) | 20 selected characteristics, same year and boundary codes, `sex='All'` | 2016 Census custom tabulation | 2020-12-07 | 2026-12-12 |
 | [Parks and Open Space, tx3d-pfxq](https://data.winnipeg.ca/d/tx3d-pfxq) | 1,401 park/open-space polygons before ID deduplication | Inventory updated 2026-11-02 | 2026-11-02 | 2026-11-07 |
 | [Library, bt47-pkkm](https://data.winnipeg.ca/d/bt47-pkkm) | 21 mapped library points | Inventory updated 2026-11-01 | 2026-11-01 | 2026-11-07 |
 | [Recreation Complex, bmi4-vvs2](https://data.winnipeg.ca/d/bmi4-vvs2) | 181 complexes; community-centre, arena, pool and fitness flags | Inventory updated 2026-11-01 | 2026-11-01 | 2026-11-07 |
@@ -65,6 +65,17 @@ a verified 2021 polygon crosswalk. Consequently 2021 profile values are not
 joined to 2016 or current polygons in this release. An upgrade needs a
 verified 2021 polygon set or publisher correspondence for each affected area.
 
+The [December 12 listing audit](../../pipeline/neighbourhoods/fixtures/winnipeg/listing-audit.json)
+found 237 distinct 2021 directory entries. Of those, 191 names exactly
+match a 2016 polygon name and 46 appear only in the listing. Three 2016
+names differ in punctuation, spacing or case from possible 2021 entries.
+The directory includes areas without usable profiles. These differences
+do not establish additions, removals or unchanged boundaries. Neither
+the [monthly planning areas](https://data.winnipeg.ca/d/8k6x-xxsy)
+nor the [2021 poverty dataset](https://data.winnipeg.ca/d/ige9-5jxk)
+establish that correspondence. The latter assigns dissemination areas
+by centre point. No 2021 values were assigned.
+
 ## Measures and denominators
 
 This is the City's **2016 custom census tabulation**, not a current estimate.
@@ -84,8 +95,18 @@ population or include collective-dwelling residents.
 | Apartment share | `(1720 + 1725) / 1718 × 100`; duplexes excluded |
 | Renter-household share | `1670 / 1668 × 100` |
 | Median tenant shelter cost | `1766`, only with positive `1763` denominator and positive estimate |
+| Private households short of bedrooms | `1693 / 1691 × 100` |
+| Households spending at least 30% of income on shelter | `1754 / 1752 × 100` |
 | Public-transit commute share | `6172 / 6169 × 100` |
 | Walking/cycling commute share | `(6173 + 6174) / 6169 × 100` |
+
+The bedroom measure follows the National Occupancy Standard, which
+uses household composition to assess the number of bedrooms needed.
+All 194 areas have a value. The shelter measure covers owner and tenant
+households with positive total income in non-farm, non-reserve private
+dwellings. It has 187 values. Seven areas have zero published denominators
+and remain unavailable. For example, Agassiz has 25 of 155 households
+at or above the threshold (16.1%). Airport has no usable denominator.
 
 The source API's household average characteristic is integer-valued, so the
 bundle labels its own rounded-count ratio **Estimated people per household**.
@@ -170,13 +191,18 @@ numbers describe proximity to an entire area, not to a specific residence.
 ## Reproduction and validation
 
 ```bash
-/workspace/.venvs/to-canada/bin/python pipeline/neighbourhoods/winnipeg.py
-/workspace/.venvs/to-canada/bin/python -I pipeline/neighbourhoods/test_winnipeg.py
+# Run the coverage check and refresh census values only.
+python pipeline/neighbourhoods/winnipeg_audit.py
+python pipeline/neighbourhoods/winnipeg.py --census-only
+python -I pipeline/neighbourhoods/test_winnipeg.py
 ```
 
+The audit prints JSON containing the two API year breakdowns, the exact
+name differences, retrieval timestamps and response hashes. To refresh
+inventories and geometries too, omit `--census-only`.
 The standalone adapter writes only the processed Winnipeg JSON. Refreshes
-are cached unless `NORTHWARD_REFRESH=1` is deliberately set. The initial
-snapshot passed **11 offline tests**, including independent source examples,
+are cached unless `NORTHWARD_REFRESH=1` is deliberately set. The adapter passed
+**13 offline tests**, including all four new source columns and listing differences,
 suppression/zero-cost handling, missing apartment components, wrong vintage,
 duplicate cells, park unions and touch-only exclusions, stop-ID preservation,
 800 m polygon distance, bus-only GTFS extraction and the 194-record snapshot's

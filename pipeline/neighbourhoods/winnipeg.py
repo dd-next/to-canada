@@ -38,6 +38,10 @@ CENSUS_LABELS = {
     1602: "Number of persons in private households",
     1668: "Total - Private households by tenure",
     1670: "Renter",
+    1691: "Total - Private households by housing suitability",
+    1693: "Not suitable",
+    1752: "Total -  Owner and tenant households with household total income greater than zero, in non-farm, non-reserve private dwellings by shelter-cost-to-income ratio",
+    1754: "Spending 30% or more of income on shelter costs",
     1718: "Total - Occupied private dwellings by structural type of dwelling",
     1720: "Apartment in a building that has five or more storeys",
     1725: "Apartment in a building that has fewer than five storeys",
@@ -104,6 +108,8 @@ def census_metrics(index, code):
         "livingAlone": share(get(1597), households),
         "apartments": share(sum_known(get(1720), get(1725)), get(1718)),
         "renters": share(get(1670), get(1668)), "tenantShelter": tenant_cost,
+        "unsuitableHousing": share(get(1693), get(1691)),
+        "shelterBurden": share(get(1754), get(1752)),
         "transit": share(get(6172), get(6169)),
         "walkCycle": share(sum_known(get(6173), get(6174)), get(6169)),
     }
@@ -245,8 +251,9 @@ def definition(label, unit, source, note, period=None, scope=None):
             "geographicScope": scope or "City of Winnipeg neighbourhoods on the publisher's 2016 census boundaries; not the Winnipeg CMA."}
 
 
-def build():
-    boundaries, bs = dataset("re9d-6c9j", where="year=2016 AND boundary_type='Neighbourhood'", period="2016 census boundaries", transformations=["Select 2016 Neighbourhood records; keep the geometry supplied with that census release. Display-only simplification by 12 metres in EPSG:26914; WGS84 clockwise exteriors."])
+def census_data(boundaries):
+    if any(str(b["year"]) != CENSUS_YEAR or b["boundary_type"] != "Neighbourhood" for b in boundaries):
+        raise ValueError("Expected Winnipeg 2016 neighbourhood boundaries")
     if len(boundaries) != 194 or len({r["boundary_code"] for r in boundaries}) != 194:
         raise ValueError("Expected the 194 published Winnipeg 2016 census neighbourhoods")
     rows, cs = dataset("ckim-fid6", where=f"year=2016 AND boundary_type='Neighbourhood' AND sex='All' AND description_id IN ({','.join(map(str, CENSUS_LABELS))})", period="2016", census=True, transformations=["Join year=2016 and exact boundary_code to the publisher's census boundaries; retain sex=All. Validate characteristic labels and reject duplicate cells.", "Derive shares from rounded counts. Estimate people per private household from persons in private households divided by households; do not use the API's integer-only average.", "Do not interpret an absent/zero tenant shelter-cost estimate as a $0 rent."])
@@ -259,12 +266,13 @@ def build():
         boundary = boundary_index[row["boundary_code"]]
         if row["boundary_name"] != boundary["boundary_name"]:
             raise ValueError("Census and boundary names disagree")
-    park_rows, ps = dataset("tx3d-pfxq", select="park_id,park_name,polygon", transformations=["Union geometry by park_id; intersect original 2016 neighbourhoods in EPSG:26914. Count sites with more than 1 square metre of overlap; union overlapping sites for area share."])
-    library_rows, ls = dataset("bt47-pkkm", select="complex_id,name,point", transformations=["Deduplicate complex_id and count mapped library points covered by original 2016 polygons. Inventory records do not certify current opening hours or operational status."])
-    recreation_rows, rs = dataset("bmi4-vvs2", select="complex_name,address,community_centre,arena,indoor_pool,outdoor_pool,fitness_leisure_centre,geometry", transformations=["Deduplicate recreation complexes by name and address; attribute sites with more than 1 square metre of polygon overlap. The community-centre count includes only community_centre=true sites."])
-    stations, ts = transit_dataset()
-    sources = [bs, cs, ps, ls, rs, ts]
-    defs = {
+    if len(index) != len(boundaries) * len(CENSUS_LABELS):
+        raise ValueError("Incomplete Winnipeg census characteristics")
+    return index, cs
+
+
+def census_definitions(cs):
+    return {
         "population": definition("Population in private households", "persons", cs, "2016 custom census profile age total for people in private households. Excludes collective-dwelling residents; 25% sample, rounded counts."),
         "households": definition("Private households", "count", cs, "Private households by household size, 2016 custom census tabulation; rounded counts."),
         "children": definition("Children under 15", "percent", cs, "People aged 0–14 divided by population in private households; 2016 custom tabulation, rounded counts."),
@@ -275,6 +283,37 @@ def build():
         "tenantShelter": definition("Median tenant shelter cost", "CAD_month", cs, "2016 occupied rentals in non-farm, non-reserve private dwellings; includes utilities where applicable, all dwelling sizes, 25% sample. Not current asking rent. Zero/absent cost estimates or non-positive tenant denominators remain unavailable."),
         "transit": definition("Commutes by public transit", "percent", cs, "Public-transit commuters divided by employed people aged 15+ in private households with a usual workplace or no fixed workplace address; excludes home workers. 2016 25% sample; historical commuting, not present service."),
         "walkCycle": definition("Commutes on foot or by bike", "percent", cs, "Walking plus cycling commuters over the same 2016 employed commuter denominator; excludes home workers, rounded 25% sample counts."),
+        "unsuitableHousing": definition("Households short of bedrooms", "percent", cs, "Private households with fewer bedrooms than required by the National Occupancy Standard, divided by all private households classified by housing suitability. Rounded 2016 sample counts."),
+        "shelterBurden": definition("Households spending at least 30% of income on shelter", "percent", cs, "Owner and tenant households spending at least 30% of total income on shelter, among households with positive income in non-farm, non-reserve private dwellings. Rounded 2016 Census sample counts."),
+    }
+
+
+def refresh_census(bundle):
+    """Refresh the matched census only, preserving all separately dated inventories."""
+    if (bundle["placeId"], bundle["boundaryVintage"], bundle["boundarySourceId"]) != (
+            "winnipeg", CENSUS_YEAR, "winnipeg-re9d-6c9j"):
+        raise ValueError("Wrong Winnipeg boundary release")
+    areas = bundle["neighbourhoods"]
+    boundaries = [{"year": row["quality"]["censusYear"], "boundary_type": "Neighbourhood",
+                   "boundary_code": row["id"].upper(), "boundary_name": row["name"]} for row in areas]
+    index, cs = census_data(boundaries)
+    bundle["sources"] = [cs if s["id"] == cs["id"] else s for s in bundle["sources"]]
+    bundle["definitions"].update(census_definitions(cs))
+    for row in areas:
+        row["metrics"].update(census_metrics(index, row["id"].upper()))
+    return bundle
+
+
+def build():
+    boundaries, bs = dataset("re9d-6c9j", where="year=2016 AND boundary_type='Neighbourhood'", period="2016 census boundaries", transformations=["Select 2016 Neighbourhood records; keep the geometry supplied with that census release. Display-only simplification by 12 metres in EPSG:26914; WGS84 clockwise exteriors."])
+    index, cs = census_data(boundaries)
+    park_rows, ps = dataset("tx3d-pfxq", select="park_id,park_name,polygon", transformations=["Union geometry by park_id; intersect original 2016 neighbourhoods in EPSG:26914. Count sites with more than 1 square metre of overlap; union overlapping sites for area share."])
+    library_rows, ls = dataset("bt47-pkkm", select="complex_id,name,point", transformations=["Deduplicate complex_id and count mapped library points covered by original 2016 polygons. Inventory records do not certify current opening hours or operational status."])
+    recreation_rows, rs = dataset("bmi4-vvs2", select="complex_name,address,community_centre,arena,indoor_pool,outdoor_pool,fitness_leisure_centre,geometry", transformations=["Deduplicate recreation complexes by name and address; attribute sites with more than 1 square metre of polygon overlap. The community-centre count includes only community_centre=true sites."])
+    stations, ts = transit_dataset()
+    sources = [bs, cs, ps, ls, rs, ts]
+    defs = {
+        **census_definitions(cs),
         "parkland": definition("Mapped parks and open space", "percent", ps, "Share covered by the union of the city's park/open-space polygons; overlapping polygons counted once. Includes the inventory's open-space categories and any water within the polygons; not tree canopy or all green space.", ps["releaseDate"]),
         "parks": definition("Park/open-space sites overlapping the area", "count", ps, "Distinct park IDs with more than 1 m² of polygon overlap. A site crossing boundaries can appear in more than one neighbourhood.", ps["releaseDate"]),
         "busStops": definition("Bus stops in or near the area", "count", ts, "Distinct scheduled boarding stop IDs inside or within 800 m of the original polygon. Opposite-direction stops count separately. Straight-line distance to the area, not walking distance from a home, frequency, or rail service."),
@@ -334,8 +373,13 @@ def build():
 
 
 if __name__ == "__main__":
-    bundle = build()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--census-only", action="store_true")
+    args = parser.parse_args()
     path = PROCESSED / "neighbourhoods" / "winnipeg.json"
+    bundle = refresh_census(json.loads(path.read_text())) if args.census_only else build()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
     print(f"Winnipeg: {len(bundle['neighbourhoods'])} neighbourhoods; {path.stat().st_size // 1024} KiB")
