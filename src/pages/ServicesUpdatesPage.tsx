@@ -1,6 +1,7 @@
 import { PRODUCT } from '../config';
 import { Link } from 'react-router-dom';
 import { useJSON } from '../data/useJSON';
+import { usePageTitle } from '../lib/hooks';
 import { useUrlState } from '../lib/state';
 import { formatNumber } from '../lib/format';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -21,6 +22,7 @@ function ChangeCounts({ counts }: { counts: Record<ServiceChangeKind, number> })
 }
 
 export default function ServicesUpdatesPage() {
+  usePageTitle('Update log — Services');
   const feed = useJSON<ServicesHistory>('services/history.json');
   const [params, update] = useUrlState();
   const eventId = params.get('event') ?? '';

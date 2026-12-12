@@ -8,6 +8,7 @@ import { EmptyState } from '../components/ui/EmptyState';
 import { Icon } from '../components/ui/Icon';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
+import { usePageTitle } from '../lib/hooks';
 import { formatDate, formatNumber, plural } from '../lib/format';
 import { checkedAt, isStale } from '../lib/ircc';
 import { normalize } from '../lib/places';
@@ -83,6 +84,8 @@ function UpdateCard({ item, programs, source }: { item: IRCCUpdate; programs: Ma
 }
 
 export default function UpdatesPage() {
+  const title = 'Immigration updates';
+  usePageTitle(title);
   const feed = useJSON<IRCCUpdatesFeed>('updates.json');
   const programs = useJSON<ProgramRecord[]>('programs.json');
   const [params, update] = useUrlState();
@@ -109,7 +112,7 @@ export default function UpdatesPage() {
 
   return (
     <div className="page updates">
-      <SectionHeader level={1} kicker="Official publications" title="Immigration updates" dek="Federal immigration publications, provincial notices from Nova Scotia and Prince Edward Island, and invitation rounds in PEI and Newfoundland and Labrador." />
+      <SectionHeader level={1} kicker="Official publications" title={title} dek="Federal immigration publications, provincial notices from Nova Scotia and Prince Edward Island, and invitation rounds in PEI and Newfoundland and Labrador." />
       <p className="updates__intro">Reference information, not an eligibility assessment. Check the official publication for current requirements. Draw categories and programs have different selection rules; their cutoffs are shown separately.</p>
 
       {feed.data && (

@@ -1,13 +1,13 @@
 import familyServices from '../data/familyServices.json';
 import islandRoutes from '../data/island-transit.json';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { Occupation, Place, ProgramRecord, Series, WageTable } from '../types/contract';
 import type { JobSearchConfig } from '../adapters/jobs';
 import { municipalPlaces, useExplorer } from '../data/explorer';
 import { affordabilitySources } from '../data/affordability';
 import { useJSON } from '../data/useJSON';
-import { PRODUCT } from '../config';
+import { usePageTitle } from '../lib/hooks';
 import { describeMatch, searchPlaces } from '../lib/places';
 import { useSearchParamState } from '../lib/state';
 import { INDEX_PATH, useInsightFiles, type InsightSummary } from '../components/insights/model';
@@ -49,20 +49,10 @@ export default function PlacePage() {
   return place ? <Profile key={place.id} place={place} /> : <PlaceNotFound id={placeId} />;
 }
 
-function usePageTitle(title: string) {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = title;
-    return () => {
-      document.title = prev;
-    };
-  }, [title]);
-}
-
 function PlaceNotFound({ id }: { id: string }) {
   const core = useExplorer();
   const matches = useMemo(() => searchPlaces(core.places, id.replace(/[-_+]+/g, ' '), 5), [core.places, id]);
-  usePageTitle(`Place not found — ${PRODUCT.name}`);
+  usePageTitle(`No profile for “${id}”`);
   return (
     <div className="page">
       <div className="pmissing">
@@ -114,7 +104,7 @@ function Profile({ place }: { place: Place }) {
   const index = useJSON<InsightSummary[]>(INDEX_PATH);
   const relatedIds = useMemo(() => (index.data ? index.data.filter((i) => i.relatedPlaceIds.includes(place.id)).map((i) => i.id) : null), [index.data, place.id]);
   const insights = useInsightFiles(relatedIds);
-  usePageTitle(`${place.name} — ${place.statLabel} — ${PRODUCT.name}`);
+  usePageTitle(`${place.name} — ${place.statLabel}`);
   useScrollReset(place.id);
 
   const showClimate = hasClimateData(core, series);
@@ -258,20 +248,24 @@ function Profile({ place }: { place: Place }) {
 
 function MunicipalProfile({ place, core }: { place: Place; core: ReturnType<typeof useExplorer> }) {
   const { places } = core;
-  usePageTitle(place.name + ' — ' + PRODUCT.name);
+  usePageTitle(place.name);
   useScrollReset(place.id);
   const familyNumber = Object.hasOwn(islandRoutes, place.id) ? 2 : 1;
   const healthNumber = Object.hasOwn(familyServices.places, place.id) ? familyNumber + 1 : familyNumber;
   return (
     <div className="page place__top">
       <PlaceHero place={place} places={places} />
-      <h2 className="h2">What you can compare</h2>
-      <p className="dek">
-        Compare population, commuting and housing within 2021 municipal boundaries.
-        Rental surveys and budget benchmarks use the areas shown. Job outlooks and wages cover broader regions where available.
-      </p>
-      <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
-      <ButtonLink to={'/jobs?area=' + place.id} variant="outline">Check local postings</ButtonLink>
+      <section className="municipal-overview">
+        <h2 className="h2">What you can compare</h2>
+        <p className="dek">
+          Compare population, commuting and housing within 2021 municipal boundaries.
+          Rental surveys and budget benchmarks use the areas shown. Job outlooks and wages cover broader regions where available.
+        </p>
+        <div className="cluster">
+          <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
+          <ButtonLink to={'/jobs?area=' + place.id}>Check local postings</ButtonLink>
+        </div>
+      </section>
       <LicensingLookup province={place.province} placeId={place.id} />
       <MunicipalRents place={place} observations={core.obsIndex.get(place.id)} />
       <MunicipalHousing place={place} />

@@ -5,6 +5,7 @@ import { Select } from '../components/ui/Select';
 import { useCore } from '../data/core';
 import { allocationChart, allocationInsightId, approximateIssued2025, latestPlan, noticeId, observations, plans,
   spaceChange, type Allocation, type AllocationArea } from '../data/permitAllocations';
+import { usePageTitle } from '../lib/hooks';
 import { formatDate, formatNumber } from '../lib/format';
 import { PROVINCE_ORDER, provinceName } from '../lib/places';
 import { useUrlState } from '../lib/state';
@@ -96,6 +97,8 @@ function Attestation() {
 }
 
 export default function StudyAllocationsPage() {
+  const title = 'Provincial Study Permit Allocations';
+  usePageTitle(title);
   const [params, update] = useUrlState();
   const plan = plans.find(p => String(p.year) === params.get('year')) ?? latestPlan;
   const previous = plans.find(p => p.year === plan.year - 1);
@@ -105,7 +108,7 @@ export default function StudyAllocationsPage() {
   const name = areaName(area);
   const invalid = (params.has('province') && area !== params.get('province')) || (params.has('year') && String(year) !== params.get('year'));
   return <div className="page study cap-page">
-    <SectionHeader level={1} title="Provincial Study Permit Allocations"
+    <SectionHeader level={1} title={title}
       dek="Compare the application spaces IRCC assigns to each province and territory. Provinces and territories distribute them among schools. A space lets an application enter processing and cannot predict approval." />
     <div className="study-actions">
       <a href="#attestation">Check PAL/TAL requirements</a>

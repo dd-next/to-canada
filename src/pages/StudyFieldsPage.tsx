@@ -1,3 +1,4 @@
+import { usePageTitle } from '../lib/hooks';
 import { studyReviewCurrent } from '../lib/studyReview';
 import { useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -30,6 +31,8 @@ function Condition({ text, windows }: { text: string; windows: FieldWindow[] | n
 }
 
 export default function StudyFieldsPage() {
+  const title = 'Fields of study for a PGWP';
+  usePageTitle(title);
   const directory = useJSON<FieldDirectory>('study/pgwp-fields.json');
   const policies = useJSON<PolicyClaim[]>('study/policies.json');
   const occupations = useJSON<Occupation[]>('occupations.json');
@@ -66,7 +69,7 @@ export default function StudyFieldsPage() {
     resultHeading.current?.scrollIntoView({ block: 'start' });
   };
   return <div className="page study">
-    <SectionHeader level={1} title="Fields of study for a PGWP"
+    <SectionHeader level={1} title={title}
       dek="Ask your school for your program’s six-digit Classification of Instructional Programs (CIP) code. Look it up in IRCC’s published list and check the rules for your application dates." />
     <div className="study-actions"><a href="#fields-table">Search the field list</a><a href="#by-occupation">Browse by occupation</a></div>
     {reviewed && <aside className="study-guidance">

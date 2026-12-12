@@ -7,6 +7,7 @@ import { Select } from '../components/ui/Select';
 import { PRODUCT } from '../config';
 import { useExplorer } from '../data/explorer';
 import { useJSON } from '../data/useJSON';
+import { usePageTitle } from '../lib/hooks';
 import { formatNumber, formatPeriod } from '../lib/format';
 import { buildMetricLayer } from '../lib/layers';
 import { useUrlState } from '../lib/state';
@@ -14,6 +15,8 @@ import type { StudyPermits } from '../types/study';
 import '../styles/study.css';
 
 export default function StudyStudentsPage() {
+  const title = 'International students by place';
+  usePageTitle(title);
   const core = useExplorer();
   const feed = useJSON<StudyPermits>('study/permits.json');
   const [params, update] = useUrlState();
@@ -33,7 +36,7 @@ export default function StudyStudentsPage() {
   const ranked = rows.filter(r => r.datum?.rank !== undefined).sort((a, b) => a.datum!.rank! - b.datum!.rank! || a.place.name.localeCompare(b.place.name));
   const others = rows.filter(r => r.datum?.rank === undefined).sort((a, b) => a.place.name.localeCompare(b.place.name));
   return <div className="page study">
-    <SectionHeader level={1} title="International students by place" dek="Explore post-secondary study permits that took effect at Canadian schools. The campus location tells you where a school operates. Students may live elsewhere." />
+    <SectionHeader level={1} title={title} dek="Explore post-secondary study permits that took effect at Canadian schools. The campus location tells you where a school operates. Students may live elsewhere." />
     <div className="study-actions"><a href="#permit-ranking">Compare places</a><Link to="/?metric=study_permits_per_1000">Explore the permit map</Link>
       <Link to="/insights/international-students">Read the international students insight</Link></div>
     {feed.loading && <p role="status">Loading IRCC permit series…</p>}

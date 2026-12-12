@@ -8,6 +8,7 @@ import { Select } from '../components/ui/Select';
 import SchoolListing, { ProgramCaveat } from '../components/study/SchoolListing';
 import { useExplorer } from '../data/explorer';
 import { useJSON } from '../data/useJSON';
+import { usePageTitle } from '../lib/hooks';
 import { formatNumber } from '../lib/format';
 import { PROVINCE_ORDER, provinceName } from '../lib/places';
 import { useUrlState } from '../lib/state';
@@ -22,6 +23,7 @@ const options = (all: string, values: string[], selected: string, label = (v: st
     ...(selected && !values.includes(selected) ? [{ value: selected, label: `${selected} (unavailable)` }] : [])];
 
 export default function StudySchoolsPage({ immigration = false }: { immigration?: boolean }) {
+  usePageTitle(immigration ? 'Study & PGWP — Immigration' : 'Schools — Study');
   const feed = useJSON<SchoolDirectory>('study/schools.json');
   const { places, placeById } = useExplorer();
   const [params, update] = useUrlState();
@@ -81,7 +83,7 @@ export default function StudySchoolsPage({ immigration = false }: { immigration?
     </Link></p>
     <section className="study-filters" aria-label="Filter schools">
       <label className="field"><span className="field__label label">Search schools</span>
-        <input type="search" value={q} onChange={e => change('q', e.target.value, true)} placeholder="School, campus, city or DLI number" /></label>
+        <input type="search" value={q} onChange={e => change('q', e.target.value, true)} placeholder="School, city or DLI number" /></label>
       <Select label="Province or territory" value={province} onChange={v => update({ province: v || null, place: v && v !== selectedPlace?.province ? null : place || null, page: null })} options={options('All provinces and territories', PROVINCE_ORDER, province, provinceName)} />
       <Select label="Place" value={place} onChange={v => change('place', v)} options={options('All places', sorted(areas.map(p => p.id)), place, id => { const p = placeById.get(id)!; return p.name + ', ' + p.province; })} />
       <Select label="Public or private" value={sector} onChange={v => change('sector', v)} options={options('All sectors', facets.sectors, sector)} />

@@ -12,7 +12,7 @@
   display: flex;
   list-style: none;
   gap: 0;
-  max-width: var(--page-max);
+  max-width: calc(var(--page-max) - 2 * var(--gutter));
   margin: 0 auto;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -40,6 +40,9 @@
 .hub-nav a.active:focus-visible { outline-color: var(--on-dark); }
 .hub-nav a:focus-visible { outline-offset: -4px; }
 .hub .page [id] { scroll-margin-top: calc(var(--hub-nav-h) + var(--s-4)); }
+@media (max-width: 819.98px) {
+  .hub-nav { padding-inline: calc(var(--gutter) - var(--rule-w)); }
+}
 @media (max-width: 559.98px) {
   .hub-nav ul { gap: 0; }
   .hub-nav a { font-size: var(--fs-2xs); letter-spacing: var(--tracking-label); }

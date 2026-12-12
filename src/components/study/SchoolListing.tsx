@@ -51,6 +51,5 @@ export default function SchoolListing({ school, campuses, matchedName }: { schoo
     <p className="study-version">IRCC list updated <time dateTime={school.sourceUpdated}>{formatDate(school.sourceUpdated)}</time></p>
     {listed.length > 0 && <><p><strong>Listed by IRCC as offering PGWP-eligible programs</strong></p><CampusRows campuses={listed} /></>}
     {other.length > 0 && <><p><strong>No PGWP listing for these campuses in this edition</strong></p><CampusRows campuses={other} /></>}
-    <ProgramCaveat />
   </article>;
 }

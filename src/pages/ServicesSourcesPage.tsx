@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PRODUCT } from '../config';
 import { useJSON } from '../data/useJSON';
+import { usePageTitle } from '../lib/hooks';
 import { formatNumber } from '../lib/format';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Disclosure } from '../components/ui/Disclosure';
@@ -10,6 +11,7 @@ import type { ServicesCatalogue } from '../types/services';
 import '../styles/services.css';
 
 export default function ServicesSourcesPage() {
+  usePageTitle('Sources & credits — Services');
   const feed = useJSON<ServicesCatalogue>('services/catalogue.json');
   const meta = feed.data?.meta;
   return <div className="page services services--sources">

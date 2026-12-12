@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePageTitle } from '../lib/hooks';
 import { useUrlState } from '../lib/state';
 import { Link } from 'react-router-dom';
 import { useExplorer } from '../data/explorer';
@@ -96,6 +97,8 @@ function Result({ city, rank, budgetLink, children }: { city: City; rank: number
 }
 
 export default function FinderPage() {
+  const title = 'Find My City';
+  usePageTitle(title);
   const core = useExplorer();
   // Keep the public comparison view with this history entry. Private amounts stay in the scenario store.
   const [params, setParams] = useUrlState();
@@ -150,7 +153,7 @@ export default function FinderPage() {
     (s.noc && weights.outlook && !outlooks.data && !outlooks.error) || (s.student && !study.data && !study.error)));
   return (
     <div className="page finder">
-      <SectionHeader level={1} kicker="Relocation planner" title="Find My City"
+      <SectionHeader level={1} kicker="Relocation planner" title={title}
           dek="Which places fit your household? Adjust the priorities to see what you gain and where you compromise." />
       <div className="finder-grid">
         <section className="finder-form" aria-label="Your scenario">
@@ -158,12 +161,12 @@ export default function FinderPage() {
             options={[{ value: 'budget', label: 'My budget' }, { value: 'census', label: 'Census' }]}
             onChange={setMode} />
           {budget ? <p>Compare estimated costs using your household settings. Changes also apply in Budget and Compare on this browser.</p>
-            : <label>Compare municipalities by
+            : <label className="field">Compare municipalities by
               <select value={order} onChange={e => setParams({ by: e.target.value }, { replace: true })}>
                 {Object.entries(orderNames).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
               </select>
             </label>}
-          <label>Province or territory
+          <label className="field">Province or territory
             <select value={filters.province} onChange={e => setFilters({ ...filters, province: e.target.value })}>
               <option value="">Anywhere in Canada</option>
               {PROVINCE_ORDER.map(code => <option key={code} value={code}>{provinceName(code)}</option>)}
@@ -172,7 +175,7 @@ export default function FinderPage() {
           <ProfessionPicker compact occupations={occupations.data} loading={occupations.loading} error={occupations.error}
             noc={s.noc} onChange={noc => update(prev => ({ ...prev, noc }))} />
           <h2 className="h3">Area filters</h2>
-          <label>Adults with a primary care provider
+          <label className="field">Adults with a primary care provider
             <select value={filters.provider} onChange={e => setFilters({ ...filters, provider: Number(e.target.value) })}>
               <option value={0}>Any health region</option>
               {thresholds.map(n => <option key={n} value={n}>At least {n}%</option>)}
@@ -187,12 +190,12 @@ export default function FinderPage() {
           {budget && <>
             <h2 className="h3">Your household</h2>
             <div className="finder-parts">
-              <label>People
+              <label className="field">People
                 <select value={s.household} onChange={e => update(prev => ({ ...prev, household: Number(e.target.value) }))}>
                   {Array.from({ length: MAX_HOUSEHOLD }, (_, i) => <option key={i}>{i + 1}</option>)}
                 </select>
               </label>
-              {buying ? <p>Buying a home · Edit ownership costs in Budget.</p> : <label>Rental type
+              {buying ? <p>Buying a home · Edit ownership costs in Budget.</p> : <label className="field">Rental type
                 <select value={s.unit} onChange={e => changeRental(e.target.value as UnitType, s.rentBasis)}>
                   {UNIT_TYPES.map(u => <option key={u}>{u}</option>)}
                 </select>

@@ -6,6 +6,7 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import { SourceNote } from '../components/ui/SourceNote';
 import { useJSON } from '../data/useJSON';
+import { usePageTitle } from '../lib/hooks';
 import { formatCAD, formatDate, formatNumber, missingReason, qualityNotes } from '../lib/format';
 import { PROVINCE_ORDER, provinceName } from '../lib/places';
 import { useUrlState } from '../lib/state';
@@ -106,6 +107,8 @@ function GraduateResult({ data, geo, qualification, field }: { data: GraduateTab
 }
 
 export default function StudyCostsPage() {
+  const title = 'Tuition and graduate earnings';
+  usePageTitle(title);
   const fees = useJSON<TuitionTable>('study/tuition.json');
   const incomes = useJSON<GraduateTable>('study/outcomes.json');
   const directory = useJSON<FieldDirectory>('study/pgwp-fields.json');
@@ -144,7 +147,7 @@ export default function StudyCostsPage() {
   const codeOptions = codes.map(([value, title]) => ({ value, label: value + ' · ' + title }));
   if (keyed && !directory.data && /^\d{2}\.\d{4}$/.test(selection)) codeOptions.push({ value: selection, label: 'CIP ' + selection });
   return <div className="page study">
-    <SectionHeader level={1} title="Tuition and graduate earnings" dek="Compare university tuition with employment income reported by graduates of Canadian public institutions. Choose a geography, credential and field to see which figures the two surveys publish." />
+    <SectionHeader level={1} title={title} dek="Compare university tuition with employment income reported by graduates of Canadian public institutions. Choose a geography, credential and field to see which figures the two surveys publish." />
     {(fees.loading || incomes.loading || directory.loading) && <p role="status">Loading education tables…</p>}
     {fees.error && <EmptyState title="Tuition table could not be loaded">Reload to try again.</EmptyState>}
     {incomes.error && <EmptyState title="Graduate earnings table could not be loaded">Reload to try again.</EmptyState>}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
-import { PRODUCT } from '../config';
+import { usePageTitle } from '../lib/hooks';
 import { formatDate, formatPeriod } from '../lib/format';
 import type { Neighbourhood, NeighbourhoodBundle } from '../types/neighbourhoods';
 import { SourceLink } from '../components/neighbourhoods/SourceLink';
@@ -26,12 +26,8 @@ export default function NeighbourhoodsPage() {
   // useJSON retains previous data while a new city is loading. Never show it under another city.
   const bundle = data?.placeId === placeId ? data : undefined;
   const neighbourhood = bundle?.neighbourhoods.find(n => n.id === neighbourhoodId);
-  const name = neighbourhood?.name ?? placeById.get(placeId)?.name ?? 'Neighbourhoods';
-  useEffect(() => {
-    const prev = document.title;
-    document.title = `${name} neighbourhoods — ${PRODUCT.name}`;
-    return () => { document.title = prev; };
-  }, [name]);
+  const name = neighbourhood?.name ?? placeById.get(placeId)?.name;
+  usePageTitle(name ? `${name} neighbourhoods` : 'Neighbourhoods');
   return <div className="page hood-page">
     <nav className="hood-breadcrumbs" aria-label="Breadcrumb">
       <Link to="/">Explore</Link><span>/</span><Link to={`/place/${placeId}`}>{placeById.get(placeId)?.name ?? placeId}</Link>

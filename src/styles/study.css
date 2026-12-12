@@ -21,7 +21,6 @@
 .study-school { min-width: 0; border-top: var(--rule-hair); padding: var(--s-4) 0; overflow-wrap: anywhere; }
 .study-school__heading { justify-content: space-between; }
 .study-school__heading .mono { font-size: var(--fs-xs); color: var(--ink-2); }
-.study-school .study-note { font-size: var(--fs-xs); }
 .study-detail-links { padding-left: 1.2em; margin-top: var(--s-2); }
 .study-detail-links li + li { margin-top: var(--s-1); }
 .study-detail-links a { display: block; }

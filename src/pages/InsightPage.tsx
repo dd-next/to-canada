@@ -15,6 +15,7 @@ import { Icon } from '../components/ui/Icon';
 import { Kicker } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import { SourceNote } from '../components/ui/SourceNote';
+import { usePageTitle } from '../lib/hooks';
 import { formatDate, plural } from '../lib/format';
 import { parseIdList, useUrlState } from '../lib/state';
 import '../styles/insights.css';
@@ -56,6 +57,7 @@ export default function InsightPage() {
   useScrollReset(insightId, !!insight);
 
   const notFound = (index.data && !listed && !index.loading) || (fileState.error && !fileState.loading);
+  usePageTitle(notFound ? 'Insight not found' : insight?.title ?? 'Insights');
   if (notFound)
     return (
       <div className="page ins-article">

@@ -9,6 +9,15 @@
 .place__body {
   padding-top: var(--s-5);
 }
+.municipal-overview {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+.municipal-overview .cluster { align-items: stretch; }
+@media (max-width: 499.98px) {
+  .municipal-overview .btn { width: 100%; }
+}
 
 /* ---- hero */
 .phero {

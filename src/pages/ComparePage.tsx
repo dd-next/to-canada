@@ -18,6 +18,7 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { ToggleChip } from '../components/ui/Chip';
 import { SourceNote } from '../components/ui/SourceNote';
+import { usePageTitle } from '../lib/hooks';
 import { compareColor } from '../lib/colors';
 import { formatCAD } from '../lib/format';
 import { ROOM_NOTE, unitTypeButton, unitTypeSlug } from '../lib/layers';
@@ -57,6 +58,7 @@ function sharingPatch(params: URLSearchParams, encoded: URLSearchParams | null) 
 }
 
 export default function ComparePage() {
+  usePageTitle('Compare places');
   const core = useExplorer();
   const [params, updateUrl] = useUrlState();
   const validIds = useMemo(() => new Set(core.places.map((p) => p.id)), [core.places]);

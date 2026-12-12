@@ -28,7 +28,8 @@ const money = value => '$' + value.toLocaleString('en-CA');
         const section = page.getByRole('region', { name: 'Rent and vacancy' });
         await section.waitFor();
         const text = await section.innerText();
-        assert.match(await page.locator('#housing-h').innerText(), /2021 Census/);
+        const housing = page.getByRole('region', { name: 'Household income and housing affordability' });
+        assert.match(await housing.locator('.ppanel__text').first().innerText(), /2021 Census/);
         if (row) {
           assert.ok(text.includes(row.centre), label);
           assert.ok(text.includes('Oct 2026'), label);

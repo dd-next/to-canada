@@ -8,6 +8,7 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import { Stat } from '../components/ui/Stat';
 import { useJSON } from '../data/useJSON';
+import { usePageTitle } from '../lib/hooks';
 import { formatDate, formatNumber, plural } from '../lib/format';
 import { checkedAt, isStale } from '../lib/ircc';
 import { useUrlState } from '../lib/state';
@@ -99,6 +100,8 @@ function RoundTable({ rounds }: { rounds: RoundEntry[] }) {
 }
 
 export default function ExpressEntryRoundsPage() {
+  const title = 'Express Entry rounds';
+  usePageTitle(title);
   const feed = useJSON<IRCCUpdatesFeed>('updates.json');
   const [params, update] = useUrlState();
   const category = params.get('category') ?? '';
@@ -114,7 +117,7 @@ export default function ExpressEntryRoundsPage() {
 
   return (
     <div className="page rounds">
-      <SectionHeader level={1} kicker="Immigration, Refugees and Citizenship Canada" title="Express Entry rounds"
+      <SectionHeader level={1} kicker="Immigration, Refugees and Citizenship Canada" title={title}
         dek="The CRS cutoff is the lowest Comprehensive Ranking System score among the candidates invited in a round."
         actions={<div className="rounds__source">
           <a className="rounds__external" href={source?.url ?? OFFICIAL_ROUNDS} target="_blank" rel="noopener noreferrer">

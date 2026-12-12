@@ -24,7 +24,7 @@ import { Sheet } from '../components/ui/Sheet';
 import { buildClassScale, ordinalScale } from '../lib/colors';
 import { OUTLOOK_COLORS } from '../lib/outlook';
 import { formatPeriod, formatValue, plural } from '../lib/format';
-import { useIsMobile } from '../lib/hooks';
+import { useIsMobile, usePageTitle } from '../lib/hooks';
 import {
   buildLayerCatalog,
   buildMetricLayer,
@@ -74,6 +74,7 @@ function januaryLayer(catalog: LayerCatalog): ParamPatch | null {
 }
 
 export default function ExplorePage() {
+  usePageTitle('Explore Canadian cities');
   const core = useExplorer();
   const [params, update] = useUrlState();
   const isMobile = useIsMobile();

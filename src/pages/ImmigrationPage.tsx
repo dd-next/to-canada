@@ -12,6 +12,7 @@ import { Icon } from '../components/ui/Icon';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import { SourceNote } from '../components/ui/SourceNote';
+import { usePageTitle } from '../lib/hooks';
 import { normalize, PROVINCE_ORDER, provinceName, searchPlaces } from '../lib/places';
 import { plural } from '../lib/format';
 import { useUrlState } from '../lib/state';
@@ -28,6 +29,8 @@ function matchesText(p: ProgramRecord, q: string) {
 }
 
 export default function ImmigrationPage() {
+  const title = 'Immigration programs';
+  usePageTitle(title);
   const location = useLocation();
   const core = useCore();
   const programs = useJSON<ProgramRecord[]>('programs.json');
@@ -114,7 +117,7 @@ export default function ImmigrationPage() {
       <SectionHeader
         level={1}
         kicker="Immigration"
-        title="Immigration programs"
+        title={title}
         dek="A reference directory of the main federal, provincial and community pathways to live in Canada, with links to the official page for each."
       />
 
