@@ -160,6 +160,74 @@ assert.equal(payroll(200000, 'ON', 2027).insurance, 1161.12);
 assert.equal(payroll(22000, 'ON', 2026).provincial, 271.62);
 assert.equal(payroll(25000, 'BC', 2026).provincial, 0);
 ok('Quebec abatement and QPIP, pension and EI caps, Ontario health premium and BC reduction');
+
+// PDOC version 2026-12-03. Compare a rounded annual average with an actual pay period.
+// See docs/PAYROLL.md for the inputs, Quebec tables and 2026 midyear adjustments.
+function checkPayPeriod(code, year, periods, gross, expected) {
+  const employee = payroll(gross * periods, code, year);
+  for (const [field, amount] of Object.entries(expected)) {
+    const actualCents = Math.round(Math.round(employee[field] * 100) / periods);
+    assert.ok(Math.abs(actualCents - Math.round(amount * 100 + 1e-7)) <= 1,
+      `${code} ${year} ${periods} payments of ${gross}, ${field}: ${actualCents / 100} vs ${amount}`);
+  }
+}
+
+// Each pair contains PDOC's provincial or territorial income tax and net pay.
+// Use 13 cheques at each rate for the two midyear changes affecting this salary.
+const biweekly = {
+  AB: [[79.19, 1621.94], [78.08, 1628.62]],
+  BC: [[(70.10 + 84.17) / 2, (1631.03 + 1616.96) / 2], [77.33, 1629.37]],
+  MB: [[139.50, 1561.63], [139.89, 1566.81]],
+  NB: [[125.97, 1575.16], [125.02, 1581.68]],
+  NL: [[(140.71 + 127.96) / 2, (1560.42 + 1573.17) / 2], [123.30, 1583.40]],
+  NS: [[172.89, 1528.24], [169.21, 1537.49]],
+  NT: [[68.78, 1632.35], [67.91, 1638.79]],
+  NU: [[44.38, 1656.75], [43.74, 1662.96]],
+  ON: [[92.06, 1609.07], [91.72, 1614.98]],
+  PE: [[149.67, 1551.46], [150.01, 1556.69]],
+  QC: [[0, 1729.35], [0, 1731.62]],
+  SK: [[113.59, 1587.54], [109.80, 1596.90]],
+  YT: [[75.21, 1625.92], [74.29, 1632.41]],
+};
+assert.deepEqual(Object.keys(biweekly).sort(), Object.keys(provincial).sort());
+for (const [code, amounts] of Object.entries(biweekly)) {
+  for (const [i, [tax, net]] of amounts.entries()) {
+    // PDOC already deducts QPP. Add only the items omitted from its Quebec or northern net pay.
+    const quebec = code === 'QC';
+    const quebecTax = quebec ? [168.92, 165.46][i] : 0;
+    const parental = quebec ? 8.64 : 0;
+    const payrollTax = code === 'NT' || code === 'NU' ? 40.20 : 0;
+    checkPayPeriod(code, 2026 + i, 26, 2010, {
+      federal: (quebec ? [136.37, 134.30] : [164.52, 162.51])[i],
+      pension: quebec ? 118.15 : [111.59, 107.83][i],
+      insurance: (quebec ? [26.13, 25.93] : [32.76, 32.96])[i],
+      provincial: tax + quebecTax, parental, payrollTax,
+      annual: net - quebecTax - parental - payrollTax,
+    });
+  }
+}
+ok('biweekly pay across 13 jurisdictions against CRA PDOC and Revenu Québec tables');
+
+checkPayPeriod('BC', 2027, 52, 600, { federal: 28.74, provincial: 7.50, pension: 30.63, insurance: 9.84, annual: 523.29 });
+checkPayPeriod('ON', 2026, 12, 1800, { federal: 25.88, provincial: 17.54, pension: 89.75, insurance: 29.34, annual: 1637.49 });
+checkPayPeriod('ON', 2027, 24, 2650, { federal: 245.31, provincial: 135.08, pension: 143.99, insurance: 43.46, annual: 2082.16 });
+ok('weekly, semi-monthly and monthly salary deductions against CRA PDOC');
+
+// Carry each PDOC result's year-to-date balances into the next month, including CPP2.
+const alberta = payroll(8000 * 12, 'AB', 2027);
+assert.equal(alberta.pension, 4209 + 428);
+assert.equal(alberta.insurance, 1161.12);
+const pdocNet = 8 * 5893.08 + 5912.76 + 6144 + 6238.28 + 6444;
+for (const [field, total] of Object.entries({ federal: 12311.22, provincial: 6006.98, annual: pdocNet })) {
+  assert.ok(Math.abs(Math.round((alberta[field] - total) * 100)) <= 6, `Alberta 2027 annual ${field}`);
+}
+ok('twelve consecutive CRA PDOC payments through EI, CPP and CPP2 limits');
+
+// TP-1015.F-V appendix 3 totals for a full year of 26 pays, including second additional QPP.
+assert.equal(payroll(4000 * 26, 'QC', 2026).pension, 4895.30);
+assert.equal(payroll(4100 * 26, 'QC', 2027).pension, 5039.60);
+ok('QPP contributions at both ceilings in the Revenu Québec worked examples');
+
 for (const args of [[50000, 'XX', 2026], [50000, 'Federal', 2026], [1, 'ON', 2025], [-1, 'ON', 2026], [NaN, 'ON', 2026]]) {
   assert.equal(payroll(...args), null);
   assert.equal(requiredGross(...args), null);
