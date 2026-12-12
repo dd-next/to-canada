@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 
-module.exports = async function checkStudyCosts(browser, base, data) {
+module.exports = async function checkStudyCosts(browser, base, data, pagesOnly = false) {
   const due = Date.parse(data.sources.funds.reviewDue + 'T00:00:00Z');
   const publicKeys = new Set(['place', 'student', 'unit', 'noc', 'compare']);
   const onlyPublic = url => [...new URL(url, base).searchParams.keys()].every(k => publicKeys.has(k));
@@ -29,6 +29,7 @@ module.exports = async function checkStudyCosts(browser, base, data) {
         await field.press('Enter');
         await page.waitForFunction(code => new URLSearchParams(location.search).get('field') === code, code);
       }
+      await page.getByRole('button', { name: /^Clear 45\.0701 .*Geography/ }).waitFor();
       assert.match(await field.inputValue(), /^45\.0701 .*Geography/);
       assert.equal(await page.getByLabel('Graduate qualification').inputValue(), '11');
       const year = feeSection.getByRole('combobox', { name: 'Academic year', exact: true });
@@ -55,6 +56,7 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       assert.equal(new URL(page.url()).searchParams.get('field'), '45.0603');
       await page.reload();
       await page.getByText(/CIP 45\.0603\. Figures describe/).waitFor();
+      await page.getByRole('button', { name: /^Clear 45\.0603 .*Econometrics/ }).waitFor();
       assert.match(await field.inputValue(), /Econometrics/);
       assert.equal(await page.getByText(/Geomatics BA\/BSc/).count(), 0);
       assert.equal(await tuition.innerText(), '$23,079');
@@ -95,6 +97,10 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       await page.getByLabel('Graduate qualification').selectOption('11');
       await feeSection.getByText(/37-10-0006-01/).first().waitFor();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+      if (pagesOnly) {
+        assert.deepEqual(errors, []);
+        continue;
+      }
 
       requests.length = 0;
       await page.goto(base + '/budget?place=halifax');
@@ -163,6 +169,7 @@ module.exports = async function checkStudyCosts(browser, base, data) {
       console.log(width + 'px Ontario graduate Geography, tuition, cohorts, northern coverage, family costs, keyboard inputs and private budget sharing passed');
     } finally { await context.close(); }
   }
+  if (pagesOnly) return;
   const expired = await browser.newPage();
   try {
     // Simulate an unchanged published snapshot at midnight on its 90-day review deadline.

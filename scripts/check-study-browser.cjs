@@ -1,4 +1,4 @@
-/* Run against a production build with an installed Playwright and Chromium. */
+/* Run against a production build with Playwright and Chromium. Use --pages-only for the Study pages. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const base = (process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173').replace(/\/$/, '');
 const output = 'dev/validation/study';
 const capture = process.argv.includes('--screenshots');
+const pagesOnly = process.argv.includes('--pages-only');
 const routes = [
   ['overview', '/study', 'Study in Canada'],
   ['schools', '/study/schools', 'Designated learning institutions'],
@@ -86,6 +87,7 @@ async function main() {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
       for (const [name, route, heading] of routes) {
+        if (pagesOnly && !route.startsWith('/study')) continue;
         await go(route);
         if (heading) await page.getByRole('heading', { name: heading, exact: true, level: 1 }).waitFor();
         if (route.startsWith('/?metric=')) {
@@ -349,7 +351,12 @@ async function main() {
       assert.equal(await page.locator('main h1').first().innerText(),
         JSON.parse(fs.readFileSync('public/data/insights/international-students.json', 'utf8')).title);
     }
-    await require('./check-study-costs-browser.cjs')(browser, base, JSON.parse(fs.readFileSync('public/data/study/student-budget.json', 'utf8')));
+    await require('./check-study-costs-browser.cjs')(browser, base, JSON.parse(fs.readFileSync('public/data/study/student-budget.json', 'utf8')), pagesOnly);
+    if (pagesOnly) {
+      assert.deepEqual(errors, []);
+      console.log('Study tab bar, school listings, fields, permit rankings, sources and costs passed.');
+      return;
+    }
     await require('./check-study-sources-browser.cjs')(page, go);
     for (const width of [1440, 390]) await checkCityStudyLoading(browser, width);
     const retained = await browser.newPage();
