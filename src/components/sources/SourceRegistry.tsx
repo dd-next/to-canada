@@ -183,7 +183,7 @@ export function SourceRegistry({ sources, checks, citations }: {
           </h3>
           <div className="srcgroup__items">
             {g.items.map((s) => (
-              <SourceItem key={s.id} s={s} check={byId.get(s.id)} citation={pages.get(s.id)} area={geography(s.id, levels.get(s.id))} />
+              <SourceItem key={s.id} s={s} check={byId.get(s.id)} citation={pages.get(s.id)} area={s.geographyLabel ?? geography(s.id, levels.get(s.id))} />
             ))}
           </div>
         </section>
