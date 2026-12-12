@@ -2173,11 +2173,16 @@
     "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/"
   },
   "reg-noc-requirements": {
-    "checkedAt": "2026-12-12T11:12:16+00:00",
-    "error": "Expected a complete HTML page",
-    "lastGood": null,
+    "checkedAt": "2026-12-12T11:29:30+00:00",
+    "lastGood": {
+      "bytes": 5129133,
+      "checkedAt": "2026-12-12T11:29:30+00:00",
+      "format": "noc-2021-elements-csv-v1",
+      "sha256": "50c3e31a90b0150cc5b8efd29ec020c2fd9ea5fc5b0a171ed65d3cd9a0abf32f",
+      "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv"
+    },
     "previous": null,
-    "status": "unavailable",
+    "status": "baseline",
     "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv"
   },
   "reg-nps": {

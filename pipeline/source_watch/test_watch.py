@@ -1,4 +1,7 @@
 """Offline contracts for change detection, access restrictions and retention."""
+import csv
+import hashlib
+import io
 import json
 import tempfile
 import unittest
@@ -33,6 +36,57 @@ class Content(unittest.TestCase):
         with self.assertRaises(run.Unavailable):
             run.fingerprint(URL + ".pdf", "application/pdf", b"%PDF-1.7")
         self.assertEqual(run.fingerprint(URL + ".pdf", "application/pdf", b"%PDF-1.7\n%%EOF")["format"], "pdf")
+
+
+class NocElements(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        groups = json.loads((run.ROOT / "public/data/occupations.json").read_text(encoding="utf-8"))
+        output = io.StringIO(newline="")
+        writer = csv.writer(output)
+        writer.writerow(["Level", "Code - NOC 2021 V1.0", "Class title", "Element Type Label English", "Element Description English"])
+        for group in groups:
+            writer.writerow(["5", group["noc"], group["title"], "Employment requirements", "A requirement"])
+        # Match both reviewed row counts, leaving exactly one requirement for the last group.
+        for i in range(516, 44_037):
+            label = "Employment requirements" if i < 2_122 else "Main duties"
+            writer.writerow(["5", "00010", "Legislators", label, f"Element {i}"])
+        cls.body = output.getvalue().encode("utf-8-sig")
+
+    def test_fingerprint_only_for_the_reviewed_statcan_csv(self):
+        good = run.fingerprint(run.NOC_ELEMENTS, "text/csv", self.body)
+        self.assertEqual(good["format"], "noc-2021-elements-csv-v1")
+        self.assertEqual(good["sha256"], hashlib.sha256(self.body).hexdigest())
+        revised = self.body.replace(b"A requirement", b"An amended requirement", 1)
+        self.assertNotEqual(good["sha256"], run.fingerprint(run.NOC_ELEMENTS, "text/csv", revised)["sha256"])
+        for url, mime, body in ((URL + ".csv", "text/csv", self.body), (run.NOC_ELEMENTS, "text/html", HTML),
+                                (run.NOC_ELEMENTS, "text/csv", HTML + b"\n")):
+            with self.assertRaises(run.Unavailable):
+                run.fingerprint(url, mime, body)
+
+    def test_reject_incomplete_or_mismatched_edition(self):
+        for body in (self.body.replace(b"Code - NOC 2021", b"Code - NOC 2016", 1),
+                     self.body.replace(b"5,00010,", b"5,00000,", 1),
+                     self.body.replace(b"A requirement", b"", 1),
+                     self.body.replace(b"Element 44036", b'"unclosed'),
+                     self.body[:-4], self.body.rsplit(b"\r\n", 2)[0] + b"\r\n"):
+            with self.assertRaises(run.Unavailable):
+                run.fingerprint(run.NOC_ELEMENTS, "text/csv", body)
+
+    @patch.object(run.time, "sleep")
+    @patch.object(run, "download")
+    def test_final_group_missing_requirements_retains_last_readable_copy(self, download, sleep):
+        # Keep all 516 codes and the same total count of employment requirements.
+        before, _, after = self.body.rpartition(b"Employment requirements,A requirement")
+        body = before + b"Main duties,A requirement" + after
+        body = body.replace(b"Main duties,Element", b"Employment requirements,Element", 1)
+        download.side_effect = [("text/plain", b""), ("text/csv", body)]
+        attempt = run.observe([run.NOC_ELEMENTS])[run.NOC_ELEMENTS]
+        self.assertIn("Incomplete NOC", attempt["error"])
+        prior = {"lastGood": {"checkedAt": "2026-12-01"}}
+        row = run.compare(run.NOC_ELEMENTS, attempt, prior)
+        self.assertEqual(row["status"], "unavailable")
+        self.assertEqual(row["lastGood"], prior["lastGood"])
 
 
 class Access(unittest.TestCase):
