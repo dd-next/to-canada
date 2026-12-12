@@ -52,3 +52,11 @@ components, 11-10-0104-01 for family sizes. `REF_DATE` 2026-04 = 2026-Q2 (first 
 * CPI is published for only some cities; most other places carry provincial values; territorial capitals have no rented-accommodation series. Several 2025-2026 CPI sub-indexes may be revised.
 * MBM regions are not CMAs; several places share a value; values are 2025 prices; the MBM is a modest-basket benchmark, not an individual's spending.
 * Optional retail staples (18-10-0245-01) were not ingested in this version.
+
+## Supplementary municipal housing profiles
+
+Run `python3 -I pipeline/housing/municipal.py` to refresh `src/data/municipal-housing.json` for the census subdivisions listed in `src/data/municipalities.json`. Run `python3 -I pipeline/tests/test_municipal_housing.py` offline. The refresh uses the [Statistics Canada Census Profile SDMX definitions](https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/dataflow/STC_CP/DF_CSD/1.3?references=all) for the 2021 Census housing release of September 21, 2022. Each query selects the total gender category and statistic 1. [Tofino example](https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP,DF_CSD,1.3/A5.2021A00055923025.1.1470+1472+1478+1480.1?format=csv).
+
+SDMX characteristics 1470 and 1478 give the published shares of owners and tenants spending at least 30% of before-tax income on shelter. Note 61 compares 2021 costs with positive income in 2020. Characteristics 1472 and 1480 give monthly medians in CAD for owned and rented homes including applicable services (note 65). The universe covers non-farm, non-reserve private dwellings in the 25% sample. These historical figures appear only on municipal profiles. Asking rents and budget defaults use separate sources.
+
+The importer stops on flagged, missing or duplicate cells. The UI shows the Census long-form total non-response rate and adds a caution at 20% as an editorial threshold. Sampling uncertainty applies even at lower rates.
