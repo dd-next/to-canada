@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import type { Neighbourhood, NeighbourhoodBundle } from '../../types/neighbourhoods';
+import { SourceLink } from './SourceLink';
 import { Combobox } from '../ui/Combobox';
 import { censusFlagged, comparisonAreas, directoryRows, format, hasProfile } from './coverage';
 
@@ -51,11 +52,7 @@ export function NeighbourhoodComparison({ bundle }: { bundle: NeighbourhoodBundl
         <tbody>
           {Object.entries(bundle.definitions).map(([key, def]) => <tr key={key}>
             <th scope="row">
-              <a href={`#source-${def.sourceId}`} onClick={event => {
-                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                const source = document.getElementById(`source-${def.sourceId}`);
-                if (source instanceof HTMLDetailsElement) source.open = true;
-              }}>{def.label}{key === 'tenantShelter' && ' (existing tenants)'}</a>
+              <SourceLink sourceId={def.sourceId}>{def.label}{key === 'tenantShelter' && ' (existing tenants)'}</SourceLink>
               <small>{def.period}</small>
             </th>
             {pair.map(n => {
