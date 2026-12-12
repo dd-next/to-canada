@@ -7,6 +7,7 @@ import type { Place } from '../../types/contract';
 import type { Campus, SchoolDirectory, StudySchool } from '../../types/study';
 import SchoolListing from './SchoolListing';
 import PlaceTuition from './PlaceTuition';
+import PermitAllocationNote from './PermitAllocationNote';
 import PlacePermits from './PlacePermits';
 import '../../styles/study.css';
 
@@ -58,6 +59,7 @@ function PlaceStudyDetails({ place }: { place: Place }) {
     groups.set(type, entries);
   }
   return <>
+    <PermitAllocationNote province={place.province} />
     <PlacePermits place={place} />
     <PlaceTuition place={place} />
     <h3 className="h3">Designated learning institutions</h3>

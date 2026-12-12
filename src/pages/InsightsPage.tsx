@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
+import { allocationSummary } from '../components/insights/permitAllocations';
 import { InsightCard } from '../components/insights/InsightCard';
 import { INDEX_PATH, TOPIC_GROUPS, orderInsights, type InsightSummary } from '../components/insights/model';
 import { useScrollReset } from '../components/insights/scroll';
@@ -14,7 +15,7 @@ import '../styles/insights.css';
 export default function InsightsPage() {
   const core = useCore();
   const index = useJSON<InsightSummary[]>(INDEX_PATH);
-  const items = useMemo(() => orderInsights(index.data ?? []), [index.data]);
+  const items = useMemo(() => orderInsights([...(index.data ?? []), allocationSummary]), [index.data]);
   const groups = useMemo(
     () =>
       TOPIC_GROUPS.map((g) => ({ ...g, items: items.filter((i) => g.topics.includes(i.topic)) }))

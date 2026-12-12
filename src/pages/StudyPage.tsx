@@ -16,6 +16,7 @@ export default function StudyPage() {
       <ButtonLink to="/study/schools" variant="primary">Find a school</ButtonLink>
       <Link to="/study/costs">Compare tuition and graduate earnings</Link>
       <Link to="/study/students">Explore study permit trends</Link>
+      <Link to="/study/allocations">Compare provincial study permit allocations</Link>
       <Link to="/study/fields">Look up a field of study</Link>
       <Link to="/?metric=study_dli_pgwp_count">See listed schools by place on the map</Link>
     </div>

@@ -85,3 +85,4 @@
 .study-kpis a:focus-visible { outline-color: var(--on-dark); }
 .study-rank-table :is(th, td):not(:nth-child(2)),
 .study-earnings-table :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.permit-allocation-note { margin-block: var(--s-5); }
