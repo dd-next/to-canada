@@ -6,7 +6,8 @@ import type { MetricDef, Occupation, Place, ProvinceCode, RegionCode, WageTable 
 import type { OutlookTable } from '../types/outlooks';
 import { CanadaMap, populationRadius, type MapMarker } from '../components/map/CanadaMap';
 import { MapLegend } from '../components/map/MapLegend';
-import { useCanadaGeo } from '../components/map/geo';
+import { useCanadaGeo, type CmaProps } from '../components/map/geo';
+import { mapAreaLabel, matchesCensusBoundary } from '../components/map/boundaries';
 import { MetricSwitcher, type VariantControl, type VirtualLayer } from '../components/explore/MetricSwitcher';
 import { ProfessionPicker } from '../components/explore/ProfessionPicker';
 import { QuestionPresets, type QuestionPreset } from '../components/explore/QuestionPresets';
@@ -268,7 +269,7 @@ export default function ExplorePage() {
         let valueText = 'no comparable data';
         if (pending) valueText = 'loading';
         else if (d && d.shown !== null && metric)
-          valueText = `${formatValue(d.shown, d.shownUnit, d.shownUnit === metric.unit ? metric.decimals : undefined)}, ${formatPeriod(d.period, metric.periodType)}${d.qualifier ? `, ${d.qualifier}` : ''}${d.status !== 'ok' && d.reason ? ` (${d.reason})` : ''}`;
+          valueText = `${formatValue(d.shown, d.shownUnit, d.shownUnit === metric.unit ? metric.decimals : undefined)}, ${formatPeriod(d.period, metric.periodType)}${d.status !== 'ok' && d.reason ? ` (${d.reason})` : ''}`;
         else if (d?.reason) valueText = `no comparable data (${d.reason})`;
         return {
           id: p.id,
@@ -279,7 +280,7 @@ export default function ExplorePage() {
           fill,
           partial: d?.flags.includes('partial_coverage'),
           priority: p.population?.value ?? 0,
-          ariaLabel: `${p.name}, ${p.statLabel}. ${metric?.shortLabel ?? ''}: ${valueText}`,
+          ariaLabel: `${p.name}, ${mapAreaLabel(p, d)}. ${metric?.shortLabel ?? ''}: ${valueText}`,
         };
       }),
     [mapPlaces, layer, scale, pending, metric, radius],
@@ -292,11 +293,15 @@ export default function ExplorePage() {
     [core.placeById, metric, layer, pending],
   );
   const cmaFill = useCallback(
-    (id: string) => {
-      const value = mapValue(layer?.data.get(id));
+    (shape: CmaProps) => {
+      const id = shape.placeId;
+      if (!id) return undefined;
+      const datum = layer?.data.get(id);
+      if (!matchesCensusBoundary(shape, core.placeById.get(id), datum)) return undefined;
+      const value = mapValue(datum);
       return value !== null && scale ? scale.color(value) : null;
     },
-    [layer, scale],
+    [core.placeById, layer, scale],
   );
 
   const place = placeId ? core.placeById.get(placeId)! : null;

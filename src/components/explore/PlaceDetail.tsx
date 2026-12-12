@@ -5,6 +5,7 @@ import { formatNumber, formatPeriod, formatPopulationPeriod, formatValue, ordina
 import { defaultAscending, type LayerData, type LayerDatum } from '../../lib/layers';
 import { provinceName, regionLabel } from '../../lib/places';
 import type { CompareTray, Favourites } from '../../lib/state';
+import { mapAreaLabel } from '../map/boundaries';
 import { ObservationList } from '../data/ObservationList';
 import { Badge } from '../ui/Badge';
 import { Button, ButtonLink, IconButton } from '../ui/Button';
@@ -169,13 +170,11 @@ export function PlaceDetail({
             {place.name}
           </h2>
           <p className="detail__statlabel">
-            {place.statLabel}
-            {place.population && (
+            {place.population ? (
               <>
-                {' · '}
-                <span className="num">pop. {formatNumber(place.population.value, 0, { compact: true })}</span> ({formatPopulationPeriod(place.population.period)})
+                Population · {place.statLabel} · <span className="num">{formatNumber(place.population.value, 0, { compact: true })}</span> ({formatPopulationPeriod(place.population.period)})
               </>
-            )}
+            ) : place.statLabel}
           </p>
         </header>
       )}
@@ -265,7 +264,7 @@ export function PlacePeek({
       <div className="peek__head">
         <div>
           <p className="peek__name">{place.name}</p>
-          <p className="peek__label">{place.statLabel}</p>
+          <p className="peek__label">{mapAreaLabel(place, datum)}</p>
         </div>
         <div className="peek__value">
           {swatch && <span className="detail__swatch detail__swatch--sm" style={{ background: swatch }} aria-hidden="true" />}
@@ -273,7 +272,7 @@ export function PlacePeek({
           {metric && datum?.period && <span className="peek__period mono">{formatPeriod(datum.period, metric.periodType)}</span>}
         </div>
       </div>
-      {metric && <p className="peek__metric">{metric.shortLabel}{datum?.qualifier ? ` · ${datum.qualifier}` : ''}</p>}
+      {metric && <p className="peek__metric">{metric.shortLabel}</p>}
       <PlaceActions place={place} compare={compare} favourites={favourites} onCompareFull={onCompareFull} compact />
     </div>
   );
@@ -285,7 +284,7 @@ export function PlaceTooltip({ place, metric, datum, layer, pending }: { place: 
   return (
     <>
       <p className="tip__name">{place.name}</p>
-      <p className="tip__label">{place.statLabel}</p>
+      <p className="tip__label">{mapAreaLabel(place, datum)}</p>
       {metric && <p className="tip__metric">{metric.shortLabel}</p>}
       {pending ? (
         <p className="tip__value num">…</p>
@@ -300,7 +299,6 @@ export function PlaceTooltip({ place, metric, datum, layer, pending }: { place: 
       {datum?.period && metric && (
         <p className="tip__meta">
           <span className="mono">{formatPeriod(datum.period, metric.periodType)}</span>
-          {datum.qualifier && <> · {datum.qualifier}</>}
         </p>
       )}
       {datum?.calc && <p className="tip__calc">Calculation · gross pay, not take-home</p>}

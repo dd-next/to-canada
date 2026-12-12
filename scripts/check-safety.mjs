@@ -10,6 +10,7 @@ const code = buildSync({
     export { buildMetricLayer, mapValue } from './src/lib/layers';
     export { buildMeasures, bestWorst } from './src/components/compare/measures';
     export * from './src/data/safety';
+    export * from './src/components/map/boundaries';
   `, resolveDir: process.cwd() },
   bundle: true, format: 'esm', platform: 'node', define: { 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' }, write: false,
 }).outputFiles[0].text;
@@ -57,3 +58,37 @@ const wrong = { ...layer.data.get('toronto').obs, geo: layer.data.get('vancouver
 const invalid = s.buildMetricLayer(metric, [place('toronto')], new Map([['toronto', new Map([[metric.id, wrong]])]]));
 assert.equal(invalid.counts.ok, 0);
 console.log('Crime severity: 8 layers, Compare and Finder geography exclusions checked.');
+
+// Regional zoom is a second rendering path. A marker can be coloured even when
+// the measurement does not describe the Census polygon below that marker.
+const shapes = read('geo/canada.topo').objects.cmas.geometries.map(f => f.properties);
+const shapeFor = id => shapes.find(f => f.placeId === id);
+const datumFor = (id, key) => s.buildMetricLayer(core.metricById.get(key), core.places, core.obsIndex).data.get(id);
+for (const m of measures) {
+  for (const shape of shapes) {
+    const p = place(shape.placeId);
+    assert.equal(s.matchesCensusBoundary(shape, p, m.data.get(p.id)), false, m.id + ' ' + p.id);
+  }
+}
+for (const id of ['toronto', 'ottawa', 'gatineau', 'charlottetown']) {
+  const shape = shapeFor(id);
+  const p = place(id);
+  const current = datumFor(id, 'pop_2021');
+  assert.equal(s.matchesCensusBoundary(shape, p, current), true, id);
+  assert.equal(s.matchesCensusBoundary({ ...shape, cmaId: 'wrong' }, p, current), false);
+  const mixed = { ...current, obs: { ...current.obs, metricId: 'rent_share' } };
+  assert.equal(s.matchesCensusBoundary(shape, p, mixed), false);
+  for (const change of [{ id: 'other' }, { vintage: '2011' }, { dguid: 'other' }]) {
+    const stale = { ...current, obs: { ...current.obs, geo: { ...current.obs.geo, ...change } } };
+    assert.equal(s.matchesCensusBoundary(shape, p, stale), false);
+  }
+}
+for (const key of ['clim_jan_mean_temp', 'municipal_population', 'imm_retention_5y', 'jvws_vacancy_rate']) {
+  assert.equal(s.matchesCensusBoundary(shapeFor('toronto'), place('toronto'), datumFor('toronto', key)), false);
+}
+const toronto = place('toronto');
+assert.equal(s.matchesCensusBoundary(shapeFor('toronto'), toronto, datumFor('toronto', 'rent_asking_1br')), true);
+assert.equal(s.mapAreaLabel(toronto, datumFor('toronto', 'rent_asking_1br')), 'Toronto CMA');
+assert.equal(s.mapAreaLabel(toronto, layer.data.get('toronto')), 'Toronto policing CMA');
+assert.equal(s.mapAreaLabel(toronto, datumFor('toronto', 'csi_province')), 'Province-wide value (Ontario)');
+console.log('Census polygon eligibility and marker area labels checked.');
