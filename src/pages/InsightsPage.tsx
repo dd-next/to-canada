@@ -10,10 +10,12 @@ import { useScrollReset } from '../components/insights/scroll';
 import { ButtonLink } from '../components/ui/Button';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Kicker } from '../components/ui/SectionHeader';
+import { usePageTitle } from '../lib/hooks';
 import { formatDate, plural } from '../lib/format';
 import '../styles/insights.css';
 
 export default function InsightsPage() {
+  usePageTitle('Insights');
   const core = useExplorer();
   const housing = useMemo(() => incomeInsight(core.places), [core.places]);
   const index = useJSON<InsightSummary[]>(INDEX_PATH);

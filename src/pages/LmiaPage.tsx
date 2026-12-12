@@ -9,6 +9,7 @@ import LmiaRecord from '../components/lmia/LmiaRecord';
 import LmiaSources from '../components/lmia/LmiaSources';
 import { filterLmiaRows, hasPublishedEmployerName, LMIA_PAGE_SIZE, LMIA_QUERY_KEYS, pageNumber, periodSelection, publisherText, readLmiaFilters, summarizeLmiaRows, UNMAPPED_GEOGRAPHY, UNREPORTED } from '../components/lmia/model';
 import { useLmiaRows } from '../components/lmia/useLmiaRows';
+import { usePageTitle } from '../lib/hooks';
 import { formatNumber } from '../lib/format';
 import { useUrlState, type ParamPatch } from '../lib/state';
 import type { LmiaMetadata } from '../types/lmia';
@@ -26,6 +27,8 @@ function CountSummary({ label, value, overlap, records }: { label: string; value
 }
 
 export default function LmiaPage() {
+  const title = 'LMIA History';
+  usePageTitle(title);
   const metadata = useJSON<LmiaMetadata>('lmia/metadata.json');
   const [params, update] = useUrlState();
   const filters = readLmiaFilters(params);
@@ -56,7 +59,7 @@ export default function LmiaPage() {
 
   return (
     <div className="page lmia">
-      <SectionHeader level={1} kicker="Historical employer records" title="LMIA History" dek="Explore employers and locations named in historical positive Labour Market Impact Assessment decisions, directly from Canada’s official releases." />
+      <SectionHeader level={1} kicker="Historical employer records" title={title} dek="Explore employers and locations named in historical positive Labour Market Impact Assessment decisions, directly from Canada’s official releases." />
       <aside className="lmia__disclaimer" aria-label="How to use these records"><Icon name="info" size={18} /><p><strong>A historical decision is not a current job offer.</strong> These records do not establish current vacancies, an employer’s promise to sponsor, or an individual applicant’s eligibility. Confirm current opportunities and requirements independently.</p></aside>
       {metadata.loading && <p className="app-status" role="status">Loading historical LMIA coverage…</p>}
       {metadata.error && <EmptyState title="LMIA history could not be loaded"><p>Please reload or try again later. The <a className="link" href={OFFICIAL_DATASET} target="_blank" rel="noopener noreferrer">official ESDC dataset</a> remains the source for these historical records.</p></EmptyState>}

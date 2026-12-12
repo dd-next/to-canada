@@ -4,9 +4,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { buildSync } from 'esbuild';
 
 const { outputFiles } = buildSync({
-  entryPoints: ['src/components/neighbourhoods/coverage.ts'], write: false, format: 'esm', platform: 'node',
+  entryPoints: ['src/components/neighbourhoods/coverage.ts'], bundle: true, write: false, format: 'esm', platform: 'node',
 });
-const { censusFlagged, comparisonAreas, directoryRows, format, hasProfile, mapLabel, mapLayers } =
+const { censusFlagged, comparisonAreas, coverageSummary, directoryRows, format, formatDates, hasProfile, mapLabel, mapLayers, mapScale } =
   await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
 
 const fixture = {
@@ -35,6 +35,23 @@ assert.equal(format(0, { unit: 'percent' }), '0%');
 assert.equal(format(null, { unit: 'count' }), 'Not available');
 assert.equal(format(undefined, { unit: 'persons' }), 'Not available');
 assert.equal(format(1200, { unit: 'CAD_month' }), '$1,200/mo');
+assert.equal(formatDates('2016'), '2016');
+assert.equal(formatDates('2026-12-07'), 'Dec 7, 2026');
+assert.equal(formatDates('Feed 2026-12-10 to 2027-01-03'), 'Feed Dec 10, 2026 to Jan 3, 2027');
+
+const percentScale = (...values) => mapScale({
+  definitions: { share: { unit: 'percent' } },
+  neighbourhoods: values.map(value => ({ metrics: { share: { value } } })),
+}, 'share');
+assert.equal(percentScale(null, undefined), null);
+const flat = percentScale(null, 7, 7);
+assert.deepEqual([flat.min, flat.max], [7, 7]);
+assert.doesNotMatch(flat.fill(7), /NaN|Infinity/);
+assert.equal(percentScale(0, 12, null).min, 0);
+const narrow = percentScale(2, null, 15);
+const full = percentScale(0, 100);
+assert.equal(narrow.fill(2), full.fill(0));
+assert.equal(narrow.fill(15), full.fill(100));
 
 let layers = 0;
 const path = 'public/data/neighbourhoods/';
@@ -46,14 +63,29 @@ for (const file of readdirSync(path).filter(name => name.endsWith('.json'))) {
   assert.ok(bundle.boundaryVintage && bundle.definitions.population.period, file + ' comparison dates');
   const keys = mapLayers(bundle);
   assert.equal(new Set(keys).size, keys.length);
+  const preferred = ['tenantShelter', 'renters', 'livingAlone'].find(key => keys.includes(key));
+  if (preferred) assert.equal(keys[0], preferred, file + ' default layer');
+  if (bundle.placeId === 'vancouver') {
+    const summary = coverageSummary(bundle);
+    assert.equal(summary.match(/local planning areas/g)?.length, 1);
+    assert.match(summary, /Musqueam 2 reserve/);
+    assert.match(summary, /Stanley Park/);
+    assert.doesNotMatch(summary, /CSD|CMA|polygons/);
+  }
   for (const [key, definition] of Object.entries(bundle.definitions)) {
-    const available = bundle.neighbourhoods.some(n => Number.isFinite(n.metrics[key]?.value));
-    assert.equal(keys.includes(key), available, file + ' / ' + key);
+    const values = bundle.neighbourhoods.map(n => n.metrics[key]?.value).filter(Number.isFinite);
+    assert.equal(keys.includes(key), values.length > 0, file + ' / ' + key);
     const label = mapLabel(bundle, key);
-    assert.ok(label.includes(definition.period));
-    if (key === 'tenantShelter') assert.match(label, /existing tenants/);
+    const qualifier = key === 'tenantShelter' ? ' (existing tenants)' : '';
+    assert.equal(label, definition.label + qualifier + ' · ' + formatDates(definition.period));
+    assert.doesNotMatch(label, /\d{4}-\d{2}-\d{2}/);
+    if (!values.length) continue;
+    const scale = mapScale(bundle, key);
+    assert.equal(scale.min, definition.unit === 'percent' ? Math.min(...values) : 0, label);
+    assert.equal(scale.max, Math.max(...values), label);
+    if (scale.min !== scale.max) assert.notEqual(scale.fill(scale.min), scale.fill(scale.max), label);
   }
   layers += keys.length;
 }
 assert.ok(layers > 0);
-console.log('Neighbourhood directory order, flags and ' + layers + ' published city layers verified.');
+console.log('Neighbourhood directory, coverage, defaults, labels and scales verified across ' + layers + ' published city layers.');

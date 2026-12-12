@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useJSON } from '../data/useJSON';
+import { usePageTitle } from '../lib/hooks';
 import { useUrlState } from '../lib/state';
 import { formatNumber } from '../lib/format';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -29,6 +30,7 @@ export default function ServicesPage() {
   const searchKey = params.toString();
   const filtered = useMemo(() => filterServices(feed.data?.entries ?? [], readServiceFilters(new URLSearchParams(searchKey))), [feed.data, searchKey]);
   const selected = serviceId ? feed.data?.entries.find((entry) => entry.id === serviceId) : undefined;
+  usePageTitle(selected ? `${selected.name} — Services` : 'Services directory');
   const page = boundedPage(params.get('svcPage'), filtered.length);
   const pageCount = Math.max(1, Math.ceil(filtered.length / SERVICES_PAGE_SIZE));
   const resultsTitle = useRef<HTMLHeadingElement>(null);

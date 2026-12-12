@@ -6,6 +6,7 @@ import { LanguageFields } from '../components/crs/LanguageFields';
 import { CrsResults } from '../components/crs/CrsResults';
 import { assessCrs, CRS_RULES, EDUCATION, emptyCrsAnswers, hasPartner, withSpouse, type CrsAnswers, type MaritalStatus, type WageTier, type WorkYears } from '../model/crs';
 import { emptyLanguage, languageOf } from '../model/crs-language';
+import { usePageTitle } from '../lib/hooks';
 import { formatDate } from '../lib/format';
 import '../styles/crs.css';
 
@@ -42,6 +43,7 @@ function Section({ number, id, title, children }: { number: string; id: string; 
 }
 
 export default function ExpressEntryPage() {
+  usePageTitle('Express Entry CRS calculator');
   const [answers, setAnswers] = useState(emptyCrsAnswers);
   const update = <K extends keyof CrsAnswers>(key: K, value: CrsAnswers[K]) => setAnswers((a) => ({ ...a, [key]: value }));
   const updatePartner = <K extends 'maritalStatus' | 'spouseCanadian' | 'spouseAccompanying'>(key: K, value: CrsAnswers[K]) =>

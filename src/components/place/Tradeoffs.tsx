@@ -10,11 +10,10 @@ import { climateMetric, comparable, explorerHref, findMetric, isComparable, rank
 import { useMemo } from 'react';
 
 /** Candidate measures, in reading order. Only those with data for this place are shown. */
-function tradeoffMetrics(core: CoreData): MetricDef[] {
-  const list: (MetricDef | undefined)[] = [
-    findMetric(core, ['rent_asking_1br']),
-    findMetric(core, ['rent_vacancy_rate']),
-    findMetric(core, ['cost_mbm_total']),
+function tradeoffMetrics(core: CoreData, municipal: boolean): MetricDef[] {
+  const costs = ['rent_asking_1br', 'rent_vacancy_rate', 'cost_mbm_total'].map(id => core.metricById.get(id));
+  // Keep transit comparisons on the matching census geography.
+  const measures = municipal ? [core.metricById.get('municipal_transit_share')] : [
     findMetric(core, ['lfs_unemployment_rate']),
     climateMetric(core, 1, 'mean'),
     climateMetric(core, 7, 'mean'),
@@ -22,7 +21,7 @@ function tradeoffMetrics(core: CoreData): MetricDef[] {
     findMetric(core, ['lang_french_knowledge']),
     findMetric(core, ['imm_pr_admissions_per_1000']),
   ];
-  return list.filter((m): m is MetricDef => !!m);
+  return [...costs, ...measures].filter((m): m is MetricDef => !!m);
 }
 
 const SHORT: Record<string, string> = {
@@ -46,14 +45,15 @@ const LABELS: Record<string, string> = {
   lfs_employment_rate: 'The employment rate',
   imm_pr_admissions_per_1000: 'New permanent residents per 1,000 residents',
   commute_transit_share: 'The share commuting by public transit',
+  municipal_transit_share: 'The share of municipal commuters using public transit',
   lang_french_knowledge: 'The share who can speak French',
   clim_jan_mean_temp: 'The January mean temperature',
   clim_jul_mean_temp: 'The July mean temperature',
 };
 
-export function Tradeoffs({ core, place }: { core: CoreData; place: Place }) {
+export function Tradeoffs({ core, place, municipal }: { core: CoreData; place: Place; municipal: boolean }) {
   const catalog = useMemo(() => buildLayerCatalog(core.metrics), [core.metrics]);
-  const rows = useMemo(() => tradeoffMetrics(core).map((m) => comparable(core, place.id, m)), [core, place.id]);
+  const rows = useMemo(() => tradeoffMetrics(core, municipal).map((m) => comparable(core, place.id, m)), [core, place.id, municipal]);
   const shown = rows.filter((r) => isComparable(r) || (r.own && r.own.value !== null));
   const missing = rows.filter((r) => !isComparable(r) && (!r.own || r.own.value === null));
   const ranked = shown.filter(isComparable);

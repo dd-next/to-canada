@@ -3,6 +3,7 @@ import { useCore } from '../data/core';
 import { PRODUCT } from '../config';
 import { ButtonLink } from '../components/ui/Button';
 import { Kicker } from '../components/ui/SectionHeader';
+import { usePageTitle } from '../lib/hooks';
 import { formatDate, formatNumber } from '../lib/format';
 
 const PRINCIPLES = [
@@ -25,6 +26,7 @@ const PRINCIPLES = [
 ];
 
 export default function AboutPage() {
+  usePageTitle('About');
   const core = useCore();
   const mapLayers = core.metrics.filter((m) => m.mapLayer).length;
   return (

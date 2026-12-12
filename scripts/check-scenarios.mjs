@@ -320,6 +320,16 @@ try {
   const covered = household.filter(c => !c.reason);
   const newPlaces = household.filter(c => !snapshot.placeById.has(c.place.id));
   assert.equal(newPlaces.length, 112);
+  const municipalities = newPlaces.map(c => c.place);
+  const municipalLayer = id => buildMetricLayer(expanded.metricById.get(id), municipalities, expanded.obsIndex);
+  const permits = load('study/permits').municipal.byPlace;
+  const permitRates = municipalLayer('study_permits_per_1000');
+  for (const { id } of municipalities) {
+    const flow = permits[id];
+    assert.equal(permitRates.data.get(id).rank !== undefined, flow.per1000.low !== null && !flow.wideRange, id);
+  }
+  assert.equal(municipalLayer('rent_cmhc_avg_1br').counts.ranked, 0);
+  ok('municipal Study rates rank separately while CMHC comparisons stay metropolitan');
   const cma = household.find(c => c.place.id === 'nanaimo');
   assert.equal(household.length, 143);
   assert.ok(covered.length > 26);

@@ -90,6 +90,17 @@ async function main() {
         if (pagesOnly && !route.startsWith('/study')) continue;
         await go(route);
         if (heading) await page.getByRole('heading', { name: heading, exact: true, level: 1 }).waitFor();
+        if (route.startsWith('/study')) {
+          const nav = await page.locator('.hub-nav ul').boundingBox();
+          const title = await page.locator('main h1').boundingBox();
+          assert.ok(Math.abs(nav.x - title.x) < 1, 'Study navigation must align with the page heading');
+        }
+        if (name === 'schools' || name === 'immigration-study') {
+          const guidance = page.getByText(/A DLI listing cannot guarantee a PGWP/);
+          assert.equal(await guidance.count(), 1);
+          assert.equal(await guidance.getByRole('link').count(), 3);
+          assert.equal(await page.locator('.study-school .study-links').count(), 0);
+        }
         if (route.startsWith('/?metric=')) {
           const current = width === 390 ? page.locator('.xp__filters-current') : page.locator('.map-title__h');
           await current.waitFor();

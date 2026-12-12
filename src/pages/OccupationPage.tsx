@@ -7,7 +7,7 @@ import type { RegulationTable } from '../types/regulation';
 import type { JobSearchConfig } from '../adapters/jobs';
 import { useExplorer } from '../data/explorer';
 import { useJSON } from '../data/useJSON';
-import { PRODUCT } from '../config';
+import { usePageTitle } from '../lib/hooks';
 import { useSearchParamState } from '../lib/state';
 import { OccupationFinder } from '../components/jobs/OccupationFinder';
 import { OpeningsSection, SearchSection } from '../components/occupation/OpeningsSection';
@@ -38,16 +38,6 @@ interface SectionSpec {
   render: () => ReactNode;
 }
 
-function usePageTitle(title: string) {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = title;
-    return () => {
-      document.title = prev;
-    };
-  }, [title]);
-}
-
 export default function OccupationPage() {
   const { noc = '' } = useParams();
   const core = useExplorer();
@@ -76,7 +66,7 @@ export default function OccupationPage() {
     });
     return () => cancelAnimationFrame(frame);
   }, [hash, hashReady]);
-  usePageTitle(occupation ? `${occupation.title} — occupation profile — ${PRODUCT.name}` : `Occupation profile — ${PRODUCT.name}`);
+  usePageTitle(occupation ? `${occupation.title} — occupation profile` : 'Occupation profile');
 
   const placeOptions = useMemo(
     () => [{ value: '', label: 'Choose a place' }, ...[...core.places].sort((a, b) => a.name.localeCompare(b.name)).map((p) => ({ value: p.id, label: `${p.name}, ${p.province}` }))],

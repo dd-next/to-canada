@@ -1,8 +1,10 @@
 import { useLocation } from 'react-router-dom';
 import { ButtonLink } from '../components/ui/Button';
 import { Kicker } from '../components/ui/SectionHeader';
+import { usePageTitle } from '../lib/hooks';
 
 export default function NotFoundPage() {
+  usePageTitle('Page not found');
   const { pathname } = useLocation();
   return (
     <div className="page">

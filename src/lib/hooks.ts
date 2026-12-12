@@ -1,5 +1,14 @@
 /** Small DOM hooks shared by components. */
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { PRODUCT } from '../config';
+
+export function usePageTitle(title: string) {
+  useEffect(() => {
+    const previous = document.title;
+    document.title = `${title} — ${PRODUCT.name}`;
+    return () => { document.title = previous; };
+  }, [title]);
+}
 
 /** Content-box size of an element (ResizeObserver). Ignores 0×0 (hidden) sizes. */
 export function useElementSize<T extends Element>(ref: RefObject<T | null>): { width: number; height: number } {

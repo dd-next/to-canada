@@ -1,4 +1,5 @@
 import { Payroll } from '../components/budget/Payroll';
+import { usePageTitle } from '../lib/hooks';
 import { studyReviewCurrent } from '../lib/studyReview';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useJSON } from '../data/useJSON';
@@ -52,6 +53,8 @@ import '../styles/budget.css';
 const SHARE_PATCH = { scenario: null, hh: null, income: null, savings: null, rent: null } as const;
 
 export default function BudgetPage() {
+  const title = 'Arrival budget';
+  usePageTitle(title);
   const core = useExplorer();
   const [params, updateUrl] = useUrlState();
   const [stored, setScenario] = useScenario();
@@ -143,7 +146,7 @@ export default function BudgetPage() {
         <SectionHeader
           level={1}
           kicker="Budget"
-          title="Arrival budget"
+          title={title}
           dek="How far could your savings go in a new city? Plan to rent or buy, adjust regional benchmarks to your household and see how much take-home pay you need."
         />
         <p className="budget__privacy">

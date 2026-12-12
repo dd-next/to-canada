@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 module.exports = async function checkStudyCosts(browser, base, data, pagesOnly = false) {
   const due = Date.parse(data.sources.funds.reviewDue + 'T00:00:00Z');
   const publicKeys = new Set(['place', 'student', 'unit', 'noc', 'compare']);
-  const onlyPublic = url => [...new URL(url, base).searchParams.keys()].every(k => publicKeys.has(k));
+  const onlyPublic = url => [...new URL(url, base).searchParams].every(([key, value]) =>
+    publicKeys.has(key) || (key === 'rentBasis' && ['asking', 'cmhc'].includes(value)));
   for (const width of [1440, 390]) {
     const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 950 } });
     // Exercise the reviewed fees independently of the date on which CI runs.

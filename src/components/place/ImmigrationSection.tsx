@@ -47,7 +47,9 @@ export function programsFor(programs: ProgramRecord[], place: Place): ProgramRec
   return out.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
 
-export function ImmigrationSection({ core, place, series, programs }: { core: CoreData; place: Place; series: Series[] | undefined; programs: Loadable<ProgramRecord[]> }) {
+export function ImmigrationSection({ core, place, series, programs, municipal }: {
+  core: CoreData; place: Place; series: Series[] | undefined; programs: Loadable<ProgramRecord[]>; municipal: boolean;
+}) {
   const pr = findMetric(core, ['imm_pr_admissions']);
   const per = findMetric(core, ['imm_pr_admissions_per_1000']);
   const chg = findMetric(core, ['imm_pr_admissions_change']);
@@ -67,32 +69,40 @@ export function ImmigrationSection({ core, place, series, programs }: { core: Co
     .map((id) => core.metricById.get(id))
     .filter((m): m is NonNullable<typeof m> => !!m)
     .map((m) => ({ metric: m, obs: core.obsIndex.get(place.id)?.get(m.id) }));
+  const hasAdmissions = spec || [pr, per, chg].some(metric => metric && core.obsIndex.get(place.id)?.has(metric.id));
   const list = programs.data ? programsFor(programs.data, place) : [];
 
   return (
     <div className="pimm">
-      <div className="pimm__main">
+      {municipal && !hasAdmissions && !outcomes.some(item => item.obs) ? (
         <div className="ppanel">
-          <div className="pstats pstats--3">
-            <ObsStat core={core} place={place} metric={pr} label="New permanent residents" source={false} />
-            <ObsStat core={core} place={place} metric={per} label="Per 1,000 residents" source={false} />
-            <ObsStat core={core} place={place} metric={chg} label="Change on the year before" source={false} />
+          <MissingValue label="No municipal admissions or outcomes"
+            reason={`This snapshot has no permanent resident admissions or five-year outcomes for ${place.name}.`} />
+        </div>
+      ) : (
+        <div className="pimm__main">
+          <div className="ppanel">
+            <div className="pstats pstats--3">
+              <ObsStat core={core} place={place} metric={pr} label="New permanent residents" source={false} />
+              <ObsStat core={core} place={place} metric={per} label="Per 1,000 residents" source={false} />
+              <ObsStat core={core} place={place} metric={chg} label="Change on the year before" source={false} />
+            </div>
+            <GroupSource core={core} place={place} metrics={[pr, per, chg]} />
+            {spec ? (
+              <ChartRenderer spec={spec} titleLevel={3} linkPlaces={false} highlightIds={[place.id]} height={230} />
+            ) : (
+              <MissingValue compact label="No admissions history" reason="No IRCC admissions series for this place in the snapshot." />
+            )}
           </div>
-          <GroupSource core={core} place={place} metrics={[pr, per, chg]} />
-          {spec ? (
-            <ChartRenderer spec={spec} titleLevel={3} linkPlaces={false} highlightIds={[place.id]} height={230} />
-          ) : (
-            <MissingValue compact label="No admissions history" reason="No IRCC admissions series for this place in the snapshot." />
+          {outcomes.length > 0 && (
+            <div className="ppanel">
+              <p className="ppanel__title">Five years after landing</p>
+              <ObservationList items={outcomes} showSource={false} />
+              <ListSource items={outcomes} />
+            </div>
           )}
         </div>
-        {outcomes.length > 0 && (
-          <div className="ppanel">
-            <p className="ppanel__title">Five years after landing</p>
-            <ObservationList items={outcomes} showSource={false} />
-            <ListSource items={outcomes} />
-          </div>
-        )}
-      </div>
+      )}
       <div className="pimm__side">
         <div className="ppanel">
           <p className="ppanel__title">Programs that name {place.name} or {provinceName(place.province)}</p>
@@ -124,9 +134,9 @@ export function ImmigrationSection({ core, place, series, programs }: { core: Co
             ))}
           </ul>
           <div className="cluster">
-            <ButtonLink to={`/immigration/programs?place=${encodeURIComponent(place.id)}`} variant="outline" size="sm" iconRight="arrowRight">
+            {!municipal && <ButtonLink to={`/immigration/programs?place=${encodeURIComponent(place.id)}`} variant="outline" size="sm" iconRight="arrowRight">
               All programs for {place.name}
-            </ButtonLink>
+            </ButtonLink>}
             <ButtonLink to={`/immigration/programs?jurisdiction=${place.province}`} variant="ghost" size="sm" iconRight="arrowRight">
               {provinceName(place.province)} only
             </ButtonLink>

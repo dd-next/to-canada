@@ -7,7 +7,7 @@ import { policingMetroId } from '../data/safety';
  * Survey) compares places by the economic region each one sits in: its regional values are ranked, flagged
  * regional_value, and places that share a region share a value.
  */
-export function cityRankingReason(o: Observation, place: Place, metric?: Pick<MetricDef, 'geoLevel'>): string | null {
+export function cityRankingReason(o: Observation, place: Place, metric?: Pick<MetricDef, 'geoLevel' | 'category'>): string | null {
   if (o.flags?.includes('partial_coverage')) return 'Wide or open school-location range; shown outside the city ranking';
   // A station or province can be compared only on its own dedicated layer.
   // A proxy on a city-level layer must still stay out of the ranking.
@@ -37,7 +37,8 @@ export function cityRankingReason(o: Observation, place: Place, metric?: Pick<Me
   }
   if (o.flags?.some((f) => ['regional_value', 'provincial_value', 'national_value', 'station_proxy', 'cma_wide'].includes(f)))
     return 'Broader area or station proxy — shown as context, not ranked as a city value';
-  if (metric?.geoLevel === 'cma' && o.geo.level === 'csd')
+  // Study publishes municipal observations alongside metro data. comparisonKey keeps their ranks separate.
+  if (metric?.geoLevel === 'cma' && o.geo.level === 'csd' && metric.category !== 'study')
     return 'Municipal survey area outside the metropolitan comparison';
   const expected = { cma: place.geo.cma, ca: place.geo.cma, cma_part: place.geo.cmaPart, csd: place.geo.principalCsd };
   const local = expected[o.geo.level as keyof typeof expected];

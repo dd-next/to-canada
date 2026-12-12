@@ -11,12 +11,14 @@ import { SourceRegistry } from '../components/sources/SourceRegistry';
 import { Badge } from '../components/ui/Badge';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { CalcBadge } from '../components/budget/Provenance';
+import { usePageTitle } from '../lib/hooks';
 import { formatDate } from '../lib/format';
 import '../styles/sources.css';
 import { useJSON } from '../data/useJSON';
 import type { SourceCheck, RefreshStatus } from '../types/contract';
 
 export default function SourcesPage() {
+  usePageTitle('Sources & methods');
   const core = useExplorer();
   const built = core.manifest.builtAt;
   const checks = useJSON<SourceCheck[]>('freshness-checks.json');

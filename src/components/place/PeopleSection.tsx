@@ -21,13 +21,14 @@ const capitalize = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 export const hasPeopleData = (core: CoreData) => core.metrics.some((m) => m.category === 'people');
 
 /** Census 2021 profile: population, language, households, commuting (scope notes from each metric). */
-export function PeopleSection({ core, place }: { core: CoreData; place: Place }) {
+export function PeopleSection({ core, place, municipal }: { core: CoreData; place: Place; municipal: boolean }) {
   // For standalone municipalities the area and municipal estimates are identical.
-  const people = core.metrics.filter((m) => m.category === 'people' && (place.geo.cma || m.id !== 'pop_municipality'));
   const byPlace = core.obsIndex.get(place.id);
+  const people = core.metrics.filter((m) => m.category === 'people' && (place.geo.cma || m.id !== 'pop_municipality')
+    && (!municipal || (m.geoLevel === 'csd' && byPlace?.has(m.id))));
   const groups = GROUPS.map((g) => ({ ...g, items: people.filter(g.test).map((m) => ({ metric: m, obs: byPlace?.get(m.id) })) })).filter((g) => g.items.length);
   const other = people.filter((m) => !GROUPS.some((g) => g.test(m))).map((m) => ({ metric: m, obs: byPlace?.get(m.id) }));
-  if (other.length) groups.push({ id: 'other', title: 'More', test: () => true, items: other });
+  if (other.length) groups.push({ id: 'other', title: municipal ? 'Municipal census' : 'More', test: () => true, items: other });
   const any = groups.some((g) => g.items.some((i) => hasValue(i.obs)));
   if (!any) return <MissingValue label="No census profile for this place yet" reason="The snapshot has census measures, but none for this place." />;
 
@@ -67,6 +68,9 @@ export function PeopleSection({ core, place }: { core: CoreData; place: Place })
       {scope.length > 0 && (
         <div className="ppanel ppanel--quiet ppeople__scope">
           <p className="ppanel__title">Census scope</p>
+          {municipal && !groups.some(g => g.id === 'lang') && (
+            <MissingValue compact label="No language breakdown" reason={`This snapshot has no language counts for ${place.name}.`} />
+          )}
           {full.length > 0 && (
             <p className="ppanel__text">
               <strong>Full count (100% data):</strong> {full.map((m) => m.shortLabel).join(', ')}.

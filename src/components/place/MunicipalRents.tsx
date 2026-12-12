@@ -4,6 +4,7 @@ import snapshot from '../../data/municipal-rents.json';
 import { formatCAD, formatDate, formatNumber, formatPercent, formatPeriod } from '../../lib/format';
 import type { Observation, Place } from '../../types/contract';
 import { surveyBudgetTarget } from './data';
+import { ProfileSubsection } from './ProfileSection';
 import './MunicipalRents.css';
 
 type Cell = { value: number | null; quality: string };
@@ -62,7 +63,7 @@ function SurveyPanels({ row }: { row: Survey }) {
     <div className="municipal-rents__columns">
       {row.asking && (
         <div className="ppanel">
-          <h3 className="ppanel__title">Average asking rent · {formatPeriod(asking.period)}</h3>
+          <h4 className="ppanel__title">Average asking rent · {formatPeriod(asking.period)}</h4>
           <p className="ppanel__text">These experimental estimates show what landlords advertised online. Signed leases can differ.</p>
           <RentList labels={listings} rents={row.asking} />
           <p className="ppanel__note">
@@ -71,7 +72,7 @@ function SurveyPanels({ row }: { row: Survey }) {
         </div>
       )}
       <div className="ppanel">
-        <h3 className="ppanel__title">Rental apartments · {month}</h3>
+        <h4 className="ppanel__title">Rental apartments · {month}</h4>
         <p className="ppanel__text">
           CMHC covers privately initiated rental buildings with at least three apartments.
           {suppressed ? ' CMHC suppressed all rent and vacancy estimates for this area.' :
@@ -94,7 +95,7 @@ function SurveyPanels({ row }: { row: Survey }) {
       </div>
       {row.turnover2br && (
         <div className="ppanel">
-          <h3 className="ppanel__title">Two-bedroom turnover · {month}</h3>
+          <h4 className="ppanel__title">Two-bedroom turnover · {month}</h4>
           <p className="ppanel__text">
             CMHC separates average two-bedroom apartment rents by whether the tenants changed in the previous 12 months.
           </p>
@@ -118,20 +119,14 @@ export function MunicipalRents({ place, observations }: { place: Place; observat
   const local = localHousing[place.id];
   const regional = row?.censusDguid.startsWith('2021S050');
   return (
-    <section className="psec municipal-rents" id="rents" aria-labelledby="rents-h">
-      <header className="psec__head">
-        <div className="psec__titles">
-          <h2 className="psec__title" id="rents-h">Rent and vacancy</h2>
-          {row && <p className="psec__dek">
-            <strong>{row.centre}{row.coverage && ` · ${row.coverage}`}</strong> · {regional
-              ? <>The {row.censusDguid.startsWith('2021S0503') ? 'census metropolitan area' : 'census agglomeration'} can extend beyond municipal boundaries.</>
-              : 'Municipal survey area.'}
-            {row.coverage && ' CMHC reports the Quebec portion separately.'}
-            {' '}Rents are monthly averages in CAD.
-            {row.asking && ' The surveys cover different periods and properties.'}
-          </p>}
-        </div>
-      </header>
+    <ProfileSubsection id="rents" className="municipal-rents" title="Rent and vacancy" dek={row && <>
+      <strong>{row.centre}{row.coverage && ` · ${row.coverage}`}</strong> · {regional
+        ? <>The {row.censusDguid.startsWith('2021S0503') ? 'census metropolitan area' : 'census agglomeration'} can extend beyond municipal boundaries.</>
+        : 'Municipal survey area.'}
+      {row.coverage && ' CMHC reports the Quebec portion separately.'}
+      {' '}Rents are monthly averages in CAD.
+      {row.asking && ' The surveys cover different periods and properties.'}
+    </>}>
       {row ? <SurveyPanels row={row} /> : (
         <p className="ppanel__text">
           No matching rent or vacancy benchmark verified for {place.name} in the{' '}
@@ -149,6 +144,6 @@ export function MunicipalRents({ place, observations }: { place: Place; observat
         <a href={geography.url}>Statistics Canada · 2021 census area membership</a> · Retrieved {formatDate(geography.retrieved)}
       </p>}
       {local && <p className="ppanel__note"><a href={local[1]}>{local[0]}</a> · Checked Dec 12, 2026</p>}
-    </section>
+    </ProfileSubsection>
   );
 }

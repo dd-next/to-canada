@@ -19,7 +19,7 @@ export function WaitSource() {
   return <a href="https://www.cihi.ca/sites/default/files/document/wait-times-priority-province-canada-2008-2025-data-tables-en.xlsx">CIHI tables 1 and 2 · released Nov 26, 2026 (XLSX)</a>;
 }
 
-export function HealthAccess({ place, num }: { place: Place; num: string }) {
+export function HealthAccess({ place, num, children }: { place: Place; num: string; children?: React.ReactNode }) {
   const name = place.geo.province.name;
   const code = place.province;
   const data = code === 'YT' || code === 'NT' || code === 'NU' ? null : snapshot[code];
@@ -72,6 +72,7 @@ export function HealthAccess({ place, num }: { place: Place; num: string }) {
           </div>
         </div>
       )}
+      {children}
     </ProfileSection>
   );
 }

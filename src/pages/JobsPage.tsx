@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useExplorer } from '../data/explorer';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
+import { usePageTitle } from '../lib/hooks';
 import { serializeParams, useUrlState } from '../lib/state';
 import { formatCAD, formatDate, formatNumber } from '../lib/format';
 import { Button, ButtonAnchor } from '../components/ui/Button';
@@ -24,6 +25,18 @@ import type { ProvinceCode } from '../types/contract';
 import '../styles/jobs.css';
 
 const PAGE_SIZE = 20;
+
+function SourceRefresh({ sources }: Pick<JobsSnapshot, 'sources'>) {
+  const all = Object.values(sources);
+  const unavailable = all.filter(source => !source.available).map(source => source.name);
+  if (!unavailable.length) return null;
+
+  const widespread = unavailable.length >= all.length / 2;
+  return <p role="status" className={widespread ? 'jobs__notice' : undefined}>
+    {widespread && <strong>Refresh failed for {unavailable.length} of {all.length} sources. </strong>}
+    We couldn’t refresh {new Intl.ListFormat('en-CA').format(unavailable)}.
+  </p>;
+}
 
 function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) {
   const { places } = useExplorer();
@@ -220,8 +233,9 @@ export default function JobsPage() {
   const placeFilter = areaParam && placeById.has(areaParam) ? areaParam : null;
   const now = useJobsTime(feed.data);
   const daysSinceCheck = feed.data ? Math.floor((now - Date.parse(feed.data.checkedAt)) / 86_400_000) : 0;
-  const collectionUnavailable = feed.data && Object.values(feed.data.sources).some((s) => !s.available);
   const selected = params.get('job');
+  const job = selected ? feed.data?.postings.find(item => item.id === selected && isListed(item, now)) : null;
+  usePageTitle(job ? `${job.title} — ${job.employer}` : selected && feed.data ? 'Job no longer listed' : 'Jobs');
   const reader = useRef<HTMLDivElement>(null);
   const lastSelected = useRef<string | null>(null);
   useEffect(() => {
@@ -236,12 +250,11 @@ export default function JobsPage() {
     }
   }, [selected, feed.data]);
   if (selected && feed.data) {
-    const job = feed.data.postings.find((item) => item.id === selected);
     const back = new URLSearchParams(params);
     back.delete('job');
     return <div className="page jobs jobs__detail" ref={reader} tabIndex={-1}>
       <Link className="link" to={{ pathname: '/jobs', search: serializeParams(back) }}>← Back to results</Link>
-      {job && isListed(job, now) ? <article>
+      {job ? <article>
         <SectionHeader level={1} kicker={job.employer} title={job.title}
           dek={[job.location, job.workplace].filter(Boolean).join(' · ')} />
         <JobPay job={job} />
@@ -269,6 +282,10 @@ export default function JobsPage() {
     {feed.data && <>
       <div className="jobs__provenance">
         <p>Employer boards checked <time dateTime={feed.data.checkedAt}>{formatDate(feed.data.checkedAt)}</time></p>
+        <SourceRefresh sources={feed.data.sources} />
+        {feed.data.failedBoards.length > 0 && <p role="status">
+          {feed.data.failedBoards.length} employer {feed.data.failedBoards.length === 1 ? 'board was' : 'boards were'} unavailable during this refresh. Retained listings show their last verification date.
+        </p>}
         <Disclosure variant="plain" summary="Sources and coverage">
           <p>We check job collections and employer career boards. Sources include {Object.entries(feed.data.sources).map(([id, source], i) =>
             <span key={id}>{i > 0 && ', '}<a className="link" href={source.url}>{source.name}</a>{!source.available && ' (refresh unavailable)'}</span>)}.
@@ -280,10 +297,6 @@ export default function JobsPage() {
       </div>
       {daysSinceCheck >= 2 && <p className="jobs__notice" role="status">
         This snapshot was last checked {daysSinceCheck} days ago. Check the employer’s page for current availability.
-      </p>}
-      {collectionUnavailable && <p className="jobs__notice" role="status">Some sources could not be refreshed. See Sources and coverage for details.</p>}
-      {feed.data.failedBoards.length > 0 && <p className="jobs__notice" role="status">
-        {feed.data.failedBoards.length} employer {feed.data.failedBoards.length === 1 ? 'board was' : 'boards were'} unavailable during this refresh. Retained listings show their last verification date.
       </p>}
       <JobResults snapshot={feed.data} now={now} />
     </>}

@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
     const page = await browser.newPage();
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const id of ['toronto', 'vancouver', 'iqaluit']) {
+      for (const id of ['toronto', 'vancouver', 'iqaluit', 'red-deer', 'tofino']) {
         await page.goto((process.env.NORTHWARD_BROWSER_BASE || 'http://localhost:4173') + '/place/' + id);
         const button = page.getByRole('button', { name: /Welders and related/ });
         await button.waitFor({ timeout: 8000 });
