@@ -2,7 +2,7 @@ import { economicRegion, municipalTransit, municipalCommute, regionalBasket } fr
 import { healthContext, healthMetrics, healthObservations } from './regionalCare';
 import { useMemo } from 'react';
 import { PROVINCES } from '../lib/places';
-import type { GeoRef, MetricDef, Observation, Place, ProvinceCode } from '../types/contract';
+import type { Flag, GeoRef, MetricDef, Observation, Place, ProvinceCode } from '../types/contract';
 import { index, useCore, type CoreData } from './core';
 import { affordabilityMetrics, affordabilityObservations } from './affordability';
 import { useJSON } from './useJSON';
@@ -65,7 +65,38 @@ function municipalAskingRents(core: CoreData): Observation[] {
 }
 
 // Keep the directory separate from tools that require a precomputed wage, rent or cost matrix.
-export function withMunicipalities(core: CoreData, study: Observation[] = []) {
+const vacancyMetrics = {
+  rate: 'jvws_vacancy_rate', vacancies: 'jvws_job_vacancies', wage: 'jvws_offered_wage',
+} as const;
+type RegionalVacancies = {
+  sourceId: string;
+  period: string;
+  regions: Record<string, Record<keyof typeof vacancyMetrics, [number | null, string]>>;
+};
+
+function vacancyRows(core: CoreData, table: RegionalVacancies, place: Place): Observation[] {
+  const geo = place.geo.economicRegions[0];
+  const region = geo?.dguid && table.regions[geo.dguid];
+  if (!region || geo.level !== 'economic_region' || geo.dguid !== '2021S0500' + geo.id) return [];
+  const rows: Observation[] = [];
+  for (const field of Object.keys(vacancyMetrics) as (keyof typeof vacancyMetrics)[]) {
+    const metricId = vacancyMetrics[field];
+    if (!core.metricById.get(metricId)?.sourceIds.includes(table.sourceId)
+        || core.byMetric.get(metricId)?.[0]?.period !== table.period) continue;
+    const [value, quality] = region[field];
+    const flags: Flag[] = ['regional_value'];
+    if (value === null) flags.push(quality === 'F' ? 'too_unreliable' : quality === 'x' ? 'suppressed' : 'not_available');
+    if (quality === 'E') flags.push('use_with_caution');
+    rows.push({
+      placeId: place.id, metricId, period: table.period, geo, sourceId: table.sourceId, value, flags,
+      note: geo.name + ' economic region · all occupations · unadjusted' +
+        (/^[A-E]$/.test(quality) ? ' · Statistics Canada quality ' + quality : ''),
+    });
+  }
+  return rows;
+}
+
+export function withMunicipalities(core: CoreData, study: Observation[] = [], vacancies?: RegionalVacancies) {
   const places = [...core.places, ...municipalPlaces.values()].map(place => {
     const { survey, service, supply } = healthContext(place);
     const healthRegions = [...new Set([survey, service, supply].flatMap(area => area ? [area.id] : []))];
@@ -83,7 +114,10 @@ export function withMunicipalities(core: CoreData, study: Observation[] = []) {
     const geo = place.geo.principalCsd;
     if (!geo) continue;
     observations.push(...municipalCommute(place));
-    if (municipalPlaces.has(place.id)) observations.push(...regionalBasket(core, place));
+    if (municipalPlaces.has(place.id)) {
+      observations.push(...regionalBasket(core, place));
+      if (vacancies) observations.push(...vacancyRows(core, vacancies, place));
+    }
     observations.push(...affordabilityObservations(place));
     const value = municipalPlaces.get(place.id)?.population?.value ?? counts[geo.id];
     if (value != null) observations.push({
@@ -97,5 +131,7 @@ export function withMunicipalities(core: CoreData, study: Observation[] = []) {
 export function useExplorer() {
   const core = useCore();
   const study = useJSON<Observation[]>(core.manifest.files['study/municipal.json'] ? 'study/municipal.json' : null);
-  return useMemo(() => ({ ...withMunicipalities(core, study.data), municipalStudy: study }), [core, study]);
+  const vacancies = useJSON<RegionalVacancies>(core.manifest.files['vacancy-regions.json'] ? 'vacancy-regions.json' : null);
+  return useMemo(() => ({ ...withMunicipalities(core, study.data, vacancies.data),
+    municipalStudy: study, regionalVacancies: vacancies }), [core, study, vacancies]);
 }

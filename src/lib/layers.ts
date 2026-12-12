@@ -8,7 +8,7 @@
  */
 import type { Flag, GeoRef, MetricCategory, MetricDef, Observation, Occupation, Place, Unit, WageTable } from '../types/contract';
 import type { OutlookTable } from '../types/outlooks';
-import { LOW_EMPLOYMENT_NOTE, lookupOutlook, noOutlookReason } from './outlook';
+import { lookupOutlook, noOutlookReason } from './outlook';
 import { cityRankingReason, comparisonKey } from './comparability';
 import { cleanGeoName, englishGeoName, formatPeriod, geoQualifier, missingReason } from './format';
 
@@ -318,6 +318,11 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
     });
   }
   const layer = finalize(metric, data);
+  if (metric.id.startsWith('jvws_')) {
+    layer.caveat = 'Job vacancies and offered wages cover economic regions. Places in one region share its estimate. Pooled areas are excluded.';
+    for (const datum of data.values()) delete datum.rank;
+    layer.counts.ranked = 0;
+  }
   if (metric.geoLevel === 'health_region') {
     layer.caveat = 'Markers show the health region serving the principal municipality. Several places can share a region. Survey intervals can overlap.';
     for (const datum of data.values()) delete datum.rank;
@@ -451,7 +456,7 @@ export function buildWageLayer(table: WageTable, occupation: Pick<Occupation, 'n
         period: period,
         qualifier: er ? `Economic region: ${cleanGeoName(er.name)}` : null,
         reason: er
-          ? `Job Bank publishes no median wage for this occupation in ${cleanGeoName(er.name)} or ${p.geo.province.name}`
+          ? `This snapshot has no verified median wage for this occupation in ${cleanGeoName(er.name)} or ${p.geo.province.name}`
           : `No economic region is linked to ${p.name}. No provincial or territorial median is available for this occupation in ${p.geo.province.name}.`,
         flags: ['not_available'],
       });
@@ -473,7 +478,7 @@ export function buildWageLayer(table: WageTable, occupation: Pick<Occupation, 'n
       comparisonKey: comparisonKey(metric, o),
       qualifier:
         c.fallback === 'province'
-          ? `Province-wide value (${cleanGeoName(c.geo.name)}) — ${er ? 'no economic-region wage' : 'no regional match'} · ${c.methodology ?? 'Method not recorded'}`
+          ? `Province-wide value (${cleanGeoName(c.geo.name)}) — ${er ? 'no economic-region wage in this snapshot' : 'no regional match'} · ${c.methodology ?? 'Method not recorded'}`
           : `Economic region: ${cleanGeoName(c.geo.name)} · ${c.methodology ?? 'Method not recorded'}`,
       reason: !c.referencePeriod || !c.methodology ? 'Per-record reference period or methodology is not recorded — not ranked' : 'Regional wage context — not ranked as a city value',
       flags,
@@ -546,9 +551,9 @@ export function buildOutlookLayer(table: OutlookTable, occupation: Pick<Occupati
       period: table.edition,
       comparisonKey: comparisonKey(metric, o),
       qualifier: province
-        ? `Province-wide rating (${englishGeoName(c.geo.name)}) — no economic-region rating`
+        ? `Province-wide rating (${englishGeoName(c.geo.name)}) — no economic-region rating in this snapshot`
         : `Economic region: ${englishGeoName(c.geo.name)}`,
-      reason: province ? `Province-wide rating stands in for an unrated region and may not reflect it — shown, not coloured. ${LOW_EMPLOYMENT_NOTE}` : null,
+      reason: province ? `Province-wide ratings may differ from local conditions. The map uses colour only for verified regional ratings.` : null,
       flags,
     });
   }

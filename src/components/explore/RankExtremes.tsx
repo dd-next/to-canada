@@ -17,7 +17,7 @@ export interface RankExtremesProps {
 /** Lowest / highest comparable values among the listed places, side by side. */
 export function RankExtremes({ rows, metric, scale, selectedId, onSelect, onHover, size = 3 }: RankExtremesProps) {
   // Ordered ratings (employment outlook) have many ties: a lowest/highest list would pick arbitrarily.
-  if (!metric || metric.geoLevel === 'health_region' || metric.unit === 'rating' || metric.category === 'safety') return null;
+  if (!metric || metric.geoLevel === 'health_region' || metric.unit === 'rating' || metric.category === 'safety' || metric.id.startsWith('jvws_')) return null;
   const ranked = rows.filter((r) => r.datum?.status === 'ok' && r.datum.value !== null).sort((a, b) => a.datum!.value! - b.datum!.value!);
   if (ranked.length < 4) return null;
   const n = Math.min(size, Math.floor(ranked.length / 2));

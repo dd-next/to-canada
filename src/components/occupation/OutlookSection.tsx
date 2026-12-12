@@ -4,7 +4,7 @@ import type { Occupation, Place } from '../../types/contract';
 import type { Loadable } from '../../data/useJSON';
 import type { OutlookTable } from '../../types/outlooks';
 import { englishGeoName, formatDate, formatPeriod } from '../../lib/format';
-import { LOW_EMPLOYMENT_NOTE, lookupOutlook, noOutlookReason, OUTLOOK_COLORS, OUTLOOK_LABELS } from '../../lib/outlook';
+import { lookupOutlook, noOutlookReason, OUTLOOK_COLORS, OUTLOOK_LABELS } from '../../lib/outlook';
 import { Badge } from '../ui/Badge';
 import { ButtonLink } from '../ui/Button';
 import { MissingValue } from '../ui/EmptyState';
@@ -54,7 +54,7 @@ export function OutlookSection({ occupation, place, places, outlooks, placeHref 
             <p className="ppanel__note">
               {chosen.fallback === 'province' ? (
                 <>
-                  <Badge variant="neutral">Province-wide</Badge> ESDC gives no rating for the {erName} economic region, so this is the rating for {englishGeoName(chosen.geo.name)} as a whole. It may not reflect {erName}: {LOW_EMPLOYMENT_NOTE}
+                  <Badge variant="neutral">Province-wide</Badge> This snapshot has no verified rating for the {erName} economic region. The rating for {englishGeoName(chosen.geo.name)} as a whole may differ from local conditions.
                 </>
               ) : (
                 <>
@@ -110,7 +110,7 @@ export function OutlookSection({ occupation, place, places, outlooks, placeHref 
                 <div className="occ-outlook__group">
                   <p className="occ-outlook__group-h">
                     <span className="occ-outlook__swatch occ-outlook__swatch--sm is-missing" aria-hidden="true" />
-                    Not rated by ESDC ({unrated.length})
+                    No verified rating in this snapshot ({unrated.length})
                   </p>
                   <PlaceChips rows={unrated.map((r) => r.place)} current={place?.id} href={placeHref} />
                 </div>
@@ -118,7 +118,7 @@ export function OutlookSection({ occupation, place, places, outlooks, placeHref 
             </div>
           </>
         ) : (
-          <MissingValue label="No ratings for this occupation" reason="ESDC rated this occupation “Undetermined” in every economic region our places sit in." />
+          <MissingValue label="No ratings for this occupation" reason="This snapshot has no verified outlook rating for this occupation in the listed regions." />
         )}
         <p className="ppanel__note">
           Each place takes the rating of its main economic region, so neighbouring places can share one. Ratings are for {period}

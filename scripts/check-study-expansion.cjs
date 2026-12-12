@@ -5,7 +5,9 @@ const { chromium } = require('playwright');
 const permits = require('../public/data/study/permits.json');
 const flows = { ...permits.byPlace, ...permits.municipal.byPlace };
 const chartLine = '.study-permits .chart__svg path[stroke][d*="L"]';
-const base = process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173';
+const base = (process.env.NORTHWARD_BROWSER_BASE || 'http://127.0.0.1:4173').replace(/\/$/, '');
+const prefix = new URL(base).pathname.replace(/\/$/, '');
+const internalLink = path => 'a[href="' + prefix + path + '"]';
 
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
@@ -96,7 +98,7 @@ async function run() {
       await navigate('/jobs/occupation/31301?place=nanaimo#study-routes', 'a[href*="q=51.38"]');
       await page.locator('a[href*="q=51.38"]').first().press('Enter');
       await page.getByRole('heading', { name: 'Occupations reported for CIP 51.38' }).waitFor();
-      assert.equal(await page.locator('a[href="/jobs/occupation/31301?place=nanaimo#licensing"]').count() > 0, true);
+      assert.equal(await page.locator(internalLink('/jobs/occupation/31301?place=nanaimo#licensing')).count() > 0, true);
       await check();
       const nurse = page.locator('tr').filter({ hasText: '51.3801' }).first();
       await nurse.getByRole('link', { name: 'Tuition and graduate earnings' }).press('Enter');
@@ -110,7 +112,7 @@ async function run() {
       await navigate('/?metric=study_dli_pgwp_count&place=nanaimo', '[data-id="nanaimo"][aria-label*="listed PGWP programs:"]');
       const expand = page.locator('.sheet__handle[aria-expanded="false"]');
       if (await expand.count()) await expand.press('Enter');
-      await page.locator('a[href="/place/nanaimo#study"]').first().waitFor();
+      await page.locator(internalLink('/place/nanaimo#study')).first().waitFor();
       await check();
       await navigate('/compare?compare=nanaimo,saguenay,red-deer', 'table');
       await page.getByText(/DLIs with listed PGWP/).first().waitFor({ state: 'attached' });

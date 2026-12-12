@@ -175,7 +175,7 @@ export function noWageReason(place: Place): string {
   const erName = er ? geoName(er.name) : null;
   const prov = geoName(place.geo.province.name);
   const where = erName && erName !== prov ? `the ${erName} economic region or ${prov}` : prov;
-  return `Job Bank publishes no median wage for this occupation in ${where}`;
+  return `This snapshot has no verified median wage for this occupation in ${where}`;
 }
 
 /** Job Bank's reference period token ('2023-2024 (LFS…)' → '2023–2024'). */

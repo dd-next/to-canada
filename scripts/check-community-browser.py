@@ -111,6 +111,11 @@ def run(browser, base, width, errors):
     expect(page.get_by_label("Campus with a PGWP")).to_be_checked()
     expect(status).to_contain_text("112 ranked")
     assert "income=" not in page.url and "savings=" not in page.url
+    visit("?metric=jvws_vacancy_rate&place=red-deer", '[data-id="red-deer"][aria-label*="3.6"]')
+    visit("jobs/occupation/31301?place=red-deer#vacancies", "#vacancies .occ-vac")
+    assert "Red Deer" in page.locator("#vacancies").inner_text()
+    visit("jobs/occupation/31301?place=banff#vacancies", "#vacancies")
+    page.get_by_text("This snapshot has no separate vacancy estimate", exact=False).first.wait_for()
     visit("jobs", ".jobs__provenance")
     visit("jobs/occupation/31301?place=toronto#licensing", "#licensing .lic-chip")
     page.locator("#study-routes").scroll_into_view_if_needed()

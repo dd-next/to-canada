@@ -324,6 +324,19 @@ def build() -> int:
                     if (part[1] is None or part[3] not in (0, 1) or not noc.startswith(part[0])):
                         errors.append(f"vacancy cell {noc}/{key} part {part!r} is not a published value of the occupation or a parent group")
         dump("vacancies.json", vacancies, files, records=len(vacancies.get("byNoc", {})))
+        # A small latest-quarter lookup avoids loading every occupation on the map.
+        regional = {}
+        for key, values in vacancies["region"].items():
+            if not key.isdigit():
+                continue
+            ref = vacancies["geos"][key]
+            if ref["level"] != "economic_region" or ref["dguid"] != "2021S0500" + key:
+                errors.append(f"Unexpected vacancy region identifier {key}")
+                continue
+            regional[ref["dguid"]] = {stat: [values[stat][-1], values[stat + "Q"][-1]]
+                                      for stat in ("rate", "vacancies", "wage")}
+        dump("vacancy-regions.json", {"sourceId": vacancies["sourceId"], "period": vacancies["latest"],
+                                     "regions": regional}, files, records=len(regional))
     job_search = read("work", "job_search")
     if job_search is not None:
         dump("job_search.json", job_search, files, records=len(job_search.get("boards", [])))

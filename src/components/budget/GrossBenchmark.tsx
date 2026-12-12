@@ -43,7 +43,7 @@ export function GrossBenchmark({ place, noc, onNoc, rent }: Props) {
       {noc && place && wages.error && <p className="bench__note">Wages could not be loaded ({wages.error.message}).</p>}
       {noc && place && wages.data && !cell && (
         <p className="bench__note">
-          Job Bank publishes no median wage for {title ?? `NOC ${noc}`} in {place.geo.economicRegions[0] ? cleanGeoName(place.geo.economicRegions[0].name) : place.name} or {place.geo.province.name}.
+          This snapshot has no verified median wage for {title ?? `NOC ${noc}`} in {place.geo.economicRegions[0] ? cleanGeoName(place.geo.economicRegions[0].name) : place.name} or {place.geo.province.name}.
         </p>
       )}
       {cell && wages.data && (
@@ -67,7 +67,7 @@ export function GrossBenchmark({ place, noc, onNoc, rent }: Props) {
             )}
           </dl>
           <p className="bench__note">
-            {cell.fallback === 'province' ? `Province-wide value (${cleanGeoName(cell.geo.name)}) — no economic-region wage published. ` : `Economic region: ${cleanGeoName(cell.geo.name)}. `}
+            {cell.fallback === 'province' ? `Province-wide value (${cleanGeoName(cell.geo.name)}) — no economic-region wage in this snapshot. ` : `Economic region: ${cleanGeoName(cell.geo.name)}. `}
             Wages of employed workers, {cell.referencePeriod ? formatPeriod(cell.referencePeriod) : 'reference period not recorded'}, not advertised pay. Method: {cell.methodology ?? 'Not recorded'}.{' '}
             {cell.annual ? 'Published as an annual wage; monthly = annual ÷ 12.' : `Monthly = hourly × ${FULL_TIME_HOURS_PER_WEEK} hours a week × 52 weeks ÷ 12.`} Gross pay is before income tax and deductions, so your take-home will be lower.
           </p>

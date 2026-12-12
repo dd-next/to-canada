@@ -20,12 +20,33 @@ const read = name => JSON.parse(readFileSync('public/data/' + name + '.json', 'u
 const sources = [...read('sources'), ...supplementSources];
 const checks = [...read('freshness-checks'), ...supplementalChecks()];
 const app = withMunicipalities(index(read('manifest'), read('places'), read('metrics'), read('observations'), sources),
-  read('study/municipal'));
+  read('study/municipal'), read('vacancy-regions'));
 assert.equal(app.sourceById.size, sources.length, 'Duplicate source ID');
 assert.equal(app.metricById.size, app.metrics.length, 'Duplicate metric ID');
 assert.equal(app.placeById.size, 143);
 assert.equal(checks.length, sources.length);
 assert.deepEqual(new Set(checks.map(r => r.sourceId)), new Set(app.sourceById.keys()));
+const vacancyTable = read('vacancies');
+const regions = read('vacancy-regions');
+assert.equal(regions.period, vacancyTable.latest);
+assert.equal(Object.keys(regions.regions).length, 55);
+for (const [dguid, values] of Object.entries(regions.regions)) {
+  const key = dguid.slice(-4);
+  assert.equal(dguid, '2021S0500' + key);
+  for (const [field, pair] of Object.entries(values)) {
+    const region = vacancyTable.region[key];
+    assert.deepEqual(pair, [region[field].at(-1), region[field + 'Q'].at(-1)]);
+  }
+}
+const rates = app.byMetric.get('jvws_vacancy_rate');
+assert.equal(rates.length, 120);
+assert.ok(rates.every(row => row.flags.includes('regional_value') &&
+  row.geo.dguid === app.placeById.get(row.placeId).geo.economicRegions[0].dguid));
+assert.equal(app.obsIndex.get('banff').get('jvws_vacancy_rate'), undefined);
+if (regions.period === '2026-Q2') {
+  assert.equal(app.obsIndex.get('red-deer').get('jvws_vacancy_rate').value, 3.6);
+  assert.equal(app.obsIndex.get('red-deer').get('jvws_job_vacancies').value, 3180);
+}
 const levels = new Map();
 const keys = new Set();
 for (const row of app.observations) {

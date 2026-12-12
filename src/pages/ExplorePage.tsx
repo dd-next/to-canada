@@ -124,7 +124,8 @@ export default function ExplorePage() {
     return buildRentShareLayer(buildMetricLayer(rentMetric, core.places, core.obsIndex), wageLayer, occupation, core.places);
   }, [shareActive, rentMetric, wageLayer, occupation, core.places, core.obsIndex]);
 
-  const pending = (resolved.metric?.category === 'study' && core.municipalStudy.loading) || (outlookActive ? !outlookLayer && !outlooks.error : virtualActive && !wageLayer && !wages.error);
+  const vacancyLayer = resolved.metric?.id.startsWith('jvws_');
+  const pending = (vacancyLayer && core.regionalVacancies.loading) || (resolved.metric?.category === 'study' && core.municipalStudy.loading) || (outlookActive ? !outlookLayer && !outlooks.error : virtualActive && !wageLayer && !wages.error);
   const layer: LayerData | null = wageActive ? wageLayer : shareActive ? shareLayer : outlookActive ? outlookLayer : metricLayer;
   const metric: MetricDef | null = useMemo(() => {
     if (wageActive) return wageLayer?.metric ?? wageMetric(occLike!, PLACEHOLDER_TABLE, false);
@@ -439,6 +440,8 @@ export default function ExplorePage() {
             )}
             {metric?.category === 'study' && core.municipalStudy.error &&
               <p role="alert">Municipal school and permit data could not be loaded. Reload to try again.</p>}
+            {vacancyLayer && core.regionalVacancies.error &&
+              <p role="alert">Additional economic region data could not be loaded. Reload to try again.</p>}
             {metric && <p className="xp__desc">{metric.description}</p>}
           </section>
 
