@@ -13,6 +13,7 @@ try {
     export * from './src/components/budget/scenario';
     export * from './src/lib/layers';
     export { formatPeriod } from './src/lib/format';
+    export * from './src/model/shortlist';
     export { scoreCity, findCities, defaults } from './src/model/finder';
     export { withMunicipalities } from './src/data/explorer';
     export { index as coreIndex } from './src/data/core';
@@ -21,7 +22,7 @@ try {
     export { mbmScale, mbmMonthly } from './src/model/budget';
   `, resolveDir: process.cwd(), loader: 'ts' }, outfile: join(out, 'checks.mjs'),
   bundle: true, format: 'esm', platform: 'node', define: { 'import.meta.env': '{}' }, logLevel: 'error' });
-  const { scoreCity, findCities, defaults, coreIndex, withMunicipalities, DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo, mbmCaveat, buildModel,
+  const { compareMunicipalities, municipalValue, evidence, allAreas, scoreCity, findCities, defaults, coreIndex, withMunicipalities, DEFAULT_SCENARIO, encodeScenario, decodeScenario, hasSharedNumbers, publicBudgetParams, stripSharedNumbers, sanitizeScenario, parseAmount, mbmInfo, mbmCaveat, buildModel,
     mbmScale, buildLayerCatalog, resolveLayer, buildMeasures, buildMetricLayer, buildWageLayer, buildRentShareLayer, bestWorst, withNavigationContext, formatPeriod } = await import(join(out, 'checks.mjs'));
   const recipient = { ...DEFAULT_SCENARIO, income: 9000, savings: 100000, noc: '21231',
     rent: { key: 'toronto|1 bedroom', value: 999 }, mbm: { food: 700 }, user: { childcare: 2000 }, oneTime: { travel: 4000 } };
@@ -264,23 +265,37 @@ try {
   ]));
   const towns = addTowns(rentalSnapshot.asking.released);
   const localRent = (id, unit, rent) => buildModel(towns, towns.placeById.get(id), { ...DEFAULT_SCENARIO, unit, rent });
-  const nanaimo = localRent('nanaimo', '1 bedroom');
-  assert.equal(nanaimo.rent.value, 1740);
-  assert.equal(nanaimo.rent.sourced.geo.dguid, '2021S0503938');
-  assert.equal(nanaimo.rent.sourced.sourceId, advertised);
-  assert.equal(nanaimo.rent.sourced.period, rentalSnapshot.asking.period);
-  assert.ok(nanaimo.result.missingRequiredRecurring.length > 0);
-  assert.equal(localRent('nanaimo', '1 bedroom', { key: 'nanaimo|1 bedroom', value: 1510 }).rent.value, 1510);
-  assert.equal(localRent('nanaimo', '2 bedroom', { key: 'nanaimo|1 bedroom', value: 1510 }).rent.value, 2080);
-  assert.equal(localRent('nanaimo', 'Studio').rent.value, null);
-  assert.equal(localRent('saguenay', '2 bedroom').rent.value, null);
-  assert.equal(localRent('tofino', '1 bedroom').rent.value, null);
-  assert.ok(localRent('trois-rivieres', '1 bedroom').rent.sourced.flags.includes('use_with_caution'));
-  const townRent = buildMeasures(towns, '1 bedroom', null).find(m => m.id === 'rent_asking_1br').data.get('nanaimo');
-  assert.equal(townRent.qualifier, 'Whole Nanaimo CMA');
-  assert.equal(townRent.status, 'not_comparable');
-  assert.equal(townRent.shown, 1740);
-  assert.equal(townRent.value, null);
+  for (const place of towns.places.filter(p => p.tier === 'extended')) {
+    const section = rentalSnapshot.byCsd[place.geo.principalCsd.id];
+    if (!section?.asking) continue;
+    for (const [id, cell] of Object.entries(section.asking)) {
+      const item = towns.obsIndex.get(place.id).get('rent_asking_' + id);
+      if (!towns.metricById.has('rent_asking_' + id)) continue;
+      assert.equal(item.value, cell.value);
+      assert.equal(item.period, rentalSnapshot.asking.period);
+      assert.equal(item.geo.dguid, section.censusDguid);
+      assert.equal(item.flags.includes('use_with_caution'), cell.quality === 'E');
+    }
+  }
+  if (rentalSnapshot.asking.released === '2026-09-09') {
+    const nanaimo = localRent('nanaimo', '1 bedroom');
+    assert.equal(nanaimo.rent.value, 1740);
+    assert.equal(nanaimo.rent.sourced.geo.dguid, '2021S0503938');
+    assert.equal(nanaimo.rent.sourced.sourceId, advertised);
+    assert.equal(nanaimo.rent.sourced.period, rentalSnapshot.asking.period);
+    assert.ok(nanaimo.result.missingRequiredRecurring.length > 0);
+    assert.equal(localRent('nanaimo', '1 bedroom', { key: 'nanaimo|1 bedroom', value: 1510 }).rent.value, 1510);
+    assert.equal(localRent('nanaimo', '2 bedroom', { key: 'nanaimo|1 bedroom', value: 1510 }).rent.value, 2080);
+    assert.equal(localRent('nanaimo', 'Studio').rent.value, null);
+    assert.equal(localRent('saguenay', '2 bedroom').rent.value, null);
+    assert.equal(localRent('tofino', '1 bedroom').rent.value, null);
+    assert.ok(localRent('trois-rivieres', '1 bedroom').rent.sourced.flags.includes('use_with_caution'));
+    const townRent = buildMeasures(towns, '1 bedroom', null).find(m => m.id === 'rent_asking_1br').data.get('nanaimo');
+    assert.equal(townRent.qualifier, 'Whole Nanaimo CMA');
+    assert.equal(townRent.status, 'not_comparable');
+    assert.equal(townRent.shown, 1740);
+    assert.equal(townRent.value, null);
+  }
   assert.equal(addTowns('2099-01-01').obsIndex.get('nanaimo').has('rent_asking_1br'), false);
   ok('whole-CMA asking rents inform editable budgets without filling gaps or changing municipal rankings');
 
@@ -299,6 +314,43 @@ try {
   const short = findCities(snapshot, { ...family, savings: 100, oneTime: { travel: 200 } }, defaults);
   assert.ok(short.every(c => c.reason));
   ok('finder matches Budget, excludes missing costs and arrival shortfalls, and skips provincial outlooks');
+
+  const expanded = withMunicipalities(coreIndex({}, places, load('metrics'), load('observations'), load('sources')), load('study/municipal'));
+  const household = findCities(expanded, DEFAULT_SCENARIO, defaults);
+  const covered = household.filter(c => !c.reason);
+  const newPlaces = household.filter(c => c.place.tier === 'extended');
+  const cma = household.find(c => c.place.id === 'nanaimo');
+  assert.equal(household.length, 143);
+  assert.ok(covered.length > 26);
+  assert.equal(cma.model.mbm[0].obs.geo.id, '49');
+  assert.equal(cma.model.rent.sourced.geo.dguid, '2021S0503938');
+  assert.equal(cma.transit.geo.dguid, '2021A00055921007');
+  assert.ok(covered.includes(cma));
+  assert.equal(newPlaces.find(c => c.place.id === 'campbellton').model.mbm[0].obs, null);
+  assert.ok(newPlaces.some(c => c.reason?.includes('Rent') && c.model.mbm[0].obs));
+  assert.ok(covered.every(c => c.model.result.missingRequiredRecurring.length === 0));
+  assert.ok(household.every(c => c.transit?.period === '2021' && c.transit.geo.id === c.place.geo.principalCsd.id));
+  const principal = compareMunicipalities(expanded, 'renter_cost_burden');
+  assert.equal(principal.filter(c => !c.reason).length, 143);
+  assert.equal(principal.every((v, i) => !i || v.value.value >= principal[i - 1].value.value), true);
+  const toronto = expanded.placeById.get('toronto');
+  const original = expanded.obsIndex.get('toronto').get('renter_cost_burden');
+  for (const substitution of [{ period: '2016' }, { geo: toronto.geo.cma }, { value: null }, { flags: ['suppressed'] }]) {
+    expanded.obsIndex.get('toronto').set('renter_cost_burden', { ...original, ...substitution });
+    assert.equal(municipalValue(expanded, toronto, 'renter_cost_burden'), null);
+  }
+  expanded.obsIndex.get('toronto').set('renter_cost_burden', original);
+  ok('budget benchmarks and municipal Census comparisons each use the correct geography and period');
+  const filters = { ...allAreas, provider: 75, csi: true, school: true };
+  const context = { care: { provider: 80 }, safety: { overall: 50, canada: 70 } };
+  assert.equal(evidence(expanded, cma.place, context, filters).reason, null);
+  assert.ok(evidence(expanded, cma.place, { ...context, care: null }, filters).reason);
+  assert.ok(evidence(expanded, cma.place, { ...context, safety: null }, filters).reason);
+  assert.ok(evidence(expanded, toronto, { ...context, care: { provider: 74 } }, filters).reason);
+  assert.ok(evidence(expanded, toronto, { ...context, safety: { overall: 75, canada: 70 } }, filters).reason);
+  assert.ok(evidence(expanded, expanded.placeById.get('tofino'), context, filters).reason);
+  assert.equal(evidence(expanded, expanded.placeById.get('tofino'), { care: null, safety: null }, allAreas).reason, null);
+  ok('active filters require evidence and never treat missing data as an advantage');
 
   console.log(`${checks} scenario/comparability checks passed`);
 } finally {

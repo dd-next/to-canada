@@ -36,3 +36,10 @@
 @media (max-width: 440px) {
   .finder-result .finder-parts { grid-template-columns: minmax(0, 1fr); }
 }
+.finder-check { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: var(--s-2); }
+.finder-check input { margin: 3px 0; accent-color: var(--accent); }
+.finder-context { display: grid; gap: var(--s-1); color: var(--ink-2); }
+.finder-context:empty { display: none; }
+.finder-form select { max-width: 100%; }
+.finder-result, .finder-form { overflow-wrap: anywhere; }
+#matches > button { justify-self: start; }

@@ -13,3 +13,9 @@ Run `python3 -I pipeline/geo/planning.py` to rebuild the geography and cost file
 - [Asking rents](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4610009201) use the unit and quarter selected in Budget. CMHC stock rents and Census costs never substitute for an absent advertised rent. A suppressed cell stays unavailable. Estimates with caution flags retain them.
 
 The source download dates are in `src/data/planning-geography.json` and `src/data/municipal-baskets.json`. Automated checks include published Census examples, suppressed and zero cells, area identifiers, class boundaries and all common observations in the two basket extracts.
+
+## Two ways to make a shortlist
+
+- **My budget** applies the existing fixed scoring anchors to complete scenarios. The current default of one person and a one-bedroom unit includes 36 places (26 previously). The separate scores keep a fixed denominator when any optional observation is missing. A cash shortfall on arrival or a missing mandatory cost prevents ranking. User overrides are kept private. The budget's regional and metropolitan inputs are labelled alongside results.
+- **Census** sorts 143 municipalities by a single observed share from the 2021 Census. The default is the share of renters spending 30% or more of 2020 before-tax income on shelter. Other choices cover owners, both tenures, core need or public transit use. The 2020 median after-tax income is for households. It is context only. No current spending estimate is needed or implied.
+- The province, health region, policing CMA and confirmed school filters are optional. An enabled filter needs positive evidence. Broad territory results, police service areas, and undercounted CMAs cannot substitute for a matching region. A campus listing says nothing about a particular student's eligibility. Selecting a profession links to the local jurisdiction's licensing information. Licensing information never adds or deducts points.
