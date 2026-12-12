@@ -228,7 +228,8 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
   requirementTypes: [{id, label, meaning}], statusTypes: [{id, meaning}],
   occupations: [{noc, title, group, groupId, variant?, variantLabel?, note?, jurisdictionsCovered[], jurisdictionsNotResearched[]}],
   records: [{noc, jurisdiction, variant?, status, requirement|null, regulator?{name,url,notReadable?}, protectedTitles?[],
-             internationalRoute?{summary,url}, notes?, sourceId, sourceUrl, sourceRead, lastChecked, groupId}] }
+             internationalRoute?{summary,url}, tradeRoute?{rule, recognition, exams, fees, timing,
+               sources:[{id,title,url,lastChecked}]}, notes?, sourceId, sourceUrl, sourceRead, lastChecked, groupId}] }
 ```
 
 * `occupations[].note` holds caveats that apply to every record of a group (scope, mapping assumptions); record `notes` are specific to one province or territory.
@@ -236,6 +237,9 @@ citation-carrying `pipeline/regulation/records.json`; `build_app_data.py` publis
   (64100, licensed cannabis stores only) and `behaviour-analyst` (41301; the NOC 2021 examples do not list behaviour analysts,
   so that mapping is Northward's assumption). Engineers are the 12 professional-engineering unit groups 21300-21399; software
   engineers (21231) are `varies`/`title_protection`.
+* `tradeRoute` scopes the experienced-worker pathway to a named trade variant. Only explicitly reviewed jurisdictions
+  have records. The compulsory trade list supplies the primary citation. Further sources identify the program,
+  exam and fee pages. Each link carries its own review date. Application review estimates exclude time to certification.
 * `status`: `regulated` (an official page says a licence, registration, certificate, classification or mandatory training applies),
   `varies` (depends on role/employer or covers part of the workforce), `not_regulated` (an official source says no requirement; none
   recorded yet) and `unknown` (not confirmed from an official page we could read; `notes` says why, the regulator link is kept when known).
