@@ -1,3 +1,5 @@
+import municipalities from '../../data/municipalities.json';
+import { normalize, provinceName } from '../../lib/places';
 import type { DirectoryPosting } from '../../types/jobs';
 
 /** Dev serves the full snapshot; production serves the compact index (descriptions are separate files). */
@@ -30,7 +32,18 @@ export function jobSearch(query: string, titleOnly: boolean) {
   };
 }
 
+// Require the exact municipality and province in the same location segment.
+// A similar name, a remote listing or a province alone cannot establish a match.
+const addresses = new Map(municipalities.map(({ id, name, province }) => [
+  id, new Set([province, provinceName(province)].map(pr => normalize(name + ' ' + pr))),
+]));
+
 export function isListed(job: DirectoryPosting, now: number, area?: string | null) {
+  const local = area && addresses.get(area);
+  if (local) {
+    const matched = job.location.split(' · ').some(label => local.has(normalize(label).replace(/ canada$/, '')));
+    return matched && (!job.validThrough || Date.parse(job.validThrough) > now);
+  }
   return (!job.validThrough || Date.parse(job.validThrough) > now) && (!area || job.placeIds.includes(area));
 }
 

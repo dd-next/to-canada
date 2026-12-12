@@ -45,3 +45,11 @@ const ece = pickDirectoryLink(occupation('42202'), null, [{ ...job, fields: ['ec
 assert.equal(ece.href, '/jobs?field=ece');
 assert.equal(ece.count, 1);
 console.log('ok occupation search links, title matches, city scope and deadlines');
+
+const local = { ...job, placeIds: [], location: 'Red Deer, Alberta · Whistler, BC, Canada' };
+assert.equal(isListed(local, now, 'red-deer'), true);
+assert.equal(isListed(local, now, 'whistler'), true);
+assert.equal(isListed({ ...local, validThrough: new Date(now).toISOString() }, now, 'whistler'), false);
+for (const location of ['Whistler', 'Whistler, AB', 'North Whistler, BC', 'Whistler · Vancouver, BC', 'Remote, Canada']) {
+  assert.equal(isListed({ ...local, location }, now, 'whistler'), false, location);
+}

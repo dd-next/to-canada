@@ -249,6 +249,7 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
         Provincial wage estimates may be available when you choose an occupation.
       </p>
       <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
+      <ButtonLink to={'/jobs?area=' + place.id} variant="outline">Check local postings</ButtonLink>
     </div>
   );
 }
