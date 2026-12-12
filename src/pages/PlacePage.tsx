@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { Occupation, Place, ProgramRecord, Series, WageTable } from '../types/contract';
 import type { JobSearchConfig } from '../adapters/jobs';
+import { municipalPlaces, useExplorer } from '../data/explorer';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
@@ -29,8 +30,9 @@ import '../styles/place.css';
 
 export default function PlacePage() {
   const { placeId = '' } = useParams();
-  const core = useCore();
+  const core = useExplorer();
   const place = core.placeById.get(placeId);
+  if (place && municipalPlaces.has(place.id)) return <MunicipalProfile key={place.id} place={place} places={core.places} />;
   return place ? <Profile key={place.id} place={place} /> : <PlaceNotFound id={placeId} />;
 }
 
@@ -45,7 +47,7 @@ function usePageTitle(title: string) {
 }
 
 function PlaceNotFound({ id }: { id: string }) {
-  const core = useCore();
+  const core = useExplorer();
   const matches = useMemo(() => searchPlaces(core.places, id.replace(/[-_+]+/g, ' '), 5), [core.places, id]);
   usePageTitle(`Place not found — ${PRODUCT.name}`);
   return (
@@ -54,8 +56,7 @@ function PlaceNotFound({ id }: { id: string }) {
         <Kicker>Place profiles</Kicker>
         <h1 className="h1">No profile for “{id}”.</h1>
         <p className="dek">
-          {PRODUCT.name} covers {core.places.length} metropolitan areas and larger towns. Municipalities inside a metropolitan area (Mississauga, Laval, Surrey…) are
-          covered by that area’s profile.
+          Search the {core.places.length} available profiles. Some municipalities appear only within a larger metropolitan area.
         </p>
         {matches.length > 0 && (
           <div>
@@ -228,6 +229,22 @@ function Profile({ place }: { place: Place }) {
           <PlaceSources core={core} sourceIds={sourceIds} missing={missing} />
         </ProfileSection>
       </div>
+    </div>
+  );
+}
+
+function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) {
+  usePageTitle(place.name + ' — ' + PRODUCT.name);
+  return (
+    <div className="page place__top">
+      <PlaceHero place={place} places={places} />
+      <h2 className="h2">What you can compare</h2>
+      <p className="dek">
+        Compare the 2021 Census population within municipal boundaries.
+        Local rents, household costs, job demand and services are still unverified here.
+        Provincial wage estimates may be available when you choose an occupation.
+      </p>
+      <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
     </div>
   );
 }

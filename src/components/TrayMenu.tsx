@@ -1,3 +1,4 @@
+import { municipalPlaces } from '../data/explorer';
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useCoreState } from '../data/core';
@@ -10,7 +11,7 @@ import { Icon } from './ui/Icon';
 
 function usePlaceName() {
   const core = useCoreState();
-  return (id: string) => (core.status === 'ready' ? (core.data.placeById.get(id)?.name ?? id) : id);
+  return (id: string) => (core.status === 'ready' ? (core.data.placeById.get(id)?.name ?? municipalPlaces.get(id)?.name ?? id) : id);
 }
 
 function Popover({ label, count, icon, children, align = 'right' }: { label: string; count: number; icon: 'compare' | 'star'; children: (close: () => void) => ReactNode; align?: 'left' | 'right' }) {

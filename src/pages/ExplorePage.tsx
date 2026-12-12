@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useCore } from '../data/core';
+import { municipalPopulation, useExplorer } from '../data/explorer';
 import { useJSON } from '../data/useJSON';
 import type { MetricDef, Occupation, Place, ProvinceCode, RegionCode, WageTable } from '../types/contract';
 import type { OutlookTable } from '../types/outlooks';
@@ -73,7 +73,7 @@ function januaryLayer(catalog: LayerCatalog): ParamPatch | null {
 }
 
 export default function ExplorePage() {
-  const core = useCore();
+  const core = useExplorer();
   const [params, update] = useUrlState();
   const isMobile = useIsMobile();
   const favourites = useFavourites();
@@ -151,7 +151,7 @@ export default function ExplorePage() {
   const highlightIds = useMemo(() => (highlight.length ? new Set(highlight) : null), [highlight]);
   const frame = useMemo(() => {
     if (prov) return boxAround(core.places.filter((p) => p.province === prov));
-    if (region) return REGION_BY_CODE.get(region)?.frame ?? null;
+    if (region) return boxAround(core.places.filter((p) => p.region === region));
     if (highlight.length) return boxAround(highlight.map((id) => core.placeById.get(id)!));
     return null;
   }, [prov, region, highlight, core.places, core.placeById]);
@@ -253,10 +253,15 @@ export default function ExplorePage() {
   }, [catalog, rentFam, occupations.data, core.places, params]);
 
   // ---------------------------------------------------------------- map inputs
-  const radius = useMemo(() => populationRadius(core.places), [core.places]);
+  // Marker sizes always describe one vintage and one geographic level.
+  const mapPlaces = useMemo(() => core.places.map((place) => {
+    const count = core.obsIndex.get(place.id)?.get(municipalPopulation.id);
+    return { ...place, population: count?.value == null ? undefined : { ...count, value: count.value } };
+  }), [core]);
+  const radius = useMemo(() => populationRadius(mapPlaces), [mapPlaces]);
   const markers = useMemo<MapMarker[]>(
     () =>
-      core.places.map((p) => {
+      mapPlaces.map((p) => {
         const d = layer?.data.get(p.id);
         const value = mapValue(d);
         const fill = pending ? PENDING_FILL : value !== null && scale ? scale.color(value) : null;
@@ -277,7 +282,7 @@ export default function ExplorePage() {
           ariaLabel: `${p.name}, ${p.statLabel}. ${metric?.shortLabel ?? ''}: ${valueText}`,
         };
       }),
-    [core.places, layer, scale, pending, metric, radius],
+    [mapPlaces, layer, scale, pending, metric, radius],
   );
   const renderTooltip = useCallback(
     (id: string) => {
@@ -375,8 +380,8 @@ export default function ExplorePage() {
       <aside className="xp" aria-label="Explorer controls and place list">
         <div className="xp__intro">
           <p className="xp__kicker">
-            <span className="xp__intro-title">{plural(core.places.length, 'Canadian city', 'Canadian cities')}</span>{' '}
-            on one honest scale — every number traced to the official table it came from.
+            <span className="xp__intro-title">{plural(core.places.length, 'Canadian place', 'Canadian places')}</span>{' '}
+            · Choose Municipal population for census coverage. Hollow markers show gaps.
           </p>
         </div>
 
