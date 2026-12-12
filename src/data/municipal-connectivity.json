@@ -1,0 +1,230 @@
+[
+  {
+    "csduid": "5921007",
+    "occupied": 43164,
+    "combined": 43038.5678,
+    "wired": 42940.811
+  },
+  {
+    "csduid": "5923025",
+    "occupied": 945,
+    "combined": 927.529,
+    "wired": 865.2825
+  },
+  {
+    "csduid": "5923019",
+    "occupied": 860,
+    "combined": 852.4049,
+    "wired": 852.4049
+  },
+  {
+    "csduid": "5926010",
+    "occupied": 12992,
+    "combined": 12992.0,
+    "wired": 12992.0
+  },
+  {
+    "csduid": "5924034",
+    "occupied": 15557,
+    "combined": 15507.1882,
+    "wired": 15495.4553
+  },
+  {
+    "csduid": "5931006",
+    "occupied": 9191,
+    "combined": 9187.5815,
+    "wired": 9077.0098
+  },
+  {
+    "csduid": "5931020",
+    "occupied": 5597,
+    "combined": 5567.0221,
+    "wired": 5441.2512
+  },
+  {
+    "csduid": "5933042",
+    "occupied": 39914,
+    "combined": 39872.1152,
+    "wired": 39626.096
+  },
+  {
+    "csduid": "4815035",
+    "occupied": 2930,
+    "combined": 2930.0,
+    "wired": 2926.414
+  },
+  {
+    "csduid": "4815023",
+    "occupied": 6804,
+    "combined": 6804.0,
+    "wired": 6758.3494
+  },
+  {
+    "csduid": "4808011",
+    "occupied": 40512,
+    "combined": 40512.0,
+    "wired": 40346.6161
+  },
+  {
+    "csduid": "4802012",
+    "occupied": 40225,
+    "combined": 40217.4244,
+    "wired": 39965.7951
+  },
+  {
+    "csduid": "5953023",
+    "occupied": 31793,
+    "combined": 31688.8025,
+    "wired": 31577.9262
+  },
+  {
+    "csduid": "5947012",
+    "occupied": 5072,
+    "combined": 5072.0,
+    "wired": 5072.0
+  },
+  {
+    "csduid": "5949011",
+    "occupied": 4873,
+    "combined": 4872.1702,
+    "wired": 4871.8975
+  },
+  {
+    "csduid": "5951043",
+    "occupied": 2313,
+    "combined": 2313.0,
+    "wired": 2313.0
+  },
+  {
+    "csduid": "5955034",
+    "occupied": 8777,
+    "combined": 8769.8154,
+    "wired": 8765.623
+  },
+  {
+    "csduid": "5955014",
+    "occupied": 5405,
+    "combined": 5405.0,
+    "wired": 5402.8571
+  },
+  {
+    "csduid": "5939019",
+    "occupied": 3354,
+    "combined": 3343.164,
+    "wired": 3138.2191
+  },
+  {
+    "csduid": "5903015",
+    "occupied": 4948,
+    "combined": 4948.0,
+    "wired": 4948.0
+  },
+  {
+    "csduid": "5901022",
+    "occupied": 8780,
+    "combined": 8780.0,
+    "wired": 8768.4856
+  },
+  {
+    "csduid": "5907041",
+    "occupied": 17361,
+    "combined": 17352.6119,
+    "wired": 17324.0621
+  },
+  {
+    "csduid": "5937014",
+    "occupied": 19776,
+    "combined": 19768.522,
+    "wired": 19715.3176
+  },
+  {
+    "csduid": "5923008",
+    "occupied": 8451,
+    "combined": 8451.0,
+    "wired": 8451.0
+  },
+  {
+    "csduid": "5921018",
+    "occupied": 6754,
+    "combined": 6754.0,
+    "wired": 6749.0909
+  },
+  {
+    "csduid": "5927008",
+    "occupied": 6402,
+    "combined": 6402.0,
+    "wired": 6402.0
+  },
+  {
+    "csduid": "5901012",
+    "occupied": 2597,
+    "combined": 2596.4821,
+    "wired": 2590.3633
+  },
+  {
+    "csduid": "5939007",
+    "occupied": 1734,
+    "combined": 1734.0,
+    "wired": 1681.0476
+  },
+  {
+    "csduid": "5939032",
+    "occupied": 8106,
+    "combined": 8084.9544,
+    "wired": 7962.0061
+  },
+  {
+    "csduid": "5929011",
+    "occupied": 5128,
+    "combined": 5126.6667,
+    "wired": 5120.355
+  },
+  {
+    "csduid": "4801006",
+    "occupied": 27216,
+    "combined": 27216.0,
+    "wired": 27145.8018
+  },
+  {
+    "csduid": "4819012",
+    "occupied": 24816,
+    "combined": 24816.0,
+    "wired": 24567.7848
+  },
+  {
+    "csduid": "4815033",
+    "occupied": 1674,
+    "combined": 1660.9767,
+    "wired": 1607.7463
+  },
+  {
+    "csduid": "4805026",
+    "occupied": 3198,
+    "combined": 3113.8764,
+    "wired": 2931.7458
+  },
+  {
+    "csduid": "4802034",
+    "occupied": 5140,
+    "combined": 5140.0,
+    "wired": 5132.5231
+  },
+  {
+    "csduid": "4810011",
+    "occupied": 8136,
+    "combined": 8136.0,
+    "wired": 8098.8213
+  },
+  {
+    "csduid": "4812002",
+    "occupied": 6114,
+    "combined": 6107.4328,
+    "wired": 5997.9985
+  },
+  {
+    "csduid": "4814019",
+    "occupied": 4006,
+    "combined": 4005.9386,
+    "wired": 3991.1864
+  }
+]
