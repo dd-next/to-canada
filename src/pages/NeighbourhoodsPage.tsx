@@ -105,7 +105,7 @@ function Metric({ bundle, n, metric }: { bundle: NeighbourhoodBundle; n: Neighbo
 
 function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }) {
   const areaType = bundle.areaType ?? 'neighbourhood';
-  const housingMetrics = ['occupiedDwellings', 'apartments', 'lowRiseApartments', 'detached', 'duplex', 'renters', 'majorRepairs', 'tenantShelter', 'transit', 'walkCycle'];
+  const housingMetrics = ['occupiedDwellings', 'apartments', 'lowRiseApartments', 'detached', 'duplex', 'renters', 'majorRepairs', 'unsuitableHousing', 'shelterBurden', 'tenantShelter', 'transit', 'walkCycle'];
   const hasHousing = housingMetrics.some(key => bundle.definitions[key]);
   const profileSource = bundle.sources.find(source => source.id === n.quality?.profileSourceId);
   const outsideMetrics = ['parkland', 'parks', 'rail', 'busStops', 'tramStops', 'libraries', 'communityCentres'];
