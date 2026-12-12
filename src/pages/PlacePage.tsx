@@ -20,6 +20,7 @@ import { KeyFacts } from '../components/place/KeyFacts';
 import { PeopleSection, hasPeopleData } from '../components/place/PeopleSection';
 import { PlaceFindings } from '../components/place/PlaceFindings';
 import { PlaceHero } from '../components/place/PlaceHero';
+import { IslandTransit } from '../components/place/IslandTransit';
 import { PlaceSources } from '../components/place/PlaceSources';
 import { ProfileSection, SectionNav, type NavItem } from '../components/place/ProfileSection';
 import { Tradeoffs } from '../components/place/Tradeoffs';
@@ -241,11 +242,12 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
       <h2 className="h2">What you can compare</h2>
       <p className="dek">
         Compare the 2021 Census population within municipal boundaries.
-        Local rents, household costs, job demand and services are still unverified here.
+        Local rents, household costs, job demand and settlement services are still unverified here.
         Provincial wage estimates may be available when you choose an occupation.
       </p>
       <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
       <ButtonLink to={'/jobs?area=' + place.id} variant="outline">Check local postings</ButtonLink>
+      <IslandTransit placeId={place.id} />
     </div>
   );
 }
