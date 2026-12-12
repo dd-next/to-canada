@@ -23,10 +23,27 @@ export default function HubLayout({ section }: { section: keyof typeof hubs }) {
     const list = navList.current;
     const active = list?.querySelector<HTMLElement>('a[aria-current="page"]');
     if (!list || !active) return;
-    const left = active.getBoundingClientRect().left - list.getBoundingClientRect().left;
-    const right = left + active.offsetWidth;
-    if (left < 0 || right > list.clientWidth) list.scrollTo({ left: Math.max(0, list.scrollLeft + left - 16) });
-  }, [pathname]);
+    const revealActive = () => {
+      const left = active.getBoundingClientRect().left - list.getBoundingClientRect().left;
+      const right = left + active.offsetWidth;
+      const fade = section === 'study' && list.scrollWidth > list.clientWidth ? 24 : 0;
+      if (left < 0 || right > list.clientWidth - fade) list.scrollTo({ left: Math.max(0, list.scrollLeft + left - 16) });
+    };
+    revealActive();
+    if (section !== 'study') return;
+    const updateFade = () => list.toggleAttribute('data-more', list.scrollLeft + list.clientWidth < list.scrollWidth - 1);
+    const observer = new ResizeObserver(() => {
+      revealActive();
+      updateFade();
+    });
+    observer.observe(list);
+    observer.observe(active);
+    list.addEventListener('scroll', updateFade, { passive: true });
+    return () => {
+      observer.disconnect();
+      list.removeEventListener('scroll', updateFade);
+    };
+  }, [pathname, section]);
   useEffect(() => {
     if (!hash) return;
     let id: string;

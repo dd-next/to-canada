@@ -2428,7 +2428,7 @@
  {
   "placeId": "saguenay",
   "metricId": "study_dli_pgwp_count",
-  "value": 9,
+  "value": 8,
   "period": "2026-11-23",
   "geo": {
    "level": "csd",
@@ -2464,7 +2464,7 @@
  {
   "placeId": "trois-rivieres",
   "metricId": "study_dli_pgwp_count",
-  "value": 8,
+  "value": 7,
   "period": "2026-11-23",
   "geo": {
    "level": "csd",
@@ -2680,7 +2680,7 @@
  {
   "placeId": "drummondville",
   "metricId": "study_dli_pgwp_count",
-  "value": 4,
+  "value": 3,
   "period": "2026-11-23",
   "geo": {
    "level": "csd",

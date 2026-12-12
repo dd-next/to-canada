@@ -26,7 +26,7 @@ def validate(directory, places, metrics, observations, manifest):
     sources = {s["id"]: s for s in json.loads((directory / "sources.json").read_text())}
     from common.contract import validate as check_contract
     from geo.popest import CSD_SID
-    from study import detailed_fields, municipal
+    from study import detailed_fields, dli, municipal
     extra = {p["id"]: p for p in municipal.places()}
     require(not extra.keys() & places.keys(), "Overlapping Study profile IDs")
     places = {**places, **extra}
@@ -46,6 +46,8 @@ def validate(directory, places, metrics, observations, manifest):
     date.fromisoformat(bundle["sourceUpdated"])
     require(schools and len({s["dliNumber"] for s in schools}) == len(schools), "School DLI numbers must be unique")
     report = read("match-report")
+    require(report["summary"]["pgwpDliNumbers"] == sum(s["pgwpListed"] for s in schools),
+            "PGWP school count differs from the matching report")
     alternatives = {(r["province"], r["city"]): r["candidatePlaceIds"] for r in report["ambiguousCities"]}
     for r in report["unresolvedCities"]:
         alternatives[(r["province"], r["city"])] = [pid for pid, p in places.items() if p["province"] == r["province"]]
@@ -57,6 +59,7 @@ def validate(directory, places, metrics, observations, manifest):
         require(campuses and school["pgwpListed"] == any(c["pgwpListed"] for c in campuses), f"{number}: inconsistent listing")
         require(school["sourceUpdated"] == bundle["sourceUpdated"] and school.get("retrievedAt"), f"{number}: missing provenance")
         for c in campuses:
+            require(c["pgwpListed"] == dli.pgwp_listed(c["pgwpPrograms"]), f"{number}: inconsistent campus listing")
             for program in c["pgwpPrograms"]:
                 url = program.get("url")
                 require(not url or (urlparse(url).scheme == "https" and urlparse(url).hostname == "www.canada.ca"),
@@ -224,12 +227,15 @@ def verify_field_sources(directory, source_records):
 
 def verify_sources(directory):
     from common.fetch import _cache_path
+    from study import dli
     sources = json.loads((directory / "sources.json").read_text())
     source = next(s for s in sources if s["id"] == "ircc-dli")
     raw = _cache_path(source["downloadUrl"], None, None)
-    rows = json.loads(raw.read_text(encoding="utf-8-sig"))["data"]
-    ids = {r["DLI #"].strip() for r in rows}
-    listed = {r["DLI #"].strip() for r in rows if r["PGWP"] in ("Yes", "Details")}
+    page = _cache_path(source["url"], None, None)
+    _, _, inventory = dli.parse_page(page.read_text(encoding="utf-8"))
+    rows = dli.parse_rows(json.loads(raw.read_text(encoding="utf-8-sig")), inventory)
+    ids = {r["dliNumber"] for r in rows}
+    listed = {r["dliNumber"] for r in rows if r["pgwpListed"]}
     schools = json.loads((directory / "study/schools.json").read_text())["schools"]
     require(ids == {s["dliNumber"] for s in schools}, "DLI numbers differ from official table rows")
     require(listed == {s["dliNumber"] for s in schools if s["pgwpListed"]}, "PGWP directory differs from the official rows")

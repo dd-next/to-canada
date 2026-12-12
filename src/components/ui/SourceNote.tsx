@@ -18,7 +18,8 @@ export interface SourceNoteProps {
 }
 
 function shortName(s: SourceRecord): string {
-  return s.tableId ? `${s.publisher} · ${s.tableId}` : `${s.publisher} · ${s.title}`;
+  const label = s.id.startsWith('ircc-study-permits-') ? s.title : s.tableId || s.title;
+  return `${s.publisher} · ${label}`;
 }
 
 /**

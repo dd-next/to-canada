@@ -87,7 +87,7 @@ export default function StudyFieldsPage() {
     </section>
     <section id="fields-table" className="study-block" aria-labelledby="fields-table-h">
       <h2 className="h2" id="fields-table-h">IRCC field list</h2>
-      <p className="study-version"><a href={fieldUrl}>IRCC field table</a>{directory.data && <> · Updated {formatDate(directory.data.sourceUpdated)}. The application columns give the dates IRCC uses to assess the PGWP field requirement. A code can appear in more than one category.</>}</p>
+      <p className="study-version"><a href={fieldUrl}>IRCC field table</a>{directory.data && <> · Updated {formatDate(directory.data.sourceUpdated)}. A code can appear in more than one category.</>}</p>
       <div className="study-filters">
         <label className="field"><span className="field__label label">Search fields</span>
           <input type="search" value={query} placeholder="CIP code, title or category" onChange={e => update({ q: e.target.value || null, page: null }, { replace: true })} /></label>
@@ -105,17 +105,18 @@ export default function StudyFieldsPage() {
         {oneField && occupations.data && <RelatedOccupations field={selectedField} occupations={occupations.data} place={place} />}
         {!!rows.length && <p className="study-note">School links open a directory by location. IRCC does not identify which campus offers each CIP code. Confirm the program with the school. Tuition and earnings describe larger published groups.</p>}
         {rows.length ? <div className="study-table-wrap" role="region" aria-label="Official field list" tabIndex={0}>
-          <table className="data-table study-field-table"><thead><tr>
-            <th scope="col">CIP code and title</th><th scope="col">IRCC category</th><th scope="col">Study permit eligibility</th><th scope="col">PGWP eligibility</th>
+          <table className="data-table study-field-table" aria-describedby="field-dates"><thead><tr>
+            <th scope="col">CIP code and title</th><th scope="col">IRCC category</th><th scope="col">Study permit application</th><th scope="col">PGWP application</th>
           </tr></thead><tbody>{rows.slice((page - 1) * pageSize, page * pageSize).map((r, i) => <tr key={i}>
             <th scope="row"><span className="mono">{r.cip}</span><br/>{r.title}
               <small>{r.subseries ? r.subseries.code + ' · ' + r.subseries.title : 'CIP 2021 classification match unavailable'}</small>
               <small><Link to={'/study/costs?' + context + '&field=' + r.cip + (place ? '&province=' + place.province : '')}>Tuition and graduate earnings</Link>
               {' · '}<Link to={'/study/schools?' + context + '&field=' + r.cip}>Find schools</Link>
               {!oneField && r.subseries && <> · <Link to={'/study/fields?' + context + '&q=' + r.cip + '#fields-table'}>Related occupations</Link></>}</small></th>
-            <td data-label="IRCC category">{r.category}</td><td data-label="Study permit eligibility"><Condition text={r.studyPermitEligibility} windows={r.studyPermitWindows} /></td>
-            <td data-label="PGWP eligibility"><Condition text={r.pgwpEligibility} windows={r.pgwpWindows} /></td>
+            <td data-label="IRCC category">{r.category}</td><td data-label="Study permit application"><Condition text={r.studyPermitEligibility} windows={r.studyPermitWindows} /></td>
+            <td data-label="PGWP application"><Condition text={r.pgwpEligibility} windows={r.pgwpWindows} /></td>
           </tr>)}</tbody></table></div> : <EmptyState title="No fields match these filters">Try a different CIP code, title or category.</EmptyState>}
+        {!!rows.length && <p className="study-note" id="field-dates">The last two columns show whether your field meets the PGWP field of study requirement based on when you applied for each permit.</p>}
         {pages > 1 && <nav className="study-pagination" aria-label="Field result pages">
           <Button disabled={page === 1} onClick={() => turn(page - 1)}>Previous</Button><span>Page {page} of {pages}</span>
           <Button disabled={page === pages} onClick={() => turn(page + 1)}>Next</Button>

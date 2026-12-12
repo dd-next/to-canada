@@ -18,6 +18,11 @@
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
 }
+.hub--study .hub-nav ul { scrollbar-width: none; }
+.hub--study .hub-nav ul::-webkit-scrollbar { display: none; }
+.hub--study .hub-nav ul[data-more] {
+  mask-image: linear-gradient(to right, black calc(100% - 24px), transparent);
+}
 .hub-nav li { flex: none; }
 .hub-nav a {
   display: flex;
