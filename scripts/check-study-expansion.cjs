@@ -1,5 +1,6 @@
 /* Run against a production preview with Playwright and Chromium installed. */
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const { chromium } = require('playwright');
 const permits = require('../public/data/study/permits.json');
 const flows = { ...permits.byPlace, ...permits.municipal.byPlace };
@@ -59,7 +60,38 @@ async function run() {
           if (local) measured++;
           await check();
         }
-        console.log(`Verified ${measured} local charts and ${choices.length - measured} provincial fallback charts`);
+        console.log(`Verified ${measured} local charts and ${choices.length - measured} destination fallback charts`);
+      }
+      if (width === 320 || width === 1440) {
+        for (const [id, area, territory] of [
+          ['iqaluit', 'Nunavut', true], ['yellowknife', 'Northwest Territories', true],
+          ['whitehorse', 'Yukon', true], ['nanaimo', 'British Columbia', false],
+        ]) {
+          const scope = territory ? 'Territorial' : 'Provincial';
+          const label = territory ? 'Territory' : 'Province';
+          const series = label.toLowerCase();
+          const geography = area + ', ' + series + ' of intended destination';
+          await navigate('/place/' + id + '?permitSeries=province#study', '#study ' + chartLine);
+          const permit = page.locator('#study .study-permits');
+          await permit.getByRole('heading', { name: scope + ' monthly permit holders' }).waitFor();
+          if (flows[id].includedSchools) {
+            const menu = permit.getByLabel('Time series');
+            assert.equal(await menu.locator('option:checked').innerText(), label + ' · Monthly intended destination');
+          }
+          const content = await permit.innerText();
+          assert.ok(content.includes(scope + ' context · ' + area), id);
+          assert.ok(content.includes(geography), id);
+          await page.getByRole('region', { name: scope + ' tuition' }).waitFor();
+          const download = page.waitForEvent('download');
+          await permit.getByRole('button', { name: 'Download chart data (CSV)' }).press('Enter');
+          const file = await download;
+          assert.equal(file.suggestedFilename(), id + '-study-permits-' + series + '.csv');
+          const rows = fs.readFileSync(await file.path(), 'utf8').split(/\r?\n/).slice(1);
+          assert.equal(rows.length, permits.months.length);
+          assert.ok(rows.every(row => row.includes(`,"${series}","${geography}",`)), id);
+          await check();
+        }
+        console.log(width + 'px verified territorial and provincial geography in controls, charts, tuition and CSV');
       }
       await navigate('/jobs/occupation/31301?place=nanaimo#study-routes', 'a[href*="q=51.38"]');
       await page.locator('a[href*="q=51.38"]').first().press('Enter');

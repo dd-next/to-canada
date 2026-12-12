@@ -141,7 +141,7 @@ The map uses the lower bound per 1,000 residents for October 2025–September 20
 | Wide permit ranges | 25 | 81 | 106 |
 | No matched permit flow | 1 | 25 | 26 |
 
-The map includes measured ranges for all geographic levels. Comparisons on the students page separate geographic levels. The six additional comparable rates are for Red Deer, Saguenay, Rimouski, Rouyn-Noranda, Wolfville and Antigonish. A zero lower bound often indicates a shared school or suppressed cells. No match yields null. Missing city series show a chart explicitly labelled as provincial context by intended destination. Provincial tuition means remain distinct from program-specific fees.
+The map includes measured ranges for all geographic levels. Comparisons on the students page separate geographic levels. The six additional comparable rates are for Red Deer, Saguenay, Rimouski, Rouyn-Noranda, Wolfville and Antigonish. A zero lower bound often indicates a shared school or suppressed cells. No match yields null. Missing city series show a chart explicitly labelled by province or territory of intended destination. Provincial and territorial tuition means remain distinct from program-specific fees.
 
 The 112 CSD profiles add 192 campus location entries at 141 distinct institutions. Six ambiguous city labels overlap this selection, including Bathurst and Dauphin. No campus is assigned based on those ambiguous names. The City column governs school listings. Verified wider campus footprints can add municipalities to permit upper bounds even when IRCC groups those campuses under another city. The published matching report records those cases.
 

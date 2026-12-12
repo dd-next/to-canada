@@ -285,7 +285,7 @@ async function main() {
         for (const flag of ['rounded', 'preliminary', 'suppressed', 'use_with_caution']) assert.ok(januaryCsv.includes(flag));
       }
       await page.getByLabel('Time series').selectOption('province');
-      await page.getByRole('heading', { name: 'Provincial monthly permit holders' }).waitFor();
+      await page.getByRole('heading', { name: 'Territorial monthly permit holders' }).waitFor();
       await page.getByLabel('Choose a place').selectOption('iqaluit');
       await page.getByText('No school in the permit workbook could be assigned to this place. Its permit count and rate are unavailable.', { exact: true }).waitFor();
       await page.getByText(/The chart below covers Nunavut by intended destination/).waitFor();
