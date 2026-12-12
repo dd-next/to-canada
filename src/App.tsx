@@ -7,6 +7,7 @@ import ExplorePage from './pages/ExplorePage';
 
 const PlacePage = lazy(() => import('./pages/PlacePage'));
 const NeighbourhoodsPage = lazy(() => import('./pages/NeighbourhoodsPage'));
+const FinderPage = lazy(() => import('./pages/FinderPage'));
 const ComparePage = lazy(() => import('./pages/ComparePage'));
 const BudgetPage = lazy(() => import('./pages/BudgetPage'));
 const InsightsPage = lazy(() => import('./pages/InsightsPage'));
@@ -53,6 +54,7 @@ export default function App() {
               <Route path="/place/:placeId" element={<PlacePage />} />
               <Route path="/place/:placeId/neighbourhoods" element={<NeighbourhoodsPage />} />
               <Route path="/place/:placeId/neighbourhoods/:neighbourhoodId" element={<NeighbourhoodsPage />} />
+              <Route path="/find-my-city" element={<FinderPage />} />
               <Route path="/compare" element={<ComparePage />} />
               <Route path="/jobs" element={<JobsPage />} />
               <Route path="/jobs/occupation/:noc" element={<OccupationPage />} />
