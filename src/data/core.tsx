@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { DataManifest, MetricDef, Observation, Place, SourceRecord } from '../types/contract';
+import { affordabilitySources } from './affordability';
 import { loadJSON } from './api';
 
 /** The small core bundle every page needs. Larger files (wages, series, insights,
@@ -81,7 +82,7 @@ export function CoreProvider({ children }: { children: ReactNode }) {
       loadJSON<SourceRecord[]>('sources.json'),
     ]).then(
       ([manifest, places, metrics, observations, sources]) =>
-        setState({ status: 'ready', data: index(manifest, places, metrics, observations, sources) }),
+        setState({ status: 'ready', data: index(manifest, places, metrics, observations, [...sources, ...affordabilitySources]) }),
       (error: Error) => setState({ status: 'error', error }),
     );
   }, []);

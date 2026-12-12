@@ -319,3 +319,13 @@
   .cmp-controls__lens { border-left: 0; border-top: var(--rule); }
 }
 .cmp__cell { text-align: right; }
+
+.cmp__census-control,
+.cmp__census-note {
+  position: sticky;
+  left: var(--s-3);
+  max-width: min(68ch, calc(100vw - 64px));
+  text-align: left;
+  font-style: normal;
+}
+.cmp__census-control { width: min(20rem, calc(100vw - 64px)); }

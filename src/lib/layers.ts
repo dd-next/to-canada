@@ -237,6 +237,12 @@ export interface LayerData {
   measurementNote?: string;
 }
 
+/** Avoid metropolitan captions on a principal municipality measurement. */
+export function mapAreaLabel(place: Place, datum?: LayerDatum) {
+  const geo = datum?.obs?.geo;
+  return geo?.level === 'csd' ? 'Municipality · CSD ' + geo.id : place.statLabel;
+}
+
 /** A partial school-location flow has a measured lower bound, displayed with a dashed outline. */
 export function mapValue(datum?: LayerDatum): number | null {
   if (datum?.flags.includes('partial_coverage')) return datum.shown;

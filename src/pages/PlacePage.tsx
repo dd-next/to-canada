@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import type { Occupation, Place, ProgramRecord, Series, WageTable } from '../types/contract';
 import type { JobSearchConfig } from '../adapters/jobs';
 import { municipalPlaces, useExplorer } from '../data/explorer';
+import { affordabilitySources } from '../data/affordability';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
@@ -142,7 +143,7 @@ function Profile({ place }: { place: Place }) {
   ].filter((x): x is string => !!x);
 
   const sourceIds = useMemo(() => {
-    const ids = new Set<string>();
+    const ids = new Set(affordabilitySources.map(source => source.id));
     for (const o of core.obsIndex.get(place.id)?.values() ?? []) ids.add(o.sourceId);
     for (const s of series ?? []) ids.add(s.sourceId);
     if (place.population) ids.add(place.population.sourceId);
@@ -201,6 +202,7 @@ function Profile({ place }: { place: Place }) {
 
         <ProfileSection id="housing" num={num('housing')} title="Housing" dek="What a new lease costs, what sitting tenants pay, vacancy and how rent prices are moving.">
           <HousingSection core={core} place={place} series={series} seriesLoading={seriesState.loading} />
+          <MunicipalHousing place={place} embedded />
         </ProfileSection>
 
         {showNeighbourhoods && <ProfileSection id="neighbourhoods" num={num('neighbourhoods')} title="Neighbourhoods" dek="Zoom in from the city to the places you might call home.">

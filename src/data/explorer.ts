@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { PROVINCES } from '../lib/places';
 import type { GeoRef, MetricDef, Observation, Place, ProvinceCode } from '../types/contract';
 import { index, useCore, type CoreData } from './core';
+import { affordabilityMetrics, affordabilityObservations } from './affordability';
 import municipalities from './municipalities.json';
 import rentals from './municipal-rents.json';
 import principalCounts from './principal-populations.json';
@@ -67,12 +68,13 @@ export function withMunicipalities(core: CoreData) {
   for (const place of places) {
     const geo = place.geo.principalCsd;
     if (!geo) continue;
+    observations.push(...affordabilityObservations(place));
     const value = municipalPlaces.get(place.id)?.population?.value ?? counts[geo.id];
     if (value != null) observations.push({
       placeId: place.id, metricId: municipalPopulation.id, value, period: '2021', geo, sourceId,
     });
   }
-  return index(core.manifest, places, [...core.metrics, municipalPopulation], [...core.observations, ...observations], core.sources);
+  return index(core.manifest, places, [...core.metrics, municipalPopulation, ...affordabilityMetrics], [...core.observations, ...observations], core.sources);
 }
 
 export function useExplorer() {

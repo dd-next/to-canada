@@ -472,7 +472,7 @@ export function CanadaMap({
       }
     : undefined;
 
-  const showCmas = cmaPaths.length > 0 && t.k >= CMA_ZOOM;
+  const showCmas = !!cmaFill && cmaPaths.length > 0 && t.k >= CMA_ZOOM;
 
   return (
     <div ref={containerRef} className={['map', className].filter(Boolean).join(' ')} data-zoomed={t.k > 1.05 ? 'true' : undefined}>

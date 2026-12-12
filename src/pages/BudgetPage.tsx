@@ -8,6 +8,7 @@ import type { StudentBudgetData } from '../types/study-costs';
 import type { StudentInputs } from '../model/student';
 import { useExplorer } from '../data/explorer';
 import { BudgetResults } from '../components/budget/BudgetResults';
+import { HouseholdBenchmark } from '../components/budget/HouseholdBenchmark';
 import { GrossBenchmark } from '../components/budget/GrossBenchmark';
 import { NumberField } from '../components/budget/NumberField';
 import { OriginBadge } from '../components/budget/Provenance';
@@ -345,6 +346,7 @@ export default function BudgetPage() {
         </section>
 
         <div className="budget__bench">
+          {place && <HouseholdBenchmark place={place} scenario={s} rent={rent} />}
           <GrossBenchmark place={place} noc={s.noc} onNoc={(noc) => { patch({ noc }); updateUrl({ noc }, { replace: true }); }} rent={s.buying ? null : rent.value} />
         </div>
       </div>

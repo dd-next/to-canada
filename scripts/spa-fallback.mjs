@@ -28,6 +28,7 @@ if (existsSync(index)) {
       for (const n of neighbourhoods.neighbourhoods) routes.push(`place/${p.id}/neighbourhoods/${n.id}`);
     }
   }
+  routes.push('insights/income-after-housing');
   for (const i of read('public/data/insights/index.json')) routes.push(`insights/${i.id}`);
   for (const o of read('public/data/occupations.json')) routes.push(`jobs/occupation/${o.noc}`);
   for (const r of routes) {
