@@ -1,3 +1,4 @@
+import { Payroll } from '../components/budget/Payroll';
 import { studyReviewCurrent } from '../lib/studyReview';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useJSON } from '../data/useJSON';
@@ -119,7 +120,9 @@ export default function BudgetPage() {
     </div>
   );
 
+  const [payrollReset, setPayrollReset] = useState(0);
   const clearAll = () => {
+    setPayrollReset(x => x + 1);
     setScenario(x => ({ ...DEFAULT_SCENARIO, placeId, student: x.student }));
     setFromLink(false);
     updateUrl({ noc: null, unit: null }, { replace: true });
@@ -207,11 +210,9 @@ export default function BudgetPage() {
               onChange={(v) => patch({ income: v })}
               hint="What reaches your bank account each month, for everyone in the household. Leave empty if you have no income yet."
             />
-            <p className="field__hint">
-              To estimate deductions from gross wages, use the{' '}
-              <a className="link" href="https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/payroll-deductions-online-calculator.html">CRA Payroll Deductions Online Calculator</a>.
-              For Quebec provincial deductions, use the WebRAS link on that page.
-            </p>
+            <Payroll key={`${payrollReset}-${s.household}`} code={place?.province} household={s.household}
+              spending={result.missingRecurring.length ? null : result.monthlySpending}
+              apply={income => patch({ income })} />
             {s.student && s.income !== null && studentData.data && <p className="field__hint">{studyReviewCurrent(studentData.data.sources.work) ? <>Eligible students can work off campus up to {studentData.data.workHours} hours per week during regular academic sessions. Separate conditions apply during scheduled breaks.</> : 'Check the current off-campus work limits for your application.'} <OfficialLink source={studentData.data.sources.work}>IRCC off-campus work rules</OfficialLink></p>}
             <NumberField label="Savings on arrival" value={s.savings} onChange={(v) => patch({ savings: v })} hint="Available savings before the one-time costs in step 3. Count each expense only once." />
           </div>
@@ -334,7 +335,7 @@ export default function BudgetPage() {
                 <li>Monthly balance = take-home income − monthly spending.</li>
                 <li>Savings after arrival = savings − one-time costs.</li>
                 <li>Runway = savings after arrival ÷ the amount spending exceeds income each month (with no income: ÷ monthly spending).</li>
-                <li>No taxes, benefits, inflation or income growth are modelled. Treat it as a planning aid, not a forecast.</li>
+                <li>The budget uses the monthly take-home amount in step 1. The optional payroll estimate applies taxes once. Benefits, inflation and income growth are excluded.</li>
               </ul>
             </Disclosure>
           </div>
