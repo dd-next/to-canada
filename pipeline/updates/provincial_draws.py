@@ -67,6 +67,8 @@ def parse_nl(raw):
 
 
 def parse_pei(raw):
+    if re.search(r"<title[^>]*>\s*(?:Radware Page|Just a moment|Access Denied)|verify (?:you are|that you are) human", raw, re.I):
+        raise ValueError("PEI requires browser verification. The draw table could not be read.")
     headers = ("invitation date", "business work permit entrepreneur invitations",
                "minimum point threshold for business invitations", "labour & express entry invitations",
                r"invitation totals(?: for [0-9]{4})?", "selection attributes")

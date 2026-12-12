@@ -87,6 +87,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--domains', nargs='+', choices=ORDER + ['neighbourhoods'], default=ORDER)
     parser.add_argument('--full-geo', action='store_true')
+    parser.add_argument('--weekly-cities', action='store_true', help='Independently refresh reviewed municipal adapters')
     args = parser.parse_args()
     raw = ROOT / 'data' / 'raw'
     raw.mkdir(parents=True, exist_ok=True)
@@ -124,22 +125,34 @@ def main() -> int:
                 if domain == 'geo' and not args.full_geo:
                     arguments.append('--pop-only')
                 run(domain, arguments)
+            if args.weekly_cities and 'neighbourhoods' not in args.domains:
+                for city in ('victoria', 'winnipeg', 'halifax'):
+                    label = f'neighbourhoods-{city}'
+                    status.setdefault('municipalAttempts', []).append(city)
+                    if run(label, [str(ROOT / 'pipeline/neighbourhoods/run.py'), '--weekly', '--cities', city]):
+                        # A late writer failure must not publish a damaged bundle.
+                        path = Path('neighbourhoods') / f'{city}.json'
+                        shutil.copy2(processed / path, staged_processed / path)
+                        errors[-1]['error'] = 'Municipal data or geography could not be verified. Previous city retained.'
             # Check publisher availability separately; unknown checks are never reported as current.
             fresh = run('freshness', [str(ROOT / 'pipeline' / 'freshness.py')])
             if fresh:
                 status['freshnessCheckFailed'] = True
-            data_errors = [e for e in errors if e['step'] != 'freshness']
+            def blocks_publication(error):
+                return error['step'] != 'freshness' and not error['step'].startswith('neighbourhoods-')
+
+            data_errors = [e for e in errors if blocks_publication(e)]
             if not data_errors:
                 run('build', [str(ROOT / 'pipeline' / 'build_app_data.py')])
                 if not any(e['step'] == 'build' for e in errors):
                     run('validate', [str(ROOT / 'pipeline' / 'check_app_data.py')])
-            if any(e['step'] != 'freshness' for e in errors):
+            if any(blocks_publication(e) for e in errors):
                 status.update(status='error', errors=errors, finishedAt=now(),
                               note='Statistical snapshot retained; staged outputs were not published.')
             else:
                 changed = fingerprint(app) != fingerprint(staged_app)
-                status.update(status='updated' if changed else 'no_changes', errors=errors,
-                              finishedAt=now(), lastSuccessfulCheckAt=now(),
+                status.update(status='partial' if errors else ('updated' if changed else 'no_changes'), errors=errors,
+                              finishedAt=now(), lastSuccessfulCheckAt=previous.get('lastSuccessfulCheckAt') if errors else now(),
                               lastSuccessfulUpdateAt=now() if changed else previous.get('lastSuccessfulUpdateAt'))
                 atomic_json(staged_processed / 'refresh-status.json', status)
                 atomic_json(staged_app / 'refresh-status.json', status)
@@ -157,6 +170,8 @@ def main() -> int:
                 retained_env = {**env, 'NORTHWARD_PROCESSED': str(processed), 'NORTHWARD_APP_DATA': str(app)}
                 check_code = subprocess.run([sys.executable, '-I', str(ROOT / 'pipeline' / 'freshness.py')],
                                             cwd=ROOT, env=retained_env).returncode
+                if check_code:
+                    status['freshnessCheckFailed'] = True
                 if check_code and not any(error['step'] == 'freshness' for error in status['errors']):
                     status['errors'].append({'step': 'freshness-retained', 'exitCode': check_code})
                 status['finishedAt'] = now()

@@ -210,6 +210,7 @@ class IRCCUpdatesTests(unittest.TestCase):
         after = refresh(self.feed, self.inputs.__getitem__, LATER)
         failed = [state for state in after["sources"] if state["status"] == "failed"]
         self.assertEqual([state["id"] for state in failed], ["pei-eoi-draws"])
+        self.assertIn("browser verification", failed[0]["error"])
         self.assertEqual(failed[0]["lastSuccessfulCheckAt"], NOW)
         entries = lambda feed: [e for e in feed["entries"] if e["sourceId"] == "pei-eoi-draws"]
         self.assertEqual(entries(after), entries(self.feed))

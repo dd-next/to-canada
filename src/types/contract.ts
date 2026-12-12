@@ -318,6 +318,8 @@ export interface SourceRecord {
   retrievedAt: string;
   /** Reference period covered by the data we kept. */
   referencePeriod?: string;
+  /** Publisher scope for reference pages with no corresponding numeric observations. */
+  geographyLabel?: string;
   /** Next scheduled review of a manually verified source claim. */
   reviewDue?: string;
   /** CKAN modification timestamp and final month from the workbook itself, when both apply. */
@@ -439,6 +441,8 @@ export interface InsightSummary {
 
 /** A publisher check is separate from retrieval of the statistical snapshot. */
 export interface SourceCheck {
+  comparisonUrl?: string;
+  comparisonTitle?: string;
   sourceId: string;
   title?: string;
   ourPeriod: string | null;
@@ -451,7 +455,7 @@ export interface SourceCheck {
 }
 
 export interface RefreshStatus {
-  status: 'updated' | 'no_changes' | 'error';
+  status: 'updated' | 'no_changes' | 'partial' | 'error';
   startedAt: string;
   finishedAt: string;
   lastSuccessfulUpdateAt: string | null;

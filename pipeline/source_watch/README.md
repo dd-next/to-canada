@@ -1,6 +1,6 @@
 # Monitor manual citations
 
-The monitor checks the cited URL of each record marked `manual_update_required` in [the published checks](../../public/data/freshness-checks.json). It reads URLs from [the source registry](../../public/data/sources.json). Manual review remains necessary even after a successful comparison. The monitor cannot confirm registration rules, program intake, fees, study requirements, data releases or availability of a linked service. It leaves public files, review dates, original retrieval dates and curated records untouched.
+The monitor checks the cited URL of manual records, fixed references without a release probe and individual Québec City profiles. The [published checks](../../public/data/freshness-checks.json) describe separate release comparisons. It reads URLs from [the source registry](../../public/data/sources.json). Manual review remains necessary even after a successful comparison. The monitor cannot confirm registration rules, program intake, fees, study requirements, data releases or availability of a linked service. The report is separate from review dates, retrieval dates and curated facts.
 
 ## Initial coverage on December 12, 2026
 
@@ -26,7 +26,7 @@ To check specific references, repeat `--source`. For example, run the following 
 python3 -I pipeline/source_watch/run.py --source reg-bc-exams --source ircc-aip --report data/raw/example.json --strict
 ```
 
-The first run compares against [the initial report](baseline.json). Subsequent runs use the last report at the same path, by default `data/raw/manual-sources.json`. The report is replaced atomically. A limited run keeps the other records and their original timestamps. A full run drops records no longer classified as manual. Use one writer per report.
+The first run compares against [the initial report](baseline.json). Subsequent runs use the last report at the same path, by default `data/raw/manual-sources.json`. The report is replaced atomically. A limited run keeps the other records and their original timestamps. A full run drops records outside the monitored set. Use one writer per report.
 
 The command exits with code 1 if all selected pages are unavailable. With `--strict`, any result other than `unchanged` also yields code 1. Invalid input or a processing error stops the run.
 
@@ -47,4 +47,6 @@ HTML comparisons use SHA-256 over the title, whitespace-normalized text and orde
 
 Only direct HTTPS citations are requested. The monitor identifies itself with the shared pipeline user agent, checks robots.txt once per host and follows neither redirects nor challenge pages. It treats HTTP 404 or 410 on robots.txt as no published rules and skips a host on other robots errors. Up to three hosts run in parallel with one request at a time per host. The delay is at least three seconds and increases for publisher crawl delays and request rates. Unsupported time windows and long delays skip the host. There are no retries. Each document is limited to 12 MB. Only fingerprints and diagnostics are retained.
 
-The [read-only workflow](../../.github/workflows/manual-source-watch.yml) runs on demand and on Tuesdays and Fridays. Its job summary lists changes and unavailable citations. The Actions cache retains the latest JSON report between runs. Eviction resets comparisons to the committed baseline. The workflow never commits, deploys or modifies the source registry. A successful job can still include inaccessible pages. Review the summary for gaps and previous runs for earlier changes.
+The [scheduled workflow](../../.github/workflows/manual-source-watch.yml) runs on demand and on Tuesdays and Fridays. The job summary lists changes and unavailable citations. It compares against the last committed [report](../../public/data/manual-checks.json), commits only that report and publishes the exact commit with the shared Pages workflow. A successful job can include inaccessible pages. Reports are separate from the original data and the central release checks. The Sources page matches both ID and URL before displaying a comparison. No successful date is transferred to a different URL.
+
+See [Source refresh and recovery](../../docs/SOURCE_REFRESH.md) for the December 12 audit and remaining restrictions.
