@@ -1199,6 +1199,61 @@
   "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
+  "sourceId": "reg-ab-details",
+  "title": "Trades Qualifier – Work Experience Program Details",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ab-exams",
+  "title": "Trades Qualifier Exams",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ab-practical",
+  "title": "Trades with Practical Exams and Fees",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ab-qualifier",
+  "title": "Trades Qualifier – Work Experience Program",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ab-trades",
+  "title": "Compulsory Certification Trades",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
   "sourceId": "reg-ba-on-college-faq",
   "title": "Reflection questions for any employer of behavioural services to consider (College guidance on the restricted title)",
   "ourPeriod": "Page read on 2026-12-10",
@@ -1207,6 +1262,39 @@
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
   "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-bc-challenge",
+  "title": "Experienced Workers in STC Trades",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-bc-exams",
+  "title": "Exam Rewrites – Challenge Pathway",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-bc-trades",
+  "title": "Skilled Trades Certification (Compulsory Trades)",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
   "lastSuccessfulCheckAt": null
  },
  {

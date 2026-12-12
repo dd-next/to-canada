@@ -7,7 +7,7 @@ Usage (repository root):
                                                      # cached) and record whether it answered
 
 records.json holds hand-read facts (each tied to a source id and the official page read on the
-asOf date). Nothing here scrapes Job Bank; sites that refuse automated requests are recorded as
+source review date). Nothing here scrapes Job Bank; sites that refuse automated requests are recorded as
 such and never worked around.
 """
 from __future__ import annotations
@@ -31,12 +31,44 @@ REQUIREMENTS = ("licence", "registration", "certification", "classification", "q
 LICENCE = "Government website content; reproduced only as short factual paraphrases with a link to the original page"
 
 
+def trade_sets(src: dict, by_id: dict) -> list[dict]:
+    """Expand only explicitly reviewed trade/province pairs. NOC groups can span other roles."""
+    groups = []
+    for trade in src["trades"]:
+        jurisdictions = {}
+        for code in trade["jurisdictions"]:
+            route = src["tradeRoutes"][code]
+            regulator = by_id[route["sourceId"]]
+            evidence = [by_id[sid] for sid in route["evidence"]]
+            if any(s["automatedAccess"] != "ok" for s in [regulator, *evidence]):
+                raise ValueError(f"Trade route requires readable sources for {code}")
+            details = {k: route[k] for k in ("rule", "recognition", "exams", "fees", "timing")}
+            if code == "AB":
+                details["fees"] += " " + trade.get("practicalFeeAB", "Confirm any additional practical assessment costs.")
+            details["sources"] = [{"id": "reg-" + s["id"], "title": s["title"], "url": s["url"],
+                                   "lastChecked": s["retrievedAt"]} for s in evidence]
+            jurisdictions[code] = {
+                "sourceId": regulator["id"], "tradeRoute": details,
+                "regulator": {"name": regulator["publisher"], "url": regulator["url"]},
+            }
+        groups.append({
+            "id": "trade-" + trade["noc"], "group": trade["trade"], "nocs": [trade["noc"]],
+            "variant": "trade-" + trade["noc"], "variantLabel": trade["trade"],
+            "commonNotes": "Only the named trade is covered here. Other jobs in this NOC group may have different rules.",
+            "byJurisdiction": jurisdictions, "status": "regulated", "requirement": "compulsory_trade",
+        })
+    return groups
+
+
 def build(verify: bool = False) -> tuple[dict, list[dict]]:
     src = json.loads(SRC_FILE.read_text())
     as_of = src["asOf"]
     juris = src["jurisdictions"]
     titles = {o["noc"]: o["title"] for o in json.loads(OCC.read_text())}
     by_id = {s["id"]: s for s in src["sources"]}
+
+    for source in by_id.values():
+        source.setdefault("retrievedAt", src["defaultChecked"])
 
     access: dict[str, str] = {}
     if verify:
@@ -48,8 +80,14 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
             except FetchError as e:
                 access[s["id"]] = "refused" if "HTTP 403" in str(e) or "HTTP 401" in str(e) else "failed"
 
+        for route in src["tradeRoutes"].values():
+            for sid in [route["sourceId"], *route["evidence"]]:
+                if access[sid] != "ok":
+                    raise ValueError(f"Could not verify trade source {sid}. Review before rebuilding.")
+
+    groups = src["recordSets"] + trade_sets(src, by_id)
     records = []
-    for rs in src["recordSets"]:
+    for rs in groups:
         for noc in rs["nocs"]:
             for j, f in rs["byJurisdiction"].items():
                 f = {**{k: rs[k] for k in ("status", "requirement") if k in rs}, **f}
@@ -64,15 +102,17 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                     rec["protectedTitles"] = titles_p
                 if f.get("internationalRoute"):
                     rec["internationalRoute"] = f["internationalRoute"]
+                if "tradeRoute" in f:
+                    rec["tradeRoute"] = f["tradeRoute"]
                 notes = f.get("notes")
                 if notes:
                     rec["notes"] = notes
                 rec.update(sourceId=f["sourceId"], sourceUrl=s["url"], sourceRead=access.get(s["id"], s["automatedAccess"]) != "refused",
-                           lastChecked=as_of, groupId=rs["id"])
+                           lastChecked=s["retrievedAt"], groupId=rs["id"])
                 records.append(rec)
 
     occ = []
-    for rs in src["recordSets"]:
+    for rs in groups:
         covered = sorted(rs["byJurisdiction"], key=juris.index)
         for noc in rs["nocs"]:
             occ.append({"noc": noc, "title": titles.get(noc), "group": rs["group"], "groupId": rs["id"],
@@ -80,24 +120,26 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                         "note": rs.get("commonNotes"), "jurisdictionsCovered": covered,
                         "jurisdictionsNotResearched": [j for j in juris if j not in covered]})
 
-    used = sorted({r["sourceId"] for r in records} | {s["id"] for s in src["sources"] if s["automatedAccess"] == "refused"})
+    evidence = {sid for route in src["tradeRoutes"].values() for sid in route["evidence"]}
+    used = sorted({r["sourceId"] for r in records} | evidence | {s["id"] for s in src["sources"] if s["automatedAccess"] == "refused"})
     sources = []
     for sid in used:
         s = by_id[sid]
+        read = s["retrievedAt"]
         acc = access.get(sid, s["automatedAccess"])
         notes = [s["note"]] if s.get("note") else []
         if acc == "refused" and not notes:
             notes.append("Automated request refused; not worked around.")
         sources.append({
             "id": f"reg-{sid}", "title": s["title"], "publisher": s["publisher"], "url": s["url"],
-            "retrievedAt": as_of, "referencePeriod": f"Page read on {as_of}" if acc != "refused" else f"Page requested on {as_of}; refused automated access", "licence": LICENCE,
+            "retrievedAt": read, "referencePeriod": f"Page read on {read}" if acc != "refused" else f"Page requested on {read}; refused automated access", "licence": LICENCE,
             "attribution": f"Source: {s['publisher']}, {s['url']}",
             "transformations": ["Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."],
             "notes": notes, "status": "ok" if acc in ("ok", "unchecked") else "partial",
         })
     sources.append({
         "id": "reg-cicic-dop", "title": by_id["cicic-dop"]["title"], "publisher": by_id["cicic-dop"]["publisher"],
-        "url": by_id["cicic-dop"]["url"], "retrievedAt": as_of, "referencePeriod": "Not queried", "licence": LICENCE,
+        "url": by_id["cicic-dop"]["url"], "retrievedAt": by_id["cicic-dop"]["retrievedAt"], "referencePeriod": "Not queried", "licence": LICENCE,
         "notes": [by_id["cicic-dop"]["note"]], "status": "partial"})
     for r in records:
         r["sourceId"] = f"reg-{r['sourceId']}"

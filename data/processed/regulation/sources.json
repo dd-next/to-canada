@@ -1,5 +1,80 @@
 [
  {
+  "id": "reg-ab-details",
+  "title": "Trades Qualifier – Work Experience Program Details",
+  "publisher": "Government of Alberta, Tradesecrets",
+  "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ab-exams",
+  "title": "Trades Qualifier Exams",
+  "publisher": "Government of Alberta, Tradesecrets",
+  "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ab-practical",
+  "title": "Trades with Practical Exams and Fees",
+  "publisher": "Government of Alberta, Tradesecrets",
+  "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ab-qualifier",
+  "title": "Trades Qualifier – Work Experience Program",
+  "publisher": "Government of Alberta, Tradesecrets",
+  "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-ab-trades",
+  "title": "Compulsory Certification Trades",
+  "publisher": "Government of Alberta, Tradesecrets",
+  "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Government of Alberta, Tradesecrets, https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
   "id": "reg-ba-on-college-faq",
   "title": "Reflection questions for any employer of behavioural services to consider (College guidance on the restricted title)",
   "publisher": "College of Psychologists and Behaviour Analysts of Ontario",
@@ -8,6 +83,51 @@
   "referencePeriod": "Page read on 2026-12-10",
   "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
   "attribution": "Source: College of Psychologists and Behaviour Analysts of Ontario, https://cpo.on.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-bc-challenge",
+  "title": "Experienced Workers in STC Trades",
+  "publisher": "SkilledTradesBC",
+  "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: SkilledTradesBC, https://skilledtradesbc.ca/experienced-workers-stc-trades",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-bc-exams",
+  "title": "Exam Rewrites – Challenge Pathway",
+  "publisher": "SkilledTradesBC",
+  "url": "https://skilledtradesbc.ca/exam-rewrites",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: SkilledTradesBC, https://skilledtradesbc.ca/exam-rewrites",
+  "transformations": [
+   "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
+  ],
+  "notes": [],
+  "status": "ok"
+ },
+ {
+  "id": "reg-bc-trades",
+  "title": "Skilled Trades Certification (Compulsory Trades)",
+  "publisher": "SkilledTradesBC",
+  "url": "https://skilledtradesbc.ca/skilledtradescertification",
+  "retrievedAt": "2026-12-12",
+  "referencePeriod": "Page read on 2026-12-12",
+  "licence": "Government website content; reproduced only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: SkilledTradesBC, https://skilledtradesbc.ca/skilledtradescertification",
   "transformations": [
    "Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."
   ],

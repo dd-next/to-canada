@@ -26,7 +26,8 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 
 function RecordDetail({ table, record, headingLevel }: { table: RegulationTable; record: RegulationRecord; headingLevel?: boolean }) {
   const label = requirementLabel(table, record);
-  const meaning = requirementMeaning(table, record);
+  const route = record.tradeRoute;
+  const meaning = route?.rule ?? requirementMeaning(table, record);
   const due = isReviewDue(record.lastChecked);
   return (
     <div className="lic-detail">
@@ -62,6 +63,26 @@ function RecordDetail({ table, record, headingLevel }: { table: RegulationTable;
             </dd>
           </>
         )}
+        {route && (
+          <>
+            <dt className="label">Trade Qualifier route for foreign experience</dt>
+            <dd>{route.recognition}</dd>
+            <dt className="label">Exams</dt>
+            <dd>{route.exams}</dd>
+            <dt className="label">Application and exam fees</dt>
+            <dd>{route.fees}</dd>
+            <dt className="label">Application review and deadlines</dt>
+            <dd>{route.timing}</dd>
+            <dt className="label">Official guidance</dt>
+            {route.sources.map((source) => (
+              <dd key={source.id}>
+                <ExternalLink href={source.url}>{source.title}</ExternalLink>
+                {' · '}Read {formatDate(source.lastChecked)}
+                {isReviewDue(source.lastChecked) && <strong> · Review due</strong>}
+              </dd>
+            ))}
+          </>
+        )}
         {record.notes && (
           <>
             <dt className="label">Notes</dt>
@@ -83,7 +104,9 @@ function Group({ table, entry, place }: { table: RegulationTable; entry: Regulat
   const records = table.records.filter((r) => r.noc === entry.noc && (r.variant ?? '') === (entry.variant ?? ''));
   const byJur = new Map(records.map((r) => [r.jurisdiction, r]));
   const chosen = place ? byJur.get(place.province) : undefined;
-  const sourceIds = [...new Set(records.filter((r) => r.sourceRead).map((r) => r.sourceId))];
+  const sourceIds = [...new Set(records.filter((r) => r.sourceRead).flatMap((r) => [
+    r.sourceId, ...(r.tradeRoute?.sources.map((s) => s.id) ?? []),
+  ]))];
   const unread = [...new Set(records.filter((r) => !r.sourceRead).map((r) => r.jurisdiction))].map((c) => PROVINCES[c].name);
   return (
     <div className="lic-group">
