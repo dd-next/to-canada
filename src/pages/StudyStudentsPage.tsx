@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { PlacePermitDetail, permitRange } from '../components/study/PlacePermits';
+import { Badge } from '../components/ui/Badge';
 import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
@@ -8,7 +8,6 @@ import { PRODUCT } from '../config';
 import { useExplorer } from '../data/explorer';
 import { useJSON } from '../data/useJSON';
 import { formatNumber, formatPeriod } from '../lib/format';
-import { buildMetricLayer } from '../lib/layers';
 import { useUrlState } from '../lib/state';
 import type { StudyPermits } from '../types/study';
 import '../styles/study.css';
@@ -21,17 +20,22 @@ export default function StudyStudentsPage() {
   const place = core.placeById.get(selected);
   const data = feed.data;
   const locations = data?.coverage.locationVolumes;
-  const metric = core.metricById.get('study_permits_per_1000');
-  const layers = useMemo(() => [
-    { label: 'Municipalities', members: core.places.filter(p => !p.geo.cma) },
-    { label: 'Metropolitan areas', members: core.places.filter(p => p.geo.cma?.level === 'cma' && !p.geo.cmaPart) },
-    { label: 'Census agglomerations', members: core.places.filter(p => p.geo.cma?.level === 'ca') },
-    { label: 'Provincial parts of a metropolitan area', members: core.places.filter(p => p.geo.cmaPart) },
-  ].map(group => ({ ...group, layer: metric && buildMetricLayer(metric, group.members, core.obsIndex) })), [metric, core]);
-  const rows = layers.flatMap(({ members, layer, label }) => members.map(p => ({ place: p, datum: layer?.data.get(p.id), label })));
-  const rate = (pid: string) => permitRange(data?.byPlace[pid]?.per1000 ?? data?.municipal?.byPlace[pid]?.per1000, 2);
-  const ranked = rows.filter(r => r.datum?.rank !== undefined).sort((a, b) => a.datum!.rank! - b.datum!.rank! || a.place.name.localeCompare(b.place.name));
-  const others = rows.filter(r => r.datum?.rank === undefined).sort((a, b) => a.place.name.localeCompare(b.place.name));
+  const rows = core.places.map(place => {
+    const flow = data?.byPlace[place.id] ?? data?.municipal?.byPlace[place.id];
+    const range = flow?.per1000;
+    const midpoint = range?.low != null && range.high != null ? (range.low + range.high) / 2 : null;
+    return { place, flow, range, midpoint };
+  });
+  const ranked = rows.filter(r => r.midpoint !== null)
+    .sort((a, b) => b.midpoint! - a.midpoint! || a.place.name.localeCompare(b.place.name));
+  const groups = [
+    { label: 'Municipalities', members: ranked.filter(r => !r.place.geo.cma) },
+    { label: 'Metropolitan areas', members: ranked.filter(r => r.place.geo.cma?.level === 'cma' && !r.place.geo.cmaPart) },
+    { label: 'Census agglomerations', members: ranked.filter(r => r.place.geo.cma?.level === 'ca') },
+    { label: 'Provincial parts of a metropolitan area', members: ranked.filter(r => r.place.geo.cmaPart) },
+  ];
+  const others = rows.filter(r => r.midpoint === null).sort((a, b) => a.place.name.localeCompare(b.place.name));
+  const years = [...new Set(rows.map(r => r.flow?.population?.period).filter(Boolean))].sort().join(', ');
   return <div className="page study">
     <SectionHeader level={1} title="International students by place" dek="Explore post-secondary study permits that took effect at Canadian schools. The campus location tells you where a school operates. Students may live elsewhere." />
     <div className="study-actions"><a href="#permit-ranking">Compare places</a><Link to="/?metric=study_permits_per_1000">Explore the permit map</Link>
@@ -46,15 +50,13 @@ export default function StudyStudentsPage() {
         {place ? <PlacePermitDetail data={data} place={place} /> : <EmptyState title="Place unavailable">Choose a place in the list.</EmptyState>}
       </section>
       <section className="study-block" id="permit-ranking" aria-labelledby="permit-ranking-title"><h2 className="h2" id="permit-ranking-title">Permits per 1,000 residents</h2>
-        <p className="study-note">Places are ranked by the lower bound for the 12 months ending {formatPeriod(data.latestMonth)}, separately for each geographic level. A range wider than 25% of its upper bound, or an open range, is recorded as partial. {layers.find(l => l.layer?.measurementNote)?.layer?.measurementNote}</p>
-        {core.municipalStudy.loading && <p role="status">Loading municipal comparisons…</p>}
-        {core.municipalStudy.error && <p role="alert">The municipal comparison file could not be loaded. Select a place above for its series.</p>}
-        {layers.filter(l => l.layer?.counts.ranked).map(({ label }) => <table key={label} className="data-table study-rank-table"><caption>{label}</caption><thead><tr><th scope="col">Rank</th><th scope="col">Place</th><th scope="col">Per 1,000 residents</th></tr></thead>
-          <tbody>{ranked.filter(r => r.label === label).map(r => <tr key={r.place.id}><td>{r.datum?.rank}</td><th scope="row"><Link to={'/place/' + r.place.id + '#study'}>{r.place.name}</Link></th>
-            <td>{rate(r.place.id)}</td></tr>)}</tbody></table>)}
+        <p className="study-note">We rank places within each geographic level by the midpoint of their range for the 12 months ending {formatPeriod(data.latestMonth)}. A “wide range” spans more than 25% of its upper bound. Only places with both bounds can be ranked. {years && <>Population estimates are for July 1, {years}. </>}Campus locations from the DLI directory dated {data.directoryDate} apply to all years.</p>
+        {groups.filter(g => g.members.length).map(({ label, members }) => <table key={label} className="data-table study-rank-table"><caption>{label}</caption><thead><tr><th scope="col">Rank</th><th scope="col">Place</th><th scope="col">Per 1,000 residents</th></tr></thead>
+          <tbody>{members.map((r, i) => <tr key={r.place.id}><td>{i + 1}</td><th scope="row"><Link to={'/place/' + r.place.id + '#study'}>{r.place.name}</Link></th>
+            <td>{permitRange(r.range, 2)} {r.flow?.wideRange && <Badge variant="caution" title="The range spans more than 25% of its upper bound">wide range</Badge>}</td></tr>)}</tbody></table>)}
         <details className="study-group"><summary>Outside the ranking ({others.length})</summary>
         <ul className="study-campus-flows">{others.map(r => <li key={r.place.id}><Link to={'/place/' + r.place.id + '#study'}>{r.place.name}</Link>
-          {' · '}{rate(r.place.id)}<small>{r.datum?.reason ?? 'Comparable rate unavailable'}</small></li>)}</ul></details>
+          {' · '}{permitRange(r.range, 2)}<small>{r.flow?.includedSchools === 0 ? 'No school could be assigned to this place.' : 'A complete range is unavailable.'}</small></li>)}</ul></details>
       </section>
       <section className="study-block"><h2 className="h2">How school names and campuses were matched</h2>
         <p className="study-note">For {formatPeriod(data.coverage.firstMonth)} to {formatPeriod(data.coverage.lastMonth)}, IRCC’s published national monthly totals sum to {formatNumber(data.coverage.national)}. The matched school rows account for {permitRange(data.coverage.matched)}, or {permitRange(data.coverage.matchedPercent, 1, '%')} of that volume. The matching target is {data.coverage.targetPercent}%.</p>

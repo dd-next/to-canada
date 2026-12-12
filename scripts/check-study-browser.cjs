@@ -81,6 +81,8 @@ async function main() {
     const partialPlaces = Object.values(flows.byPlace).filter(p => p.wideRange && p.per1000.low !== null).length;
     const unavailablePlaces = Object.values(flows.byPlace).filter(p => p.per1000.low === null).length;
     const populationYears = [...new Set(Object.values(flows.byPlace).map(p => p.population?.period).filter(Boolean))];
+    const permitSources = JSON.parse(fs.readFileSync('public/data/sources.json', 'utf8'))
+      .filter(s => [flows.sourceId, flows.byProvince.ON.sourceId].includes(s.id));
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
       for (const [name, route, heading] of routes) {
@@ -242,8 +244,15 @@ async function main() {
         assert.ok(locationNote.includes(exclusive[key].toLocaleString('en-CA')));
       }
       const rankingNote = await page.locator('#permit-ranking .study-note').innerText();
+      assert.match(rankingNote, /midpoint/);
       assert.ok(rankingNote.includes(flows.directoryDate) && rankingNote.includes('all years'));
       for (const year of populationYears) assert.ok(rankingNote.includes(year));
+      const sourceLines = (await page.locator('.study-permits .source-note__line').allTextContents()).join(' ');
+      assert.equal(permitSources.length, 2);
+      for (const source of permitSources) {
+        assert.ok(sourceLines.includes(source.title));
+        assert.ok(!sourceLines.includes(source.tableId));
+      }
       await page.getByLabel('Time series').selectOption('monthly');
       await page.getByRole('heading', { name: 'Monthly study permit flows' }).waitFor();
       assert.equal(await page.locator('.ct-event').count(), flows.annotations.length);
@@ -257,8 +266,25 @@ async function main() {
       const csv = fs.readFileSync(await download.path(), 'utf8');
       assert.ok(csv.includes(flows.directoryDate) && csv.includes('2016-01') && csv.includes(flows.latestMonth));
       assert.ok(csv.includes('suppressed_cells') && csv.includes('www.ircc.canada.ca') && csv.includes(flows.annotations[0].url));
-      for (const [id, series] of Object.entries(flows.byPlace)) {
-        if (series.wideRange) assert.equal(await page.locator('.study-rank-table a[href$="/' + id + '#study"]').count(), 0);
+      const tables = await page.locator('.study-rank-table').evaluateAll(tables => tables.map(table =>
+        [...table.tBodies[0].rows].map(row => ({
+          id: row.querySelector('a').pathname.split('/').pop(), rank: Number(row.cells[0].textContent),
+          rate: row.cells[2].textContent, badge: row.querySelector('.badge')?.textContent,
+        }))));
+      const bounded = Object.entries(flows.byPlace).filter(([, { per1000 }]) => per1000.low !== null && per1000.high !== null);
+      assert.deepEqual(tables.flat().map(r => r.id).sort(), bounded.map(([id]) => id).sort());
+      assert.equal(tables.length, 4);
+      for (const rows of tables) {
+        let previous = Infinity;
+        for (const [index, row] of rows.entries()) {
+          const { per1000: { low, high }, wideRange } = flows.byPlace[row.id];
+          const midpoint = (low + high) / 2;
+          assert.ok(midpoint <= previous, row.id);
+          previous = midpoint;
+          assert.equal(row.rank, index + 1);
+          assert.ok(row.rate.includes(low.toFixed(2)) && row.rate.includes(high.toFixed(2)), row.id);
+          assert.equal(row.badge, wideRange ? 'wide range' : undefined);
+        }
       }
       if (width === 390) {
         await go('/study/students?place=brandon&permitSeries=monthly');
