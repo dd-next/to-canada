@@ -56,7 +56,7 @@ export function DotCompareChart({ spec, width, ctx }: DotCompareProps) {
   const rows = useMemo(() => dotRows(spec, ctx), [spec, ctx]);
   const values = rows.flatMap((r) => r.cells.map((c) => c?.y)).filter(isNum);
   const decimals = chartDecimals(unit, values);
-  const L = rowLayout({ labels: rows.map((r) => r.label), width, rightReserve: 18, rowH: rows.length > 30 ? 21 : 26, top: spec.refs?.length ? 20 : 4, strong: rows.map((r) => r.slot >= 0) });
+  const L = rowLayout({ labels: rows.map((r) => r.label), width, rightReserve: 28, rowH: rows.length > 30 ? 21 : 26, top: spec.refs?.length ? 20 : 4, strong: rows.map((r) => r.slot >= 0) });
   const { scale: x, ticks } = valueScale([...values, ...(spec.refs ?? []).map((r) => r.value)], [L.plotL + 8, L.plotR], { zero: false, ticks: width < 520 ? 3 : 5, pad: 0.03 });
   const height = L.top + rows.length * L.rowH + 30;
   const axisY = L.top + rows.length * L.rowH + 6;

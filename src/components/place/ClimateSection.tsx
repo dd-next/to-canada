@@ -1,6 +1,6 @@
 import type { ChartSpec, MetricDef, Observation, Place, Series } from '../../types/contract';
 import type { CoreData } from '../../data/core';
-import { formatNumber } from '../../lib/format';
+import { formatNumber, formatPeriod, geoQualifier } from '../../lib/format';
 import { ChartRenderer } from '../../charts';
 import { ObservationList } from '../data/ObservationList';
 import { MissingValue } from '../ui/EmptyState';
@@ -8,10 +8,22 @@ import { SourceNote } from '../ui/SourceNote';
 import { climateMetric, climateSeries, findMetric, toChartSeries } from './data';
 
 /** One source line for a list of observations that share sources. */
-export function ListSource({ items }: { items: { metric: MetricDef; obs: Observation | undefined }[] }) {
+export function ListSource({ items, showPeriod = true }: { showPeriod?: boolean; items: { metric: MetricDef; obs: Observation | undefined }[] }) {
   const ids = [...new Set(items.map((i) => i.obs?.sourceId).filter((x): x is string => !!x))];
   const periods = [...new Set(items.map((i) => i.obs?.period).filter((x): x is string => !!x))];
-  return ids.length ? <SourceNote sourceId={ids} period={periods.length === 1 ? periods[0] : null} periodType={items[0]?.metric.periodType} /> : null;
+  return ids.length ? <SourceNote sourceId={ids} period={showPeriod && periods.length === 1 ? periods[0] : null} periodType={items[0]?.metric.periodType} /> : null;
+}
+
+function ClimateTable({ items }: { items: { metric: MetricDef; obs: Observation | undefined }[] }) {
+  const first = items[0]?.obs;
+  const shared = first && items.every(({ obs }) => obs?.period === first.period && geoQualifier(obs) === geoQualifier(first));
+  return (
+    <>
+      {shared && <p className="ppanel__note">{[formatPeriod(first.period, 'normals'), geoQualifier(first)].filter(Boolean).join(' · ')}</p>}
+      <ObservationList items={items} showSource={false} showMeta={!shared} />
+      <ListSource items={items} showPeriod={!shared} />
+    </>
+  );
 }
 
 /** True when the snapshot carries any climate data at all (metrics or monthly normals). */
@@ -56,8 +68,6 @@ export function ClimateSection({ core, place, series }: { core: CoreData; place:
             <MissingValue label="No monthly normals" reason={any ? 'Monthly normals for this place are not in the snapshot.' : 'No climate normals for this place in the snapshot.'} />
           </div>
         )}
-      </div>
-      <div className="pclimate__side">
         {station ? (
           <div className="ppanel">
             <p className="ppanel__title">Where the weather is measured</p>
@@ -85,18 +95,18 @@ export function ClimateSection({ core, place, series }: { core: CoreData; place:
             <MissingValue compact label="Station not recorded" reason="The climate station used for this place is not listed in the snapshot." />
           </div>
         )}
+      </div>
+      <div className="pclimate__side">
         {winterItems.length > 0 && (
           <div className="ppanel">
             <p className="ppanel__title">Winter</p>
-            <ObservationList items={winterItems} showSource={false} />
-            <ListSource items={winterItems} />
+            <ClimateTable items={winterItems} />
           </div>
         )}
         {summerItems.length > 0 && (
           <div className="ppanel">
             <p className="ppanel__title">Summer and the year</p>
-            <ObservationList items={summerItems} showSource={false} />
-            <ListSource items={summerItems} />
+            <ClimateTable items={summerItems} />
           </div>
         )}
       </div>

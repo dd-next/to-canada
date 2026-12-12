@@ -94,14 +94,14 @@ export function RegionalHealth({ place }: { place: Place }) {
         </>}
       </section>
       <section className="ppanel">
-        <h3 className="ppanel__title">Family medicine and emergency care</h3>
+        <h3 className="ppanel__title">{supply?.physicians != null ? 'Family medicine and emergency care' : 'Emergency care'}</h3>
         {supply && <>
           <p className="ppanel__text"><strong>{supply.name} · 2025</strong>{supply.physicians != null
             ? <> · <strong>{supply.physicians.toFixed(1)}</strong> family medicine physicians per 100,000 residents.</>
             : ' · CIHI delayed Ontario’s physician counts while reviewing methods.'}</p>
-          <p className="ppanel__note">Headcounts include emergency family medicine. They do not indicate who accepts new patients.{territory && ' Territory-wide counts exclude visiting physicians.'}
+          {supply.physicians != null && <p className="ppanel__note">Headcounts include emergency family medicine. They do not indicate who accepts new patients.{territory && ' Territory-wide counts exclude visiting physicians.'}
             {place.province === 'BC' && ' HSDA means health service delivery area, a subdivision of the health authority.'}
-            {place.province === 'AB' && ' Physician and emergency data use corridors. The primary care survey uses earlier zones.'}</p>
+            {place.province === 'AB' && ' Physician and emergency data use corridors. The primary care survey uses earlier zones.'}</p>}
         </>}
         <p className="ppanel__text"><strong>{service?.name ?? jurisdiction} · 2025/26</strong>{ed?.p90 != null
           ? <> · 90% of reporting emergency department visits reached a first physician assessment within <strong>{ed.p90.toFixed(1)} hours</strong>.</>

@@ -41,9 +41,9 @@ function Result({ city, rank, budgetLink, children }: { city: City; rank: number
   const caveat = mbmCaveat(model.mbm, place);
   const basket = model.mbm.find(m => m.obs)?.obs;
   const evidence = {
-    budget: formatCAD(monthlySpending) + '/mo',
+    budget: formatCAD(monthlySpending) + '/mo · ' + (basket ? mbmRegionName(model.mbm) + ' basket' : 'Your costs'),
     outlook: outlook ? outlook.label + ' · ' + englishGeoName(outlook.geo.name) + ' region' : 'No regional outlook',
-    transit: transit ? transit.value?.toFixed(1) + '% commute by transit · municipality' : 'No transit data',
+    transit: transit ? transit.value?.toFixed(1) + '% commute by transit · ' + englishGeoName(transit.geo.name) + (transit.geo.level === 'cma' ? ' CMA' : ' municipality (fallback)') : 'No transit data',
     winter: winter ? winter.value + ' °C in January · ' + winter.geo.name + ' station' : 'No station data',
   };
   const weakest = parts.reduce((a, b) => a.max - a.points >= b.max - b.points ? a : b);
@@ -247,7 +247,7 @@ export default function FinderPage() {
             <p>Each priority gets its share of 100 points. Scores rise linearly between the following fixed limits and stop at either end. These limits are planning assumptions. For a fixed scenario, missing observations earn zero and keep their weight. Coverage adds up the weights with data. Ties favour better coverage, then alphabetical order.</p>
             <p>Affordability · From a $1,500 monthly deficit to a $1,500 surplus. Without income, lower costs score higher from $6,000 down to $1,000. Costs include housing and a regional basket scaled to household size, excluding shelter. Missing required costs or a known arrival shortfall prevent ranking. Leaving savings empty disables the arrival cash check. Check savings and deposits in Budget.</p>
             <p>Job outlook · Choosing a profession activates this weight. The primary economic region earns all its points for a Job Bank outlook of Moderate or better and none otherwise. Places can share a region. Provincial substitutes are excluded. Ratings describe regional prospects and cannot predict a job offer.</p>
-            <p>Transit · 0 to 25% of commuters in the principal municipality using public transit in the 2021 Census. Usage does not measure service quality. Winter · −25 to +5 °C at the reference station in January. Stations may be shared or outside city boundaries.</p>
+            <p>Transit · 0 to 25% of commuters using public transit in the 2021 Census. We use the full census metropolitan area (CMA) where available and otherwise the principal municipality. Usage does not measure service quality. Winter · −25 to +5 °C at the reference station in January. Stations may be shared or outside city boundaries.</p>
           </details>}
           {core.municipalStudy.error && filters.school && <p role="alert">Municipal school data could not load. Places without a confirmed listing are excluded.</p>}
           {s.noc && regulation.error && <p role="alert">Licensing records are unavailable. Confirm requirements with the regulator.</p>}
