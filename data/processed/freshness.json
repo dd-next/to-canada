@@ -627,6 +627,39 @@
   "lastSuccessfulCheckAt": null
  },
  {
+  "sourceId": "ottawa-ons-housing-2021",
+  "title": "Ottawa neighbourhoods · housing",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T08:22:46+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ottawa-ons-map",
+  "title": "Ottawa Neighbourhood Study map areas",
+  "ourPeriod": "ONS map accessed 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T08:22:46+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ottawa-ons-people-2021",
+  "title": "Ottawa neighbourhoods · population and commuting",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T08:22:46+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
   "sourceId": "prog-ab",
   "title": "Alberta Advantage Immigration Program (AAIP) and application streams",
   "ourPeriod": "Page(s) read on 2026-12-12",
