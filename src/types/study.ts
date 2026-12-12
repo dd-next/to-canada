@@ -130,7 +130,19 @@ export interface PlacePermitFlow {
   multiCampus: (PermitCount & { dliNumber: string; name: string; cities: string[]; placeIds: string[] })[];
 }
 
+export interface DetailedFields {
+  sourceId: string;
+  fields: Record<string, string>;
+  limit: number;
+  minimumCount: number;
+  pairs: [noc: string, subseries: string, count: number, ciLow: number | null, ciHigh: number | null][];
+}
+
 export interface StudyPermits {
+  municipal?: {
+    points: (PlacePermitCount | null)[];
+    byPlace: Record<string, Omit<PlacePermitFlow, 'monthly' | 'rolling12'> & { monthly: number[]; rolling12: number[] }>;
+  };
   sourceId: string;
   sourceUpdated: string;
   directoryDate: string;

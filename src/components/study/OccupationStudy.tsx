@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { useCore } from '../../data/core';
 import { useJSON, type Loadable } from '../../data/useJSON';
 import { formatNumber, formatPercent, missingReason } from '../../lib/format';
-import type { Occupation } from '../../types/contract';
+import { FieldLinks } from './DetailedFields';
+import type { Occupation, Place } from '../../types/contract';
 import type { CensusFieldSeries, CredentialFields, FieldDirectory, ListedField, OccupationFields } from '../../types/study';
 import { EmptyState } from '../ui/EmptyState';
 import '../../styles/study.css';
@@ -13,7 +14,7 @@ const credentials = [
   ['bachelors', 'Bachelor’s degree or higher'],
 ] as const;
 
-function SeriesResult({ series, fields, noc }: { series: CensusFieldSeries; fields: ListedField[] | undefined; noc: string }) {
+function SeriesResult({ series, fields, noc, place }: { place?: Place | null; series: CensusFieldSeries; fields: ListedField[] | undefined; noc: string }) {
   const [open, setOpen] = useState(false);
   const codes = useMemo(() => {
     const result = new Map<string, { title: string; categories: Set<string> }>();
@@ -35,14 +36,15 @@ function SeriesResult({ series, fields, noc }: { series: CensusFieldSeries; fiel
       <summary>{formatNumber(codes.length)} six-digit IRCC {codes.length === 1 ? 'code' : 'codes'} in this field across credential levels</summary>
       {open && <><p>The Census estimates a total for this broad field. The specific programs these workers completed are unknown. IRCC lists these six-digit codes for the whole field across credential levels and occupations. Ask the school to confirm the credential and six-digit CIP code for your program.</p>
         <ul>{codes.map(([code, entry]) => <li key={code}>
-        <Link to={'/study/fields?' + new URLSearchParams({ q: code, noc }).toString() + '#fields-table'}>{code} · {entry.title}</Link>
+        <Link to={'/study/fields?' + new URLSearchParams({ q: code, noc, ...(place ? { place: place.id } : {}) }).toString() + '#fields-table'}>{code} · {entry.title}</Link>
         {' · '}{[...entry.categories].join(' / ')}
       </li>)}</ul></>}
     </details> : fields && <p className="study-version">No current IRCC code has a verified match to this Census group.</p>}
   </li>;
 }
 
-function CredentialSeries({ label, slice, fields, noc, compact }: {
+function CredentialSeries({ label, slice, fields, noc, compact, place }: {
+  place?: Place | null;
   label: string; slice: CredentialFields; fields: ListedField[] | undefined; noc: string; compact: boolean;
 }) {
   const unavailable = Object.entries(slice.unavailableSeries ?? {});
@@ -64,16 +66,16 @@ function CredentialSeries({ label, slice, fields, noc, compact }: {
     {slice.total !== null && slice.total > 0 && <p className="study-version">All fields combined · {formatNumber(slice.total)} people.</p>}
     {coverage}
     {slice.series.length > 0 && <>
-      <ul className="study-series-list">{slice.series.slice(0, 4).map(s => <SeriesResult key={s.code} series={s} fields={fields} noc={noc} />)}</ul>
+      <ul className="study-series-list">{slice.series.slice(0, 4).map(s => <SeriesResult key={s.code} series={s} fields={fields} noc={noc} place={place} />)}</ul>
       {slice.series.length > 4 && <details className="study-more"><summary>Show {slice.series.length - 4} more series</summary>
-        <ul className="study-series-list">{slice.series.slice(4).map(s => <SeriesResult key={s.code} series={s} fields={fields} noc={noc} />)}</ul>
+        <ul className="study-series-list">{slice.series.slice(4).map(s => <SeriesResult key={s.code} series={s} fields={fields} noc={noc} place={place} />)}</ul>
       </details>}
     </>}
   </section>;
 }
 
-export function OccupationStudy({ occupation, directory, compact = false }: {
-  occupation: Occupation; directory?: Loadable<FieldDirectory>; compact?: boolean;
+export function OccupationStudy({ occupation, directory, compact = false, place }: {
+  occupation: Occupation; place?: Place | null; directory?: Loadable<FieldDirectory>; compact?: boolean;
 }) {
   const section = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(!compact);
@@ -100,13 +102,14 @@ export function OccupationStudy({ occupation, directory, compact = false }: {
       {combined && <>Statistics Canada reports NOCs {combined.includes.join(', ')} together in Census group {combined.code}. An individual occupation breakdown is unavailable.</>}
     </EmptyState>}
     {entry && <>
+      <FieldLinks noc={occupation.noc} place={place} fields={directory?.data?.rows} compact={compact} />
       {directory?.loading && <p role="status">Loading IRCC codes for these fields…</p>}
       {directory?.error && <p role="status">The IRCC field list is unavailable. Census estimates are shown below.</p>}
       <p className="study-version">Series shown have at least 25 people and 1% of this occupation’s credential group. Each share uses the all-fields count for that group. Census counts are rounded and the 95% confidence limits describe the counts.</p>
       <div className="study-credentials">{credentials.map(([key, label]) => <CredentialSeries key={key} label={label}
-        slice={entry[key]} fields={directory?.data?.rows} noc={occupation.noc} compact={compact} />)}</div>
+        slice={entry[key]} fields={directory?.data?.rows} noc={occupation.noc} compact={compact} place={place} />)}</div>
     </>}
-    <p className="study-actions">{compact && <Link to={'/study/fields?noc=' + occupation.noc}>Explore fields for NOC {occupation.noc}</Link>}
+    <p className="study-actions">{compact && <Link to={'/study/fields?noc=' + occupation.noc + (place ? '&place=' + place.id : '')}>Explore fields for NOC {occupation.noc}</Link>}
       {source && <a href={source.url}>Statistics Canada · 2021 Census, table 98-10-0447-01</a>}</p>
   </div>;
 }

@@ -275,8 +275,11 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
       <IslandTransit placeId={place.id} />
       <FamilyServices place={place} num={String(familyNumber).padStart(2, '0')} />
       <HealthAccess place={place} num={String(healthNumber).padStart(2, '0')} />
+      <ProfileSection id="study" num={String(healthNumber + 1).padStart(2, '0')} title="Study">
+        <PlaceStudy place={place} />
+      </ProfileSection>
       <MunicipalEnvironment place={place} />
-      <MunicipalSafety place={place} num={String(healthNumber + 1).padStart(2, '0')} />
+      <MunicipalSafety place={place} num={String(healthNumber + 2).padStart(2, '0')} />
       <MunicipalConnectivity place={place} />
     </div>
   );

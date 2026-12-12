@@ -4,7 +4,8 @@ import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Select } from '../components/ui/Select';
 import SchoolListing, { ProgramCaveat } from '../components/study/SchoolListing';
-import { useCore } from '../data/core';
+import { Link } from 'react-router-dom';
+import { useExplorer } from '../data/explorer';
 import { useJSON } from '../data/useJSON';
 import { formatNumber } from '../lib/format';
 import { PROVINCE_ORDER, provinceName } from '../lib/places';
@@ -21,12 +22,21 @@ const options = (all: string, values: string[], selected: string, label = (v: st
 
 export default function StudySchoolsPage({ immigration = false }: { immigration?: boolean }) {
   const feed = useJSON<SchoolDirectory>('study/schools.json');
-  const { places } = useCore();
+  const { places, placeById } = useExplorer();
   const [params, update] = useUrlState();
   const heading = useRef<HTMLHeadingElement>(null);
   const q = params.get('q') ?? '';
   const province = params.get('province') ?? '';
   const place = params.get('place') ?? '';
+  const selectedPlace = placeById.get(place);
+  const areas = places.filter(p => !province || p.province === province);
+  const field = params.get('field');
+  const noc = params.get('noc');
+  const context = new URLSearchParams();
+  if (field && /^\d{2}\.\d{4}$/.test(field)) context.set('field', field);
+  if (noc && /^\d{5}$/.test(noc)) context.set('noc', noc);
+  if (selectedPlace) context.set('place', selectedPlace.id);
+  if (selectedPlace || province) context.set('province', selectedPlace?.province ?? province);
   const sector = params.get('sector') ?? '';
   const kind = params.get('type') ?? '';
   const listed = params.has('pgwp') ? params.get('pgwp') === '1' : immigration;
@@ -47,7 +57,7 @@ export default function StudySchoolsPage({ immigration = false }: { immigration?
           !eligible.some(c => fold(c.city).includes(query) || fold(c.campus).includes(query))) return [];
       const names = new Set(named.map(c => c.institutionName));
       const matchedName = names.size === 1 ? named[0].institutionName : undefined;
-      return [{ school, campuses, matchedName }];
+      return [{ school, campuses: eligible, matchedName }];
     }).sort((a,b) => a.school.name.localeCompare(b.school.name, 'en-CA') || a.school.dliNumber.localeCompare(b.school.dliNumber));
   }, [feed.data, q, province, place, sector, kind, listed]);
   const pageCount = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
@@ -68,12 +78,19 @@ export default function StudySchoolsPage({ immigration = false }: { immigration?
     <section className="study-filters" aria-label="Filter schools">
       <label className="field"><span className="field__label label">Search schools</span>
         <input type="search" value={q} onChange={e => change('q', e.target.value, true)} placeholder="School, campus, city or DLI number" /></label>
-      <Select label="Province or territory" value={province} onChange={v => change('province', v)} options={options('All provinces and territories', PROVINCE_ORDER, province, provinceName)} />
-      <Select label="Place" value={place} onChange={v => change('place', v)} options={options('All places', sorted(places.map(p => p.id)), place, id => places.find(p => p.id === id)?.name ?? id)} />
+      <Select label="Province or territory" value={province} onChange={v => update({ province: v || null, place: v && v !== selectedPlace?.province ? null : place || null, page: null })} options={options('All provinces and territories', PROVINCE_ORDER, province, provinceName)} />
+      <Select label="Place" value={place} onChange={v => change('place', v)} options={options('All places', sorted(areas.map(p => p.id)), place, id => { const p = placeById.get(id)!; return p.name + ', ' + p.province; })} />
       <Select label="Public or private" value={sector} onChange={v => change('sector', v)} options={options('All sectors', facets.sectors, sector)} />
       <Select label="Institution type" value={kind} onChange={v => change('type', v)} options={options('All institution types', [...facets.kinds, 'unknown'], kind, v => v === 'unknown' ? 'Type unavailable' : v)} />
       <label className="study-checkbox"><input type="checkbox" checked={listed} onChange={e => change('pgwp', e.target.checked ? '1' : immigration ? 'all' : '')} /> Listed as offering PGWP-eligible programs</label>
     </section>
+    {selectedPlace && <p className="study-version">Campus area · {selectedPlace.name}, {selectedPlace.statLabel}. Only campus cities matched to this area are included.</p>}
+    {context.has('field') && <p className="study-note">You looked up CIP {field}. The DLI list does not link programs to six-digit CIP codes. These results show schools in your chosen area. Confirm the code and availability at the specific campus.</p>}
+    <div className="study-actions">
+      {selectedPlace && <Link to={'/place/' + selectedPlace.id + '#study'}>Study in {selectedPlace.name}</Link>}
+      <Link to={'/study/costs?' + context}>Tuition and graduate earnings</Link>
+      <Link to={'/study/fields?' + new URLSearchParams({ ...(context.has('field') ? { q: field! } : {}), ...(selectedPlace ? { place } : {}), ...(context.has('noc') ? { noc: noc! } : {}) })}>Check IRCC fields</Link>
+    </div>
     {feed.loading && <p role="status">Loading the IRCC directory…</p>}
     {feed.error && <EmptyState title="School directory could not be loaded">Reload the page to try again.</EmptyState>}
     {feed.data && <>

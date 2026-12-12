@@ -313,7 +313,7 @@ export function geoQualifier(o: Pick<Observation, 'geo' | 'flags'> | null | unde
   return null;
 }
 
-function isTerritory(g: GeoRef | undefined): boolean {
+export function isTerritory(g: GeoRef | undefined): boolean {
   return !!g && (['60', '61', '62'].includes(g.id) || /Yukon|Northwest Territories|Nunavut/i.test(g.name));
 }
 

@@ -262,8 +262,8 @@
   "latestRelease": "2026-11-23",
   "status": "current",
   "note": "IRCC directory and table read. Page modified 2026-11-23.",
-  "checkedAt": "2026-12-12T10:50:10+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:10+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "ircc-dli-institution-types",
@@ -273,8 +273,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:14+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "ircc-doctors",
@@ -350,8 +350,8 @@
   "latestRelease": "2026-03-09",
   "status": "current",
   "note": "Read 1107 rows in the IRCC table dated 2026-03-09; its policy wording has a separate manual review.",
-  "checkedAt": "2026-12-12T10:50:14+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:14+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "ircc-pnp",
@@ -460,7 +460,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -471,7 +471,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -482,7 +482,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:15+00:00",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -493,8 +493,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-12T10:50:17+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:17+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "ircc-study-permits-province",
@@ -504,8 +504,8 @@
   "latestRelease": "2026-11-17",
   "status": "current",
   "note": "Current English workbook ends 2026-09. The open-data catalogue was modified 2026-11-17.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:18+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "ircc-study-policy-attestation",
@@ -514,8 +514,8 @@
   "latestPeriod": null,
   "latestRelease": "2026-09-02",
   "status": "manual_update_required",
-  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
+  "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -525,8 +525,8 @@
   "latestPeriod": null,
   "latestRelease": "2026-11-23",
   "status": "manual_update_required",
-  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
+  "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -536,8 +536,8 @@
   "latestPeriod": null,
   "latestRelease": "2026-06-24",
   "status": "manual_update_required",
-  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
+  "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -547,8 +547,8 @@
   "latestPeriod": null,
   "latestRelease": "2026-12-01",
   "status": "manual_update_required",
-  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
+  "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -558,8 +558,8 @@
   "latestPeriod": null,
   "latestRelease": "2026-03-09",
   "status": "manual_update_required",
-  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
+  "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -569,8 +569,8 @@
   "latestPeriod": null,
   "latestRelease": "2026-08-28",
   "status": "manual_update_required",
-  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
+  "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -580,8 +580,8 @@
   "latestPeriod": null,
   "latestRelease": "2026-04-15",
   "status": "manual_update_required",
-  "note": "Review due 2027-03-10. Verify each claim against the current IRCC page.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
+  "note": "Review due 2027-03-12. Verify each claim against the current IRCC page.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -592,7 +592,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:18+00:00",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -625,7 +625,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:19+00:00",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -3001,8 +3001,8 @@
   "latestRelease": "2026-01-14",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-01-14); cube ends 2025-01-01.",
-  "checkedAt": "2026-12-12T10:50:27+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:27+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "statcan-18-10-0004-01",
@@ -3023,8 +3023,8 @@
   "latestRelease": "2026-09-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-16); cube ends 2026-01-01.",
-  "checkedAt": "2026-12-12T10:50:27+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:27+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "statcan-37-10-0006-01",
@@ -3034,8 +3034,8 @@
   "latestRelease": "2026-09-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-16); cube ends 2026-01-01.",
-  "checkedAt": "2026-12-12T10:50:28+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:28+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "statcan-37-10-0045-01",
@@ -3045,8 +3045,8 @@
   "latestRelease": "2026-09-16",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-09-16); cube ends 2026-01-01.",
-  "checkedAt": "2026-12-12T10:50:28+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:28+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "statcan-37-10-0279-01",
@@ -3056,8 +3056,8 @@
   "latestRelease": "2026-06-24",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-06-24); cube ends 2019-01-01.",
-  "checkedAt": "2026-12-12T10:50:28+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:28+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "statcan-37-10-0281-01",
@@ -3067,8 +3067,8 @@
   "latestRelease": "2026-06-24",
   "status": "current",
   "note": "Matches StatCan's latest release (2026-06-24); cube ends 2022-01-01.",
-  "checkedAt": "2026-12-12T10:50:29+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:29+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "statcan-43-10-0022-01",
@@ -3107,22 +3107,22 @@
   "sourceId": "statcan-98-10-0002-01",
   "title": "Population and dwelling counts: Canada and census subdivisions (municipalities)",
   "ourPeriod": "2021 Census (May 2021)",
-  "latestPeriod": "2021-01-01",
-  "latestRelease": "2022-02-09",
+  "latestPeriod": "2021 Census (May 2021)",
+  "latestRelease": null,
   "status": "static",
-  "note": "Matches StatCan's latest release (2022-02-09); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:32+00:00",
+  "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": "2026-12-12T10:50:32+00:00"
  },
  {
   "sourceId": "statcan-98-10-0003-01",
   "title": "Population and dwelling counts: Census metropolitan areas, census agglomerations and census subdivisions (municipalities)",
   "ourPeriod": "2021 Census",
-  "latestPeriod": "2021-01-01",
-  "latestRelease": "2022-02-09",
+  "latestPeriod": "2021 Census",
+  "latestRelease": null,
   "status": "static",
-  "note": "Matches StatCan's latest release (2022-02-09); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:32+00:00",
+  "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": "2026-12-12T10:50:32+00:00"
  },
  {
@@ -3192,14 +3192,25 @@
   "lastSuccessfulCheckAt": "2026-12-12T10:50:35+00:00"
  },
  {
+  "sourceId": "statcan-98-10-0403-01",
+  "title": "Occupation by major field of study (detailed, 4-digit): Canada",
+  "ourPeriod": "2021 Census",
+  "latestPeriod": "2021 Census",
+  "latestRelease": null,
+  "status": "static",
+  "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
   "sourceId": "statcan-98-10-0447-01",
   "title": "Occupation unit group by highest level of education, major field of study, age and gender: Canada, provinces and territories",
   "ourPeriod": "2021 Census",
-  "latestPeriod": "2021-01-01",
-  "latestRelease": "2022-11-30",
+  "latestPeriod": "2021 Census",
+  "latestRelease": null,
   "status": "static",
-  "note": "Matches StatCan's latest release (2022-11-30); cube ends 2021-01-01. The 2021 Census vintage remains fixed.",
-  "checkedAt": "2026-12-12T10:50:35+00:00",
+  "note": "Census of Population 2021: fixed reference year; the next census is 2026 (first results expected 2027).",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": "2026-12-12T10:50:35+00:00"
  },
  {
@@ -3229,10 +3240,10 @@
   "title": "Classification of Instructional Programs (CIP) Canada 2021 Version 1.0",
   "ourPeriod": "CIP Canada 2021 Version 1.0",
   "latestPeriod": "CIP Canada 2021 Version 1.0",
-  "latestRelease": "2022-11-08",
+  "latestRelease": null,
   "status": "static",
-  "note": "Verified 2,119 classes and their published hierarchy in CIP Canada 2021 version 1.0. Moving to a new classification requires review.",
-  "checkedAt": "2026-12-12T10:50:36+00:00",
+  "note": "Classification of Instructional Programs, Canada 2021 version 1.0: fixed classification vintage.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": "2026-12-12T10:50:36+00:00"
  },
  {
@@ -3240,10 +3251,10 @@
   "title": "Classification of Instructional Programs (CIP) Canada 2021 Version 1.0 — Alternative primary groupings",
   "ourPeriod": "CIP Canada 2021 Version 1.0",
   "latestPeriod": "CIP Canada 2021 Version 1.0",
-  "latestRelease": "2022-11-08",
+  "latestRelease": null,
   "status": "static",
-  "note": "Verified 2,119 classes and their published hierarchy in CIP Canada 2021 version 1.0. Moving to a new classification requires review.",
-  "checkedAt": "2026-12-12T10:50:37+00:00",
+  "note": "Classification of Instructional Programs, Canada 2021 version 1.0: fixed classification vintage.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": "2026-12-12T10:50:37+00:00"
  },
  {
@@ -3265,74 +3276,85 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T10:50:37+00:00",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
   "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "study-confederation-governance",
+  "title": "GP-2 Board Job Description",
+  "ourPeriod": "2026-12-12",
+  "latestPeriod": "2026-12-12",
+  "latestRelease": null,
+  "status": "current",
+  "note": "Verified the reviewed institutional evidence.",
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "study-durham-annual-report",
   "title": "2025–2026 Annual Report and financial statements",
-  "ourPeriod": "2026-12-10",
-  "latestPeriod": "2026-12-10",
+  "ourPeriod": "2026-12-12",
+  "latestPeriod": "2026-12-12",
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:50:39+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:39+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "study-loyalist-privacy",
   "title": "Privacy, legal and EDI data",
-  "ourPeriod": "2026-12-10",
-  "latestPeriod": "2026-12-10",
+  "ourPeriod": "2026-12-12",
+  "latestPeriod": "2026-12-12",
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:50:39+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:39+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "study-mohawk-bylaw",
   "title": "By-law No. 1 (General Matters)",
-  "ourPeriod": "2026-12-10",
-  "latestPeriod": "2026-12-10",
+  "ourPeriod": "2026-12-12",
+  "latestPeriod": "2026-12-12",
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:50:39+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:39+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "study-nscc-campuses",
   "title": "Our campuses and locations across Nova Scotia",
-  "ourPeriod": "2026-12-10",
-  "latestPeriod": "2026-12-10",
+  "ourPeriod": "2026-12-12",
+  "latestPeriod": "2026-12-12",
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:50:41+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:41+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "study-seneca-governance",
   "title": "Governance",
-  "ourPeriod": "2026-12-10",
-  "latestPeriod": "2026-12-10",
+  "ourPeriod": "2026-12-12",
+  "latestPeriod": "2026-12-12",
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:50:41+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:41+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "study-sheridan-legal",
   "title": "Privacy and Legal Statement",
-  "ourPeriod": "2026-12-10",
-  "latestPeriod": "2026-12-10",
+  "ourPeriod": "2026-12-12",
+  "latestPeriod": "2026-12-12",
   "latestRelease": null,
   "status": "current",
   "note": "Verified the reviewed institutional evidence.",
-  "checkedAt": "2026-12-12T10:50:42+00:00",
-  "lastSuccessfulCheckAt": "2026-12-12T10:50:42+00:00"
+  "checkedAt": "2026-12-12T10:54:15+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T10:54:15+00:00"
  },
  {
   "sourceId": "toronto-158-neighbourhoods",

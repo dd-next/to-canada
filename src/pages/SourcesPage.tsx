@@ -126,6 +126,13 @@ export default function SourcesPage() {
           <p>
             If a source does not publish a value, or suppresses it for confidentiality or reliability, it stays missing and the reason is shown. We do not fill gaps with zeros, averages or estimates from other places. Rankings and “best/worst” marks use only values for the same period and the same kind of geography.
           </p>
+          <h3>Campuses and fields of study</h3>
+          <p>
+            We match the province and city in each IRCC row to a 2021 census subdivision, keeping the published campus and PGWP notes together.
+            Each area counts a school number once. An institution listing cannot establish an individual program’s eligibility.
+            Census table 98-10-0403-01 links occupations to four-digit fields of workers’ highest credentials across Canada.
+            The six-digit IRCC classes share those fields. The Census does not identify an exact program, school or licence.
+          </p>
           <h3>Study permits by school location</h3>
           <p>
             IRCC counts permits that took effect, including renewals. A suppressed monthly cell represents zero to five holders.
