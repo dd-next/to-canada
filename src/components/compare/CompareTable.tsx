@@ -1,3 +1,4 @@
+import { CensusHousing } from './CensusHousing';
 import { Link } from 'react-router-dom';
 import type { MetricCategory, Place } from '../../types/contract';
 import { compareColor, compareShape, type CompareShape } from '../../lib/colors';
@@ -175,6 +176,7 @@ export function CompareTable({ places, measures, scenario, onRemove }: Props) {
             ))}
           </tr>
         </thead>
+        <CensusHousing places={places} />
         {groups.map(({ c, rows }) => {
           const showScenario = c === 'cost' && scenario;
           if (!rows.length && !showScenario) {
