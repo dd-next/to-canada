@@ -23,6 +23,7 @@ export type RegionCode = 'west' | 'prairies' | 'ontario' | 'quebec' | 'atlantic'
 export type GeoLevel =
   | 'country'
   | 'province'
+  | 'health_region'
   | 'economic_region'
   | 'cma'        // census metropolitan area
   | 'ca'         // census agglomeration
@@ -49,11 +50,12 @@ export type Unit =
   | 'CAD' | 'CAD_hour' | 'CAD_month' | 'CAD_year'
   | 'percent' | 'pp'          // percent, percentage points
   | 'degC' | 'mm' | 'cm' | 'days' | 'hours'
-  | 'count' | 'persons' | 'index' | 'ratio' | 'minutes' | 'km' | 'months' | 'per_1000'
+  | 'count' | 'persons' | 'index' | 'ratio' | 'minutes' | 'km' | 'months' | 'per_1000' | 'per_100000'
   | 'rating';                 // ordered rating published as words (employment outlook): value 1 = lowest step
 
 /** Quality / provenance flags. Keep the source's own meaning. */
 export type Flag =
+  | 'incomplete_reporting' // only a subset of facilities reported
   | 'suppressed'          // source suppressed (confidentiality / reliability)
   | 'not_available'       // source has no value for this cell
   | 'use_with_caution'    // e.g. StatCan quality E, CMHC 'c' / 'd'
@@ -92,6 +94,8 @@ export interface Place {
     cmaPart?: GeoRef;
     /** Economic regions the CMA/CA overlaps; [0] is primary (used for Job Bank wages). */
     economicRegions: GeoRef[];
+    /** Unique health region codes for the reviewed service and survey boundaries. */
+    healthRegions?: string[];
     province: GeoRef;
     /** Principal municipality (CSD). */
     principalCsd?: GeoRef;

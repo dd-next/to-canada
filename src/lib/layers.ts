@@ -313,6 +313,11 @@ export function buildMetricLayer(metric: MetricDef, places: Place[], obsIndex: M
     });
   }
   const layer = finalize(metric, data);
+  if (metric.geoLevel === 'health_region') {
+    layer.caveat = 'Markers show the health region serving the principal municipality. Several places can share a region. Survey intervals can overlap.';
+    for (const datum of data.values()) delete datum.rank;
+    layer.counts.ranked = 0;
+  }
   if (metric.geoLevel === 'station') layer.caveat = 'Values compare reference stations. Stations can be outside the city or shared by several places.';
   if (metric.geoLevel === 'province') layer.caveat = 'Values compare provinces. Places in the same province share one result.';
   if (metric.id === 'study_permits_per_1000') {

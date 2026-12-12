@@ -43,6 +43,7 @@ function Cell({ m, d, mark }: { m: Measure; d: LayerDatum | undefined; mark: 'be
       <div className="cmp__sub">
         {period}
         {d.qualifier && <> · {d.qualifier}</>}
+        {d.obs.geo.level === 'health_region' && d.obs.bounds && <> · Confidence interval {d.obs.bounds.low}–{d.obs.bounds.high}%</>}
         {d.obs.methodology && <> · {d.obs.methodology}</>}
       </div>
       {d.value === null && d.reason && <div className="cmp__sub">{d.reason}</div>}
