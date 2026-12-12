@@ -5,7 +5,7 @@ import type { OutlookTable } from '../types/outlooks';
 import type { VacancyTable } from '../types/vacancies';
 import type { RegulationTable } from '../types/regulation';
 import type { JobSearchConfig } from '../adapters/jobs';
-import { useCore } from '../data/core';
+import { useExplorer } from '../data/explorer';
 import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
 import { useSearchParamState } from '../lib/state';
@@ -50,7 +50,7 @@ function usePageTitle(title: string) {
 
 export default function OccupationPage() {
   const { noc = '' } = useParams();
-  const core = useCore();
+  const core = useExplorer();
   const occupations = useJSON<Occupation[]>('occupations.json');
   const occupation = occupations.data?.find((o) => o.noc === noc) ?? null;
   const [placeParam, setPlaceParam] = useSearchParamState('place');

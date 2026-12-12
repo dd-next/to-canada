@@ -27,7 +27,7 @@ export function coverageLine(place: Place): string {
     : level === 'ca'
       ? 'the whole census agglomeration'
       : level === 'csd' || (!place.geo.cma && place.geo.principalCsd)
-        ? 'the city itself'
+        ? 'the municipality itself'
         : level === 'cma'
           ? 'the whole census metropolitan area (CMA)'
           : `the ${place.statLabel}`;

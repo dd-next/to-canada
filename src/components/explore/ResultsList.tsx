@@ -148,7 +148,7 @@ export function ResultsList({
             )
           }
         >
-          Statistics here cover {totalPlaces} metropolitan areas and larger towns.
+          Statistics here cover {totalPlaces} places, including small municipalities.
         </EmptyState>
       ) : (
         <ol className="results__list">

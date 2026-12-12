@@ -128,7 +128,7 @@ export function MapLegend({ metric, layer, scale, title, compact, pending, class
               <i />
               <i />
             </span>
-            <span>Marker area shows population (small places keep a minimum size). Crowded markers are nudged apart, with a leader line to the true spot.</span>
+            <span>Marker area shows 2021 municipal population (small places keep a minimum size). Crowded markers are nudged apart, with a leader line to the true spot.</span>
           </li>
           {layer?.calculation && compact && <li>{layer.calculation}</li>}
           {layer?.caveat && <li className="legend__caveat">{layer.caveat}</li>}

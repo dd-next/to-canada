@@ -5,7 +5,7 @@ import { OfficialLink, StudentArrival, StudentMinimum, StudentRecurring } from '
 import { studentRates } from '../components/budget/studentRates';
 import type { StudentBudgetData } from '../types/study-costs';
 import type { StudentInputs } from '../model/student';
-import { useCore } from '../data/core';
+import { useExplorer } from '../data/explorer';
 import { BudgetResults } from '../components/budget/BudgetResults';
 import { GrossBenchmark } from '../components/budget/GrossBenchmark';
 import { NumberField } from '../components/budget/NumberField';
@@ -46,7 +46,7 @@ import '../styles/budget.css';
 const SHARE_PATCH = { scenario: null, hh: null, income: null, savings: null, rent: null } as const;
 
 export default function BudgetPage() {
-  const core = useCore();
+  const core = useExplorer();
   const [params, updateUrl] = useUrlState();
   const [stored, setScenario] = useScenario();
   const [fromLink, setFromLink] = useState(false);

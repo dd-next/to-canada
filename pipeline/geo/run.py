@@ -34,7 +34,7 @@ CBF_SRC = {
         "Provinces/territories queried one by one with identical minimal server generalization (0.0005 deg); simplified with mapshaper (topology-aware, weighted Visvalingam, keep-shapes), snapped, and densified to 0.25 deg so parallels curve under conic projection.",
         "CMA/CA polygons for the place CMAs/CAs (Ottawa-Gatineau as its two provincial parts; Iqaluit as its CSD) simplified separately.",
         "Economic regions overlapping each CMA/CA: each CSD in the CMA/CA assigned to the ER containing its representative point; ERs holding >= 3% of the CMA/CA population (by CSD population) are listed, the ER of the principal CSD first.",
-        "Marker: centroid (EPSG:3347) of the part of the largest population centre inside the principal CSD (representative point of the CSD if none)."],
+        "Supplementary municipal markers use an interior point of the largest CSD polygon. Area profile marker: centroid (EPSG:3347) of the part of the largest population centre inside the principal CSD (representative point of the CSD if none)."],
     "notes": ["Cartographic (shoreline-clipped) boundaries are generalized for display; not for area measurement."],
     "status": "ok"}
 

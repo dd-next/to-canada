@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { useCore } from '../data/core';
+import { useExplorer } from '../data/explorer';
 import type { StudentBudgetData } from '../types/study-costs';
 import { studentRates } from '../components/budget/studentRates';
 import { useJSON } from '../data/useJSON';
@@ -30,7 +30,7 @@ const SUGGESTIONS: { label: string; ids: string[] }[] = [
   { label: 'Montréal · Ottawa · Québec City', ids: ['montreal', 'ottawa', 'quebec-city'] },
   { label: 'Kitchener-Waterloo · London · Windsor', ids: ['kitchener-waterloo', 'london', 'windsor'] },
 ];
-const STRIP_PREFERENCE = ['noc_wage', 'rent_share', 'rent_vacancy_rate', 'lfs_unemployment_rate', 'cost_mbm_total', 'cpi_rent_change_1y', 'imm_retention_5y'];
+const STRIP_PREFERENCE = ['municipal_population', 'noc_wage', 'rent_share', 'rent_vacancy_rate', 'lfs_unemployment_rate', 'cost_mbm_total', 'cpi_rent_change_1y', 'imm_retention_5y'];
 
 function pickStripMeasures(measures: Measure[], unit: string): Measure[] {
   const out: Measure[] = [];
@@ -56,7 +56,7 @@ function sharingPatch(params: URLSearchParams, encoded: URLSearchParams | null) 
 }
 
 export default function ComparePage() {
-  const core = useCore();
+  const core = useExplorer();
   const [params, updateUrl] = useUrlState();
   const validIds = useMemo(() => new Set(core.places.map((p) => p.id)), [core.places]);
   const tray = useCompareSelection('compare', validIds);
@@ -225,7 +225,7 @@ export default function ComparePage() {
               Where they sit among all {core.places.length} places
             </h2>
             <p className="cmp-lede">
-              Faint dots are every place in the snapshot on one fixed scale; your places are the large coloured, labelled markers. Only matching local geographies, periods, units and methods are placed on the scale.
+              Faint dots show places with comparable data on one fixed scale. Your places are the large coloured, labelled markers. Only matching local geographies, periods, units and methods are placed on the scale.
             </p>
             <DotStrips measures={strips} selected={selected} />
           </section>
