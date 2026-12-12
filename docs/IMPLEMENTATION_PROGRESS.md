@@ -2,6 +2,8 @@
 
 Resume by fetching main, checking open and merged PRs and their head SHAs and CI, then reconciling this log with the [roadmap](EXPANSION_ROADMAP.md). Entries describe the named branches until merged.
 
+**Current release.** [GitHub Pages](https://dd-next.github.io/to-canada/) published #33–60. The [release notes below](#publication-and-follow-up) supersede the earlier pre-merge status entries.
+
 ## 2026-12-12 · Baseline
 
 - Verified [PR #32](https://github.com/dd-next/to-canada/pull/32) merged at b7c96d2. No open PRs at kickoff. The initial local checkout was behind main.
@@ -68,7 +70,7 @@ Next verify the 112 municipal housing profiles, automated monitoring of the 151 
 - Follow-up checks for [#41](https://github.com/dd-next/to-canada/pull/41) at 7feb493 passed. Replaced a timing assumption with a wait for rendered content. The 112 supplemental profiles remain outside the recommendation model because they lack comparable current cost benchmarks. Selection, comparison and occupation pages still support them.
 - Local integration used a detached worktree and patches without merging branches. The production build passed. A Chromium smoke test covered Explore, Nanaimo, Pond Inlet, Compare, Find My City, Jobs, Ottawa areas, Budget and Immigration at 375 and 1440 pixels. No page errors or horizontal page overflow. First contentful paint for the first local Explore load was 572 ms and 300 ms respectively, with 777 KiB of transferred resources each. These are single local samples. Repeat with field telemetry before drawing performance conclusions.
 
-### Review order and remaining coverage
+### Original review order before publication
 
 All 26 implementation PRs #34–59 passed their GitHub validation jobs on December 12. The separate live LMIA check is a manual workflow input and was skipped. Pairwise Git tree checks found no conflicting changes. Production and live monitoring remain unchanged until the owner approves follow-up actions.
 
@@ -82,3 +84,28 @@ Review direct children of main first. For each dependency chain, review the pare
 - #36, #37, #40 and #50 are independent of these chains.
 
 Next data priorities are current rental and household benchmarks for supplemental municipalities, newer verified neighbourhood boundaries, the 18 newer municipal editions, employer and regulator pages that could not be read and further transit coverage beyond the sampled stop pairs. The payroll worksheet checks do not establish a match for each paycheque in PDOC or WebRAS. Historical, provincial and local data must keep their own geography and period.
+
+
+## Publication and follow-up
+
+The owner authorized merging, deployment, live testing and continued implementation on December 12, 2026. [#60](https://github.com/dd-next/to-canada/pull/60) merged `canada-expansion-release` into main at 1f91b74. All 27 heads from #33 through #59 are ancestors of that commit and GitHub lists each PR as merged. [Validation](https://github.com/dd-next/to-canada/actions/runs/48958198443) and [deployment](https://github.com/dd-next/to-canada/actions/runs/48958351731) succeeded. Live checks covered 26 routes and 17 file hashes, including mobile and desktop interactions with budgets, jobs, programs and area comparisons.
+
+- The [manual validation run](https://github.com/dd-next/to-canada/actions/runs/48959093129) also passed the live LMIA source job. The [manual citation monitor](https://github.com/dd-next/to-canada/actions/runs/48959157598) saw 97 unchanged records, nine new fingerprints, four changes and 41 unavailable records. A fingerprint measures page content. It cannot establish a program’s intake status.
+- Reviewed the four changed pages. The Sudbury rural closure, Kelowna recruitment instructions and Quebec engineering equivalency information agree with the cited text. The Saskatchewan directory still links to discontinued categories. Both application pages confirm the permanent Entrepreneur and Farm closures on March 27, 2025. Commit 4ae86f6 corrects the audience and links to the notices without marking the entire SINP closed. All 68 published records match the generator.
+- Included the [scheduled immigration refresh](https://github.com/dd-next/to-canada/actions/runs/48959334594) at 7855dc6. Six sources succeeded. PEI returned a browser verification page instead of the draw table. The job reported an incomplete check after deploying the retained 13 PEI records through November 20. Their last successful check remains December 8.
+
+### Reviewed branches in the second release
+
+The `verified-city-updates` branch integrates the following PRs. All seven passed their individual validation jobs. The combined checks also cover the shared neighbourhood source link and guide date, plus both the wage period and rental scenarios.
+
+| PR | Branch and head | Evidence, scope and limitations |
+|---|---|---|
+| [#61](https://github.com/dd-next/to-canada/pull/61) | `show-wage-periods` 11aa834 | Keep the three Job Bank reference periods and wrap long titles. Checked 19 rows and 11 widths from 320 to 1440 px. |
+| [#62](https://github.com/dd-next/to-canada/pull/62) | `open-area-citations` 106023b | Expand sources from metric, guide, amenity and comparison links. Checked keyboard navigation, repeated activation and fragment reloads. |
+| [#63](https://github.com/dd-next/to-canada/pull/63) | `current-rental-coverage` a609831 | CMHC October 2026 and StatCan Q2 2026. Verified 612 cells, including 318 average rents, 64 vacancy rates, 24 turnover measures and 48 asking prices. Forty places have no match. Whistler and Sechelt have suppressed results. |
+| [#64](https://github.com/dd-next/to-canada/pull/64) | `municipal-health-coverage` cb64780 | 101 additional provincial survey panels and 11 explicit territorial gaps. CIHI scan wait coverage varies. All 112 profiles checked at 320 and 1440 px. |
+| [#65](https://github.com/dd-next/to-canada/pull/65) | `payroll-reference-checks` 97cbb26 | 44 CRA PDOC examples, six Quebec table checks and two QPP examples. Maximum difference one cent per biweekly cheque after adjustments. WebRAS unavailable. See [payroll notes](PAYROLL.md). |
+| [#66](https://github.com/dd-next/to-canada/pull/66) | `refresh-neighbourhood-editions` 7ffc3b0 | Verified 35 municipal editions. Imported 18 updates and two GTFS feeds across seven cities. 146 changed measurements in 143 areas. Halifax census ZIP returned HTTP 403. Preserved the dated snapshot after checking geography. |
+| [#67](https://github.com/dd-next/to-canada/pull/67) | `cma-asking-rent-context` d3d20b8 | 39 of 560 room and apartment combinations have advertised prices. CMA figures are context outside the ranking. Preserve warnings on edits and hide defaults when source editions differ. |
+
+The integrated candidate passed 114 published-data checks, 22 model checks, 20 scenario checks, 74 neighbourhood tests, 95 pipeline tests and 13 immigration tests. Chromium verified the 112 rental profiles at three widths, health disclosures at two widths, and source links across nine cities. The remaining priorities are regional household benchmarks, unverified employer and regulator pages, territorial health sources, further public transport coverage and the next official releases. The default finder still ranks 26 core profiles.

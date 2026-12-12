@@ -16,17 +16,23 @@ By accessing them you agree to the [ONS Terms of Use](https://ons-sqo.ca/ons-ter
 ## What's in it
 
 * **Explore** (`/`) — an interactive SVG map of Canada (StatCan 2021 boundaries,
-  Statistics Canada Lambert projection) with 31 places, metric layers (rents,
+  Statistics Canada Lambert projection) with 143 places. Metric layers include rents,
   vacancy, CPI rent, MBM, unemployment, wages by occupation, rent as a share of
-  gross pay, PR admissions, census language/commuting, monthly climate normals),
-  a profession lens over 516 NOC 2021 occupations, housing-type and month
+  gross pay, PR admissions, census language/commuting and monthly climate normals.
+  Explore also offers a profession lens over 516 NOC 2021 occupations, housing-type and month
   switches, region/province filters, city search (including municipalities
   inside a CMA), a synchronised ranked list, question presets, and a detail
   drawer / mobile sheet that keeps the map in view.
 * **City profiles** (`/place/:id`) — key facts, computed tradeoffs, wages for the
   chosen occupation (economic region vs province vs Canada), labour-market
   trend, rents (asking vs CMHC vs paid), MBM basket, climate, language and
-  commuting, immigration context and programs, job-search links, sources.
+  commuting, immigration context and programs, job-search links and sources.
+  The 112 additional municipal profiles show available local evidence and
+  clearly identify broader rental survey areas and [provincial health data](docs/HEALTH_ACCESS.md).
+* **Find My City** (`/find-my-city`) — adjust a household budget and weights
+  for the selected profession, public transit and winter climate. Each result
+  explains the score and missing inputs. The default ranking covers 26 of 31
+  core profiles. The other 112 lack comparable household benchmarks.
 * **Occupation profiles** (`/jobs/occupation/:noc?place=<placeId>`) — new: for one
   NOC 2021 unit group, ESDC's 3-year **employment outlook** (Very limited to Very
   good) for the chosen place's economic region and for every place, Job Bank wages,
@@ -50,7 +56,7 @@ By accessing them you agree to the [ONS Terms of Use](https://ons-sqo.ca/ons-ter
   small badge such as "Certification required in BC".
 * **Neighbourhoods** (`/place/:id/neighbourhoods`) — Toronto, Vancouver, Halifax,
   Victoria, Winnipeg, Québec City, Ottawa, Edmonton and Calgary maps,
-  search and individual profiles with census households, housing, parkland,
+  search and within-city comparisons across 1,350 areas. Profiles cover housing, parkland,
   transport and available public amenities. Toronto includes ten sourced local
   guides; Vancouver includes 22. Census periods and geography differ by city
   (Vancouver and Winnipeg use 2016; Halifax uses census tracts; Victoria includes combined
@@ -80,8 +86,9 @@ By accessing them you agree to the [ONS Terms of Use](https://ons-sqo.ca/ons-ter
   bounds per 1,000 residents. Compare provincial tuition and graduate earnings in
   `/study/costs`, or open the Study section of a city profile for local coverage.
 * **Budget** (`/budget`) — arrival budget: take-home income, savings, household
-  size, housing choice, sourced asking rent as an editable start, MBM-based
-  estimates, user lines, one-time arrival costs, runway with and without income.
+  size, rent or ownership, an editable asking rent, MBM-based estimates,
+  itemized transport, one-time expenses and runway with and without income.
+  [Payroll estimates](docs/PAYROLL.md) cover all 13 jurisdictions for 2026 and 2027.
   `/budget?place=halifax&student=1` adds provincial tuition, application fees and
   a family-size living-expense comparison. Your amounts stay in this browser,
   including when you choose “Edit on Budget” from Compare. Budget’s “Share these
@@ -331,10 +338,18 @@ coverage by place and remaining gaps. Release and observation dates vary by seri
 
 ### Coverage
 
-The 31 places cover 24 whole CMAs, the Ontario and Quebec parts of Ottawa–Gatineau,
+The [expansion log](docs/IMPLEMENTATION_PROGRESS.md) tracks checks and limitations.
+The 143 profiles include 112 additional municipalities. The municipal population
+layer and historical housing comparison use 2021 Census boundaries. Across the
+additions, [rental surveys](pipeline/housing/README.md) supply average rents for
+70 areas and vacancy rates for 64. Twelve metropolitan areas also have
+experimental asking rents. Only matching room or apartment listings can seed
+a budget. The CMA values stay outside local rankings.
+
+The 31 core profiles cover 24 whole CMAs, the Ontario and Quebec parts of Ottawa–Gatineau,
 four census agglomerations (Charlottetown, Brandon, Whitehorse and Yellowknife)
 and the city of Iqaluit. StatCan asking rents cover the 24 whole CMAs and both
-parts, with some unit types missing. The CMHC import covers 28 centres and
+parts, with some unit types missing. The core CMHC import covers 28 centres and
 omits Brandon, Whitehorse and Iqaluit. LFS values for Charlottetown, Brandon and
 the territories come from larger regions. Some stations lack snowfall normals.
 Iqaluit has a municipal estimate and a Census count, with gaps for other Census measures.
