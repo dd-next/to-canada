@@ -167,6 +167,9 @@ async function main() {
       assert.notEqual(await details.first().innerText(), await flight.innerText());
     }
     await go('/study/schools');
+    assert.ok(await page.locator('.study-school').count() > 1);
+    assert.equal(await page.getByText(/A DLI listing cannot guarantee a PGWP/).count(), 1);
+    assert.equal(await page.locator('.study-school').getByText(/A DLI listing cannot guarantee a PGWP/).count(), 0);
     await page.getByLabel('Province or territory').selectOption('NU');
     await page.getByText('No schools match these filters').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('province'), 'NU');
