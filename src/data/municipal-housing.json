@@ -1,0 +1,792 @@
+{
+  "byCsd": {
+    "1005018": {
+      "nonResponsePercent": 2.9,
+      "ownerMedian": 890,
+      "ownerPercent": 11.6,
+      "renterMedian": 850,
+      "renterPercent": 33.9
+    },
+    "1006009": {
+      "nonResponsePercent": 1.3,
+      "ownerMedian": 1240,
+      "ownerPercent": 8.6,
+      "renterMedian": 910,
+      "renterPercent": 32.8
+    },
+    "1006017": {
+      "nonResponsePercent": 1.5,
+      "ownerMedian": 970,
+      "ownerPercent": 10.8,
+      "renterMedian": 850,
+      "renterPercent": 37.2
+    },
+    "1007023": {
+      "nonResponsePercent": 1.4,
+      "ownerMedian": 484,
+      "ownerPercent": 6.5,
+      "renterMedian": 710,
+      "renterPercent": 31.7
+    },
+    "1010025": {
+      "nonResponsePercent": 4.2,
+      "ownerMedian": 1350,
+      "ownerPercent": 7.2,
+      "renterMedian": 950,
+      "renterPercent": 11.8
+    },
+    "1010032": {
+      "nonResponsePercent": 1.6,
+      "ownerMedian": 1250,
+      "ownerPercent": 2.9,
+      "renterMedian": 1000,
+      "renterPercent": 14.6
+    },
+    "1101036": {
+      "nonResponsePercent": 7.3,
+      "ownerMedian": 640,
+      "ownerPercent": 7.1,
+      "renterMedian": 572,
+      "renterPercent": 10.0
+    },
+    "1103025": {
+      "nonResponsePercent": 1.4,
+      "ownerMedian": 930,
+      "ownerPercent": 8.9,
+      "renterMedian": 890,
+      "renterPercent": 29.7
+    },
+    "1202006": {
+      "nonResponsePercent": 4.6,
+      "ownerMedian": 810,
+      "ownerPercent": 10.9,
+      "renterMedian": 730,
+      "renterPercent": 32.8
+    },
+    "1206004": {
+      "nonResponsePercent": 4.2,
+      "ownerMedian": 800,
+      "ownerPercent": 8.7,
+      "renterMedian": 920,
+      "renterPercent": 42.9
+    },
+    "1206006": {
+      "nonResponsePercent": 4.7,
+      "ownerMedian": 910,
+      "ownerPercent": 16.1,
+      "renterMedian": 920,
+      "renterPercent": 37.5
+    },
+    "1207024": {
+      "nonResponsePercent": 4.1,
+      "ownerMedian": 1110,
+      "ownerPercent": 11.8,
+      "renterMedian": 900,
+      "renterPercent": 40.1
+    },
+    "1210006": {
+      "nonResponsePercent": 2.3,
+      "ownerMedian": 930,
+      "ownerPercent": 10.4,
+      "renterMedian": 860,
+      "renterPercent": 39.2
+    },
+    "1211011": {
+      "nonResponsePercent": 3.2,
+      "ownerMedian": 765,
+      "ownerPercent": 8.2,
+      "renterMedian": 770,
+      "renterPercent": 36.3
+    },
+    "1214002": {
+      "nonResponsePercent": 6.9,
+      "ownerMedian": 650,
+      "ownerPercent": 6.8,
+      "renterMedian": 830,
+      "renterPercent": 38.0
+    },
+    "1309050": {
+      "nonResponsePercent": 2.0,
+      "ownerMedian": 745,
+      "ownerPercent": 8.4,
+      "renterMedian": 785,
+      "renterPercent": 28.3
+    },
+    "1313027": {
+      "nonResponsePercent": 2.2,
+      "ownerMedian": 810,
+      "ownerPercent": 9.0,
+      "renterMedian": 640,
+      "renterPercent": 27.1
+    },
+    "1314014": {
+      "nonResponsePercent": 6.5,
+      "ownerMedian": 680,
+      "ownerPercent": 8.3,
+      "renterMedian": 655,
+      "renterPercent": 29.6
+    },
+    "1315011": {
+      "nonResponsePercent": 3.5,
+      "ownerMedian": 690,
+      "ownerPercent": 9.7,
+      "renterMedian": 655,
+      "renterPercent": 28.8
+    },
+    "2403005": {
+      "nonResponsePercent": 3.4,
+      "ownerMedian": 715,
+      "ownerPercent": 6.6,
+      "renterMedian": 640,
+      "renterPercent": 15.2
+    },
+    "2410043": {
+      "nonResponsePercent": 3.4,
+      "ownerMedian": 890,
+      "ownerPercent": 6.3,
+      "renterMedian": 685,
+      "renterPercent": 22.6
+    },
+    "2436033": {
+      "nonResponsePercent": 3.5,
+      "ownerMedian": 790,
+      "ownerPercent": 9.1,
+      "renterMedian": 532,
+      "renterPercent": 20.3
+    },
+    "2437067": {
+      "nonResponsePercent": 3.0,
+      "ownerMedian": 880,
+      "ownerPercent": 6.7,
+      "renterMedian": 632,
+      "renterPercent": 20.9
+    },
+    "2449058": {
+      "nonResponsePercent": 2.6,
+      "ownerMedian": 940,
+      "ownerPercent": 7.7,
+      "renterMedian": 670,
+      "renterPercent": 21.8
+    },
+    "2486042": {
+      "nonResponsePercent": 3.8,
+      "ownerMedian": 1020,
+      "ownerPercent": 5.7,
+      "renterMedian": 700,
+      "renterPercent": 19.5
+    },
+    "2489008": {
+      "nonResponsePercent": 3.7,
+      "ownerMedian": 1080,
+      "ownerPercent": 6.3,
+      "renterMedian": 710,
+      "renterPercent": 21.5
+    },
+    "2494068": {
+      "nonResponsePercent": 3.5,
+      "ownerMedian": 1010,
+      "ownerPercent": 7.2,
+      "renterMedian": 632,
+      "renterPercent": 20.4
+    },
+    "2496020": {
+      "nonResponsePercent": 3.1,
+      "ownerMedian": 880,
+      "ownerPercent": 4.8,
+      "renterMedian": 628,
+      "renterPercent": 17.7
+    },
+    "2497007": {
+      "nonResponsePercent": 5.6,
+      "ownerMedian": 980,
+      "ownerPercent": 5.2,
+      "renterMedian": 715,
+      "renterPercent": 20.2
+    },
+    "2499025": {
+      "nonResponsePercent": 3.6,
+      "ownerMedian": 970,
+      "ownerPercent": 7.4,
+      "renterMedian": 604,
+      "renterPercent": 12.2
+    },
+    "2499095": {
+      "nonResponsePercent": 24.3,
+      "ownerMedian": 1150,
+      "ownerPercent": 0.0,
+      "renterMedian": 600,
+      "renterPercent": 3.3
+    },
+    "3501012": {
+      "nonResponsePercent": 2.5,
+      "ownerMedian": 900,
+      "ownerPercent": 10.6,
+      "renterMedian": 880,
+      "renterPercent": 35.4
+    },
+    "3507015": {
+      "nonResponsePercent": 1.7,
+      "ownerMedian": 950,
+      "ownerPercent": 10.1,
+      "renterMedian": 960,
+      "renterPercent": 38.3
+    },
+    "3510010": {
+      "nonResponsePercent": 5.2,
+      "ownerMedian": 1310,
+      "ownerPercent": 11.7,
+      "renterMedian": 1250,
+      "renterPercent": 42.0
+    },
+    "3512005": {
+      "nonResponsePercent": 4.6,
+      "ownerMedian": 1130,
+      "ownerPercent": 11.4,
+      "renterMedian": 1070,
+      "renterPercent": 40.5
+    },
+    "3515014": {
+      "nonResponsePercent": 4.5,
+      "ownerMedian": 1160,
+      "ownerPercent": 13.8,
+      "renterMedian": 1110,
+      "renterPercent": 43.3
+    },
+    "3523008": {
+      "nonResponsePercent": 3.3,
+      "ownerMedian": 1600,
+      "ownerPercent": 15.6,
+      "renterMedian": 1350,
+      "renterPercent": 37.0
+    },
+    "3531011": {
+      "nonResponsePercent": 1.8,
+      "ownerMedian": 1160,
+      "ownerPercent": 11.6,
+      "renterMedian": 1080,
+      "renterPercent": 35.8
+    },
+    "3538030": {
+      "nonResponsePercent": 2.1,
+      "ownerMedian": 930,
+      "ownerPercent": 8.7,
+      "renterMedian": 990,
+      "renterPercent": 37.8
+    },
+    "3542059": {
+      "nonResponsePercent": 3.1,
+      "ownerMedian": 1060,
+      "ownerPercent": 14.0,
+      "renterMedian": 930,
+      "renterPercent": 38.5
+    },
+    "3543031": {
+      "nonResponsePercent": 3.4,
+      "ownerMedian": 1280,
+      "ownerPercent": 18.5,
+      "renterMedian": 1400,
+      "renterPercent": 47.9
+    },
+    "3543042": {
+      "nonResponsePercent": 3.4,
+      "ownerMedian": 1740,
+      "ownerPercent": 19.3,
+      "renterMedian": 1510,
+      "renterPercent": 42.5
+    },
+    "3543052": {
+      "nonResponsePercent": 4.4,
+      "ownerMedian": 1210,
+      "ownerPercent": 15.2,
+      "renterMedian": 1180,
+      "renterPercent": 44.9
+    },
+    "3548044": {
+      "nonResponsePercent": 3.8,
+      "ownerMedian": 1200,
+      "ownerPercent": 11.1,
+      "renterMedian": 990,
+      "renterPercent": 35.6
+    },
+    "3556027": {
+      "nonResponsePercent": 4.1,
+      "ownerMedian": 1150,
+      "ownerPercent": 8.9,
+      "renterMedian": 940,
+      "renterPercent": 30.8
+    },
+    "3557041": {
+      "nonResponsePercent": 2.7,
+      "ownerMedian": 612,
+      "ownerPercent": 10.2,
+      "renterMedian": 800,
+      "renterPercent": 34.9
+    },
+    "3557061": {
+      "nonResponsePercent": 4.6,
+      "ownerMedian": 910,
+      "ownerPercent": 7.7,
+      "renterMedian": 890,
+      "renterPercent": 34.2
+    },
+    "3559012": {
+      "nonResponsePercent": 4.4,
+      "ownerMedian": 840,
+      "ownerPercent": 6.6,
+      "renterMedian": 800,
+      "renterPercent": 24.2
+    },
+    "3560010": {
+      "nonResponsePercent": 5.1,
+      "ownerMedian": 1150,
+      "ownerPercent": 9.4,
+      "renterMedian": 1050,
+      "renterPercent": 37.0
+    },
+    "3560027": {
+      "nonResponsePercent": 3.2,
+      "ownerMedian": 830,
+      "ownerPercent": 4.5,
+      "renterMedian": 860,
+      "renterPercent": 26.8
+    },
+    "4602044": {
+      "nonResponsePercent": 2.8,
+      "ownerMedian": 1160,
+      "ownerPercent": 11.2,
+      "renterMedian": 1010,
+      "renterPercent": 38.5
+    },
+    "4609029": {
+      "nonResponsePercent": 7.4,
+      "ownerMedian": 910,
+      "ownerPercent": 9.7,
+      "renterMedian": 880,
+      "renterPercent": 30.2
+    },
+    "4617050": {
+      "nonResponsePercent": 6.7,
+      "ownerMedian": 620,
+      "ownerPercent": 5.3,
+      "renterMedian": 770,
+      "renterPercent": 29.9
+    },
+    "4621045": {
+      "nonResponsePercent": 21.0,
+      "ownerMedian": 1060,
+      "ownerPercent": 5.1,
+      "renterMedian": 735,
+      "renterPercent": 21.7
+    },
+    "4622026": {
+      "nonResponsePercent": 13.5,
+      "ownerMedian": 1280,
+      "ownerPercent": 6.0,
+      "renterMedian": 1050,
+      "renterPercent": 23.3
+    },
+    "4623056": {
+      "nonResponsePercent": 6.4,
+      "ownerMedian": 870,
+      "ownerPercent": 0.0,
+      "renterMedian": 790,
+      "renterPercent": 6.8
+    },
+    "4701024": {
+      "nonResponsePercent": 3.7,
+      "ownerMedian": 1250,
+      "ownerPercent": 10.2,
+      "renterMedian": 950,
+      "renterPercent": 25.2
+    },
+    "4707039": {
+      "nonResponsePercent": 3.3,
+      "ownerMedian": 1030,
+      "ownerPercent": 9.9,
+      "renterMedian": 910,
+      "renterPercent": 35.1
+    },
+    "4708004": {
+      "nonResponsePercent": 3.2,
+      "ownerMedian": 1090,
+      "ownerPercent": 9.9,
+      "renterMedian": 860,
+      "renterPercent": 32.0
+    },
+    "4709012": {
+      "nonResponsePercent": 2.7,
+      "ownerMedian": 920,
+      "ownerPercent": 9.3,
+      "renterMedian": 950,
+      "renterPercent": 37.3
+    },
+    "4715066": {
+      "nonResponsePercent": 8.0,
+      "ownerMedian": 1130,
+      "ownerPercent": 9.8,
+      "renterMedian": 950,
+      "renterPercent": 31.3
+    },
+    "4716029": {
+      "nonResponsePercent": 4.2,
+      "ownerMedian": 1060,
+      "ownerPercent": 9.1,
+      "renterMedian": 900,
+      "renterPercent": 31.8
+    },
+    "4718041": {
+      "nonResponsePercent": 11.5,
+      "ownerMedian": 1350,
+      "ownerPercent": 9.0,
+      "renterMedian": 1000,
+      "renterPercent": 19.3
+    },
+    "4801006": {
+      "nonResponsePercent": 3.4,
+      "ownerMedian": 1090,
+      "ownerPercent": 12.8,
+      "renterMedian": 1050,
+      "renterPercent": 35.9
+    },
+    "4802012": {
+      "nonResponsePercent": 3.5,
+      "ownerMedian": 1330,
+      "ownerPercent": 13.2,
+      "renterMedian": 1130,
+      "renterPercent": 36.4
+    },
+    "4802034": {
+      "nonResponsePercent": 4.6,
+      "ownerMedian": 1300,
+      "ownerPercent": 11.7,
+      "renterMedian": 1050,
+      "renterPercent": 21.6
+    },
+    "4805026": {
+      "nonResponsePercent": 4.8,
+      "ownerMedian": 1110,
+      "ownerPercent": 13.8,
+      "renterMedian": 1000,
+      "renterPercent": 36.2
+    },
+    "4808011": {
+      "nonResponsePercent": 4.3,
+      "ownerMedian": 1500,
+      "ownerPercent": 14.1,
+      "renterMedian": 1160,
+      "renterPercent": 34.8
+    },
+    "4810011": {
+      "nonResponsePercent": 3.8,
+      "ownerMedian": 1210,
+      "ownerPercent": 12.7,
+      "renterMedian": 1080,
+      "renterPercent": 39.7
+    },
+    "4812002": {
+      "nonResponsePercent": 5.3,
+      "ownerMedian": 1780,
+      "ownerPercent": 12.6,
+      "renterMedian": 1190,
+      "renterPercent": 22.6
+    },
+    "4814019": {
+      "nonResponsePercent": 4.7,
+      "ownerMedian": 1450,
+      "ownerPercent": 12.4,
+      "renterMedian": 1170,
+      "renterPercent": 27.2
+    },
+    "4815023": {
+      "nonResponsePercent": 11.1,
+      "ownerMedian": 1500,
+      "ownerPercent": 19.0,
+      "renterMedian": 1760,
+      "renterPercent": 36.5
+    },
+    "4815033": {
+      "nonResponsePercent": 4.5,
+      "ownerMedian": 1330,
+      "ownerPercent": 13.1,
+      "renterMedian": 1220,
+      "renterPercent": 20.5
+    },
+    "4815035": {
+      "nonResponsePercent": 14.8,
+      "ownerMedian": 1820,
+      "ownerPercent": 22.0,
+      "renterMedian": 1500,
+      "renterPercent": 29.1
+    },
+    "4819012": {
+      "nonResponsePercent": 7.3,
+      "ownerMedian": 1880,
+      "ownerPercent": 16.1,
+      "renterMedian": 1400,
+      "renterPercent": 34.6
+    },
+    "5901012": {
+      "nonResponsePercent": 7.1,
+      "ownerMedian": 1290,
+      "ownerPercent": 8.0,
+      "renterMedian": 1100,
+      "renterPercent": 24.5
+    },
+    "5901022": {
+      "nonResponsePercent": 3.4,
+      "ownerMedian": 960,
+      "ownerPercent": 9.0,
+      "renterMedian": 980,
+      "renterPercent": 32.7
+    },
+    "5903015": {
+      "nonResponsePercent": 4.0,
+      "ownerMedian": 1160,
+      "ownerPercent": 15.4,
+      "renterMedian": 1130,
+      "renterPercent": 35.5
+    },
+    "5907041": {
+      "nonResponsePercent": 4.1,
+      "ownerMedian": 940,
+      "ownerPercent": 15.2,
+      "renterMedian": 1200,
+      "renterPercent": 44.2
+    },
+    "5921007": {
+      "nonResponsePercent": 3.9,
+      "ownerMedian": 1170,
+      "ownerPercent": 16.3,
+      "renterMedian": 1250,
+      "renterPercent": 40.7
+    },
+    "5921018": {
+      "nonResponsePercent": 2.1,
+      "ownerMedian": 740,
+      "ownerPercent": 13.2,
+      "renterMedian": 1300,
+      "renterPercent": 47.7
+    },
+    "5923008": {
+      "nonResponsePercent": 4.1,
+      "ownerMedian": 870,
+      "ownerPercent": 12.8,
+      "renterMedian": 950,
+      "renterPercent": 40.7
+    },
+    "5923019": {
+      "nonResponsePercent": 9.5,
+      "ownerMedian": 1470,
+      "ownerPercent": 25.6,
+      "renterMedian": 1200,
+      "renterPercent": 24.1
+    },
+    "5923025": {
+      "nonResponsePercent": 8.2,
+      "ownerMedian": 1820,
+      "ownerPercent": 21.0,
+      "renterMedian": 1220,
+      "renterPercent": 21.3
+    },
+    "5924034": {
+      "nonResponsePercent": 2.4,
+      "ownerMedian": 1050,
+      "ownerPercent": 14.6,
+      "renterMedian": 1170,
+      "renterPercent": 38.6
+    },
+    "5926010": {
+      "nonResponsePercent": 2.6,
+      "ownerMedian": 1040,
+      "ownerPercent": 16.0,
+      "renterMedian": 1230,
+      "renterPercent": 42.7
+    },
+    "5927008": {
+      "nonResponsePercent": 4.1,
+      "ownerMedian": 810,
+      "ownerPercent": 13.8,
+      "renterMedian": 960,
+      "renterPercent": 38.7
+    },
+    "5929011": {
+      "nonResponsePercent": 6.6,
+      "ownerMedian": 860,
+      "ownerPercent": 18.5,
+      "renterMedian": 1350,
+      "renterPercent": 36.5
+    },
+    "5931006": {
+      "nonResponsePercent": 12.0,
+      "ownerMedian": 2140,
+      "ownerPercent": 20.1,
+      "renterMedian": 1840,
+      "renterPercent": 38.0
+    },
+    "5931020": {
+      "nonResponsePercent": 17.4,
+      "ownerMedian": 1720,
+      "ownerPercent": 29.1,
+      "renterMedian": 1780,
+      "renterPercent": 40.9
+    },
+    "5933042": {
+      "nonResponsePercent": 3.5,
+      "ownerMedian": 1300,
+      "ownerPercent": 11.3,
+      "renterMedian": 1180,
+      "renterPercent": 36.9
+    },
+    "5937014": {
+      "nonResponsePercent": 4.0,
+      "ownerMedian": 1060,
+      "ownerPercent": 15.3,
+      "renterMedian": 1170,
+      "renterPercent": 42.0
+    },
+    "5939007": {
+      "nonResponsePercent": 4.6,
+      "ownerMedian": 1070,
+      "ownerPercent": 12.5,
+      "renterMedian": 1080,
+      "renterPercent": 25.2
+    },
+    "5939019": {
+      "nonResponsePercent": 8.8,
+      "ownerMedian": 1340,
+      "ownerPercent": 13.8,
+      "renterMedian": 1300,
+      "renterPercent": 29.0
+    },
+    "5939032": {
+      "nonResponsePercent": 3.1,
+      "ownerMedian": 830,
+      "ownerPercent": 12.3,
+      "renterMedian": 1010,
+      "renterPercent": 38.1
+    },
+    "5947012": {
+      "nonResponsePercent": 8.5,
+      "ownerMedian": 1190,
+      "ownerPercent": 8.5,
+      "renterMedian": 1080,
+      "renterPercent": 24.3
+    },
+    "5949011": {
+      "nonResponsePercent": 4.6,
+      "ownerMedian": 1170,
+      "ownerPercent": 11.2,
+      "renterMedian": 1000,
+      "renterPercent": 24.3
+    },
+    "5951043": {
+      "nonResponsePercent": 7.2,
+      "ownerMedian": 950,
+      "ownerPercent": 7.3,
+      "renterMedian": 1000,
+      "renterPercent": 24.3
+    },
+    "5953023": {
+      "nonResponsePercent": 5.1,
+      "ownerMedian": 1260,
+      "ownerPercent": 9.5,
+      "renterMedian": 1020,
+      "renterPercent": 29.1
+    },
+    "5955014": {
+      "nonResponsePercent": 5.9,
+      "ownerMedian": 1320,
+      "ownerPercent": 11.3,
+      "renterMedian": 1020,
+      "renterPercent": 28.6
+    },
+    "5955034": {
+      "nonResponsePercent": 6.5,
+      "ownerMedian": 1740,
+      "ownerPercent": 10.2,
+      "renterMedian": 1200,
+      "renterPercent": 25.0
+    },
+    "6001003": {
+      "nonResponsePercent": 29.7,
+      "ownerMedian": 810,
+      "ownerPercent": 9.6,
+      "renterMedian": 795,
+      "renterPercent": 13.0
+    },
+    "6001018": {
+      "nonResponsePercent": 20.9,
+      "ownerMedian": 765,
+      "ownerPercent": 7.5,
+      "renterMedian": 940,
+      "renterPercent": 14.3
+    },
+    "6001029": {
+      "nonResponsePercent": 16.6,
+      "ownerMedian": 1420,
+      "ownerPercent": 21.3,
+      "renterMedian": 800,
+      "renterPercent": 22.1
+    },
+    "6101017": {
+      "nonResponsePercent": 14.1,
+      "ownerMedian": 1820,
+      "ownerPercent": 9.5,
+      "renterMedian": 1410,
+      "renterPercent": 11.9
+    },
+    "6101036": {
+      "nonResponsePercent": 18.2,
+      "ownerMedian": 880,
+      "ownerPercent": 0.0,
+      "renterMedian": 628,
+      "renterPercent": 7.3
+    },
+    "6105001": {
+      "nonResponsePercent": 6.4,
+      "ownerMedian": 1160,
+      "ownerPercent": 7.3,
+      "renterMedian": 1200,
+      "renterPercent": 12.1
+    },
+    "6105016": {
+      "nonResponsePercent": 7.5,
+      "ownerMedian": 1470,
+      "ownerPercent": 8.9,
+      "renterMedian": 930,
+      "renterPercent": 13.0
+    },
+    "6204020": {
+      "nonResponsePercent": 51.8,
+      "ownerMedian": 795,
+      "ownerPercent": 0.0,
+      "renterMedian": 224,
+      "renterPercent": 4.5
+    },
+    "6205015": {
+      "nonResponsePercent": 19.6,
+      "ownerMedian": 790,
+      "ownerPercent": 8.0,
+      "renterMedian": 166,
+      "renterPercent": 2.0
+    },
+    "6205017": {
+      "nonResponsePercent": 15.4,
+      "ownerMedian": 1660,
+      "ownerPercent": 4.3,
+      "renterMedian": 1000,
+      "renterPercent": 5.9
+    },
+    "6208073": {
+      "nonResponsePercent": 11.6,
+      "ownerMedian": 1620,
+      "ownerPercent": 7.7,
+      "renterMedian": 452,
+      "renterPercent": 2.3
+    }
+  },
+  "released": "2022-09-21",
+  "retrieved": [
+    "2026-12-12"
+  ]
+}
