@@ -129,6 +129,8 @@ for (const [code, amounts] of Object.entries(provincial)) {
     }
   }
 }
+assert.equal(requiredGross(10453, 'ON', 2027), 187317);
+assert.equal(requiredGross(7317.47, 'YT', 2026), 118172);
 ok('provincial income tax and salary targets across 11 jurisdictions and two years');
 assert.deepEqual(payroll(50000, 'QC', 2026), {
   annual: 38824.16, monthly: 3235.35, pension: 2929.5, insurance: 650, parental: 215, federal: 3302.72, provincial: 4078.62,

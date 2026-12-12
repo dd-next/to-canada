@@ -136,5 +136,10 @@ export function requiredGross(monthly: number, code: ProvinceCode, year: TaxYear
     if (covers(mid)) high = mid;
     else low = mid + 1;
   }
+  // Rounded CRA bracket constants can briefly lower net pay at a threshold.
+  // Check the preceding whole dollars for an earlier qualifying salary.
+  for (let gross = Math.max(0, high - 10); gross < high; gross++) {
+    if (covers(gross)) return gross;
+  }
   return high;
 }
