@@ -2,7 +2,7 @@
 
 ## Community data · scope and remaining work
 
-The baseline is [#68](https://github.com/dd-next/to-canada/pull/68). [Implementation progress](IMPLEMENTATION_PROGRESS.md) records reviewed branches, checks, delivery and deployment. Follow each linked methods page for official tables, vintages and field definitions.
+All seven sections were published in [#76](https://github.com/dd-next/to-canada/pull/76) on December 12, 2026. [Production checks](IMPLEMENTATION_PROGRESS.md#publication-and-production-verification) include the subsequent automatic immigration update and PEI failure alert. The baseline is [#68](https://github.com/dd-next/to-canada/pull/68). [Implementation progress](IMPLEMENTATION_PROGRESS.md) records reviewed branches, checks, delivery and deployment. Follow each linked methods page for official tables, vintages and field definitions.
 
 | Stage | Previous coverage | New coverage and evidence | Limitations and next work |
 |---|---|---|---|

@@ -4,7 +4,7 @@
 
 The new baseline is [#68](https://github.com/dd-next/to-canada/pull/68) at `40c3aab2057b1149f2c041b854f8ce43b9724fdc`. No open pull requests at kickoff. Counted 31 original profiles and 112 additional municipalities with 143 distinct principal CSDs, 1,350 neighbourhoods in nine cities, 92 core metrics, 2,755 observations, 641 job listings from 26 employers, 459 Express Entry rounds and 234 source records. The registry identified 68 automated release checks, 15 fixed editions and 151 manual entries. The previous manual report listed 41 unreachable items.
 
-Each implementation has a separate branch, worktree, author checks and independent review. The integration branch is `community-data-release`. A check on an individual PR covers that branch against the common #68 baseline. The release check covers the combined tree, generated files and shared application paths. Each stage ships with the same release.
+Each implementation has a separate branch, worktree, author checks and independent review. The integration branch is `community-data-release`. A check on an individual PR covers that branch against the common #68 baseline. The release check covers the combined tree, generated files and shared application paths. The publication record below applies to every row.
 
 | Stage and branch | Reviewed tip | PR and validation | Review evidence |
 |---|---|---|---|
@@ -16,7 +16,17 @@ Each implementation has a separate branch, worktree, author checks and independe
 | 6 · `regional-healthcare` | `c74c0f4916705b71b9a1f56633753016e508f0c1` | [#71](https://github.com/dd-next/to-canada/pull/71) · [passed](https://github.com/dd-next/to-canada/actions/runs/48966074007) | Reconciled 143 geography links, 124 CIHI estimates and intervals, 48 wait and 79 supply rows, historic percentages and 430 hospital records. Python, model and eight browser routes passed. |
 | 7 · `source-refresh-reliability` | `6133e6a3ea01ee3e51b38c4ea9e550a5c1c87fe4` | [#72](https://github.com/dd-next/to-canada/pull/72) · [passed](https://github.com/dd-next/to-canada/actions/runs/48968730927) | Verified original registry statuses, 99 Halifax tracts, transit feeds, failure retention, all 26 employer boards and blocked PEI content. Rechecked source geography, workflow failure handling and the NOC CSV, including seven malformed copies and 12 monitor tests. Final registry counts appear below. |
 
-See the [current roadmap](EXPANSION_ROADMAP.md) for changes, coverage, source methods, exclusions and next checks. Each implementation was tested at 320, 390, 768 and 1,440 px, with TypeScript and a production build. Publication is pending the combined checks.
+See the [current roadmap](EXPANSION_ROADMAP.md) for changes, coverage, source methods, exclusions and next checks. Each implementation was tested at 320, 390, 768 and 1,440 px, with TypeScript and a production build.
+
+### Publication and production verification
+
+**All seven stages shipped together.** GitHub recorded each of the seven pull requests above as merged into `community-data-release`. [Release #76](https://github.com/dd-next/to-canada/pull/76) passed [final CI](https://github.com/dd-next/to-canada/actions/runs/48969543459) at `4b4302698335cb8a1260dfc84a0b6e7a09ba229c`. The independently reviewed tree was merged into main as [4d0d74b](https://github.com/dd-next/to-canada/commit/4d0d74b33b2c26436a45741a89c3e675c22357d4). The existing [GitHub Pages deployment](https://github.com/dd-next/to-canada/actions/runs/48969716673) succeeded on December 12, 2026.
+
+The automatic feed update [df137c9](https://github.com/dd-next/to-canada/commit/df137c9d0aedaab0a85106c6104ac072d67c4300) then changed only `public/data/updates.json`. The [refresh and validation](https://github.com/dd-next/to-canada/actions/runs/48969716683/job/150617513563) and [Pages publication](https://github.com/dd-next/to-canada/actions/runs/48969716683/job/150617960313) succeeded. The workflow ended with a [source failure notification](https://github.com/dd-next/to-canada/actions/runs/48969716683/job/150618027158). Six of seven official feeds responded. Prince Edward Island required browser verification on the Expression of Interest draw table. All 13 previous entries remain, with the last successful check at 17:27 UTC on December 8. No new draw result can be inferred. Check the official notice before relying on recent invitations.
+
+- Verified the published revision and JavaScript entry module against both main revisions above. Compared 17 served data files byte for byte with their matching Git versions on each publication. Both comparisons passed. Files included the manifest, sources, release and citation checks, vacancies, licensing, jobs, updates, places, metrics, observations and five Study datasets.
+- Chromium completed 112 route visits on the [live site](https://dd-next.github.io/to-canada/), 28 per width, plus dedicated registry checks for 376 sources. No failed application responses, console exceptions or document overflow were observed. Verified the PEI warning separately at 320 and 1,440 px, including the actual failed attempt time. The tests checked application routes and internal link targets. Access to third-party citations is reported separately.
+- Coverage limits remain as listed in the roadmap. A successful deployment does not resolve unavailable official records, missing requirements or incompatible geographies. For future work fetch main and compare it to [the deployed revision](https://dd-next.github.io/to-canada/revision.txt) before changing the snapshot.
 
 ### Combined application
 
