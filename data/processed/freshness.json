@@ -4,44 +4,44 @@
   "title": "Transit LRT Stations",
   "ourPeriod": "Dataset updated 2026-11-01",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-01",
+  "status": "newer_available",
+  "note": "Socrata lists an update on 2026-12-01. The stored release is dated 2026-11-01. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "calgary-f9wk-wej9",
   "title": "2021 Federal Census Population and Dwellings by Community",
   "ourPeriod": "2021",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2024-09-23",
+  "status": "current",
+  "note": "Socrata lists an update on 2024-09-23. The stored release is dated 2024-09-23. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "calgary-kami-qbfh",
   "title": "Parks Sites",
   "ourPeriod": "Dataset updated 2026-11-05",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-10",
+  "status": "newer_available",
+  "note": "Socrata lists an update on 2026-12-10. The stored release is dated 2026-11-05. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "calgary-msjx-5ygv",
   "title": "2021 Federal Census Families and Households by Community",
   "ourPeriod": "2021",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2024-09-26",
+  "status": "current",
+  "note": "Socrata lists an update on 2024-09-26. The stored release is dated 2024-09-26. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "cmhc-rms-2026",
@@ -57,7 +57,7 @@
  {
   "sourceId": "comm-kelowna",
   "title": "Immigration to Rural and Francophone Communities (FCIP) - Kelowna",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -68,7 +68,7 @@
  {
   "sourceId": "comm-sudbury",
   "title": "Greater Sudbury RCIP and FCIP (Invest Sudbury)",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -92,66 +92,66 @@
   "title": "2021 Federal Census: Neighbourhoods as of Official Census Day",
   "ourPeriod": "2021",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2023-06-23",
+  "status": "current",
+  "note": "Socrata lists an update on 2023-06-23. The stored release is dated 2023-06-23. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "edmonton-9325-erna",
   "title": "2021 Federal Census: 25% Data (Long Form)",
   "ourPeriod": "2021",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2023-10-26",
+  "status": "current",
+  "note": "Socrata lists an update on 2023-10-26. The stored release is dated 2023-10-26. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "edmonton-fhxi-cnhe",
   "title": "LRT Stations and Stops",
   "ourPeriod": "Dataset updated 2026-10-28",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-11-28",
+  "status": "newer_available",
+  "note": "Socrata lists an update on 2026-11-28. The stored release is dated 2026-10-28. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "edmonton-gdd9-eqv9",
   "title": "Parks",
   "ourPeriod": "Dataset updated 2026-11-02",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-07",
+  "status": "newer_available",
+  "note": "Socrata lists an update on 2026-12-07. The stored release is dated 2026-11-02. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "edmonton-rw8s-vqrs",
   "title": "2021 Federal Census: 100% Data (Short Form)",
   "ourPeriod": "2021",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2023-10-26",
+  "status": "current",
+  "note": "Socrata lists an update on 2023-10-26. The stored release is dated 2023-10-26. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "halifax-bus-stops",
   "title": "Bus Stops",
   "ourPeriod": "Dataset updated 2026-11-01",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-06",
+  "status": "newer_available",
+  "note": "Halifax lists an update on 2026-12-06. The stored release is dated 2026-11-01. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "halifax-census-2021-profile",
@@ -169,60 +169,60 @@
   "title": "Census 2021 Census Tracts",
   "ourPeriod": "2021",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2022-06-24",
+  "status": "current",
+  "note": "Halifax lists an update on 2022-06-24. The stored release is dated 2022-06-24. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "halifax-community-facilities",
   "title": "Building Symbols",
   "ourPeriod": "Dataset updated 2026-11-01",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-06",
+  "status": "newer_available",
+  "note": "Halifax lists an update on 2026-12-06. The stored release is dated 2026-11-01. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "halifax-community-locators",
   "title": "Community Boundaries",
   "ourPeriod": "Dataset updated 2026-11-01",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-06",
+  "status": "newer_available",
+  "note": "Halifax lists an update on 2026-12-06. The stored release is dated 2026-11-01. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "halifax-municipal-boundary-2021",
   "title": "Census 2021 Census Subdivisions",
   "ourPeriod": "2021",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2025-05-07",
+  "status": "current",
+  "note": "Halifax lists an update on 2025-05-07. The stored release is dated 2025-05-07. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "halifax-parks",
   "title": "HRM Parks",
   "ourPeriod": "Dataset updated 2026-11-01",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:22+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-06",
+  "status": "newer_available",
+  "note": "Halifax lists an update on 2026-12-06. The stored release is dated 2026-11-01. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "ircc-aip",
   "title": "Atlantic Immigration Program (and how-to-immigrate page)",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -288,7 +288,7 @@
  {
   "sourceId": "ircc-express-entry",
   "title": "Express Entry: Who can apply",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -299,7 +299,7 @@
  {
   "sourceId": "ircc-fcip",
   "title": "Francophone Community Immigration Pilot: overview and Who can apply",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -332,7 +332,7 @@
  {
   "sourceId": "ircc-newcomer-services",
   "title": "Find free newcomer services near you",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -354,7 +354,7 @@
  {
   "sourceId": "ircc-pnp",
   "title": "Immigrate as a provincial nominee",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -387,7 +387,7 @@
  {
   "sourceId": "ircc-pre-arrival",
   "title": "Pre-arrival services: Get help before you arrive in Canada",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -409,7 +409,7 @@
  {
   "sourceId": "ircc-rcip",
   "title": "Rural Community Immigration Pilot: overview and Who can apply",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -420,7 +420,7 @@
  {
   "sourceId": "ircc-rural-franco",
   "title": "Rural and Francophone Community Immigration pilots (participating communities)",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -627,9 +627,42 @@
   "lastSuccessfulCheckAt": null
  },
  {
+  "sourceId": "ottawa-ons-housing-2021",
+  "title": "Ottawa neighbourhoods · housing",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T08:22:46+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ottawa-ons-map",
+  "title": "Ottawa Neighbourhood Study map areas",
+  "ourPeriod": "ONS map accessed 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T08:22:46+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "ottawa-ons-people-2021",
+  "title": "Ottawa neighbourhoods · population and commuting",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-12T08:22:46+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
   "sourceId": "prog-ab",
   "title": "Alberta Advantage Immigration Program (AAIP) and application streams",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -640,7 +673,7 @@
  {
   "sourceId": "prog-bc",
   "title": "BC Provincial Nominee Program: program, Skills Immigration and invitations to apply",
-  "ourPeriod": "Page(s) read on 2026-11-04",
+  "ourPeriod": "Page(s) read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
@@ -763,11 +796,11 @@
   "title": "Lieux publics — library and community-centre points",
   "ourPeriod": "2026-11-06",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-11",
+  "status": "newer_available",
+  "note": "Quebec City lists an update on 2026-12-11. The stored release is dated 2026-11-06. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "quebec-city-profile-1-1",
@@ -1170,11 +1203,11 @@
   "title": "Quartiers — official neighbourhood boundaries",
   "ourPeriod": "Polygon extract 2026-11-01; June 2020 administrative definitions",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-06",
+  "status": "newer_available",
+  "note": "Quebec City lists an update on 2026-12-06. The stored release is dated 2026-11-01. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "quebec-city-rtc-gtfs",
@@ -1192,10 +1225,65 @@
   "title": "Lieux publics — school, dog and linear park sites only",
   "ourPeriod": "2026-11-06",
   "latestPeriod": null,
+  "latestRelease": "2026-12-11",
+  "status": "newer_available",
+  "note": "Quebec City lists an update on 2026-12-11. The stored release is dated 2026-11-06. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
+ },
+ {
+  "sourceId": "reg-ab-details",
+  "title": "Trades Qualifier – Work Experience Program Details",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ab-exams",
+  "title": "Trades Qualifier Exams",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ab-practical",
+  "title": "Trades with Practical Exams and Fees",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ab-qualifier",
+  "title": "Trades Qualifier – Work Experience Program",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ab-trades",
+  "title": "Compulsory Certification Trades",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1207,6 +1295,39 @@
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
   "checkedAt": "2026-12-12T05:29:23+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-bc-challenge",
+  "title": "Experienced Workers in STC Trades",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-bc-exams",
+  "title": "Exam Rewrites – Challenge Pathway",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-bc-trades",
+  "title": "Skilled Trades Certification (Compulsory Trades)",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T08:13:49+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -2072,66 +2193,66 @@
   "title": "Neighbourhoods — Neighbourhoods - 4326.geojson",
   "ourPeriod": "158-neighbourhood model introduced April 2021",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-11-24",
+  "status": "newer_available",
+  "note": "Toronto lists an update on 2026-11-24. The stored release is dated 2026-02-20. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "toronto-2021-neighbourhood-profiles",
   "title": "Neighbourhood Profiles — neighbourhood-profiles-2021-158-model",
   "ourPeriod": "2021",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2023-10-06",
+  "status": "current",
+  "note": "Toronto lists an update on 2023-10-06. The stored release is dated 2023-10-06. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "toronto-green-spaces",
   "title": "Green Spaces — Green Spaces - 4326.geojson",
   "ourPeriod": "Inventory updated 2026-11-03",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-11-24",
+  "status": "newer_available",
+  "note": "Toronto lists an update on 2026-11-24. The stored release is dated 2026-11-03. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "toronto-library-branches",
   "title": "Library Branch General Information — tpl-branch-general-information - 4326.geojson",
   "ourPeriod": "Inventory updated 2026-09-22",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-09-22",
+  "status": "current",
+  "note": "Toronto lists an update on 2026-09-22. The stored release is dated 2026-09-22. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "toronto-recreation-facilities",
   "title": "Parks and Recreation Facilities — Parks and Recreation Facilities - 4326.geojson",
   "ourPeriod": "Inventory updated 2026-11-01",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-01",
+  "status": "newer_available",
+  "note": "Toronto lists an update on 2026-12-01. The stored release is dated 2026-11-01. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "toronto-ttc-merged-gtfs",
   "title": "Merged GTFS - TTC Routes and Schedules — Complete GTFS",
   "ourPeriod": "2026-11-01 to 2026-12-19",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-11-04",
+  "status": "current",
+  "note": "Toronto lists an update on 2026-11-04. The stored release is dated 2026-11-04. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "vancouver-area-guide-downtown",
@@ -2248,66 +2369,66 @@
   "title": "Census local area profiles 2016",
   "ourPeriod": "2016",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2018-04-10",
+  "status": "current",
+  "note": "Vancouver lists an update on 2018-04-10. The stored release is dated 2018-04-10. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "vancouver-community-centres",
   "title": "Community centres",
   "ourPeriod": "Dataset modified 2020-11-19",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2020-11-19",
+  "status": "current",
+  "note": "Vancouver lists an update on 2020-11-19. The stored release is dated 2020-11-19. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "vancouver-libraries",
   "title": "Libraries",
   "ourPeriod": "Dataset modified 2020-11-19",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2020-11-19",
+  "status": "current",
+  "note": "Vancouver lists an update on 2020-11-19. The stored release is dated 2020-11-19. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "vancouver-local-area-boundary",
   "title": "Local area boundary",
   "ourPeriod": "Dataset modified 2023-06-24",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2023-06-24",
+  "status": "current",
+  "note": "Vancouver lists an update on 2023-06-24. The stored release is dated 2023-06-24. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "vancouver-parks-polygon-representation",
   "title": "Parks - polygon representation",
   "ourPeriod": "Dataset modified 2026-09-28",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-07",
+  "status": "newer_available",
+  "note": "Vancouver lists an update on 2026-12-07. The stored release is dated 2026-09-28. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "vancouver-rapid-transit-stations",
   "title": "Rapid transit stations",
   "ourPeriod": "Dataset modified 2023-02-22",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2023-02-22",
+  "status": "current",
+  "note": "Vancouver lists an update on 2023-02-22. The stored release is dated 2023-02-22. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "victoria-bc-transit-stops",
@@ -2391,44 +2512,44 @@
   "title": "Recreation Complex",
   "ourPeriod": "Dataset updated 2026-11-01",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-01",
+  "status": "newer_available",
+  "note": "Socrata lists an update on 2026-12-01. The stored release is dated 2026-11-01. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "winnipeg-bt47-pkkm",
   "title": "Library",
   "ourPeriod": "Dataset updated 2026-11-01",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-01",
+  "status": "newer_available",
+  "note": "Socrata lists an update on 2026-12-01. The stored release is dated 2026-11-01. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "winnipeg-ckim-fid6",
   "title": "Census Values",
   "ourPeriod": "2016",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2020-12-07",
+  "status": "current",
+  "note": "Socrata lists an update on 2020-12-07. The stored release is dated 2020-12-07. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "winnipeg-re9d-6c9j",
   "title": "Census Boundaries",
   "ourPeriod": "2016 census boundaries",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2021-03-16",
+  "status": "current",
+  "note": "Socrata lists an update on 2021-03-16. The stored release is dated 2021-03-16. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  },
  {
   "sourceId": "winnipeg-transit-gtfs",
@@ -2446,10 +2567,10 @@
   "title": "Parks and Open Space",
   "ourPeriod": "Dataset updated 2026-11-02",
   "latestPeriod": null,
-  "latestRelease": null,
-  "status": "manual_update_required",
-  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
-  "checkedAt": "2026-12-12T05:29:25+00:00",
-  "lastSuccessfulCheckAt": null
+  "latestRelease": "2026-12-07",
+  "status": "newer_available",
+  "note": "Socrata lists an update on 2026-12-07. The stored release is dated 2026-11-02. This check covers only the cited dataset and its release date.",
+  "checkedAt": "2026-12-12T08:13:46+00:00",
+  "lastSuccessfulCheckAt": "2026-12-12T08:13:46+00:00"
  }
 ]

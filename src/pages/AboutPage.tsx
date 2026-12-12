@@ -1,3 +1,4 @@
+import { municipalPlaces } from '../data/explorer';
 import { useCore } from '../data/core';
 import { PRODUCT } from '../config';
 import { ButtonLink } from '../components/ui/Button';
@@ -66,9 +67,8 @@ export default function AboutPage() {
           </h2>
           <div className="prose">
             <p>
-              An explorer, not an adviser. The map opens on {formatNumber(core.places.length)} metropolitan areas and larger towns, each measured the way its
-              statistical agency measures it. Pick a measure, add your occupation, and the colours, the ranking and the profile pages all follow from the same
-              published tables.
+              Explore {formatNumber(core.places.length)} multi-source profiles and {municipalPlaces.size} additional municipalities.
+              Compare their 2021 Census counts on the Municipal population layer. Other layers have narrower coverage.
             </p>
             <p>
               Colour classes are fixed across every place for a measure, so filtering to a region never quietly redraws the scale. Wages are the medians of people

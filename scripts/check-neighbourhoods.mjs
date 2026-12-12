@@ -6,7 +6,7 @@ import { buildSync } from 'esbuild';
 const { outputFiles } = buildSync({
   entryPoints: ['src/components/neighbourhoods/coverage.ts'], write: false, format: 'esm', platform: 'node',
 });
-const { censusFlagged, directoryRows, mapLabel, mapLayers } =
+const { censusFlagged, comparisonAreas, directoryRows, format, hasProfile, mapLabel, mapLayers } =
   await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
 
 const fixture = {
@@ -23,10 +23,27 @@ assert.equal(censusFlagged({ quality: { dataQualityFlag: '00000' } }), false);
 assert.equal(censusFlagged({ quality: { dataQualityFlag: '00010' } }), true);
 assert.equal(censusFlagged({ quality: { short_form_data_quality_flag: '1' } }), true);
 
+const first = { id: '01', metrics: { parks: { value: 0 } } };
+const second = { id: '02', metrics: { population: { value: 100 } } };
+const city = { neighbourhoods: [first, second, { id: '03', metrics: {} }] };
+const compare = query => comparisonAreas(city, new URLSearchParams(query));
+assert.deepEqual(compare('areaA=02&areaB=01'), [second, first]);
+assert.deepEqual(compare('areaA=01&areaB=01'), [first, undefined], 'ignore duplicate selection');
+assert.deepEqual(compare('areaA=unknown&areaB=02'), [undefined, second], 'retain valid area in its column');
+assert.deepEqual(compare('areaB=03'), [undefined, undefined], 'exclude boundary-only areas');
+assert.equal(format(0, { unit: 'percent' }), '0%');
+assert.equal(format(null, { unit: 'count' }), 'Not available');
+assert.equal(format(undefined, { unit: 'persons' }), 'Not available');
+assert.equal(format(1200, { unit: 'CAD_month' }), '$1,200/mo');
+
 let layers = 0;
 const path = 'public/data/neighbourhoods/';
 for (const file of readdirSync(path).filter(name => name.endsWith('.json'))) {
   const bundle = JSON.parse(readFileSync(path + file, 'utf8'));
+  const [a, b] = directoryRows(bundle, '').filter(hasProfile);
+  assert.ok(a && b, file + ' needs at least two profiles');
+  assert.deepEqual(comparisonAreas(bundle, new URLSearchParams({ areaA: b.id, areaB: a.id })), [b, a], file);
+  assert.ok(bundle.boundaryVintage && bundle.definitions.population.period, file + ' comparison dates');
   const keys = mapLayers(bundle);
   assert.equal(new Set(keys).size, keys.length);
   for (const [key, definition] of Object.entries(bundle.definitions)) {

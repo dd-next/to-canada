@@ -250,7 +250,7 @@ def main(places: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
     titles = {
         "98-10-0005-01": ("100% data.", ["Whole-CMA/CA 2021 and 2016 counts used as published."]),
         "98-10-0030-01": ("100% data; total gender and total age rows used; only used for Ottawa–Gatineau provincial parts (counts randomly rounded).", ["Used 2021 and 2016 counts; percent change computed as (2021-2016)/2016."]),
-        "98-10-0002-01": ("100% data; Iqaluit CSD row.", ["Used only for Iqaluit population."]),
+        "98-10-0002-01": ("Municipal population counts use 100% census data.", ["Match population counts by 2021 census subdivision identifier for Iqaluit, other principal municipalities and the supplementary directory."]),
         "98-10-0038-01": ("100% data.", ["Average household size computed as population in private dwellings / private dwellings occupied by usual residents."]),
         "98-10-0308-01": ("25% sample; rows: total age, total gender, count, total visible minority.", ["Immigrant share = Immigrants / Total; recent = 2016 to 2021 / Total."]),
         "98-10-0175-01": ("100% data excluding institutional residents. Total gender, age and mother tongue.", ["English knowledge = (English only + English and French) / Total. French knowledge = (French only + English and French) / Total; bilingual = English and French / Total."]),

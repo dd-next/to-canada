@@ -1,0 +1,172 @@
+{
+  "banff": {
+    "2024": 63.47,
+    "2025": 60.5,
+    "service": "Banff, Alberta, Royal Canadian Mounted Police, municipal [48731]"
+  },
+  "brooks": {
+    "2024": 86.78,
+    "2025": 83.59,
+    "service": "Brooks, Alberta, Royal Canadian Mounted Police, municipal [48708]"
+  },
+  "campbell-river": {
+    "2024": 164.82,
+    "2025": 140.13,
+    "service": "Campbell River, British Columbia, Royal Canadian Mounted Police, municipal [59891]"
+  },
+  "camrose": {
+    "2024": 92.96,
+    "2025": 91.16,
+    "service": "Camrose, Alberta, municipal [48015]"
+  },
+  "canmore": {
+    "2024": 43.73,
+    "2025": 46.85,
+    "service": "Canmore, Alberta, Royal Canadian Mounted Police, municipal [48729]"
+  },
+  "cold-lake": {
+    "2024": 181.7,
+    "2025": 186.25,
+    "service": "Cold Lake, Alberta, Royal Canadian Mounted Police, municipal [48797]"
+  },
+  "courtenay": {
+    "2024": 135.07,
+    "2025": 121.22,
+    "service": "Courtenay, British Columbia, Royal Canadian Mounted Police, municipal [59895]"
+  },
+  "cranbrook": {
+    "2024": 151.75,
+    "2025": 139.36,
+    "service": "Cranbrook, British Columbia, Royal Canadian Mounted Police, municipal [59792]"
+  },
+  "dawson-creek": {
+    "2024": 166.12,
+    "2025": 215.18,
+    "service": "Dawson Creek, British Columbia, Royal Canadian Mounted Police, municipal [59822]"
+  },
+  "drumheller": {
+    "2024": 90.08,
+    "2025": 92.5,
+    "service": "Drumheller, Alberta, Royal Canadian Mounted Police, municipal [48715]"
+  },
+  "fernie": {
+    "2024": 49.58,
+    "2025": 63.85,
+    "service": "Fernie, British Columbia, Royal Canadian Mounted Police, municipal [59043]"
+  },
+  "fort-st-john": {
+    "2024": 170.64,
+    "2025": 182.62,
+    "service": "Fort St John, British Columbia, Royal Canadian Mounted Police, municipal [59838]"
+  },
+  "grande-prairie": {
+    "2024": 143.98,
+    "2025": 143.2,
+    "service": "Grande Prairie, Alberta, Royal Canadian Mounted Police, municipal [48846]"
+  },
+  "hinton": {
+    "2024": 127.79,
+    "2025": 129.79,
+    "service": "Hinton, Alberta, Royal Canadian Mounted Police, municipal [48930]"
+  },
+  "kamloops": {
+    "2024": 138.2,
+    "2025": 134.03,
+    "service": "Kamloops, British Columbia, Royal Canadian Mounted Police, municipal [59763]"
+  },
+  "lethbridge": {
+    "2024": 117.35,
+    "2025": 123.85,
+    "service": "Lethbridge, Alberta, municipal [48054]"
+  },
+  "medicine-hat": {
+    "2024": 84.74,
+    "2025": 94.41,
+    "service": "Medicine Hat, Alberta, municipal [48062]"
+  },
+  "nanaimo": {
+    "2024": 115.18,
+    "2025": 113.61,
+    "service": "Nanaimo, British Columbia, Royal Canadian Mounted Police, municipal [59904]"
+  },
+  "nelson": {
+    "2024": 112.03,
+    "2025": 82.6,
+    "service": "Nelson, British Columbia, municipal [59011]"
+  },
+  "parksville": {
+    "2024": 98.67,
+    "2025": 102.79,
+    "service": "Parksville, British Columbia, Royal Canadian Mounted Police, municipal [59817]"
+  },
+  "penticton": {
+    "2024": 167.8,
+    "2025": 144.79,
+    "service": "Penticton, British Columbia, Royal Canadian Mounted Police, municipal [59737]"
+  },
+  "port-alberni": {
+    "2024": 176.25,
+    "2025": 206.0,
+    "service": "Port Alberni, British Columbia, Royal Canadian Mounted Police, municipal [59908]"
+  },
+  "powell-river": {
+    "2024": 114.88,
+    "2025": 98.26,
+    "service": "Powell River, British Columbia, Royal Canadian Mounted Police, municipal [59873]"
+  },
+  "prince-george": {
+    "2024": 200.69,
+    "2025": 193.75,
+    "service": "Prince George, British Columbia, Royal Canadian Mounted Police, municipal [59710]"
+  },
+  "prince-rupert": {
+    "2024": 171.48,
+    "2025": 165.62,
+    "service": "Prince Rupert, British Columbia, Royal Canadian Mounted Police, municipal [59854]"
+  },
+  "red-deer": {
+    "2024": 118.35,
+    "2025": 114.36,
+    "service": "Red Deer, Alberta, Royal Canadian Mounted Police, municipal [48882]"
+  },
+  "revelstoke": {
+    "2024": 80.39,
+    "2025": 72.35,
+    "service": "Revelstoke, British Columbia, Royal Canadian Mounted Police, municipal [59814]"
+  },
+  "salmon-arm": {
+    "2024": 96.68,
+    "2025": 77.57,
+    "service": "Salmon Arm, British Columbia, Royal Canadian Mounted Police, municipal [59776]"
+  },
+  "sechelt": {
+    "2024": 148.0,
+    "2025": 149.47,
+    "service": "Sechelt, British Columbia, Royal Canadian Mounted Police, municipal [59863]"
+  },
+  "smithers": {
+    "2024": 172.14,
+    "2025": 187.15,
+    "service": "Smithers, British Columbia, Royal Canadian Mounted Police, municipal [59866]"
+  },
+  "squamish": {
+    "2024": 66.5,
+    "2025": 64.79,
+    "service": "Squamish, British Columbia, Royal Canadian Mounted Police, municipal [59870]"
+  },
+  "terrace": {
+    "2024": 152.16,
+    "2025": 148.07,
+    "service": "Terrace, British Columbia, Royal Canadian Mounted Police, municipal [59861]"
+  },
+  "vernon": {
+    "2024": 142.47,
+    "2025": 133.93,
+    "service": "Vernon, British Columbia, Royal Canadian Mounted Police, municipal [59780]"
+  },
+  "whistler": {
+    "2024": 86.23,
+    "2025": 81.45,
+    "service": "Whistler, British Columbia, Royal Canadian Mounted Police, municipal [59784]"
+  }
+}

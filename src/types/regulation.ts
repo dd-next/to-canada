@@ -17,6 +17,14 @@ export interface RegulationRecord {
   regulator?: { name: string; url: string; notReadable?: boolean };
   protectedTitles?: string[];
   internationalRoute?: { summary: string; url: string };
+  tradeRoute?: {
+    rule: string;
+    recognition: string;
+    exams: string;
+    fees: string;
+    timing: string;
+    sources: { id: string; title: string; url: string; lastChecked: string }[];
+  };
   notes?: string;
   sourceId: string;
   sourceUrl: string;

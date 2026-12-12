@@ -5,6 +5,7 @@ export interface NumberFieldProps {
   label: ReactNode;
   hideLabel?: boolean;
   disabled?: boolean;
+  required?: boolean;
   /** Current valid value (null = nothing entered). */
   value: number | null;
   onChange: (v: number | null) => void;
@@ -20,7 +21,7 @@ export interface NumberFieldProps {
 /**
  * Canadian money input with English or French grouping and decimal separators.
  */
-export function NumberField({ label, hideLabel, disabled, value, onChange, roundDisplay, placeholder, hint, prefix = '$', className, badge }: NumberFieldProps) {
+export function NumberField({ label, hideLabel, disabled, required, value, onChange, roundDisplay, placeholder, hint, prefix = '$', className, badge }: NumberFieldProps) {
   const auto = useId();
   const id = `nf-${auto.replace(/:/g, '')}`;
   const [draft, setDraft] = useState<string | null>(null);
@@ -58,6 +59,7 @@ export function NumberField({ label, hideLabel, disabled, value, onChange, round
           id={id}
           type="text"
           disabled={disabled}
+          required={required}
           inputMode="decimal"
           autoComplete="off"
           value={shown}

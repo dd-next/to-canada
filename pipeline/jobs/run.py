@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timedelta
 import fcntl
 import html
 import json
@@ -16,7 +16,8 @@ import unicodedata
 
 PIPELINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PIPELINE))
-from jobs.employers import FIELDS, add_employer_feeds, configured_feeds, occupation_fields, still_open
+from jobs.employers import (FIELDS, RETENTION, add_employer_feeds, configured_feeds, occupation_fields,
+                            repeat_groups, still_open, valid_pay)
 from jobs.sources import (SOURCES, board_jobs, discover, greenhouse_detail, listing_description,
                           listing_fields, posted_date, safe_url)
 
@@ -158,12 +159,14 @@ def validate(data):
     if data["schemaVersion"] != 1 or set(data["sources"]) != set(all_sources):
         raise ValueError("Unknown jobs snapshot or source")
     fields = {key: label for key, label in FIELDS.items() if any(f.field == key for f in feeds)}
-    if data.get("fields", {}) != fields or data.get("internationalSearch", False) != any(f.field is None for f in feeds):
+    if data.get("fields", {}) != fields or data.get("internationalSearch", False) != any(f.international_only for f in feeds):
         raise ValueError("Unknown jobs field or applicant filter")
     checked = datetime.fromisoformat(data["checkedAt"])
     if checked.tzinfo is None or not isinstance(data["failedBoards"], list) or not isinstance(data["postings"], list):
         raise ValueError("Invalid jobs refresh metadata")
     seen = set()
+    urls = set()
+    repeats = repeat_groups(data["postings"])
     for source, (name, url) in all_sources.items():
         meta = data["sources"][source]
         if meta["name"] != name or meta["url"] != url or not isinstance(meta["available"], bool):
@@ -176,11 +179,11 @@ def validate(data):
         if data["sources"][feed.id]["field"] != feed.field:
             raise ValueError("Incorrect employer source field")
     for job in data["postings"]:
-        if (job["id"] in seen or not job["title"] or not job["employer"] or not job["location"]
+        if (job["id"] in seen or job["url"] in urls or not job["title"] or not job["employer"] or not job["location"]
                 or not safe_url(job["url"]) or not job["collections"]
                 or not set(job["collections"]) <= set(all_sources) or not isinstance(job["placeIds"], list)
                 or job["workplace"] not in (None, "Remote", "Hybrid", "On-site")
-                or datetime.fromisoformat(job["retrievedAt"]) > checked
+                or not timedelta(0) <= checked - datetime.fromisoformat(job["retrievedAt"]) < RETENTION
                 or not still_open(job.get("validThrough"), checked)):
             raise ValueError(f"Invalid job {job['id']}")
         if job.get("fields", []) != occupation_fields(job, data["sources"], fields):
@@ -191,8 +194,14 @@ def validate(data):
         if evidence is not None and (not data.get("internationalSearch") or job["retrievedAt"] != data["checkedAt"]
                 or not isinstance(evidence, dict) or not isinstance(evidence.get("quote"), str)
                 or not 12 <= len(evidence["quote"].strip()) <= 1200 or not safe_url(evidence["url"])
-                or not any(f.field is None and f.id in job["collections"] and data["sources"][f.id]["available"] for f in feeds)):
+                or not any(f.international_only and f.id in job["collections"] and data["sources"][f.id]["available"] for f in feeds)):
             raise ValueError(f"Unverified overseas recruitment on {job['id']}")
+        if "payCAD" in job and (not isinstance(job["payCAD"], list) or not job["payCAD"]
+                                or not all(valid_pay(item) for item in job["payCAD"])):
+            raise ValueError(f"Invalid salary on {job['id']}")
+        if job.get("repeatGroup") != repeats.get(job["id"]):
+            raise ValueError(f"Invalid repeat group on {job['id']}")
+        urls.add(job["url"])
         posted_date(job["postedDate"])
         seen.add(job["id"])
 

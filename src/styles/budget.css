@@ -147,6 +147,7 @@
   }
 }
 .budget .panel {
+  container-type: inline-size;
   display: grid;
   gap: var(--s-5);
   align-content: start;
@@ -163,11 +164,7 @@
 .budget__fields > :nth-child(5) {
   grid-column: auto;
 }
-@media (max-width: 639.98px) {
-  .budget__fields {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+
 .budget__sub {
   display: grid;
   gap: var(--s-3);
@@ -189,7 +186,8 @@
   gap: var(--s-3) var(--s-5);
   align-items: start;
 }
-@media (max-width: 639.98px) {
+@container (max-width: 540px) {
+  .budget__fields,
   .budget__lines {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -505,3 +503,35 @@
 }
 .bres .label, .bres__hint, .bres__note, .bres__empty { color: var(--on-dark-2); }
 .bres .badge { color: var(--ink); background: var(--paper-hi); }
+
+.budget__fields > .payroll {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.payroll select {
+  width: 100%;
+  min-height: var(--control-h);
+  padding-inline: var(--s-3);
+  border: var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--paper);
+}
+.payroll .btn { white-space: normal; height: auto; min-height: var(--control-h); }
+
+.budget__fields .seg__opt {
+  min-width: 0;
+  flex-basis: auto;
+}
+.budget__sub .seg__opt {
+  white-space: normal;
+}
+.bbar__table th {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 359.98px) {
+  .bres { padding-inline: var(--s-2); }
+  .bbar__table { font-size: var(--fs-xs); }
+  .bbar__table th, .bbar__table td { padding-inline: 2px; }
+}

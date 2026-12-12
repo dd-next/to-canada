@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useCore } from '../data/core';
+import { useExplorer } from '../data/explorer';
 import type { StudentBudgetData } from '../types/study-costs';
 import { studentRates } from '../components/budget/studentRates';
 import { useJSON } from '../data/useJSON';
@@ -30,7 +30,7 @@ const SUGGESTIONS: { label: string; ids: string[] }[] = [
   { label: 'Montréal · Ottawa · Québec City', ids: ['montreal', 'ottawa', 'quebec-city'] },
   { label: 'Kitchener-Waterloo · London · Windsor', ids: ['kitchener-waterloo', 'london', 'windsor'] },
 ];
-const STRIP_PREFERENCE = ['noc_wage', 'rent_share', 'rent_vacancy_rate', 'lfs_unemployment_rate', 'cost_mbm_total', 'cpi_rent_change_1y', 'imm_retention_5y'];
+const STRIP_PREFERENCE = ['municipal_population', 'noc_wage', 'rent_share', 'rent_vacancy_rate', 'lfs_unemployment_rate', 'cost_mbm_total', 'cpi_rent_change_1y', 'imm_retention_5y'];
 
 function pickStripMeasures(measures: Measure[], unit: string): Measure[] {
   const out: Measure[] = [];
@@ -56,7 +56,7 @@ function sharingPatch(params: URLSearchParams, encoded: URLSearchParams | null) 
 }
 
 export default function ComparePage() {
-  const core = useCore();
+  const core = useExplorer();
   const [params, updateUrl] = useUrlState();
   const validIds = useMemo(() => new Set(core.places.map((p) => p.id)), [core.places]);
   const tray = useCompareSelection('compare', validIds);
@@ -94,8 +94,18 @@ export default function ComparePage() {
   const favs = favourites.ids.filter((id) => validIds.has(id) && !tray.ids.includes(id));
 
   const shareScenario = urlScenario;
+  // A locally created link omits inactive alternatives. Keep them when returning to Budget.
+  const [sharedHere, setSharedHere] = useState(false);
+  const localScenario = sharedHere && shareScenario ? {
+    ...scenario,
+    rent: scenario.buying ? stored.rent : scenario.rent,
+    mbm: { ...stored.mbm, ...scenario.mbm },
+    user: { ...stored.user, ...scenario.user },
+    oneTime: { ...stored.oneTime, ...scenario.oneTime },
+  } : scenario;
   const toggleShare = (on: boolean) => {
-    if (!on && shareScenario) setScenario(() => scenario);
+    setSharedHere(on);
+    if (!on && shareScenario) setScenario(() => localScenario);
     updateUrl(sharingPatch(params, on ? encodeScenario(scenario, { placeIds: tray.ids }) : null));
   };
   useEffect(() => {
@@ -104,7 +114,7 @@ export default function ComparePage() {
     const patch = sharingPatch(params, encodeScenario(scenario, { placeIds: tray.ids }));
     if (Object.keys(patch).length) updateUrl(patch, { replace: true });
   }, [core.places.length, params, scenario, shareScenario, tray.ids, updateUrl]);
-  const budgetScenario = { ...scenario, placeId: selected[0]?.id ?? scenario.placeId };
+  const budgetScenario = { ...localScenario, placeId: selected[0]?.id ?? scenario.placeId };
   const budgetHref = `/budget?${publicBudgetParams(budgetScenario)}`;
 
   const suggestions = SUGGESTIONS.filter((s) => s.ids.every((id) => validIds.has(id)));
@@ -119,6 +129,7 @@ export default function ComparePage() {
           title="Side by side"
           dek="Line up to three places on rent, work, cost of living and more. Every value keeps its period and the geography it was measured for."
         />
+        <Link className="link" to="/find-my-city">Need a shortlist? Find My City →</Link>
       </header>
 
       <section className="cmp-controls" aria-label="Places and shared settings">
@@ -183,6 +194,7 @@ export default function ComparePage() {
           <strong>Budget scenario:</strong> {scenario.household} {scenario.household === 1 ? 'person' : 'people'} · take-home {scenario.income === null ? 'not entered' : `${formatCAD(scenario.income)}/mo`} · savings{' '}
           {scenario.savings === null ? 'not entered' : formatCAD(scenario.savings)}.{' '}
           {urlScenario ? 'These numbers came from the link you opened.' : 'Taken from your Budget page; they stay in this browser.'}{' '}
+          {scenario.buying && <span>Buying a home with the same costs in each city. </span>}
           {scenario.student && <span>Coming to study. </span>}
           <Link to={budgetHref} onClick={() => setScenario(() => budgetScenario)} className="link">
             Edit on Budget
@@ -225,7 +237,7 @@ export default function ComparePage() {
               Where they sit among all {core.places.length} places
             </h2>
             <p className="cmp-lede">
-              Faint dots are every place in the snapshot on one fixed scale; your places are the large coloured, labelled markers. Only matching local geographies, periods, units and methods are placed on the scale.
+              Faint dots show places with comparable data on one fixed scale. Your places are the large coloured, labelled markers. Only matching local geographies, periods, units and methods are placed on the scale.
             </p>
             <DotStrips measures={strips} selected={selected} />
           </section>
@@ -236,7 +248,7 @@ export default function ComparePage() {
             </h2>
             <p className="cmp-lede">
               Best and worst are marked only when every place has a comparable value — same period, same type of geography. Regional and province-wide values are labelled, and never ranked against local ones.
-              Budget rows are a scenario built from sourced rent and Statistics Canada’s cost benchmark, not a prediction.
+              Budget rows combine your household inputs with available regional benchmarks.
             </p>
             <CompareTable
               places={selected}

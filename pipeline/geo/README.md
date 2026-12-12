@@ -14,7 +14,7 @@ Needs `shapely` and `pyproj` (pip) besides pandas/requests, and `npx mapshaper` 
 ## Sources
 * `statcan-17-10-0148-01` and `statcan-17-10-0155-01` provide July 1 estimates for areas and principal municipalities respectively. The join uses the 2021 DGUID. Iqaluit uses the same municipal estimate for both displays. Preliminary years come from the publisher's metadata.
 * `statcan-cbf-2021` 2021 Census cartographic boundary files, read from the official StatCan GIS REST service (`geo.statcan.gc.ca/.../2021/Cartographic_boundary_files/MapServer`; layers PR, ER, CMA, PC, CSD) because `www12.statcan.gc.ca` file downloads return 403 to non-browser clients.
-* `statcan-98-10-0003-01` (CMA/CA -> CSD hierarchy, CSD populations), `-0005-01` (CMA/CA population 2021/2016), `-0030-01` (Ottawa–Gatineau provincial parts), `-0002-01` (Iqaluit CSD), `-0038-01` (household size), `-0308-01` (immigrant status), `-0175-01` (knowledge of official languages), `-0227-01` (language at home), `-0457-01` (commuting). Census of Population 2021, released 2022; long-form tables are 25% sample data.
+* `statcan-98-10-0003-01` (CMA/CA -> CSD hierarchy, CSD populations), `-0005-01` (CMA/CA population 2021/2016), `-0030-01` (Ottawa–Gatineau provincial parts), `-0002-01` (municipal populations including Iqaluit), `-0038-01` (household size), `-0308-01` (immigrant status), `-0175-01` (knowledge of official languages), `-0227-01` (language at home), `-0457-01` (commuting). Census of Population 2021, released 2022; long-form tables are 25% sample data.
 * `eccc-climate-normals-1991-2020`: ECCC Canadian Climate Normals 1991–2020 station pages and composite station inventory. The GeoMet API (`climate-normals`) and the datamart hold only 1981–2010, so the station pages (`results_1991_2020_e.html?stnID=&climate_id=…&autofwd=1`) are parsed.
 
 ## Method notes
@@ -31,3 +31,20 @@ Needs `shapely` and `pyproj` (pip) besides pandas/requests, and `npx mapshaper` 
 
 ## Limitations
 Area-wide (CMA/CA) shares, not city-proper; commuting reflects May 2021 pandemic conditions; station proxies; marker is a computed point; boundary geometry is simplified for display; gaps: Iqaluit census metrics other than population; precipitation/snowfall normals missing for Kelowna and Thunder Bay stations, annual snowfall missing for Québec City, Hamilton, Kitchener–Waterloo, London and Sherbrooke; Thunder Bay days above 30 °C missing.
+
+## Supplementary municipalities
+
+[The directory](../../src/data/municipalities.json) adds 112 municipalities to the 31 existing profiles. The selection covers every province and territory, with additional coverage of Vancouver Island, the Rockies, small communities and the North. The [principal municipality lookup](../../src/data/principal-populations.json) uses the same source for those 31 profiles, keyed by principal CSD identifier. For example, Kitchener represents only the municipality of Kitchener within Kitchener–Waterloo. The directory’s only population measure is the 2021 Census count for each census subdivision (CSD). Some municipal boundaries have changed since 2021. Keep these counts separate from metro populations and annual population estimates.
+
+Adapted from Statistics Canada under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence), retrieved December 12, 2026.
+
+- [Table 98-10-0002-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810000201) supplies the name and 2021 population. The table key is the prefix `2021A0005` followed by the seven-digit CSD identifier. Its first two digits identify the province or territory.
+- [2021 cartographic boundary files, layer 9](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/9) supply the CSD geometry, name and type. The [selection file](municipalities.csv) pins the identifier and expected type to distinguish places with the same name. The script projects generalized geometry to EPSG:3347, selects an interior point in the largest polygon and converts it to WGS84. These approximate map markers can be several kilometres from downtown. Statistics Canada does not publish these computed markers.
+
+Run separately from the regular area refresh with the pipeline dependencies installed. Downloads use the existing raw cache. The tests work offline.
+
+```sh
+python3 -I pipeline/geo/municipalities.py
+python3 -I pipeline/tests/test_municipalities.py
+git diff -- src/data/municipalities.json
+```

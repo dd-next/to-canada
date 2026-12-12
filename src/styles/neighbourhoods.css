@@ -104,3 +104,21 @@
   .hood-explorer__map { padding: var(--s-4); }
   .hood-results a { padding: var(--s-4); gap: var(--s-3); }
 }
+
+.hood-compare { border-top: var(--rule); padding: var(--s-5) 0; }
+.hood-compare h2 { font-size: var(--fs-lg); }
+.hood-compare p { margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--ink-2); max-width: none; }
+.hood-compare__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin: var(--s-4) 0; }
+.hood-compare table { width: 100%; table-layout: fixed; margin-top: var(--s-4); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.hood-compare th, .hood-compare td { padding: var(--s-3); text-align: left; border-bottom: var(--rule-hair); vertical-align: top; }
+.hood-compare thead th { position: sticky; top: var(--header-h); background: var(--paper-2); }
+.hood-compare tr > :first-child { width: 40%; }
+.hood-compare td { font-variant-numeric: tabular-nums; font-size: var(--fs-base); }
+.hood-compare small { display: block; font-weight: 400; color: var(--ink-2); font-size: var(--fs-xs); margin-top: var(--s-1); }
+@media (max-width: 640px) {
+  .hood-compare__fields { grid-template-columns: minmax(0, 1fr); }
+  .hood-compare th, .hood-compare td { padding: var(--s-3) var(--s-1); font-size: var(--fs-sm); }
+}
+@media (max-height: 600px) {
+  .hood-compare thead th { position: static; }
+}

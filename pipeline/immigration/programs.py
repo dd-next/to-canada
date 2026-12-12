@@ -1,5 +1,4 @@
-"""Program directory (ProgramRecord[]) and its source records. Every fact below was read from the cited official page on
-2026-11-04 (see README for pages that could not be read). No eligibility scoring; reference only."""
+"""Program directory (ProgramRecord[]) and its source records. See lastChecked and README for verification limits. No eligibility scoring; reference only."""
 from __future__ import annotations
 
 from common.fetch import now_iso
@@ -21,8 +20,8 @@ SOURCES = {
     "ircc-pnp": ("Immigrate as a provincial nominee", "Immigration, Refugees and Citizenship Canada", IC + "/provincial-nominees.html", None),
     "ircc-pnp-nonee": ("Provincial Nominee Program: Non-Express Entry process", "Immigration, Refugees and Citizenship Canada", IC + "/provincial-nominees/non-express-entry.html", "page dated 2026-06-05"),
     "ircc-aip": ("Atlantic Immigration Program (and how-to-immigrate page)", "Immigration, Refugees and Citizenship Canada", IC + "/atlantic-immigration.html", "page dated 2026-09-01"),
-    "ircc-rural-franco": ("Rural and Francophone Community Immigration pilots (participating communities)", "Immigration, Refugees and Citizenship Canada", IC + "/rural-franco-pilots.html", "page dated 2026-08-31"),
-    "ircc-rcip": ("Rural Community Immigration Pilot: overview and Who can apply", "Immigration, Refugees and Citizenship Canada", IC + "/rural-franco-pilots/rural-immigration.html", "pages dated 2026-04-30 / 2025-08-13"),
+    "ircc-rural-franco": ("Rural and Francophone Community Immigration pilots (participating communities)", "Immigration, Refugees and Citizenship Canada", IC + "/rural-franco-pilots.html", "page dated 2026-11-09"),
+    "ircc-rcip": ("Rural Community Immigration Pilot: overview and Who can apply", "Immigration, Refugees and Citizenship Canada", IC + "/rural-franco-pilots/rural-immigration.html", "Overview and eligibility pages dated 2026-11-09. The pilot closes January 1, 2027."),
     "ircc-fcip": ("Francophone Community Immigration Pilot: overview and Who can apply", "Immigration, Refugees and Citizenship Canada", IC + "/rural-franco-pilots/franco-immigration.html", "pages dated 2026-04-30 / 2025-08-13"),
     "ircc-caregivers": ("Caregivers (home care workers)", "Immigration, Refugees and Citizenship Canada", IC + "/caregivers.html", "page dated 2026-01-27"),
     "ircc-doctors": ("Live and work as a medical doctor in Canada", "Immigration, Refugees and Citizenship Canada", IC + "/medical-doctors.html", None),
@@ -32,8 +31,8 @@ SOURCES = {
     "ircc-pre-arrival": ("Pre-arrival services: Get help before you arrive in Canada", "Immigration, Refugees and Citizenship Canada", C + "/settle-canada/pre-arrival-services.html", "page dated 2026-03-05"),
     "ircc-newcomer-services": ("Find free newcomer services near you", "Immigration, Refugees and Citizenship Canada", "https://ircc.canada.ca/english/newcomers/services/index.asp", None),
     "ircc-settling": ("Settling in Canada (incl. Choose a city)", "Immigration, Refugees and Citizenship Canada", C + "/settle-canada.html", None),
-    "prog-ab": ("Alberta Advantage Immigration Program (AAIP) and application streams", "Government of Alberta", "https://www.alberta.ca/alberta-advantage-immigration-program", "AAIP updates listed up to 2026-08-12"),
-    "prog-bc": ("BC Provincial Nominee Program: program, Skills Immigration and invitations to apply", "Government of British Columbia (WelcomeBC)", "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program", "pages updated 2026-05-28 to 2026-10-29"),
+    "prog-ab": ("Alberta Advantage Immigration Program (AAIP) and application streams", "Government of Alberta", "https://www.alberta.ca/alberta-advantage-immigration-program", "Worker draws from the December 3, 2026 processing report. Individual streams link to the draw table."),
+    "prog-bc": ("BC Provincial Nominee Program: program, Skills Immigration and invitations to apply", "Government of British Columbia (WelcomeBC)", "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program", "Skills Immigration invitation table updated December 10, 2026."),
     "prog-mb": ("Manitoba Provincial Nominee Program (MPNP) and stream pages", "Government of Manitoba (Manitoba Immigration)", "https://immigratemanitoba.com/mpnp/", None),
     "prog-sk": ("Saskatchewan Immigrant Nominee Program (SINP): Browse SINP Programs", "Government of Saskatchewan", "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program", None),
     "prog-on": ("Ontario Immigrant Nominee Program (OINP) and Ontario Workforce Priority stream", "Government of Ontario", "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp", None),
@@ -50,6 +49,24 @@ PNP_PAGE = {  # province -> IRCC-linked owning page (from the IRCC provincial-no
 }
 
 
+# Retrieval times for the primary URLs. Individual program and local review dates
+# are recorded separately so a federal check never refreshes a community page.
+REVIEWED_SOURCES = {
+    "prog-ab": "2026-12-12T08:19:36+00:00",
+    "prog-bc": "2026-12-12T08:19:36+00:00",
+    "ircc-express-entry": "2026-12-12T08:19:36+00:00",
+    "ircc-pnp": "2026-12-12T08:19:36+00:00",
+    "ircc-pre-arrival": "2026-12-12T08:19:36+00:00",
+    "ircc-newcomer-services": "2026-12-12T08:19:37+00:00",
+    "ircc-rcip": "2026-12-12T08:02:38+00:00",
+    "ircc-fcip": "2026-12-12T08:02:38+00:00",
+    "ircc-rural-franco": "2026-12-12T08:02:42+00:00",
+    "ircc-aip": "2026-12-12T08:10:22+00:00",
+    "comm-sudbury": "2026-12-12T08:02:41+00:00",
+    "comm-kelowna": "2026-12-12T08:02:43+00:00",
+}
+
+
 def sources(retrieved: str) -> list[dict]:
     existing_path = PROCESSED / "immigration" / "sources.json"
     existing = {s["id"]: s for s in json.loads(existing_path.read_text())} if existing_path.exists() else {}
@@ -59,6 +76,9 @@ def sources(retrieved: str) -> list[dict]:
              "referencePeriod": f"Page(s) read on {FSTP_VERIFIED_DATE if sid == 'ircc-fstp' else VERIFIED_DATE}", "licence": "Government website content; reproduced here only as short factual paraphrases with a link to the original page",
              "attribution": f"Source: {pub}, {url}", "transformations": ["Text paraphrased factually; no scoring or eligibility judgement added."],
              "notes": [note] if note else [], "status": "ok"}
+        if sid in REVIEWED_SOURCES:
+            d["retrievedAt"] = max(d["retrievedAt"], REVIEWED_SOURCES[sid])
+            d["referencePeriod"] = f"Page(s) read on {REVIEWED_SOURCES[sid][:10]}"
         out.append(d)
     return out
 
@@ -87,6 +107,17 @@ def st(value, note, url):
     return {"value": value, "note": note, "sourceUrl": url}
 
 
+PILOT_EXPERIENCE = (
+    "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. "
+    "International graduates of a public post-secondary institution in the recommending community "
+    "may qualify for an exemption. Check the credential, residence, study and graduation date rules."
+)
+PILOT_LANGUAGE = {
+    "rcip": "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
+    "fcip": "Approved French test with at least NCLC 5 in each ability (reading, writing, listening and speaking).",
+}
+
+
 def build() -> list[dict]:
     R = []
     A = R.append
@@ -96,9 +127,10 @@ def build() -> list[dict]:
           "Online system IRCC uses to manage permanent residence applications from skilled workers under three programs; candidates in the pool are invited in rounds, highest-ranked first.",
           "Skilled workers and tradespeople, in Canada or abroad.", "Canada outside Quebec (Quebec selects its own skilled workers).",
           ["Manages three programs: Canadian Experience Class, Federal Skilled Worker Program, Federal Skilled Trades Program.",
-           "Candidates create a profile and enter the pool; IRCC invites the candidates with the most points in rounds.",
-           "A provincial nomination adds 600 points to an Express Entry profile (per IRCC's PNP page)."],
+           "IRCC ranks eligible candidates within each round. When candidates tie at the cutoff, the earlier Express Entry profile submission takes priority.",
+           "An Express Entry nomination adds 600 CRS points. You must qualify for both the provincial stream and a federal Express Entry program."],
           "varies", IC + "/express-entry.html", "ircc-express-entry", short="Express Entry",
+          status=st("intake_rounds", "IRCC holds general, program-specific and category-based rounds. Check which programs and categories each round covers.", IC + "/express-entry/rounds-invitations.html"),
           links=[("Who can apply", IC + "/express-entry/who-can-apply.html"), ("Immigrate as a provincial nominee", IC + "/provincial-nominees.html")]))
     A(rec("express-entry-cec", "Canadian Experience Class (Express Entry)", "federal", I, "federal_economic",
           "Express Entry program for skilled workers with eligible Canadian work experience.", "Workers with Canadian skilled work experience (NOC TEER 0-3).", "Canada outside Quebec.",
@@ -119,39 +151,47 @@ def build() -> list[dict]:
           "Lets provinces and territories nominate people with the skills, education and work experience to contribute to their economy who want to live there and become permanent residents.",
           "Workers, business people and others who want to live in a specific province or territory.", "All provinces and territories except Quebec and Nunavut (which have no PNP per IRCC).",
           ["Each province or territory sets its own streams and requirements and its own annual nomination numbers.",
-           "Two ways to apply: through Express Entry (nomination adds 600 points) or the non-Express Entry process; the province says which applies.",
+           "Check which process the province uses. Express Entry requires both provincial and federal program eligibility and adds 600 points for a nomination. Other streams use a separate federal application.",
            "IRCC makes the final permanent residence decision after the nomination."],
           "varies", IC + "/provincial-nominees.html", "ircc-pnp", short="PNP",
-          status=st("open", "IRCC's 'Non-Express Entry process' page shows 'Status Open' (page dated 2026-06-05).", IC + "/provincial-nominees/non-express-entry.html"),
           links=[("Express Entry process", IC + "/provincial-nominees/express-entry.html"), ("Non-Express Entry process", IC + "/provincial-nominees/non-express-entry.html")]))
     A(rec("aip", "Atlantic Immigration Program (AIP)", "federal", I, "atlantic",
           "Pathway to permanent residence for skilled foreign workers and international graduates who want to work and live in New Brunswick, Nova Scotia, Prince Edward Island or Newfoundland and Labrador; helps employers fill jobs they cannot fill locally.",
           "Skilled workers and recent graduates of recognized Atlantic post-secondary institutions, abroad or in Canada as temporary residents.", "NB, NS, PE and NL.",
-          ["Requires a job offer from an employer designated by the Atlantic province.",
-           "Candidate must be a recent graduate of a recognized post-secondary institution in Atlantic Canada or a skilled worker.",
+          ["Requires a full-time (at least 30 hours a week), non-seasonal offer from an employer designated by the Atlantic province. The job must last at least one year after permanent residence for TEER 0–3, or have no set end date for TEER 4.",
+           "Qualifying work experience is required unless an Atlantic graduate exemption applies. Check the education, language test and settlement funds requirements.",
            "Province issues an endorsement (after a settlement plan) before the permanent residence application to IRCC.",
            "Applicants may apply for a work permit while waiting if they have a qualifying job offer and a referral letter from the province."],
           "yes", IC + "/atlantic-immigration.html", "ircc-aip", short="AIP",
-          status=st("open", "IRCC's 'Immigrate through the Atlantic Immigration Program' page shows 'Status Open' (page dated 2026-06-22).", IC + "/atlantic-immigration/how-to-immigrate.html"),
-          links=[("How to immigrate (AIP)", IC + "/atlantic-immigration/how-to-immigrate.html"), ("Hire (employers)", IC + "/atlantic-immigration/hire-immigrant.html")]))
-    ropen = st("open", "IRCC's pilot page shows 'Status Open' (page dated 2026-04-30).", IC + "/rural-franco-pilots/rural-immigration.html")
+          status=st("open", "Federal applications are open. Check provincial endorsement availability separately.", IC + "/atlantic-immigration/how-to-immigrate.html"),
+          links=[("Provincial employer pages via IRCC", IC + "/atlantic-immigration/how-to-immigrate/job-offer.html"),
+                 ("Nova Scotia designated employers (PDF)", "https://liveinnovascotia.com/sites/default/files/2024-07/Designated_AIP_employers.pdf"),
+                 ("How to immigrate (AIP)", IC + "/atlantic-immigration/how-to-immigrate.html"), ("Hire (employers)", IC + "/atlantic-immigration/hire-immigrant.html")]))
+    ropen = st("open", "The pilot closes January 1, 2027. With a recommendation dated December 31, 2026 or earlier, apply for permanent residence before it expires. Without one, see the permanent program opening January 1, 2027.", IC + "/rural-franco-pilots/rural-immigration.html")
     A(rec("rcip", "Rural Community Immigration Pilot (RCIP)", "federal", I, "community_pilot",
           "Permanent residence for skilled workers who want to work and settle in rural and more remote communities; communities approve (designate) employers to hire for jobs they cannot fill locally.",
           "Skilled workers with a job offer in a participating community.", "14 participating communities across NS, ON, MB, SK, AB and BC (see community records).",
-          ["Valid job offer from a designated employer in the community.", "At least 1 year (1,560 hours) of related work experience in the past 3 years.",
-           "Approved language test; Canadian educational credential or foreign equivalent; proof of enough money to support yourself and your family.",
+          ["Valid job offer from a designated employer in the community. The employer submits the recommendation request. The community checks the offer and local priority sector or occupation.",
+           PILOT_EXPERIENCE, PILOT_LANGUAGE["rcip"], "Canadian educational credential or foreign equivalent; proof of enough money to support yourself and your family.",
            "Community-specific requirements and community recommendation also apply (published by each community)."],
           "yes", IC + "/rural-franco-pilots/rural-immigration.html", "ircc-rcip", short="RCIP", status=ropen,
-          links=[("Who can apply", IC + "/rural-franco-pilots/rural-immigration/eligibility.html"), ("Participating communities", IC + "/rural-franco-pilots.html")]))
+          links=[("Permanent Rural Community Immigration Program", IC + "/rural-franco-pilots/rural-immigration-program.html"),
+                 ("Who can apply", IC + "/rural-franco-pilots/rural-immigration/eligibility.html"),
+                 ("Graduate exemption", IC + "/rural-franco-pilots/rural-immigration/eligibility/work-experience.html"),
+                 ("Language requirements", IC + "/rural-franco-pilots/rural-immigration/eligibility/language-test.html"),
+                 ("Job offer and community recommendation", IC + "/rural-franco-pilots/rural-immigration/job-offer.html"), ("Participating communities", IC + "/rural-franco-pilots.html")]))
     A(rec("fcip", "Francophone Community Immigration Pilot (FCIP)", "federal", I, "community_pilot",
           "Permanent residence for skilled workers who want to work and settle in rural remote Francophone-minority communities; communities approve employers to hire for jobs they cannot fill locally.",
           "Skilled workers with a job offer in a participating Francophone-minority community.", "6 participating communities in NB, ON, MB and BC (see community records).",
-          ["Valid job offer from a designated employer in the community.", "At least 1 year (1,560 hours) of related work experience in the past 3 years.",
-           "Approved language test; Canadian educational credential or foreign equivalent; proof of enough money.",
-           "Community-specific requirements apply (for example, Kelowna's page states a French level of CLB 5)."],
+          ["Valid job offer from a designated employer in the community. The employer submits the recommendation request. The community checks the offer and local priority sector or occupation.",
+           PILOT_EXPERIENCE, PILOT_LANGUAGE["fcip"], "Canadian educational credential or foreign equivalent; proof of enough money.",
+           "A community recommendation is required. Check the local selection criteria."],
           "yes", IC + "/rural-franco-pilots/franco-immigration.html", "ircc-fcip", short="FCIP",
-          status=st("open", "IRCC's pilot page shows 'Status Open' (page dated 2026-04-30).", IC + "/rural-franco-pilots/franco-immigration.html"),
-          links=[("Who can apply", IC + "/rural-franco-pilots/franco-immigration/eligibility.html")]))
+          status=st("open", "Federal applications are open. Check recommendation intake with the Francophone community.", IC + "/rural-franco-pilots/franco-immigration.html"),
+          links=[("Who can apply", IC + "/rural-franco-pilots/franco-immigration/eligibility.html"),
+                 ("Graduate exemption", IC + "/rural-franco-pilots/franco-immigration/eligibility/work-experience.html"),
+                 ("Language requirements", IC + "/rural-franco-pilots/franco-immigration/eligibility/language-test.html"),
+                 ("Job offer and community recommendation", IC + "/rural-franco-pilots/franco-immigration/job-offer.html"), ("Participating communities", IC + "/rural-franco-pilots.html")]))
     A(rec("physicians-pathways", "Medical doctors: Express Entry category and PNP spaces", "federal", I, "federal_economic",
           "IRCC pathways to make permanent residence simpler for international medical doctors.", "Medical doctors, with or without Canadian work experience.", "Canada outside Quebec (provinces and territories nominate).",
           ["Express Entry category for medical doctors with at least 1 year of full-time Canadian work experience as a doctor in the last 3 years.",
@@ -211,35 +251,52 @@ def build() -> list[dict]:
           ["Details were not read; see the official pages."], "unknown", Q, "prog-qc"))
     # ------------------------------------------------------------ Alberta
     AB = "https://www.alberta.ca/aaip-application-streams"
+    AB_DRAWS = "https://www.alberta.ca/aaip-processing-information"
+    AB_EE = "https://www.alberta.ca/aaip-alberta-express-entry-stream"
+
+    def worker_draw(date, count, score, focus=""):
+        return st("intake_rounds", f"Alberta issued {count} invitations in its{focus} draw on {date}, 2026. "
+                  f"The lowest invited Worker Expression of Interest score was {score}. Other selection factors apply.", AB_DRAWS)
+
     A(rec("ab-aaip", "Alberta Advantage Immigration Program (AAIP)", "AB", "Government of Alberta (Opportunity Alberta)", "provincial_nominee",
           "Economic immigration program that nominates people for permanent residence in Alberta to fill job shortages or to buy or start a business.", "Workers and entrepreneurs.", "Alberta.",
           ["Four streams for workers (Tourism and Hospitality, Alberta Opportunity, Alberta Express Entry, Rural Renewal) and four for entrepreneurs (Rural Entrepreneur, Graduate Entrepreneur, Farm, Foreign Graduate Entrepreneur).",
            "Nominees must have skills to fill job shortages or plan to buy or start a business, and be able to provide for their families.",
-           "Most worker streams must meet Alberta job offer and employer requirements; IRCC makes the final decision."],
+           "Alberta draws from worker expressions of interest as needed. Selection depends on provincial priorities as well as the score. Check the job offer rules for your stream."],
           "varies", "https://www.alberta.ca/alberta-advantage-immigration-program", "prog-ab", short="AAIP",
-          links=[("Application streams", AB), ("Eligibility Explorer", "https://aaip.alberta.ca/eligibility-explorer")]))
+          links=[("Worker draws and processing", AB_DRAWS), ("Application streams", AB), ("Eligibility Explorer", "https://aaip.alberta.ca/eligibility-explorer")]))
     A(rec("ab-aaip-opportunity", "Alberta Opportunity Stream", "AB", "AAIP", "provincial_nominee", "Nomination for people already living and working in Alberta.", "Qualified candidates who live and work in Alberta.", "Alberta.",
-          ["Live and work in Alberta.", "Have a job offer from an Alberta employer."], "yes", AB, "prog-ab", parent="ab-aaip"))
+          ["Live and work in Alberta.", "Have a job offer from an Alberta employer."], "yes", AB, "prog-ab", parent="ab-aaip",
+          status=worker_draw("December 1", 480, 57)))
     A(rec("ab-aaip-tourism", "Tourism and Hospitality Stream", "AB", "AAIP", "provincial_nominee", "Nomination for tourism and hospitality workers already in Alberta.", "Candidates who live and work in Alberta in the sector.", "Alberta.",
-          ["Live and work in Alberta.", "Full-time job offer to continue working with an Alberta tourism and hospitality sector employer."], "yes", AB, "prog-ab", parent="ab-aaip"))
+          ["Live and work in Alberta.", "Full-time job offer to continue working with an Alberta tourism and hospitality sector employer."], "yes", AB, "prog-ab", parent="ab-aaip",
+          status=worker_draw("November 9", 20, 72)))
     A(rec("ab-aaip-express-entry", "Alberta Express Entry Stream", "AB", "AAIP", "provincial_nominee", "Invitations to apply for nomination for Express Entry candidates aligned with Alberta priorities.", "Candidates with profiles in the Express Entry pool.", "Alberta.",
-          ["Express Entry profile aligned with minimum requirements and provincial economic, sector and occupational priorities.", "Selected candidates are invited to apply; dedicated pathways exist for health care professionals, technology workers and police occupations."], "unknown", AB, "prog-ab", parent="ab-aaip"))
-    A(rec("ab-aaip-rural-renewal", "Rural Renewal Stream", "AB", "AAIP", "provincial_nominee", "Community-driven stream: communities apply to be designated, then endorse candidates.", "Temporary workers with a job offer in a designated Alberta community.", "Designated rural Alberta communities.",
-          ["Community must be designated before recruiting and endorsing candidates.", "Candidate needs a job offer from an Alberta employer in the designated community and an endorsement letter from the community."], "yes", AB, "prog-ab", parent="ab-aaip"))
+          ["At application and assessment, have an active federal Express Entry profile, qualify for a federal program and have at least 300 CRS points. Alberta scores worker expressions of interest separately.",
+           "Your primary occupation must match a pathway or provincial priority. Check the ineligible occupations list. You must intend and be able to live and work permanently in Alberta.",
+           "The health care, accelerated tech and law enforcement pathways have specific job offer rules. Check the criteria for your selection pathway."],
+          "varies", AB_EE, "prog-ab", parent="ab-aaip",
+          status=worker_draw("November 24", 437, 60, " Priority Sectors (General)"),
+          links=[("Pathway eligibility", AB_EE + "-eligibility")]))
+    A(rec("ab-aaip-rural-renewal", "Rural Renewal Stream", "AB", "AAIP", "provincial_nominee", "Community-driven stream: communities apply to be designated, then endorse candidates.", "Workers with a job offer in a designated Alberta community.", "Designated rural Alberta communities.",
+          ["Plan to live and work in the designated community. Applicants in Canada need a valid work permit.",
+           "Obtain a qualifying job offer and a community endorsement before submitting a Worker Expression of Interest. The endorsement is valid for one year and must still be valid at assessment."],
+          "yes", "https://www.alberta.ca/aaip-rural-renewal-stream-eligibility", "prog-ab", parent="ab-aaip",
+          status=worker_draw("November 6", 113, 51)))
     # ------------------------------------------------------------ BC
     BC = "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program"
     A(rec("bc-pnp", "BC Provincial Nominee Program (BC PNP)", "BC", "Government of British Columbia (BC PNP)", "provincial_nominee",
           "Economic immigration program offering a pathway to permanent residency for workers, entrepreneurs and businesses that meet B.C.'s labour market and economic development needs.", "Skilled workers, health authority workers, entrepreneurs and businesses.", "British Columbia.",
-          ["Two main pathways: Skills Immigration (workers) and Entrepreneur Immigration.", "Candidates register and are invited to apply in periodic rounds; invitation targets include priority groups such as health care and childcare.",
+          ["Two main pathways: Skills Immigration (workers) and Entrepreneur Immigration.", "Check whether your stream requires registration. Invited Skills Immigration registrants have up to 30 calendar days from invitation to submit a complete application.",
            "Application fee for workers: $1,750 CAD (registration has no fee), per the BC PNP page."], "varies", BC + "/the-bc-provincial-nominee-program", "prog-bc", short="BC PNP",
-          status=st("intake_rounds", "BC PNP 'Invitations to apply' page (last updated October 29, 2026): 'Periodically, the BC PNP invites candidates in its registration pool to apply to the program.'", BC + "/invitations-to-apply"),
+          status=st("intake_rounds", "On December 10, 2026, B.C. issued 395 High Economic Impact invitations with a minimum score of 123. Another 332 invitations used wage and occupation criteria, including at least $47 per hour and $92,000 per year.", BC + "/invitations-to-apply"),
           links=[("Invitations to apply", BC + "/invitations-to-apply"), ("Workers: Skills Immigration", "https://www.welcomebc.ca/immigrate-to-b-c/for-workers")]))
     SK_ = "https://www.welcomebc.ca/immigrate-to-b-c/for-workers"
     A(rec("bc-pnp-skilled-worker", "BC PNP Skills Immigration: Skilled Worker stream", "BC", "BC PNP", "provincial_nominee", "Nomination for workers with a job offer in B.C.", "Workers with a B.C. job offer in a NOC TEER 0-3 occupation.", "British Columbia.",
           ["Full-time, indeterminate job offer from an eligible B.C. employer, supported by an Employer Declaration Form.", "Minimum two years full-time-equivalent work experience; meet occupation education and licensing credentials.",
-           "Canadian Language Benchmark level 4; meet minimum wage and income requirements.", "Certain occupations (e.g. administrative assistants, retail sales supervisors) are listed as ineligible."], "yes", SK_, "prog-bc", parent="bc-pnp"))
+           "Canadian Language Benchmark level 4; meet minimum wage and income requirements.", "Check the ineligible occupations and exceptions in the Skills Immigration Program Guide. The Express Entry BC option requires a federal Express Entry profile."], "yes", SK_, "prog-bc", parent="bc-pnp"))
     A(rec("bc-pnp-health-authority", "BC PNP Skills Immigration: Health Authority stream", "BC", "BC PNP", "provincial_nominee", "Nomination for health workers employed by a B.C. health authority.", "Workers with a job offer from a B.C. health authority in an eligible occupation.", "British Columbia.",
-          ["Full-time, indeterminate job offer from a B.C. health authority employer, with an Employer Declaration Form.", "Meet work experience and education required by the BC PNP and the health authority; CLB level 4."], "yes", SK_, "prog-bc", parent="bc-pnp"))
+          ["Full-time, indeterminate job offer from a B.C. health authority employer, with an Employer Declaration Form.", "Meet experience, education, wage and income requirements and CLB 4. Check the program guide for exceptions. Confirm support from authorized health authority personnel before applying."], "yes", SK_, "prog-bc", parent="bc-pnp"))
     # ------------------------------------------------------------ Manitoba
     MB = "https://immigratemanitoba.com/mpnp/"
     A(rec("mb-mpnp", "Manitoba Provincial Nominee Program (MPNP)", "MB", "Manitoba Immigration", "provincial_nominee", "Economic immigration program that selects and nominates people whose skills match Manitoba's labour market and community needs.", "Skilled workers, Manitoba graduates, investors and entrepreneurs.", "Manitoba.",
@@ -311,7 +368,8 @@ def build() -> list[dict]:
             extra = ["Sudbury's page: delivered by the City of Greater Sudbury Economic Development; employers are expected to look locally before recruiting foreign nationals; approved candidates can apply for PR and an LMIA-exempt work permit."]
         area = nm if nm.lower().endswith(" and area") else nm + " and area"
         A(rec(f"rcip-{cid}", f"RCIP - {nm}", pr, f"{nm} community organization (RCIP)", "community_pilot", f"Community recommendation and employer designation for the Rural Community Immigration Pilot in {nm}.", "Skilled workers with a job offer from a designated employer in the community.", f"{area} (boundary map on IRCC's page).",
-              ["Pilot-wide conditions apply (see RCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds."] + extra + ["Community-specific requirements are published on the community's own website."],
+              ["The RCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+               PILOT_EXPERIENCE, PILOT_LANGUAGE["rcip"]] + extra + ["Community-specific requirements are published on the community's own website."],
               "yes", url, src, parent="rcip", placeIds=pl, links=[("IRCC participating communities", IC + "/rural-franco-pilots.html")]))
     F_COMM = [("acadian-peninsula", "Acadian Peninsula", "NB", [], "https://inspirepeninsuleacadienne.ca/programme-pilote-immigration-communautes-francophones/"),
               ("sudbury", "Greater Sudbury", "ON", ["sudbury"], "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/"), ("timmins", "Timmins", "ON", [], "https://timminsedc.com/immigration/"),
@@ -324,24 +382,103 @@ def build() -> list[dict]:
             extra = ["Sudbury's page: the FCIP is delivered by the City of Greater Sudbury Economic Development together with the RCIP."]
         if cid == "kelowna":
             src = "comm-kelowna"
-            extra = ["Kelowna's page (SDECB): French level of CLB 5; diploma equivalent or superior to a Canadian high school diploma; eligible-profession experience; intention to settle in Kelowna; bona fide job offer from a designated employer; referral from SDECB before the IRCC application."]
+            extra = ["Kelowna's page (SDECB): diploma equivalent or superior to a Canadian high school diploma; eligible-profession experience; intention to settle in Kelowna; bona fide job offer from a designated employer; referral from SDECB before the IRCC application."]
         A(rec(f"fcip-{cid}", f"FCIP - {nm}", pr, f"{nm} community organization (FCIP)", "community_pilot", f"Community recommendation and employer designation for the Francophone Community Immigration Pilot in {nm}.", "Skilled workers with a job offer from a designated employer in the community.", f"{nm} and area (boundary map on IRCC's page).",
-              ["Pilot-wide conditions apply (see FCIP record): designated-employer job offer, 1,560 hours related experience in 3 years, language test, education, funds."] + extra + ["Community-specific requirements are published on the community's own website."],
+              ["The FCIP requires a designated-employer job offer, community recommendation, education and settlement funds.",
+               PILOT_EXPERIENCE, PILOT_LANGUAGE["fcip"]] + extra + ["Community-specific requirements are published on the community's own website."],
               "yes", url, src, parent="fcip", placeIds=pl, links=[("IRCC participating communities", IC + "/rural-franco-pilots.html")]))
     # ------------------------------------------------------------ newcomer support
-    A(rec("ircc-pre-arrival", "IRCC free pre-arrival services", "federal", I, "pre_arrival", "Free online services to prepare for the move and adapt to life in Canada while still in the home country; once in Canada they connect newcomers to local organizations.", "Prospective and approved immigrants, before arriving in Canada.", "Canada (delivered online).",
-          ["Free of charge, per IRCC."], "not_applicable", C + "/settle-canada/pre-arrival-services.html", "ircc-pre-arrival", short="Pre-arrival services"))
+    A(rec("ircc-pre-arrival", "IRCC free pre-arrival services", "federal", I, "pre_arrival", "Free online services to prepare for the move and adapt to life in Canada while still in the home country; once in Canada they connect newcomers to local organizations.", "People outside Canada whose permanent residence application IRCC has approved.", "Canada (delivered online).",
+          ["Have one of the documents listed by IRCC, such as a confirmation of permanent residence or a letter confirming pre-arrival eligibility.",
+           "Visitors, international students and workers coming temporarily cannot use this service."],
+          "not_applicable", C + "/settle-canada/pre-arrival-services.html", "ircc-pre-arrival", short="Pre-arrival services",
+          links=[("Eligibility and accepted documents", C + "/settle-canada/pre-arrival-services/eligibility.html")]))
     quebec_support = ("Integration support in Quebec", "https://www.quebec.ca/en/immigration/settle-and-integrate-in-quebec")
     A(rec("ircc-newcomer-services", "Find free newcomer services near you (IRCC service finder)", "federal", I, "settlement_support", "Search tool for IRCC-funded settlement services (language, employment, community connections) by postal code, city or province.", "Eligible permanent residents, approved PR applicants, protected persons and certain temporary residents.", "Canada outside Quebec (the finder does not include Quebec providers).",
           ["Eligible groups include permanent residents (including resettled refugees), successful PR applicants approved in principle, protected persons, and temporary residents in certain programs (e.g. the AIP).",
-           "IRCC notice: starting April 1, 2026, economic class permanent residents can access newcomer services for a limited time.", "In Quebec, use Quebec's integration support services instead."], "not_applicable", "https://ircc.canada.ca/english/newcomers/services/index.asp", "ircc-newcomer-services",
-          links=[quebec_support]))
+           "For economic class residents, check the date you became a permanent resident on your confirmation document. Access ended April 1, 2026 for those who became permanent residents on or before April 1, 2020.",
+           "IRCC allows up to six years from permanent residence for dates from April 2, 2020 through March 31, 2027, and five years for dates from April 1, 2027. These limits cover economic class applicants and family members on the same application.",
+           "In IRCC’s example, someone who became an economic class permanent resident on June 21, 2021 can use services through June 30, 2027.",
+           "These time limits do not apply to other classes of permanent residents. Access ends on Canadian citizenship. Ask a provider to confirm your end date.", "In Quebec, use Quebec's integration support services instead."], "not_applicable", "https://ircc.canada.ca/english/newcomers/services/index.asp", "ircc-newcomer-services",
+          links=[("Eligibility dates and examples", C + "/settle-canada/newcomer-services/eligibility.html"), quebec_support]))
     A(rec("ircc-settling-in-canada", "Settling in Canada (IRCC guide, incl. Choose a city)", "federal", I, "settlement_support", "IRCC information hub for newcomers: choosing a city, preparing financially, provinces and territories, credentials, job search, language and driving.", "Newcomers and prospective newcomers.", "Canada.",
           ["Includes a 'Choose a city' page on city size, community diversity and francophone communities."], "not_applicable", C + "/settle-canada.html", "ircc-settling",
           links=[("Choose a city", C + "/settle-canada/choose-city.html"), quebec_support]))
     for r in R:
         if r["id"] in ("qc-peq", "nt-nwtnp", "ns-nsnp", "start-up-visa", "self-employed-persons", "pnp-overview", "aip", "rcip", "fcip", "bc-pnp", "on-oinp-workforce-priority", "on-oinp-previous-streams", "nb-pnp"):
             r["lastChecked"] = "2026-11-05"
-            if r.get("status"):
-                pass
+        apply_review(r)
     return R
+
+
+# Official map links copied from IRCC's participating communities page on 2026-12-12.
+# Keep the map viewport intact. It identifies the community, not a census area.
+BOUNDARIES = {
+    "rcip-pictou": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=45.57992000000006%2C-62.65305&z=10",
+    "rcip-north-bay": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=46.14576000000001%2C-79.38053&z=8",
+    "rcip-sudbury": "https://www.google.com/maps/d/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=46.412539239533174%2C-80.86227684570312&z=7",
+    "rcip-timmins": "https://www.google.com/maps/d/u/0/viewer?ll=48.840049999999984%2C-81.43760000000002&z=8&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE",
+    "rcip-sault-ste-marie": "https://www.google.com/maps/d/u/0/viewer?ll=46.54846%2C-84.25018&z=10&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE",
+    "rcip-thunder-bay": "https://www.google.com/maps/d/u/0/viewer?ll=48.37472000000003%2C-89.27537&z=9&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE",
+    "rcip-steinbach": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.36050000000005%2C-96.10829&z=10",
+    "rcip-altona-rhineland": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.123580000000004%2C-97.66563999999998&z=11",
+    "rcip-brandon": "https://www.google.com/maps/d/u/0/viewer?ll=49.83800000000001%2C-99.96090000000001&z=10&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE",
+    "rcip-moose-jaw": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=50.226830000000035%2C-106.10696999999999&z=9",
+    "rcip-claresholm": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.92839266109565%2C-113.12633946529051&z=9",
+    "rcip-west-kootenay": "https://www.google.com/maps/d/u/0/viewer?ll=49.75329000000002%2C-117.52695&z=8&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE",
+    "rcip-north-okanagan-shuswap": "https://www.google.com/maps/d/u/0/viewer?ll=50.690460000000016%2C-118.89964&z=9&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE",
+    "rcip-peace-liard": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=57.96990000000002%2C-123.39098000000001&z=6",
+    "fcip-acadian-peninsula": "https://www.google.com/maps/d/u/0/viewer?ll=47.61057%2C-64.99064&z=10&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE",
+    "fcip-sudbury": "https://www.google.com/maps/d/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=46.412539239533174%2C-80.86227684570312&z=7",
+    "fcip-timmins": "https://www.google.com/maps/d/u/0/viewer?ll=48.840049999999984%2C-81.43760000000002&z=8&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE",
+    "fcip-superior-east": "https://www.google.com/maps/d/u/0/viewer?ll=48.5423%2C-84.72259000000001&z=9&mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE",
+    "fcip-st-pierre-jolys": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.42718000000002%2C-96.96678&z=12",
+    "fcip-kelowna": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.892770000000034%2C-119.5141&z=11"
+}
+TIMMINS_LIST = "https://timminsedc.com/wp-content/uploads/2026/10/Designated-Employer-List-Timmins-Regional-RCIP-FCIP.pdf"
+EMPLOYER_LISTS = {
+    "rcip-north-bay": ("Designated employers", "https://nbrcip.ca/designated-employers/"),
+    "rcip-timmins": ("Designated employers for one or both pilots (PDF)", TIMMINS_LIST),
+    "fcip-timmins": ("Designated employers for one or both pilots (PDF)", TIMMINS_LIST),
+    "rcip-altona-rhineland": ("Designated employers", "https://ared-rpga.com/immigration/rcip-employers/"),
+    "rcip-sault-ste-marie": ("Designated employers", "https://welcometossm.com/designated-employers/"),
+    "rcip-moose-jaw": ("Designated employers (PDF)", "https://rcip.mjchamber.com/wp-content/uploads/2026/08/designated-employer-list-AUG-26.pdf"),
+    "fcip-acadian-peninsula": ("Designated employers (French PDF)", "https://inspirepeninsuleacadienne.ca/wp-content/uploads/2026/11/Liste-des-employeurs-designes-PPICF-19-novembre-2026.pdf"),
+}
+LOCAL_CLOSURES = {
+    "rcip-claresholm": "Claresholm closed its 2026 intake after issuing all allocations.",
+    "rcip-sault-ste-marie": "Sault Ste. Marie says its next intake will be in 2027.",
+    "rcip-thunder-bay": "Thunder Bay filled its 2026 allocation for community recommendations.",
+    "rcip-west-kootenay": "September was the last community recommendation intake for 2026. Dates for 2027 were pending.",
+    "rcip-sudbury": "Sudbury assigned all 2026 rural recommendations. The Francophone pilot has separate rules.",
+}
+REVIEWED = {
+    "express-entry", "express-entry-cec", "express-entry-fswp", "ircc-pre-arrival", "ircc-newcomer-services",
+    "bc-pnp", "bc-pnp-skilled-worker", "bc-pnp-health-authority",
+    "ab-aaip", "ab-aaip-opportunity", "ab-aaip-express-entry", "ab-aaip-tourism", "ab-aaip-rural-renewal",
+    "rcip", "fcip", "aip", "pnp-overview", "hcw-pilots", "agri-food-pilot", "rnip",
+    "tr-pr-pathway", "start-up-visa", "self-employed-persons", "fcip-kelowna",
+    "fcip-sudbury", *LOCAL_CLOSURES, *EMPLOYER_LISTS,
+}
+
+
+def apply_review(record):
+    """Keep original dates for records with only IRCC map confirmation."""
+    key = record["id"]
+    if key in REVIEWED:
+        record["lastChecked"] = "2026-12-12"
+    if key in LOCAL_CLOSURES:
+        record["status"] = st("closed", LOCAL_CLOSURES[key], record["officialUrl"])
+    if key in BOUNDARIES:
+        record["links"].insert(0, {"label": "Community boundary map", "url": BOUNDARIES[key]})
+    if key in EMPLOYER_LISTS:
+        label, url = EMPLOYER_LISTS[key]
+        record["links"].insert(0, {"label": label, "url": url})
+    if key in ("rcip-sudbury", "fcip-sudbury"):
+        record["purpose"] += " See Designated Employers on the official page. Check the list for " + record["parentId"].upper() + "."
+    elif key == "rcip-claresholm":
+        record["purpose"] += " The official page lists designated employers as of June 30, 2025. Confirm designation before applying."
+    elif key == "fcip-kelowna":
+        record["purpose"] += " Use the dedicated recruitment page linked by SDECB. Direct employer contact can prevent a recommendation."
+    elif key == "aip":
+        record["purpose"] += " Only the Nova Scotia list was verified here. For NB, NL and PE, follow IRCC’s provincial links to check designation."

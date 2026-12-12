@@ -12,6 +12,7 @@ from the published manifest, and each city bundle is loaded on demand.
 | Victoria | 10 | 2021 custom census; eight neighbourhoods plus two combined comparison areas that retain both sides of the 2022 transfers | Census housing/households, parks, bus-stop proximity and public facilities; combined-area medians stay missing |
 | Winnipeg | 194 | Exact 2016 census/neighbourhood-boundary pair; private-household population | Parks/open space, scheduled bus-stop proximity, libraries and recreation facilities; ambiguous zero shelter costs stay unavailable |
 | Québec City | 35 | 2021 census in the City's October 2026 quartier profiles; June 2020 geography with documented later name changes | Published housing shares, school/dog/linear park locations, RTC bus stops and mapped facilities; low-rise apartments are a separate measure |
+| [Ottawa](neighbourhoods/ottawa.md) | 116 | 2021 Census on Ottawa Neighbourhood Study map areas | Immigration, tenant costs, crowding and commuting. No park or station inventory |
 | Edmonton | 403 | 2021 census-day boundaries | Census households/housing/commuting, parks, LRT |
 | Calgary | 313 | 2021 census on the publisher's 2022 communities; private-household population | Census households, park sites, LRT |
 

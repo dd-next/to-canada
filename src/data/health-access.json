@@ -1,0 +1,248 @@
+{
+  "AB": {
+    "CT": {
+      "exception": "Includes all screening.",
+      "median": 32.0,
+      "p90": 143.0
+    },
+    "MRI": {
+      "exception": "Includes all screening.",
+      "median": 72.0,
+      "p90": 220.0
+    },
+    "difficulty": {
+      "high": 39.3,
+      "low": 35.7,
+      "value": 37.5
+    },
+    "provider": {
+      "high": 85.0,
+      "low": 82.2,
+      "value": 83.7
+    },
+    "unmet": {
+      "high": 20.8,
+      "low": 17.8,
+      "value": 19.3
+    }
+  },
+  "BC": {
+    "CT": {
+      "exception": "Excludes inpatients and external referrals.",
+      "median": 28.0,
+      "p90": 243.0
+    },
+    "MRI": {
+      "exception": "Excludes inpatients and external referrals.",
+      "median": 89.0,
+      "p90": 240.0
+    },
+    "difficulty": {
+      "high": 46.6,
+      "low": 42.5,
+      "value": 44.6
+    },
+    "provider": {
+      "high": 81.8,
+      "low": 78.6,
+      "value": 80.2
+    },
+    "unmet": {
+      "high": 27.4,
+      "low": 23.9,
+      "value": 25.6
+    }
+  },
+  "MB": {
+    "CT": {
+      "exception": "Includes Priority 4 patients only.",
+      "median": 60.0,
+      "p90": 236.0
+    },
+    "MRI": {
+      "exception": "Includes Priority 4 patients only. The data may include some routine follow-up scans.",
+      "median": 151.0,
+      "p90": 360.0
+    },
+    "difficulty": {
+      "high": 36.7,
+      "low": 32.6,
+      "value": 34.6
+    },
+    "provider": {
+      "high": 84.0,
+      "low": 80.5,
+      "value": 82.3
+    },
+    "unmet": {
+      "high": 19.7,
+      "low": 16.3,
+      "value": 17.9
+    }
+  },
+  "NB": {
+    "CT": null,
+    "MRI": null,
+    "difficulty": {
+      "high": 36.0,
+      "low": 31.8,
+      "value": 33.9
+    },
+    "provider": {
+      "high": 81.0,
+      "low": 77.4,
+      "value": 79.2
+    },
+    "unmet": {
+      "high": 25.1,
+      "low": 21.2,
+      "value": 23.1
+    }
+  },
+  "NL": {
+    "CT": null,
+    "MRI": null,
+    "difficulty": {
+      "high": 40.3,
+      "low": 36.5,
+      "value": 38.4
+    },
+    "provider": {
+      "high": 77.8,
+      "low": 74.2,
+      "value": 76.1
+    },
+    "unmet": {
+      "high": 25.1,
+      "low": 21.9,
+      "value": 23.4
+    }
+  },
+  "NS": {
+    "CT": {
+      "exception": "Excludes inpatients. Includes routine follow-up scans for Western, Northern and Eastern zones. Excludes CT scans performed at IWK Health Centre.",
+      "median": 45.0,
+      "p90": 248.0
+    },
+    "MRI": {
+      "exception": "Excludes inpatients. Includes routine follow-up scans for Western, Northern and Eastern zones. Excludes MRI scans performed at IWK Health Centre.",
+      "median": 68.0,
+      "p90": 294.0
+    },
+    "difficulty": {
+      "high": 42.4,
+      "low": 38.3,
+      "value": 40.3
+    },
+    "provider": {
+      "high": 78.8,
+      "low": 75.3,
+      "value": 77.1
+    },
+    "unmet": {
+      "high": 26.8,
+      "low": 23.2,
+      "value": 25.0
+    }
+  },
+  "ON": {
+    "CT": {
+      "exception": null,
+      "median": 6.0,
+      "p90": 116.0
+    },
+    "MRI": {
+      "exception": "Includes some routine follow-up scans.",
+      "median": 47.0,
+      "p90": 187.0
+    },
+    "difficulty": {
+      "high": 39.9,
+      "low": 36.0,
+      "value": 37.9
+    },
+    "provider": {
+      "high": 87.8,
+      "low": 84.9,
+      "value": 86.4
+    },
+    "unmet": {
+      "high": 22.8,
+      "low": 19.7,
+      "value": 21.2
+    }
+  },
+  "PE": {
+    "CT": {
+      "exception": "Excludes inpatients.",
+      "median": 12.1,
+      "p90": 88.4
+    },
+    "MRI": {
+      "exception": "Excludes inpatients.",
+      "median": 41.9,
+      "p90": 527.5
+    },
+    "difficulty": {
+      "high": 41.7,
+      "low": 37.5,
+      "value": 39.6
+    },
+    "provider": {
+      "high": 65.9,
+      "low": 61.9,
+      "value": 63.9
+    },
+    "unmet": {
+      "high": 29.8,
+      "low": 26.1,
+      "value": 27.9
+    }
+  },
+  "QC": {
+    "CT": null,
+    "MRI": null,
+    "difficulty": {
+      "high": 39.5,
+      "low": 35.5,
+      "value": 37.5
+    },
+    "provider": {
+      "high": 73.2,
+      "low": 69.6,
+      "value": 71.4
+    },
+    "unmet": {
+      "high": 26.4,
+      "low": 22.8,
+      "value": 24.6
+    }
+  },
+  "SK": {
+    "CT": {
+      "exception": "Excludes inpatients.",
+      "median": 21.0,
+      "p90": 82.0
+    },
+    "MRI": {
+      "exception": "Excludes inpatients.",
+      "median": 51.0,
+      "p90": 178.0
+    },
+    "difficulty": {
+      "high": 40.3,
+      "low": 36.8,
+      "value": 38.5
+    },
+    "provider": {
+      "high": 83.3,
+      "low": 80.1,
+      "value": 81.7
+    },
+    "unmet": {
+      "high": 21.6,
+      "low": 18.4,
+      "value": 20.0
+    }
+  }
+}

@@ -488,6 +488,15 @@ ul.ppanel__text {
 .pimm__main .ppanel + .ppanel {
   margin-top: 0;
 }
+.pwork__col .ppanel,
+.pwork__quick {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pwork__quick button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
 .pwork__quick {
   display: grid;
   gap: var(--s-2);

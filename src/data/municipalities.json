@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "nanaimo",
+    "name": "Nanaimo",
+    "province": "BC",
+    "csduid": "5921007",
+    "lat": 49.17035,
+    "lon": -123.97972,
+    "population": 99863
+  },
+  {
+    "id": "tofino",
+    "name": "Tofino",
+    "province": "BC",
+    "csduid": "5923025",
+    "lat": 49.11851,
+    "lon": -125.8897,
+    "population": 2516
+  },
+  {
+    "id": "ucluelet",
+    "name": "Ucluelet",
+    "province": "BC",
+    "csduid": "5923019",
+    "lat": 48.94236,
+    "lon": -125.56132,
+    "population": 2066
+  },
+  {
+    "id": "courtenay",
+    "name": "Courtenay",
+    "province": "BC",
+    "csduid": "5926010",
+    "lat": 49.68039,
+    "lon": -125.00143,
+    "population": 28420
+  },
+  {
+    "id": "campbell-river",
+    "name": "Campbell River",
+    "province": "BC",
+    "csduid": "5924034",
+    "lat": 50.01053,
+    "lon": -125.2905,
+    "population": 35519
+  },
+  {
+    "id": "squamish",
+    "name": "Squamish",
+    "province": "BC",
+    "csduid": "5931006",
+    "lat": 49.77791,
+    "lon": -123.13302,
+    "population": 23819
+  },
+  {
+    "id": "whistler",
+    "name": "Whistler",
+    "province": "BC",
+    "csduid": "5931020",
+    "lat": 50.08629,
+    "lon": -122.99452,
+    "population": 13982
+  },
+  {
+    "id": "kamloops",
+    "name": "Kamloops",
+    "province": "BC",
+    "csduid": "5933042",
+    "lat": 50.68074,
+    "lon": -120.41307,
+    "population": 97902
+  },
+  {
+    "id": "banff",
+    "name": "Banff",
+    "province": "AB",
+    "csduid": "4815035",
+    "lat": 51.17321,
+    "lon": -115.57367,
+    "population": 8305
+  },
+  {
+    "id": "canmore",
+    "name": "Canmore",
+    "province": "AB",
+    "csduid": "4815023",
+    "lat": 51.06416,
+    "lon": -115.35133,
+    "population": 15990
+  },
+  {
+    "id": "red-deer",
+    "name": "Red Deer",
+    "province": "AB",
+    "csduid": "4808011",
+    "lat": 52.27374,
+    "lon": -113.79215,
+    "population": 100844
+  },
+  {
+    "id": "lethbridge",
+    "name": "Lethbridge",
+    "province": "AB",
+    "csduid": "4802012",
+    "lat": 49.69448,
+    "lon": -112.85186,
+    "population": 98406
+  },
+  {
+    "id": "prince-george",
+    "name": "Prince George",
+    "province": "BC",
+    "csduid": "5953023",
+    "lat": 53.92481,
+    "lon": -122.79318,
+    "population": 76708
+  },
+  {
+    "id": "prince-rupert",
+    "name": "Prince Rupert",
+    "province": "BC",
+    "csduid": "5947012",
+    "lat": 54.26756,
+    "lon": -130.30159,
+    "population": 12300
+  },
+  {
+    "id": "terrace",
+    "name": "Terrace",
+    "province": "BC",
+    "csduid": "5949011",
+    "lat": 54.45311,
+    "lon": -128.58927,
+    "population": 12017
+  },
+  {
+    "id": "smithers",
+    "name": "Smithers",
+    "province": "BC",
+    "csduid": "5951043",
+    "lat": 54.7881,
+    "lon": -127.17334,
+    "population": 5378
+  },
+  {
+    "id": "fort-st-john",
+    "name": "Fort St. John",
+    "province": "BC",
+    "csduid": "5955034",
+    "lat": 56.24419,
+    "lon": -120.83361,
+    "population": 21465
+  },
+  {
+    "id": "dawson-creek",
+    "name": "Dawson Creek",
+    "province": "BC",
+    "csduid": "5955014",
+    "lat": 55.75946,
+    "lon": -120.23825,
+    "population": 12323
+  },
+  {
+    "id": "revelstoke",
+    "name": "Revelstoke",
+    "province": "BC",
+    "csduid": "5939019",
+    "lat": 50.99232,
+    "lon": -118.18389,
+    "population": 8275
+  },
+  {
+    "id": "nelson",
+    "name": "Nelson",
+    "province": "BC",
+    "csduid": "5903015",
+    "lat": 49.49299,
+    "lon": -117.29507,
+    "population": 11106
+  },
+  {
+    "id": "cranbrook",
+    "name": "Cranbrook",
+    "province": "BC",
+    "csduid": "5901022",
+    "lat": 49.53906,
+    "lon": -115.7622,
+    "population": 20499
+  },
+  {
+    "id": "penticton",
+    "name": "Penticton",
+    "province": "BC",
+    "csduid": "5907041",
+    "lat": 49.49687,
+    "lon": -119.5686,
+    "population": 36885
+  },
+  {
+    "id": "vernon",
+    "name": "Vernon",
+    "province": "BC",
+    "csduid": "5937014",
+    "lat": 50.2348,
+    "lon": -119.33567,
+    "population": 44519
+  },
+  {
+    "id": "port-alberni",
+    "name": "Port Alberni",
+    "province": "BC",
+    "csduid": "5923008",
+    "lat": 49.25192,
+    "lon": -124.79505,
+    "population": 18259
+  },
+  {
+    "id": "parksville",
+    "name": "Parksville",
+    "province": "BC",
+    "csduid": "5921018",
+    "lat": 49.3158,
+    "lon": -124.30726,
+    "population": 13642
+  },
+  {
+    "id": "powell-river",
+    "name": "Powell River",
+    "province": "BC",
+    "csduid": "5927008",
+    "lat": 49.86348,
+    "lon": -124.51963,
+    "population": 13943
+  },
+  {
+    "id": "fernie",
+    "name": "Fernie",
+    "province": "BC",
+    "csduid": "5901012",
+    "lat": 49.50905,
+    "lon": -115.05294,
+    "population": 6320
+  },
+  {
+    "id": "golden",
+    "name": "Golden",
+    "province": "BC",
+    "csduid": "5939007",
+    "lat": 51.29948,
+    "lon": -116.96112,
+    "population": 3986
+  },
+  {
+    "id": "salmon-arm",
+    "name": "Salmon Arm",
+    "province": "BC",
+    "csduid": "5939032",
+    "lat": 50.71787,
+    "lon": -119.23605,
+    "population": 19432
+  },
+  {
+    "id": "sechelt",
+    "name": "Sechelt",
+    "province": "BC",
+    "csduid": "5929011",
+    "lat": 49.48332,
+    "lon": -123.80167,
+    "population": 10847
+  },
+  {
+    "id": "medicine-hat",
+    "name": "Medicine Hat",
+    "province": "AB",
+    "csduid": "4801006",
+    "lat": 50.04907,
+    "lon": -110.70385,
+    "population": 63271
+  },
+  {
+    "id": "grande-prairie",
+    "name": "Grande Prairie",
+    "province": "AB",
+    "csduid": "4819012",
+    "lat": 55.1889,
+    "lon": -118.80884,
+    "population": 64141
+  },
+  {
+    "id": "jasper",
+    "name": "Jasper",
+    "province": "AB",
+    "csduid": "4815033",
+    "lat": 52.89527,
+    "lon": -118.07624,
+    "population": 4738
+  },
+  {
+    "id": "drumheller",
+    "name": "Drumheller",
+    "province": "AB",
+    "csduid": "4805026",
+    "lat": 51.41105,
+    "lon": -112.63602,
+    "population": 7909
+  },
+  {
+    "id": "brooks",
+    "name": "Brooks",
+    "province": "AB",
+    "csduid": "4802034",
+    "lat": 50.56689,
+    "lon": -111.89694,
+    "population": 14924
+  },
+  {
+    "id": "camrose",
+    "name": "Camrose",
+    "province": "AB",
+    "csduid": "4810011",
+    "lat": 53.00351,
+    "lon": -112.82833,
+    "population": 18772
+  },
+  {
+    "id": "cold-lake",
+    "name": "Cold Lake",
+    "province": "AB",
+    "csduid": "4812002",
+    "lat": 54.44386,
+    "lon": -110.18908,
+    "population": 15661
+  },
+  {
+    "id": "hinton",
+    "name": "Hinton",
+    "province": "AB",
+    "csduid": "4814019",
+    "lat": 53.38709,
+    "lon": -117.59234,
+    "population": 9817
+  },
+  {
+    "id": "moose-jaw",
+    "name": "Moose Jaw",
+    "province": "SK",
+    "csduid": "4707039",
+    "lat": 50.39131,
+    "lon": -105.53327,
+    "population": 33665
+  },
+  {
+    "id": "prince-albert",
+    "name": "Prince Albert",
+    "province": "SK",
+    "csduid": "4715066",
+    "lat": 53.20739,
+    "lon": -105.72623,
+    "population": 37756
+  },
+  {
+    "id": "yorkton",
+    "name": "Yorkton",
+    "province": "SK",
+    "csduid": "4709012",
+    "lat": 51.21182,
+    "lon": -102.45681,
+    "population": 16280
+  },
+  {
+    "id": "swift-current",
+    "name": "Swift Current",
+    "province": "SK",
+    "csduid": "4708004",
+    "lat": 50.29001,
+    "lon": -107.79901,
+    "population": 16750
+  },
+  {
+    "id": "north-battleford",
+    "name": "North Battleford",
+    "province": "SK",
+    "csduid": "4716029",
+    "lat": 52.76089,
+    "lon": -108.26833,
+    "population": 13836
+  },
+  {
+    "id": "estevan",
+    "name": "Estevan",
+    "province": "SK",
+    "csduid": "4701024",
+    "lat": 49.13885,
+    "lon": -102.98527,
+    "population": 10851
+  },
+  {
+    "id": "la-ronge",
+    "name": "La Ronge",
+    "province": "SK",
+    "csduid": "4718041",
+    "lat": 55.13066,
+    "lon": -105.29176,
+    "population": 2521
+  },
+  {
+    "id": "thompson",
+    "name": "Thompson",
+    "province": "MB",
+    "csduid": "4622026",
+    "lat": 55.75815,
+    "lon": -97.8509,
+    "population": 13035
+  },
+  {
+    "id": "churchill",
+    "name": "Churchill",
+    "province": "MB",
+    "csduid": "4623056",
+    "lat": 58.74545,
+    "lon": -94.09122,
+    "population": 870
+  },
+  {
+    "id": "dauphin",
+    "name": "Dauphin",
+    "province": "MB",
+    "csduid": "4617050",
+    "lat": 51.14615,
+    "lon": -100.04582,
+    "population": 8368
+  },
+  {
+    "id": "steinbach",
+    "name": "Steinbach",
+    "province": "MB",
+    "csduid": "4602044",
+    "lat": 49.53231,
+    "lon": -96.68876,
+    "population": 17806
+  },
+  {
+    "id": "the-pas",
+    "name": "The Pas",
+    "province": "MB",
+    "csduid": "4621045",
+    "lat": 53.85994,
+    "lon": -101.20181,
+    "population": 5639
+  },
+  {
+    "id": "portage-la-prairie",
+    "name": "Portage la Prairie",
+    "province": "MB",
+    "csduid": "4609029",
+    "lat": 49.9715,
+    "lon": -98.29249,
+    "population": 13270
+  },
+  {
+    "id": "kingston",
+    "name": "Kingston",
+    "province": "ON",
+    "csduid": "3510010",
+    "lat": 44.32899,
+    "lon": -76.32859,
+    "population": 132485
+  },
+  {
+    "id": "peterborough",
+    "name": "Peterborough",
+    "province": "ON",
+    "csduid": "3515014",
+    "lat": 44.3139,
+    "lon": -78.32371,
+    "population": 83651
+  },
+  {
+    "id": "sault-ste-marie",
+    "name": "Sault Ste. Marie",
+    "province": "ON",
+    "csduid": "3557061",
+    "lat": 46.53871,
+    "lon": -84.36824,
+    "population": 72051
+  },
+  {
+    "id": "timmins",
+    "name": "Timmins",
+    "province": "ON",
+    "csduid": "3556027",
+    "lat": 48.4294,
+    "lon": -81.27,
+    "population": 41145
+  },
+  {
+    "id": "north-bay",
+    "name": "North Bay",
+    "province": "ON",
+    "csduid": "3548044",
+    "lat": 46.38036,
+    "lon": -79.38029,
+    "population": 52662
+  },
+  {
+    "id": "barrie",
+    "name": "Barrie",
+    "province": "ON",
+    "csduid": "3543042",
+    "lat": 44.35362,
+    "lon": -79.66683,
+    "population": 147829
+  },
+  {
+    "id": "guelph",
+    "name": "Guelph",
+    "province": "ON",
+    "csduid": "3523008",
+    "lat": 43.5387,
+    "lon": -80.25413,
+    "population": 143740
+  },
+  {
+    "id": "belleville",
+    "name": "Belleville",
+    "province": "ON",
+    "csduid": "3512005",
+    "lat": 44.2483,
+    "lon": -77.36218,
+    "population": 55071
+  },
+  {
+    "id": "cornwall",
+    "name": "Cornwall",
+    "province": "ON",
+    "csduid": "3501012",
+    "lat": 45.04057,
+    "lon": -74.73188,
+    "population": 47845
+  },
+  {
+    "id": "sarnia",
+    "name": "Sarnia",
+    "province": "ON",
+    "csduid": "3538030",
+    "lat": 42.97862,
+    "lon": -82.31541,
+    "population": 72047
+  },
+  {
+    "id": "stratford",
+    "name": "Stratford",
+    "province": "ON",
+    "csduid": "3531011",
+    "lat": 43.3647,
+    "lon": -80.98393,
+    "population": 33232
+  },
+  {
+    "id": "owen-sound",
+    "name": "Owen Sound",
+    "province": "ON",
+    "csduid": "3542059",
+    "lat": 44.57551,
+    "lon": -80.91894,
+    "population": 21612
+  },
+  {
+    "id": "kenora",
+    "name": "Kenora",
+    "province": "ON",
+    "csduid": "3560010",
+    "lat": 49.8214,
+    "lon": -94.43822,
+    "population": 14967
+  },
+  {
+    "id": "dryden",
+    "name": "Dryden",
+    "province": "ON",
+    "csduid": "3560027",
+    "lat": 49.77875,
+    "lon": -92.77377,
+    "population": 7388
+  },
+  {
+    "id": "fort-frances",
+    "name": "Fort Frances",
+    "province": "ON",
+    "csduid": "3559012",
+    "lat": 48.62356,
+    "lon": -93.40653,
+    "population": 7466
+  },
+  {
+    "id": "orillia",
+    "name": "Orillia",
+    "province": "ON",
+    "csduid": "3543052",
+    "lat": 44.50911,
+    "lon": -79.32825,
+    "population": 33411
+  },
+  {
+    "id": "brockville",
+    "name": "Brockville",
+    "province": "ON",
+    "csduid": "3507015",
+    "lat": 44.6035,
+    "lon": -75.70159,
+    "population": 22116
+  },
+  {
+    "id": "collingwood",
+    "name": "Collingwood",
+    "province": "ON",
+    "csduid": "3543031",
+    "lat": 44.49534,
+    "lon": -80.22254,
+    "population": 24811
+  },
+  {
+    "id": "elliot-lake",
+    "name": "Elliot Lake",
+    "province": "ON",
+    "csduid": "3557041",
+    "lat": 46.4057,
+    "lon": -82.63303,
+    "population": 11372
+  },
+  {
+    "id": "saguenay",
+    "name": "Saguenay",
+    "province": "QC",
+    "csduid": "2494068",
+    "lat": 48.35173,
+    "lon": -71.09351,
+    "population": 144723
+  },
+  {
+    "id": "trois-rivieres",
+    "name": "Trois-Rivières",
+    "province": "QC",
+    "csduid": "2437067",
+    "lat": 46.36633,
+    "lon": -72.62514,
+    "population": 139163
+  },
+  {
+    "id": "rimouski",
+    "name": "Rimouski",
+    "province": "QC",
+    "csduid": "2410043",
+    "lat": 48.38357,
+    "lon": -68.49108,
+    "population": 48935
+  },
+  {
+    "id": "gaspe",
+    "name": "Gaspé",
+    "province": "QC",
+    "csduid": "2403005",
+    "lat": 48.89422,
+    "lon": -64.60258,
+    "population": 15063
+  },
+  {
+    "id": "sept-iles",
+    "name": "Sept-Îles",
+    "province": "QC",
+    "csduid": "2497007",
+    "lat": 50.2823,
+    "lon": -66.13255,
+    "population": 24569
+  },
+  {
+    "id": "rouyn-noranda",
+    "name": "Rouyn-Noranda",
+    "province": "QC",
+    "csduid": "2486042",
+    "lat": 48.17885,
+    "lon": -78.90477,
+    "population": 42313
+  },
+  {
+    "id": "val-dor",
+    "name": "Val-d'Or",
+    "province": "QC",
+    "csduid": "2489008",
+    "lat": 47.9301,
+    "lon": -77.50275,
+    "population": 32752
+  },
+  {
+    "id": "drummondville",
+    "name": "Drummondville",
+    "province": "QC",
+    "csduid": "2449058",
+    "lat": 45.90307,
+    "lon": -72.50687,
+    "population": 79258
+  },
+  {
+    "id": "baie-comeau",
+    "name": "Baie-Comeau",
+    "province": "QC",
+    "csduid": "2496020",
+    "lat": 49.26367,
+    "lon": -68.24996,
+    "population": 20687
+  },
+  {
+    "id": "chibougamau",
+    "name": "Chibougamau",
+    "province": "QC",
+    "csduid": "2499025",
+    "lat": 49.88239,
+    "lon": -74.24214,
+    "population": 7233
+  },
+  {
+    "id": "shawinigan",
+    "name": "Shawinigan",
+    "province": "QC",
+    "csduid": "2436033",
+    "lat": 46.67061,
+    "lon": -72.78958,
+    "population": 49620
+  },
+  {
+    "id": "kuujjuaq",
+    "name": "Kuujjuaq",
+    "province": "QC",
+    "csduid": "2499095",
+    "lat": 58.16034,
+    "lon": -68.36238,
+    "population": 2668
+  },
+  {
+    "id": "bathurst",
+    "name": "Bathurst",
+    "province": "NB",
+    "csduid": "1315011",
+    "lat": 47.61027,
+    "lon": -65.5876,
+    "population": 12157
+  },
+  {
+    "id": "miramichi",
+    "name": "Miramichi",
+    "province": "NB",
+    "csduid": "1309050",
+    "lat": 47.03564,
+    "lon": -65.55782,
+    "population": 17692
+  },
+  {
+    "id": "edmundston",
+    "name": "Edmundston",
+    "province": "NB",
+    "csduid": "1313027",
+    "lat": 47.37162,
+    "lon": -68.35603,
+    "population": 16437
+  },
+  {
+    "id": "campbellton",
+    "name": "Campbellton",
+    "province": "NB",
+    "csduid": "1314014",
+    "lat": 47.99386,
+    "lon": -66.65771,
+    "population": 7047
+  },
+  {
+    "id": "truro",
+    "name": "Truro",
+    "province": "NS",
+    "csduid": "1210006",
+    "lat": 45.33731,
+    "lon": -63.25115,
+    "population": 12954
+  },
+  {
+    "id": "yarmouth",
+    "name": "Yarmouth",
+    "province": "NS",
+    "csduid": "1202006",
+    "lat": 43.83729,
+    "lon": -66.10578,
+    "population": 6829
+  },
+  {
+    "id": "wolfville",
+    "name": "Wolfville",
+    "province": "NS",
+    "csduid": "1207024",
+    "lat": 45.09098,
+    "lon": -64.36052,
+    "population": 5057
+  },
+  {
+    "id": "amherst",
+    "name": "Amherst",
+    "province": "NS",
+    "csduid": "1211011",
+    "lat": 45.82177,
+    "lon": -64.2031,
+    "population": 9404
+  },
+  {
+    "id": "bridgewater",
+    "name": "Bridgewater",
+    "province": "NS",
+    "csduid": "1206004",
+    "lat": 44.38511,
+    "lon": -64.5281,
+    "population": 8790
+  },
+  {
+    "id": "antigonish",
+    "name": "Antigonish",
+    "province": "NS",
+    "csduid": "1214002",
+    "lat": 45.62451,
+    "lon": -61.99728,
+    "population": 4656
+  },
+  {
+    "id": "lunenburg",
+    "name": "Lunenburg",
+    "province": "NS",
+    "csduid": "1206006",
+    "lat": 44.37816,
+    "lon": -64.32538,
+    "population": 2396
+  },
+  {
+    "id": "summerside",
+    "name": "Summerside",
+    "province": "PE",
+    "csduid": "1103025",
+    "lat": 46.41076,
+    "lon": -63.79141,
+    "population": 16001
+  },
+  {
+    "id": "souris",
+    "name": "Souris",
+    "province": "PE",
+    "csduid": "1101036",
+    "lat": 46.36143,
+    "lon": -62.23864,
+    "population": 1079
+  },
+  {
+    "id": "corner-brook",
+    "name": "Corner Brook",
+    "province": "NL",
+    "csduid": "1005018",
+    "lat": 48.92769,
+    "lon": -57.91644,
+    "population": 19333
+  },
+  {
+    "id": "gander",
+    "name": "Gander",
+    "province": "NL",
+    "csduid": "1006009",
+    "lat": 48.96034,
+    "lon": -54.58517,
+    "population": 11880
+  },
+  {
+    "id": "grand-falls-windsor",
+    "name": "Grand Falls-Windsor",
+    "province": "NL",
+    "csduid": "1006017",
+    "lat": 48.96932,
+    "lon": -55.67911,
+    "population": 13853
+  },
+  {
+    "id": "happy-valley-goose-bay",
+    "name": "Happy Valley-Goose Bay",
+    "province": "NL",
+    "csduid": "1010025",
+    "lat": 53.32945,
+    "lon": -60.45844,
+    "population": 8040
+  },
+  {
+    "id": "labrador-city",
+    "name": "Labrador City",
+    "province": "NL",
+    "csduid": "1010032",
+    "lat": 52.95952,
+    "lon": -66.93778,
+    "population": 7412
+  },
+  {
+    "id": "bonavista",
+    "name": "Bonavista",
+    "province": "NL",
+    "csduid": "1007023",
+    "lat": 48.64351,
+    "lon": -53.10113,
+    "population": 3190
+  },
+  {
+    "id": "dawson",
+    "name": "Dawson",
+    "province": "YT",
+    "csduid": "6001029",
+    "lat": 64.03959,
+    "lon": -139.3591,
+    "population": 1577
+  },
+  {
+    "id": "watson-lake",
+    "name": "Watson Lake",
+    "province": "YT",
+    "csduid": "6001003",
+    "lat": 60.06874,
+    "lon": -128.75899,
+    "population": 1133
+  },
+  {
+    "id": "haines-junction",
+    "name": "Haines Junction",
+    "province": "YT",
+    "csduid": "6001018",
+    "lat": 60.77414,
+    "lon": -137.49859,
+    "population": 688
+  },
+  {
+    "id": "inuvik",
+    "name": "Inuvik",
+    "province": "NT",
+    "csduid": "6101017",
+    "lat": 68.33653,
+    "lon": -133.65171,
+    "population": 3137
+  },
+  {
+    "id": "hay-river",
+    "name": "Hay River",
+    "province": "NT",
+    "csduid": "6105016",
+    "lat": 60.76106,
+    "lon": -115.86644,
+    "population": 3169
+  },
+  {
+    "id": "fort-smith",
+    "name": "Fort Smith",
+    "province": "NT",
+    "csduid": "6105001",
+    "lat": 60.01538,
+    "lon": -112.19649,
+    "population": 2248
+  },
+  {
+    "id": "tuktoyaktuk",
+    "name": "Tuktoyaktuk",
+    "province": "NT",
+    "csduid": "6101036",
+    "lat": 69.4292,
+    "lon": -133.0061,
+    "population": 937
+  },
+  {
+    "id": "rankin-inlet",
+    "name": "Rankin Inlet",
+    "province": "NU",
+    "csduid": "6205017",
+    "lat": 62.83083,
+    "lon": -92.13993,
+    "population": 2975
+  },
+  {
+    "id": "cambridge-bay",
+    "name": "Cambridge Bay",
+    "province": "NU",
+    "csduid": "6208073",
+    "lat": 69.15751,
+    "lon": -105.17321,
+    "population": 1760
+  },
+  {
+    "id": "arviat",
+    "name": "Arviat",
+    "province": "NU",
+    "csduid": "6205015",
+    "lat": 61.09089,
+    "lon": -94.13777,
+    "population": 2864
+  },
+  {
+    "id": "pond-inlet",
+    "name": "Pond Inlet",
+    "province": "NU",
+    "csduid": "6204020",
+    "lat": 72.68752,
+    "lon": -77.69293,
+    "population": 1555
+  }
+]

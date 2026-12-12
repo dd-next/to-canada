@@ -14,7 +14,7 @@
     "check:crs": "node scripts/check-crs.mjs",
     "data:build": "python3 -I pipeline/build_app_data.py",
     "data:refresh": "python3 -I pipeline/refresh.py",
-    "data:check": "python3 -I pipeline/check_app_data.py",
+    "data:check": "python3 -I pipeline/check_app_data.py && python3 -I pipeline/tests/test_municipalities.py",
     "study:refresh": "python3 -I pipeline/study/run.py && python3 -I pipeline/freshness.py --study-only && python3 -I pipeline/build_app_data.py",
     "study:refresh:census": "python3 -I pipeline/study/run.py --rebuild-census && python3 -I pipeline/freshness.py --study-only && python3 -I pipeline/build_app_data.py",
     "study:check": "python3 -I pipeline/study/check.py",

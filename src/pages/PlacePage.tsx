@@ -1,7 +1,9 @@
+import islandRoutes from '../data/island-transit.json';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { Occupation, Place, ProgramRecord, Series, WageTable } from '../types/contract';
 import type { JobSearchConfig } from '../adapters/jobs';
+import { municipalPlaces, useExplorer } from '../data/explorer';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
@@ -10,6 +12,9 @@ import { useSearchParamState } from '../lib/state';
 import { INDEX_PATH, useInsightFiles, type InsightSummary } from '../components/insights/model';
 import { useScrollReset } from '../components/insights/scroll';
 import { ClimateSection, hasClimateData } from '../components/place/ClimateSection';
+import { MunicipalEnvironment } from '../components/place/MunicipalEnvironment';
+import { MunicipalSafety } from '../components/place/MunicipalSafety';
+import { MunicipalConnectivity } from '../components/place/MunicipalConnectivity';
 import { CostSection } from '../components/place/CostSection';
 import { HousingSection } from '../components/place/HousingSection';
 import { NeighbourhoodSection } from '../components/place/NeighbourhoodSection';
@@ -17,8 +22,12 @@ import { ImmigrationSection, hasImmigrationData, programsFor } from '../componen
 import PlaceStudy from '../components/study/PlaceStudy';
 import { KeyFacts } from '../components/place/KeyFacts';
 import { PeopleSection, hasPeopleData } from '../components/place/PeopleSection';
+import { HealthAccess } from '../components/place/HealthAccess';
 import { PlaceFindings } from '../components/place/PlaceFindings';
+import { MunicipalHousing } from '../components/place/MunicipalHousing';
 import { PlaceHero } from '../components/place/PlaceHero';
+import { IslandTransit } from '../components/place/IslandTransit';
+import { FamilyServices } from '../components/place/FamilyServices';
 import { PlaceSources } from '../components/place/PlaceSources';
 import { ProfileSection, SectionNav, type NavItem } from '../components/place/ProfileSection';
 import { Tradeoffs } from '../components/place/Tradeoffs';
@@ -29,8 +38,9 @@ import '../styles/place.css';
 
 export default function PlacePage() {
   const { placeId = '' } = useParams();
-  const core = useCore();
+  const core = useExplorer();
   const place = core.placeById.get(placeId);
+  if (place && municipalPlaces.has(place.id)) return <MunicipalProfile key={place.id} place={place} places={core.places} />;
   return place ? <Profile key={place.id} place={place} /> : <PlaceNotFound id={placeId} />;
 }
 
@@ -45,7 +55,7 @@ function usePageTitle(title: string) {
 }
 
 function PlaceNotFound({ id }: { id: string }) {
-  const core = useCore();
+  const core = useExplorer();
   const matches = useMemo(() => searchPlaces(core.places, id.replace(/[-_+]+/g, ' '), 5), [core.places, id]);
   usePageTitle(`Place not found — ${PRODUCT.name}`);
   return (
@@ -54,8 +64,7 @@ function PlaceNotFound({ id }: { id: string }) {
         <Kicker>Place profiles</Kicker>
         <h1 className="h1">No profile for “{id}”.</h1>
         <p className="dek">
-          {PRODUCT.name} covers {core.places.length} metropolitan areas and larger towns. Municipalities inside a metropolitan area (Mississauga, Laval, Surrey…) are
-          covered by that area’s profile.
+          Search the {core.places.length} available profiles. Some municipalities appear only within a larger metropolitan area.
         </p>
         {matches.length > 0 && (
           <div>
@@ -115,6 +124,7 @@ function Profile({ place }: { place: Place }) {
     ...(showNeighbourhoods ? [{ id: 'neighbourhoods', label: 'Neighbourhoods' }] : []),
     { id: 'cost', label: 'Cost' },
     ...(showClimate ? [{ id: 'climate', label: 'Climate' }] : []),
+    { id: 'health', label: 'Quality of life' },
     ...(showPeople ? [{ id: 'people', label: 'People' }] : []),
     ...(showImm ? [{ id: 'immigration', label: 'Immigration' }] : []),
     ...(showStudy ? [{ id: 'study', label: 'Study' }] : []),
@@ -205,6 +215,8 @@ function Profile({ place }: { place: Place }) {
           </ProfileSection>
         )}
 
+        <HealthAccess place={place} num={num('health')} />
+
         {showPeople && (
           <ProfileSection id="people" num={num('people')} title="People & language" dek="Who lives here, the languages they speak and how they get to work — Census 2021.">
             <PeopleSection core={core} place={place} />
@@ -228,6 +240,29 @@ function Profile({ place }: { place: Place }) {
           <PlaceSources core={core} sourceIds={sourceIds} missing={missing} />
         </ProfileSection>
       </div>
+    </div>
+  );
+}
+
+function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) {
+  usePageTitle(place.name + ' — ' + PRODUCT.name);
+  return (
+    <div className="page place__top">
+      <PlaceHero place={place} places={places} />
+      <h2 className="h2">What you can compare</h2>
+      <p className="dek">
+        Compare the 2021 Census population within municipal boundaries.
+        Current asking rents, household costs and job demand are still unverified here.
+        Provincial wage estimates may be available when you choose an occupation.
+      </p>
+      <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
+      <ButtonLink to={'/jobs?area=' + place.id} variant="outline">Check local postings</ButtonLink>
+      <MunicipalHousing place={place} />
+      <IslandTransit placeId={place.id} />
+      <FamilyServices place={place} num={Object.hasOwn(islandRoutes, place.id) ? "02" : "01"} />
+      <MunicipalEnvironment place={place} />
+      <MunicipalSafety place={place} />
+      <MunicipalConnectivity place={place} />
     </div>
   );
 }

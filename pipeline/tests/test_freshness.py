@@ -66,5 +66,93 @@ class FreshnessIntegrity(unittest.TestCase):
             self.assertEqual(result['status'], 'unknown')
             self.assertIn('checkedAt', result)
 
+
+class MunicipalFreshness(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = {s["id"]: s for s in freshness.load_sources() if freshness.municipal_provider(s)}
+
+    def probe(self, source, response):
+        with patch.object(freshness, "fetch") as download:
+            download.return_value.read_text.return_value = json.dumps(response)
+            row = freshness.check(source)
+            if download.called:
+                self.assertEqual(download.call_args.kwargs["max_age_days"], 0)
+                self.assertEqual(download.call_args.kwargs["suffix"], ".freshness.json")
+            return row
+
+    def test_socrata_uses_only_rows_updated_in_utc_for_the_same_view(self):
+        from datetime import datetime, timezone
+        for city in ("calgary", "edmonton", "winnipeg"):
+            source = next(s for sid, s in self.sources.items() if sid.startswith(city + "-"))
+            stamp = int(datetime.fromisoformat(source["releaseDate"]).replace(tzinfo=timezone.utc).timestamp())
+            view = {"id": source["tableId"], "name": source["title"], "rowsUpdatedAt": stamp, "viewLastModified": stamp + 90000}
+            with self.subTest(city=city):
+                row = self.probe(source, view)
+                self.assertEqual(row["status"], "current")
+                self.assertEqual(row["ourPeriod"], source["referencePeriod"])
+                self.assertIsNone(row["latestPeriod"])
+                self.assertEqual(self.probe(source, dict(view, rowsUpdatedAt=stamp + 86400))["status"], "newer_available")
+                for invalid in (None, False, -1, "123", stamp - 1, stamp * 1000, 10**50):
+                    self.assertEqual(self.probe(source, dict(view, rowsUpdatedAt=invalid))["status"], "unknown")
+                for bad in ({"id": "wrong"}, {"name": "Different edition"}):
+                    self.assertEqual(self.probe(source, {**view, **bad})["status"], "unknown")
+                for bad in ({"releaseDate": None}, {"status": "partial"}, {"tableId": "wrong"}):
+                    self.assertEqual(self.probe({**source, **bad}, view)["status"], "unknown")
+
+    def test_vancouver_requires_matching_edition_and_valid_modification_date(self):
+        source = self.sources["vancouver-libraries"]
+        metadata = {"title": source["title"], "modified": source["releaseDate"] + "T23:59:59+00:00"}
+        dataset = {"dataset_id": source["tableId"], "metas": {"default": metadata}}
+        self.assertEqual(self.probe(source, dataset)["status"], "current")
+        self.assertEqual(self.probe(source, dict(dataset, dataset_id="parks"))["status"], "unknown")
+        metadata["modified"] = source["releaseDate"] + "T99:00:00"
+        self.assertEqual(self.probe(source, dataset)["status"], "unknown")
+
+    def test_halifax_uses_layer_data_edits_only(self):
+        source = self.sources["halifax-parks"]
+        layer = {"id": 0, "serviceItemId": source["url"].split("=")[-1],
+                 "editingInfo": {"lastEditDate": 1796544001202}}
+        self.assertEqual(self.probe(source, layer)["status"], "unknown")
+        layer["editingInfo"]["dataLastEditDate"] = 1796544001202
+        row = self.probe({**source, "releaseDate": "2026-11-01"}, layer)
+        self.assertEqual(row["status"], "newer_available")
+        self.assertEqual(row["latestRelease"], "2026-12-06")
+        self.assertEqual(self.probe(source, dict(layer, serviceItemId="wrong"))["status"], "unknown")
+
+    def test_ckan_matches_exactly_one_resource_in_correct_package(self):
+        for sid in ("toronto-green-spaces", "quebec-city-quartiers"):
+            source = self.sources[sid]
+            resource = {"id": source.get("tableId"), "url": source["downloadUrl"], "last_modified": source["releaseDate"]}
+            package = {"name": source["url"].strip("/").split("/")[-1], "resources": [resource], "metadata_modified": "2099-12-31"}
+            response = {"success": True, "result": package}
+            self.assertEqual(self.probe(source, response)["status"], "current")
+            for resources in ([], [resource, resource], [dict(resource, url="wrong")], [dict(resource, last_modified=None)]):
+                package["resources"] = resources
+                self.assertEqual(self.probe(source, response)["status"], "unknown")
+
+    def test_municipal_only_preserves_other_results_and_last_success_on_failure(self):
+        source = self.sources["winnipeg-bt47-pkkm"]
+        unrelated = {"id": "winnipeg-transit-gtfs"}
+        previous = [{"sourceId": source["id"], "lastSuccessfulCheckAt": "2026-10-01T00:00:00Z"},
+                    {"sourceId": unrelated["id"], "status": "manual_update_required"}]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "freshness.json"
+            path.write_text(json.dumps(previous))
+            with (patch.object(freshness, "PROCESSED", root),
+                  patch.object(freshness, "load_sources", return_value=[source, unrelated]),
+                  patch.object(freshness, "fetch", side_effect=freshness.FetchError("offline")),
+                  patch.dict(os.environ, {"NORTHWARD_APP_DATA": folder}),
+                  patch.object(sys, "argv", ["freshness.py", "--municipal-only"]),
+                  contextlib.redirect_stdout(io.StringIO())):
+                self.assertEqual(freshness.main(), 2)
+            rows = json.loads(path.read_text())
+            self.assertEqual(rows, json.loads((root / "freshness-checks.json").read_text()))
+            self.assertEqual(rows[1], previous[1])
+            self.assertEqual(rows[0]["lastSuccessfulCheckAt"], previous[0]["lastSuccessfulCheckAt"])
+            self.assertEqual(rows[0]["status"], "failed")
+
+
 if __name__ == '__main__':
     unittest.main()

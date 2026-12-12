@@ -59,7 +59,7 @@ export function WhereFilters({ region, prov, onProv, places, onPick }: WhereFilt
         search={search}
         clearOnSelect
         onSelect={(o) => o && onPick(o.item.place.id)}
-        emptyMessage={(q) => <>No place matches “{q}”. Statistics here cover {places.length} metropolitan areas and larger towns.</>}
+        emptyMessage={(q) => <>No place matches “{q}”. Statistics here cover {places.length} places, including small municipalities.</>}
       />
       <Select
         label="Province or territory"

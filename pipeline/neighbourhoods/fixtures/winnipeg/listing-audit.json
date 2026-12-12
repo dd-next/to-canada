@@ -1,0 +1,83 @@
+{
+  "listingCount": 237,
+  "boundaryCount": 194,
+  "identicalNamesOnly": 191,
+  "onlyInListing": [
+    "Assiniboine Park",
+    "Buffalo",
+    "Chevrier",
+    "Dufferin Industrial",
+    "Dugald",
+    "Fraipont",
+    "Griffin",
+    "Inkster Industrial Park",
+    "J.B. Mitchell",
+    "Kil-cona Park",
+    "Kildonan Crossing",
+    "Kildonan Park",
+    "La Barriere",
+    "Legislature",
+    "Logan-C.P.R",
+    "Maple Grove Park",
+    "Mcleod Industrial",
+    "Mission Industrial",
+    "Murray Industrial Park",
+    "North Transcona Yards",
+    "Oak Point Highway",
+    "Omand's Creek Industrial",
+    "Pacific Industrial",
+    "Parker",
+    "Perrault",
+    "Portage & Main",
+    "Prairie Pointe",
+    "Regent",
+    "Saskatchewan North",
+    "St. James Industrial",
+    "St. Vital Centre",
+    "Symington Yards",
+    "The Forks",
+    "The Mint",
+    "Tissot",
+    "Transcona North",
+    "Transcona Yards",
+    "Trappistes",
+    "Turnbull Drive",
+    "Tyne-Tees",
+    "University",
+    "Waverley West B",
+    "West Fort Garry Industrial",
+    "West Kildonan Industrial",
+    "West Perimeter South",
+    "Weston Shops"
+  ],
+  "onlyInBoundaries": {
+    "J. B. Mitchell": "ne068068",
+    "Kil-Cona Park": "ne073073",
+    "Logan-C.P.R.": "ne088088"
+  },
+  "boundariesRowsByYear": {
+    "2011": 192,
+    "2016": 194
+  },
+  "valuesRowsByYear": {
+    "2011": 729620,
+    "2016": 1218708
+  },
+  "sources": {
+    "listing": {
+      "url": "https://www.winnipeg.ca/census/2021/Alpha/default.asp",
+      "retrievedAt": "2026-12-12T08:15:46+00:00",
+      "sha256": "a87baee24dc30d2633b27ce6a94c642309dbbe0e2ef78c8895c56fa56ea2ce87"
+    },
+    "boundaries": {
+      "url": "https://data.winnipeg.ca/resource/re9d-6c9j.json?%24select=year%2Cboundary_type%2Ccount%28%2A%29&%24group=year%2Cboundary_type",
+      "retrievedAt": "2026-12-12T08:15:46+00:00",
+      "sha256": "c0b639e62f3468171b03540395b81fea7a3ade3cece2b4e99c4090f2a28b549b"
+    },
+    "values": {
+      "url": "https://data.winnipeg.ca/resource/ckim-fid6.json?%24select=year%2Cboundary_type%2Ccount%28%2A%29&%24group=year%2Cboundary_type",
+      "retrievedAt": "2026-12-12T08:15:47+00:00",
+      "sha256": "5a082d912e9be4d8abe92f523cf9af3b1acf6f991168d18a760353fbee6309f9"
+    }
+  }
+}

@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 import requests
 
-from jobs.employers import Feed, Opening, add_employer_feeds
+from jobs.employers import Feed, Opening, add_employer_feeds, finalize_postings
 
 
 DAY = "2026-12-08T12:00:00+00:00"
@@ -32,6 +32,16 @@ def unavailable():
 
 
 class EmployerFeedTests(unittest.TestCase):
+    def test_repeat_flags_survive_only_while_both_requisitions_are_open(self):
+        now = datetime.fromisoformat(DAY)
+        job = {"title": "Cook", "employer": "Example", "description": "Prepare meals.",
+               "location": "Toronto", "retrievedAt": DAY}
+        rows = finalize_postings([{**job, "id": "1"}, {**job, "id": "2", "title": " COOK "},
+                                  {**job, "id": "3", "location": "Ottawa"},
+                                  {**job, "id": "4", "title": "Apply for future opportunities"}], now)
+        self.assertEqual([row.get("repeatGroup") for row in rows], ["1", "1", None])
+        self.assertNotIn("repeatGroup", finalize_postings(rows[1:], now)[0])
+
     def test_a_server_pause_survives_the_next_scheduled_refresh(self):
         start = datetime.now(timezone.utc).replace(microsecond=0)
         resume = start + timedelta(hours=12)

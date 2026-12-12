@@ -69,6 +69,37 @@ class RegulationData(unittest.TestCase):
         for noc in eng:
             self.assertEqual({r['jurisdiction'] for r in self.doc['records'] if r['noc'] == noc and r['groupId'] == 'engineers'}, JURISDICTIONS)
 
+    def test_trade_routes_and_evidence(self):
+        sources = {s["id"]: s for s in self.sources}
+        routes = {(r["noc"], r["jurisdiction"]): r for r in self.doc["records"] if "tradeRoute" in r}
+        self.assertEqual(len({noc for noc, _ in routes}), 16)
+        self.assertEqual(sum(code == "BC" for _, code in routes), 7)
+        self.assertEqual(sum(code == "AB" for _, code in routes), 14)
+        self.assertNotIn(("72300", "BC"), routes)
+        self.assertNotIn(("72201", "AB"), routes)
+        for (noc, code), r in routes.items():
+            self.assertTrue(r["variant"])
+            self.assertEqual(r["requirement"], "compulsory_trade")
+            self.assertEqual(r["lastChecked"], sources[r["sourceId"]]["retrievedAt"])
+            route = r["tradeRoute"]
+            for field in ("rule", "recognition", "exams", "fees", "timing", "sources"):
+                self.assertTrue(route[field])
+            for link in route["sources"]:
+                source = sources[link["id"]]
+                self.assertTrue(link["id"].startswith("reg-" + code.lower() + "-"))
+                self.assertEqual(source["status"], "ok")
+                self.assertEqual(link["lastChecked"], source["retrievedAt"])
+                self.assertEqual(link["url"], source["url"])
+        sheet_ab = routes["72102", "AB"]["tradeRoute"]
+        sheet_bc = routes["72102", "BC"]["tradeRoute"]
+        self.assertIn("CAD 110 each", sheet_ab["fees"])
+        self.assertIn("CAD 450", sheet_ab["fees"])
+        self.assertNotIn("CAD 110", sheet_bc["fees"])
+        self.assertIn("CAD 120", sheet_bc["fees"])
+        self.assertNotIn("CAD 110", routes["72300", "AB"]["tradeRoute"]["fees"])
+        self.assertIn("10–12 weeks", sheet_ab["timing"])
+        self.assertIn("6–8 weeks", sheet_bc["timing"])
+
     def test_requirement_and_status_types_documented(self):
         self.assertEqual({d['id'] for d in self.doc['requirementTypes']}, set(regulation_run.REQUIREMENTS))
         self.assertEqual({d['id'] for d in self.doc['statusTypes']}, set(regulation_run.STATUSES))

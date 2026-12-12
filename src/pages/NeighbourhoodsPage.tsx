@@ -3,9 +3,10 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
-import type { Neighbourhood, NeighbourhoodBundle, NeighbourhoodDefinition } from '../types/neighbourhoods';
+import type { Neighbourhood, NeighbourhoodBundle } from '../types/neighbourhoods';
 import { NeighbourhoodMap } from '../components/neighbourhoods/NeighbourhoodMap';
-import { censusFlagged, directoryRows, hasProfile, mapLabel, mapLayers } from '../components/neighbourhoods/coverage';
+import { NeighbourhoodComparison } from '../components/neighbourhoods/NeighbourhoodComparison';
+import { censusFlagged, format, directoryRows, hasProfile, mapLabel, mapLayers } from '../components/neighbourhoods/coverage';
 import { ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Icon } from '../components/ui/Icon';
 import { ProfileSection } from '../components/place/ProfileSection';
@@ -13,12 +14,6 @@ import '../styles/place.css';
 import '../styles/neighbourhoods.css';
 
 const pathFor = (city: string, id?: string) => `/place/${city}/neighbourhoods${id ? `/${id}` : ''}`;
-
-function format(value: number | null | undefined, definition: NeighbourhoodDefinition) {
-  if (value == null) return 'Not available';
-  const n = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 2 }).format(value);
-  return definition.unit === 'percent' ? `${n}%` : definition.unit === 'CAD_month' ? `$${n}/mo` : n;
-}
 
 export default function NeighbourhoodsPage() {
   const { placeId = '', neighbourhoodId } = useParams();
@@ -44,7 +39,7 @@ export default function NeighbourhoodsPage() {
       : error ? <div className="hood-status" role="alert"><h1 className="h1">The neighbourhood snapshot could not be loaded.</h1><p>Please reload to try again.</p></div>
         : loading || !bundle ? <p className="hood-status" role="status">Loading neighbourhoods…</p>
           : neighbourhoodId && !neighbourhood ? <div className="hood-status"><h1 className="h1">Neighbourhood not found.</h1><ButtonLink to={pathFor(placeId)}>Browse {bundle.cityName}</ButtonLink></div>
-            : neighbourhood && !hasProfile(neighbourhood) ? <div className="hood-status"><h1 className="h1">{neighbourhood.name}</h1><p>This area is mapped, but substantive profile data is not available in this snapshot.</p><ButtonLink to={pathFor(placeId)}>Browse {bundle.cityName}</ButtonLink></div>
+            : neighbourhood && !hasProfile(neighbourhood) ? <div className="hood-status"><h1 className="h1">{neighbourhood.name}</h1><p>This area is mapped, but profile data is unavailable in this snapshot.</p><Coverage bundle={bundle} /><ButtonLink to={pathFor(placeId)}>Browse {bundle.cityName}</ButtonLink></div>
               : neighbourhood ? <Detail key={`${placeId}/${neighbourhoodId}`} bundle={bundle} n={neighbourhood} /> : <Directory key={placeId} bundle={bundle} />}
   </div>;
 }
@@ -70,11 +65,12 @@ function Directory({ bundle }: { bundle: NeighbourhoodBundle }) {
   const set = (key: string, value: string) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); return next; }, { replace: true });
   return <>
     <header className="hood-hero">
-      <div><p className="kicker">A closer look / {bundle.cityName}</p><h1>Find your corner<br />of {bundle.cityName}.</h1><p className="dek">Go beyond the city average. Explore the homes, households and public spaces in each {areaType}.</p></div>
+      <div><p className="kicker">A closer look / {bundle.cityName}</p><h1>Find your corner<br />of {bundle.cityName}.</h1><p className="dek">Explore available figures on homes, households and commuting in each {areaType}.</p></div>
       <div className="hood-hero__aside"><strong>{bundle.neighbourhoods.length}</strong><span>mapped areas</span><CityLinks /></div>
     </header>
-    <p className="hood-coverage">{bundle.boundaryNote}{bundle.coverageNote && <> {bundle.coverageNote}</>}</p>
+    <Coverage bundle={bundle} />
     {requested && requested !== layer && <p className="hood-coverage" role="status">The requested map layer is unavailable for {bundle.cityName}. Showing {mapLabel(bundle, layer)}.</p>}
+    <NeighbourhoodComparison bundle={bundle} />
     <div className="hood-explorer">
       <div className="hood-explorer__map">
         <label className="hood-field">Map layer<select value={layer} onChange={e => set('layer', e.target.value)}>{layerOptions.map(key => <option key={key} value={key}>{mapLabel(bundle, key)}</option>)}</select></label>
@@ -100,6 +96,14 @@ function Directory({ bundle }: { bundle: NeighbourhoodBundle }) {
   </>;
 }
 
+function Coverage({ bundle }: { bundle: NeighbourhoodBundle }) {
+  const ons = bundle.sources.find(source => source.id === 'ottawa-ons-map');
+  return <p className="hood-coverage">{bundle.boundaryNote} {bundle.coverageNote}
+    {ons && <> Data publicly available from the <a href={ons.url}>Ottawa Neighbourhood Study</a> (accessed {ons.retrievedAt.slice(0, 10)}).
+      By accessing these datasets you agree to the <a href="https://ons-sqo.ca/ons-terms-of-use/">ONS Terms of Use</a>.</>}
+  </p>;
+}
+
 function Metric({ bundle, n, metric }: { bundle: NeighbourhoodBundle; n: Neighbourhood; metric: string }) {
   const def = bundle.definitions[metric];
   if (!def) return null;
@@ -109,17 +113,20 @@ function Metric({ bundle, n, metric }: { bundle: NeighbourhoodBundle; n: Neighbo
 
 function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }) {
   const areaType = bundle.areaType ?? 'neighbourhood';
-  const housingMetrics = ['occupiedDwellings', 'apartments', 'lowRiseApartments', 'detached', 'duplex', 'renters', 'majorRepairs', 'tenantShelter', 'transit', 'walkCycle'];
+  const housingMetrics = ['occupiedDwellings', 'apartments', 'lowRiseApartments', 'detached', 'duplex', 'renters', 'majorRepairs', 'unsuitableHousing', 'shelterBurden', 'tenantShelter', 'rentBurden', 'subsidizedRent', 'crowding', 'transit', 'walkCycle', 'longCommute'];
   const hasHousing = housingMetrics.some(key => bundle.definitions[key]);
   const profileSource = bundle.sources.find(source => source.id === n.quality?.profileSourceId);
   const outsideMetrics = ['parkland', 'parks', 'rail', 'busStops', 'tramStops', 'libraries', 'communityCentres'];
   const overviewLayer = mapLayers(bundle)[0] ?? Object.keys(bundle.definitions)[0];
   return <>
-    <header className="hood-hero hood-hero--detail"><div><p className="kicker">{areaType} / {bundle.cityName}</p><h1>{n.name}</h1><p className="dek">A closer look at life here, from the households to the public spaces around them.</p></div><ButtonLink to={pathFor(bundle.placeId)} variant="outline">All {areaType}s</ButtonLink></header>
-    <p className="hood-coverage">{bundle.boundaryNote}{bundle.coverageNote && <> {bundle.coverageNote}</>}</p>
+    <header className="hood-hero hood-hero--detail"><div><p className="kicker">{areaType} / {bundle.cityName}</p><h1>{n.name}</h1><p className="dek">A closer look at who lives here, their homes and how they get to work.</p></div><ButtonLink to={pathFor(bundle.placeId)} variant="outline">All {areaType}s</ButtonLink></header>
+    <Coverage bundle={bundle} />
     <div className="hood-overview">
       <NeighbourhoodMap bundle={bundle} layer={overviewLayer} focus={n.id} />
-      <div className="hood-facts">{['population', 'households', 'householdSize', 'children', 'livingAlone'].map(metric => <Metric key={metric} bundle={bundle} n={n} metric={metric} />)}</div>
+      <div className="hood-facts">{['population', 'households', 'householdSize', 'children', 'livingAlone', 'immigrants', 'recentImmigrants'].map(metric => <Metric key={metric} bundle={bundle} n={n} metric={metric} />)}</div>
+    </div>
+    <div className="hood-actions">
+      <ButtonLink to={`${pathFor(bundle.placeId)}?areaA=${encodeURIComponent(n.id)}`} variant="primary">Compare areas</ButtonLink>
     </div>
     {n.description && <section className="hood-description" aria-labelledby="hood-description-title"><p className="kicker">Local guide</p><h2 id="hood-description-title">Living in {n.name}</h2><p className="hood-note">Sources verified {n.description.verifiedAt.slice(0, 10)}. Editorial observations interpret the cited evidence; they are not a survey of residents.</p><div className="hood-description__sections">{n.description.sections.map((section, i) => <article key={i}><span className="hood-description__kind">{section.kind === 'measured' ? 'Source facts' : 'Editorial interpretation'}</span><h3>{section.heading}</h3><p>{section.text}</p><div className="hood-description__citations">{section.sourceIds.map(id => <a key={id} href={`#source-${id}`}>{bundle.sources.find(source => source.id === id)?.title ?? id}</a>)}</div></article>)}</div></section>}
     {censusFlagged(n) && <p className="hood-coverage">The publisher flags census data quality for this area. Check the original census tables before relying on small differences.</p>}
@@ -159,6 +166,16 @@ function Perspectives({ bundle, n }: { bundle: NeighbourhoodBundle; n?: Neighbou
 }
 
 function Sources({ bundle }: { bundle: NeighbourhoodBundle }) {
+  // The browser may resolve a shared fragment before the city snapshot has loaded.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!bundle.sources.some(source => id === `source-${source.id}`)) return;
+    const target = document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+      target.scrollIntoView({ block: 'start' });
+    }
+  }, [bundle]);
   return <section className="hood-sources" aria-labelledby="hood-sources-title"><h2 id="hood-sources-title">Sources & coverage</h2><p>{bundle.boundaryNote} School access, current asking rents, measured noise and neighbourhood crime rates are not included in this release.</p>
     {bundle.sources.map(source => <details key={source.id} id={`source-${source.id}`}><summary>{source.title}</summary><div><p>{source.publisher} · Reference: {source.referencePeriod}</p><p>Publisher update: {source.releaseDate ?? 'Not stated'} · Retrieved: {source.retrievedAt.slice(0, 10)}. Snapshot; not a live feed.</p>{Object.values(bundle.definitions).filter(d => d.sourceId === source.id).map(d => <p key={d.label}><strong>{d.label} ({d.period}):</strong> {d.note}{d.geographicScope && <> Geography: {d.geographicScope}</>}</p>)}{source.notes?.map((note, i) => <p key={i}>{note}</p>)}<p>{source.attribution}</p><p>{source.licence}</p><a href={source.url} target="_blank" rel="noreferrer noopener">Open source dataset ↗</a></div></details>)}
   </section>;

@@ -70,11 +70,11 @@
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 98-10-0002-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
   "transformations": [
-   "Used only for Iqaluit population.",
+   "Match population counts by 2021 census subdivision identifier for Iqaluit, other principal municipalities and the supplementary directory.",
    "Index 2021 CSD names by province, including municipalities outside CMAs/CAs."
   ],
   "notes": [
-   "100% data; Iqaluit CSD row.",
+   "Municipal population counts use 100% census data.",
    "Census of Population 2021 (reference day 11 May 2021).",
    "Counts from the long-form (25% sample) tables are randomly rounded (typically to a multiple of 5); percentages are computed from rounded counts."
   ],
