@@ -1,4 +1,4 @@
-import type { Neighbourhood, NeighbourhoodBundle } from '../../types/neighbourhoods';
+import type { Neighbourhood, NeighbourhoodBundle, NeighbourhoodDefinition } from '../../types/neighbourhoods';
 
 export function hasProfile(n: Neighbourhood) {
   return Object.values(n.metrics).some(m => m.value != null) || !!n.description?.sections.length || !!n.amenities?.length;
@@ -28,4 +28,17 @@ export function directoryRows(bundle: NeighbourhoodBundle, query: string) {
   // Some publishers (e.g. Québec City) list areas by code. Keep the original geometry order intact.
   return bundle.neighbourhoods.filter(n => normalise(n.name).includes(term))
     .sort((a, b) => collator.compare(a.name, b.name));
+}
+
+export function format(value: number | null | undefined, definition: NeighbourhoodDefinition) {
+  if (value == null) return 'Not available';
+  const n = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 2 }).format(value);
+  return definition.unit === 'percent' ? `${n}%` : definition.unit === 'CAD_month' ? `$${n}/mo` : n;
+}
+
+export function comparisonAreas(bundle: NeighbourhoodBundle, params: URLSearchParams) {
+  const find = (id: string | null) => bundle.neighbourhoods.find(n => n.id === id && hasProfile(n));
+  const first = find(params.get('areaA'));
+  const second = find(params.get('areaB'));
+  return [first, second === first ? undefined : second];
 }

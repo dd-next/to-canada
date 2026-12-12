@@ -3,9 +3,10 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { PRODUCT } from '../config';
-import type { Neighbourhood, NeighbourhoodBundle, NeighbourhoodDefinition } from '../types/neighbourhoods';
+import type { Neighbourhood, NeighbourhoodBundle } from '../types/neighbourhoods';
 import { NeighbourhoodMap } from '../components/neighbourhoods/NeighbourhoodMap';
-import { censusFlagged, directoryRows, hasProfile, mapLabel, mapLayers } from '../components/neighbourhoods/coverage';
+import { NeighbourhoodComparison } from '../components/neighbourhoods/NeighbourhoodComparison';
+import { censusFlagged, format, directoryRows, hasProfile, mapLabel, mapLayers } from '../components/neighbourhoods/coverage';
 import { ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Icon } from '../components/ui/Icon';
 import { ProfileSection } from '../components/place/ProfileSection';
@@ -13,12 +14,6 @@ import '../styles/place.css';
 import '../styles/neighbourhoods.css';
 
 const pathFor = (city: string, id?: string) => `/place/${city}/neighbourhoods${id ? `/${id}` : ''}`;
-
-function format(value: number | null | undefined, definition: NeighbourhoodDefinition) {
-  if (value == null) return 'Not available';
-  const n = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 2 }).format(value);
-  return definition.unit === 'percent' ? `${n}%` : definition.unit === 'CAD_month' ? `$${n}/mo` : n;
-}
 
 export default function NeighbourhoodsPage() {
   const { placeId = '', neighbourhoodId } = useParams();
@@ -74,6 +69,7 @@ function Directory({ bundle }: { bundle: NeighbourhoodBundle }) {
       <div className="hood-hero__aside"><strong>{bundle.neighbourhoods.length}</strong><span>mapped areas</span><CityLinks /></div>
     </header>
     <p className="hood-coverage">{bundle.boundaryNote}{bundle.coverageNote && <> {bundle.coverageNote}</>}</p>
+    <NeighbourhoodComparison bundle={bundle} />
     {requested && requested !== layer && <p className="hood-coverage" role="status">The requested map layer is unavailable for {bundle.cityName}. Showing {mapLabel(bundle, layer)}.</p>}
     <div className="hood-explorer">
       <div className="hood-explorer__map">
@@ -115,7 +111,10 @@ function Detail({ bundle, n }: { bundle: NeighbourhoodBundle; n: Neighbourhood }
   const outsideMetrics = ['parkland', 'parks', 'rail', 'busStops', 'tramStops', 'libraries', 'communityCentres'];
   const overviewLayer = mapLayers(bundle)[0] ?? Object.keys(bundle.definitions)[0];
   return <>
-    <header className="hood-hero hood-hero--detail"><div><p className="kicker">{areaType} / {bundle.cityName}</p><h1>{n.name}</h1><p className="dek">A closer look at life here, from the households to the public spaces around them.</p></div><ButtonLink to={pathFor(bundle.placeId)} variant="outline">All {areaType}s</ButtonLink></header>
+    <header className="hood-hero hood-hero--detail"><div><p className="kicker">{areaType} / {bundle.cityName}</p><h1>{n.name}</h1><p className="dek">A closer look at life here, from the households to the public spaces around them.</p></div><div className="hood-actions">
+      <ButtonLink to={pathFor(bundle.placeId)}>All {areaType}s</ButtonLink>
+      <ButtonLink to={`${pathFor(bundle.placeId)}?areaA=${encodeURIComponent(n.id)}`} variant="primary">Compare areas</ButtonLink>
+    </div></header>
     <p className="hood-coverage">{bundle.boundaryNote}{bundle.coverageNote && <> {bundle.coverageNote}</>}</p>
     <div className="hood-overview">
       <NeighbourhoodMap bundle={bundle} layer={overviewLayer} focus={n.id} />
