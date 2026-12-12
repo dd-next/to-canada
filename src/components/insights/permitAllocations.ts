@@ -16,7 +16,7 @@ export const allocationInsight: Insight = {
   id: allocationInsightId, topic: 'study',
   title: 'Fewer students arrived before the sharpest cut in application spaces',
   question: 'How did access to international education change after Canada introduced the cap?',
-  dek: 'New student arrivals fell sharply between 2024 and 2025. Canada’s allocation barely moved that year, but the pool of applicants sharing it grew. Published limits alone cannot explain the decline.',
+  dek: 'New student arrivals fell sharply between 2024 and 2025. Canada’s allocation barely moved that year, but more groups of applicants came under the cap. Published limits alone cannot explain the decline.',
   sourceIds: [...notices, processed, arrivals, impacts], relatedPlaceIds: [], computedAt: '2026-12-12',
   findings: [
     {
