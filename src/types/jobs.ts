@@ -7,6 +7,8 @@ export type DirectoryPosting = Pick<JobPosting, 'id' | 'title' | 'location' | 'u
   collections: string[];
   fields?: string[];
   validThrough?: string;
+  repeatGroup?: string;
+  payCAD?: { min: number; max: number; period: 'hour' | 'day' | 'week' | 'month' | 'year'; tier: string | null }[];
   international?: { quote: string; url: string };
   description?: string;
   descriptionFile?: string;

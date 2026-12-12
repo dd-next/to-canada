@@ -1,18 +1,21 @@
 """Publish occupation-specific employer feeds alongside the GitHub collections."""
 from __future__ import annotations
 
+from collections import defaultdict
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from importlib import import_module
+import math
 import sys
 
 from jobs.sections import ACTIVE
 from jobs.sources import posted_date, safe_url
 
 
+RETENTION = timedelta(days=7)
 FIELDS = {
     "ece": "Early childhood educators & assistants",
     "behaviour": "Behaviour intervention & autism support",
@@ -34,6 +37,7 @@ class Opening:
     international: str | None = None
     valid_through: str | None = None
     description: str | None = None
+    pay_cad: list[dict] | None = None
 
 
 @dataclass(frozen=True)
@@ -43,6 +47,11 @@ class Feed:
     url: str
     field: str | None
     load: Callable[[], Iterable[Opening]]
+    all_roles: bool = False
+
+    @property
+    def international_only(self):
+        return self.field is None and not self.all_roles
 
 
 def configured_feeds():
@@ -85,6 +94,13 @@ def retry_deadline(header, now):
     return target if target.tzinfo is not None else target.replace(tzinfo=timezone.utc)
 
 
+def valid_pay(item):
+    return (isinstance(item, dict) and item.get("period") in ("hour", "day", "week", "month", "year")
+            and all(type(item.get(k)) in (int, float) and math.isfinite(item[k]) for k in ("min", "max"))
+            and 0 < item["min"] <= item["max"]
+            and (item.get("tier") is None or isinstance(item["tier"], str)))
+
+
 def still_open(deadline, at):
     if deadline is None:
         return True
@@ -117,8 +133,10 @@ def load_source(feed, checked, locate):
             if not isinstance(item.international, str) or not 12 <= len(item.international.strip()) <= 1200:
                 raise ValueError(f"Invalid overseas hiring evidence: {item.id}")
             job["international"] = {"quote": item.international.strip(), "url": item.url}
-        elif feed.field is None:
+        elif feed.international_only:
             continue
+        if item.pay_cad:
+            job["payCAD"] = item.pay_cad
         if item.id in jobs and job != jobs[item.id]:
             raise ValueError(f"Conflicting employer openings: {item.id}")
         jobs[item.id] = job
@@ -131,6 +149,31 @@ def occupation_fields(job, sources, enabled):
         from jobs.sections.abroad import matching_fields
         fields.update(matching_fields(job["title"], job["id"]).intersection(enabled))
     return sorted(fields)
+
+
+def repeat_groups(postings):
+    """Identical text can represent separate requisitions. Keep every application URL."""
+    groups = defaultdict(list)
+    for job in postings:
+        if job.get("description"):
+            key = tuple(" ".join(job[field].casefold().split())
+                        for field in ("employer", "title", "location", "description"))
+            groups[key].append(job["id"])
+    return {key: min(ids) for ids in groups.values() if len(ids) > 1 for key in ids}
+
+
+def finalize_postings(postings, at):
+    from jobs.sections.campaign import NOT_AN_OPEN_ROLE
+
+    # A week of failed checks retires an unconfirmed listing, even without a deadline.
+    current = [job for job in postings if at - datetime.fromisoformat(job["retrievedAt"]) < RETENTION
+               and not NOT_AN_OPEN_ROLE.search(job["title"])]
+    repeats = repeat_groups(current)
+    for job in current:
+        job.pop("repeatGroup", None)
+        if job["id"] in repeats:
+            job["repeatGroup"] = repeats[job["id"]]
+    return sorted(current, key=lambda j: j["id"])
 
 
 def add_employer_feeds(data, previous, feeds, locate):
@@ -182,7 +225,7 @@ def add_employer_feeds(data, previous, feeds, locate):
                     origins = sorted(set(row["collections"]) | set(prior_job["collections"]))
                     evidence = row.get("international") or prior_job.get("international")
                     # The employer's most recently verified record supplies the display fields.
-                    newest, other = sorted((row, prior_job), key=lambda item: item["retrievedAt"], reverse=True)
+                    newest, other = sorted((row, prior_job), key=lambda item: datetime.fromisoformat(item["retrievedAt"]), reverse=True)
                     row = dict(newest)
                     if (not row.get("description") and newest["retrievedAt"] == other["retrievedAt"]
                             and other.get("description")):
@@ -192,8 +235,8 @@ def add_employer_feeds(data, previous, feeds, locate):
                         row["international"] = evidence
                 jobs[row["id"]] = row
     data["fields"] = {field: label for field, label in FIELDS.items() if any(f.field == field for f in feeds)}
-    data["internationalSearch"] = any(f.field is None for f in feeds)
+    data["internationalSearch"] = any(f.international_only for f in feeds)
     for job in jobs.values():
         job["fields"] = occupation_fields(job, sources, data["fields"])
-    data["postings"] = sorted(jobs.values(), key=lambda j: j["id"])
+    data["postings"] = finalize_postings(jobs.values(), at)
     return data
