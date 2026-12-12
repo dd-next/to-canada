@@ -58,7 +58,8 @@ export function ProvenanceBadges({ obs, showSourced = false }: { obs: { value: n
   const out: ReactNode[] = [];
   if (v === 'missing') out.push(<Badge key="m" variant="missing" />);
   if (v === 'regional') {
-    const label = f.includes('provincial_value') ? 'Province-wide' : f.includes('cma_wide') ? 'Whole CMA' : f.includes('national_value') ? 'Canada-wide' : 'Regional value';
+    const label = f.includes('provincial_value') && f.includes('cma_wide') ? 'CMA + province'
+      : f.includes('provincial_value') ? 'Province-wide' : f.includes('cma_wide') ? 'Whole CMA' : f.includes('national_value') ? 'Canada-wide' : 'Regional value';
     out.push(
       <Badge key="r" variant="regional">
         {label}

@@ -268,7 +268,7 @@ export default function ExplorePage() {
         let valueText = 'no comparable data';
         if (pending) valueText = 'loading';
         else if (d && d.shown !== null && metric)
-          valueText = `${formatValue(d.shown, d.shownUnit, d.shownUnit === metric.unit ? metric.decimals : undefined)}, ${formatPeriod(d.period, metric.periodType)}${d.status !== 'ok' && d.reason ? ` (${d.reason})` : ''}`;
+          valueText = `${formatValue(d.shown, d.shownUnit, d.shownUnit === metric.unit ? metric.decimals : undefined)}, ${formatPeriod(d.period, metric.periodType)}${d.qualifier ? `, ${d.qualifier}` : ''}${d.status !== 'ok' && d.reason ? ` (${d.reason})` : ''}`;
         else if (d?.reason) valueText = `no comparable data (${d.reason})`;
         return {
           id: p.id,
