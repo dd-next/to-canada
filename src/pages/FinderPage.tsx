@@ -21,6 +21,7 @@ type City = ReturnType<typeof findCities>[number];
 function Result({ city, rank }: { city: City; rank: number }) {
   const { place, model, outlook, edition, transit, winter, parts } = city;
   const { monthlyBalance, monthlySpending } = model.result;
+  const buying = 'buying' in model && model.buying === true;
   const caveat = mbmCaveat(model.mbm, place);
   const basket = model.mbm.find(m => m.obs)?.obs;
   const evidence = {
@@ -40,8 +41,10 @@ function Result({ city, rank }: { city: City; rank: number }) {
       <p>
         {monthlyBalance === null ? <>Estimated monthly costs <b>{formatCAD(monthlySpending)}</b></>
           : <b className={monthlyBalance < 0 ? 'finder-warn' : ''}>{formatCAD(Math.abs(monthlyBalance), 2)} {monthlyBalance < 0 ? 'short each month' : 'left each month'}</b>}
-        {' · '}{formatCAD(model.rent.value)} {model.rent.overridden ? 'your rent' : 'asking rent'}
-        {!model.rent.overridden && model.rent.sourced?.flags?.includes('use_with_caution') && <span className="finder-warn"> · Use rent estimate with caution</span>}
+        {buying ? ' · Your ownership costs' : <>
+          {' · '}{formatCAD(model.rent.value)} {model.rent.overridden ? 'your rent' : 'asking rent'}
+          {!model.rent.overridden && model.rent.sourced?.flags?.includes('use_with_caution') && <span className="finder-warn"> · Use rent estimate with caution</span>}
+        </>}
       </p>
       <div className="finder-parts">
         {parts.map(({ id, points, max }) => (
@@ -57,7 +60,7 @@ function Result({ city, rank }: { city: City; rank: number }) {
         : 'has no comparable data.'}</p>}
       <details>
         <summary>Sources and assumptions</summary>
-        <p>{model.rent.overridden ? 'Your rent override' : `Statistics Canada asking rent · ${formatPeriod(model.rent.sourced?.period)}`} · {model.rent.unit}</p>
+        {buying ? <p>Ownership amounts are shared across places.</p> : <p>{model.rent.overridden ? 'Your rent override' : `Statistics Canada asking rent · ${formatPeriod(model.rent.sourced?.period)}`} · {model.rent.unit}</p>}
         <p>Market Basket Measure · {mbmRegionName(model.mbm)} · {basket?.period}. {caveat}</p>
         {model.inputs.recurring.filter(line => line.origin === 'user' && line.id !== 'rent').map(line =>
           <p key={line.id}>Your monthly amount · {line.label} · {formatCAD(line.amount, 2)}</p>)}
@@ -78,6 +81,7 @@ export default function FinderPage() {
   const [weights, setWeights] = useState(defaults);
   const occupations = useJSON<Occupation[]>('occupations.json');
   const outlooks = useJSON<OutlookTable>(s.noc ? 'outlooks.json' : null);
+  const buying = 'buying' in s && s.buying === true;
   const study = useJSON<StudentBudgetData>(s.student ? 'study/student-budget.json' : null);
   const total = totalWeight({ ...weights, outlook: s.noc ? weights.outlook : 0 });
   const cities = findCities(core, s, weights, outlooks.data, study.data);
@@ -100,13 +104,13 @@ export default function FinderPage() {
                 {Array.from({ length: MAX_HOUSEHOLD }, (_, i) => <option key={i}>{i + 1}</option>)}
               </select>
             </label>
-            <label>Rental type
+            {buying ? <p>Buying a home · Edit ownership costs in Budget.</p> : <label>Rental type
               <select value={s.unit} onChange={e => update(prev => ({ ...prev, unit: e.target.value as UnitType }))}>
                 {UNIT_TYPES.map(u => <option key={u}>{u}</option>)}
               </select>
-            </label>
+            </label>}
           </div>
-          {s.unit === 'Room' && <p>Rent covers one room in a shared dwelling. Check that it fits your household.</p>}
+          {!buying && s.unit === 'Room' && <p>Rent covers one room in a shared dwelling. Check that it fits your household.</p>}
           <NumberField label="Monthly household take-home pay" value={s.income} placeholder="Optional"
             onChange={income => update(prev => ({ ...prev, income }))} />
           <NumberField label="Monthly childcare" value={s.user.childcare ?? null} placeholder="Optional"
@@ -138,7 +142,7 @@ export default function FinderPage() {
           <details className="finder-method">
             <summary>How points and coverage work</summary>
             <p>Each priority gets its share of 100 points. Scores rise linearly between the following fixed limits and stop at either end. These limits are planning assumptions. For a fixed scenario, missing observations earn zero and keep their weight. Coverage adds up the weights with data. Ties favour better coverage, then alphabetical order.</p>
-            <p>Affordability · From a $1,500 monthly deficit to a $1,500 surplus. Without income, lower costs score higher from $6,000 down to $1,000. Costs include asking rent and a regional basket scaled to household size, excluding shelter. Missing required costs or a known arrival shortfall prevent ranking. Leaving savings empty disables the arrival cash check. Check savings and deposits in Budget.</p>
+            <p>Affordability · From a $1,500 monthly deficit to a $1,500 surplus. Without income, lower costs score higher from $6,000 down to $1,000. Costs include housing and a regional basket scaled to household size, excluding shelter. Missing required costs or a known arrival shortfall prevent ranking. Leaving savings empty disables the arrival cash check. Check savings and deposits in Budget.</p>
             <p>Job outlook · Choosing a profession activates this weight. The primary economic region earns all its points for a Job Bank outlook of Moderate or better and none otherwise. Places can share a region. Provincial substitutes are excluded. Ratings describe regional prospects and cannot predict a job offer.</p>
             <p>Transit · 0 to 25% of commuters using transit in the Census. Usage does not measure service quality. Winter · −25 to +5 °C at the reference station in January. Stations may be shared or outside city boundaries.</p>
           </details>
