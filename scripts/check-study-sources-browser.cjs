@@ -22,8 +22,8 @@ module.exports = async function checkStudySources(page, go) {
   const observations = read('public/data/observations.json');
   const funds = read('public/data/study/student-budget.json').sources.quebec;
   const sourceStatus = { ok: 'Source read', partial: 'Partial download', failed: 'Download failed', stale_snapshot: 'Older snapshot' };
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 950 });
+  for (const [width, height] of [[1440, 950], [390, 844], [320, 640]]) {
+    await page.setViewportSize({ width, height });
     await go('/sources');
     const registry = page.getByRole('region', { name: 'Source registry' });
     const publisher = page.locator('.source-checks details');
