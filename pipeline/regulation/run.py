@@ -164,12 +164,13 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
             "id": f"reg-{sid}", "title": s["title"], "publisher": s["publisher"], "url": s["url"],
             "retrievedAt": read, "referencePeriod": s.get("referencePeriod", f"Page read on {read}")
             if acc != "refused" else f"Page requested on {read}; refused automated access",
-            "licence": s.get("licence", LICENCE),
+            "geographyLabel": s["geographyLabel"], "licence": s.get("licence", LICENCE),
             "attribution": f"Source: {s['publisher']}, {s['url']}",
             "transformations": ["Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."],
             "notes": notes, "status": "ok" if acc in ("ok", "unchecked") else "partial",
         })
     sources.append({
+        "geographyLabel": by_id["cicic-dop"]["geographyLabel"],
         "id": "reg-cicic-dop", "title": by_id["cicic-dop"]["title"], "publisher": by_id["cicic-dop"]["publisher"],
         "url": by_id["cicic-dop"]["url"], "retrievedAt": by_id["cicic-dop"]["retrievedAt"], "referencePeriod": "Not queried", "licence": LICENCE,
         "notes": [by_id["cicic-dop"]["note"]], "status": "partial"})

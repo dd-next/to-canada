@@ -6,77 +6,88 @@
    "title": "Engineering regulators (list of provincial and territorial regulators)",
    "publisher": "Engineers Canada",
    "url": "https://engineerscanada.ca/regulatory-excellence/engineering-regulators",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Canada"
   },
   {
    "id": "eng-canada-title",
    "title": "Use of professional title and designations",
    "publisher": "Engineers Canada",
    "url": "https://engineerscanada.ca/become-an-engineer/use-of-professional-title-and-designations",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Canada"
   },
   {
    "id": "eng-canada-intl",
    "title": "Information for Internationally Trained Engineers (points to EngineerHere.ca)",
    "publisher": "Engineers Canada",
    "url": "https://engineerscanada.ca/become-an-engineer/for-internationally-trained-engineers",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Canada"
   },
   {
    "id": "eng-apega",
    "title": "Applying to Become an APEGA Member",
    "publisher": "Association of Professional Engineers and Geoscientists of Alberta",
    "url": "https://www.apega.ca/apply/membership",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Alberta"
   },
   {
    "id": "eng-apegs",
    "title": "About Registration for Individuals",
    "publisher": "Association of Professional Engineers and Geoscientists of Saskatchewan",
    "url": "https://www.apegs.ca/apply/about-registration-for-individuals",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Saskatchewan"
   },
   {
    "id": "eng-egm",
    "title": "For Internationally Educated Professionals",
    "publisher": "Engineers Geoscientists Manitoba",
    "url": "https://www.enggeomb.ca/IEP.html",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Manitoba"
   },
   {
    "id": "eng-oiq",
    "title": "International graduates",
    "publisher": "Ordre des ingénieurs du Québec",
    "url": "https://www.oiq.qc.ca/en/futurs-membres/devenir-ingenieur-au-quebec/i-have-an-international-degree/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Quebec"
   },
   {
    "id": "eng-apegnb",
    "title": "Internationally Trained Applicant",
    "publisher": "Engineers and Geoscientists New Brunswick (APEGNB)",
    "url": "https://www.apegnb.com/first-time-applicant-in-canada-internationally-trained/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "New Brunswick"
   },
   {
    "id": "eng-ens",
    "title": "Registration (How to Apply)",
    "publisher": "Engineers Nova Scotia",
    "url": "https://engineersnovascotia.ca/registration/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Nova Scotia"
   },
   {
    "id": "eng-epei",
    "title": "Information for Internationally Trained Engineers",
    "publisher": "Engineers PEI",
    "url": "https://www.engineerspei.com/node/403",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Prince Edward Island"
   },
   {
    "id": "eng-pegnl",
    "title": "Applicants",
    "publisher": "Professional Engineers and Geoscientists Newfoundland and Labrador",
    "url": "https://pegnl.ca/applicants/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Newfoundland and Labrador"
   },
   {
    "id": "eng-peo",
@@ -84,7 +95,8 @@
    "publisher": "Professional Engineers Ontario",
    "url": "https://www.peo.on.ca/",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Ontario"
   },
   {
    "id": "eng-egbc",
@@ -92,7 +104,8 @@
    "publisher": "Engineers and Geoscientists British Columbia",
    "url": "https://www.egbc.ca",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); not worked around."
+   "note": "Automated request refused (HTTP 403); not worked around.",
+   "geographyLabel": "British Columbia"
   },
   {
    "id": "eng-engineerhere",
@@ -100,49 +113,56 @@
    "publisher": "Engineers Canada",
    "url": "https://engineerhere.ca/",
    "automatedAccess": "unchecked",
-   "note": "Linked from the Engineers Canada page; not fetched."
+   "note": "Linked from the Engineers Canada page; not fetched.",
+   "geographyLabel": "Canada"
   },
   {
    "id": "ece-bc",
    "title": "Become an Early Childhood Educator",
    "publisher": "Government of British Columbia",
    "url": "https://www2.gov.bc.ca/gov/content/education-training/early-learning/teach/training-and-professional-development/become-an-early-childhood-educator",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "British Columbia"
   },
   {
    "id": "ece-ab",
    "title": "Apply for ECE certification",
    "publisher": "Government of Alberta",
    "url": "https://www.alberta.ca/apply-for-certification",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Alberta"
   },
   {
    "id": "ece-sk",
    "title": "Early Childhood Educators (ECEs) in Saskatchewan",
    "publisher": "Government of Saskatchewan",
    "url": "https://www.saskatchewan.ca/Government/Education-and-Child-Care-Facility-Administration/early-childhood-educator/early-childhood-educators-in-saskatchewan",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Saskatchewan"
   },
   {
    "id": "ece-mb",
    "title": "Child Care Assistant and Early Childhood Educator Classification",
    "publisher": "Government of Manitoba",
    "url": "https://gov.mb.ca/education/childcare/students_workforce/classification.html",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Manitoba"
   },
   {
    "id": "ece-mb-ieq",
    "title": "Internationally Educated Applicants (child care classification)",
    "publisher": "Government of Manitoba",
    "url": "https://gov.mb.ca/education/childcare/students_workforce/ieq/print,index.html",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Manitoba"
   },
   {
    "id": "ece-on",
    "title": "Become a registered early childhood educator",
    "publisher": "Government of Ontario",
    "url": "https://www.ontario.ca/page/become-registered-early-childhood-educator",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Ontario"
   },
   {
    "id": "ece-on-college",
@@ -150,42 +170,48 @@
    "publisher": "College of Early Childhood Educators (Ontario)",
    "url": "https://college-ece.ca/applicants/",
    "automatedAccess": "ok",
-   "note": "The College's deeper pages (for example Who Is Required to Be a Member, Individual Assessment) refused automated requests (HTTP 403); only this applicants page was read."
+   "note": "The College's deeper pages (for example Who Is Required to Be a Member, Individual Assessment) refused automated requests (HTTP 403); only this applicants page was read.",
+   "geographyLabel": "Ontario"
   },
   {
    "id": "ece-qc",
    "title": "Obtenir une certification d'éducatrice ou éducateur (French-language page)",
    "publisher": "Gouvernement du Québec",
    "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/obtenir-certification-educateur",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Quebec"
   },
   {
    "id": "ece-qc-career",
    "title": "À propos du métier d'éducatrice ou éducateur (French-language page)",
    "publisher": "Gouvernement du Québec",
    "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/educateurs-petite-enfance/a-propos-metier-educateur",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Quebec"
   },
   {
    "id": "ece-nb",
    "title": "International Early Childhood Educators (ECEs)",
    "publisher": "Government of New Brunswick",
    "url": "https://www2.gnb.ca/content/gnb/en/corporate/promo/investing-in-early-learning-and-child-care/candidates.html",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "New Brunswick"
   },
   {
    "id": "ece-nl",
    "title": "Early Learning Gateway: ECE frequently asked questions",
    "publisher": "Government of Newfoundland and Labrador",
    "url": "https://www.gov.nl.ca/earlylearninggateway/early-childhood-educator-ece/frequently-asked-questions/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Newfoundland and Labrador"
   },
   {
    "id": "ece-nt",
    "title": "Certification for centre-based employees",
    "publisher": "Government of the Northwest Territories (Education, Culture and Employment)",
    "url": "https://www.ece.gov.nt.ca/en/services/starting-and-operating-licensed-centre-based-program/certification-centre-based-employees",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Northwest Territories"
   },
   {
    "id": "ece-ns",
@@ -193,7 +219,8 @@
    "publisher": "Government of Nova Scotia",
    "url": "https://www.ednet.ns.ca/earlyyears/pd",
    "automatedAccess": "ok",
-   "note": "The page read is a navigation page that lists 'Apply for ECE Classification in NS'; the classification policy PDFs could not be text-extracted."
+   "note": "The page read is a navigation page that lists 'Apply for ECE Classification in NS'; the classification policy PDFs could not be text-extracted.",
+   "geographyLabel": "Nova Scotia"
   },
   {
    "id": "ece-pei",
@@ -201,7 +228,8 @@
    "publisher": "Government of Prince Edward Island",
    "url": "https://earlyyearspei.princeedwardisland.ca/join-profession",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Prince Edward Island"
   },
   {
    "id": "ece-yt",
@@ -209,7 +237,9 @@
    "publisher": "Government of Yukon",
    "url": "https://yukon.ca/en/apply-early-childhood-educator-certification",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Yukon",
+   "referencePeriod": "Page updated 2026-08-13"
   },
   {
    "id": "ece-nu",
@@ -217,14 +247,16 @@
    "publisher": "Government of Nunavut",
    "url": "https://www.gov.nu.ca/en/education-and-schools/early-learning-and-child-care-0",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Nunavut"
   },
   {
    "id": "can-on",
    "title": "Educational requirements (cannabis retail)",
    "publisher": "Alcohol and Gaming Commission of Ontario",
    "url": "https://www.agco.ca/en/cannabis/cannabis-retail-licensing/educational-requirements",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Ontario"
   },
   {
    "id": "can-on-cannsell",
@@ -232,49 +264,56 @@
    "publisher": "CannSell",
    "url": "https://www.cannsell.ca",
    "automatedAccess": "ok",
-   "note": "Training provider page, used only to confirm CannSell describes itself as AGCO-approved."
+   "note": "Training provider page, used only to confirm CannSell describes itself as AGCO-approved.",
+   "geographyLabel": "Ontario"
   },
   {
    "id": "can-ab",
    "title": "Requirements for retail staff",
    "publisher": "Alberta Gaming, Liquor and Cannabis (AGLC)",
    "url": "https://aglc.ca/cannabis/working-cannabis-industry/requirements-retail-staff",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Alberta"
   },
   {
    "id": "can-sk",
    "title": "Cannabis Regulatory Policy Manual (June 2023)",
    "publisher": "Saskatchewan Liquor and Gaming Authority",
    "url": "https://www.slga.com/-/media/slga/files/permits-and-licences/cannabis/cannabis-regulatory-policy-manual-june-23.pdf",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Saskatchewan"
   },
   {
    "id": "can-mb",
    "title": "Smart Choices Certification",
    "publisher": "Liquor, Gaming and Cannabis Authority of Manitoba",
    "url": "https://lgcamb.ca/smart-choices-certification/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Manitoba"
   },
   {
    "id": "can-bc",
    "title": "Province removing security verification requirements for cannabis workers (news release 2021PSSG0051-001120)",
    "publisher": "Government of British Columbia",
    "url": "https://news.gov.bc.ca/releases/2021PSSG0051-001120",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "British Columbia"
   },
   {
    "id": "ba-on-health",
    "title": "Regulated health professions: Applied behaviour analysis",
    "publisher": "Government of Ontario",
    "url": "https://www.ontario.ca/page/regulated-health-professions",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Ontario"
   },
   {
    "id": "ba-on-college",
    "title": "College of Psychologists and Behaviour Analysts of Ontario",
    "publisher": "College of Psychologists and Behaviour Analysts of Ontario",
    "url": "https://cpbao.ca/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Ontario"
   },
   {
    "id": "cicic-dop",
@@ -282,7 +321,8 @@
    "publisher": "Canadian Information Centre for International Credentials (CICIC)",
    "url": "https://www.cicic.ca/934/search_the_directory_of_occupational_profiles.canada",
    "automatedAccess": "unchecked",
-   "note": "Dynamic search form; not queried in this pass. Listed as the pan-Canadian reference for future verification."
+   "note": "Dynamic search form; not queried in this pass. Listed as the pan-Canadian reference for future verification.",
+   "geographyLabel": "Canada"
   },
   {
    "id": "ece-ns-reg",
@@ -290,70 +330,80 @@
    "publisher": "Government of Nova Scotia (Office of the Registrar of Regulations)",
    "url": "https://novascotia.ca/just/regulations/regs/elcc.htm",
    "automatedAccess": "ok",
-   "note": "Consolidation is marked unofficial and for reference only by the publisher."
+   "note": "Consolidation is marked unofficial and for reference only by the publisher.",
+   "geographyLabel": "Nova Scotia"
   },
   {
    "id": "ece-nl-reg",
    "title": "Child Care Regulations, NLR 39/17 (s. 16 and Part II Certification)",
    "publisher": "Government of Newfoundland and Labrador (House of Assembly, official regulations)",
    "url": "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc170039.htm",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Newfoundland and Labrador"
   },
   {
    "id": "ece-nb-reg",
    "title": "Licensing Regulation 2018-11 under the Early Childhood Services Act, section 11",
    "publisher": "Government of New Brunswick (laws.gnb.ca)",
    "url": "https://laws.gnb.ca/en/document/cr/2018-11",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "New Brunswick"
   },
   {
    "id": "ba-on-college-faq",
    "title": "Reflection questions for any employer of behavioural services to consider (College guidance on the restricted title)",
    "publisher": "College of Psychologists and Behaviour Analysts of Ontario",
    "url": "https://cpbao.ca/aba/questions-to-ask-as-organizations-that-provide-behavioural-services/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Ontario"
   },
   {
    "id": "can-qc",
    "title": "The legislation on cannabis in brief",
    "publisher": "Gouvernement du Québec",
    "url": "https://www.quebec.ca/en/health/advice-and-prevention/alcohol-drugs-gambling/recognizing-drugs-and-their-effects/cannabis/regulating-cannabis-in-quebec/legislation-cannabis-brief",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Quebec"
   },
   {
    "id": "can-ns",
    "title": "Cannabis laws in Nova Scotia",
    "publisher": "Government of Nova Scotia",
    "url": "https://novascotia.ca/cannabis/laws/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Nova Scotia"
   },
   {
    "id": "can-nl",
    "title": "Purchasing Legal Cannabis",
    "publisher": "Government of Newfoundland and Labrador",
    "url": "https://www.gov.nl.ca/cannabis/purchasing-cannabis/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Newfoundland and Labrador"
   },
   {
    "id": "can-nl-reg",
    "title": "Cannabis Retail Licensing Regulations (NLR 94/18), conditions of licence",
    "publisher": "Government of Newfoundland and Labrador (House of Assembly, official regulations)",
    "url": "https://assembly.nl.ca/Legislation/sr/Regulations/rc180094.htm",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Newfoundland and Labrador"
   },
   {
    "id": "can-nb",
    "title": "Cannabis NB (home page: stores and authorized private retailers)",
    "publisher": "Cannabis NB",
    "url": "https://www.cannabis-nb.com/",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "New Brunswick"
   },
   {
    "id": "can-nt",
    "title": "Cannabis Server Training: The CannSell Online Program",
    "publisher": "Government of the Northwest Territories (Finance; site marked no longer updated)",
    "url": "https://www.fin.gov.nt.ca/en/services/education-and-enforcement/cannabis-server-training-cannsell-online-program",
-   "automatedAccess": "ok"
+   "automatedAccess": "ok",
+   "geographyLabel": "Northwest Territories"
   },
   {
    "id": "can-pei",
@@ -361,7 +411,8 @@
    "publisher": "Government of Prince Edward Island",
    "url": "https://www.princeedwardisland.ca/en/information/selling-cannabis",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); not worked around."
+   "note": "Automated request refused (HTTP 403); not worked around.",
+   "geographyLabel": "Prince Edward Island"
   },
   {
    "id": "can-yt",
@@ -369,7 +420,8 @@
    "publisher": "Government of Yukon",
    "url": "https://yukon.ca/en/learn-about-yukons-cannabis-retail-policies",
    "automatedAccess": "refused",
-   "note": "Automated request refused (HTTP 403); not worked around."
+   "note": "Automated request refused (HTTP 403); not worked around.",
+   "geographyLabel": "Yukon"
   },
   {
    "id": "can-nu",
@@ -377,7 +429,8 @@
    "publisher": "Government of Nunavut",
    "url": "https://www.gov.nu.ca/en/liquor-and-cannabis/cannabis-retailer-training",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Nunavut"
   },
   {
    "id": "bc-trades",
@@ -385,7 +438,8 @@
    "publisher": "SkilledTradesBC",
    "url": "https://skilledtradesbc.ca/skilledtradescertification",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "British Columbia"
   },
   {
    "id": "bc-challenge",
@@ -393,7 +447,8 @@
    "publisher": "SkilledTradesBC",
    "url": "https://skilledtradesbc.ca/experienced-workers-stc-trades",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "British Columbia"
   },
   {
    "id": "bc-exams",
@@ -401,7 +456,8 @@
    "publisher": "SkilledTradesBC",
    "url": "https://skilledtradesbc.ca/exam-rewrites",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "British Columbia"
   },
   {
    "id": "ab-trades",
@@ -409,7 +465,8 @@
    "publisher": "Government of Alberta, Tradesecrets",
    "url": "https://tradesecrets.alberta.ca/trades-in-alberta/compulsory-certification-trades/",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Alberta"
   },
   {
    "id": "ab-qualifier",
@@ -417,7 +474,8 @@
    "publisher": "Government of Alberta, Tradesecrets",
    "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Alberta"
   },
   {
    "id": "ab-details",
@@ -425,7 +483,8 @@
    "publisher": "Government of Alberta, Tradesecrets",
    "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/qualify-based-on-work-experience/program-details/",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Alberta"
   },
   {
    "id": "ab-exams",
@@ -433,7 +492,8 @@
    "publisher": "Government of Alberta, Tradesecrets",
    "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Alberta"
   },
   {
    "id": "ab-practical",
@@ -441,7 +501,8 @@
    "publisher": "Government of Alberta, Tradesecrets",
    "url": "https://tradesecrets.alberta.ca/become-certified/trades-qualifier-programs/trades-qualifier-exams/trades-with-practical-exams-and-fees/",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12"
+   "retrievedAt": "2026-12-12",
+   "geographyLabel": "Alberta"
   }
  ],
  "recordSets": [

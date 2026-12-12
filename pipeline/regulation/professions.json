@@ -6,539 +6,648 @@
    "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-elements.csv",
    "publisher": "Statistics Canada",
    "referencePeriod": "NOC 2021 Version 1.0",
-   "licence": "Statistics Canada Open Licence Agreement"
+   "licence": "Statistics Canada Open Licence Agreement",
+   "geographyLabel": "Canada"
   },
   "rnrules": {
    "publisher": "Canadian Council of Registered Nurse Regulators",
    "title": "Registered Nurses",
-   "url": "https://www.ccrnr.ca/registered-nurses"
+   "url": "https://www.ccrnr.ca/registered-nurses",
+   "geographyLabel": "Canada"
   },
   "lpnb": {
    "publisher": "Canadian Council for Practical Nurse Regulators",
    "title": "Become A LPN/RPN",
-   "url": "https://ccpnr.ca/become-a-lpn-rpn/"
+   "url": "https://ccpnr.ca/become-a-lpn-rpn/",
+   "geographyLabel": "Canada"
   },
   "nps": {
    "publisher": "Canadian Council of Registered Nurse Regulators",
    "title": "Nurse Practitioners",
-   "url": "https://www.ccrnr.ca/nurse-practitioners"
+   "url": "https://www.ccrnr.ca/nurse-practitioners",
+   "geographyLabel": "Canada"
   },
   "regabb": {
    "publisher": "British Columbia College of Nurses and Midwives",
    "title": "British Columbia College of Nurses and Midwives · Internationally educated nurses",
-   "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx"
+   "url": "https://www.bccnm.ca/RN/applications_registration/how_to_apply/InternationalEN/Pages/Default.aspx",
+   "geographyLabel": "British Columbia"
   },
   "bcfees": {
    "publisher": "British Columbia College of Nurses and Midwives",
    "title": "British Columbia College of Nurses and Midwives · Fees · RN",
-   "url": "https://www.bccnm.ca/RN/applications_registration/fees/Pages/Default.aspx"
+   "url": "https://www.bccnm.ca/RN/applications_registration/fees/Pages/Default.aspx",
+   "geographyLabel": "British Columbia"
   },
   "cnoreq": {
    "publisher": "College of Nurses of Ontario",
    "title": "College of Nurses of Ontario · Outside Canada",
-   "url": "https://cno.org/become-a-nurse/registration-guides/outside-canada"
+   "url": "https://cno.org/become-a-nurse/registration-guides/outside-canada",
+   "geographyLabel": "Ontario"
   },
   "cno": {
    "publisher": "College of Nurses of Ontario",
    "title": "Become a Nurse",
-   "url": "https://cno.org/become-a-nurse/become-a-nurse"
+   "url": "https://cno.org/become-a-nurse/become-a-nurse",
+   "geographyLabel": "Ontario"
   },
   "cnofee": {
    "publisher": "College of Nurses of Ontario",
    "title": "College of Nurses of Ontario · Application Fees",
-   "url": "https://cno.org/become-a-nurse/fees/application-membership-fees"
+   "url": "https://cno.org/become-a-nurse/fees/application-membership-fees",
+   "geographyLabel": "Ontario"
   },
   "cnotime": {
    "publisher": "College of Nurses of Ontario",
    "title": "College of Nurses of Ontario · Timelines for registration processes",
-   "url": "https://cno.org/become-a-nurse/timelines-for-registration-processes"
+   "url": "https://cno.org/become-a-nurse/timelines-for-registration-processes",
+   "geographyLabel": "Ontario"
   },
   "cnonp": {
    "publisher": "College of Nurses of Ontario",
    "title": "College of Nurses of Ontario · Nurse Practitioner",
-   "url": "https://cno.org/become-a-nurse/registration-guides/nurse-practitioner"
+   "url": "https://cno.org/become-a-nurse/registration-guides/nurse-practitioner",
+   "geographyLabel": "Ontario"
   },
   "cntien": {
    "publisher": "College of Nurses of the Northwest Territories and Nunavut",
    "title": "Internationally Educated Nurses — College of Nurses of the Northwest Territories and Nunavut",
-   "url": "https://cannn.ca/resources/internationally-educated-nurses/"
+   "url": "https://cannn.ca/resources/internationally-educated-nurses/",
+   "geographyLabel": "Northwest Territories and Nunavut"
   },
   "rns": {
    "publisher": "Canadian Council of Registered Nurse Regulators",
    "title": "Canadian Council of Registered Nurse Regulators · Our Members",
    "url": "https://www.ccrnr.ca/our-members",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "cnt": {
    "publisher": "College of Nurses of the Northwest Territories and Nunavut",
    "title": "CNNN | Nursing Regulation in Northwest Territories & Nunavut",
-   "url": "https://cannn.ca/"
+   "url": "https://cannn.ca/",
+   "geographyLabel": "Northwest Territories and Nunavut"
   },
   "lpna": {
    "publisher": "Canadian Council for Practical Nurse Regulators",
    "title": "Canadian Council for Practical Nurse Regulators · Membership",
    "url": "https://ccpnr.ca/about/membership/",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "mdroute": {
    "publisher": "Medical Council of Canada",
    "title": "Pathways for international medical graduates",
-   "url": "https://mcc.ca/credentials-and-services/pathways-to-licensure/pathways-for-international-medical-graduates/"
+   "url": "https://mcc.ca/credentials-and-services/pathways-to-licensure/pathways-for-international-medical-graduates/",
+   "geographyLabel": "Canada"
   },
   "mdfee": {
    "publisher": "Medical Council of Canada",
    "title": "Examination and service fees",
-   "url": "https://mcc.ca/fees/"
+   "url": "https://mcc.ca/fees/",
+   "geographyLabel": "Canada"
   },
   "mds": {
    "publisher": "Medical Council of Canada",
    "title": "Medical Council of Canada · Medical regulatory authorities",
    "url": "https://mcc.ca/about/partner-organizations/medical-regulatory-authorities/",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "dint": {
    "publisher": "National Dental Examining Board of Canada",
    "title": "National Dental Examining Board of Canada · How to become a dentist in Canada",
-   "url": "https://ndeb-bned.ca/how-to-become-a-dentist-in-canada/"
+   "url": "https://ndeb-bned.ca/how-to-become-a-dentist-in-canada/",
+   "geographyLabel": "Canada"
   },
   "befee": {
    "publisher": "National Dental Examining Board of Canada",
    "title": "NDEB certification fees",
-   "url": "https://ndeb-bned.ca/certification-process/fees/"
+   "url": "https://ndeb-bned.ca/certification-process/fees/",
+   "geographyLabel": "Canada"
   },
   "dfee": {
    "publisher": "National Dental Examining Board of Canada",
    "title": "NDEB equivalency fees",
-   "url": "https://ndeb-bned.ca/equivalency-process/fees/"
+   "url": "https://ndeb-bned.ca/equivalency-process/fees/",
+   "geographyLabel": "Canada"
   },
   "ykd": {
    "publisher": "Government of Yukon",
    "title": "Apply for a dentist licence | Yukon.ca",
-   "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-dentist-licence"
+   "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-dentist-licence",
+   "geographyLabel": "Yukon",
+   "referencePeriod": "Page updated 2026-10-26"
   },
   "da": {
    "publisher": "Canadian Dental Regulatory Authorities Federation",
    "title": "Canadian Dental Regulatory Authorities Federation · Dental Regulators",
    "url": "https://www.cdraf.org/dental-regulators",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "nt": {
    "publisher": "Government of the Northwest Territories",
    "title": "Professional Licensing | Health and Social Services",
-   "url": "https://www.hss.gov.nt.ca/en/services/professional-licensing"
+   "url": "https://www.hss.gov.nt.ca/en/services/professional-licensing",
+   "geographyLabel": "Northwest Territories"
   },
   "nursbc": {
    "publisher": "British Columbia College of Nurses and Midwives",
    "title": "British Columbia College of Nurses and Midwives · Fees · LPN",
-   "url": "https://www.bccnm.ca/LPN/applications_registration/fees/Pages/Default.aspx"
+   "url": "https://www.bccnm.ca/LPN/applications_registration/fees/Pages/Default.aspx",
+   "geographyLabel": "British Columbia"
   },
   "phlang": {
    "publisher": "National Association of Pharmacy Regulatory Authorities",
    "title": "Language Requirements - Pharmacists’ Gateway Canada",
-   "url": "https://www.pharmacistsgatewaycanada.ca/before-you-start/language-requirements/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/before-you-start/language-requirements/",
+   "geographyLabel": "Canada"
   },
   "napra": {
    "publisher": "National Association of Pharmacy Regulatory Authorities",
    "title": "National Association of Pharmacy Regulatory Authorities · Pharmacy Regulatory Authorities in Canada",
    "url": "https://www.napra.ca/resources/pharmacy-regulatory-authorities/",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "ph-new-brunswick": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · New Brunswick",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/new-brunswick/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/new-brunswick/",
+   "geographyLabel": "New Brunswick"
   },
   "ph-nova-scotia": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · Nova Scotia",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/nova-scotia/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/nova-scotia/",
+   "geographyLabel": "Nova Scotia"
   },
   "ti": {
    "publisher": "Pathways to Teach Canada",
    "title": "Get Certified to Teach - Pathways to Teach Canada",
    "url": "https://pathwaystoteach.ca/get-certified-to-teach",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "abteacher": {
    "publisher": "Government of Alberta",
    "title": "Teacher certification | Alberta.ca",
-   "url": "https://www.alberta.ca/teacher-certification"
+   "url": "https://www.alberta.ca/teacher-certification",
+   "geographyLabel": "Alberta"
   },
   "onteacher": {
    "publisher": "Ontario College of Teachers",
    "title": "Ontario College of Teachers · Overview",
-   "url": "https://www.oct.ca/en-ca/becoming-a-teacher/requirements/internationally-educated-teachers/overview"
+   "url": "https://www.oct.ca/en-ca/becoming-a-teacher/requirements/internationally-educated-teachers/overview",
+   "geographyLabel": "Ontario"
   },
   "octfee": {
    "publisher": "Ontario College of Teachers",
    "title": "Ontario College of Teachers · Fees and Payments",
-   "url": "https://www.oct.ca/en-ca/becoming-a-teacher/fees-and-payments"
+   "url": "https://www.oct.ca/en-ca/becoming-a-teacher/fees-and-payments",
+   "geographyLabel": "Ontario"
   },
   "ykteacher": {
    "publisher": "Government of Yukon",
    "title": "Apply for a Yukon teacher certificate | Yukon.ca",
-   "url": "https://yukon.ca/en/employment/jobs-schools/apply-yukon-teacher-certificate"
+   "url": "https://yukon.ca/en/employment/jobs-schools/apply-yukon-teacher-certificate",
+   "geographyLabel": "Yukon",
+   "referencePeriod": "Page updated 2026-04-13"
   },
   "pyint": {
    "publisher": "Association of Canadian Psychology Regulatory Organizations",
    "title": "Association of Canadian Psychology Regulatory Organizations · Application Process",
-   "url": "https://acpro-aocrp.ca/internationally-educated-applicants/application-process/"
+   "url": "https://acpro-aocrp.ca/internationally-educated-applicants/application-process/",
+   "geographyLabel": "Canada"
   },
   "pyreq": {
    "publisher": "Association of Canadian Psychology Regulatory Organizations",
    "title": "Association of Canadian Psychology Regulatory Organizations · Jurisdictional Application Requirements",
-   "url": "https://acpro-aocrp.ca/internationally-educated-applicants/jurisdictional-application-requirements/"
+   "url": "https://acpro-aocrp.ca/internationally-educated-applicants/jurisdictional-application-requirements/",
+   "geographyLabel": "Canada"
   },
   "pyfaq": {
    "publisher": "Association of Canadian Psychology Regulatory Organizations",
    "title": "Association of Canadian Psychology Regulatory Organizations · FAQs",
-   "url": "https://acpro-aocrp.ca/internationally-educated-applicants/faqs/"
+   "url": "https://acpro-aocrp.ca/internationally-educated-applicants/faqs/",
+   "geographyLabel": "Canada"
   },
   "pya": {
    "publisher": "Association of Canadian Psychology Regulatory Organizations",
    "title": "Canadian Psychology Regulatory Organizations",
    "url": "https://acpro-aocrp.ca/about-acpro/canadian-psychology-regulatory-organizations/",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "ykpy": {
    "publisher": "Government of Yukon",
    "title": "Practice as a psychologist in the Yukon | Yukon.ca",
-   "url": "https://yukon.ca/en/doing-business/professional-licensing/practice-psychologist-yukon"
+   "url": "https://yukon.ca/en/doing-business/professional-licensing/practice-psychologist-yukon",
+   "geographyLabel": "Yukon",
+   "referencePeriod": "Page updated 2026-11-23"
   },
   "swf": {
    "publisher": "Canadian Association of Social Workers",
    "title": "International social work assessment FAQ",
-   "url": "https://www.casw-acts.ca/en/internationally-educated/assessment-international-credentials-questions-and-answers"
+   "url": "https://www.casw-acts.ca/en/internationally-educated/assessment-international-credentials-questions-and-answers",
+   "geographyLabel": "Canada"
   },
   "swd": {
    "publisher": "Canadian Association of Social Workers",
    "title": "Social work regulatory bodies",
    "url": "https://www.casw-acts.ca/en/regulation-association-education/regulatory-bodies",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "ptreq": {
    "publisher": "Canadian Alliance of Physiotherapy Regulators",
    "title": "Comparability Pathway: Assessment Requirements",
-   "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-assessment-requirements/"
+   "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-assessment-requirements/",
+   "geographyLabel": "Canada"
   },
   "pttime": {
    "publisher": "Canadian Alliance of Physiotherapy Regulators",
    "title": "Comparability Pathway: Timelines",
-   "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-timelines/"
+   "url": "https://alliancept.org/new-comparability-pathway/comparability-pathway-for-most-internationally-educated-physiotherapists/comparability-pathway-timelines/",
+   "geographyLabel": "Canada"
   },
   "ptfee": {
    "publisher": "Canadian Alliance of Physiotherapy Regulators",
    "title": "Canadian Alliance of Physiotherapy Regulators · Fees & Payment",
-   "url": "https://alliancept.org/new-comparability-pathway/how-to-apply/fees-payment/"
+   "url": "https://alliancept.org/new-comparability-pathway/how-to-apply/fees-payment/",
+   "geographyLabel": "Canada"
   },
   "ykp": {
    "publisher": "Government of Yukon",
    "title": "Apply for a physiotherapist certificate | Yukon.ca",
-   "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-physiotherapist-certificate"
+   "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-physiotherapist-certificate",
+   "geographyLabel": "Yukon",
+   "referencePeriod": "Page updated 2025-09-11"
   },
   "physio": {
    "publisher": "Canadian Alliance of Physiotherapy Regulators",
    "title": "Physiotherapy regulators by province and territory",
    "url": "https://alliancept.org/",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "otf": {
    "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
    "title": "Association of Canadian Occupational Therapy Regulatory Organizations · Were You Educated Outside of Canada?",
-   "url": "https://acotro-acore.org/registering-in-canada/were-you-educated-outside-of-canada/"
+   "url": "https://acotro-acore.org/registering-in-canada/were-you-educated-outside-of-canada/",
+   "geographyLabel": "Canada"
   },
   "ota": {
    "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
    "title": "Association of Canadian Occupational Therapy Regulatory Organizations · SEAS Fees",
-   "url": "https://acotro-acore.org/seas/seas-fees/"
+   "url": "https://acotro-acore.org/seas/seas-fees/",
+   "geographyLabel": "Canada"
   },
   "otsf": {
    "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
    "title": "SEAS Steps",
-   "url": "https://acotro-acore.org/seas/seas-steps/"
+   "url": "https://acotro-acore.org/seas/seas-steps/",
+   "geographyLabel": "Canada"
   },
   "otl": {
    "publisher": "Association of Canadian Occupational Therapy Regulatory Organizations",
    "title": "Association of Canadian Occupational Therapy Regulatory Organizations · Links",
    "url": "https://acotro-acore.org/links/",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "mltreg": {
    "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
    "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Registration and Employment",
-   "url": "https://camlpr.org/become-an-mlt/registration-and-employment/"
+   "url": "https://camlpr.org/become-an-mlt/registration-and-employment/",
+   "geographyLabel": "Canada"
   },
   "mltint": {
    "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
    "title": "Internationally and Non-Traditionally Educated Applicants",
-   "url": "https://camlpr.org/become-an-mlt/internationally-educated-mlts-and-non-traditionally-educated-applicants/"
+   "url": "https://camlpr.org/become-an-mlt/internationally-educated-mlts-and-non-traditionally-educated-applicants/",
+   "geographyLabel": "Canada"
   },
   "mltfee": {
    "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
    "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Fees",
-   "url": "https://camlpr.org/become-an-mlt/application-fees/"
+   "url": "https://camlpr.org/become-an-mlt/application-fees/",
+   "geographyLabel": "Canada"
   },
   "abmlt": {
    "publisher": "College of Medical Laboratory Technologists of Alberta",
    "title": "College of Medical Laboratory Technologists of Alberta (CMLTA)",
-   "url": "https://www.cmlta.org/"
+   "url": "https://www.cmlta.org/",
+   "geographyLabel": "Alberta"
   },
   "mltm": {
    "publisher": "Canadian Alliance of Medical Laboratory Professionals Regulators",
    "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Member Organizations",
    "url": "https://camlpr.org/camlpr/member-organizations/",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "arcf": {
    "publisher": "Regulatory Organizations of Architecture in Canada",
    "title": "Regulatory Organizations of Architecture in Canada · Foreign Graduates",
-   "url": "https://roac.ca/foreign-trained-architects/foreign-graduates/"
+   "url": "https://roac.ca/foreign-trained-architects/foreign-graduates/",
+   "geographyLabel": "Canada"
   },
   "arcbf": {
    "publisher": "Regulatory Organizations of Architecture in Canada",
    "title": "Regulatory Organizations of Architecture in Canada · Broadly Experienced Foreign Architect (BEFA)",
-   "url": "https://roac.ca/foreign-trained-architects/broadly-experienced-foreign-architect-befa/"
+   "url": "https://roac.ca/foreign-trained-architects/broadly-experienced-foreign-architect-befa/",
+   "geographyLabel": "Canada"
   },
   "roaci": {
    "publisher": "Regulatory Organizations of Architecture in Canada",
    "title": "Regulatory Organizations of Architecture in Canada · Examination (ExAC)",
-   "url": "https://roac.ca/become-an-architect/examination-exac/"
+   "url": "https://roac.ca/become-an-architect/examination-exac/",
+   "geographyLabel": "Canada"
   },
   "arca": {
    "publisher": "Regulatory Organizations of Architecture in Canada",
    "title": "Regulatory Organizations of Architecture in Canada · Member Organizations",
    "url": "https://roac.ca/about-cala/member-organizations/",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "cpaad": {
    "publisher": "CPA Western School of Business",
    "title": "CPA Western School of Business · Admission Requirements",
-   "url": "https://www.cpawsb.ca/cpa-pep-overview/admission-requirements/"
+   "url": "https://www.cpawsb.ca/cpa-pep-overview/admission-requirements/",
+   "geographyLabel": "Western Canada and the territories"
   },
   "cpapr": {
    "publisher": "CPA Alberta",
    "title": "CPA Alberta · Practical Experience",
-   "url": "https://www.cpaalberta.ca/Become-a-CPA/Practical-Experience"
+   "url": "https://www.cpaalberta.ca/Become-a-CPA/Practical-Experience",
+   "geographyLabel": "Alberta"
   },
   "cpaont": {
    "publisher": "CPA Ontario",
    "title": "CPA Ontario | Internationally Trained Accountants",
-   "url": "https://www.cpaontario.ca/become-a-cpa/internationally-trained-accountant"
+   "url": "https://www.cpaontario.ca/become-a-cpa/internationally-trained-accountant",
+   "geographyLabel": "Ontario"
   },
   "cpacont": {
    "publisher": "CPA Western School of Business",
    "title": "CPA Western School of Business · Contact Us",
-   "url": "https://www.cpawsb.ca/contact-us/"
+   "url": "https://www.cpawsb.ca/contact-us/",
+   "geographyLabel": "Western Canada and the territories"
   },
   "cpaab": {
    "publisher": "CPA Alberta",
    "title": "CPA Alberta · Members and applicants",
-   "url": "https://www.cpaalberta.ca/"
+   "url": "https://www.cpaalberta.ca/",
+   "geographyLabel": "Alberta"
   },
   "cpask": {
    "publisher": "CPA Saskatchewan",
    "title": "CPA Saskatchewan · Members and applicants",
-   "url": "https://www.cpask.ca/"
+   "url": "https://www.cpask.ca/",
+   "geographyLabel": "Saskatchewan"
   },
   "cpamb": {
    "publisher": "CPA Manitoba",
    "title": "CPA Manitoba · Members and applicants",
-   "url": "https://cpamb.ca/"
+   "url": "https://cpamb.ca/",
+   "geographyLabel": "Manitoba"
   },
   "cpaqc": {
    "publisher": "Quebec CPA Order",
    "title": "Quebec CPA Order · Members and applicants",
-   "url": "https://www.cpaquebec.ca/en/"
+   "url": "https://www.cpaquebec.ca/en/",
+   "geographyLabel": "Quebec"
   },
   "cpanb": {
    "publisher": "CPA New Brunswick",
    "title": "CPA New Brunswick · Members and applicants",
-   "url": "https://www.cpanewbrunswick.ca/"
+   "url": "https://www.cpanewbrunswick.ca/",
+   "geographyLabel": "New Brunswick"
   },
   "cpans": {
    "publisher": "CPA Nova Scotia",
    "title": "CPA Nova Scotia · Members and applicants",
-   "url": "https://www.cpans.ca/"
+   "url": "https://www.cpans.ca/",
+   "geographyLabel": "Nova Scotia"
   },
   "cpape": {
    "publisher": "CPA Prince Edward Island",
    "title": "CPA Prince Edward Island · Members and applicants",
-   "url": "https://www.cpapei.ca/"
+   "url": "https://www.cpapei.ca/",
+   "geographyLabel": "Prince Edward Island"
   },
   "cpanl": {
    "publisher": "CPA Newfoundland and Labrador",
    "title": "CPA Newfoundland and Labrador · Members and applicants",
-   "url": "https://www.cpanl.ca/"
+   "url": "https://www.cpanl.ca/",
+   "geographyLabel": "Newfoundland and Labrador"
   },
   "cpan": {
    "publisher": "CPA Northwest Territories and Nunavut",
    "title": "CPA Northwest Territories and Nunavut · Members and applicants",
-   "url": "https://cpa-nwt-nu.ca/"
+   "url": "https://cpa-nwt-nu.ca/",
+   "geographyLabel": "Northwest Territories and Nunavut"
   },
   "enreq": {
    "publisher": "Engineers Canada",
    "title": "Engineers Canada · Overview of the Licensing Process | Engineers Canada",
-   "url": "https://engineerscanada.ca/become-an-engineer/overview-of-licensing-process"
+   "url": "https://engineerscanada.ca/become-an-engineer/overview-of-licensing-process",
+   "geographyLabel": "Canada"
   },
   "peoapp": {
    "publisher": "Professional Engineers Ontario",
    "title": "Become a Professional Engineer | Professional Engineers Ontario",
-   "url": "https://www.peo.on.ca/apply/become-professional-engineer"
+   "url": "https://www.peo.on.ca/apply/become-professional-engineer",
+   "geographyLabel": "Ontario"
   },
   "redr": {
    "publisher": "Canadian Council of Directors of Apprenticeship",
    "title": "Register for your Red Seal Examination",
-   "url": "https://red-seal.ca/eng/resources/register.shtml"
+   "url": "https://red-seal.ca/eng/resources/register.shtml",
+   "geographyLabel": "Canada"
   },
   "redie": {
    "publisher": "Skilled Trades Ontario",
    "title": "Trade Equivalency Assessment - Skilled Trades Ontario",
-   "url": "https://www.skilledtradesontario.ca/experienced-workers/trade-equivalency-assessment/"
+   "url": "https://www.skilledtradesontario.ca/experienced-workers/trade-equivalency-assessment/",
+   "geographyLabel": "Ontario"
   },
   "redc": {
    "publisher": "Canadian Council of Directors of Apprenticeship",
    "title": "Provincial and Territorial Apprenticeship and Certification Authorities",
    "url": "https://red-seal.ca/eng/contact/contact.shtml",
-   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly."
+   "note": "The regulator link may open this official directory. Follow the listing for the province or territory and confirm the current route directly.",
+   "geographyLabel": "Canada"
   },
   "pebtint": {
    "publisher": "Pharmacy Examining Board of Canada",
    "title": "Pharmacy Examining Board of Canada · Application - PEBC",
-   "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-international-evaluation/application/"
+   "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-international-evaluation/application/",
+   "geographyLabel": "Canada"
   },
   "pebtexam": {
    "publisher": "Pharmacy Examining Board of Canada",
    "title": "Pharmacy Examining Board of Canada · About the Examination - PEBC",
-   "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-qualifying-examination/about-the-examination"
+   "url": "https://pebc.ca/pharmacy-technicians/pharmacy-technician-qualifying-examination/about-the-examination",
+   "geographyLabel": "Canada"
   },
   "pebtfees": {
    "publisher": "Pharmacy Examining Board of Canada",
    "title": "Pharmacy Examining Board of Canada · Examination Dates and Fees - PEBC",
-   "url": "https://pebc.ca/general-informations/examination-dates-and-fees/"
+   "url": "https://pebc.ca/general-informations/examination-dates-and-fees/",
+   "geographyLabel": "Canada"
   },
   "ukn": {
    "publisher": "National Association of Pharmacy Regulatory Authorities",
    "title": "Pharmacy registration statistics by jurisdiction",
    "url": "https://www.napra.ca/resources/national-statistics/",
-   "referencePeriod": "January 1, 2026"
+   "referencePeriod": "January 1, 2026",
+   "geographyLabel": "Canada"
   },
   "sktech": {
    "publisher": "Skilled Trades Ontario",
    "title": "Electrician - Construction and Maintenance - Skilled Trades Ontario",
-   "url": "https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/"
+   "url": "https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/",
+   "geographyLabel": "Ontario"
   },
   "pltech": {
    "publisher": "Skilled Trades Ontario",
    "title": "Plumber - Skilled Trades Ontario",
-   "url": "https://www.skilledtradesontario.ca/trade-information/plumber/"
+   "url": "https://www.skilledtradesontario.ca/trade-information/plumber/",
+   "geographyLabel": "Ontario"
   },
   "indtech": {
    "publisher": "Skilled Trades Ontario",
    "title": "Industrial Electrician - Skilled Trades Ontario",
-   "url": "https://www.skilledtradesontario.ca/trade-information/industrial-electrician/"
+   "url": "https://www.skilledtradesontario.ca/trade-information/industrial-electrician/",
+   "geographyLabel": "Ontario"
   },
   "rede": {
    "publisher": "Canadian Council of Directors of Apprenticeship",
    "title": "Construction Electrician",
-   "url": "https://red-seal.ca/eng/trades/const-elect.shtml"
+   "url": "https://red-seal.ca/eng/trades/const-elect.shtml",
+   "geographyLabel": "Canada"
   },
   "redp": {
    "publisher": "Canadian Council of Directors of Apprenticeship",
    "title": "Plumber",
-   "url": "https://red-seal.ca/eng/trades/plumber.shtml"
+   "url": "https://red-seal.ca/eng/trades/plumber.shtml",
+   "geographyLabel": "Canada"
   },
   "redind": {
    "publisher": "Canadian Council of Directors of Apprenticeship",
    "title": "Industrial Electrician",
-   "url": "https://red-seal.ca/eng/trades/indust-elect.shtml"
+   "url": "https://red-seal.ca/eng/trades/indust-elect.shtml",
+   "geographyLabel": "Canada"
   },
   "ykph": {
    "publisher": "Government of Yukon",
    "title": "Apply for a pharmacist licence | Yukon.ca",
-   "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-pharmacist-licence"
+   "url": "https://yukon.ca/en/doing-business/professional-licensing/apply-pharmacist-licence",
+   "geographyLabel": "Yukon",
+   "referencePeriod": "Page updated 2026-11-25"
   },
   "altnt": {
    "publisher": "Government of the Northwest Territories",
    "title": "Medical Licence | Health and Social Services",
-   "url": "https://www.hss.gov.nt.ca/en/services/medical-licence"
+   "url": "https://www.hss.gov.nt.ca/en/services/medical-licence",
+   "geographyLabel": "Northwest Territories"
   },
   "numn": {
    "publisher": "Nunavut Department of Justice",
    "title": "Psychologists Act, official consolidation",
    "url": "https://www.nunavutlegislation.ca/en/consolidated-law/psychologists-act-official-consolidation",
-   "referencePeriod": "Consolidation current to June 11, 2026"
+   "referencePeriod": "Consolidation current to June 11, 2026",
+   "geographyLabel": "Nunavut"
   },
   "nuact": {
    "publisher": "Nunavut Department of Justice",
    "title": "Dental Profession Act, consolidation",
    "url": "https://www.nunavutlegislation.ca/en/consolidated-law/dental-profession-act-consolidation",
-   "note": "Nunavut flags subsequent amendments to this consolidation. Verify current requirements with the territorial authority."
+   "note": "Nunavut flags subsequent amendments to this consolidation. Verify current requirements with the territorial authority.",
+   "geographyLabel": "Nunavut"
   },
   "nuer": {
    "publisher": "Nunavut Department of Justice",
    "title": "Child Day Care Standards Regulations, Consolidation of | Legislation",
    "url": "https://www.nunavutlegislation.ca/en/consolidated-law/child-day-care-standards-regulations-consolidation",
-   "note": "Nunavut flags subsequent amendments to this consolidation. Verify current requirements with the territorial authority."
+   "note": "Nunavut flags subsequent amendments to this consolidation. Verify current requirements with the territorial authority.",
+   "geographyLabel": "Nunavut"
   },
   "nu20": {
    "title": "Legislation Act, 2020, section 142",
    "url": "https://www.nunavutlegislation.ca/en/statutes/legislation-act-c15",
-   "publisher": "Nunavut Department of Justice"
+   "publisher": "Nunavut Department of Justice",
+   "geographyLabel": "Nunavut"
   },
   "nu24": {
    "title": "An Act to Amend the Dental Profession Act, 2024",
    "url": "https://www.nunavutlegislation.ca/en/statutes/dental-profession-act-act-amend-c7",
-   "publisher": "Nunavut Department of Justice"
+   "publisher": "Nunavut Department of Justice",
+   "geographyLabel": "Nunavut"
   },
   "nu25": {
    "title": "Miscellaneous Statutes Amendment Act, 2025, section 10",
    "url": "https://www.nunavutlegislation.ca/en/statutes/miscellaneous-statutes-amendment-act-c15",
-   "publisher": "Nunavut Department of Justice"
+   "publisher": "Nunavut Department of Justice",
+   "geographyLabel": "Nunavut"
   },
   "ph-bc": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · British Columbia",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/british-columbia/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/british-columbia/",
+   "geographyLabel": "British Columbia"
   },
   "ph-ab": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · Alberta",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/alberta/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/alberta/",
+   "geographyLabel": "Alberta"
   },
   "ph-mb": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · Manitoba",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/manitoba/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/manitoba/",
+   "geographyLabel": "Manitoba"
   },
   "ph-on": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · Ontario",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/ontario/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/ontario/",
+   "geographyLabel": "Ontario"
   },
   "ph-qc": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · Quebec",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/quebec/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/quebec/",
+   "geographyLabel": "Quebec"
   },
   "ph-sk": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · Saskatchewan",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/saskatchewan/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/saskatchewan/",
+   "geographyLabel": "Saskatchewan"
   },
   "ph-pe": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · Prince Edward Island",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/prince-edward-island/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/prince-edward-island/",
+   "geographyLabel": "Prince Edward Island"
   },
   "ph-nl": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · Newfoundland and Labrador",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/newfoundland-and-labrador/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/newfoundland-and-labrador/",
+   "geographyLabel": "Newfoundland and Labrador"
   },
   "ph-territories": {
    "publisher": "National Association of Pharmacy Regulatory Authorities · Pharmacists’ Gateway Canada",
    "title": "International pharmacists · Territories (Northwest Territories, Nunavut & Yukon)",
-   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/territories-northwest-territories-nunavut-yukon/"
+   "url": "https://www.pharmacistsgatewaycanada.ca/how-to-apply/territories-northwest-territories-nunavut-yukon/",
+   "geographyLabel": "Yukon, Northwest Territories and Nunavut"
   }
  },
  "pathways": {

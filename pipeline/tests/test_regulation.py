@@ -58,10 +58,18 @@ class RegulationData(unittest.TestCase):
 
     def test_sources_are_source_records(self):
         for s in self.sources:
-            for k in ('id', 'title', 'publisher', 'url', 'retrievedAt', 'licence'):
+            for k in ('id', 'title', 'publisher', 'url', 'retrievedAt', 'licence', 'geographyLabel'):
                 self.assertTrue(s.get(k), (k, s))
             self.assertIn(s['status'], ('ok', 'stale_snapshot', 'partial', 'failed'))
         self.assertEqual(len(self.source_ids), len(self.sources))
+
+    def test_publisher_scope_distinguishes_national_and_local_guidance(self):
+        scopes = {s['id']: s['geographyLabel'] for s in self.sources}
+        self.assertEqual(scopes['reg-mdfee'], 'Canada')
+        self.assertEqual(scopes['reg-cnofee'], 'Ontario')
+        self.assertEqual(scopes['reg-cntien'], 'Northwest Territories and Nunavut')
+        self.assertEqual(scopes['reg-ph-territories'], 'Yukon, Northwest Territories and Nunavut')
+        self.assertEqual(scopes['reg-numn'], 'Nunavut')
 
     def test_engineering_coverage(self):
         eng = {r['noc'] for r in self.doc['records'] if r['groupId'] == 'engineers'}
