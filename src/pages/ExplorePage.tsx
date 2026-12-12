@@ -610,9 +610,9 @@ function coverageLine(layer: LayerData) {
   for (const d of layer.data.values()) if (d.shown !== null && d.flags.includes('provincial_value')) province++;
   const withValue = [...layer.data.values()].filter((d) => d.shown !== null).length;
   const parts = [`Values for ${withValue} of ${layer.counts.total} places`];
-  if (province) parts.push(`${province} use a province-wide value (no ER cell)`);
+  if (province) parts.push(`${province} use a province-wide value because this snapshot has no regional figure`);
   if (layer.counts.notComparable) parts.push(`${layer.counts.notComparable} shown as context, outside city rankings`);
-  return parts.join('; ') + '.';
+  return parts.join(' · ') + '.';
 }
 
 function outlookCoverage(layer: LayerData) {
@@ -620,6 +620,6 @@ function outlookCoverage(layer: LayerData) {
   const province = [...layer.data.values()].filter((d) => d.flags.includes('provincial_value')).length;
   const parts = [`Rated in ${rated} of ${layer.counts.total} places’ regions`];
   if (province) parts.push(`${province} shown with a province-wide rating, not coloured`);
-  if (layer.counts.missing) parts.push(`${layer.counts.missing} unrated (“Undetermined”)`);
-  return parts.join('; ') + '.';
+  if (layer.counts.missing) parts.push(`${layer.counts.missing} without a verified rating in this snapshot`);
+  return parts.join(' · ') + '.';
 }

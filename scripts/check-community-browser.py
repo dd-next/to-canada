@@ -116,6 +116,13 @@ def run(browser, base, width, errors):
     assert "Red Deer" in page.locator("#vacancies").inner_text()
     visit("jobs/occupation/31301?place=banff#vacancies", "#vacancies")
     page.get_by_text("This snapshot has no separate vacancy estimate", exact=False).first.wait_for()
+    visit("?metric=noc_outlook&noc=53120&place=red-deer", ".legend")
+    show_controls = page.locator(".xp__filters-btn")
+    if show_controls.is_visible() and show_controls.get_attribute("aria-expanded") == "false":
+        show_controls.press("Enter")
+    page.get_by_text("without a verified rating in this snapshot", exact=False).first.wait_for()
+    verify()
+    assert 'unrated (“Undetermined”)' not in page.locator("main").inner_text()
     visit("jobs", ".jobs__provenance")
     visit("jobs/occupation/31301?place=toronto#licensing", "#licensing .lic-chip")
     page.locator("#study-routes").scroll_into_view_if_needed()
