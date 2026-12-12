@@ -18,6 +18,7 @@ import { ImmigrationSection, hasImmigrationData, programsFor } from '../componen
 import PlaceStudy from '../components/study/PlaceStudy';
 import { KeyFacts } from '../components/place/KeyFacts';
 import { PeopleSection, hasPeopleData } from '../components/place/PeopleSection';
+import { HealthAccess } from '../components/place/HealthAccess';
 import { PlaceFindings } from '../components/place/PlaceFindings';
 import { PlaceHero } from '../components/place/PlaceHero';
 import { PlaceSources } from '../components/place/PlaceSources';
@@ -116,6 +117,7 @@ function Profile({ place }: { place: Place }) {
     ...(showNeighbourhoods ? [{ id: 'neighbourhoods', label: 'Neighbourhoods' }] : []),
     { id: 'cost', label: 'Cost' },
     ...(showClimate ? [{ id: 'climate', label: 'Climate' }] : []),
+    { id: 'health', label: 'Quality of life' },
     ...(showPeople ? [{ id: 'people', label: 'People' }] : []),
     ...(showImm ? [{ id: 'immigration', label: 'Immigration' }] : []),
     ...(showStudy ? [{ id: 'study', label: 'Study' }] : []),
@@ -205,6 +207,8 @@ function Profile({ place }: { place: Place }) {
             <ClimateSection core={core} place={place} series={series} />
           </ProfileSection>
         )}
+
+        <HealthAccess place={place} num={num('health')} />
 
         {showPeople && (
           <ProfileSection id="people" num={num('people')} title="People & language" dek="Who lives here, the languages they speak and how they get to work — Census 2021.">

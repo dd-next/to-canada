@@ -1,0 +1,31 @@
+.health-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.health-table :is(td, th) {
+  border-bottom: var(--rule);
+  padding-block: var(--s-2);
+  text-align: right;
+}
+.health-table th:first-child {
+  text-align: left;
+  font-weight: 400;
+}
+.health-table thead th {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+.health-table :is(td, th:not(:first-child)) {
+  padding-left: var(--s-2);
+  white-space: nowrap;
+}
+.health-table td:first-of-type {
+  font-weight: var(--weight-heading);
+}
+@media (max-width: 400px) {
+  .health-table {
+    font-size: var(--fs-xs);
+  }
+}

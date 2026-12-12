@@ -1,3 +1,4 @@
+import { SurveySource, WaitSource } from './HealthAccess';
 import { Link } from 'react-router-dom';
 import type { CoreData } from '../../data/core';
 import { formatDate } from '../../lib/format';
@@ -13,6 +14,14 @@ export function PlaceSources({ core, sourceIds, missing }: { core: CoreData; sou
     <div className="psources">
       <div className="psources__list">
         <ul>
+          <li>
+            <p className="psources__title">Adult health care access · <SurveySource /></p>
+            <p className="psources__dates mono">Covers 2024 · Retrieved Dec 12, 2026</p>
+          </li>
+          <li>
+            <p className="psources__title">Diagnostic scan waits · <WaitSource /></p>
+            <p className="psources__dates mono">Covers Apr–Sep 2025 · Retrieved Dec 12, 2026</p>
+          </li>
           {records.map(({ id, rec }) => (
             <li key={id}>
               <p className="psources__title">{rec?.title ?? id}</p>
