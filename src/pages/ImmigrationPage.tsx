@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import type { ProgramRecord } from '../types/contract';
-import { jurisdictionName, ProgramCard, CATEGORY_LABEL } from '../components/immigration/ProgramCard';
+import { jurisdictionName, ProgramCard, STATUS_LABEL, CATEGORY_LABEL } from '../components/immigration/ProgramCard';
 import { PROGRAM_GROUPS, programGroupHref, programInGroup, programMatchesPlace } from '../components/immigration/programGroups';
 import { Button, ButtonLink } from '../components/ui/Button';
 import { Combobox, type ComboOption } from '../components/ui/Combobox';
@@ -23,7 +23,7 @@ const SUPPORT: ProgramRecord['category'][] = ['pre_arrival', 'settlement_support
 const JURIS_ORDER = ['federal', ...PROVINCE_ORDER];
 
 function matchesText(p: ProgramRecord, q: string) {
-  const hay = normalize([p.name, p.shortName, p.operator, p.purpose, p.audience, p.geography, ...(p.majorConditions ?? [])].filter(Boolean).join(' '));
+  const hay = normalize([p.name, p.shortName, p.operator, p.purpose, p.audience, p.geography, p.jobOfferNote, p.status?.note, ...(p.links ?? []).map((link) => link.label), ...(p.majorConditions ?? [])].filter(Boolean).join(' '));
   return q.split(' ').every((w) => hay.includes(w));
 }
 
@@ -34,6 +34,7 @@ export default function ImmigrationPage() {
   const [params, update] = useUrlState();
   const juris = params.get('jurisdiction') ?? '';
   const category = params.get('category') ?? '';
+  const status = params.get('status') ?? '';
   const job = params.get('job') ?? '';
   const programId = params.get('program') ?? '';
   const q = params.get('q') ?? '';
@@ -63,18 +64,19 @@ export default function ImmigrationPage() {
         if (programId && p.id !== programId) return false;
         if (juris && p.jurisdiction !== juris) return false;
         if (category && p.category !== category) return false;
+        if (status && (p.status?.value ?? 'unknown') !== status) return false;
         if (job && p.jobOfferRequired !== job) return false;
         if (place && !programMatchesPlace(p, place)) return false;
         return !nq || matchesText(p, nq);
       }),
-    [all, juris, category, job, place, nq, programId, group],
+    [all, juris, category, status, job, place, nq, programId, group],
   );
 
   const support = filtered.filter((p) => SUPPORT.includes(p.category));
   const main = filtered.filter((p) => !SUPPORT.includes(p.category));
   const jurisdictions = [...JURIS_ORDER, ...new Set(all.map((p) => p.jurisdiction).filter((j) => !JURIS_ORDER.includes(j)))];
   const groups = jurisdictions.map((j) => ({ j, items: main.filter((p) => p.jurisdiction === j) })).filter((g) => g.items.length);
-  const filtering = !!(juris || category || job || placeId || q || programId || group);
+  const filtering = !!(juris || category || status || job || placeId || q || programId || group);
 
   const jurisOptions = useMemo(() => {
     const present = new Set(all.map((p) => p.jurisdiction as string));
@@ -153,6 +155,16 @@ export default function ImmigrationPage() {
             { value: 'varies', label: 'Depends on stream' },
           ]}
         />
+        <Select
+          label="Recorded status"
+          value={status}
+          onChange={(v) => update({ status: v || null })}
+          options={[
+            { value: '', label: 'Any' },
+            ...Object.entries(STATUS_LABEL).map(([value, label]) => ({ value, label })),
+            { value: 'unknown', label: 'No status recorded' },
+          ]}
+        />
         <Combobox
           label="Place"
           placeholder="Any place"
@@ -168,12 +180,18 @@ export default function ImmigrationPage() {
       <div className="imm__count" role="status">
         {programs.loading ? 'Loading programs…' : `${plural(filtered.length, 'program')}${filtering ? ' match your filters' : ''}`}
         {filtering && (
-            <Button variant="ghost" size="sm" onClick={() => update({ jurisdiction: null, category: null, job: null, place: null, q: null, program: null, group: null })}>
+            <Button variant="ghost" size="sm" onClick={() => update({ jurisdiction: null, category: null, status: null, job: null, place: null, q: null, program: null, group: null })}>
             Clear filters
           </Button>
         )}
       </div>
 
+      {filtered.some((p) => p.category === 'atlantic' || p.category === 'community_pilot') && (
+        <p className="imm__lede">
+          Federal status and local intake can differ. Check the job location against the official boundary and confirm
+          the employer’s designation for your program. Listed employers may have no vacancies.
+        </p>
+      )}
       {place && <p className="imm__lede">
         Some communities are outside the city list. <Link className="link" to="/immigration/programs?group=community">Browse all community pilots</Link>
       </p>}
@@ -191,7 +209,7 @@ export default function ImmigrationPage() {
         </EmptyState>
       )}
       {programs.data && all.length > 0 && filtered.length === 0 && (
-        <EmptyState title="No programs match" action={<Button onClick={() => update({ jurisdiction: null, category: null, job: null, place: null, q: null, program: null, group: null })}>Clear filters</Button>}>
+        <EmptyState title="No programs match" action={<Button onClick={() => update({ jurisdiction: null, category: null, status: null, job: null, place: null, q: null, program: null, group: null })}>Clear filters</Button>}>
           <p>Try fewer filters or a broader word.</p>
         </EmptyState>
       )}
