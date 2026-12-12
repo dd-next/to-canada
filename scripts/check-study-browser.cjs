@@ -188,6 +188,11 @@ async function main() {
     await fieldSearch.fill('13.1202');
     await page.getByRole('heading', { name: '1 distinct code · 1 row' }).waitFor();
     await page.locator('.study-field-table time[datetime="2025-06-25"]').first().waitFor();
+    const fieldTable = page.locator('.study-field-table');
+    const headers = ['Study permit application', 'PGWP application'];
+    assert.deepEqual((await fieldTable.locator('thead th').allTextContents()).slice(-2), headers);
+    assert.deepEqual(await fieldTable.locator('tbody td').evaluateAll(cells => cells.slice(-2).map(c => c.dataset.label)), headers);
+    assert.match(await page.locator('#field-dates').innerText(), /PGWP field of study requirement/);
     await fieldSearch.fill('019999');
     await page.getByRole('heading', { name: '1 distinct code · 2 rows' }).waitFor();
     await fieldSearch.fill('unmatched-field-000');
