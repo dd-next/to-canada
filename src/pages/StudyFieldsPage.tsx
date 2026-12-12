@@ -6,6 +6,7 @@ import { useJSON } from '../data/useJSON';
 import { formatDate, formatNumber } from '../lib/format';
 import { useUrlState } from '../lib/state';
 import { OccupationFinder } from '../components/jobs/OccupationFinder';
+import { LicensingLookup } from '../components/occupation/LicensingLookup';
 import { OccupationStudy } from '../components/study/OccupationStudy';
 import { Button } from '../components/ui/Button';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -72,6 +73,7 @@ export default function StudyFieldsPage() {
       <OccupationFinder occupations={occupations.data} loading={occupations.loading} error={occupations.error} selectedNoc={noc}
         label="Find an occupation" hint="See which fields people in this occupation studied in the 2021 Census." onChange={v => update({ noc: v })} />
       {noc && occupations.data && !occupation && <EmptyState title="Occupation code unavailable">Choose a five-digit NOC from the list.</EmptyState>}
+      {occupation && <LicensingLookup noc={occupation.noc} />}
       {occupation && <OccupationStudy occupation={occupation} directory={directory} />}
     </section>
     <section id="fields-table" className="study-block" aria-labelledby="fields-table-h">

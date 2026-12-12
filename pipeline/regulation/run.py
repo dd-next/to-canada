@@ -1,12 +1,12 @@
 """Build data/processed/regulation/{regulation,sources}.json from the curated, citation-carrying
-pipeline/regulation/records.json.
+pipeline/regulation/records.json and professions.json.
 
 Usage (repository root):
     python3 -I pipeline/regulation/run.py            # offline build from records.json
     python3 -I pipeline/regulation/run.py --verify   # also fetch every source URL (honest user agent,
                                                      # cached) and record whether it answered
 
-records.json holds hand-read facts (each tied to a source id and the official page read on the
+Both inputs hold hand-read facts (each tied to a source id and the official page read on the
 source review date). Nothing here scrapes Job Bank; sites that refuse automated requests are recorded as
 such and never worked around.
 """
@@ -22,13 +22,14 @@ sys.path.insert(0, str(HERE.parent))
 from common.contract import PROCESSED  # noqa: E402
 
 SRC_FILE = HERE / "records.json"
+PROFESSIONS = HERE / "professions.json"
 OUT = PROCESSED / "regulation"
 OCC = PROCESSED / "work" / "occupations.json"
 
 STATUSES = ("regulated", "not_regulated", "varies", "unknown")
 REQUIREMENTS = ("licence", "registration", "certification", "classification", "qualification",
-                "compulsory_trade", "mandatory_training", "title_protection", "none")
-LICENCE = "Government website content; reproduced only as short factual paraphrases with a link to the original page"
+                "compulsory_trade", "mandatory_training", "title_protection", "listing", "none")
+LICENCE = "Publisher website content. Short factual paraphrases with a link to the original page."
 
 
 def trade_sets(src: dict, by_id: dict) -> list[dict]:
@@ -62,11 +63,17 @@ def trade_sets(src: dict, by_id: dict) -> list[dict]:
 
 def build(verify: bool = False) -> tuple[dict, list[dict]]:
     src = json.loads(SRC_FILE.read_text())
-    as_of = src["asOf"]
+    reviewed = json.loads(PROFESSIONS.read_text())
+    as_of = max(src["asOf"], reviewed["reviewedAt"])
+    for sid, source in reviewed["sources"].items():
+        src["sources"].append({"id": sid, "automatedAccess": "ok", "retrievedAt": reviewed["reviewedAt"], **source})
+    pathways = reviewed["pathways"]
     juris = src["jurisdictions"]
     titles = {o["noc"]: o["title"] for o in json.loads(OCC.read_text())}
     by_id = {s["id"]: s for s in src["sources"]}
 
+    if len(by_id) != len(src["sources"]):
+        raise ValueError("Duplicate regulation source")
     for source in by_id.values():
         source.setdefault("retrievedAt", src["defaultChecked"])
 
@@ -85,7 +92,24 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                 if access[sid] != "ok":
                     raise ValueError(f"Could not verify trade source {sid}. Review before rebuilding.")
 
-    groups = src["recordSets"] + trade_sets(src, by_id)
+        # A reachability probe never establishes the current law or changes a review date.
+        failures = [sid for sid in reviewed["sources"] if access[sid] != "ok"]
+        if failures:
+            raise ValueError(f"Review the last successful snapshot before replacing it: {failures}")
+
+    trades = trade_sets(src, by_id)
+    for trade in trades:
+        additions = reviewed["trades"].get(trade["nocs"][0], {})
+        if additions.keys() & trade["byJurisdiction"].keys():
+            raise ValueError("Competing trade pathways require review")
+        trade["byJurisdiction"].update(additions)
+    groups = src["recordSets"] + trades + reviewed["recordSets"]
+    evidence = {sid for route in src["tradeRoutes"].values() for sid in route["evidence"]}
+    for pathway in pathways.values():
+        if not pathway["evidence"] or any(by_id[sid]["automatedAccess"] != "ok" for sid in pathway["evidence"]):
+            raise ValueError(f'Pathway requires readable evidence: {pathway["title"]}')
+        evidence.update(pathway["evidence"])
+        pathway["evidence"] = ["reg-" + sid for sid in pathway["evidence"]]
     records = []
     for rs in groups:
         for noc in rs["nocs"]:
@@ -96,7 +120,14 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                 if rs.get("variant"):
                     rec["variant"] = rs["variant"]
                 if f.get("regulator"):
-                    rec["regulator"] = f["regulator"]
+                    rec["regulator"] = {**f["regulator"], "url": f["regulator"].get("url", s["url"])}
+                if f.get("pathways"):
+                    if set(f["pathways"]) - pathways.keys():
+                        raise ValueError(f"Missing guidance for {noc}/{j}")
+                    rec["pathways"] = f["pathways"]
+                if f.get("supporting"):
+                    evidence.update(f["supporting"])
+                    rec["supporting"] = ["reg-" + sid for sid in f["supporting"]]
                 titles_p = f["protectedTitles"] if "protectedTitles" in f else rs.get("protectedTitles")
                 if titles_p and f["status"] != "unknown":
                     rec["protectedTitles"] = titles_p
@@ -107,7 +138,7 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                 notes = f.get("notes")
                 if notes:
                     rec["notes"] = notes
-                rec.update(sourceId=f["sourceId"], sourceUrl=s["url"], sourceRead=access.get(s["id"], s["automatedAccess"]) != "refused",
+                rec.update(sourceId=f["sourceId"], sourceUrl=s["url"], sourceRead=s["automatedAccess"] == "ok",
                            lastChecked=s["retrievedAt"], groupId=rs["id"])
                 records.append(rec)
 
@@ -120,30 +151,34 @@ def build(verify: bool = False) -> tuple[dict, list[dict]]:
                         "note": rs.get("commonNotes"), "jurisdictionsCovered": covered,
                         "jurisdictionsNotResearched": [j for j in juris if j not in covered]})
 
-    evidence = {sid for route in src["tradeRoutes"].values() for sid in route["evidence"]}
     used = sorted({r["sourceId"] for r in records} | evidence | {s["id"] for s in src["sources"] if s["automatedAccess"] == "refused"})
     sources = []
     for sid in used:
         s = by_id[sid]
         read = s["retrievedAt"]
-        acc = access.get(sid, s["automatedAccess"])
+        acc = s["automatedAccess"]
         notes = [s["note"]] if s.get("note") else []
         if acc == "refused" and not notes:
             notes.append("Automated request refused; not worked around.")
         sources.append({
             "id": f"reg-{sid}", "title": s["title"], "publisher": s["publisher"], "url": s["url"],
-            "retrievedAt": read, "referencePeriod": f"Page read on {read}" if acc != "refused" else f"Page requested on {read}; refused automated access", "licence": LICENCE,
+            "retrievedAt": read, "referencePeriod": s.get("referencePeriod", f"Page read on {read}")
+            if acc != "refused" else f"Page requested on {read}; refused automated access",
+            "geographyLabel": s["geographyLabel"], "licence": s.get("licence", LICENCE),
             "attribution": f"Source: {s['publisher']}, {s['url']}",
             "transformations": ["Facts paraphrased by hand; no requirement, fee or timeline added beyond the page."],
             "notes": notes, "status": "ok" if acc in ("ok", "unchecked") else "partial",
         })
     sources.append({
+        "geographyLabel": by_id["cicic-dop"]["geographyLabel"],
         "id": "reg-cicic-dop", "title": by_id["cicic-dop"]["title"], "publisher": by_id["cicic-dop"]["publisher"],
         "url": by_id["cicic-dop"]["url"], "retrievedAt": by_id["cicic-dop"]["retrievedAt"], "referencePeriod": "Not queried", "licence": LICENCE,
         "notes": [by_id["cicic-dop"]["note"]], "status": "partial"})
+    if set(reviewed["sources"]) - set(used):
+        raise ValueError("Unreferenced professional licensing source")
     for r in records:
         r["sourceId"] = f"reg-{r['sourceId']}"
-    doc = {"schemaVersion": 1, "asOf": as_of, "jurisdictions": juris,
+    doc = {"schemaVersion": 1, "pathways": pathways, "asOf": as_of, "jurisdictions": juris,
            "requirementTypes": src["requirementTypes"], "statusTypes": src["statusTypes"], "occupations": occ, "records": records}
     return doc, sources
 

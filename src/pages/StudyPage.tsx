@@ -2,6 +2,7 @@ import { studyReviewCurrent } from '../lib/studyReview';
 import { Link } from 'react-router-dom';
 import { ButtonLink } from '../components/ui/Button';
 import { EmptyState } from '../components/ui/EmptyState';
+import { LicensingLookup } from '../components/occupation/LicensingLookup';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useJSON } from '../data/useJSON';
 import { formatDate } from '../lib/format';
@@ -19,6 +20,7 @@ export default function StudyPage() {
       <Link to="/study/fields">Look up a field of study</Link>
       <Link to="/?metric=study_dli_pgwp_count">See listed schools by place on the map</Link>
     </div>
+    <LicensingLookup />
     {policies.loading && <p role="status">Loading official guidance…</p>}
     {policies.error && <EmptyState title="Guidance could not be loaded">Reload this page to try again.</EmptyState>}
     {policies.data?.length === 0 && <EmptyState title="No reviewed guidance in this snapshot" />}

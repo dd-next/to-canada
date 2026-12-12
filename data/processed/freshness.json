@@ -1239,7 +1239,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1250,7 +1250,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1261,7 +1261,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1272,7 +1272,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1283,7 +1283,73 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-abmlt",
+  "title": "College of Medical Laboratory Technologists of Alberta (CMLTA)",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-abteacher",
+  "title": "Teacher certification | Alberta.ca",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-altnt",
+  "title": "Medical Licence | Health and Social Services",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-arca",
+  "title": "Regulatory Organizations of Architecture in Canada · Member Organizations",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-arcbf",
+  "title": "Regulatory Organizations of Architecture in Canada · Broadly Experienced Foreign Architect (BEFA)",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-arcf",
+  "title": "Regulatory Organizations of Architecture in Canada · Foreign Graduates",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1294,7 +1360,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1305,7 +1371,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1316,7 +1382,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1327,7 +1393,29 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T08:13:49+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-bcfees",
+  "title": "British Columbia College of Nurses and Midwives · Fees · RN",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-befee",
+  "title": "NDEB certification fees",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1338,7 +1426,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1349,7 +1437,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1360,7 +1448,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1371,7 +1459,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1382,7 +1470,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1393,7 +1481,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1404,18 +1492,18 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-can-nu",
-  "title": "Cannabis (Nunavut Department of Finance)",
-  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "title": "Cannabis Retailer Training | Government of Nunavut",
+  "ourPeriod": "Page read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1426,7 +1514,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1437,7 +1525,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1448,7 +1536,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1459,7 +1547,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1470,7 +1558,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1481,7 +1569,260 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cno",
+  "title": "Become a Nurse",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cnofee",
+  "title": "College of Nurses of Ontario · Application Fees",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cnonp",
+  "title": "College of Nurses of Ontario · Nurse Practitioner",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cnoreq",
+  "title": "College of Nurses of Ontario · Outside Canada",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cnotime",
+  "title": "College of Nurses of Ontario · Timelines for registration processes",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cnt",
+  "title": "CNNN | Nursing Regulation in Northwest Territories & Nunavut",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cntien",
+  "title": "Internationally Educated Nurses — College of Nurses of the Northwest Territories and Nunavut",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpaab",
+  "title": "CPA Alberta · Members and applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpaad",
+  "title": "CPA Western School of Business · Admission Requirements",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpacont",
+  "title": "CPA Western School of Business · Contact Us",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpamb",
+  "title": "CPA Manitoba · Members and applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpan",
+  "title": "CPA Northwest Territories and Nunavut · Members and applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpanb",
+  "title": "CPA New Brunswick · Members and applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpanl",
+  "title": "CPA Newfoundland and Labrador · Members and applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpans",
+  "title": "CPA Nova Scotia · Members and applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpaont",
+  "title": "CPA Ontario | Internationally Trained Accountants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpape",
+  "title": "CPA Prince Edward Island · Members and applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpapr",
+  "title": "CPA Alberta · Practical Experience",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpaqc",
+  "title": "Quebec CPA Order · Members and applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-cpask",
+  "title": "CPA Saskatchewan · Members and applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-da",
+  "title": "Canadian Dental Regulatory Authorities Federation · Dental Regulators",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-dfee",
+  "title": "NDEB equivalency fees",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-dint",
+  "title": "National Dental Examining Board of Canada · How to become a dentist in Canada",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1492,7 +1833,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1503,7 +1844,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1514,7 +1855,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1525,7 +1866,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1536,7 +1877,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1547,7 +1888,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1558,18 +1899,18 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-ece-nu",
-  "title": "Early Learning and Child Care",
-  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "title": "Early Learning and Child Care | Government of Nunavut",
+  "ourPeriod": "Page read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1580,18 +1921,18 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-ece-pei",
-  "title": "Join a Profession (Early Years PEI)",
-  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "title": "Future Professionals | Early Years PEI",
+  "ourPeriod": "Page read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1602,7 +1943,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1613,18 +1954,18 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-ece-yt",
-  "title": "Apply for early childhood educator certification",
-  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "title": "Apply for early childhood educator certification | Yukon.ca",
+  "ourPeriod": "Page read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1635,7 +1976,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1646,7 +1987,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1657,7 +1998,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1668,7 +2009,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1679,7 +2020,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1690,7 +2031,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1701,7 +2042,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1712,7 +2053,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1723,7 +2064,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1734,7 +2075,7 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
@@ -1745,18 +2086,821 @@
   "latestRelease": null,
   "status": "manual_update_required",
   "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "reg-eng-peo",
-  "title": "Professional Engineers Ontario (home page, as listed by Engineers Canada)",
-  "ourPeriod": "Page requested on 2026-12-10; refused automated access",
+  "title": "Home | Professional Engineers Ontario",
+  "ourPeriod": "Page read on 2026-12-12",
   "latestPeriod": null,
   "latestRelease": null,
   "status": "manual_update_required",
-  "note": "Hand-read regulator page; last read 2026-12-10 (2 days ago); re-read the page and the records that cite it every 180 days or sooner.",
-  "checkedAt": "2026-12-12T05:29:23+00:00",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-enreq",
+  "title": "Engineers Canada · Overview of the Licensing Process | Engineers Canada",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-indtech",
+  "title": "Industrial Electrician - Skilled Trades Ontario",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-lpna",
+  "title": "Canadian Council for Practical Nurse Regulators · Membership",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-lpnb",
+  "title": "Become A LPN/RPN",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-mdfee",
+  "title": "Examination and service fees",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-mdroute",
+  "title": "Pathways for international medical graduates",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-mds",
+  "title": "Medical Council of Canada · Medical regulatory authorities",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-mltfee",
+  "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Fees",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-mltint",
+  "title": "Internationally and Non-Traditionally Educated Applicants",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-mltm",
+  "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Member Organizations",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-mltreg",
+  "title": "Canadian Alliance of Medical Laboratory Professionals Regulators · Registration and Employment",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-napra",
+  "title": "National Association of Pharmacy Regulatory Authorities · Pharmacy Regulatory Authorities in Canada",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-noc-requirements",
+  "title": "Statistics Canada · NOC 2021 employment requirements (CSV, 5 MB)",
+  "ourPeriod": "NOC 2021 Version 1.0",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-nps",
+  "title": "Nurse Practitioners",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-nt",
+  "title": "Professional Licensing | Health and Social Services",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-nu20",
+  "title": "Legislation Act, 2020, section 142",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-nu24",
+  "title": "An Act to Amend the Dental Profession Act, 2024",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-nu25",
+  "title": "Miscellaneous Statutes Amendment Act, 2025, section 10",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-nuact",
+  "title": "Dental Profession Act, consolidation",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-nuer",
+  "title": "Child Day Care Standards Regulations, Consolidation of | Legislation",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-numn",
+  "title": "Psychologists Act, official consolidation",
+  "ourPeriod": "Consolidation current to June 11, 2026",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-nursbc",
+  "title": "British Columbia College of Nurses and Midwives · Fees · LPN",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-octfee",
+  "title": "Ontario College of Teachers · Fees and Payments",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-onteacher",
+  "title": "Ontario College of Teachers · Overview",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ota",
+  "title": "Association of Canadian Occupational Therapy Regulatory Organizations · SEAS Fees",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-otf",
+  "title": "Association of Canadian Occupational Therapy Regulatory Organizations · Were You Educated Outside of Canada?",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-otl",
+  "title": "Association of Canadian Occupational Therapy Regulatory Organizations · Links",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-otsf",
+  "title": "SEAS Steps",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-pebtexam",
+  "title": "Pharmacy Examining Board of Canada · About the Examination - PEBC",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-pebtfees",
+  "title": "Pharmacy Examining Board of Canada · Examination Dates and Fees - PEBC",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-pebtint",
+  "title": "Pharmacy Examining Board of Canada · Application - PEBC",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-peoapp",
+  "title": "Become a Professional Engineer | Professional Engineers Ontario",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-ab",
+  "title": "International pharmacists · Alberta",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-bc",
+  "title": "International pharmacists · British Columbia",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-mb",
+  "title": "International pharmacists · Manitoba",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-new-brunswick",
+  "title": "International pharmacists · New Brunswick",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-nl",
+  "title": "International pharmacists · Newfoundland and Labrador",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-nova-scotia",
+  "title": "International pharmacists · Nova Scotia",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-on",
+  "title": "International pharmacists · Ontario",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-pe",
+  "title": "International pharmacists · Prince Edward Island",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-qc",
+  "title": "International pharmacists · Quebec",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-sk",
+  "title": "International pharmacists · Saskatchewan",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ph-territories",
+  "title": "International pharmacists · Territories (Northwest Territories, Nunavut & Yukon)",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-phlang",
+  "title": "Language Requirements - Pharmacists’ Gateway Canada",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-physio",
+  "title": "Physiotherapy regulators by province and territory",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-pltech",
+  "title": "Plumber - Skilled Trades Ontario",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ptfee",
+  "title": "Canadian Alliance of Physiotherapy Regulators · Fees & Payment",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ptreq",
+  "title": "Comparability Pathway: Assessment Requirements",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-pttime",
+  "title": "Comparability Pathway: Timelines",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-pya",
+  "title": "Canadian Psychology Regulatory Organizations",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-pyfaq",
+  "title": "Association of Canadian Psychology Regulatory Organizations · FAQs",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-pyint",
+  "title": "Association of Canadian Psychology Regulatory Organizations · Application Process",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-pyreq",
+  "title": "Association of Canadian Psychology Regulatory Organizations · Jurisdictional Application Requirements",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-redc",
+  "title": "Provincial and Territorial Apprenticeship and Certification Authorities",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-rede",
+  "title": "Construction Electrician",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-redie",
+  "title": "Trade Equivalency Assessment - Skilled Trades Ontario",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-redind",
+  "title": "Industrial Electrician",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-redp",
+  "title": "Plumber",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-redr",
+  "title": "Register for your Red Seal Examination",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-regabb",
+  "title": "British Columbia College of Nurses and Midwives · Internationally educated nurses",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-rnrules",
+  "title": "Registered Nurses",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-rns",
+  "title": "Canadian Council of Registered Nurse Regulators · Our Members",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-roaci",
+  "title": "Regulatory Organizations of Architecture in Canada · Examination (ExAC)",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-sktech",
+  "title": "Electrician - Construction and Maintenance - Skilled Trades Ontario",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-swd",
+  "title": "Social work regulatory bodies",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-swf",
+  "title": "International social work assessment FAQ",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ti",
+  "title": "Get Certified to Teach - Pathways to Teach Canada",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ukn",
+  "title": "Pharmacy registration statistics by jurisdiction",
+  "ourPeriod": "January 1, 2026",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ykd",
+  "title": "Apply for a dentist licence | Yukon.ca",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ykp",
+  "title": "Apply for a physiotherapist certificate | Yukon.ca",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ykph",
+  "title": "Apply for a pharmacist licence | Yukon.ca",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ykpy",
+  "title": "Practice as a psychologist in the Yukon | Yukon.ca",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "reg-ykteacher",
+  "title": "Apply for a Yukon teacher certificate | Yukon.ca",
+  "ourPeriod": "Page read on 2026-12-12",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "Hand-read regulator page; last read 2026-12-12 (0 days ago); re-read the page and the records that cite it every 180 days or sooner.",
+  "checkedAt": "2026-12-12T11:00:53+00:00",
   "lastSuccessfulCheckAt": null
  },
  {

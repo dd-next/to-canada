@@ -34,6 +34,7 @@ import { FamilyServices } from '../components/place/FamilyServices';
 import { PlaceSources } from '../components/place/PlaceSources';
 import { ProfileSection, SectionNav, type NavItem } from '../components/place/ProfileSection';
 import { Tradeoffs } from '../components/place/Tradeoffs';
+import { LicensingLookup } from '../components/occupation/LicensingLookup';
 import { WorkSection } from '../components/place/WorkSection';
 import { ButtonLink } from '../components/ui/Button';
 import { Kicker } from '../components/ui/SectionHeader';
@@ -198,6 +199,7 @@ function Profile({ place }: { place: Place }) {
             series={series}
             seriesLoading={seriesState.loading}
           />
+          <LicensingLookup noc={noc} province={place.province} placeId={place.id} />
         </ProfileSection>
 
         <ProfileSection id="housing" num={num('housing')} title="Housing" dek="What a new lease costs, what sitting tenants pay, vacancy and how rent prices are moving.">
@@ -262,6 +264,7 @@ function MunicipalProfile({ place, places }: { place: Place; places: Place[] }) 
       </p>
       <ButtonLink to={'/?metric=municipal_population&place=' + place.id} icon="map">Map municipal population</ButtonLink>
       <ButtonLink to={'/jobs?area=' + place.id} variant="outline">Check local postings</ButtonLink>
+      <LicensingLookup province={place.province} placeId={place.id} />
       <MunicipalRents place={place} />
       <MunicipalHousing place={place} />
       <IslandTransit placeId={place.id} />
