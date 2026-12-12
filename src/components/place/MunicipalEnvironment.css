@@ -1,0 +1,11 @@
+.municipal-environment {
+  margin-top: var(--s-7);
+}
+.municipal-environment__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--s-4);
+}
+.municipal-environment__columns .ppanel + .ppanel {
+  margin-top: 0;
+}

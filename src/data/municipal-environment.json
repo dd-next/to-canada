@@ -1,0 +1,277 @@
+[
+  {
+    "id": "nanaimo",
+    "aqhi": "https://weather.gc.ca/airquality/pages/bcaq-011_e.html"
+  },
+  {
+    "id": "campbell-river",
+    "station": {
+      "quality": "A",
+      "name": "Campbell River",
+      "january": 2.6,
+      "july": 17.7,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1021261&autofwd=1"
+    }
+  },
+  {
+    "id": "squamish",
+    "station": {
+      "quality": "A",
+      "name": "Squamish",
+      "january": 1.8,
+      "july": 18.5,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=10476F0&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/bcaq-020_e.html"
+  },
+  {
+    "id": "whistler",
+    "aqhi": "https://weather.gc.ca/airquality/pages/bcaq-016_e.html"
+  },
+  {
+    "id": "kamloops",
+    "station": {
+      "quality": "A",
+      "name": "Kamloops",
+      "january": -2.7,
+      "july": 21.9,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1163780&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/bcaq-007_e.html"
+  },
+  {
+    "id": "banff",
+    "station": {
+      "quality": "A",
+      "name": "Banff",
+      "january": -8.5,
+      "july": 14.7,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=3050519&autofwd=1"
+    }
+  },
+  {
+    "id": "red-deer",
+    "station": {
+      "quality": "A",
+      "name": "Red Deer",
+      "january": -11.6,
+      "july": 16.2,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=3025480&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/abaq-003_e.html"
+  },
+  {
+    "id": "lethbridge",
+    "station": {
+      "quality": "A",
+      "name": "Lethbridge",
+      "january": -6.0,
+      "july": 18.4,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=3033890&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/abaq-006_e.html"
+  },
+  {
+    "id": "prince-george",
+    "station": {
+      "quality": "A",
+      "name": "Prince George",
+      "january": -7.8,
+      "july": 15.9,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1096450&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/bcaq-009_e.html"
+  },
+  {
+    "id": "terrace",
+    "station": {
+      "quality": "A",
+      "name": "Terrace",
+      "january": -3.3,
+      "july": 16.6,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1068130&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/bcaq-024_e.html"
+  },
+  {
+    "id": "smithers",
+    "station": {
+      "quality": "A",
+      "name": "Smithers",
+      "january": -7.2,
+      "july": 15.4,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1077500&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/bcaq-025_e.html"
+  },
+  {
+    "id": "fort-st-john",
+    "station": {
+      "quality": "B",
+      "name": "Fort St. John",
+      "january": -12.7,
+      "july": 16.3,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1183000&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/bcaq-023_e.html"
+  },
+  {
+    "id": "dawson-creek",
+    "station": {
+      "quality": "A",
+      "name": "Dawson Creek",
+      "january": -13.5,
+      "july": 15.9,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1182285&autofwd=1"
+    }
+  },
+  {
+    "id": "revelstoke",
+    "station": {
+      "quality": "A",
+      "name": "Revelstoke",
+      "january": -3.3,
+      "july": 19.4,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1176745&autofwd=1"
+    }
+  },
+  {
+    "id": "nelson",
+    "station": {
+      "quality": "A",
+      "name": "Nelson",
+      "january": -0.7,
+      "july": 20.7,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1145M29&autofwd=1"
+    }
+  },
+  {
+    "id": "cranbrook",
+    "station": {
+      "quality": "A",
+      "name": "Cranbrook",
+      "january": -6.1,
+      "july": 19.2,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1152102&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/bcaq-027_e.html"
+  },
+  {
+    "id": "penticton",
+    "station": {
+      "quality": "B",
+      "name": "Penticton",
+      "january": -0.8,
+      "july": 21.4,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1126146&autofwd=1"
+    }
+  },
+  {
+    "id": "vernon",
+    "station": {
+      "quality": "A",
+      "name": "Vernon",
+      "january": -3.5,
+      "july": 20.6,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1128582&autofwd=1"
+    }
+  },
+  {
+    "id": "golden",
+    "station": {
+      "quality": "A",
+      "name": "Golden",
+      "january": -7.5,
+      "july": 17.9,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=1173210&autofwd=1"
+    }
+  },
+  {
+    "id": "salmon-arm",
+    "station": {
+      "quality": "A",
+      "name": "Salmon Arm",
+      "january": -2.6,
+      "july": 20.6,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=116FRMN&autofwd=1"
+    }
+  },
+  {
+    "id": "medicine-hat",
+    "station": {
+      "quality": "A",
+      "name": "Medicine Hat",
+      "january": -8.5,
+      "july": 20.1,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=3034485&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/abaq-008_e.html"
+  },
+  {
+    "id": "grande-prairie",
+    "station": {
+      "quality": "B",
+      "name": "Grande Prairie",
+      "january": -13.9,
+      "july": 16.3,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=3072921&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/abaq-009_e.html"
+  },
+  {
+    "id": "jasper",
+    "station": {
+      "quality": "A",
+      "name": "Jasper",
+      "january": -8.8,
+      "july": 15.4,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=3053536&autofwd=1"
+    }
+  },
+  {
+    "id": "drumheller",
+    "station": {
+      "quality": "C",
+      "name": "Drumheller East",
+      "january": -11.2,
+      "july": 19.0,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=30221LG&autofwd=1"
+    }
+  },
+  {
+    "id": "brooks",
+    "station": {
+      "quality": "C",
+      "name": "Brooks",
+      "january": -9.5,
+      "july": 19.0,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=3030QLP&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/abaq-022_e.html"
+  },
+  {
+    "id": "camrose",
+    "station": {
+      "quality": "A",
+      "name": "Camrose",
+      "january": -12.2,
+      "july": 16.7,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=3011240&autofwd=1"
+    }
+  },
+  {
+    "id": "cold-lake",
+    "station": {
+      "quality": "A",
+      "name": "Cold Lake",
+      "january": -14.8,
+      "july": 17.7,
+      "url": "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?stnID=&climate_id=3081680&autofwd=1"
+    },
+    "aqhi": "https://weather.gc.ca/airquality/pages/abaq-007_e.html"
+  },
+  {
+    "id": "hinton",
+    "aqhi": "https://weather.gc.ca/airquality/pages/abaq-019_e.html"
+  }
+]
