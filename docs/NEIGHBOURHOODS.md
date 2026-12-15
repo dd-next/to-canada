@@ -4,6 +4,11 @@ Open a city profile → **Neighbourhoods**, or `/place/:city/neighbourhoods`.
 Every covered area has a shareable direct link. City selectors are generated
 from the published manifest, and each city bundle is loaded on demand.
 
+The 21 maps cover 2,706 areas. The [twelve additional municipal maps](neighbourhoods/tracts.md)
+cover 1,356 inhabited census tracts, with postal prefix search, access to
+everyday services without a car, broadband and selected local hazards.
+The earlier nine maps below retain their own geographies and metrics.
+
 | City | Areas | Census and geography | Added local context |
 | --- | ---: | --- | --- |
 | Toronto | 158 | 2021 custom profile, 25% sample/private households; 158 social planning areas introduced April 2021 | City park polygons, TTC subway/bus/streetcar locations, libraries, recreation sites, ten local guides |
@@ -28,8 +33,8 @@ safe unions and unaggregable medians. Neither includes the wider metropolitan
 area or invents precise historical vertices from a current polygon release.
 See [Winnipeg evidence](neighbourhoods/winnipeg.md) and
 [Québec City evidence](neighbourhoods/quebec-city.md) for the third release.
-The [additional-city inventory](neighbourhoods/further-cities.md) records the
-remaining candidates and their specific source or geographic alignment gaps.
+The [earlier inventory](neighbourhoods/further-cities.md) records source and
+geographic alignment gaps for named areas.
 
 Local guides have a guide date and citations for each section. The figures
 can update separately, so check each source's reference period.
@@ -177,8 +182,8 @@ as refreshing the new park/transit data.
 `pipeline/neighbourhoods/run.py` writes `data/processed/neighbourhoods/`.
 `pipeline/build_app_data.py` includes the bundles in the manifest and merges
 their source records. It discovers every city bundle and validates it against
-the application's place IDs; adding a city no longer requires a hardcoded build
-allowlist. `npm run data:build` preserves/rebuilds the bundles. For a scoped
+the application's place IDs or their explicit parent profiles.
+`npm run data:build` preserves the bundles. For a scoped
 development refresh, use `python3 -I pipeline/neighbourhoods/run.py --cities toronto
 vancouver`, then build and check; production refreshes should use the staged
 `neighbourhoods:refresh` workflow above. A scoped run preserves untouched sources.

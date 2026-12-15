@@ -1,5 +1,8 @@
 # Additional city neighbourhood-source inventory
 
+See the [December 15, 2026 tract maps](tracts.md) for current coverage.
+The historical decisions below concern the earlier municipal releases.
+
 Inspected 2026-11-07 for the third expansion stage. The first two stages cover
 Toronto/Vancouver and Halifax/Victoria. This inventory records every remaining
 user-requested candidate, including work that is not yet publication-ready.
