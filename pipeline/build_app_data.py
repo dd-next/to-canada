@@ -252,11 +252,11 @@ def build() -> int:
                     study_periods["tuition"] = bundle["period"]
                 elif name == "outcomes":
                     study_periods["earnings"] = str(max(h["earningsYear"] for h in bundle["horizons"].values()))
-    from neighbourhoods.check import validate as validate_neighbourhoods
+    from neighbourhoods.check import profile_id, validate as validate_neighbourhoods
     for neighbourhoods in neighbourhood_bundles:
         city = neighbourhoods["placeId"]
         validate_neighbourhoods(neighbourhoods)
-        if city not in place_ids:
+        if profile_id(city) not in place_ids:
             errors.append(f"Invalid neighbourhood city: {city}")
         if any(s["id"] not in sources for s in neighbourhoods["sources"]):
             errors.append(f"Unregistered neighbourhood source: {city}")

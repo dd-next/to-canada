@@ -1,0 +1,14 @@
+[
+  {"id":"montreal","name":"Montréal","parent":"montreal","province":"QC","csd":"2466023","cma":"462","areas":478},
+  {"id":"mississauga","name":"Mississauga","parent":"toronto","province":"ON","csd":"3521005","cma":"535","areas":147},
+  {"id":"surrey","name":"Surrey","parent":"vancouver","province":"BC","csd":"5915004","cma":"933","areas":118},
+  {"id":"burnaby","name":"Burnaby","parent":"vancouver","province":"BC","csd":"5915025","cma":"933","areas":42},
+  {"id":"hamilton","name":"Hamilton","parent":"hamilton","province":"ON","csd":"3525005","cma":"537","areas":150},
+  {"id":"brampton","name":"Brampton","parent":"toronto","province":"ON","csd":"3521010","cma":"535","areas":122},
+  {"id":"london","name":"London","parent":"london","province":"ON","csd":"3539036","cma":"555","areas":85},
+  {"id":"kitchener-waterloo","name":"Kitchener","parent":"kitchener-waterloo","province":"ON","csd":"3530013","cma":"541","areas":52},
+  {"id":"waterloo","name":"Waterloo","parent":"kitchener-waterloo","province":"ON","csd":"3530016","cma":"541","areas":24},
+  {"id":"regina","name":"Regina","parent":"regina","province":"SK","csd":"4706027","cma":"705","areas":54},
+  {"id":"saskatoon","name":"Saskatoon","parent":"saskatoon","province":"SK","csd":"4711066","cma":"725","areas":55},
+  {"id":"st-johns","name":"St. John's","parent":"st-johns","province":"NL","csd":"1001519","cma":"001","areas":29}
+]

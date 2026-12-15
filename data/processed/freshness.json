@@ -616,6 +616,39 @@
   "lastSuccessfulCheckAt": "2026-12-15T08:01:35+00:00"
  },
  {
+  "sourceId": "montreal-air",
+  "title": "Air quality network · poor air days by station",
+  "ourPeriod": "2025",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "montreal-collisions",
+  "title": "Police-reported road collisions",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "montreal-stations",
+  "title": "Air quality monitoring stations",
+  "ourPeriod": "May 2026 inventory",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
   "sourceId": "nrcan-cgn-study",
   "title": "Canadian Geographical Names – CGN",
   "ourPeriod": "Localities reviewed on 2026-12-10 against 2021 Census boundaries",
@@ -3355,6 +3388,17 @@
   "lastSuccessfulCheckAt": "2026-12-15T08:01:48+00:00"
  },
  {
+  "sourceId": "surrey-floodplain",
+  "title": "Drainage 200 Yr Flood Plain",
+  "ourPeriod": "Dataset updated 2026-08-05",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
   "sourceId": "toronto-158-neighbourhoods",
   "title": "Neighbourhoods — Neighbourhoods - 4326.geojson",
   "ourPeriod": "158-neighbourhood model introduced April 2021",
@@ -3419,6 +3463,204 @@
   "note": "Toronto lists an update on 2026-11-04. The stored release is dated 2026-11-04. This check covers only the cited dataset and its release date.",
   "checkedAt": "2026-12-15T08:01:50+00:00",
   "lastSuccessfulCheckAt": "2026-12-15T08:01:50+00:00"
+ },
+ {
+  "sourceId": "tract-boundaries-2021-brampton",
+  "title": "Brampton · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-burnaby",
+  "title": "Burnaby · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-hamilton",
+  "title": "Hamilton · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-kitchener-waterloo",
+  "title": "Kitchener · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-london",
+  "title": "London · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-mississauga",
+  "title": "Mississauga · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-montreal",
+  "title": "Montréal · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-regina",
+  "title": "Regina · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-saskatoon",
+  "title": "Saskatoon · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-st-johns",
+  "title": "St. John's · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-surrey",
+  "title": "Surrey · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-boundaries-2021-waterloo",
+  "title": "Waterloo · Census boundaries and postal prefixes",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-broadband",
+  "title": "National Broadband Data",
+  "ourPeriod": "May 2026 release",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-counts-2021",
+  "title": "Population and dwelling counts by census tract",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-dwellings-2021",
+  "title": "Modelled distribution of occupied private dwellings",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-fire-history",
+  "title": "Canadian National Fire Database · agency fire points",
+  "ourPeriod": "2016–2025",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-hospitals-2020",
+  "title": "Open Database of Healthcare Facilities, version 1.1",
+  "ourPeriod": "2019–2020",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
+  "sourceId": "tract-proximity-2021",
+  "title": "Proximity Measures Database",
+  "ourPeriod": "2021",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-15T10:14:10+00:00",
+  "lastSuccessfulCheckAt": null
  },
  {
   "sourceId": "vancouver-area-guide-downtown",
