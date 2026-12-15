@@ -272,6 +272,43 @@ def build_observations(places: list[dict], region: dict, geos: dict, periods: li
     return observations, series
 
 
+def occupation_history(df: pd.DataFrame, nocs: list[str]) -> dict:
+    """Five unadjusted quarters at fixed NOC and geography, with no parent fallbacks."""
+    geos = {dguid_of(code): code for code in PRUID}
+    geos["2021A000011124"] = "CA"
+    rows = df.loc[(df.Statistics == "Job vacancies") & df.DGUID.isin(geos)]
+    dates = sorted(rows.REF_DATE.unique())[-5:]
+    if len(dates) != 5 or dates[-1] != max(df.REF_DATE):
+        raise ValueError("JVWS occupation history requires five complete quarters")
+    periods = [quarter_label(d) for d in dates]
+    if any(pd.Period(b, freq="Q") - 1 != pd.Period(a, freq="Q") for a, b in zip(periods, periods[1:])):
+        raise ValueError("Non-consecutive JVWS occupation quarters")
+    points = {}
+    wanted = set(nocs)
+    for row in rows[rows.REF_DATE.isin(dates)].itertuples():
+        parsed = class_of(row.NOC)
+        if not parsed or parsed[0] not in wanted:
+            continue
+        key = (parsed[0], geos[row.DGUID], row.REF_DATE)
+        value, status = parse_cell(row.VALUE_NUM, row.STATUS)
+        if key in points or row.SCALAR_FACTOR != "units" or row.UOM != "Number":
+            raise ValueError(f"Duplicate or unexpected JVWS occupation unit for {key}")
+        if value is not None and (value < 0 or value % 5 != 0 or status not in QUALITY_WORDS):
+            raise ValueError(f"Unexpected published JVWS vacancy count or quality for {key}")
+        points[key] = (None if value is None else int(value), quality_char(status).replace("X", "x"))
+    result = {}
+    for noc in sorted(wanted):
+        series = {}
+        for geo_key in geos.values():
+            cells = [points.get((noc, geo_key, d), (None, ".")) for d in dates]
+            series[geo_key] = [[v for v, _ in cells], "".join(q for _, q in cells)]
+        result[noc] = series
+    for code in geos.values():
+        if not any((noc, code, dates[-1]) in points for noc in wanted):
+            raise ValueError(f"JVWS occupation geography missing for {code}")
+    return {"periods": periods, "byNoc": result}
+
+
 def build(places=None, nocs: list[str] | None = None):
     places = places or load_places()
     if nocs is None:
@@ -284,8 +321,9 @@ def build(places=None, nocs: list[str] | None = None):
     period_labels, raw_periods, region, geos = build_region(df_er, keys)
     # ERs equal to their whole province or territory (PE, Yukon, NWT, Nunavut): a province lookup would be the same cell.
     whole_province = {k for k, v in keys.items() if geos[k]["name"].split(",")[0].strip() == geos[v["province"]]["name"]}
-    cutoff = raw_periods[-4]
-    df_occ = read_table(T_OCC, usecols=["REF_DATE", "DGUID", NOC_COL, "Statistics", "VALUE", "STATUS"], row_filter=lambda c: c[c.DGUID.isin(needed) & (c.REF_DATE >= cutoff)])
+    needed.add("2021A000011124")
+    cutoff = raw_periods[-6]
+    df_occ = read_table(T_OCC, usecols=["REF_DATE", "DGUID", NOC_COL, "Statistics", "SCALAR_FACTOR", "UOM", "VALUE", "STATUS"], row_filter=lambda c: c[c.DGUID.isin(needed) & (c.REF_DATE >= cutoff)])
     df_occ = df_occ.rename(columns={NOC_COL: "NOC"})
     occ_period = max(df_occ.REF_DATE)
     cells, titles = cells_by_geo(df_occ, occ_period)
@@ -299,6 +337,7 @@ def build(places=None, nocs: list[str] | None = None):
         "seasonalAdjustment": "unadjusted",
         "latest": period_labels[-1],
         "occupationPeriod": quarter_label(occ_period),
+        "occupationHistory": occupation_history(df_occ, nocs),
         "released": meta,
         "periods": period_labels,
         "geos": dict(sorted(geos.items())),
@@ -349,7 +388,8 @@ def sources(table: dict, stats: dict) -> list[dict]:
                                        "Placed each value on the place whose primary economic region it describes (flag regional_value); the survey does not publish cities."],
                       notes=common + ["The job vacancy rate is Statistics Canada's own: vacancies / (vacancies + payroll employees)."]),
         source_record(T_OCC, reference_period=f"{table['occupationPeriod']} (latest quarter used)",
-                      transformations=["Kept the latest quarter for each matched individual economic region and its province, for every NOC 2021 level (unit group up to broad occupational category).",
+                      transformations=["Retained five quarters of exact NOC unit-group vacancy counts for Canada and each province or territory. No geography or occupation substitutions in this history.",
+                                       "Kept the latest quarter for each matched individual economic region and its province, for every NOC 2021 level (unit group up to broad occupational category).",
                                        "For each NOC 2021 unit group in occupations.json chose the most detailed level with a published value: the unit group itself, else its parent minor group, sub-major group, major group or broad category; at each level the economic region is used before the province. The level and geography used are stored with every value and shown in the app.",
                                        "The vacancy count and the offered wage are each resolved on their own, because Statistics Canada often publishes the offered wage for a unit group whose vacancy count is too unreliable (and the other way round)."],
                       notes=common + [
