@@ -101,6 +101,7 @@
     'sit res'
     'rec res'
     'one res'
+    'year res'
     'bench res';
   gap: var(--s-5);
   align-items: start;
@@ -138,7 +139,7 @@
 @media (max-width: 899.98px) {
   .budget__layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'sit' 'res' 'rec' 'one' 'bench';
+    grid-template-areas: 'sit' 'res' 'rec' 'one' 'year' 'bench';
   }
   .budget__res {
     position: static;
@@ -261,6 +262,7 @@
   gap: 0;
 }
 .bres__stat {
+  container-type: inline-size;
   display: grid;
   gap: var(--s-2);
   align-content: start;
@@ -271,13 +273,13 @@
 .bres__num {
   font-family: var(--font-display);
   font-weight: var(--weight-heading);
-  font-size: var(--fs-figure);
+  font-size: min(17cqi, var(--fs-figure));
   line-height: var(--lh-tight);
   overflow-wrap: anywhere;
   letter-spacing: var(--tracking-title);
 }
 .bres__num.is-long {
-  font-size: var(--fs-brand);
+  font-size: min(13cqi, var(--fs-brand));
 }
 .bres__stat.is-bad .bres__num {
   color: var(--accent-on-dark);
@@ -520,7 +522,7 @@
 .payroll select {
   width: 100%;
   min-height: var(--control-h);
-  padding-inline: var(--s-3);
+  padding-inline: var(--s-3) var(--s-6);
   border: var(--rule);
   border-radius: var(--radius);
   color: var(--ink);
@@ -542,4 +544,61 @@
   .bres { padding-inline: var(--s-2); }
   .bbar__table { font-size: var(--fs-xs); }
   .bbar__table th, .bbar__table td { padding-inline: 2px; }
+}
+
+/* First-year projection */
+.budget__year { grid-area: year; }
+#cashflow-title { scroll-margin-top: calc(var(--header-h) + var(--s-3)); }
+.budget__sub .btn, .budget .payroll .seg__opt { white-space: normal; height: auto; min-height: var(--control-h); }
+.budget .budget__sub, .budget .budget__lines, .budget .study-budget, .budget .cashflow { min-width: 0; }
+.budget .study-budget, .cashflow { overflow-wrap: anywhere; }
+.budget .budget__sub > p, .budget .budget__sub > label, .budget .study-budget, .cashflow { font-size: var(--fs-note); }
+.budget .budget__sub > .field__hint { font-size: var(--fs-sm); }
+.bres__runway a.label { color: var(--on-dark); text-decoration: underline; text-underline-offset: 0.3em; }
+.bres__gap { color: var(--accent-on-dark); font-weight: 600; }
+.cashflow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+}
+.cashflow__chart {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  height: 144px;
+  gap: var(--s-1);
+  margin: var(--s-4) 0 var(--s-6);
+}
+.cashflow__baseline { position: absolute; width: 100%; border-bottom: var(--rule); }
+.cashflow__column { position: relative; }
+.cashflow__month {
+  position: absolute;
+  top: calc(100% + var(--s-1));
+  width: 100%;
+  text-align: center;
+  font: var(--fs-2xs) var(--font-mono);
+}
+.cashflow__bar { position: absolute; background: var(--pine); width: 100%; }
+.cashflow__bar.is-negative { background: var(--accent); }
+.cashflow__scroll { overflow-x: auto; margin-block: var(--s-2); }
+.cashflow__scroll td.is-negative { color: var(--accent); font-weight: 600; }
+.cashflow__scroll :is(th, td) { padding-inline: var(--s-2); font-size: var(--fs-sm); }
+.cashflow__scroll tbody tr:is(:nth-child(1), :nth-child(3), :nth-child(6), :last-child) { background: var(--paper-2); }
+.cashflow__summary, .cashflow__alternatives { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.cashflow__summary > div, .cashflow__alternatives button {
+  display: grid;
+  align-content: space-between;
+  padding: var(--s-3);
+  gap: var(--s-2);
+  background: var(--paper-2);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.cashflow__summary strong { font-size: var(--fs-lg); letter-spacing: var(--tracking-heading); }
+.cashflow__alternatives button { border: var(--rule); background: var(--paper); cursor: pointer; }
+.cashflow__alternatives button:hover { background: var(--linen); }
+.cashflow__alternatives button span:last-child { font-size: var(--fs-sm); }
+@container (max-width: 520px) {
+  .cashflow__summary, .cashflow__alternatives { grid-template-columns: minmax(0, 1fr); }
+  .cashflow__summary > div { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 }
