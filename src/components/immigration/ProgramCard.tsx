@@ -1,3 +1,4 @@
+import { SavePick } from '../plan/SavePick';
 import { PRODUCT } from '../../config';
 import type { ProgramCategory, ProgramRecord } from '../../types/contract';
 import { formatDate } from '../../lib/format';
@@ -83,6 +84,7 @@ export function ProgramCard({ p, parentName, placeNames }: { p: ProgramRecord; p
         </Disclosure>
       )}
       <footer className="prog__foot">
+        <SavePick kind="program" id={p.id} label={p.name} />
         <ButtonAnchor href={p.officialUrl} variant="outline" size="sm" aria-label={`Official page for ${p.name} (opens in a new tab)`}>
           Official page
         </ButtonAnchor>
