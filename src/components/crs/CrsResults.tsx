@@ -16,6 +16,7 @@ export function CrsResults({ assessment }: { assessment: CrsAssessment }) {
           <p className="crs__number num" data-testid="crs-total">{score ? score.total.toLocaleString('en-CA') : '—'}<span> / 1,270</span></p>
           <p className="crs__total-note">{score ? (score.withSpouse ? 'With an accompanying spouse or partner' : 'Without accompanying-spouse points') : assessment.status === 'invalid' ? 'A score cannot be calculated yet.' : 'Complete your profile to see your score.'}</p>
         </div>
+        {score && <a href="#crs-what-if" className="crs__breakdown-link">Simulate changes and compare past draws ↓</a>}
         {score && <a href="#crs-breakdown" className="crs__breakdown-link">See how your score adds up ↓</a>}
       </div>
 
