@@ -39,6 +39,7 @@ export interface IRCCUpdateSource {
   status: 'ok' | 'failed';
   lastCheckedAt: string;
   lastSuccessfulCheckAt: string | null;
+  manualCheck?: { capturedAt: string; count: number; sha256: string };
   error?: string;
   coverageStart: string | null;
   coverageEnd: string | null;
