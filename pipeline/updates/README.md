@@ -81,6 +81,20 @@ Each new source starts its own history at first discovery. A first-check failure
 with zero records and a null last successful check. Previously seen records stay in the
 snapshot when a publisher shortens an index or rolls to a new year.
 
+## Reviewed browser imports
+
+If PEI requests verification, leave the scheduled failure visible. An operator with ordinary access can save the complete English page as HTML in `data/raw/pei.html`. Keep the actual visit time with its UTC offset. The file must contain the original canonical or Open Graph URL, page heading, full dated rows and matching business, labour and invitation totals for a single year. An excerpt, a screenshot, an RSS summary or an interstitial cannot substitute for a complete draw table.
+
+Run the preview with the actual visit time. Compare any additions and corrections against the official table, including the year, dates, amounts and selection context. After review, repeat the command with the exact SHA-256 printed by the preview.
+
+```sh
+python3 -I pipeline/updates/import_pei.py data/raw/pei.html --captured-at "$VISITED_AT"
+python3 -I pipeline/updates/import_pei.py data/raw/pei.html --captured-at "$VISITED_AT" --apply "$REVIEWED_SHA256"
+python3 -I pipeline/updates/check.py
+```
+
+The digest identifies the reviewed bytes and cannot authenticate a website by itself. Keep the original file private for review. Commit only the resulting feed through normal review. The importer checks the capture time against prior evidence and the system clock. A table that omits a previously retained round in the latest reporting year, contains duplicate dates or includes future draws is rejected. Year changes retain earlier years. The feed keeps an independent receipt with the capture time, digest and row count. A successful manual import leaves the automated attempt, its error and its last successful check untouched. Each subsequent automatic check retains the latest manual receipt.
+
 ## Identity, updates and dates
 
 IRCC news, PDU entries and provincial RSS notices use the canonical official URL for

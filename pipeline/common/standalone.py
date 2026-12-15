@@ -9,8 +9,8 @@ import json
 import shutil
 from pathlib import Path
 
-FEEDS = ("updates.json", "services", "lmia", "jobs.json", "manual-checks.json")
-REPORTS = ("freshness-checks.json", "refresh-status.json")
+FEEDS = ("updates.json", "services", "lmia", "jobs.json", "manual-checks.json", "program-checks.json")
+REPORTS = ("freshness-checks.json", "refresh-status.json", "indicator-history.json")
 
 
 def is_standalone(relative: str | Path) -> bool:
