@@ -3,6 +3,7 @@ import { Button, ButtonLink } from '../components/ui/Button';
 import { Select } from '../components/ui/Select';
 import { Kicker } from '../components/ui/SectionHeader';
 import { LanguageFields } from '../components/crs/LanguageFields';
+import { ScoreLab } from '../components/immigration/ScoreLab';
 import { CrsResults } from '../components/crs/CrsResults';
 import { assessCrs, CRS_RULES, EDUCATION, emptyCrsAnswers, hasPartner, withSpouse, type CrsAnswers, type MaritalStatus, type WageTier, type WorkYears } from '../model/crs';
 import { emptyLanguage, languageOf } from '../model/crs-language';
@@ -162,6 +163,9 @@ export default function ExpressEntryPage() {
         </form>
         <CrsResults assessment={assessment} />
       </div>
+      {assessment.status === 'complete' && <section className="iex-section" id="crs-what-if" aria-label="CRS scenarios and past draws">
+        <ScoreLab answers={answers} score={assessment.score.total} />
+      </section>}
       <section className="crs__sources" aria-labelledby="crs-sources-title">
         <h2 id="crs-sources-title" className="h3">Sources & scope</h2>
         <p>This independent calculator uses IRCC’s CRS criteria effective November 3, 2026. It estimates ranking points for Express Entry; it does not assess Federal Skilled Worker eligibility, the separate 67-point selection grid, or eligibility for category-based invitations.</p>
