@@ -34,15 +34,16 @@ jobs:
         shell: bash
         run: |
           set +e
-          python3 -I pipeline/source_watch/run.py --report public/data/manual-checks.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -I pipeline/source_watch/run.py --report public/data/manual-checks.json \
+            --program-report public/data/program-checks.json | tee -a "$GITHUB_STEP_SUMMARY"
           code=${PIPESTATUS[0]}
           echo "code=$code" >> "$GITHUB_OUTPUT"
-      - name: Publish only the comparison report
+      - name: Publish only the comparison reports
         id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/manual-checks.json
+          git add public/data/manual-checks.json public/data/program-checks.json
           if ! git diff --cached --quiet; then
             git commit -m "Compare official citation content $(date -u +%F)"
             git push origin HEAD:main

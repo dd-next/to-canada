@@ -139,7 +139,7 @@ export function pathways(c: Candidate): Pathway[] {
     return criterion(label, met || (c.english === null || c.french === null ? null : false), source);
   }
   const offer = (id: RouteId, url: string) => criterion('Valid job offer from a designated employer for this program',
-    c.offer === null ? null : c.offer === id, url);
+    c.offer === null || c.offer === 'other' ? null : c.offer === id, url);
   const community = (id: 'rcip' | 'fcip', base: string): Pathway => ({
     id, url: base + '.html',
     criteria: [
@@ -247,12 +247,13 @@ export function whatIf(answers: CrsAnswers) {
 }
 
 export function candidateSummary(c: Candidate) {
+  const crs = c.score ?? simulate(c);
   const profile = [
     c.noc && 'NOC ' + c.noc, c.english && 'CLB ' + c.english, c.french && 'NCLC ' + c.french,
-    EDUCATION.find(item => item.value === c.education)?.label, c.score === null && simulate(c) !== null && 'Simplified CRS estimate',
+    EDUCATION.find(item => item.value === c.education)?.label, c.score === null && crs !== null && 'Simplified CRS estimate',
   ].filter(Boolean).join(' · ');
   return {
-    profile, crs: c.score ?? simulate(c), chosen: c.chosen,
+    profile, crs, chosen: c.chosen,
     programs: pathways(c).filter(p => outcome(p) === 'aligned').map(p => p.id),
     funds: isRoute(c.chosen) ? proofOfFunds(c.chosen, c) : null,
   };

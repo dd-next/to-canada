@@ -33,11 +33,11 @@
   "publisher": "Statistics Canada",
   "url": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1",
   "downloadUrl": "https://www.statcan.gc.ca/en/subjects/standard/noc/2021/indexV1/noc-2021-v1.0-classification-structure.csv",
-  "retrievedAt": "2026-12-15T07:48:09+00:00",
+  "retrievedAt": "2026-12-15T09:54:14+00:00",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, NOC 2021 Version 1.0.",
   "transformations": [
-   "Unit groups (level 5) with TEER = second digit of the code; broad category = first digit; examples = first six 'Illustrative example(s)' elements."
+   "Unit groups (level 5) with TEER = second digit of the code; broad category = first digit; examples include the first six illustrative titles and project manager titles from the full index. Related codes are distinct unit groups referenced in exclusions."
   ],
   "status": "ok"
  },
@@ -170,11 +170,12 @@
   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410044401",
   "downloadUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/14100444-eng.zip",
   "releaseDate": null,
-  "retrievedAt": "2026-12-15T07:48:42+00:00",
+  "retrievedAt": "2026-12-15T09:52:39+00:00",
   "referencePeriod": "2026-Q2 (latest quarter used)",
   "licence": "Statistics Canada Open Licence",
   "attribution": "Source: Statistics Canada, Table 14-10-0444-01. Reproduced and distributed on an 'as is' basis with the permission of Statistics Canada.",
   "transformations": [
+   "Retained five quarters of exact NOC unit-group vacancy counts for Canada and each province or territory. No geography or occupation substitutions in this history.",
    "Kept the latest quarter for each matched individual economic region and its province, for every NOC 2021 level (unit group up to broad occupational category).",
    "For each NOC 2021 unit group in occupations.json chose the most detailed level with a published value: the unit group itself, else its parent minor group, sub-major group, major group or broad category; at each level the economic region is used before the province. The level and geography used are stored with every value and shown in the app.",
    "The vacancy count and the offered wage are each resolved on their own, because Statistics Canada often publishes the offered wage for a unit group whose vacancy count is too unreliable (and the other way round)."

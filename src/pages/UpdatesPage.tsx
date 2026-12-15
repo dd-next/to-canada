@@ -4,6 +4,7 @@ import { useJSON } from '../data/useJSON';
 import { Badge } from '../components/ui/Badge';
 import { Button, ButtonAnchor } from '../components/ui/Button';
 import { Disclosure } from '../components/ui/Disclosure';
+import { ProgramChecks } from '../components/sources/ProgramChecks';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Icon } from '../components/ui/Icon';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -125,7 +126,8 @@ export default function UpdatesPage() {
                 <li key={source.id}>
                   <div className="updates__source-heading"><a href={source.url} target="_blank" rel="noopener noreferrer" className="link">{source.label}</a><Badge variant={isStale(source) ? 'caution' : 'neutral'} title={isStale(source) ? 'Check failed or the last successful check is more than 24 hours old' : 'The source was successfully checked within the past 24 hours'}>{source.status === 'failed' ? 'Check failed' : isStale(source) ? 'Check overdue' : 'Checked'}</Badge></div>
                   <p>{plural(source.count, 'publication')} · {source.coverageStart && source.coverageEnd ? `${formatDate(source.coverageStart)} – ${formatDate(source.coverageEnd)}` : 'Coverage not yet established'}</p>
-                  <p>Last successful check: {checkedAt(source.lastSuccessfulCheckAt)}</p>
+                  <p>Last successful feed check {checkedAt(source.lastSuccessfulCheckAt)}</p>
+                  {source.manualCheck && <p>Last manual verification {checkedAt(source.manualCheck.capturedAt)} · {plural(source.manualCheck.count, 'round')} checked independently of the feed.</p>}
                   {source.status === 'failed' && <p>Latest attempt: {checkedAt(source.lastCheckedAt)}. {source.id === 'pei-eoi-draws' && source.error?.includes('browser verification')
                     ? 'PEI requested browser verification. Check the official draw page for recent invitations.'
                     : 'The official source could not be checked. Retained entries may be out of date.'}</p>}
@@ -136,6 +138,8 @@ export default function UpdatesPage() {
         </section>
       )}
 
+      {programs.data && <ProgramChecks programs={programById} />}
+      {programs.error && <p role="status">The program directory and its citation checks are unavailable.</p>}
       <section className="updates__filters" aria-label="Filter immigration updates">
         <div className="field updates__search">
           <label className="field__label label" htmlFor="updates-search">Search updates</label>

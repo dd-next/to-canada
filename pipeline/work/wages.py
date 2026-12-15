@@ -134,6 +134,21 @@ def build_occupations():
             if v and v not in seen:
                 seen.append(v)
         examples[c] = seen[:6]
+    # A project manager's unit group depends on their field. Keep the specific
+    # titles from the official index, never a single generic mapping.
+    all_titles = el[el["Element Type Label English"] == "All examples"]
+    for _, row in all_titles.iterrows():
+        title = row["Element Description English"].strip()
+        if "project manager" in title.lower() and title not in examples.get(row[ecode], []):
+            examples.setdefault(row[ecode], []).append(title)
+    unit_codes = set(st.loc[st["Level"] == "5", code_col])
+    # Exclusions point to distinct classifications. They are comparison links,
+    # not evidence that a candidate can practise another profession.
+    related: dict[str, set[str]] = {}
+    for _, row in el[el["Element Type Label English"] == "Exclusion(s)"].iterrows():
+        for target in re.findall(r"\(See (\d{5})\b", row["Element Description English"]):
+            if target in unit_codes and target != row[ecode]:
+                related.setdefault(row[ecode], set()).add(target)
     occ = []
     for _, r in st[st["Level"] == "5"].iterrows():
         c = r[code_col]
@@ -141,6 +156,8 @@ def build_occupations():
              "broadTitle": broad[c[0]]}
         if examples.get(c):
             o["examples"] = examples[c]
+        if related.get(c):
+            o["relatedNocs"] = sorted(related[c])
         occ.append(o)
     return occ
 
@@ -252,7 +269,7 @@ def sources(meta, ref_counts):
         "retrievedAt": meta_for(fetch(NOC_STRUCT)).get("retrievedAt"),
         "licence": "Statistics Canada Open Licence",
         "attribution": "Source: Statistics Canada, NOC 2021 Version 1.0.",
-        "transformations": ["Unit groups (level 5) with TEER = second digit of the code; broad category = first digit; examples = first six 'Illustrative example(s)' elements."],
+        "transformations": ["Unit groups (level 5) with TEER = second digit of the code; broad category = first digit; examples include the first six illustrative titles and project manager titles from the full index. Related codes are distinct unit groups referenced in exclusions."],
         "status": "ok",
     }]
 

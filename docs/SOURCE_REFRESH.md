@@ -1,5 +1,21 @@
 # Source refresh and recovery
 
+## Personal Relocation Planner checks
+
+On December 15, 2026 the [PEI draw table](https://www.princeedwardisland.ca/en/information/office-of-immigration/expression-of-interest-draws) again returned HTTP 200 with browser verification. The workforce RSS channel contained no draw notice. A search of the [PEI open data catalogue](https://data.princeedwardisland.ca/) in ArcGIS organization `zow9Ot3ujGSyJI3C` for immigration, invitation or expression of interest found no draw dataset. Searches for “expression of interest” with immigration, and for “Prince Edward Island” with invitations, in [Open Canada](https://open.canada.ca/data/en/dataset) also yielded no equivalent table. The 13 dated records through November 20 retain their December 8 last successful check. See [reviewed browser imports](../pipeline/updates/README.md#reviewed-browser-imports) for recovery.
+
+The [program link monitor](../public/data/program-checks.json) covers 101 distinct URLs for the 68 records in the program directory, including intake, eligibility and employer links. Seventy-three URLs extend the earlier citation set. On December 15, 79 URLs yielded a first fingerprint and 22 could not be checked. At least one reference was readable for 56 programs. The [access and comparison rules](../pipeline/source_watch/README.md) apply to every request. Immigration updates shows each check and its last readable copy separately from the human review date.
+
+The [indicator history](../public/data/indicator-history.json) starts with 341 changed numerical cells across five weekly updates. Each batch compares the committed core `observations.json` before and after the weekly refresh with [the same comparison function](../pipeline/indicator_history.py). The commits are `af1000c`, `5a73c84`, `7bd3b3c`, `d3ec4a7` and `f0b5b51`. November 30 had no comparable changes. Published rounding can affect same-period revisions. Comparisons require the same source, geography, reference household and methodology. Missing values, new cells, independent feeds and separately maintained municipal supplements stay outside this history. Sources displays the latest 52 batches with changes.
+
+Weekly promotion stops for duplicate cells, nonfinite values, a regressing comparable annual, quarterly or monthly period, or a fall of more than 30% in usable places for an indicator previously covering at least five. Monthly, annual and hourly CAD amounts must stay between one half and twice the previous positive figure. A movement above 20 percentage points in a covered labour, vacancy or CPI rate also triggers review. A real outlier requires review of the source, units, reporting area and parser before publishing a change. The existing snapshot, its successful update date and its history survive a rejected candidate. The refresh report identifies the failed comparison.
+
+The [publication workflow](../.github/workflows/deploy-pages.yml) checks the public revision after every deployment, including feed-triggered builds. A fresh Chromium profile at 390 and 1440 pixels exercises a Calgary budget, navigation to Compare, browser persistence, URL privacy, planning routes, program monitoring and the source registry. The test runs after publication and does not roll back a deployment. For a local check, build with the site's base path, serve the build, install Playwright and run the same [script](../scripts/check-publication.py). Omit `--revision` on local builds without the workflow's revision file.
+
+```sh
+python3 scripts/check-publication.py http://127.0.0.1:4173/to-canada --browser /usr/bin/chromium
+```
+
 ## Combined registry and weekly checks
 
 The release adds 106 central sources to the original 234. A live check of the resulting 340 records returned 113 current editions, 16 fixed references (13 with verified release metadata) and 211 manual items. A content fingerprint is a separate signal. The [citation report](../public/data/manual-checks.json) covers 249 records across 246 distinct URLs, including manual entries, fixed editions without comparable metadata, and Quebec profiles whose PDF may change in place. Do not add those counts to the release checks.
