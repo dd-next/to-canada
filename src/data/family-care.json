@@ -1,0 +1,245 @@
+{
+  "sources": [
+    {
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/42100053-eng.zip",
+      "retrieved": "2026-12-15",
+      "sha256": "af274689cd10d87b26b77873b0981f818ccf02715bade3114417db2fbc54a058"
+    },
+    {
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/42100071-eng.zip",
+      "retrieved": "2026-12-15",
+      "sha256": "1f0e2bcbbba827748eec0f8ede766f5e3e1cac382ab87de2173e5dc0551572ba"
+    }
+  ],
+  "rates": {
+    "NL": {
+      "younger": {
+        "amount": 234.0,
+        "quality": "E",
+        "lower": 195.0,
+        "upper": 274.0
+      },
+      "older": {
+        "amount": null,
+        "quality": "F"
+      },
+      "school": {
+        "amount": 5.26,
+        "quality": "B",
+        "group": "school age children, children aged 4 years 8 months to 13 years who attend school"
+      }
+    },
+    "PE": {
+      "younger": {
+        "amount": 214.0,
+        "quality": "",
+        "lower": 200.0,
+        "upper": 228.0
+      },
+      "older": {
+        "amount": null,
+        "quality": "F"
+      },
+      "school": {
+        "amount": 21.6,
+        "quality": "B",
+        "group": "school age children, children aged 3 years or more who attend school"
+      }
+    },
+    "NS": {
+      "younger": {
+        "amount": 388.0,
+        "quality": "",
+        "lower": 334.0,
+        "upper": 442.0
+      },
+      "older": {
+        "amount": null,
+        "quality": "F"
+      },
+      "school": {
+        "amount": 15.75,
+        "quality": "A",
+        "group": "school-age children, children 12 and under who attend school above pre-primary level"
+      }
+    },
+    "NB": {
+      "younger": {
+        "amount": 387.0,
+        "quality": "",
+        "lower": 350.0,
+        "upper": 424.0
+      },
+      "older": {
+        "amount": 387.0,
+        "quality": "E",
+        "lower": 326.0,
+        "upper": 447.0
+      },
+      "school": {
+        "amount": 21.75,
+        "quality": "A",
+        "group": "school-aged children who attend school"
+      }
+    },
+    "QC": {
+      "younger": {
+        "amount": 380.0,
+        "quality": "",
+        "lower": 329.0,
+        "upper": 431.0
+      },
+      "older": {
+        "amount": 285.0,
+        "quality": "",
+        "lower": 241.0,
+        "upper": 329.0
+      },
+      "school": {
+        "amount": 9.91,
+        "quality": "A",
+        "group": "children who attend school"
+      }
+    },
+    "ON": {
+      "younger": {
+        "amount": 549.0,
+        "quality": "",
+        "lower": 491.0,
+        "upper": 608.0
+      },
+      "older": {
+        "amount": null,
+        "quality": "F"
+      },
+      "school": {
+        "amount": 25.01,
+        "quality": "A",
+        "group": "primary or junior grade school aged children, children aged 68 months to 12 years who attend school"
+      }
+    },
+    "MB": {
+      "younger": {
+        "amount": 266.0,
+        "quality": "E",
+        "lower": 215.0,
+        "upper": 316.0
+      },
+      "older": {
+        "amount": null,
+        "quality": "F"
+      },
+      "school": {
+        "amount": 13.1,
+        "quality": "A",
+        "group": "school age children who attend school"
+      }
+    },
+    "SK": {
+      "younger": {
+        "amount": 271.0,
+        "quality": "E",
+        "lower": 218.0,
+        "upper": 325.0
+      },
+      "older": {
+        "amount": null,
+        "quality": "F"
+      },
+      "school": {
+        "amount": 26.73,
+        "quality": "A",
+        "group": "school age children who attend school"
+      }
+    },
+    "AB": {
+      "younger": {
+        "amount": 436.0,
+        "quality": "",
+        "lower": 374.0,
+        "upper": 498.0
+      },
+      "older": {
+        "amount": 476.0,
+        "quality": "E",
+        "lower": 381.0,
+        "upper": 572.0
+      },
+      "school": {
+        "amount": 31.52,
+        "quality": "A",
+        "group": "kindergarten children and school-aged children, children aged 4 years or more who attend school"
+      }
+    },
+    "BC": {
+      "younger": {
+        "amount": 635.0,
+        "quality": "",
+        "lower": 542.0,
+        "upper": 729.0
+      },
+      "older": {
+        "amount": 443.0,
+        "quality": "E",
+        "lower": 353.0,
+        "upper": 534.0
+      },
+      "school": {
+        "amount": 25.52,
+        "quality": "A",
+        "group": "school age children, children who attend school"
+      }
+    },
+    "YT": {
+      "younger": {
+        "amount": 294.0,
+        "quality": "",
+        "lower": 268.0,
+        "upper": 319.0
+      },
+      "older": {
+        "amount": 250.0,
+        "quality": "E",
+        "lower": 213.0,
+        "upper": 288.0
+      },
+      "school": {
+        "amount": 15.87,
+        "quality": "C",
+        "group": "school age children, children who attend school"
+      }
+    },
+    "NT": {
+      "younger": {
+        "amount": 324.0,
+        "quality": "",
+        "lower": 284.0,
+        "upper": 364.0
+      },
+      "older": {
+        "amount": null,
+        "quality": "F"
+      },
+      "school": {
+        "amount": 17.78,
+        "quality": "C",
+        "group": "school age children, children who attend school"
+      }
+    },
+    "NU": {
+      "younger": {
+        "amount": null,
+        "quality": "F"
+      },
+      "older": {
+        "amount": null,
+        "quality": "F"
+      },
+      "school": {
+        "amount": 23.08,
+        "quality": "D",
+        "group": "school age children, children who attend school"
+      }
+    }
+  }
+}
