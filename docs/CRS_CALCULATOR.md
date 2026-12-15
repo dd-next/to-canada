@@ -1,7 +1,7 @@
 # Express Entry CRS calculator
 
-Route: `/express-entry`. Entry points: primary navigation and Immigration.
-The existing site is English; the calculator follows that convention.
+Open **Immigration → EE Calculator** at `/immigration/express-entry`.
+The former `/express-entry` address redirects there.
 
 The implementation follows IRCC’s **published CRS criteria effective November
 3, 2026**, checked November 8, 2026 in Asia/Bangkok (November 7 UTC). It does not
