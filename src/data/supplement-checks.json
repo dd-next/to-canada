@@ -1,51 +1,51 @@
 {
   "allocations": {
-    "checkedAt": "2026-12-12T11:17:54+00:00",
+    "checkedAt": "2026-12-15T08:02:06+00:00",
     "detail": "The selected editions match the stored data.",
-    "lastSuccessfulCheckAt": "2026-12-12T11:17:54+00:00",
+    "lastSuccessfulCheckAt": "2026-12-15T08:02:06+00:00",
     "status": "current",
     "title": "Study permit allocations and outcomes"
   },
   "baskets": {
-    "checkedAt": "2026-12-12T11:10:37+00:00",
+    "checkedAt": "2026-12-15T08:02:14+00:00",
     "detail": "The selected editions match the stored data.",
-    "lastSuccessfulCheckAt": "2026-12-12T11:10:37+00:00",
+    "lastSuccessfulCheckAt": "2026-12-15T08:02:14+00:00",
     "status": "current",
     "title": "Regional budget baskets"
   },
   "health": {
-    "checkedAt": "2026-12-12T11:11:17+00:00",
+    "checkedAt": "2026-12-15T08:02:53+00:00",
     "detail": "The selected editions match the stored data.",
-    "lastSuccessfulCheckAt": "2026-12-12T11:11:17+00:00",
+    "lastSuccessfulCheckAt": "2026-12-15T08:02:53+00:00",
     "status": "current",
     "title": "Health regions and hospitals"
   },
   "rents": {
-    "checkedAt": "2026-12-12T11:10:35+00:00",
+    "checkedAt": "2026-12-15T08:02:13+00:00",
     "detail": "The selected editions match the stored data.",
-    "lastSuccessfulCheckAt": "2026-12-12T11:10:35+00:00",
+    "lastSuccessfulCheckAt": "2026-12-15T08:02:13+00:00",
     "status": "current",
     "title": "Municipal rental surveys"
   },
   "safety": {
-    "checkedAt": "2026-12-12T11:11:26+00:00",
+    "checkedAt": "2026-12-15T08:03:02+00:00",
     "detail": "The selected editions match the stored data.",
-    "lastSuccessfulCheckAt": "2026-12-12T11:11:26+00:00",
+    "lastSuccessfulCheckAt": "2026-12-15T08:03:02+00:00",
     "status": "current",
     "title": "Crime severity and police services"
   },
   "scans": {
-    "checkedAt": "2026-12-12T11:10:51+00:00",
+    "checkedAt": "2026-12-15T08:02:28+00:00",
     "detail": "The selected editions match the stored data.",
-    "lastSuccessfulCheckAt": "2026-12-12T11:10:51+00:00",
+    "lastSuccessfulCheckAt": "2026-12-15T08:02:28+00:00",
     "status": "current",
     "title": "Provincial primary care and imaging waits"
   },
   "services": {
-    "checkedAt": "2026-12-12T11:22:42+00:00",
-    "detail": "The selected editions match the stored data.",
-    "lastSuccessfulCheckAt": "2026-12-12T11:22:42+00:00",
-    "status": "current",
+    "checkedAt": "2026-12-15T08:02:25+00:00",
+    "detail": "Validated a new snapshot.",
+    "lastSuccessfulCheckAt": "2026-12-15T08:02:25+00:00",
+    "status": "updated",
     "title": "Local schools, child care and hospitals"
   }
 }

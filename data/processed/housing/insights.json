@@ -104,18 +104,18 @@
    {
     "id": "cpi-rent-1y",
     "kind": "observation",
-    "headline": "In the 16 cities with a rent CPI, rents already being paid changed by between -6.0% and +15.5% over the 12 months to 2026-10",
-    "detail": "12-month change in the CPI 'rented accommodation' index (rent and related tenant costs), St. John's +15.5%, Halifax +9.6%, Thunder Bay +7.3%, Saint John +5.6%, Charlottetown +4.8% at the top and Calgary -6.0%, Toronto -0.2%, Québec City +1.2%, Edmonton +1.8% at the bottom. CPI measures change in rents of the existing rental stock (including renewals), so it can differ in direction from asking rents on new listings. It says nothing about which city is cheaper. Charlottetown's value covers Charlottetown and Summerside; other places without a city CPI use provincial values (see map layer flags).",
+    "headline": "In the 16 cities with a rent CPI, rents already being paid changed by between -3.2% and +13.7% over the 12 months to 2026-11",
+    "detail": "12-month change in the CPI 'rented accommodation' index (rent and related tenant costs), St. John's +13.7%, Thunder Bay +8.7%, Halifax +7.7%, Saint John +6.6%, Charlottetown +6.2% at the top and Calgary -3.2%, Toronto -0.9%, Regina -0.5%, Edmonton -0.1% at the bottom. CPI measures change in rents of the existing rental stock (including renewals), so it can differ in direction from asking rents on new listings. It says nothing about which city is cheaper. Charlottetown's value covers Charlottetown and Summerside; other places without a city CPI use provincial values (see map layer flags).",
     "stat": {
-     "value": 3.8,
+     "value": 4.3,
      "unit": "percent",
      "label": "median 12-month change, rent CPI (cities)",
-     "period": "2026-10"
+     "period": "2026-11"
     },
     "placeIds": [
      "st-johns",
-     "halifax",
      "thunder-bay",
+     "halifax",
      "calgary",
      "toronto"
     ],
@@ -123,7 +123,7 @@
     "sourceIds": [
      "statcan-18-10-0004-01"
     ],
-    "calc": "CPI 'Rented accommodation' index (2002=100), 2026-10 / same month a year earlier - 1, x 100, for the cities StatCan publishes in table 18-10-0004-01."
+    "calc": "CPI 'Rented accommodation' index (2002=100), 2026-11 / same month a year earlier - 1, x 100, for the cities StatCan publishes in table 18-10-0004-01."
    }
   ],
   "charts": [
@@ -2023,7 +2023,7 @@
    "vancouver",
    "winnipeg"
   ],
-  "computedAt": "2026-12-12"
+  "computedAt": "2026-12-15"
  },
  {
   "id": "arrival-budget",
@@ -2539,6 +2539,6 @@
    "toronto",
    "vancouver"
   ],
-  "computedAt": "2026-12-12"
+  "computedAt": "2026-12-15"
  }
 ]

@@ -1,14 +1,37 @@
 {
- "startedAt": "2026-12-07T23:54:06+00:00",
+ "startedAt": "2026-12-15T07:47:32+00:00",
  "domains": [
   "geo",
   "housing",
   "work",
-  "immigration"
+  "immigration",
+  "regulation",
+  "study"
  ],
  "lastSuccessfulCheckAt": "2026-12-08T00:07:04+00:00",
- "lastSuccessfulUpdateAt": "2026-12-08T00:07:04+00:00",
- "status": "updated",
- "errors": [],
- "finishedAt": "2026-12-08T00:07:04+00:00"
+ "lastSuccessfulUpdateAt": "2026-12-15T08:02:00+00:00",
+ "municipalAttempts": [
+  "victoria",
+  "winnipeg",
+  "halifax"
+ ],
+ "freshnessCheckFailed": true,
+ "status": "partial",
+ "errors": [
+  {
+   "step": "neighbourhoods-victoria",
+   "exitCode": 1,
+   "error": "Municipal data or geography could not be verified. Previous city retained."
+  },
+  {
+   "step": "neighbourhoods-winnipeg",
+   "exitCode": 1,
+   "error": "Municipal data or geography could not be verified. Previous city retained."
+  },
+  {
+   "step": "freshness",
+   "exitCode": 2
+  }
+ ],
+ "finishedAt": "2026-12-15T08:02:00+00:00"
 }

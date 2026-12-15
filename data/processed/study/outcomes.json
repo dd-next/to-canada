@@ -110678,7 +110678,7 @@
    "sourceId": "statcan-37-10-0281-01",
    "sourceUpdated": "2026-06-24",
    "releaseTime": "2026-06-24T08:30",
-   "retrievedAt": "2026-12-12T10:44:18+00:00"
+   "retrievedAt": "2026-12-15T07:59:33+00:00"
   },
   "5": {
    "cohort": "2019",
@@ -208640,7 +208640,7 @@
    "sourceId": "statcan-37-10-0279-01",
    "sourceUpdated": "2026-06-24",
    "releaseTime": "2026-06-24T08:30",
-   "retrievedAt": "2026-12-12T10:44:34+00:00"
+   "retrievedAt": "2026-12-15T07:59:48+00:00"
   }
  },
  "notes": [
