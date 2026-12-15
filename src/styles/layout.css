@@ -248,7 +248,13 @@
   display: none;
 }
 
-/* Switch to the menu before the seven primary links overlap the action trays. */
+/* Keep the city trays reachable alongside the planner links on laptops. */
+@media (min-width: 1280px) and (max-width: 1499.98px) {
+  .nav--primary .nav__link { padding-inline: var(--s-3); white-space: nowrap; }
+}
+@media (min-width: 1280px) and (max-width: 1359.98px) {
+  .nav--primary .nav__link { padding-inline: var(--s-2); }
+}
 @media (max-width: 1279.98px) {
   .nav--primary {
     display: none;

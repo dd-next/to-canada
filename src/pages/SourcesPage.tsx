@@ -158,7 +158,10 @@ export default function SourcesPage() {
           </p>
           <h3>Wages are not take-home pay</h3>
           <p>
-            Job Bank wages are <em>gross</em> wages of people employed in an occupation, before income tax and deductions. They are not advertised pay and not take-home. Hourly medians become monthly gross pay with an explicit assumption of 37.5 paid hours a week × 52 weeks ÷ 12. The Budget calculator asks for your own take-home income and never uses a gross benchmark in its arithmetic.
+            Job Bank wages are <em>gross</em> wages of people employed in an occupation, before income tax and deductions.
+            Hourly medians become monthly gross pay assuming 37.5 paid hours a week × 52 weeks ÷ 12.
+            Budget accepts a fixed monthly take-home amount or estimates deductions separately for each annual salary in each province and territory.
+            The first-year projection applies your start dates to those monthly estimates. Actual paycheques and tax returns can differ.
           </p>
           <h3>Asking rent, paid rent and the CMHC survey</h3>
           <p>

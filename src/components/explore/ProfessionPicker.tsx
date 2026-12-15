@@ -4,6 +4,7 @@ import { normalize } from '../../lib/places';
 import { Combobox, type ComboOption } from '../ui/Combobox';
 
 export interface ProfessionPickerProps {
+  label?: string;
   occupations: Occupation[] | undefined;
   loading?: boolean;
   error?: Error;
@@ -72,7 +73,7 @@ export function useOccupationSearch(occupations: Occupation[] | undefined) {
 }
 
 /** Profession lens: type-ahead over ~500 NOC occupations. */
-export function ProfessionPicker({ occupations, loading, error, noc, onChange, summary, compact }: ProfessionPickerProps) {
+export function ProfessionPicker({ occupations, loading, error, noc, onChange, summary, compact, label = 'Your profession' }: ProfessionPickerProps) {
   const search = useOccupationSearch(occupations);
   const current = noc ? occupations?.find((o) => o.noc === noc) : undefined;
   const selected: ComboOption<Occupation> | null = current ? { key: current.noc, label: current.title, item: current, meta: `NOC ${current.noc}` } : null;
@@ -80,7 +81,7 @@ export function ProfessionPicker({ occupations, loading, error, noc, onChange, s
   return (
     <div className="profession">
       <Combobox
-        label="Your profession"
+        label={label}
         placeholder={error ? 'List unavailable' : compact && count ? 'Job or NOC' : count ? `Search ${count} occupations or a NOC code` : 'Loading occupations…'}
         search={search}
         selected={selected}

@@ -102,6 +102,8 @@ export default function ComparePage() {
   const [sharedHere, setSharedHere] = useState(false);
   const localScenario = sharedHere && shareScenario ? {
     ...scenario,
+    secondNoc: stored.secondNoc,
+    childCount: stored.childCount,
     rent: scenario.buying ? stored.rent : scenario.rent,
     mbm: { ...stored.mbm, ...scenario.mbm },
     user: { ...stored.user, ...scenario.user },
@@ -202,21 +204,24 @@ export default function ComparePage() {
 
       <section className="cmp-scenario" aria-label="Budget scenario used in this comparison">
         <p>
-          <strong>Budget scenario:</strong> {scenario.household} {scenario.household === 1 ? 'person' : 'people'} · take-home {scenario.income === null ? 'not entered' : `${formatCAD(scenario.income)}/mo`} · savings{' '}
+          <strong>Budget scenario</strong> · {scenario.household} {scenario.household === 1 ? 'person' : 'people'} · {scenario.earners.length ?
+            <>{scenario.earners.length === 1 ? 'one salary' : scenario.earners.length + ' salaries'} with {scenario.taxYear} payroll deductions by destination · first pay in {scenario.earners.length === 1 ? 'month' : 'months'} {scenario.earners.map(e => e.startMonth).join(' and ')}</> :
+            <>take-home {scenario.income === null ? 'not entered' : `${formatCAD(scenario.income, 2)}/mo from month ${scenario.incomeStartMonth}`}</>} · savings{' '}
           {scenario.savings === null ? 'not entered' : formatCAD(scenario.savings)}.{' '}
-          {urlScenario ? 'These numbers came from the link you opened.' : 'Taken from your Budget page; they stay in this browser.'}{' '}
+          {urlScenario ? 'These amounts are in the page link.' : 'Using the budget saved in this browser.'}{' '}
           {scenario.buying && <span>Buying a home with the same costs in each city. </span>}
           {scenario.student && <span>Coming to study. </span>}
           <Link to={budgetHref} onClick={() => setScenario(() => budgetScenario)} className="link">
             Edit on Budget
           </Link>
+          {ready && <> · <Link className="link" to="/plan" onClick={() => setScenario(() => budgetScenario)}>Plan a move to {selected[0].name} →</Link></>}
         </p>
         {scenario.student && studentData.loading && <p role="status">Loading student costs…</p>}
         {scenario.student && studentData.error && <p role="alert">Student costs could not be loaded. Reload to calculate the full scenario.</p>}
         <label className="cmp-share">
           <input type="checkbox" checked={shareScenario} onChange={(e) => toggleShare(e.target.checked)} />
           <span>
-            Include the complete budget scenario in this page’s link. <em>Off by default. “Edit on Budget” opens these inputs in this browser.</em>
+            Include the complete budget scenario in this page’s link. <em>Anyone with it can see salaries, pay start months, savings and expenses.</em>
           </span>
         </label>
       </section>
@@ -265,7 +270,7 @@ export default function ComparePage() {
             <CompareTable
               places={selected}
               measures={measures}
-              scenario={{ models, hasIncome: scenario.income !== null, hasSavings: scenario.savings !== null, household: scenario.household, unit }}
+              scenario={{ models, hasSavings: scenario.savings !== null, household: scenario.household, unit }}
               onRemove={(id) => tray.remove(id)}
             />
             <SourceNote sourceId={[...new Set(measures.flatMap((m) => m.sourceIds))]} lead="Sources" />
