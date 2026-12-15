@@ -55,7 +55,13 @@
   "sourceId": "ircc-express-entry",
   "shortName": "CEC",
   "parentId": "express-entry",
-  "placeIds": []
+  "placeIds": [],
+  "links": [
+   {
+    "label": "Proof of funds and exemptions",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html"
+   }
+  ]
  },
  {
   "id": "express-entry-fswp",
@@ -78,7 +84,13 @@
   "sourceId": "ircc-express-entry",
   "shortName": "FSWP",
   "parentId": "express-entry",
-  "placeIds": []
+  "placeIds": [],
+  "links": [
+   {
+    "label": "Proof of funds and exemptions",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html"
+   }
+  ]
  },
  {
   "id": "express-entry-fstp",
@@ -102,7 +114,13 @@
   "jobOfferNote": "A valid full-time job offer for at least one year OR a Canadian certificate of qualification in the skilled trade.",
   "shortName": "FSTP",
   "parentId": "express-entry",
-  "placeIds": []
+  "placeIds": [],
+  "links": [
+   {
+    "label": "Proof of funds and exemptions",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html"
+   }
+  ]
  },
  {
   "id": "pnp-overview",
@@ -177,6 +195,10 @@
    {
     "label": "Hire (employers)",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/hire-immigrant.html"
+   },
+   {
+    "label": "Proof of funds and exemptions",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/proof-funds.html"
    }
   ]
  },
@@ -231,6 +253,10 @@
    {
     "label": "Participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
+   },
+   {
+    "label": "Proof of funds and exemptions",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/proof-funds.html"
    }
   ]
  },
@@ -281,6 +307,10 @@
    {
     "label": "Participating communities",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html"
+   },
+   {
+    "label": "Proof of funds and exemptions",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/proof-funds.html"
    }
   ]
  },

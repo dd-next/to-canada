@@ -37,6 +37,10 @@ The source download dates are in `src/data/planning-geography.json` and `src/dat
 
 ## Two ways to make a shortlist
 
+The [first-year model](FIRST_YEAR.md) calculates pay for each selected destination. Monthly comparisons assume all salaries have started at the original rates. Savings required at arrival and the balance after twelve months use actual first paid months and changes from month seven. A manual net income remains fixed across cities. These projected cash-flow figures accompany the monthly score.
+
+With two occupations the outlook factor counts the share of selected roles with at least a moderate regional outlook. A missing region earns no points for that role and reduces coverage. Without selected occupations the outlook weight is zero. [Career Explorer](CAREER_EXPLORER.md) also shows wages, quarterly vacancy estimates and a separate ordering by outlook.
+
 - **My budget** applies the existing fixed scoring anchors to complete scenarios. The current default of one person and a one-bedroom unit includes 36 places (26 previously). The separate scores keep a fixed denominator when any optional observation is missing. A cash shortfall on arrival or a missing mandatory cost prevents ranking. User overrides are kept private. The budget's regional and metropolitan inputs are labelled alongside results.
 - **Census** sorts 143 municipalities by a single observed share from the 2021 Census. The default is the share of renters spending 30% or more of 2020 before-tax income on shelter. Other choices cover owners, both tenures, core need or public transit use. The 2020 median after-tax income is for households. It is context only. No current spending estimate is needed or implied.
 - The province, health region, policing CMA and confirmed school filters are optional. An enabled filter needs positive evidence. Broad territory results, police service areas, and undercounted CMAs cannot substitute for a matching region. A campus listing says nothing about a particular student's eligibility. Selecting a profession links to the local jurisdiction's licensing information. Licensing information never adds or deducts points.

@@ -54,7 +54,7 @@ function Profile({ c, update, occupations }: FormProps & { occupations: Loadable
       <Select label="Skilled work abroad" options={years(3)} value={String(c.foreignYears ?? '')} onChange={numeric('foreignYears')} />
     </div>
     <p className="iex-note">For CRS, count qualifying paid work in TEER 0–3 in the past ten years. Check the separate program windows below.</p>
-    <OccupationFinder {...finderProps} label="Primary occupation" selectedNoc={c.noc} onChange={noc => update({ noc, continuous: null, tradeYears: null })}
+    <OccupationFinder {...finderProps} label="Primary occupation" selectedNoc={c.noc} onChange={noc => update({ noc, continuous: null, tradeYears: null, tradeDocument: null })}
       hint={c.noc ? 'NOC ' + c.noc + ' · TEER ' + c.noc[1] : 'Use the occupation you intend to claim for work experience.'} />
     {yesNo('partner', 'Accompanying spouse or partner who is not a Canadian citizen or permanent resident?')}
     <Select label="Job offer" value={c.offer ?? ''} options={[UNKNOWN,

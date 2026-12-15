@@ -60,7 +60,8 @@ export function PlanBudget({ place, scenario: s, model }: { place: Place; scenar
     </div>
     <h3 className="h3">Pay and cash flow</h3>
     {s.earners.length ? <>
-      <p>{s.taxYear} payroll estimates for {place.province}. Annualized deductions can differ from your actual tax return.</p>
+      <p>{s.taxYear} payroll estimates for {place.province}. Annualized deductions can differ from your actual tax return.
+        {s.taxYear === 2027 && ' Proposed changes in the 2027 tables may still need legislative approval.'}</p>
       {s.earners.map((e, i) => <p key={i}>Person {i + 1} · {money(e.gross)} annual gross · first paid month {e.startMonth}</p>)}
     </> : <p>Fixed household net income · {money(s.income)} per month from month {s.incomeStartMonth}</p>}
     {(s.payChange !== 0 || (!s.buying && s.rentChange !== 0)) && <p>From month 7 · {s.earners.length ? 'gross pay' : 'net pay'} {s.payChange}%{!s.buying && ' · rent ' + s.rentChange + '%'}</p>}

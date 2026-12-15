@@ -95,6 +95,16 @@ try {
     { ...service, category: 'housing', jurisdiction: 'Alberta', coverage: { kind: 'provincial_territorial' } },
   ], place, scenario);
   assert.deepEqual(suggestions.map(s => s.category), ['school-board', 'health', 'housing']);
+  const provincial = { ...service, jurisdiction: 'Alberta', coverage: { kind: 'provincial_territorial' } };
+  const practical = localServices([
+    { ...service, category: 'school-board', name: 'Board open data' },
+    { ...service, category: 'school-board', name: 'Find Your School' },
+    { ...service, category: 'health', name: 'Local beach monitoring' },
+    { ...provincial, category: 'health', name: 'Health811' },
+    { ...provincial, category: 'education', name: 'Alberta Student Aid' },
+    { ...provincial, category: 'education', name: 'Childcare Search' },
+  ], place, scenario);
+  assert.deepEqual(practical.map(s => s.name), ['Find Your School', 'Childcare Search', 'Health811']);
   console.log('ok current municipal and provincial services, distinct categories and household priorities');
 } finally {
   rmSync(out, { recursive: true, force: true });

@@ -1,5 +1,15 @@
 # Expansion roadmap
 
+## Personal Relocation Planner · December 15, 2026
+
+The [release record](IMPLEMENTATION_PROGRESS.md#personal-relocation-planner--december-15-2026) connects seven areas of work. Further expansion depends on coverage and source review.
+
+- Check the transition from the rural pilot on January 1, 2027, the IRCC funds tables and designation lists outside the four published areas. Keep PEI invitation history dated to the last verified draw table.
+- Seek comparable advertised rents in more markets, deposit rules for New Brunswick and PEI, and more local tariffs. Keep signed-lease, survey and listing observations distinct.
+- Expand school district maps beyond British Columbia, provincial benefit rules and child care observations where estimates were suppressed.
+- Extend quarterly vacancy history and jurisdiction-specific licensing details when a regulator publishes comparable requirements, fees and timelines.
+- Verify health, fire, air, flood and safety layers city by city. Revisit partial census tracts only with suitable boundaries or smaller-area evidence.
+
 ## Rental coverage · December 12, 2026
 
 [Rental budget methods](CITY_PLANNING.md#choose-a-rent-benchmark) record a separate CMHC comparison for 95 one-bedroom budgets. The default listing comparison still covers 36. Keep expanding current advertised rents when Statistics Canada releases eligible areas. Check updated regional baskets, official coverage for Whitehorse and Iqaluit, and complete Campbellton geography before adding any of those inputs. Recheck the 2026 release counts when the source editions change.

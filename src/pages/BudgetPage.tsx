@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { YearProjection } from '../components/budget/YearProjection';
 import { DepositControl, DrivingEstimate, PriceExamples, MoveInRents } from '../components/budget/LocalCosts';
 import { Payroll } from '../components/budget/Payroll';
@@ -152,6 +153,7 @@ export default function BudgetPage() {
         />
         <p className="budget__privacy">
           <strong>Your numbers are stored in this browser by default.</strong> Choose “Share these numbers” to create a link that carries your scenario to another browser.
+          {' '}<Link className="link" to="/family">Estimate child care</Link> · <Link className="link" to="/plan">Save or print your plan</Link>
         </p>
         {fromLink && (
           <p className="budget__notice" role="status">

@@ -12,15 +12,6 @@ import { PROVINCE_ORDER } from '../lib/places';
 import { grossAnnual } from './pay';
 import { payroll, type TaxYear } from './payroll';
 
-/** A draft may start with a saved budget from before individual salaries were available. */
-export type CareerScenario = Scenario & {
-  secondNoc?: string | null;
-  earners?: { gross: number | null; startMonth: number }[];
-  childCount?: number | null;
-  taxYear?: TaxYear;
-  incomeStartMonth?: number;
-};
-
 const cents = (amount: number) => Math.round(amount * 100);
 function annualPay(median: number | null, annual: boolean) {
   const amount = grossAnnual(median, annual);
@@ -47,28 +38,27 @@ export function provincialCareers(noc: string, wages: WageTable, outlooks: Outlo
 }
 
 /** Normalize one draft without changing the stored scenario. Never drop children to fit a second earner. */
-export function careerHousehold(s: CareerScenario) {
+export function careerHousehold(s: Scenario) {
   return Math.max(s.household, (s.childCount ?? 0) + (s.secondNoc ? 2 : 1));
 }
 
-export function offerBudget(core: CoreData, base: CareerScenario, place: Place, salaries: (number | null)[], study?: StudentBudgetData) {
-  const taxYear = base.taxYear ?? 2026;
+export function offerBudget(core: CoreData, base: Scenario, place: Place, salaries: (number | null)[], study?: StudentBudgetData) {
   const earners = salaries.map((gross, i) => ({
-    gross, startMonth: base.earners?.[i]?.startMonth ?? (i === 0 ? base.incomeStartMonth : 1) ?? 1,
+    gross, startMonth: base.earners[i]?.startMonth ?? (i === 0 ? base.incomeStartMonth : 1),
   }));
   const household = Math.max(base.household, (base.childCount ?? 0) + earners.length);
-  const scenario = { ...base, placeId: place.id, taxYear, household, earners, income: null };
-  const pay = salaries.map(salary => netPay(salary, place.province, taxYear));
+  const scenario = { ...base, placeId: place.id, household, earners, income: null };
+  const pay = salaries.map(salary => netPay(salary, place.province, base.taxYear));
   const fits = household <= MAX_HOUSEHOLD;
-  const income = pay.every(value => value !== null) ? pay.reduce((sum, value) => sum + cents(value), 0) / 100 : null;
   const model = buildModel(core, place, scenario, { studyRates: studentRates(study, place.province, base.study.level) });
+  const income = model.inputs.takeHomeMonthly;
   const expenses = fits && !model.result.missingRequiredRecurring.length ? model.result.monthlySpending : null;
-  const balance = income !== null && expenses !== null ? (cents(income) - cents(expenses)) / 100 : null;
+  const balance = fits ? model.result.monthlyBalance : null;
   return { place, scenario, pay, income, expenses, balance, fits, model };
 }
 
 /** Order only by the weaker regional outlook, then the stronger. Wage vintages and methods can differ. */
-export function careerCities(core: CoreData, scenario: CareerScenario, wages: WageTable, outlooks: OutlookTable, study?: StudentBudgetData) {
+export function careerCities(core: CoreData, scenario: Scenario, wages: WageTable, outlooks: OutlookTable, study?: StudentBudgetData) {
   const nocs = scenario.noc ? [scenario.noc, ...(scenario.secondNoc ? [scenario.secondNoc] : [])] : [];
   if (!nocs.length) return [];
   return core.places.map(place => {
@@ -76,7 +66,7 @@ export function careerCities(core: CoreData, scenario: CareerScenario, wages: Wa
       const wage = lookupWage(wages, noc, place);
       const annual = wage ? annualPay(wage.median, wage.annual) : null;
       const outlook = lookupOutlook(outlooks, noc, place);
-      return { noc, annual, monthly: netPay(annual, place.province, scenario.taxYear ?? 2026), outlook, wage };
+      return { noc, annual, monthly: netPay(annual, place.province, scenario.taxYear), outlook, wage };
     });
     const budget = offerBudget(core, scenario, place, roles.map(r => r.annual), study);
     const regional = roles.flatMap(r => r.outlook && !r.outlook.fallback ? [r.outlook.rating] : []);

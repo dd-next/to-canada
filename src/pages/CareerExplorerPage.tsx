@@ -6,7 +6,7 @@ import { PROVINCE_ORDER, provinceName } from '../lib/places';
 import { occupationProfilePath } from '../lib/occupationLinks';
 import { useExplorer } from '../data/explorer';
 import { useJSON } from '../data/useJSON';
-import { buildModel, mbmRegionName, MAX_HOUSEHOLD, rentArea, rentLabel, UNIT_TYPES, useScenario, type UnitType } from '../components/budget/scenario';
+import { buildModel, mbmRegionName, MAX_HOUSEHOLD, rentArea, rentLabel, UNIT_TYPES, useScenario, type Scenario, type UnitType } from '../components/budget/scenario';
 import { NumberField } from '../components/budget/NumberField';
 import { RentBasisControl } from '../components/budget/RentBasisControl';
 import { OccupationFinder } from '../components/jobs/OccupationFinder';
@@ -17,7 +17,7 @@ import { Select } from '../components/ui/Select';
 import { Button } from '../components/ui/Button';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { SourceNote } from '../components/ui/SourceNote';
-import { careerCities, careerHousehold, offerBudget, type CareerCity, type CareerScenario } from '../model/careers';
+import { careerCities, careerHousehold, offerBudget, type CareerCity } from '../model/careers';
 import type { CoreData } from '../data/core';
 import type { Occupation, Place, WageTable } from '../types/contract';
 import type { OutlookTable } from '../types/outlooks';
@@ -107,7 +107,7 @@ function CityMatches({ rows, apply, inspect, wages, outlooks }: {
 
 interface OfferDraft { placeId: string; gross: number | null; partner: number | null }
 
-function Offers({ core, base, study, apply }: { core: CoreData; base: CareerScenario; study?: StudentBudgetData; apply: Apply }) {
+function Offers({ core, base, study, apply }: { core: CoreData; base: Scenario; study?: StudentBudgetData; apply: Apply }) {
   const options = placeChoices(core);
   const [drafts, setDrafts] = useState<OfferDraft[]>(() => [
     { placeId: base.placeId ?? '', gross: null, partner: null },
@@ -158,9 +158,9 @@ export default function CareerExplorerPage() {
   const [stored, setScenario] = useScenario();
   const [params] = useSearchParams();
   const [view, setView] = useState<View>('cities');
-  const [draft, setDraft] = useState<CareerScenario>(() => ({
+  const [draft, setDraft] = useState<Scenario>(() => ({
     ...stored, noc: params.get('noc') ?? stored.noc,
-    secondNoc: params.get('secondNoc') ?? (stored as CareerScenario).secondNoc ?? null,
+    secondNoc: params.get('secondNoc') ?? stored.secondNoc,
     placeId: core.placeById.has(params.get('place') ?? '') ? params.get('place') : stored.placeId,
   }));
   const [focus, setFocus] = useState(0);
@@ -171,14 +171,14 @@ export default function CareerExplorerPage() {
   const partner = occupations.data?.find(o => o.noc === draft.secondNoc);
   const scenario = useMemo(() => ({
     ...stored, noc: primary?.noc ?? null, secondNoc: partner?.noc ?? null,
-    placeId: draft.placeId, taxYear: draft.taxYear ?? 2026, rentBasis: draft.rentBasis, unit: draft.unit,
+    placeId: draft.placeId, taxYear: draft.taxYear, rentBasis: draft.rentBasis, unit: draft.unit,
     household: careerHousehold({ ...stored, household: draft.household, secondNoc: partner?.noc ?? null }),
   }), [stored, primary, partner, draft]);
   const cities = useMemo(() => wages.data && outlooks.data ? careerCities(core, scenario, wages.data, outlooks.data, study.data) : [],
     [core, scenario, wages.data, outlooks.data, study.data]);
   const place = core.placeById.get(marketPlace) ?? cities[0]?.place ?? core.placeById.get('toronto') ?? core.places[0];
   const current = focus === 1 && partner ? partner : primary;
-  const update = (change: Partial<CareerScenario>) => {
+  const update = (change: Partial<Scenario>) => {
     setDraft(d => ({ ...d, ...change }));
     setApplied(null);
   };

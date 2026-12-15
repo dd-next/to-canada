@@ -42,7 +42,7 @@ function Result({ city, rank, budgetLink, children }: { city: City; rank: number
   const caveat = mbmCaveat(model.mbm, place);
   const basket = model.mbm.find(m => m.obs)?.obs;
   const evidence = {
-    budget: formatCAD(monthlySpending) + '/mo · ' + (basket ? mbmRegionName(model.mbm) + ' basket' : 'Your costs'),
+    budget: formatCAD(monthlySpending, 2) + '/mo · ' + (basket ? mbmRegionName(model.mbm) + ' basket' : 'Your costs'),
     outlook: roles.map(({ noc, outlook }) => 'NOC ' + noc + ' · ' + (outlook ? outlook.label + ' · ' + englishGeoName(outlook.geo.name) + ' region' : 'No regional outlook')).join(' / '),
     transit: transit ? transit.value?.toFixed(1) + '% commute by transit · ' + englishGeoName(transit.geo.name) + (transit.geo.level === 'cma' ? ' CMA' : ' municipality (fallback)') : 'No transit data',
     winter: winter ? winter.value + ' °C in January · ' + winter.geo.name + ' station' : 'No station data',
@@ -56,7 +56,7 @@ function Result({ city, rank, budgetLink, children }: { city: City; rank: number
       </div>
       <p className="finder-meta">{place.statLabel} · {Math.round(city.coverage)}% weighted coverage</p>
       <p>
-        {monthlyBalance === null ? <>Estimated monthly costs <b>{formatCAD(monthlySpending)}</b></>
+        {monthlyBalance === null ? <>Estimated monthly costs <b>{formatCAD(monthlySpending, 2)}</b></>
           : <b className={monthlyBalance < 0 ? 'finder-warn' : ''}>{formatCAD(Math.abs(monthlyBalance), 2)} {monthlyBalance < 0 ? 'short each month' : 'left each month'}</b>}
         {buying ? ' · Your ownership costs' : <>
           {' · '}{formatCAD(model.rent.value)} {model.rent.overridden ? 'your rent' : rentLabel[model.rent.basis]}
@@ -225,7 +225,7 @@ export default function FinderPage() {
             </div>
             {!buying && <RentBasisControl basis={s.rentBasis} unit={s.unit} onChange={basis => changeRental(s.unit, basis)} />}
             {!buying && s.rentBasis === 'asking' && s.unit === 'Room' && <p>Rent covers one room in a shared dwelling. Check that it fits your household.</p>}
-            {s.earners.length ? <p>Using {s.earners.length === 1 ? 'one salary' : 'two salaries'} with {s.taxYear} payroll deductions for each destination.
+            {s.earners.length ? <p>Using {s.earners.length === 1 ? 'one salary' : s.earners.length + ' salaries'} with {s.taxYear} payroll deductions for each destination.
               {' '}<Link className="link" to={budgetLink(s.placeId)}>Edit pay and start months</Link></p> :
               <NumberField label="Monthly household take-home pay" value={s.income} placeholder="Optional"
                 onChange={income => update(prev => ({ ...prev, income }))} />}

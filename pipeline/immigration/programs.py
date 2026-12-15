@@ -12,6 +12,18 @@ FSTP_VERIFIED_DATE = "2026-11-05"
 C = "https://www.canada.ca/en/immigration-refugees-citizenship/services"
 IC = C + "/immigrate-canada"
 
+# The program monitor follows these same supporting pages. A readable page
+# does not validate the settlement amounts without a separate table review.
+EE_FUNDS = IC + "/express-entry/documents/proof-funds.html"
+FUNDS = {
+    "express-entry-cec": EE_FUNDS,
+    "express-entry-fswp": EE_FUNDS,
+    "express-entry-fstp": EE_FUNDS,
+    "aip": IC + "/atlantic-immigration/proof-funds.html",
+    "rcip": IC + "/rural-franco-pilots/rural-immigration/eligibility/proof-funds.html",
+    "fcip": IC + "/rural-franco-pilots/franco-immigration/eligibility/proof-funds.html",
+}
+
 # source id -> (title, publisher, url, page date / note)
 SOURCES = {
     "ircc-fstp": ("Federal Skilled Trades Program: job offer or certificate of qualification", "Immigration, Refugees and Citizenship Canada", IC + "/express-entry/who-can-apply/federal-skilled-trades.html", "Job offer OR Canadian certificate of qualification; verified 2026-11-05"),
@@ -475,6 +487,8 @@ REVIEWED = {
 def apply_review(record):
     """Keep original dates for records with only IRCC map confirmation."""
     key = record["id"]
+    if key in FUNDS:
+        record.setdefault("links", []).append({"label": "Proof of funds and exemptions", "url": FUNDS[key]})
     if key in REVIEWED:
         record["lastChecked"] = "2026-12-12"
     if key in LOCAL_CLOSURES:

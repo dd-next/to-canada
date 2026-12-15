@@ -53,11 +53,9 @@ for (const row of rows) {
   assert.equal(row.scenario.savings, base.savings);
   const budget = buildModel(core, row.place, row.scenario);
   assert.equal(row.expenses, budget.result.missingRequiredRecurring.length ? null : budget.result.monthlySpending);
-  if ('earners' in DEFAULT_SCENARIO) {
-    assert.equal(row.income, budget.inputs.takeHomeMonthly);
-    assert.equal(row.balance, budget.result.monthlyBalance);
-    if (budget.year) assert.equal(budget.year.months[3].balance, row.balance);
-  }
+  assert.equal(row.income, budget.inputs.takeHomeMonthly);
+  assert.equal(row.balance, budget.result.monthlyBalance);
+  if (budget.year) assert.equal(budget.year.months[3].balance, row.balance);
   if (row.expenses === null || row.roles.some(r => r.monthly === null)) assert.equal(row.balance, null);
   if (row.roles.some(r => !r.outlook || r.outlook.fallback)) assert.ok(row.reason);
   if (!row.reason) assert.ok(Number.isFinite(row.balance));

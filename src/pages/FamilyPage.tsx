@@ -77,6 +77,10 @@ export default function FamilyPage() {
             {places.map(p => <option value={p.id} key={p.id}>{p.name}, {p.province}</option>)}
           </select>
         </label>
+        {minAdults >= MAX_HOUSEHOLD ? <p role="status">
+          All {MAX_HOUSEHOLD} household members have salary entries. To include a child, remove an earner in <Link className="link" to="/budget">Budget</Link>.
+          You can still explore care fees and benefits below.
+        </p> : <>
         <div className="family-pair">
           <label className="field">Adults
             <select value={adults} onChange={e => setAdults(Number(e.target.value))}>
@@ -90,6 +94,7 @@ export default function FamilyPage() {
           </label>
         </div>
         <p className="family-note">Up to {MAX_HOUSEHOLD} people. {minAdults > 1 && 'Keep enough adults for the earners and occupations in Budget. '}Select each child’s age for this estimate.</p>
+        </>}
         <div className="family-pair">
           {ages.map((age, i) => <label key={i} className="field">Child {i + 1} age in years
             <select value={age} onChange={e => setAges(ages.map((a, index) => index === i ? Number(e.target.value) : a))}>

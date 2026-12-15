@@ -100,7 +100,7 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
           ) : (
             <td key={p.id} className={['cmp__cell', mk(sH, i) && `is-${mk(sH, i)}`].filter(Boolean).join(' ')}>
               <div className="cmp__val num">
-                {formatCAD(spend[i])}/mo
+                {formatCAD(spend[i], 2)}/mo
                 {mk(sH, i) && <span className="cmp__mark">{mk(sH, i) === 'best' ? 'Lowest' : 'Highest'}</span>}
               </div>
               <div className="cmp__sub">

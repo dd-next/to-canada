@@ -98,21 +98,20 @@ export default function ComparePage() {
   const favs = favourites.ids.filter((id) => validIds.has(id) && !tray.ids.includes(id));
 
   const shareScenario = urlScenario;
-  // A locally created link omits inactive alternatives. Keep them when returning to Budget.
-  const [sharedHere, setSharedHere] = useState(false);
-  const localScenario = sharedHere && shareScenario ? {
-    ...scenario,
-    secondNoc: stored.secondNoc,
-    childCount: stored.childCount,
-    rent: scenario.buying ? stored.rent : scenario.rent,
-    mbm: { ...stored.mbm, ...scenario.mbm },
-    user: { ...stored.user, ...scenario.user },
-    oneTime: { ...stored.oneTime, ...scenario.oneTime },
+  // Sharing can change the URL's place to the column with a rent override.
+  // Only the public controls are editable here. Keep the original private inputs.
+  const [localShare, setLocalShare] = useState<{ place: string | null } | null>(null);
+  const localScenario = localShare && shareScenario ? {
+    ...stored, unit, rentBasis: scenario.rentBasis, noc, student: scenario.student,
   } : scenario;
   const toggleShare = (on: boolean) => {
-    setSharedHere(on);
-    if (!on && shareScenario) setScenario(() => localScenario);
-    updateUrl(sharingPatch(params, on ? encodeScenario(scenario, { placeIds: tray.ids }) : null));
+    const patch = sharingPatch(params, on ? encodeScenario(scenario, { placeIds: tray.ids }) : null);
+    if (!on && shareScenario) {
+      if (localShare) patch.place = localShare.place;
+      setScenario(() => localScenario);
+    }
+    setLocalShare(on ? { place: params.get('place') } : null);
+    updateUrl(patch);
   };
   useEffect(() => {
     if (!shareScenario || !core.places.length) return;

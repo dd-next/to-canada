@@ -155,6 +155,10 @@
 }
 /* Scope printing to this route even after the lazy stylesheet is cached. */
 @media print {
+  @page relocation { margin: 12mm 13mm; }
+  .plan-report { page: relocation; }
+  .plan .plan-checklist { break-before: page; }
+  .plan-report > .plan-columns { break-inside: avoid; }
   body:has(.plan-report), body:has(.plan-report) :is(.app, .main, .plan, .plan-report) {
     display: block;
     background: white;

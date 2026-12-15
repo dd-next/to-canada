@@ -20,6 +20,7 @@ const result = (id, patch) => outcome(pathways(sanitizeCandidate({ ...family, ..
 for (const [code, obj] of occupations) assert.equal(obj.teer, +code[1], code);
 for (const path of pathways(unknown)) {
   assert.ok(programs.has(path.id));
+  assert.ok(programs.get(path.id).links.some(link => link.url === FUNDS[path.id].url), path.id);
   assert.equal(outcome(path), 'unknown');
   for (const rule of path.criteria) assert.match(rule.source, /^https:\/\/www\.canada\.ca\//);
 }

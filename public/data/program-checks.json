@@ -829,6 +829,30 @@
     "status": "baseline",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/how-to-immigrate/job-offer.html"
   },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/proof-funds.html": {
+    "changes": [],
+    "checkedAt": "2026-12-15T10:09:16+00:00",
+    "lastGood": {
+      "bytes": 28361,
+      "checkedAt": "2026-12-15T10:09:16+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "54b84fa3ef8ba19164963dfedffbf9ead11d6fa61e61fab1913e8a1fe93b130f",
+        "Funds": "83af6af94993709c5ab8c321a15457c66ffa225baa12df9dd85a6b2523ca61a7",
+        "Language": "bc06a05d95f3321f742d728cfe775b52062a802d8ce3b67e4fdf86a69036b412",
+        "Offer and employer": "8457d3da896b9c978010742396bad67b7912c27823972e3911292fd88a5a265b",
+        "Work and occupation": "13da234ef364298ef31ef9348b3c405b4faa65a7098916eb180b20fe91ad658a"
+      },
+      "sha256": "aab9f7c58a95cdaa6196eb8ba838f4177811c44eeaf30c593020cd57e1b359f9",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/proof-funds.html"
+    },
+    "previous": null,
+    "programIds": [
+      "aip"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/proof-funds.html"
+  },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers.html": {
     "changes": [],
     "checkedAt": "2026-12-15T09:54:33+00:00",
@@ -873,6 +897,31 @@
     ],
     "status": "baseline",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html": {
+    "changes": [],
+    "checkedAt": "2026-12-15T10:09:19+00:00",
+    "lastGood": {
+      "bytes": 31688,
+      "checkedAt": "2026-12-15T10:09:19+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "deffa2071ad2d2caaeb732fa6f5a1a9a19b9fe380bfd13444bdad32225e2f3cd",
+        "Funds": "f83b872baaabeb9ef27d013806ad79fe5c63eec271a28aac903e397f1996beee",
+        "Language": "ebf71c7d48c2073367a69821a35cde86b15ef4479283c88e49d59fb9e8cc26f7",
+        "Offer and employer": "dac338f38edc0e534a14f8a3c4acfac5b0a51b040fc7f68a3a5c99cc8cfa3cd0"
+      },
+      "sha256": "f2c420f0daa503d746de7ecedf2ce95fd30ea3ab0885198472bd71bb4a40338b",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html"
+    },
+    "previous": null,
+    "programIds": [
+      "express-entry-cec",
+      "express-entry-fstp",
+      "express-entry-fswp"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html": {
     "changes": [],
@@ -1152,6 +1201,30 @@
     "status": "baseline",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/language-test.html"
   },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/proof-funds.html": {
+    "changes": [],
+    "checkedAt": "2026-12-15T10:09:23+00:00",
+    "lastGood": {
+      "bytes": 28299,
+      "checkedAt": "2026-12-15T10:09:23+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "4b73db384ac4742b4e385212b25f76b56b8536ef6c85266a59373a709474795b",
+        "Funds": "39bf839238da41c3e726e1c66b88bd49b7e37579704da6be222262acca5b4e78",
+        "Language": "9280b8a064f4904b6d91ebd4ffa93eafd43318ddb557d1b10ee1b4c0fb1ca7ce",
+        "Offer and employer": "89fd8e8bd7ad9b434fd181bf0e1087a6e334ebb2289329a07bb123fb05de11a8",
+        "Work and occupation": "9bf483b0696648bbf9f78f489ec1207eb7d5260323c31371be3a8da18a022c7a"
+      },
+      "sha256": "4742829c71c795325260495bd1127f90356b5d6710113fb2d82141b5c6423f6c",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/proof-funds.html"
+    },
+    "previous": null,
+    "programIds": [
+      "fcip"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/proof-funds.html"
+  },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/work-experience.html": {
     "changes": [],
     "checkedAt": "2026-12-15T09:55:19+00:00",
@@ -1284,6 +1357,30 @@
     ],
     "status": "baseline",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/language-test.html"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/proof-funds.html": {
+    "changes": [],
+    "checkedAt": "2026-12-15T10:09:26+00:00",
+    "lastGood": {
+      "bytes": 27900,
+      "checkedAt": "2026-12-15T10:09:26+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "cbcabf38fc74133504def158fcee451939fa9566153d43089e39b3bc34fb1797",
+        "Funds": "7673e8b5064346190df6c01ac89a06730173c085f50fa6fd30edd3e9de57c19a",
+        "Language": "7d79c1d87e6d6e6180a9d053d4b0098d26c9f060aadd6851a713a66bbe321335",
+        "Offer and employer": "2e1ef618411344255a41ebf6635de1a590a69febfabd9b86e84a1da1a38e2ed1",
+        "Work and occupation": "02aee8065517416145a81d5926fd292d2f1277f1e062ba80a0edf9e51b340a02"
+      },
+      "sha256": "5eb1c28ddc9716e5445bfc0d8a6278062661af39cb0c2cc6a599638124b95f6e",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/proof-funds.html"
+    },
+    "previous": null,
+    "programIds": [
+      "rcip"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/proof-funds.html"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/work-experience.html": {
     "changes": [],

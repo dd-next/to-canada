@@ -37,6 +37,7 @@ jobs:
       - name: Check calculations, snapshots and failure handling
         run: |
           npm run check:model
+          npm run check:planner
           node scripts/check-regional-health.mjs
           node scripts/check-community.mjs
           npm run data:check
@@ -65,6 +66,16 @@ jobs:
           python3 -I -m unittest discover -s pipeline/lmia -p 'test_*.py'
           npm run check:directories
       - run: npm run build
+        env:
+          BASE_PATH: /to-canada/
+      - name: Check the family relocation flow on desktop and mobile
+        run: |
+          pip install playwright==1.62.0 pypdf==6.10.0
+          BASE_PATH=/to-canada/ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/to-canada/ -o /dev/null
+          python3 scripts/check-planner-browser.py http://127.0.0.1:4173/to-canada --widths 390 1440
 
   official-lmia-sources:
     if: github.event_name == 'workflow_dispatch' && inputs.check_lmia_sources

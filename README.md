@@ -15,6 +15,17 @@ By accessing them you agree to the [ONS Terms of Use](https://ons-sqo.ca/ons-ter
 
 ## What's in it
 
+* **[My Canada Plan](docs/MY_CANADA_PLAN.md)** (`/plan`) brings your budget, timeline,
+  careers, program checks, saved jobs and local services together. Compare named
+  plans saved in this browser and print the active plan or save it as a PDF.
+* **[Family & Children](docs/FAMILY.md)** (`/family`) covers age-specific child care,
+  benefits, health coverage and family criteria for city selection. The interactive
+  public school and district map covers British Columbia.
+* **[Career Explorer](docs/CAREER_EXPLORER.md)** (`/jobs/careers`) compares cities and
+  two job offers using occupation-specific data, local payroll and the same budget.
+* **[Immigration Explorer](docs/IMMIGRATION_EXPLORER.md)** (`/immigration/explorer`)
+  checks selected published criteria, settlement funds, CRS scenarios and recent
+  draws. Check the sources and missing conditions before making decisions.
 * **Explore** (`/`) — an interactive SVG map of Canada (StatCan 2021 boundaries,
   Statistics Canada Lambert projection) with 143 places. Metric layers include rents,
   vacancy, CPI rent, MBM, unemployment, wages by occupation, rent as a share of
@@ -57,8 +68,9 @@ By accessing them you agree to the [ONS Terms of Use](https://ons-sqo.ca/ons-ter
   shown as "Not confirmed", never as unregulated. Job rows for those roles carry a
   small badge such as "Certification required in BC".
 * **Neighbourhoods** (`/place/:id/neighbourhoods`) — Toronto, Vancouver, Halifax,
-  Victoria, Winnipeg, Québec City, Ottawa, Edmonton and Calgary maps,
-  search and within-city comparisons across 1,350 areas. Profiles cover housing, parkland,
+  Victoria, Winnipeg, Québec City, Ottawa, Edmonton, Calgary and
+  [12 more municipalities](docs/neighbourhoods/tracts.md). The 21 maps
+  support search and within-city comparisons across 2,706 areas. Profiles cover housing, parkland,
   transport and available public amenities. Toronto includes ten sourced local
   guides; Vancouver includes 22. Census periods and geography differ by city
   (Vancouver and Winnipeg use 2016; Halifax uses census tracts; Victoria includes combined
@@ -90,7 +102,9 @@ By accessing them you agree to the [ONS Terms of Use](https://ons-sqo.ca/ons-ter
 * **Budget** (`/budget`) — arrival budget: take-home income, savings, household
   size, rent or ownership, an editable asking rent, MBM-based estimates,
   itemized transport, one-time expenses and runway with and without income.
-  [Payroll estimates](docs/PAYROLL.md) cover all 13 jurisdictions for 2026 and 2027.
+  [First-year cash flow](docs/FIRST_YEAR.md) models staggered pay, deposits and
+  changes in rent and salaries. [Payroll estimates](docs/PAYROLL.md) cover
+  all 13 jurisdictions for 2026 and 2027.
   `/budget?place=halifax&student=1` adds provincial tuition, application fees and
   a family-size living-expense comparison. Your amounts stay in this browser,
   including when you choose “Edit on Budget” from Compare. Budget’s “Share these

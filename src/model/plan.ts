@@ -175,8 +175,10 @@ export function localServices(entries: ServiceEntry[], place: Place, scenario: S
     const local = entry.coverage.kind === 'municipal' && city === area;
     const regional = entry.coverage.kind === 'provincial_territorial' && (province === area || (place.province === 'PE' && area === 'pei'));
     if (!local && !regional) return [];
-    const practical = /find a school|school directory|child ?care|health card|health link|health insurance|8-?1-?1|tenan|student aid|trip planner|job bank/i.test(entry.name);
-    return [{ entry, score: (local ? 0 : 5) + priorities.indexOf(entry.category) - (practical ? 4 : 0) }];
+    const studentAid = /student (aid|assistance)/i.test(entry.name);
+    if (!scenario.student && studentAid) return [];
+    const practical = studentAid || /find (a|your) school|school directory|child ?care|health card|health link|health insurance|8-?1-?1|tenan|trip planner|service advisories|job bank/i.test(entry.name);
+    return [{ entry, score: (local ? 0 : 5) + priorities.indexOf(entry.category) - (practical ? 6 : 0) }];
   }).sort((a, b) => a.score - b.score || a.entry.name.localeCompare(b.entry.name, 'en'));
   const chosen = new Map<string, ServiceEntry>();
   for (const { entry } of ranked) if (!chosen.has(entry.category)) chosen.set(entry.category, entry);
