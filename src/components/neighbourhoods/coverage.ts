@@ -39,8 +39,8 @@ export function hasProfile(n: Neighbourhood) {
 }
 
 export function mapLayers(bundle: NeighbourhoodBundle) {
-  // Both maps start with tenant costs where available, then renter or one-person household shares.
-  const preferred = ['tenantShelter', 'renters', 'livingAlone', 'parkland', 'apartments', 'lowRiseApartments', 'rail', 'parks', 'busStops', 'tramStops', 'population'];
+  // Use everyday access on tract maps and housing costs where available elsewhere.
+  const preferred = ['carFree', 'tenantShelter', 'renters', 'livingAlone', 'parkland', 'apartments', 'lowRiseApartments', 'rail', 'parks', 'busStops', 'tramStops', 'population'];
   const keys = new Set([...preferred, ...Object.keys(bundle.definitions)]);
   return [...keys].filter(key => bundle.definitions[key] && bundle.neighbourhoods.some(n => n.metrics[key]?.value != null));
 }
@@ -76,11 +76,21 @@ export function censusFlagged(n: Neighbourhood) {
 const normalise = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[\p{Punctuation}\p{Symbol}]+/gu, ' ').replace(/\s+/g, ' ').trim();
 const collator = new Intl.Collator('en-CA', { numeric: true });
 
-export function directoryRows(bundle: NeighbourhoodBundle, query: string) {
+export function directoryRows(bundle: NeighbourhoodBundle, query: string, layer?: string, order?: string | null) {
   const term = normalise(query);
   // Some publishers (e.g. Québec City) list areas by code. Keep the original geometry order intact.
-  return bundle.neighbourhoods.filter(n => normalise(n.name).includes(term))
-    .sort((a, b) => collator.compare(a.name, b.name));
+  return bundle.neighbourhoods.filter(n => normalise(n.name).includes(term)
+    || n.quality?.postalPrefixes?.toLowerCase().includes(term))
+    .sort((a, b) => {
+      if (layer && (order === 'high' || order === 'low')) {
+        const x = a.metrics[layer]?.value;
+        const y = b.metrics[layer]?.value;
+        if (x == null && y != null) return 1;
+        if (x != null && y == null) return -1;
+        if (x != null && y != null && x !== y) return order === 'high' ? y - x : x - y;
+      }
+      return collator.compare(a.name, b.name);
+    });
 }
 
 export function format(value: number | null | undefined, definition: NeighbourhoodDefinition) {

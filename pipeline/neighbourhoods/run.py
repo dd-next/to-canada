@@ -248,16 +248,26 @@ def validate_continuity(previous, candidate):
 
 
 def main():
-    from neighbourhoods.check import validate
+    from neighbourhoods.check import TRACT_CITIES, validate
     out = PROCESSED / "neighbourhoods"
     existing = {p.stem for p in out.glob("*.json") if p.name != "sources.json"}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cities", nargs="+", default=sorted(existing | {"edmonton", "calgary"}))
-    parser.add_argument("--weekly", action="store_true", help="Check continuity and retain the fixed Halifax Census snapshot")
+    parser.add_argument("--weekly", action="store_true", help="Check continuity and retain fixed tract snapshots and the Halifax Census")
     args = parser.parse_args()
     SOURCES.clear()
     bundles = []
+    # The national edition shares two large ISED archives. Build all requested
+    # municipalities in one pass. Weekly runs retain these fixed-vintage files.
+    selected = TRACT_CITIES.keys() & set(args.cities)
+    if selected and args.weekly:
+        print("Keeping fixed census tract snapshots for " + ", ".join(sorted(selected)))
+    elif selected:
+        from neighbourhoods.tracts import build
+        bundles.extend(build([TRACT_CITIES[city] for city in sorted(selected)]))
     for city in dict.fromkeys(args.cities):
+        if city in selected:
+            continue
         if city in {"edmonton", "calgary"}:
             bundles.append({"edmonton": edmonton, "calgary": calgary}[city]())
         else:
@@ -279,8 +289,8 @@ def main():
         path = out / f"{bundle['placeId']}.json"
         path.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
         print(f"{bundle['cityName']}: {len(bundle['neighbourhoods'])} neighbourhoods; {path.stat().st_size // 1024} KiB")
-    # These weekly city adapters store their source records in the bundle.
-    if args.weekly:
+    # Weekly adapters and tract bundles embed sources for build_app_data.py.
+    if args.weekly or selected == set(args.cities):
         return
     # A scoped refresh must retain the provenance of every untouched city.
     all_sources = {}

@@ -9,6 +9,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+TRACT_CITIES = {c["id"]: c for c in json.loads((ROOT / "src/data/tract-cities.json").read_text())}
+
+
+def profile_id(city):
+    # Some municipalities have their own local map within a larger metropolitan profile.
+    return TRACT_CITIES[city]["parent"] if city in TRACT_CITIES else city
+
+
 def validate(bundle):
     assert bundle["schemaVersion"] == 1
     assert re.fullmatch(r"[a-z0-9-]+", bundle["placeId"])
@@ -30,6 +38,17 @@ def validate(bundle):
     assert rows, "Empty neighbourhood coverage"
     expected_counts = {"toronto": 158, "vancouver": 22, "halifax": 99,
                        "victoria": 10, "winnipeg": 194, "quebec-city": 35, "ottawa": 116}
+    if bundle["placeId"] in TRACT_CITIES:
+        city = TRACT_CITIES[bundle["placeId"]]
+        assert bundle["cityName"] == city["name"] and bundle["areaType"] == "census tract"
+        assert len(rows) == city["areas"] and bundle["boundaryVintage"] == "2021"
+        for row in rows:
+            assert re.fullmatch(r"2021S0507\d{7}\.\d{2}", row["quality"]["censusDguid"])
+            code = row["quality"]["censusDguid"].removeprefix("2021S0507")
+            assert code.startswith(city["cma"]) and row["id"] == "ct-" + code.replace(".", "-")
+            assert row["metrics"]["population"]["value"] > 0
+            assert row["metrics"]["carFree"]["value"] <= min(
+                row["metrics"][key]["value"] for key in ("transitAccess", "grocery", "pharmacy"))
     if bundle["placeId"] in expected_counts:
         assert len(rows) == expected_counts[bundle["placeId"]], "Incomplete publisher geography"
     if bundle["placeId"] in {"edmonton", "calgary"}:

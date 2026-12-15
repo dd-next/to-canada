@@ -19,6 +19,15 @@ const fixture = {
 assert.deepEqual(mapLayers(fixture), ['parks', 'libraries'], 'retain zero counts and omit missing-only layers');
 assert.deepEqual(directoryRows(fixture, '').map(n => n.name), ['Cap-Blanc', 'Vieux-Québec']);
 assert.deepEqual(directoryRows(fixture, 'vieux quebec'), [fixture.neighbourhoods[0]], 'preserve source order and ignore accents');
+const tracts = { neighbourhoods: [
+  { name: 'Tract A', metrics: { carFree: { value: 0 } }, quality: { postalPrefixes: 'H1W H1X H1Y' } },
+  { name: 'Tract B', metrics: { carFree: { value: null } } },
+  { name: 'Tract C', metrics: { carFree: { value: 72 } } },
+] };
+assert.deepEqual(directoryRows(tracts, 'h1y'), [tracts.neighbourhoods[0]], 'search beyond displayed prefixes');
+for (const [order, names] of [['low', ['A', 'C', 'B']], ['high', ['C', 'A', 'B']]]) {
+  assert.deepEqual(directoryRows(tracts, '', 'carFree', order).map(n => n.name.at(-1)), names, 'retain zero and put missing last');
+}
 assert.equal(censusFlagged({ quality: { dataQualityFlag: '00000' } }), false);
 assert.equal(censusFlagged({ quality: { dataQualityFlag: '00010' } }), true);
 assert.equal(censusFlagged({ quality: { short_form_data_quality_flag: '1' } }), true);
@@ -63,7 +72,7 @@ for (const file of readdirSync(path).filter(name => name.endsWith('.json'))) {
   assert.ok(bundle.boundaryVintage && bundle.definitions.population.period, file + ' comparison dates');
   const keys = mapLayers(bundle);
   assert.equal(new Set(keys).size, keys.length);
-  const preferred = ['tenantShelter', 'renters', 'livingAlone'].find(key => keys.includes(key));
+  const preferred = ['carFree', 'tenantShelter', 'renters', 'livingAlone'].find(key => keys.includes(key));
   if (preferred) assert.equal(keys[0], preferred, file + ' default layer');
   if (bundle.placeId === 'vancouver') {
     const summary = coverageSummary(bundle);

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { SavePick } from '../components/plan/SavePick';
 import { useExplorer } from '../data/explorer';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
@@ -176,6 +177,7 @@ function JobSources({ job, snapshot }: { job: DirectoryPosting; snapshot: JobsSn
 
 function OriginalPosting({ job, snapshot }: { job: DirectoryPosting; snapshot: JobsSnapshot }) {
   return <div className="jobs__action">
+    <SavePick kind="job" id={job.id} label={job.title + " · " + job.employer + " · " + job.location} />
     <ButtonAnchor href={job.url} size="sm" aria-label={`View original posting for ${job.title} at ${job.employer}`}>View original posting</ButtonAnchor>
     {job.postedDate && <span>Published {formatDate(job.postedDate)}</span>}
     {job.validThrough && <span>Listed until <time dateTime={job.validThrough}>{new Date(job.validThrough).toLocaleString('en-CA', {
