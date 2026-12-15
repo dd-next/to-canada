@@ -6,7 +6,7 @@ import { useJSON } from '../data/useJSON';
 import { usePageTitle } from '../lib/hooks';
 import { serializeParams, useUrlState } from '../lib/state';
 import { formatCAD, formatDate, formatNumber } from '../lib/format';
-import { Button, ButtonAnchor } from '../components/ui/Button';
+import { Button, ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Disclosure } from '../components/ui/Disclosure';
 import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -273,7 +273,9 @@ export default function JobsPage() {
     </div>;
   }
   return <div className="page jobs">
-    <SectionHeader level={1} title="Jobs in Canada" dek="Search postings from selected Canadian job boards and employer sites. Confirm availability and apply through the original posting." />
+    <SectionHeader level={1} title="Jobs in Canada"
+      actions={<ButtonLink to={placeFilter ? '/jobs/careers?place=' + placeFilter : '/jobs/careers'} iconRight="arrowRight">Career Explorer</ButtonLink>}
+      dek="Search postings from selected Canadian job boards and employer sites. Confirm availability and apply through the original posting." />
     <section className="jobs__explore" aria-label="Explore an occupation">
       <OccupationFinder occupations={occupations.data} loading={occupations.loading} error={occupations.error} placeId={placeFilter} />
     </section>

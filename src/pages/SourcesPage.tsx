@@ -8,6 +8,7 @@ import { CoverageMatrix } from '../components/sources/CoverageMatrix';
 import { FreshnessTable, SourceChecks } from '../components/sources/FreshnessTable';
 import type { Citation } from '../components/sources/checks';
 import { SourceRegistry } from '../components/sources/SourceRegistry';
+import { IndicatorHistory } from '../components/sources/IndicatorHistory';
 import { Badge } from '../components/ui/Badge';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { CalcBadge } from '../components/budget/Provenance';
@@ -75,6 +76,7 @@ export default function SourcesPage() {
           {refresh.error && <p role="status">Snapshot update diagnostics could not be loaded.</p>}
           {entries && <SourceChecks entries={entries} refresh={refresh.data} />}
           <SupplementChecks />
+          <IndicatorHistory />
         </section>
       )}
 
@@ -83,7 +85,7 @@ export default function SourcesPage() {
           Source registry
         </h2>
         <p className="srcpage__lede">Each record identifies the edition we read, its coverage, licence and transformations. The publisher checks above show when that edition was last compared with the official source.</p>
-        <p>On Tuesdays and Fridays we compare readable citations with their previous copies. A content match cannot verify eligibility, fees or other policy details. A failed check keeps the date of the last readable copy.</p>
+        <p>“Retrieved” shows when we obtained the data in this snapshot. On Tuesdays and Fridays we compare readable citations with their previous copies, including <Link className="link" to="/immigration/updates">immigration program requirements</Link>. A content match cannot verify eligibility, fees or other policy details. A failed check keeps the date of the last readable copy.</p>
         {citations.loading && <p role="status">Loading citation comparisons…</p>}
         {citations.error && <p role="status">Citation checks are unavailable. Consult the publisher directly.</p>}
         <SourceRegistry key={hash} sources={core.sources} observations={core.observations} checks={entries} citations={citations.data} />

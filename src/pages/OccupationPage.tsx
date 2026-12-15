@@ -149,6 +149,9 @@ export default function OccupationPage() {
             <span className="label">Example job titles</span> {occupation.examples.join(' · ')}
           </p>
         )}
+        <Link className="link" to={'/jobs/careers?noc=' + occupation.noc + (place ? '&place=' + place.id : '')}>
+          Compare this occupation, another earner and job offers →
+        </Link>
         <div className="occ__controls">
           <Select label="See it for a place" value={place?.id ?? ''} onChange={(v) => setPlaceParam(v || null, { replace: true })} options={placeOptions} />
           <OccupationFinder occupations={occupations.data} placeId={place?.id} label="Another occupation" />
