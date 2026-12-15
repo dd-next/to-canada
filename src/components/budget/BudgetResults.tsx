@@ -1,3 +1,4 @@
+import type { FirstYear } from '../../model/firstYear';
 import type { BudgetResult, Runway } from '../../model/budget';
 import { formatCAD, formatNumber, formatPercent } from '../../lib/format';
 import { OriginBadge } from './Provenance';
@@ -22,7 +23,7 @@ export function runwaySentence(r: Runway, kind: 'noIncome' | 'withIncome', ctx: 
     case 'months':
       return kind === 'noIncome'
         ? `With no income, your savings after one-time costs would last ${formatMonths(r.months)}.`
-        : `Your spending is ${formatCAD(ctx.spending - (ctx.income ?? 0))} a month more than your income, so your savings after one-time costs would last ${formatMonths(r.months)}.`;
+        : `Your spending is ${formatCAD(ctx.spending - (ctx.income ?? 0), 2)} a month more than your income, so your savings after one-time costs would last ${formatMonths(r.months)}.`;
     case 'not_drawn':
       return kind === 'noIncome'
         ? 'No monthly spending is entered, so savings are not drawn down.'
@@ -50,6 +51,7 @@ export function runwayShort(r: Runway): string {
 
 interface Props {
   result: BudgetResult;
+  year: FirstYear | null;
   income: number | null;
   savings: number | null;
   placeName: string | null;
@@ -59,14 +61,14 @@ function Big({ label, value, tone, hint }: { label: string; value: string; tone?
   return (
     <div className={['bres__stat', tone === 'bad' && 'is-bad'].filter(Boolean).join(' ')}>
       <div className="label">{label}</div>
-      <div className={['bres__num', 'num', value.length > 11 && 'is-long'].filter(Boolean).join(' ')}>{value}</div>
+      <div className={['bres__num', 'num', value.length > 10 && 'is-long'].filter(Boolean).join(' ')}>{value}</div>
       {hint && <p className="bres__hint">{hint}</p>}
     </div>
   );
 }
 
 /** Live results. The summary region is aria-live so changes are announced as inputs change. */
-export function BudgetResults({ result, income, savings, placeName }: Props) {
+export function BudgetResults({ result, year, income, savings, placeName }: Props) {
   const r = result;
   const balance = r.monthlyBalance;
   const required = r.missingRequiredRecurring;
@@ -82,37 +84,45 @@ export function BudgetResults({ result, income, savings, placeName }: Props) {
         <div className="bres__grid">
           <Big
             label={incomplete && !missingMonthly ? 'Known monthly subtotal' : 'Monthly spending'}
-            value={missingMonthly ? '—' : formatCAD(r.monthlySpending)}
+            value={missingMonthly ? '—' : formatCAD(r.monthlySpending, 2)}
             hint={missingMonthly ?? (r.missingRecurring.length ? `Incomplete — no amount for ${list(r.missingRecurring.map((m) => m.toLowerCase()))}.` : `Take-home pay needed to break even each month is ${formatCAD(r.monthlySpending, 2)}.`)}
           />
           <Big
             label="Monthly balance"
-            value={balance === null ? '—' : formatCAD(balance)}
+            value={balance === null ? '—' : formatCAD(balance, 2)}
             tone={balance !== null && balance < 0 ? 'bad' : undefined}
-            hint={balance === null ? (missingMonthly ?? 'Enter your take-home income to see income minus spending.') : balance < 0 ? 'Spending is higher than income.' : 'Income minus spending.'}
+            hint={balance === null ? (missingMonthly ?? 'Enter your take-home income to see income minus spending.') : 'At full pay, before any month 7 changes.'}
           />
-          <Big label="One-time arrival costs" value={r.oneTimeTotal === null ? '—' : formatCAD(r.oneTimeTotal)} hint={missingArrival ?? (r.oneTimeTotal === 0 ? 'None entered.' : undefined)} />
+          <Big label="One-time arrival costs" value={r.oneTimeTotal === null ? '—' : formatCAD(r.oneTimeTotal, 2)} hint={missingArrival ?? (r.oneTimeTotal === 0 ? 'None entered.' : undefined)} />
           <Big
             label="Savings after arrival"
-            value={r.savingsAfterArrival === null ? '—' : formatCAD(r.savingsAfterArrival)}
+            value={r.savingsAfterArrival === null ? '—' : formatCAD(r.savingsAfterArrival, 2)}
             tone={shortfall ? 'bad' : undefined}
             hint={
               savings === null
                 ? 'Enter your savings on arrival.'
                 : missingArrival ? missingArrival : shortfall
-                  ? `One-time costs are ${formatCAD(-r.savingsAfterArrival!)} more than your savings.`
+                  ? `One-time costs are ${formatCAD(-r.savingsAfterArrival!, 2)} more than your savings.`
                   : 'Savings minus one-time costs.'
             }
           />
         </div>
         <div className="bres__runways">
           <div className="bres__runway">
+            <a href="#cashflow-title" className="label">First year with your start dates ↓</a>
+            {year && <>
+              <p className="bres__sentence">{formatCAD(year.requiredSavings, 2)} needed on arrival</p>
+              {year.finalSavings !== null && <p className="bres__note">After 12 months · {formatCAD(year.finalSavings, 2)}</p>}
+              {year.lowestSavings !== null && year.lowestSavings < 0 && <p className="bres__gap">Shortfall of up to {formatCAD(-year.lowestSavings, 2)}</p>}
+            </>}
+          </div>
+          <div className="bres__runway">
             <p className="label">Runway with no income</p>
             <p className="bres__sentence">{runwaySentence(r.runwayNoIncome, 'noIncome', { spending: r.monthlySpending, income })}</p>
             <p className="bres__note">A job-search scenario: nothing earned, spending as entered.</p>
           </div>
           <div className="bres__runway">
-            <p className="label">Runway with your income</p>
+            <p className="label">Runway if paid in full from arrival</p>
             <p className="bres__sentence">{runwaySentence(r.runwayWithIncome, 'withIncome', { spending: r.monthlySpending, income })}</p>
           </div>
         </div>
@@ -125,9 +135,9 @@ export function BudgetResults({ result, income, savings, placeName }: Props) {
           <p className="bres__empty">{incomplete ? 'Monthly lines will appear here as you enter them.' : 'All monthly costs are zero.'}</p>
         ) : (
           <>
-            <div className="bbar" role="img" aria-label={`${incomplete ? 'Known monthly subtotal' : 'Monthly spending'} of ${formatCAD(r.monthlySpending)}. ${r.breakdown.slice(0, 4).map((b) => `${b.label} ${formatPercent(b.share * 100, 0)}`).join(', ')}${r.breakdown.length > 4 ? ' and others' : ''}. ${subtotalNote ?? ''}`}>
+            <div className="bbar" role="img" aria-label={`${incomplete ? 'Known monthly subtotal' : 'Monthly spending'} of ${formatCAD(r.monthlySpending, 2)}. ${r.breakdown.slice(0, 4).map((b) => `${b.label} ${formatPercent(b.share * 100, 0)}`).join(', ')}${r.breakdown.length > 4 ? ' and others' : ''}. ${subtotalNote ?? ''}`}>
               {r.breakdown.map((b, i) => (
-                <span key={b.id} className="bbar__seg" style={{ width: `${Math.max(b.share * 100, 0.4)}%`, background: LINE_COLORS[i % LINE_COLORS.length] }} title={`${b.label}: ${formatCAD(b.amount)}`} />
+                <span key={b.id} className="bbar__seg" style={{ width: `${Math.max(b.share * 100, 0.4)}%`, background: LINE_COLORS[i % LINE_COLORS.length] }} title={`${b.label}: ${formatCAD(b.amount, 2)}`} />
               ))}
             </div>
             <table className="data-table bbar__table">
@@ -151,7 +161,7 @@ export function BudgetResults({ result, income, savings, placeName }: Props) {
                       <span className="bbar__sw" style={{ background: LINE_COLORS[i % LINE_COLORS.length] }} aria-hidden="true" />
                       {b.label}
                     </th>
-                    <td className="n">{formatCAD(b.amount)}</td>
+                    <td className="n">{formatCAD(b.amount, 2)}</td>
                     <td className="n">{formatPercent(b.share * 100, 0)}</td>
                     <td>
                       <OriginBadge origin={b.origin} />
@@ -162,7 +172,7 @@ export function BudgetResults({ result, income, savings, placeName }: Props) {
               <tfoot>
                 <tr>
                   <th scope="row">{incomplete ? 'Known monthly subtotal' : 'Total'}</th>
-                  <td className="n">{formatCAD(r.monthlySpending)}</td>
+                  <td className="n">{formatCAD(r.monthlySpending, 2)}</td>
                   <td className="n">100%</td>
                   <td />
                 </tr>

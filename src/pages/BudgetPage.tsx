@@ -1,3 +1,5 @@
+import { YearProjection } from '../components/budget/YearProjection';
+import { DepositControl, DrivingEstimate, PriceExamples, MoveInRents } from '../components/budget/LocalCosts';
 import { Payroll } from '../components/budget/Payroll';
 import { usePageTitle } from '../lib/hooks';
 import { studyReviewCurrent } from '../lib/studyReview';
@@ -28,6 +30,7 @@ import {
   OWNER_LINES,
   TRANSPORT_LINES,
   rentKey,
+  sanitizeScenario,
   stripSharedNumbers,
   UNIT_TYPES,
   USER_LINES,
@@ -130,11 +133,9 @@ export default function BudgetPage() {
     </div>
   );
 
-  const [incomeRevision, setIncomeRevision] = useState(0);
-  const [payrollReset, setPayrollReset] = useState(0);
+  const [reset, setReset] = useState(0);
   const clearAll = () => {
-    setPayrollReset(x => x + 1);
-    setIncomeRevision(x => x + 1);
+    setReset(x => x + 1);
     setScenario(x => ({ ...DEFAULT_SCENARIO, placeId, student: x.student }));
     setFromLink(false);
     updateUrl({ noc: null, unit: null, rentBasis: null }, { replace: true });
@@ -147,7 +148,7 @@ export default function BudgetPage() {
           level={1}
           kicker="Budget"
           title={title}
-          dek="How far could your savings go in a new city? Plan to rent or buy, adjust regional benchmarks to your household and see how much take-home pay you need."
+          dek="See how far your savings could go in a new city. Add each salary and start month, adjust local costs and test your first year."
         />
         <p className="budget__privacy">
           <strong>Your numbers are stored in this browser by default.</strong> Choose “Share these numbers” to create a link that carries your scenario to another browser.
@@ -159,7 +160,7 @@ export default function BudgetPage() {
         )}
       </header>
 
-      <div className="budget__layout">
+      <div className="budget__layout" key={reset}>
         <section className="budget__sit panel" aria-labelledby="sit-h">
           <h2 id="sit-h" className="h3">
             <span className="step-number">1</span> · Where and who
@@ -183,9 +184,13 @@ export default function BudgetPage() {
                 label="People in your household"
                 options={[1, 2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: String(n) }))}
                 value={String(s.household)}
-                onChange={(v) => patch({ household: Number(v) })}
+                onChange={(v) => setScenario(x => sanitizeScenario({ ...x, household: Number(v) }))}
                 block
               />
+              {(s.childCount !== null || s.earners.length > 1) && <p className="field__hint">
+                {s.childCount !== null && <>{s.childCount} {s.childCount === 1 ? 'child' : 'children'} in this plan. </>}
+                Reducing the number of adults removes extra earners.
+              </p>}
             </div>
             <div className="field">
               <span className="field__label label">Housing plan</span>
@@ -216,17 +221,9 @@ export default function BudgetPage() {
               {s.student && studentData.loading && <p role="status">Loading student costs…</p>}
               {s.student && studentData.error && <p role="alert">Student cost sources could not be loaded. Reload to see the full estimate.</p>}
             </div>
-            <NumberField
-              key={incomeRevision}
-              label="Household take-home income per month (net, after tax)"
-              value={s.income}
-              onChange={(v) => patch({ income: v })}
-              hint="What reaches your bank account each month, for everyone in the household. Leave empty if you have no income yet."
-            />
-            <Payroll key={`${payrollReset}-${s.household}`} code={place?.province} household={s.household}
-              spending={result.missingRecurring.length ? null : result.monthlySpending}
-              apply={income => { patch({ income }); setIncomeRevision(x => x + 1); }} />
-            {s.student && s.income !== null && studentData.data && <p className="field__hint">{studyReviewCurrent(studentData.data.sources.work) ? <>Eligible students can work off campus up to {studentData.data.workHours} hours per week during regular academic sessions. Separate conditions apply during scheduled breaks.</> : 'Check the current off-campus work limits for your application.'} <OfficialLink source={studentData.data.sources.work}>IRCC off-campus work rules</OfficialLink></p>}
+            <Payroll scenario={s} code={place?.province} patch={patch} total={model.inputs.takeHomeMonthly}
+              spending={result.missingRequiredRecurring.length ? null : result.monthlySpending} />
+            {s.student && model.inputs.takeHomeMonthly !== null && studentData.data && <p className="field__hint">{studyReviewCurrent(studentData.data.sources.work) ? <>Eligible students can work off campus up to {studentData.data.workHours} hours per week during regular academic sessions. Separate conditions apply during scheduled breaks.</> : 'Check the current off-campus work limits for your application.'} <OfficialLink source={studentData.data.sources.work}>IRCC off-campus work rules</OfficialLink></p>}
             <NumberField label="Savings on arrival" value={s.savings} onChange={(v) => patch({ savings: v })} hint="Available savings before the one-time costs in step 3. Count each expense only once." />
           </div>
         </section>
@@ -255,6 +252,7 @@ export default function BudgetPage() {
               }
               onReset={() => patch({ rent: null })}
             />
+            <MoveInRents placeId={placeId} info={rent} apply={value => patch({ rent: { key: rentKey(placeId, s.unit, s.rentBasis), value } })} />
           </>}
 
           <div className="budget__sub">
@@ -266,11 +264,13 @@ export default function BudgetPage() {
             {caveat && <p className="field__hint">{caveat}</p>}
             {!place && <p className="field__hint">Choose a place to load estimates, or type your own amounts.</p>}
             {place && mbm.every((m) => m.estimate === null) && <p className="field__hint">No basket values for {place.name} in this snapshot — enter your own amounts.</p>}
+            <PriceExamples place={place} scenario={s} patch={patch} />
             <SegmentedControl label="Transportation costs" block
               options={[{ value: 'total', label: 'Transport total' }, { value: 'items', label: 'Transit and car' }]}
               value={s.itemizedTransport ? 'items' : 'total'} onChange={v => patch({ itemizedTransport: v === 'items' })} />
             {s.itemizedTransport && <>
               <p className="field__hint">These fares and vehicle costs replace the entire transportation line. Enter 0 for anything you do not use.</p>
+              <DrivingEstimate scenario={s} patch={patch} />
               {monthlyFields(TRANSPORT_LINES, true)}
             </>}
             <div className="budget__lines">
@@ -285,7 +285,6 @@ export default function BudgetPage() {
                       required
                       label={l.label}
                       value={eff}
-                      roundDisplay={over === undefined}
                       onChange={(v) => setRecord('mbm', l.id, v)}
                       badge={eff === null ? <Badge variant="missing">Required</Badge> : <OriginBadge origin={over !== undefined ? 'user' : 'estimate'} />}
                     />
@@ -318,8 +317,9 @@ export default function BudgetPage() {
           </h2>
           <p className="field__hint">These payments come out of savings before the monthly runway starts. {s.buying ? 'Enter 0 for any purchase costs already paid.' : 'The first month of rent is already included in monthly spending.'}</p>
           {model.study && <StudentArrival settings={s.study} edit={editStudy} data={studentData.data} place={place} calculation={model.study} household={s.household} />}
+          {!s.buying && <DepositControl scenario={s} code={place?.province} rent={rent.value} patch={patch} />}
           <div className="budget__lines">
-            {arrivalLines(s).map((l) => (
+            {arrivalLines(s).filter(l => l.id !== 'deposit' || !s.autoDeposit).map((l) => (
               <NumberField
                 key={l.id}
                 required={l.required}
@@ -333,12 +333,14 @@ export default function BudgetPage() {
           </div>
         </section>
 
+        <YearProjection scenario={s} model={model} code={place?.province} patch={patch} />
+
         <section className="budget__res" tabIndex={0} aria-labelledby="res-h">
           <div className="budget__res-in">
             <h2 id="res-h" className="h3">
               Results
             </h2>
-            <BudgetResults result={result} income={s.income} savings={s.savings} placeName={place?.name ?? null} />
+            <BudgetResults result={result} income={model.inputs.takeHomeMonthly} year={model.year} savings={s.savings} placeName={place?.name ?? null} />
             {model.study && <StudentMinimum data={studentData.data} place={place} calculation={model.study} after={result.savingsAfterArrival} />}
             <div className="budget__actions">
               <ShareBox scenario={s} />
@@ -352,7 +354,7 @@ export default function BudgetPage() {
                 <li>Monthly balance = take-home income − monthly spending.</li>
                 <li>Savings after arrival = savings − one-time costs.</li>
                 <li>Runway = savings after arrival ÷ the amount spending exceeds income each month (with no income: ÷ monthly spending).</li>
-                <li>The budget uses the monthly take-home amount in step 1. The optional payroll estimate applies taxes once. Benefits, inflation and income growth are excluded.</li>
+                <li>The baseline assumes immediate full pay. Step 4 uses each start month and your selected changes. Gross salaries are taxed separately where you live and work. Benefits and automatic inflation adjustments are excluded.</li>
               </ul>
             </Disclosure>
           </div>

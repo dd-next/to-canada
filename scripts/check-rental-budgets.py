@@ -73,7 +73,7 @@ def check(browser, base, width):
     verify()
     page.get_by_role("link", name="Edit on Budget").click()
     expect(rent).to_have_value("860")
-    expect(page.locator(".bres__num").first).to_contain_text("$2,433")
+    expect(page.locator(".bres__num").first).to_contain_text("$2,432.50")
     expect(page.locator(".rent-line")).to_contain_text("Brandon CA")
     rent.fill("1234")
     rent.press("Tab")
