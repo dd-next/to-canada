@@ -8,6 +8,7 @@ import { CoverageMatrix } from '../components/sources/CoverageMatrix';
 import { FreshnessTable, SourceChecks } from '../components/sources/FreshnessTable';
 import type { Citation } from '../components/sources/checks';
 import { SourceRegistry } from '../components/sources/SourceRegistry';
+import { IndicatorHistory } from '../components/sources/IndicatorHistory';
 import { Badge } from '../components/ui/Badge';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { CalcBadge } from '../components/budget/Provenance';
@@ -75,6 +76,7 @@ export default function SourcesPage() {
           {refresh.error && <p role="status">Snapshot update diagnostics could not be loaded.</p>}
           {entries && <SourceChecks entries={entries} refresh={refresh.data} />}
           <SupplementChecks />
+          <IndicatorHistory />
         </section>
       )}
 
@@ -83,7 +85,7 @@ export default function SourcesPage() {
           Source registry
         </h2>
         <p className="srcpage__lede">Each record identifies the edition we read, its coverage, licence and transformations. The publisher checks above show when that edition was last compared with the official source.</p>
-        <p>On Tuesdays and Fridays we compare readable citations with their previous copies. A content match cannot verify eligibility, fees or other policy details. A failed check keeps the date of the last readable copy.</p>
+        <p>“Retrieved” shows when we obtained the data in this snapshot. On Tuesdays and Fridays we compare readable citations with their previous copies, including <Link className="link" to="/immigration/updates">immigration program requirements</Link>. A content match cannot verify eligibility, fees or other policy details. A failed check keeps the date of the last readable copy.</p>
         {citations.loading && <p role="status">Loading citation comparisons…</p>}
         {citations.error && <p role="status">Citation checks are unavailable. Consult the publisher directly.</p>}
         <SourceRegistry key={hash} sources={core.sources} observations={core.observations} checks={entries} citations={citations.data} />
@@ -158,7 +160,10 @@ export default function SourcesPage() {
           </p>
           <h3>Wages are not take-home pay</h3>
           <p>
-            Job Bank wages are <em>gross</em> wages of people employed in an occupation, before income tax and deductions. They are not advertised pay and not take-home. Hourly medians become monthly gross pay with an explicit assumption of 37.5 paid hours a week × 52 weeks ÷ 12. The Budget calculator asks for your own take-home income and never uses a gross benchmark in its arithmetic.
+            Job Bank wages are <em>gross</em> wages of people employed in an occupation, before income tax and deductions.
+            Hourly medians become monthly gross pay assuming 37.5 paid hours a week × 52 weeks ÷ 12.
+            Budget accepts a fixed monthly take-home amount or estimates deductions separately for each annual salary in each province and territory.
+            The first-year projection applies your start dates to those monthly estimates. Actual paycheques and tax returns can differ.
           </p>
           <h3>Asking rent, paid rent and the CMHC survey</h3>
           <p>

@@ -129,7 +129,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               Data: Statistics Canada, CMHC, ESDC Job Bank, IRCC, ECCC — see <Link to="/sources">Sources</Link>.
             </p>
             <FreshnessLine />
-            <p className="footer__privacy">Your saved places, comparisons and budget stay in this browser.</p>
+            <p className="footer__privacy">Your relocation plans are stored in this browser. Only share budget links and reports with people you trust.</p>
           </div>
         </div>
       </footer>

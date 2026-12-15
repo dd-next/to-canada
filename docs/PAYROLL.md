@@ -2,7 +2,9 @@
 
 The Budget calculator estimates full-year employment income for 2026 or 2027 in all ten provinces and three territories. It defaults to 2026.
 
-Enter one annual salary per earner. Each person gets a separate calculation before household income is added. Applying an estimate copies the average monthly total into the existing take-home field. This number stays fixed across changes to the calculator, city and Compare scenarios. Gross salaries stay in page memory and do not enter saved or shared scenarios. Changing household size or clearing the budget resets the calculator.
+Choose **Monthly net pay** to keep a fixed amount across cities, including legacy budgets. **Annual salaries** applies the tax rules of each destination to each earner independently and sums the rounded monthly take-home amounts. Gross pay stays fixed when changing cities. The standard monthly balance and runway use full employment from arrival. The [first-year projection](FIRST_YEAR.md) uses actual planned start months.
+
+The active salaries or net amount and the first paid months stay in this browser. Explicitly sharing a complete budget reveals the active numbers, including salaries and pay dates. Switching income methods clears previous pay entries. Reducing the number of adults removes excess earners. Clearing the budget starts over.
 
 The salary target asks how much a single earner would need to cover all monthly expenses. It excludes one-time costs and assumes no other income. The calculator searches whole-dollar salaries through CAD 1 billion for an annual take-home amount covering twelve months of costs. Missing recurring amounts suppress the estimate.
 

@@ -1,0 +1,203 @@
+.plan { overflow-wrap: anywhere; }
+.plan :is(section, article, div, dl, li) { min-width: 0; }
+.plan .plan-print { display: none; }
+.plan :is(.field, .select__box) { grid-template-columns: minmax(0, 1fr); }
+.plan :is(input:not([type=checkbox]), select) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--control-h);
+  border: var(--rule);
+  border-radius: 0;
+  padding-inline: var(--s-3);
+  background: var(--paper-hi);
+}
+.plan select { padding-right: var(--s-6); }
+.plan input[type=date] { font-variant-numeric: tabular-nums; }
+.plan .btn { max-width: 100%; white-space: normal; }
+.plan-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: var(--s-3);
+  gap: var(--s-3) var(--s-5);
+}
+.plan-links a { font-size: var(--fs-note); font-weight: 600; }
+.plan-editor, .plan-add {
+  padding: var(--s-5);
+  background: var(--paper-2);
+}
+.plan-editor {
+  display: grid;
+  gap: var(--s-4);
+  border-top: var(--rule);
+}
+.plan-fields, .plan-add {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--s-4);
+}
+.plan-add { grid-template-columns: minmax(0, 1.6fr) 1fr 1fr auto; }
+.plan-note, .plan-alert { font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-2); }
+.plan-alert { font-weight: 600; color: var(--accent); }
+.plan-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-5);
+  background: var(--charcoal);
+  color: var(--on-dark);
+  padding: var(--s-6);
+}
+.plan-banner h2 {
+  font-size: var(--fs-title);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--lh-snug);
+  font-weight: var(--weight-heading);
+  margin-block: var(--s-2);
+}
+.plan-progress { display: grid; gap: var(--s-2); }
+.plan-progress strong { font-size: var(--fs-lg); color: var(--accent-on-dark); }
+.plan-progress progress { height: 10px; width: 100%; border: 0; background: var(--charcoal-3); }
+.plan-progress progress::-webkit-progress-bar { background: var(--charcoal-3); }
+.plan-progress progress::-webkit-progress-value { background: var(--accent-on-dark); }
+.plan-progress progress::-moz-progress-bar { background: var(--accent-on-dark); }
+.plan-progress a { font-size: var(--fs-sm); justify-self: start; }
+.plan-progress a:hover { color: var(--accent-on-dark); }
+.plan-progress a:focus-visible { outline-color: var(--on-dark); }
+.plan-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-block: var(--s-6);
+  border-bottom: var(--rule);
+  align-items: start;
+}
+.plan-heading, .plan-saved-row, .plan-phase h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+}
+.plan-saved-row { padding-bottom: var(--s-3); border-bottom: var(--rule-hair); }
+.plan-active { color: var(--pine); font-weight: 600; }
+.plan-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.plan-numbers div { border-top: var(--rule-hair); padding-top: var(--s-3); }
+.plan-numbers dt { font-size: var(--fs-sm); color: var(--ink-2); }
+.plan-numbers dd { font-size: clamp(1.25rem, 2.15vw, 2rem); font-weight: 600; letter-spacing: var(--tracking-heading); }
+.plan-numbers div:last-child { border-color: var(--pine); color: var(--pine); }
+.plan-columns, .plan-phases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6);
+  align-items: start;
+}
+.plan-body, .plan-role { display: grid; gap: var(--s-3); align-content: start; line-height: 1.45; }
+.plan-body ul { padding-inline-start: var(--s-4); }
+.plan-body li + li { margin-top: var(--s-2); }
+.plan-role { border-top: var(--rule-hair); padding-top: var(--s-4); }
+.plan-lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  padding-block: var(--s-2);
+  border-top: var(--rule-hair);
+}
+.plan-lines dd { font-weight: 600; }
+.plan-lines small { color: var(--ink-3); }
+.plan-scroll { overflow-x: auto; max-width: 100%; }
+.plan-table { width: 100%; font-size: var(--fs-note); }
+.plan-table :is(th, td) { padding: var(--s-3); border-block: var(--rule-hair); text-align: right; }
+.plan-table th:first-child { text-align: left; }
+.plan-table thead { background: var(--paper-2); }
+.plan-table td { white-space: nowrap; }
+.plan-table th { min-width: 7rem; }
+.plan-table th:first-child { min-width: 4rem; }
+.plan-checklist .plan-phases { align-items: stretch; }
+.plan-phase h3 { padding-block: var(--s-3); border-top: var(--rule); }
+.plan-phase ul { list-style: none; }
+.plan-phase li {
+  padding-block: var(--s-2);
+  border-top: var(--rule-hair);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, auto);
+  gap: var(--s-3);
+  align-items: center;
+}
+.plan-task { display: flex; gap: var(--s-2); align-items: baseline; cursor: pointer; }
+.plan-task input { width: 1.05rem; height: 1.05rem; margin: 0; flex: none; accent-color: var(--pine); }
+.plan-done .plan-task span:last-child { text-decoration: line-through; color: var(--ink-3); }
+.plan-task-controls { display: grid; justify-items: end; gap: var(--s-1); font-size: var(--fs-sm); }
+.plan-task-controls input[type=date] { padding-inline: var(--s-2); max-width: 10rem; height: var(--control-h-sm); border-color: var(--hair-2); }
+@media (max-width: 999px) {
+  .plan-numbers, .plan-add { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan-phase li { grid-template-columns: minmax(0, 1fr); }
+  .plan-task-controls { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; margin-left: var(--s-5); }
+}
+@media (max-width: 799px) {
+  .plan-columns, .plan-fields, .plan-phases, .plan-banner { grid-template-columns: minmax(0, 1fr); }
+  .plan-editor, .plan-add, .plan-banner { padding: var(--s-4); }
+}
+@media (max-width: 499px) {
+  .plan-add { grid-template-columns: minmax(0, 1fr); }
+  .plan-table :is(th, td) { padding: var(--s-2); }
+  .plan-scroll { font-size: var(--fs-sm); }
+}
+@media (max-width: 369px) {
+  .plan-numbers { grid-template-columns: minmax(0, 1fr); }
+}
+/* Scope printing to this route even after the lazy stylesheet is cached. */
+@media print {
+  @page relocation { margin: 12mm 13mm; }
+  .plan-report { page: relocation; }
+  .plan .plan-checklist { break-before: page; }
+  .plan-report > .plan-columns { break-inside: avoid; }
+  body:has(.plan-report), body:has(.plan-report) :is(.app, .main, .plan, .plan-report) {
+    display: block;
+    background: white;
+    color: black;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    max-width: none;
+    font-size: 9.5pt;
+  }
+  .app:has(.plan-report) :is(.topbar, .skip-link, .footer), .plan .plan-screen, .plan :is(input, button, progress) { display: none; }
+  .plan .plan-print { display: inline; }
+  .plan-report :is(.plan-section, .plan-columns, .plan-phases, .plan-body, .plan-role, .plan-banner, .plan-progress, .plan-task, .plan-task-controls) {
+    display: block;
+    color: black;
+    background: white;
+    padding: 0;
+    margin: 0;
+  }
+  .plan-banner::before { content: 'to Canada   /   My Canada Plan'; font: 10pt var(--font-label); }
+  .plan .plan-banner h2 { font-size: 22pt; margin: 4pt 0; }
+  .plan :is(.h2, .h3) { margin: 6pt 0 3pt; break-after: avoid; font-size: 14pt; }
+  .plan .h3 { font-size: 12pt; }
+  .plan .plan-progress strong { color: black; font-size: 11pt; }
+  .plan .plan-section { padding-bottom: 7pt; }
+  .plan :is(.plan-note, .plan-alert, .plan-table, small, .plan-task-controls) { font-size: 9pt; color: black; }
+  .plan :is(p, li, tr, .plan-numbers, .plan-lines div) { break-inside: avoid; }
+  .plan .plan-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5pt; }
+  .plan .plan-numbers div { padding-top: 3pt; }
+  .plan .plan-numbers dd { font-size: 14pt; }
+  .plan .plan-lines div { padding-block: 1pt; }
+  .plan .plan-scroll { overflow: visible; break-inside: avoid; }
+  .plan .plan-table { table-layout: fixed; }
+  .plan .plan-table :is(th, td) { white-space: normal; min-width: 0; padding: 3pt; }
+  .plan .plan-phase { break-inside: avoid; }
+  .plan .plan-phase li { display: flex; justify-content: space-between; gap: 6pt; padding-block: 4pt; }
+  .plan .plan-task-controls { flex: none; }
+  .plan .plan-body li + li { margin-top: 3pt; }
+  .plan .plan-body p { margin-bottom: 3pt; }
+  .plan a { color: black; }
+}

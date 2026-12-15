@@ -53,9 +53,33 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  smoke:
+    name: Verify published planner in Chromium
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0
+      - name: Check revision, routes, saved budget and privacy
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          python3 scripts/check-publication.py "$SITE_URL" --revision "$(git rev-parse HEAD)" \
+            --browser "$(command -v google-chrome)"

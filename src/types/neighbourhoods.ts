@@ -52,5 +52,5 @@ export interface NeighbourhoodBundle {
   sources: SourceRecord[];
   neighbourhoods: Neighbourhood[];
   stations: NeighbourhoodStation[];
-  links: { hoodmaps: string; reddit: string; profiles: string };
+  links: { hoodmaps?: string; reddit?: string; profiles: string };
 }

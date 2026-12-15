@@ -63,12 +63,12 @@ interface Props {
   places: Place[];
   measures: Measure[];
   /** Budget scenario results, one per place (same order). null = no scenario rows. */
-  scenario: { models: ScenarioModel[]; hasIncome: boolean; hasSavings: boolean; household: number; unit: string } | null;
+  scenario: { models: ScenarioModel[]; hasSavings: boolean; household: number; unit: string } | null;
   onRemove: (id: string) => void;
 }
 
 function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNullable<Props['scenario']> }) {
-  const { models, hasIncome } = scenario;
+  const { models } = scenario;
   const buying = models[0]?.buying;
   const spend = models.map((m) => (m.result.missingRequiredRecurring.length ? null : m.result.monthlySpending));
   const bal = models.map((m, i) => (spend[i] === null ? null : m.result.monthlyBalance));
@@ -100,7 +100,7 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
           ) : (
             <td key={p.id} className={['cmp__cell', mk(sH, i) && `is-${mk(sH, i)}`].filter(Boolean).join(' ')}>
               <div className="cmp__val num">
-                {formatCAD(spend[i])}/mo
+                {formatCAD(spend[i], 2)}/mo
                 {mk(sH, i) && <span className="cmp__mark">{mk(sH, i) === 'best' ? 'Lowest' : 'Highest'}</span>}
               </div>
               <div className="cmp__sub">
@@ -117,25 +117,50 @@ function ScenarioRows({ places, scenario }: { places: Place[]; scenario: NonNull
         )}
       </tr>
       <tr>
-        {rowHead('Monthly balance', 'Your take-home income minus spending')}
+        {rowHead('Monthly take-home pay', 'All earners working at initial rates')}
+        {models.map((model, i) =>
+          <td key={places[i].id} className="cmp__cell">
+            {model.inputs.takeHomeMonthly === null ? <MissingValue compact reason="Complete your income in Budget" /> :
+              <div className="cmp__val num">{formatCAD(model.inputs.takeHomeMonthly, 2)}/mo</div>}
+          </td>)}
+      </tr>
+      <tr>
+        {rowHead('Monthly balance', 'Full take-home pay minus initial spending')}
         {places.map((p, i) =>
           bal[i] === null ? (
             <td key={p.id} className="cmp__cell is-missing">
-              <MissingValue compact reason={!hasIncome ? 'Enter take-home income on the Budget page' : `Needs ${models[i].result.missingRequiredRecurring.join(', ').toLowerCase()}`} />
+              <MissingValue compact reason={models[i].inputs.takeHomeMonthly === null ? 'Complete your income in Budget' : `Needs ${models[i].result.missingRequiredRecurring.join(', ').toLowerCase()}`} />
             </td>
           ) : (
             <td key={p.id} className={['cmp__cell', mk(bH, i) && `is-${mk(bH, i)}`].filter(Boolean).join(' ')}>
               <div className="cmp__val num">
-                {formatCAD(bal[i])}/mo
+                {formatCAD(bal[i], 2)}/mo
                 {mk(bH, i) && <span className="cmp__mark">{mk(bH, i) === 'best' ? 'Highest' : 'Lowest'}</span>}
               </div>
             </td>
           ),
         )}
       </tr>
+      <tr>
+        {rowHead('Savings needed on arrival', 'Covers upfront costs and the deepest shortfall in year one')}
+        {models.map(({ year }, i) => <td className="cmp__cell" key={places[i].id}>
+          {year ? <>
+            <div className="cmp__val num">{formatCAD(year.requiredSavings, 2)}</div>
+            {year.lowestSavings !== null && year.lowestSavings < 0 &&
+              <p className="cmp__sub cmp__caution">Funding gap of {formatCAD(-year.lowestSavings, 2)}</p>}
+          </> : <MissingValue compact reason="Complete your income and required costs in Budget" />}
+        </td>)}
+      </tr>
+      {scenario.hasSavings && [3, 6, 12].map(month => <tr key={month}>
+        {rowHead('Savings after ' + month + ' months', 'Includes start months and scheduled changes')}
+        {models.map(({ year }, i) => <td className="cmp__cell" key={places[i].id}>
+          {year ? <div className="cmp__val num">{formatCAD(year.months[month - 1].savings, 2)}</div> :
+            <MissingValue compact reason="Complete your income and required costs in Budget" />}
+        </td>)}
+      </tr>)}
       {[
         { k: 'runwayNoIncome' as const, t: 'Runway with no income', s: 'Months savings last while job searching' },
-        { k: 'runwayWithIncome' as const, t: 'Runway with your income', s: 'Months savings last at your income' },
+        { k: 'runwayWithIncome' as const, t: 'Runway with your income', s: 'Assumes full pay from arrival and constant expenses' },
       ].map((r) => (
         <tr key={r.k}>
           {rowHead(r.t, r.s)}

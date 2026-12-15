@@ -425,6 +425,7 @@ export default function ExplorePage() {
             </h2>
             <QuestionPresets presets={presets} onApply={(p) => update(p.params)} />
             <Link className="question" to="/find-my-city">Find My City <Icon name="arrowRight" size={14} className="question__arrow" /></Link>
+            <Link className="question" to="/plan">My Canada Plan <Icon name="arrowRight" size={14} className="question__arrow" /></Link>
           </section>
 
           <section className="xp__section" aria-labelledby="xp-layer-h">

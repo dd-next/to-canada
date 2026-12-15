@@ -98,7 +98,9 @@ export default function AboutPage() {
           <div className="prose">
             <p>
               This is an independent project. It is not affiliated with the Government of Canada or with any organisation whose data it uses, and nothing here is
-              immigration or financial advice. There are no ads, accounts or tracking; saved places, comparisons and budget inputs stay in your browser unless you choose to share a link containing them.
+              immigration or financial advice. There are no ads, accounts or tracking. This browser stores your plans, picks, budget and saved candidate profile.
+              People who use this browser profile can see them. Budget links can include private amounts when you choose to share them.
+              Exported reports are separate copies. Delete them separately if you use a shared device.
             </p>
             <p>
               <ButtonLink to="/sources" variant="outline" iconRight="arrowRight">

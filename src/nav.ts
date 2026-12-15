@@ -1,8 +1,10 @@
 /** Primary navigation (lead-owned). Labels are short, uppercase in the UI. */
 export const NAV = [
   { to: '/', label: 'Explore', end: true },
+  { to: '/plan', label: 'My plan' },
   { to: '/compare', label: 'Compare' },
   { to: '/budget', label: 'Budget' },
+  { to: '/family', label: 'Family' },
   { to: '/jobs', label: 'Jobs' },
   { to: '/study', label: 'Study' },
   { to: '/insights', label: 'Insights' },
@@ -12,6 +14,7 @@ export const NAV = [
 
 export const IMMIGRATION_NAV = [
   { to: '/immigration/programs', label: 'Programs' },
+  { to: '/immigration/explorer', label: 'Explorer' },
   { to: '/immigration/study', label: 'Study & PGWP' },
   { to: '/immigration/allocations', label: 'Permit allocations' },
   { to: '/immigration/express-entry', label: 'EE Calculator' },

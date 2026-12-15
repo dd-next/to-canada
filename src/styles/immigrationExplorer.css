@@ -1,0 +1,59 @@
+.iex, .iex-lab { overflow-wrap: anywhere; }
+.iex-jump, .iex-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+.iex-jump { margin: var(--s-4) 0; padding-block: var(--s-3); border-bottom: var(--rule-hair); font-size: var(--fs-note); font-weight: 500; }
+.iex-stack, .iex-section { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+.iex-section { margin-top: var(--s-7); padding-top: var(--s-5); border-top: var(--rule); gap: var(--s-4); }
+.iex-section > .h2 { margin-bottom: var(--s-2); }
+.iex-stack > a, .iex-section > a, .iex-save .link { justify-self: start; }
+.iex-main, .iex-pair, .iex-lab, .iex-save { display: grid; align-items: start; gap: var(--s-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.iex-main, .iex-lab { gap: var(--s-6); margin: var(--s-6) 0; }
+.iex-lab { margin: var(--s-2) 0; }
+.iex-lab > :only-child { grid-column: 1 / -1; }
+.iex-note, .iex .field__hint { color: var(--ink-2); font-size: var(--fs-note); line-height: 1.5; }
+.iex-panel, .iex-save { padding: clamp(var(--s-3), 2vw, var(--s-5)); background: var(--paper-hi); border: var(--rule); }
+.iex-panel { align-self: stretch; }
+.iex-save { grid-template-columns: minmax(0, 1fr) minmax(320px, 0.7fr); align-items: center; }
+.iex-save .iex-actions { justify-content: space-between; }
+.iex-save p:empty { display: none; }
+.iex-panel ul, .iex-details ul { padding-inline-start: var(--s-5); }
+.iex-panel li + li, .iex-details li + li { margin-top: var(--s-2); }
+.iex .field__label { font: 550 var(--fs-base)/var(--lh-ui) var(--font-ui); letter-spacing: normal; text-transform: none; color: var(--ink); }
+.iex .field, .iex-lab .field, .iex select, .iex-lab select, .iex-input { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.iex-input { appearance: none; border: var(--rule); border-radius: 0; padding: 0 var(--s-3); background: var(--paper-hi); height: var(--control-h); }
+.iex-check { display: flex; gap: var(--s-2); align-items: start; }
+.iex-check input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.iex-details { padding-block: var(--s-3); border-block: var(--rule-hair); }
+.iex summary { font-weight: 550; cursor: pointer; padding-block: var(--s-2); }
+.iex details[open] > :not(summary) { margin-top: var(--s-3); }
+.iex-details + .iex-details { border-top: none; }
+.iex-pathways { border: var(--rule); background: var(--paper-hi); }
+.iex-pathway + .iex-pathway { border-top: var(--rule); }
+.iex-pathway summary { padding: var(--s-4); font-size: var(--fs-md); }
+.iex-pathway summary:hover { background: var(--paper-2); }
+.iex-pathway summary strong { display: block; margin-top: var(--s-1); font-size: var(--fs-sm); font-weight: 500; }
+.iex-pathway > div { padding: 0 var(--s-4) var(--s-4); }
+.iex-pathway[open] summary { background: var(--paper-2); }
+.iex-aligned { color: var(--pine); }
+.iex-gap { color: var(--accent); }
+.iex-unknown { color: var(--ink-3); }
+.iex-criteria, .iex-directory { list-style: none; }
+.iex-criteria li, .iex-directory li, .iex-changes div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-1) var(--s-4); padding: var(--s-3) 0; border-bottom: var(--rule-hair); }
+.iex-criteria li { flex-wrap: wrap; }
+.iex-criteria a, .iex-directory a { font-size: var(--fs-sm); color: var(--ink-2); }
+.iex-directory a { flex-shrink: 0; max-width: 45%; }
+.iex-total { display: flex; gap: var(--s-3); justify-content: space-between; align-items: center; background: var(--charcoal); color: var(--paper); padding: var(--s-4); }
+.iex-total strong { font-size: var(--fs-2xl); line-height: 1; font-weight: 550; }
+.iex-changes dd { font-weight: 600; white-space: nowrap; }
+.iex-table small { display: block; margin-top: var(--s-1); font-weight: 400; font-size: var(--fs-sm); }
+.iex-table th[scope='row'] { font-size: var(--fs-note); font-weight: 550; }
+.iex-table .n { min-width: 6ch; }
+@media (max-width: 899.98px) {
+  .iex-main, .iex-lab, .iex-save { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639.98px) {
+  .iex-pair { grid-template-columns: minmax(0, 1fr); }
+  .iex-directory li { flex-direction: column; }
+  .iex-directory a { max-width: 100%; }
+  .iex-table th, .iex-table td { padding-inline: var(--s-1); }
+  .iex-table thead th { letter-spacing: normal; }
+}

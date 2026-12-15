@@ -1,0 +1,709 @@
+{
+  "period": "2026-10",
+  "url": "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/housing-data-tables/rental-market/rental-market-report-data-tables/2026/rmr-canada-2026-en.xlsx",
+  "retrieved": "2026-12-15",
+  "byArea": {
+    "2021S0503535": {
+      "Studio": {
+        "value": 1640,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1956,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2446,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2943,
+        "quality": "a"
+      }
+    },
+    "2021S0503462": {
+      "Studio": {
+        "value": 1149,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1358,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1590,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1983,
+        "quality": "b"
+      }
+    },
+    "2021S0503933": {
+      "Studio": {
+        "value": 1833,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 2075,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2687,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 3587,
+        "quality": "a"
+      }
+    },
+    "2021S0503825": {
+      "Studio": {
+        "value": 1307,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1534,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1886,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2081,
+        "quality": "a"
+      }
+    },
+    "2021S0503835": {
+      "Studio": {
+        "value": 1202,
+        "quality": "b"
+      },
+      "1 bedroom": {
+        "value": 1285,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1622,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1828,
+        "quality": "a"
+      }
+    },
+    "2021S050535505": {
+      "Studio": {
+        "value": 1475,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1738,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2175,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2468,
+        "quality": "a"
+      }
+    },
+    "2021S050524505": {
+      "Studio": {
+        "value": null,
+        "quality": "**"
+      },
+      "1 bedroom": {
+        "value": 1538,
+        "quality": "b"
+      },
+      "2 bedroom": {
+        "value": 1606,
+        "quality": "b"
+      },
+      "3 bedroom+": {
+        "value": 1891,
+        "quality": "c"
+      }
+    },
+    "2021S0503602": {
+      "Studio": {
+        "value": 968,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1344,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1656,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2009,
+        "quality": "a"
+      }
+    },
+    "2021S0503421": {
+      "Studio": {
+        "value": 911,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1136,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1343,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1686,
+        "quality": "b"
+      }
+    },
+    "2021S0503537": {
+      "Studio": {
+        "value": 1242,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1684,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2131,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2657,
+        "quality": "a"
+      }
+    },
+    "2021S0503541": {
+      "Studio": {
+        "value": 1487,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1793,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2079,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2447,
+        "quality": "a"
+      }
+    },
+    "2021S0503555": {
+      "Studio": {
+        "value": 1211,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1577,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1897,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2413,
+        "quality": "a"
+      }
+    },
+    "2021S0503205": {
+      "Studio": {
+        "value": 1424,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1684,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2076,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2894,
+        "quality": "b"
+      }
+    },
+    "2021S0503935": {
+      "Studio": {
+        "value": 1646,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1862,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2461,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 3141,
+        "quality": "b"
+      }
+    },
+    "2021S0503725": {
+      "Studio": {
+        "value": 1052,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1302,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1561,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1758,
+        "quality": "a"
+      }
+    },
+    "2021S0503705": {
+      "Studio": {
+        "value": 939,
+        "quality": "a"
+      },
+      "1 bedroom": {
+        "value": 1315,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1540,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1851,
+        "quality": "a"
+      }
+    },
+    "2021S0503001": {
+      "Studio": {
+        "value": 1094,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1372,
+        "quality": "b"
+      },
+      "2 bedroom": {
+        "value": null,
+        "quality": "**"
+      },
+      "3 bedroom+": {
+        "value": 1501,
+        "quality": "d"
+      }
+    },
+    "2021S0503559": {
+      "Studio": {
+        "value": 1173,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1334,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1619,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": null,
+        "quality": "**"
+      }
+    },
+    "2021S0503915": {
+      "Studio": {
+        "value": 1419,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1687,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2062,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2564,
+        "quality": "d"
+      }
+    },
+    "2021S0503932": {
+      "Studio": {
+        "value": 1244,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1548,
+        "quality": "d"
+      },
+      "2 bedroom": {
+        "value": 1910,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": null,
+        "quality": "**"
+      }
+    },
+    "2021S0503305": {
+      "Studio": {
+        "value": 1021,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1164,
+        "quality": "b"
+      },
+      "2 bedroom": {
+        "value": 1491,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1778,
+        "quality": "d"
+      }
+    },
+    "2021S0503310": {
+      "Studio": {
+        "value": 1151,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1135,
+        "quality": "d"
+      },
+      "2 bedroom": {
+        "value": 1502,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1820,
+        "quality": "d"
+      }
+    },
+    "2021S0503320": {
+      "Studio": {
+        "value": 1190,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1372,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1593,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1950,
+        "quality": "b"
+      }
+    },
+    "2021S0503433": {
+      "Studio": {
+        "value": 776,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1016,
+        "quality": "b"
+      },
+      "2 bedroom": {
+        "value": 1241,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1573,
+        "quality": "c"
+      }
+    },
+    "2021S0503580": {
+      "Studio": {
+        "value": 1256,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1500,
+        "quality": "b"
+      },
+      "2 bedroom": {
+        "value": 1757,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1908,
+        "quality": "d"
+      }
+    },
+    "2021S0503595": {
+      "Studio": {
+        "value": 1206,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1422,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1729,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2122,
+        "quality": "d"
+      }
+    },
+    "2021S0504105": {
+      "Studio": {
+        "value": 910,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1089,
+        "quality": "d"
+      },
+      "2 bedroom": {
+        "value": 1494,
+        "quality": "b"
+      },
+      "3 bedroom+": {
+        "value": null,
+        "quality": "**"
+      }
+    },
+    "2021S0503938": {
+      "Studio": {
+        "value": 1420,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1739,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2265,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2462,
+        "quality": "d"
+      }
+    },
+    "2021S0503925": {
+      "Studio": {
+        "value": 1436,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1552,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1946,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2371,
+        "quality": "d"
+      }
+    },
+    "2021S0503830": {
+      "Studio": {
+        "value": 956,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1215,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1452,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 1732,
+        "quality": "d"
+      }
+    },
+    "2021S0503810": {
+      "Studio": {
+        "value": null,
+        "quality": "**"
+      },
+      "1 bedroom": {
+        "value": 1483,
+        "quality": "d"
+      },
+      "2 bedroom": {
+        "value": 1748,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2027,
+        "quality": "d"
+      }
+    },
+    "2021S0503521": {
+      "Studio": {
+        "value": 1229,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1686,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 1955,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2957,
+        "quality": "d"
+      }
+    },
+    "2021S0503529": {
+      "Studio": {
+        "value": 1009,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1541,
+        "quality": "b"
+      },
+      "2 bedroom": {
+        "value": 1806,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2104,
+        "quality": "d"
+      }
+    },
+    "2021S0503568": {
+      "Studio": {
+        "value": 1271,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1797,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2082,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2402,
+        "quality": "d"
+      }
+    },
+    "2021S0503550": {
+      "Studio": {
+        "value": 1399,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 1873,
+        "quality": "a"
+      },
+      "2 bedroom": {
+        "value": 2192,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2294,
+        "quality": "d"
+      }
+    },
+    "2021S0503522": {
+      "Studio": {
+        "value": null,
+        "quality": "**"
+      },
+      "1 bedroom": {
+        "value": 1666,
+        "quality": "d"
+      },
+      "2 bedroom": {
+        "value": 1825,
+        "quality": "a"
+      },
+      "3 bedroom+": {
+        "value": 2059,
+        "quality": "d"
+      }
+    },
+    "2021S0503408": {
+      "Studio": {
+        "value": 727,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 891,
+        "quality": "b"
+      },
+      "2 bedroom": {
+        "value": 1170,
+        "quality": "b"
+      },
+      "3 bedroom+": {
+        "value": 1377,
+        "quality": "b"
+      }
+    },
+    "2021S0503442": {
+      "Studio": {
+        "value": 711,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 914,
+        "quality": "b"
+      },
+      "2 bedroom": {
+        "value": 1303,
+        "quality": "b"
+      },
+      "3 bedroom+": {
+        "value": 1279,
+        "quality": "b"
+      }
+    },
+    "2021S0503447": {
+      "Studio": {
+        "value": 916,
+        "quality": "d"
+      },
+      "1 bedroom": {
+        "value": 919,
+        "quality": "b"
+      },
+      "2 bedroom": {
+        "value": 1040,
+        "quality": "b"
+      },
+      "3 bedroom+": {
+        "value": 1455,
+        "quality": "d"
+      }
+    }
+  }
+}

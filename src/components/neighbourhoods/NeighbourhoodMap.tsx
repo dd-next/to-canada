@@ -11,11 +11,18 @@ export function NeighbourhoodMap({ bundle, layer, selected, focus, visibleIds }:
   const pattern = useId().replace(/:/g, '');
   const [hovered, setHovered] = useState<string>();
   const features = useMemo<FeatureCollection<Geometry>>(() => ({ type: 'FeatureCollection', features: bundle.neighbourhoods.map(n => ({ type: 'Feature', geometry: n.geometry, properties: { id: n.id } })) }), [bundle]);
+  // A postal prefix often matches just a few of hundreds of tracts.
   const projection = useMemo(() => {
     const target = focus ? features.features.find(f => f.properties?.id === focus) : undefined;
-    return geoMercator().fitExtent([[35, 35], [685, 505]], target ?? features);
-  }, [features, focus]);
-  const path = geoPath(projection);
+    const filtered = visibleIds?.size && visibleIds.size < features.features.length
+      ? { ...features, features: features.features.filter(f => visibleIds.has(f.properties?.id)) }
+      : features;
+    return geoMercator().fitExtent([[35, 35], [685, 505]], target ?? filtered);
+  }, [features, focus, visibleIds]);
+  const paths = useMemo(() => {
+    const path = geoPath(projection);
+    return features.features.map(f => path(f));
+  }, [features, projection]);
   const definition = bundle.definitions[layer];
   const label = mapLabel(bundle, layer);
   const scale = useMemo(() => mapScale(bundle, layer), [bundle, layer]);
@@ -30,14 +37,13 @@ export function NeighbourhoodMap({ bundle, layer, selected, focus, visibleIds }:
           <clipPath id={`${pattern}-clip`}><rect width="720" height="540" /></clipPath>
         </defs>
         <g clipPath={`url(#${pattern}-clip)`}>
-          {features.features.map((f, i) => {
-            const n = bundle.neighbourhoods[i];
+          {bundle.neighbourhoods.map((n, i) => {
             const value = n.metrics[layer]?.value;
             const active = n.id === (hovered ?? selected ?? focus);
             const covered = hasProfile(n);
             const fill = value == null || !scale ? `url(#${pattern})` : active ? 'var(--accent)' : scale.fill(value);
             const title = `${n.name}: ${covered ? `${label}: ${describe(value)}${value == null ? `. ${n.metrics[layer]?.missingReason ?? ''}` : ''}` : 'Mapped boundary only. Profile data unavailable.'}`;
-            const area = <path d={path(f) ?? undefined} fill={fill} stroke={active ? 'var(--ink)' : 'var(--paper-hi)'} strokeWidth={active ? 1.7 : 0.65} opacity={!visibleIds || visibleIds.has(n.id) ? 1 : 0.16}><title>{title}</title></path>;
+            const area = <path d={paths[i] ?? undefined} fill={fill} stroke={active ? 'var(--ink)' : 'var(--paper-hi)'} strokeWidth={active ? 1.7 : 0.65} opacity={!visibleIds || visibleIds.has(n.id) ? 1 : 0.16}><title>{title}</title></path>;
             return covered ? <Link key={n.id} to={`/place/${bundle.placeId}/neighbourhoods/${n.id}`} tabIndex={-1} aria-label={`Open ${n.name}`} onMouseEnter={() => setHovered(n.id)} onMouseLeave={() => setHovered(undefined)} onFocus={() => setHovered(n.id)}>{area}</Link>
               : <g key={n.id} tabIndex={0} role="img" aria-label={title} onMouseEnter={() => setHovered(n.id)} onMouseLeave={() => setHovered(undefined)} onFocus={() => setHovered(n.id)} onClick={() => setHovered(n.id)}>{area}</g>;
           })}

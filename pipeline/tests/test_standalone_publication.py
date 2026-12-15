@@ -39,6 +39,8 @@ class PublicationTests(unittest.TestCase):
             for name in FEEDS:
                 self.assertTrue((app / name).exists(), f'missing delivered feed: {name}')
             before = independent_hashes(app)
+            for feed in ("designated-employers.json", "provincial-draws.json", "program-checks.json"):
+                self.assertIn(feed, before, f"Missing independent immigration reference: {feed}")
             neighbourhoods = {p.name: json.loads(p.read_text()) for p in (app / 'neighbourhoods').glob('*.json')}
             self.assertTrue(neighbourhoods)
             shutil.copytree(app, staged_app)

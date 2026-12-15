@@ -20,6 +20,9 @@
 .updates__source-list li { min-width: 0; font-size: var(--fs-xs); line-height: 1.6; }
 .updates__source-heading { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: start; margin-bottom: var(--s-2); }
 .updates__source-heading a { font-weight: var(--weight-heading); }
+.program-checks__filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: var(--s-3); margin-bottom: var(--s-3); }
+.program-checks__filters .field { min-width: 0; }
+.program-checks { max-height: 60vh; overflow-y: auto; overflow-wrap: anywhere; padding-right: var(--s-2); }
 .updates__filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--s-4); margin-top: var(--s-5); background: var(--paper-hi); border: var(--rule); padding: var(--s-5); }
 .updates__searchbox { position: relative; display: flex; align-items: center; }
 .updates__searchbox svg { position: absolute; left: 11px; color: var(--ink-2); }

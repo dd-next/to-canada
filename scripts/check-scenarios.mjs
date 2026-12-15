@@ -316,6 +316,51 @@ try {
   ok('finder matches Budget, excludes missing costs and arrival shortfalls, and skips provincial outlooks');
 
   const expanded = withMunicipalities(coreIndex({}, places, load('metrics'), load('observations'), load('sources')), load('study/municipal'));
+  const couple = sanitizeScenario({
+    ...family, placeId: 'calgary', childCount: 1, noc: '21222', secondNoc: '42202', savings: 25000,
+    earners: [{ gross: 82000, startMonth: 2 }, { gross: 45000, startMonth: 4 }],
+    taxYear: 2027, unit: '2 bedroom', autoDeposit: true, oneTime: { travel: 2100 },
+  });
+  const paired = findCities(expanded, couple, defaults, load('outlooks'));
+  const choice = id => paired.find(c => c.place.id === id);
+  const calgary = choice('calgary').model;
+  assert.equal(calgary.year.months[0].income, 0);
+  assert.equal(calgary.year.months[1].income, calgary.year.months[2].income);
+  assert.ok(calgary.year.months[3].income > calgary.year.months[2].income);
+  assert.equal(calgary.year.months[3].income, calgary.inputs.takeHomeMonthly);
+  assert.equal(calgary.result.savingsAfterArrival, 25000 - 2100 - calgary.rent.value);
+  assert.notEqual(calgary.inputs.takeHomeMonthly, choice('toronto').model.inputs.takeHomeMonthly);
+  for (const { place, model, roles, parts } of paired) {
+    assert.deepEqual(model, buildModel(expanded, place, couple), place.id);
+    const outlook = parts.find(p => p.id === 'outlook');
+    assert.equal(roles.length, 2);
+    assert.equal(outlook.points, 15 * roles.filter(r => r.outlook?.rating >= 2).length);
+    if (!model.year) continue;
+    let cents = Math.round(100 * model.result.savingsAfterArrival);
+    let minimum = cents;
+    for (const row of model.year.months) {
+      cents += Math.round(row.income * 100) - Math.round(row.spending * 100);
+      minimum = Math.min(minimum, cents);
+      assert.equal(row.savings, cents / 100);
+    }
+    assert.equal(model.year.finalSavings, cents / 100);
+    assert.equal(model.year.requiredSavings, (2500000 - minimum) / 100);
+  }
+  const outlookOnly = { ...defaults, budget: 0, outlook: 1, transit: 0, winter: 0 };
+  const partial = findCities(expanded, { ...couple, secondNoc: '99999' }, outlookOnly, load('outlooks'));
+  assert.ok(partial.some(c => c.coverage === 50 && c.score === 50));
+  assert.ok(partial.every(c => c.coverage <= 50 && c.score <= 50));
+  const privateBudget = encodeScenario(couple);
+  for (const route of ['/plan', '/jobs/careers', '/family', '/immigration/explorer', '/budget', '/compare', '/find-my-city']) {
+    const url = withNavigationContext(route, privateBudget);
+    assert.doesNotMatch(url, /82000|45000|25000|2100|fy_|savings|income|childcare|hh=/);
+  }
+  const receivedCouple = decodeScenario(privateBudget, recipient);
+  assert.deepEqual(buildModel(expanded, choice('calgary').place, receivedCouple).year, calgary.year);
+  stripSharedNumbers(privateBudget);
+  assert.equal(hasSharedNumbers(privateBudget), false);
+  assert.deepEqual(decodeScenario(privateBudget, couple), couple);
+  ok('family plans preserve local pay, two-role scoring, first-year cash and link privacy across all cities');
   const household = findCities(expanded, DEFAULT_SCENARIO, defaults);
   const covered = household.filter(c => !c.reason);
   const newPlaces = household.filter(c => !snapshot.placeById.has(c.place.id));

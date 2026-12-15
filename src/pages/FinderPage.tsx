@@ -17,7 +17,7 @@ import type { OutlookTable } from '../types/outlooks';
 import type { Occupation } from '../types/contract';
 import type { StudentBudgetData } from '../types/study-costs';
 import { NumberField } from '../components/budget/NumberField';
-import { MAX_HOUSEHOLD, publicBudgetParams, mbmCaveat, mbmRegionName, rentArea, rentLabel, rentalSelection, UNIT_TYPES, useScenario, type UnitType } from '../components/budget/scenario';
+import { MAX_HOUSEHOLD, publicBudgetParams, mbmCaveat, mbmRegionName, rentArea, rentLabel, rentalSelection, sanitizeScenario, UNIT_TYPES, useScenario, type UnitType } from '../components/budget/scenario';
 import { RentBasisControl } from '../components/budget/RentBasisControl';
 import { ProfessionPicker } from '../components/explore/ProfessionPicker';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -35,14 +35,15 @@ const labels = { budget: 'Affordability', outlook: 'Job outlook', transit: 'Tran
 type City = ReturnType<typeof findCities>[number];
 
 function Result({ city, rank, budgetLink, children }: { city: City; rank: number; budgetLink: string; children: React.ReactNode }) {
-  const { place, model, outlook, edition, transit, winter, parts } = city;
+  const { place, model, roles, edition, transit, winter, parts } = city;
+  const [, update] = useScenario();
   const { monthlyBalance, monthlySpending } = model.result;
   const buying = 'buying' in model && model.buying === true;
   const caveat = mbmCaveat(model.mbm, place);
   const basket = model.mbm.find(m => m.obs)?.obs;
   const evidence = {
-    budget: formatCAD(monthlySpending) + '/mo · ' + (basket ? mbmRegionName(model.mbm) + ' basket' : 'Your costs'),
-    outlook: outlook ? outlook.label + ' · ' + englishGeoName(outlook.geo.name) + ' region' : 'No regional outlook',
+    budget: formatCAD(monthlySpending, 2) + '/mo · ' + (basket ? mbmRegionName(model.mbm) + ' basket' : 'Your costs'),
+    outlook: roles.map(({ noc, outlook }) => 'NOC ' + noc + ' · ' + (outlook ? outlook.label + ' · ' + englishGeoName(outlook.geo.name) + ' region' : 'No regional outlook')).join(' / '),
     transit: transit ? transit.value?.toFixed(1) + '% commute by transit · ' + englishGeoName(transit.geo.name) + (transit.geo.level === 'cma' ? ' CMA' : ' municipality (fallback)') : 'No transit data',
     winter: winter ? winter.value + ' °C in January · ' + winter.geo.name + ' station' : 'No station data',
   };
@@ -55,7 +56,7 @@ function Result({ city, rank, budgetLink, children }: { city: City; rank: number
       </div>
       <p className="finder-meta">{place.statLabel} · {Math.round(city.coverage)}% weighted coverage</p>
       <p>
-        {monthlyBalance === null ? <>Estimated monthly costs <b>{formatCAD(monthlySpending)}</b></>
+        {monthlyBalance === null ? <>Estimated monthly costs <b>{formatCAD(monthlySpending, 2)}</b></>
           : <b className={monthlyBalance < 0 ? 'finder-warn' : ''}>{formatCAD(Math.abs(monthlyBalance), 2)} {monthlyBalance < 0 ? 'short each month' : 'left each month'}</b>}
         {buying ? ' · Your ownership costs' : <>
           {' · '}{formatCAD(model.rent.value)} {model.rent.overridden ? 'your rent' : rentLabel[model.rent.basis]}
@@ -63,6 +64,14 @@ function Result({ city, rank, budgetLink, children }: { city: City; rank: number
           {!model.rent.overridden && model.rent.sourced?.flags?.includes('use_with_caution') && <span className="finder-warn"> · Use rent estimate with caution</span>}
         </>}
       </p>
+      {model.inputs.takeHomeMonthly !== null && <p className="finder-meta">
+        At full pay · {formatCAD(model.inputs.takeHomeMonthly, 2)} take-home per month
+        {model.year && <> · {formatCAD(model.year.requiredSavings, 2)} needed at arrival
+          {model.year.finalSavings !== null && <> · {formatCAD(model.year.finalSavings, 2)} after 12 months</>}
+          {model.year.lowestSavings !== null && model.year.lowestSavings < 0 &&
+            <strong className="finder-warn"> · Funding gap of {formatCAD(-model.year.lowestSavings, 2)} during year one</strong>}
+        </>}
+      </p>}
       <div className="finder-parts">
         {parts.map(({ id, points, max }) => (
           <div key={id}>
@@ -85,13 +94,18 @@ function Result({ city, rank, budgetLink, children }: { city: City; rank: number
         {model.inputs.recurring.filter(line => line.origin === 'user' && line.id !== 'rent').map(line =>
           <p key={line.id}>Your monthly amount · {line.label} · {formatCAD(line.amount, 2)}</p>)}
         {model.study && <p>First-year tuition · {formatCAD(model.study.tuition.amount)} · {model.study.tuition.origin === 'user' ? 'Your amount' : model.study.tuition.period}</p>}
-        {parts.some(p => p.id === 'outlook') && <p>Job Bank · {edition} · {outlook ? englishGeoName(outlook.geo.name) : 'No regional outlook. Provincial substitutes excluded.'}</p>}
+        {parts.some(p => p.id === 'outlook') && <p>Job Bank · {edition} · {evidence.outlook}. Provincial substitutes excluded.</p>}
         {transit && <p>Census commuting · {transit.geo.name} · {transit.period}</p>}
         {winter && <p>Climate normals · {winter.geo.name} station · {winter.period}
           {'url' in winter && <> · <a className="link" href={winter.url}>Station record</a></>}</p>}
         <Link className="link" to="/sources">Source directory</Link>
       </details>
-      <Link className="link" to={budgetLink}>Review {place.name} budget →</Link>
+      <div className="finder-line">
+        <Link className="link" to={budgetLink}>Review {place.name} budget →</Link>
+        <Link className="link" to="/plan" onClick={() => update(s => ({ ...s, placeId: place.id, unit: model.rent.unit, rentBasis: model.rent.basis }))}>
+          Plan a move to {place.name} →
+        </Link>
+      </div>
     </article>
   );
 }
@@ -135,10 +149,11 @@ export default function FinderPage() {
   const [weights, setWeights] = useState(defaults);
   const occupations = useJSON<Occupation[]>('occupations.json');
   const regulation = useJSON<RegulationTable>(s.noc ? 'regulation.json' : null);
-  const outlooks = useJSON<OutlookTable>(budget && s.noc ? 'outlooks.json' : null);
+  const hasOccupation = !!(s.noc || s.secondNoc);
+  const outlooks = useJSON<OutlookTable>(budget && hasOccupation ? 'outlooks.json' : null);
   const buying = 'buying' in s && s.buying === true;
   const study = useJSON<StudentBudgetData>(budget && s.student ? 'study/student-budget.json' : null);
-  const total = totalWeight({ ...weights, outlook: s.noc ? weights.outlook : 0 });
+  const total = totalWeight({ ...weights, outlook: hasOccupation ? weights.outlook : 0 });
   const cities = budget ? findCities(core, s, weights, outlooks.data, study.data) : compareMunicipalities(core, order);
   const screened = cities.map(city => {
     const place = city.place;
@@ -150,7 +165,7 @@ export default function FinderPage() {
   const compare = publicBudgetParams({ ...s, placeId: null });
   compare.set('compare', ranked.slice(0, 3).map(c => c.city.place.id).join(','));
   const pending = (filters.school && core.municipalStudy.loading) || (budget && (
-    (s.noc && weights.outlook && !outlooks.data && !outlooks.error) || (s.student && !study.data && !study.error)));
+    (hasOccupation && weights.outlook && !outlooks.data && !outlooks.error) || (s.student && !study.data && !study.error)));
   return (
     <div className="page finder">
       <SectionHeader level={1} kicker="Relocation planner" title={title}
@@ -174,6 +189,12 @@ export default function FinderPage() {
           </label>
           <ProfessionPicker compact occupations={occupations.data} loading={occupations.loading} error={occupations.error}
             noc={s.noc} onChange={noc => update(prev => ({ ...prev, noc }))} />
+          {budget && <>
+            {s.household - (s.childCount ?? 0) >= 2 && <ProfessionPicker compact label="Second profession (optional)" occupations={occupations.data}
+              loading={occupations.loading} error={occupations.error} noc={s.secondNoc}
+              onChange={secondNoc => update(prev => ({ ...prev, secondNoc }))} />}
+            <Link className="link" to="/jobs/careers">Compare pay and job offers →</Link>
+          </>}
           <h2 className="h3">Area filters</h2>
           <label className="field">Adults with a primary care provider
             <select value={filters.provider} onChange={e => setFilters({ ...filters, provider: Number(e.target.value) })}>
@@ -191,8 +212,9 @@ export default function FinderPage() {
             <h2 className="h3">Your household</h2>
             <div className="finder-parts">
               <label className="field">People
-                <select value={s.household} onChange={e => update(prev => ({ ...prev, household: Number(e.target.value) }))}>
-                  {Array.from({ length: MAX_HOUSEHOLD }, (_, i) => <option key={i}>{i + 1}</option>)}
+                <select value={s.household} onChange={e => update(prev => sanitizeScenario({ ...prev, household: Number(e.target.value) }))}>
+                  {Array.from({ length: MAX_HOUSEHOLD }, (_, i) => <option key={i}
+                    disabled={i + 1 < (s.childCount ?? 0) + Math.max(1, s.earners.length)}>{i + 1}</option>)}
                 </select>
               </label>
               {buying ? <p>Buying a home · Edit ownership costs in Budget.</p> : <label className="field">Rental type
@@ -203,8 +225,10 @@ export default function FinderPage() {
             </div>
             {!buying && <RentBasisControl basis={s.rentBasis} unit={s.unit} onChange={basis => changeRental(s.unit, basis)} />}
             {!buying && s.rentBasis === 'asking' && s.unit === 'Room' && <p>Rent covers one room in a shared dwelling. Check that it fits your household.</p>}
-            <NumberField label="Monthly household take-home pay" value={s.income} placeholder="Optional"
-              onChange={income => update(prev => ({ ...prev, income }))} />
+            {s.earners.length ? <p>Using {s.earners.length === 1 ? 'one salary' : s.earners.length + ' salaries'} with {s.taxYear} payroll deductions for each destination.
+              {' '}<Link className="link" to={budgetLink(s.placeId)}>Edit pay and start months</Link></p> :
+              <NumberField label="Monthly household take-home pay" value={s.income} placeholder="Optional"
+                onChange={income => update(prev => ({ ...prev, income }))} />}
             <NumberField label="Monthly childcare" value={s.user.childcare ?? null} placeholder="Optional"
               onChange={value => update(prev => {
                 const user = { ...prev.user };
@@ -212,12 +236,13 @@ export default function FinderPage() {
                 else user.childcare = value;
                 return { ...prev, user };
               })} />
+            <Link className="link" to="/family">Estimate child care and benefits →</Link>
             <p>Includes saved expenses and overrides{s.student && ', including study costs'}. Blank optional costs are excluded.
               {' '}<Link className="link" to={budgetLink(s.placeId)}>Edit full budget</Link></p>
             <h2 className="h3">Your priorities</h2>
             <p>Choose 0 to ignore a factor or 5 for highest priority.</p>
             {factors.map(id => {
-              const disabled = id === 'outlook' && !s.noc;
+              const disabled = id === 'outlook' && !hasOccupation;
               const value = disabled ? 0 : weights[id];
               return <label key={id}>
                 <span className="finder-line">{labels[id]} <span>{disabled ? 'Choose a profession' : `${value} / 5 · ${total ? Math.round(100 * value / total) : 0}%`}</span></span>
@@ -251,8 +276,8 @@ export default function FinderPage() {
           </details>}
           {core.municipalStudy.error && filters.school && <p role="alert">Municipal school data could not load. Places without a confirmed listing are excluded.</p>}
           {s.noc && regulation.error && <p role="alert">Licensing records are unavailable. Confirm requirements with the regulator.</p>}
-          {budget && s.noc && weights.outlook > 0 && outlooks.data && <p>Job Bank · {outlooks.data.edition} · Regional outlooks of Moderate or better earn full points for your profession. Lower or missing ratings earn zero.</p>}
-          {outlooks.error && s.noc && <p role="alert">Job outlooks unavailable. This factor earns zero points everywhere.</p>}
+          {budget && hasOccupation && weights.outlook > 0 && outlooks.data && <p>Job Bank · {outlooks.data.edition} · Each selected profession has an equal share of job points. A regional outlook of Moderate or better earns that share. Lower or missing ratings earn zero.</p>}
+          {outlooks.error && hasOccupation && <p role="alert">Job outlooks unavailable. This factor earns zero points everywhere.</p>}
           {study.error && s.student && <p role="alert">Study data unavailable. Check your costs in Budget.</p>}
           {budget && !total ? <p role="status">Give at least one priority a weight above zero.</p> : pending ? <p role="status">Loading benchmarks…</p> : <>
             <div className="finder-line">
@@ -260,7 +285,9 @@ export default function FinderPage() {
               {ranked.length >= 2 && <Link className="link" to={'/compare?' + compare}>Compare top {Math.min(3, ranked.length)} →</Link>}
             </div>
             {budget && s.savings === null && <p className="finder-meta">Savings unknown. Arrival cash has not been checked.</p>}
-            {budget && s.income === null && <p className="finder-meta">Enter take-home pay to rank by monthly balance instead of cost.</p>}
+            {budget && s.income === null && !s.earners.length && <p className="finder-meta">Enter take-home pay to rank by monthly balance instead of cost.</p>}
+            {budget && s.earners.some(e => e.gross === null) && <p className="finder-warn">Incomplete pay. Ranking uses spending until you enter the missing salary in Budget.</p>}
+            {budget && (s.earners.length > 0 || s.income !== null) && <p className="finder-meta">Affordability uses a full month of pay at initial rates. The first-year figures include job start dates and any changes from month seven.</p>}
             {!ranked.length && <p>No matches. Clear a filter or switch comparison methods to see more places.</p>}
             {excluded.length > 0 && <details key={ranked.length ? 'some' : 'none'}>
               <summary>Why {excluded.length} places are unranked</summary>

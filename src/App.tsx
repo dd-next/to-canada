@@ -15,6 +15,10 @@ const NeighbourhoodsPage = lazy(() => import('./pages/NeighbourhoodsPage'));
 const FinderPage = lazy(() => import('./pages/FinderPage'));
 const ComparePage = lazy(() => import('./pages/ComparePage'));
 const BudgetPage = lazy(() => import('./pages/BudgetPage'));
+const PlanPage = lazy(() => import('./pages/PlanPage'));
+const FamilyPage = lazy(() => import('./pages/FamilyPage'));
+const CareerExplorerPage = lazy(() => import('./pages/CareerExplorerPage'));
+const ImmigrationExplorerPage = lazy(() => import('./pages/ImmigrationExplorerPage'));
 const InsightsPage = lazy(() => import('./pages/InsightsPage'));
 const InsightPage = lazy(() => import('./pages/InsightPage'));
 const ImmigrationPage = lazy(() => import('./pages/ImmigrationPage'));
@@ -63,8 +67,11 @@ export default function App() {
               <Route path="/find-my-city" element={<FinderPage />} />
               <Route path="/compare" element={<ComparePage />} />
               <Route path="/jobs" element={<JobsPage />} />
+              <Route path="/jobs/careers" element={<CareerExplorerPage />} />
               <Route path="/jobs/occupation/:noc" element={<OccupationPage />} />
               <Route path="/budget" element={<BudgetPage />} />
+              <Route path="/plan" element={<PlanPage />} />
+              <Route path="/family" element={<FamilyPage />} />
               <Route path="/study" element={<HubLayout section="study" />}>
                 <Route index element={<StudyPage />} />
                 <Route path="schools" element={<StudySchoolsPage />} />
@@ -78,6 +85,7 @@ export default function App() {
               <Route path="/immigration" element={<HubLayout section="immigration" />}>
                 <Route index element={<LegacyRedirect to="/immigration/programs" />} />
                 <Route path="programs" element={<ImmigrationPage />} />
+                <Route path="explorer" element={<ImmigrationExplorerPage />} />
                 <Route path="study" element={<StudySchoolsPage immigration />} />
                 <Route path="allocations" element={<StudyAllocationsPage />} />
                 <Route path="express-entry" element={<ExpressEntryPage />} />

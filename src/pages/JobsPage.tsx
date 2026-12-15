@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { SavePick } from '../components/plan/SavePick';
 import { useExplorer } from '../data/explorer';
 import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import { usePageTitle } from '../lib/hooks';
 import { serializeParams, useUrlState } from '../lib/state';
 import { formatCAD, formatDate, formatNumber } from '../lib/format';
-import { Button, ButtonAnchor } from '../components/ui/Button';
+import { Button, ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Disclosure } from '../components/ui/Disclosure';
 import { EmptyState } from '../components/ui/EmptyState';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -176,6 +177,7 @@ function JobSources({ job, snapshot }: { job: DirectoryPosting; snapshot: JobsSn
 
 function OriginalPosting({ job, snapshot }: { job: DirectoryPosting; snapshot: JobsSnapshot }) {
   return <div className="jobs__action">
+    <SavePick kind="job" id={job.id} label={job.title + " · " + job.employer + " · " + job.location} />
     <ButtonAnchor href={job.url} size="sm" aria-label={`View original posting for ${job.title} at ${job.employer}`}>View original posting</ButtonAnchor>
     {job.postedDate && <span>Published {formatDate(job.postedDate)}</span>}
     {job.validThrough && <span>Listed until <time dateTime={job.validThrough}>{new Date(job.validThrough).toLocaleString('en-CA', {
@@ -273,7 +275,9 @@ export default function JobsPage() {
     </div>;
   }
   return <div className="page jobs">
-    <SectionHeader level={1} title="Jobs in Canada" dek="Search postings from selected Canadian job boards and employer sites. Confirm availability and apply through the original posting." />
+    <SectionHeader level={1} title="Jobs in Canada"
+      actions={<ButtonLink to={placeFilter ? '/jobs/careers?place=' + placeFilter : '/jobs/careers'} iconRight="arrowRight">Career Explorer</ButtonLink>}
+      dek="Search postings from selected Canadian job boards and employer sites. Confirm availability and apply through the original posting." />
     <section className="jobs__explore" aria-label="Explore an occupation">
       <OccupationFinder occupations={occupations.data} loading={occupations.loading} error={occupations.error} placeId={placeFilter} />
     </section>
