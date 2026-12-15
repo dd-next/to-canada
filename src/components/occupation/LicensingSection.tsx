@@ -54,7 +54,7 @@ function Pathway({ route }: { route: LicensingPathway }) {
   </div>;
 }
 
-function RecordDetail({ table, record, headingLevel }: { table: RegulationTable; record: RegulationRecord; headingLevel?: boolean }) {
+export function RecordDetail({ table, record, headingLevel }: { table: RegulationTable; record: RegulationRecord; headingLevel?: boolean }) {
   const label = requirementLabel(table, record);
   const route = record.tradeRoute;
   const meaning = record.status === 'varies'

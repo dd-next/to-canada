@@ -479,6 +479,17 @@
     "reg-redie"
    ]
   },
+  "ece-alberta": {
+   "title": "Alberta childcare staff certification",
+   "recognition": "Level 1 requires copies of transcripts or marks. At levels 2 and 3, arrange for the institution to send official transcripts directly when the certification office requests them.",
+   "language": "Check the Certification Guide for language assessment and document requirements if you studied outside Canada.",
+   "practice": "Staff must meet the core requirements, including certification, before having unsupervised access to children.",
+   "fees": "The Level 1 orientation course is free for eligible Alberta residents. Check eligibility, including work permit conditions. Other costs remain unconfirmed.",
+   "timing": "Alberta estimates about 4 to 6 weeks for processing. The separate certification deadline is within six months of employment.",
+   "evidence": [
+    "reg-ece-ab"
+   ]
+  },
   "ece-yukon": {
    "title": "Yukon early childhood education certification",
    "recognition": "Submit a comprehensive educational credential assessment for postsecondary studies outside Canada, including courses and converted credits.",
@@ -533,7 +544,7 @@
    ]
   }
  },
- "asOf": "2026-12-12",
+ "asOf": "2026-12-15",
  "jurisdictions": [
   "BC",
   "AB",
@@ -6427,6 +6438,9 @@
     "name": "Government of Alberta, Childcare Staff Certification Office",
     "url": "https://www.alberta.ca/apply-for-certification"
    },
+   "pathways": [
+    "ece-alberta"
+   ],
    "internationalRoute": {
     "summary": "If education was completed outside Canada, the Certification Guide says whether a language proficiency assessment or other documents are needed; credentials from outside Alberta may be referred to another body for equivalency assessment.",
     "url": "https://www.alberta.ca/apply-for-certification"
@@ -6435,7 +6449,7 @@
    "sourceId": "reg-ece-ab",
    "sourceUrl": "https://www.alberta.ca/apply-for-certification",
    "sourceRead": true,
-   "lastChecked": "2026-12-10",
+   "lastChecked": "2026-12-15",
    "groupId": "ece"
   },
   {
@@ -6620,7 +6634,7 @@
    "sourceId": "reg-ece-yt",
    "sourceUrl": "https://yukon.ca/en/apply-early-childhood-educator-certification",
    "sourceRead": true,
-   "lastChecked": "2026-12-12",
+   "lastChecked": "2026-12-15",
    "groupId": "ece"
   },
   {

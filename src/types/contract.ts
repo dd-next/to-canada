@@ -213,6 +213,8 @@ export interface Occupation {
   broadTitle: string;
   /** Short list of example job titles (from the NOC index), optional. */
   examples?: string[];
+  /** Separate unit groups cross-referenced in the official NOC exclusions. */
+  relatedNocs?: string[];
 }
 
 /**
