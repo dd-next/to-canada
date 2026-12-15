@@ -122,7 +122,8 @@ export default function ImmigrationPage() {
       />
 
       <section className="imm__calculator" aria-labelledby="imm-calculator-title">
-        <div><h2 id="imm-calculator-title" className="h3">Your Express Entry score</h2><p>Calculate CRS points under the November 2026 rules, with a full breakdown.</p></div>
+        <div><h2 id="imm-calculator-title" className="h3">Research your options</h2><p>Check requirements, settlement funds and employer lists or calculate your CRS.</p></div>
+        <ButtonLink to="/immigration/explorer" variant="primary" iconRight="arrowRight">Immigration Explorer</ButtonLink>
         <ButtonLink to="/immigration/express-entry" iconRight="arrowRight">Open EE calculator</ButtonLink>
       </section>
 
