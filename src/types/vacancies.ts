@@ -45,6 +45,11 @@ export interface VacancyTable {
   latest: string;
   /** Quarter of the occupation values. */
   occupationPeriod: string;
+  /** Unit-group counts and quality indicators, with no fallback in either dimension. */
+  occupationHistory?: {
+    periods: string[];
+    byNoc: Record<string, Record<string, [values: (number | null)[], quality: string]>>;
+  };
   released: string | null;
   /** Region history quarters, oldest first. */
   periods: string[];

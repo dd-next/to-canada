@@ -47,6 +47,16 @@ HTML comparisons use SHA-256 over the title, whitespace-normalized text and orde
 
 Only direct HTTPS citations are requested. The monitor identifies itself with the shared pipeline user agent, checks robots.txt once per host and follows neither redirects nor challenge pages. It treats HTTP 404 or 410 on robots.txt as no published rules and skips a host on other robots errors. Up to three hosts run in parallel with one request at a time per host. The delay is at least three seconds and increases for publisher crawl delays and request rates. Unsupported time windows and long delays skip the host. There are no retries. Each document is limited to 12 MB. Only fingerprints and diagnostics are retained.
 
-The [scheduled workflow](../../.github/workflows/manual-source-watch.yml) runs on demand and on Tuesdays and Fridays. The job summary lists changes and unavailable citations. It compares against the last committed [report](../../public/data/manual-checks.json), commits only that report and publishes the exact commit with the shared Pages workflow. A successful job can include inaccessible pages. Reports are separate from the original data and the central release checks. The Sources page matches both ID and URL before displaying a comparison. No successful date is transferred to a different URL.
+The [scheduled workflow](../../.github/workflows/manual-source-watch.yml) runs on demand and on Tuesdays and Fridays. The job summary lists changes and unavailable citations. It compares against the last committed [citation report](../../public/data/manual-checks.json) and [program report](../../public/data/program-checks.json), commits the reports and publishes the exact commit with the shared Pages workflow. A successful job can include inaccessible pages. Reports are separate from the original data and the central release checks. The Sources page matches both ID and URL before displaying a comparison. No successful date is transferred to a different URL.
+
+## Program requirement signals
+
+The combined run checks each distinct URL only once even if it serves both reports. Use the following command to collect a local program report alone.
+
+```sh
+python3 -I pipeline/source_watch/run.py --programs-only --program-report data/raw/program-checks.json
+```
+
+The monitor takes program pages, intake sources and supporting URLs from `programs.json` and excludes Google Maps viewers. A SHA-256 hash describes the entire PDF or the normalized HTML text and links. For HTML, additional hashes cover paragraphs, list items, headings and table rows containing terms about language, work, education, employers, funds or intake. The comparison records which of those groups changed. A page edit can change more than one group. A PDF edit, a changed link or a change to other wording can have no matching group. Changes persist through unchanged and failed checks, up to 12 events per URL. The program directory's curated dates, rules and intake status are untouched. A review of the original page remains necessary.
 
 See [Source refresh and recovery](../../docs/SOURCE_REFRESH.md) for the December 12 audit and remaining restrictions.

@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.fetch import fetch  # noqa: E402
 from sources import SOURCES, NEWS_PAGE, PDU_ENDPOINT, ROUNDS_PAGE, NS_FEED, PEI_PAGE, PEI_NEWS_FEED, NL_PAGE
 from provincial_rss import parse_ns, parse_pei_news
-from provincial_draws import parse_pei, parse_nl
+from provincial_draws import check_pei_dates, parse_pei, parse_nl
 from ingest import (news_endpoint, rounds_endpoint,
                     news_atom_endpoint, news_publication_types,
                     parse_news, parse_pdu, parse_rounds, merge_source, validate_feed)  # noqa: E402
@@ -35,7 +35,7 @@ def refresh(previous, read, checked_at):
         "ircc-program-delivery": lambda: parse_pdu(read(PDU_ENDPOINT), year - 2),
         "ircc-express-entry": lambda: parse_rounds(read(rounds_endpoint(read(ROUNDS_PAGE)))),
         "ns-program-updates": lambda: parse_ns(read(NS_FEED)),
-        "pei-eoi-draws": lambda: parse_pei(read(PEI_PAGE)),
+        "pei-eoi-draws": lambda: check_pei_dates(parse_pei(read(PEI_PAGE)), previous, checked_at),
         "pei-workforce-news": lambda: parse_pei_news(read(PEI_NEWS_FEED)),
         "nl-ita-updates": lambda: parse_nl(read(NL_PAGE)),
     }

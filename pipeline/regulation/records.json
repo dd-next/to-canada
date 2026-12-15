@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-12",
+ "asOf": "2026-12-15",
  "sources": [
   {
    "id": "eng-canada-regulators",
@@ -126,6 +126,7 @@
   },
   {
    "id": "ece-ab",
+   "retrievedAt": "2026-12-15",
    "title": "Apply for ECE certification",
    "publisher": "Government of Alberta",
    "url": "https://www.alberta.ca/apply-for-certification",
@@ -237,7 +238,7 @@
    "publisher": "Government of Yukon",
    "url": "https://yukon.ca/en/apply-early-childhood-educator-certification",
    "automatedAccess": "ok",
-   "retrievedAt": "2026-12-12",
+   "retrievedAt": "2026-12-15",
    "geographyLabel": "Yukon",
    "referencePeriod": "Page updated 2026-08-13"
   },
@@ -879,6 +880,9 @@
      "status": "regulated",
      "requirement": "certification",
      "sourceId": "ece-ab",
+     "pathways": [
+      "ece-alberta"
+     ],
      "notes": "Certification as an ECE is required to work in a licensed daycare, preschool program, family day home under a licensed agency or out-of-school care; staff must be certified within 6 months of employment. Levels 1 to 3 depend on education.",
      "regulator": {
       "name": "Government of Alberta, Childcare Staff Certification Office",

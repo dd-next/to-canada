@@ -302,6 +302,8 @@ def merge_source(previous, rows, source, checked_at, error=None):
              "count": len(entries)}
     if error:
         state["error"] = error
+    if source["id"] == "pei-eoi-draws" and "manualCheck" in status:
+        state["manualCheck"] = status["manualCheck"]
     return entries, state
 
 
@@ -316,6 +318,17 @@ def validate_feed(feed):
     statuses = feed["sources"]
     if len(statuses) != len(expected) or {s["id"] for s in statuses} != expected_ids:
         raise ValueError("Invalid set of source statuses")
+    for state in statuses:
+        if "manualCheck" not in state:
+            continue
+        receipt = state["manualCheck"]
+        if (state["id"] != "pei-eoi-draws" or not isinstance(receipt, dict)
+                or not re.fullmatch(r"[0-9a-f]{64}", str(receipt.get("sha256", "")))
+                or type(receipt.get("count")) is not int or not 0 < receipt["count"] <= state["count"]):
+            raise ValueError("Invalid PEI manual receipt")
+        captured = datetime.fromisoformat(receipt["capturedAt"])
+        if captured.tzinfo is None or captured > datetime.fromisoformat(feed["generatedAt"]):
+            raise ValueError("Invalid PEI manual verification time")
     ids = set()
     for item in feed["entries"]:
         source_id = item["sourceId"]

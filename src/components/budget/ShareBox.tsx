@@ -25,7 +25,7 @@ export function ShareBox({ scenario }: { scenario: Scenario }) {
       {open && (
         <div className="share__panel">
           <p>
-            <strong>This link includes the numbers you entered</strong> — income, savings, rent, expenses and arrival costs — so anyone who opens it can see them. Your numbers are not in the page address unless you share this link.
+            <strong>This link includes the numbers you entered</strong> — income, individual salaries and start months, savings, rent, expenses, arrival costs and projected changes — so anyone who opens it can see them. Your numbers are not in the page address unless you share this link.
           </p>
           <div className="share__row">
             <label className="sr-only" htmlFor="share-url">

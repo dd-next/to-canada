@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common.standalone import is_standalone, preserve, validate as validate_standalone
+from indicator_history import HISTORY, stage_history
 
 ROOT = Path(__file__).resolve().parents[1]
 ORDER = ['geo', 'housing', 'work', 'immigration', 'regulation', 'study']
@@ -51,7 +52,7 @@ def fingerprint(directory: Path) -> str:
     digest = hashlib.sha256()
     for path in sorted(directory.rglob('*.json')):
         if (is_standalone(path.relative_to(directory))
-                or path.name in {'manifest.json', 'refresh-status.json', 'freshness-checks.json'}):
+                or path.name in {'manifest.json', 'refresh-status.json', 'freshness-checks.json', HISTORY}):
             continue
         digest.update(str(path.relative_to(directory)).encode())
         digest.update(json.dumps(meaningful(json.loads(path.read_text())), sort_keys=True).encode())
@@ -146,6 +147,11 @@ def main() -> int:
                 run('build', [str(ROOT / 'pipeline' / 'build_app_data.py')])
                 if not any(e['step'] == 'build' for e in errors):
                     run('validate', [str(ROOT / 'pipeline' / 'check_app_data.py')])
+                if not any(blocks_publication(e) for e in errors):
+                    try:
+                        stage_history(app, staged_app, now())
+                    except (OSError, KeyError, TypeError, ValueError) as error:
+                        errors.append({'step': 'statistical continuity', 'error': str(error), 'exitCode': 1})
             if any(blocks_publication(e) for e in errors):
                 status.update(status='error', errors=errors, finishedAt=now(),
                               note='Statistical snapshot retained; staged outputs were not published.')

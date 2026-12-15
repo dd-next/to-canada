@@ -35,7 +35,7 @@ export function GrossBenchmark({ place, noc, onNoc, rent }: Props) {
         <Badge variant="neutral">Gross, before tax</Badge>
       </div>
       <p className="bench__lead">
-        Optional. For context only — <strong>gross, before tax — not take-home</strong>, and <strong>not used in the calculation</strong> above. Enter your own take-home income there.
+        This benchmark shows <strong>gross pay before tax</strong>. To use a salary in the budget, enter it under Annual salaries in step 1.
       </p>
       <ProfessionPicker occupations={occ.data} loading={occ.loading} error={occ.error} noc={noc} onChange={onNoc} />
       {noc && !place && <p className="bench__note">Choose a place to see the wage for its economic region.</p>}

@@ -1,0 +1,1156 @@
+{
+  "rounds": [
+    {
+      "province": "AB",
+      "url": "https://www.alberta.ca/aaip-processing-information",
+      "edition": "2026-12-03",
+      "checked": "2026-12-15",
+      "sha256": "7ba70a89f281faed53787c197e9df12f28996846dbf7c0b37f70e0554718f983",
+      "rows": [
+        {
+          "date": "2026-12-01",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 57,
+          "invitations": "480"
+        },
+        {
+          "date": "2026-11-24",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (General)",
+          "criteria": null,
+          "score": 60,
+          "invitations": "437"
+        },
+        {
+          "date": "2026-11-13",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 55,
+          "invitations": "241"
+        },
+        {
+          "date": "2026-11-09",
+          "focus": "Tourism and Hospitality Stream",
+          "criteria": null,
+          "score": 72,
+          "invitations": "20"
+        },
+        {
+          "date": "2026-11-06",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 51,
+          "invitations": "113"
+        },
+        {
+          "date": "2026-11-02",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 51,
+          "invitations": "173"
+        },
+        {
+          "date": "2026-10-30",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 59,
+          "invitations": "132"
+        },
+        {
+          "date": "2026-10-29",
+          "focus": "Dedicated Health Care Pathway – non-Express Entry",
+          "criteria": null,
+          "score": 50,
+          "invitations": "64"
+        },
+        {
+          "date": "2026-10-27",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 60,
+          "invitations": "19"
+        },
+        {
+          "date": "2026-10-23",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 51,
+          "invitations": "37"
+        },
+        {
+          "date": "2026-10-22",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 58,
+          "invitations": "100"
+        },
+        {
+          "date": "2026-10-20",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (General)",
+          "criteria": null,
+          "score": 60,
+          "invitations": "386"
+        },
+        {
+          "date": "2026-10-16",
+          "focus": "Alberta Express Entry Stream – Law Enforcement Pathway",
+          "criteria": null,
+          "score": 49,
+          "invitations": "Less than 10"
+        },
+        {
+          "date": "2026-10-14",
+          "focus": "Tourism and Hospitality Stream",
+          "criteria": null,
+          "score": 73,
+          "invitations": "25"
+        },
+        {
+          "date": "2026-10-13",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 57,
+          "invitations": "53"
+        },
+        {
+          "date": "2026-10-09",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Health care)",
+          "criteria": null,
+          "score": 60,
+          "invitations": "97"
+        },
+        {
+          "date": "2026-10-07",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Aviation)",
+          "criteria": null,
+          "score": 56,
+          "invitations": "22"
+        },
+        {
+          "date": "2026-10-02",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 54,
+          "invitations": "123"
+        },
+        {
+          "date": "2026-09-29",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (General)",
+          "criteria": null,
+          "score": 64,
+          "invitations": "200"
+        },
+        {
+          "date": "2026-09-24",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 51,
+          "invitations": "131"
+        },
+        {
+          "date": "2026-09-23",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 58,
+          "invitations": "113"
+        },
+        {
+          "date": "2026-09-22",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 59,
+          "invitations": "100"
+        },
+        {
+          "date": "2026-09-21",
+          "focus": "Alberta Express Entry Stream – Law Enforcement Pathway",
+          "criteria": null,
+          "score": 49,
+          "invitations": "Less than 10"
+        },
+        {
+          "date": "2026-09-18",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Health Care)",
+          "criteria": null,
+          "score": 62,
+          "invitations": "100"
+        },
+        {
+          "date": "2026-09-15",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Agriculture)",
+          "criteria": null,
+          "score": 60,
+          "invitations": "18"
+        },
+        {
+          "date": "2026-09-10",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Manufacturing)",
+          "criteria": null,
+          "score": 60,
+          "invitations": "48"
+        },
+        {
+          "date": "2026-09-09",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 60,
+          "invitations": "51"
+        },
+        {
+          "date": "2026-09-03",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 60,
+          "invitations": "96"
+        },
+        {
+          "date": "2026-09-01",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 56,
+          "invitations": "575"
+        },
+        {
+          "date": "2026-08-19",
+          "focus": "Dedicated Health Care Pathway – non-Express Entry",
+          "criteria": null,
+          "score": 60,
+          "invitations": "24"
+        },
+        {
+          "date": "2026-08-14",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 58,
+          "invitations": "743"
+        },
+        {
+          "date": "2026-08-12",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 60,
+          "invitations": "57"
+        },
+        {
+          "date": "2026-08-11",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 51,
+          "invitations": "127"
+        },
+        {
+          "date": "2026-08-07",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Agriculture)",
+          "criteria": null,
+          "score": 55,
+          "invitations": "38"
+        },
+        {
+          "date": "2026-08-06",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 60,
+          "invitations": "95"
+        },
+        {
+          "date": "2026-08-04",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Health Care)",
+          "criteria": null,
+          "score": 66,
+          "invitations": "50"
+        },
+        {
+          "date": "2026-07-21",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Construction)",
+          "criteria": null,
+          "score": 65,
+          "invitations": "53"
+        },
+        {
+          "date": "2026-07-16",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Agriculture)",
+          "criteria": null,
+          "score": 56,
+          "invitations": "29"
+        },
+        {
+          "date": "2026-07-15",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 53,
+          "invitations": "833"
+        },
+        {
+          "date": "2026-07-14",
+          "focus": "Dedicated Health Care Pathway – non-Express Entry",
+          "criteria": null,
+          "score": 52,
+          "invitations": "51"
+        },
+        {
+          "date": "2026-07-10",
+          "focus": "Alberta Express Entry Stream – Law Enforcement Pathway",
+          "criteria": null,
+          "score": 52,
+          "invitations": "Less than 10"
+        },
+        {
+          "date": "2026-07-08",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 55,
+          "invitations": "149"
+        },
+        {
+          "date": "2026-07-07",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 55,
+          "invitations": "42"
+        },
+        {
+          "date": "2026-07-03",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 55,
+          "invitations": "92"
+        },
+        {
+          "date": "2026-06-29",
+          "focus": "Dedicated Health Care Pathway – non-Express Entry",
+          "criteria": null,
+          "score": 63,
+          "invitations": "75"
+        },
+        {
+          "date": "2026-06-24",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Aviation and skilled trade)",
+          "criteria": null,
+          "score": 47,
+          "invitations": "35"
+        },
+        {
+          "date": "2026-06-22",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 64,
+          "invitations": "46"
+        },
+        {
+          "date": "2026-06-19",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 59,
+          "invitations": "100"
+        },
+        {
+          "date": "2026-06-18",
+          "focus": "Tourism and Hospitality Stream",
+          "criteria": null,
+          "score": 71,
+          "invitations": "61"
+        },
+        {
+          "date": "2026-06-17",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 58,
+          "invitations": "720"
+        },
+        {
+          "date": "2026-06-15",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Manufacturing)",
+          "criteria": null,
+          "score": 56,
+          "invitations": "50"
+        },
+        {
+          "date": "2026-06-12",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Agriculture)",
+          "criteria": null,
+          "score": 52,
+          "invitations": "37"
+        },
+        {
+          "date": "2026-06-11",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Health Care)",
+          "criteria": null,
+          "score": 63,
+          "invitations": "50"
+        },
+        {
+          "date": "2026-06-10",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 51,
+          "invitations": "54"
+        },
+        {
+          "date": "2026-06-09",
+          "focus": "Dedicated Health Care Pathway – non-Express Entry",
+          "criteria": null,
+          "score": 45,
+          "invitations": "35"
+        },
+        {
+          "date": "2026-06-08",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 60,
+          "invitations": "49"
+        },
+        {
+          "date": "2026-06-05",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 50,
+          "invitations": "462"
+        },
+        {
+          "date": "2026-06-02",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Manufacturing)",
+          "criteria": null,
+          "score": 53,
+          "invitations": "49"
+        },
+        {
+          "date": "2026-05-29",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 55,
+          "invitations": "200"
+        },
+        {
+          "date": "2026-05-27",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 51,
+          "invitations": "993"
+        },
+        {
+          "date": "2026-05-25",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 50,
+          "invitations": "83"
+        },
+        {
+          "date": "2026-05-22",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Agriculture)",
+          "criteria": null,
+          "score": 48,
+          "invitations": "76"
+        },
+        {
+          "date": "2026-05-21",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Manufacturing)",
+          "criteria": null,
+          "score": 56,
+          "invitations": "99"
+        },
+        {
+          "date": "2026-05-20",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Construction and skilled trade)",
+          "criteria": null,
+          "score": 61,
+          "invitations": "50"
+        },
+        {
+          "date": "2026-05-19",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Aviation)",
+          "criteria": null,
+          "score": 46,
+          "invitations": "38"
+        },
+        {
+          "date": "2026-05-13",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 57,
+          "invitations": "61"
+        },
+        {
+          "date": "2026-05-07",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 57,
+          "invitations": "146"
+        },
+        {
+          "date": "2026-05-06",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 54,
+          "invitations": "832"
+        },
+        {
+          "date": "2026-05-01",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 50,
+          "invitations": "12"
+        },
+        {
+          "date": "2026-04-27",
+          "focus": "Tourism and Hospitality Stream",
+          "criteria": null,
+          "score": 71,
+          "invitations": "98"
+        },
+        {
+          "date": "2026-04-23",
+          "focus": "Alberta Express Entry Stream – Law Enforcement Pathway",
+          "criteria": null,
+          "score": 58,
+          "invitations": "Less than 10"
+        },
+        {
+          "date": "2026-04-16",
+          "focus": "Dedicated Health Care Pathway – non-Express Entry",
+          "criteria": null,
+          "score": 46,
+          "invitations": "37"
+        },
+        {
+          "date": "2026-04-15",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Health Care)",
+          "criteria": null,
+          "score": 55,
+          "invitations": "50"
+        },
+        {
+          "date": "2026-04-14",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Construction and skilled trade)",
+          "criteria": null,
+          "score": 60,
+          "invitations": "50"
+        },
+        {
+          "date": "2026-04-13",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 59,
+          "invitations": "62"
+        },
+        {
+          "date": "2026-04-10",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 65,
+          "invitations": "447"
+        },
+        {
+          "date": "2026-04-09",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 50,
+          "invitations": "74"
+        },
+        {
+          "date": "2026-04-08",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 59,
+          "invitations": "146"
+        },
+        {
+          "date": "2026-03-27",
+          "focus": "Alberta Express Entry Stream – Law Enforcement Pathway",
+          "criteria": null,
+          "score": 46,
+          "invitations": "Less than 10"
+        },
+        {
+          "date": "2026-03-26",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 50,
+          "invitations": "60"
+        },
+        {
+          "date": "2026-03-24",
+          "focus": "Dedicated Health Care Pathway – non-Express Entry",
+          "criteria": null,
+          "score": 54,
+          "invitations": "102"
+        },
+        {
+          "date": "2026-03-19",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Construction)",
+          "criteria": null,
+          "score": 59,
+          "invitations": "109"
+        },
+        {
+          "date": "2026-03-17",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Manufacturing)",
+          "criteria": null,
+          "score": 50,
+          "invitations": "27"
+        },
+        {
+          "date": "2026-03-16",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Health Care)",
+          "criteria": null,
+          "score": 63,
+          "invitations": "50"
+        },
+        {
+          "date": "2026-03-13",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 51,
+          "invitations": "349"
+        },
+        {
+          "date": "2026-03-12",
+          "focus": "Dedicated Health Care Pathway – non-Express Entry",
+          "criteria": null,
+          "score": 47,
+          "invitations": "47"
+        },
+        {
+          "date": "2026-03-06",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 56,
+          "invitations": "139"
+        },
+        {
+          "date": "2026-03-05",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 61,
+          "invitations": "832"
+        },
+        {
+          "date": "2026-02-26",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 55,
+          "invitations": "30"
+        },
+        {
+          "date": "2026-02-24",
+          "focus": "Tourism and Hospitality Stream",
+          "criteria": null,
+          "score": 73,
+          "invitations": "68"
+        },
+        {
+          "date": "2026-02-20",
+          "focus": "Alberta Opportunity Stream – Priority Sectors",
+          "criteria": null,
+          "score": 56,
+          "invitations": "831"
+        },
+        {
+          "date": "2026-02-19",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Construction)",
+          "criteria": null,
+          "score": 61,
+          "invitations": "50"
+        },
+        {
+          "date": "2026-02-17",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Agriculture)",
+          "criteria": null,
+          "score": 49,
+          "invitations": "Less than 10"
+        },
+        {
+          "date": "2026-02-12",
+          "focus": "Alberta Express Entry Stream – Priority Sectors (Manufacturing)",
+          "criteria": null,
+          "score": 50,
+          "invitations": "32"
+        },
+        {
+          "date": "2026-02-11",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 59,
+          "invitations": "147"
+        },
+        {
+          "date": "2026-02-10",
+          "focus": "Rural Renewal Stream",
+          "criteria": null,
+          "score": 54,
+          "invitations": "212"
+        },
+        {
+          "date": "2026-02-06",
+          "focus": "Alberta Express Entry Stream – Law Enforcement Pathway",
+          "criteria": null,
+          "score": 50,
+          "invitations": "Less than 10"
+        },
+        {
+          "date": "2026-02-02",
+          "focus": "Alberta Opportunity Stream",
+          "criteria": null,
+          "score": 57,
+          "invitations": "915"
+        },
+        {
+          "date": "2026-01-29",
+          "focus": "Alberta Express Entry Stream – Accelerated Tech Pathway",
+          "criteria": null,
+          "score": 63,
+          "invitations": "148"
+        },
+        {
+          "date": "2026-01-27",
+          "focus": "Dedicated Health Care Pathway – non-Express Entry",
+          "criteria": null,
+          "score": 45,
+          "invitations": "43"
+        },
+        {
+          "date": "2026-01-26",
+          "focus": "Dedicated Health Care Pathway – Express Entry",
+          "criteria": null,
+          "score": 61,
+          "invitations": "63"
+        }
+      ]
+    },
+    {
+      "province": "BC",
+      "url": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/invitations-to-apply",
+      "edition": "2026-12-10",
+      "checked": "2026-12-15",
+      "sha256": "d2dd60f43e0551256a7a15a926c82f4dfad119022a6de6d66098a3bb2a12a03b",
+      "rows": [
+        {
+          "date": "2026-12-10",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Minimum wage of $47/hour and $92,000/year, and NOC 0, 1, 2, or 3",
+          "score": null,
+          "invitations": "332"
+        },
+        {
+          "date": "2026-12-10",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Points",
+          "score": 123,
+          "invitations": "395"
+        },
+        {
+          "date": "2026-12-03",
+          "focus": "Care: Childcare",
+          "criteria": "Early childhood educators only",
+          "score": 90,
+          "invitations": "165"
+        },
+        {
+          "date": "2026-12-03",
+          "focus": "Care: Health",
+          "criteria": "All priority health care occupations",
+          "score": 72,
+          "invitations": "46"
+        },
+        {
+          "date": "2026-12-03",
+          "focus": "Care: Veterinary Care",
+          "criteria": "All priority veterinary care occupations. Animal health technologists and veterinary technicians (NOC 32104) with valid professional designation",
+          "score": 82,
+          "invitations": "<5"
+        },
+        {
+          "date": "2026-12-03",
+          "focus": "Build: Construction Trades",
+          "criteria": "All priority construction occupations",
+          "score": 90,
+          "invitations": "147"
+        },
+        {
+          "date": "2026-11-26",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Minimum wage of $48/hour and $98,000/year, and NOC 0, 1, 2, or 3",
+          "score": null,
+          "invitations": "365"
+        },
+        {
+          "date": "2026-11-26",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Points",
+          "score": 128,
+          "invitations": "419"
+        },
+        {
+          "date": "2026-11-13",
+          "focus": "Care: Childcare",
+          "criteria": "Early childhood educators only",
+          "score": 95,
+          "invitations": "153"
+        },
+        {
+          "date": "2026-11-13",
+          "focus": "Care: Health",
+          "criteria": "All priority health care occupations",
+          "score": 72,
+          "invitations": "103"
+        },
+        {
+          "date": "2026-11-13",
+          "focus": "Care: Veterinary Care",
+          "criteria": "All priority veterinary care occupations. Animal health technologists and veterinary technicians (NOC 32104) with valid professional designation",
+          "score": 100,
+          "invitations": "<5"
+        },
+        {
+          "date": "2026-11-13",
+          "focus": "Build: Construction Trades",
+          "criteria": "All priority construction occupations",
+          "score": 94,
+          "invitations": "128"
+        },
+        {
+          "date": "2026-10-29",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Minimum wage of $49/hour and $99,000/year, and NOC 0, 1, 2, or 3",
+          "score": null,
+          "invitations": "524"
+        },
+        {
+          "date": "2026-10-29",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Points",
+          "score": 131,
+          "invitations": "248"
+        },
+        {
+          "date": "2026-10-15",
+          "focus": "Temporary Rural/Remote Health Support Initiative",
+          "criteria": "Points",
+          "score": 54,
+          "invitations": "16"
+        },
+        {
+          "date": "2026-10-08",
+          "focus": "Care: Childcare",
+          "criteria": "Early childhood educators only",
+          "score": 99,
+          "invitations": "86"
+        },
+        {
+          "date": "2026-10-08",
+          "focus": "Care: Health",
+          "criteria": "All priority health care occupations",
+          "score": 76,
+          "invitations": "82"
+        },
+        {
+          "date": "2026-10-08",
+          "focus": "Care: Veterinary Care",
+          "criteria": "All priority veterinary care occupations. Animal health technologists and veterinary technicians (NOC 32104) with valid professional designation",
+          "score": 86,
+          "invitations": "<5"
+        },
+        {
+          "date": "2026-10-08",
+          "focus": "Build: Construction Trades",
+          "criteria": "All priority construction occupations",
+          "score": 94,
+          "invitations": "115"
+        },
+        {
+          "date": "2026-09-24",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Minimum wage of $52/hour and $105,000/year, and NOC 0, 1, 2, or 3",
+          "score": null,
+          "invitations": "426"
+        },
+        {
+          "date": "2026-09-24",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Points",
+          "score": 131,
+          "invitations": "288"
+        },
+        {
+          "date": "2026-09-17",
+          "focus": "Temporary Rural/Remote Health Support Initiative",
+          "criteria": "Points",
+          "score": 60,
+          "invitations": "33"
+        },
+        {
+          "date": "2026-09-10",
+          "focus": "Care: Childcare",
+          "criteria": "Early childhood educators only",
+          "score": 99,
+          "invitations": "182"
+        },
+        {
+          "date": "2026-09-10",
+          "focus": "Care: Health",
+          "criteria": "All priority health care occupations",
+          "score": 76,
+          "invitations": "143"
+        },
+        {
+          "date": "2026-09-10",
+          "focus": "Care: Veterinary Care",
+          "criteria": "All priority veterinary care occupations. Animal health technologists and veterinary technicians (NOC 32104) with valid professional designation",
+          "score": 90,
+          "invitations": "<5"
+        },
+        {
+          "date": "2026-09-10",
+          "focus": "Build: Construction Trades",
+          "criteria": "All priority construction occupations",
+          "score": 94,
+          "invitations": "104"
+        },
+        {
+          "date": "2026-08-20",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Minimum wage of $55/hour and $110,000/year, and NOC 0, 1, 2, or 3",
+          "score": null,
+          "invitations": "337"
+        },
+        {
+          "date": "2026-08-20",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Points",
+          "score": 132,
+          "invitations": "265"
+        },
+        {
+          "date": "2026-08-06",
+          "focus": "Care: Childcare",
+          "criteria": "Early childhood educators only",
+          "score": 102,
+          "invitations": "183"
+        },
+        {
+          "date": "2026-08-06",
+          "focus": "Care: Health",
+          "criteria": "All priority health care occupations",
+          "score": 84,
+          "invitations": "124"
+        },
+        {
+          "date": "2026-08-06",
+          "focus": "Care: Education",
+          "criteria": "All priority education occupations",
+          "score": 68,
+          "invitations": "<5"
+        },
+        {
+          "date": "2026-08-06",
+          "focus": "Care: Veterinary Care",
+          "criteria": "All priority veterinary care occupations. Animal health technologists and veterinary technicians (NOC 32104) with valid professional designation",
+          "score": 72,
+          "invitations": "6"
+        },
+        {
+          "date": "2026-08-06",
+          "focus": "Build: Construction Trades",
+          "criteria": "All priority construction occupations",
+          "score": 88,
+          "invitations": "187"
+        },
+        {
+          "date": "2026-07-23",
+          "focus": "Temporary Rural/Remote Health Support Initiative",
+          "criteria": "Points",
+          "score": 50,
+          "invitations": "60"
+        },
+        {
+          "date": "2026-07-16",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Minimum wage of $58/hour and $115,000/year, and NOC 0, 1, 2, or 3",
+          "score": null,
+          "invitations": "223"
+        },
+        {
+          "date": "2026-07-16",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Points",
+          "score": 132,
+          "invitations": "346"
+        },
+        {
+          "date": "2026-07-09",
+          "focus": "Care: Childcare",
+          "criteria": "Early childhood educators only",
+          "score": 108,
+          "invitations": "91"
+        },
+        {
+          "date": "2026-07-09",
+          "focus": "Care: Health",
+          "criteria": "All priority health care occupations",
+          "score": 96,
+          "invitations": "116"
+        },
+        {
+          "date": "2026-07-09",
+          "focus": "Care: Veterinary Care",
+          "criteria": "All priority veterinary care occupations. Animal health technologists and veterinary technicians (NOC 32104) with valid professional designation",
+          "score": 88,
+          "invitations": "<5"
+        },
+        {
+          "date": "2026-07-09",
+          "focus": "Build: Construction Trades",
+          "criteria": "All priority construction occupations",
+          "score": 97,
+          "invitations": "136"
+        },
+        {
+          "date": "2026-06-18",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Minimum wage of $62/hour and $125,000/year, and NOC 0, 1, 2, or 3",
+          "score": null,
+          "invitations": "130"
+        },
+        {
+          "date": "2026-06-18",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Points",
+          "score": 136,
+          "invitations": "149"
+        },
+        {
+          "date": "2026-06-02",
+          "focus": "Care: Childcare",
+          "criteria": "Early childhood educators",
+          "score": 111,
+          "invitations": "91"
+        },
+        {
+          "date": "2026-06-02",
+          "focus": "Care: Health",
+          "criteria": "All priority health care occupations",
+          "score": 100,
+          "invitations": "117"
+        },
+        {
+          "date": "2026-06-02",
+          "focus": "Care: Veterinary Care",
+          "criteria": "All priority veterinary care occupations. Animal health technologists and veterinary technicians (NOC 32104) with valid professional designation",
+          "score": 92,
+          "invitations": "6"
+        },
+        {
+          "date": "2026-06-02",
+          "focus": "Build: Construction Trades",
+          "criteria": "All priority construction occupations",
+          "score": 101,
+          "invitations": "128"
+        },
+        {
+          "date": "2026-05-14",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Minimum wage of $59/hour and $120,000/year, and NOC 0, 1, 2, or 3",
+          "score": null,
+          "invitations": "225"
+        },
+        {
+          "date": "2026-05-14",
+          "focus": "Innovate: High Economic Impact",
+          "criteria": "Points",
+          "score": 135,
+          "invitations": "212"
+        },
+        {
+          "date": "2026-05-06",
+          "focus": "Care: Childcare",
+          "criteria": "Early childhood educators only (NOC 42202)",
+          "score": 115,
+          "invitations": "86"
+        },
+        {
+          "date": "2026-05-06",
+          "focus": "Care: Health",
+          "criteria": "All priority health care occupations",
+          "score": 108,
+          "invitations": "117"
+        },
+        {
+          "date": "2026-05-06",
+          "focus": "Care: Veterinary Care",
+          "criteria": "All priority veterinary care occupations. Animal health technologists and veterinary technicians (NOC 32104) with valid professional designation",
+          "score": 100,
+          "invitations": "9"
+        },
+        {
+          "date": "2026-05-06",
+          "focus": "Build: Construction Trades",
+          "criteria": "All priority construction occupations (including workers who have apprenticeships registered with SkilledTradesBC)",
+          "score": 108,
+          "invitations": "121"
+        }
+      ]
+    }
+  ],
+  "targets": {
+    "url": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/the-bc-provincial-nominee-program",
+    "edition": "2026-06-17",
+    "checked": "2026-12-15",
+    "sha256": "7b7f0d4a4190d690da0d37faade1e21bee1322b990c5d6ace9eeb6f392461942",
+    "groups": {
+      "Health care": [
+        "30010",
+        "31100",
+        "31101",
+        "31102",
+        "31110",
+        "31112",
+        "31120",
+        "31121",
+        "31200",
+        "31201",
+        "31202",
+        "31203",
+        "31204",
+        "31209",
+        "31300",
+        "31301",
+        "31302",
+        "31303",
+        "32101",
+        "32102",
+        "32103",
+        "32111",
+        "32112",
+        "32120",
+        "32121",
+        "32122",
+        "32123",
+        "32200",
+        "33101",
+        "33102",
+        "41300"
+      ],
+      "Childcare": [
+        "42202"
+      ],
+      "Education": [
+        "41220",
+        "41221"
+      ],
+      "Veterinary care": [
+        "31103",
+        "32104"
+      ],
+      "Construction trades": [
+        "72106",
+        "72200",
+        "72201",
+        "72300",
+        "72301",
+        "72310",
+        "72400",
+        "72401",
+        "72402"
+      ]
+    }
+  }
+}

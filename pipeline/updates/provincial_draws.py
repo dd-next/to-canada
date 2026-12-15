@@ -66,23 +66,32 @@ def parse_nl(raw):
     return result
 
 
-def parse_pei(raw):
+def parse_pei(raw, *, reconcile=False):
     if re.search(r"<title[^>]*>\s*(?:Radware Page|Just a moment|Access Denied)|verify (?:you are|that you are) human", raw, re.I):
         raise ValueError("PEI requires browser verification. The draw table could not be read.")
     headers = ("invitation date", "business work permit entrepreneur invitations",
                "minimum point threshold for business invitations", "labour & express entry invitations",
                r"invitation totals(?: for [0-9]{4})?", "selection attributes")
     result = []
+    dates, counts, annual = set(), [0, 0, 0], None
     for cells in _draw_rows(raw, headers):
         if _value(cells[0]).lower() == "total":
+            if reconcile:
+                if annual is not None or len(cells) not in {5, 6}:
+                    raise ValueError("Expected one PEI annual total with the original columns")
+                annual = [draw_integer(_value(cells[i])) for i in (1, 3, 4)]
             continue
         if len(cells) not in {5, 6}:
             raise ValueError("Expected five draw columns and optional selection attributes for PEI")
         issued, business, threshold, labour, total = map(_value, cells[:5])
         day = datetime.strptime(issued, "%m/%d/%Y").date().isoformat()
         business, labour, total = map(draw_integer, (business, labour, total))
-        if business + labour != total:
+        if day in dates or annual is not None:
+            raise ValueError("Repeated PEI draw date or a row after the annual total")
+        dates.add(day)
+        if not total or business + labour != total:
             raise ValueError("PEI invitation categories disagree with the published round total")
+        counts = [a + b for a, b in zip(counts, (business, labour, total))]
         description = (f"{total:,} invitations issued. Labour & Express Entry: {labour:,}. "
                        f"Business Work Permit Entrepreneur: {business:,}.")
         if threshold.casefold() not in {"", "-", "–", "—", "n/a"}:
@@ -93,4 +102,20 @@ def parse_pei(raw):
                              day, description, ["pe-pnp"]))
     if not result:
         raise ValueError("PEI invitation table has no dated rounds")
+    if reconcile and (annual != counts or len({day[:4] for day in dates}) != 1):
+        raise ValueError("The PEI table must contain one full year to date and matching annual totals")
     return result
+
+
+def check_pei_dates(rows, previous, checked_at):
+    dates = {row["publishedAt"] for row in rows}
+    latest = max(dates)
+    if latest > checked_at[:10]:
+        raise ValueError("The PEI table has future invitations")
+    for row in previous.get("entries", []):
+        if row["sourceId"] != "pei-eoi-draws":
+            continue
+        day = row["publishedAt"]
+        if day > latest or (day[:4] == latest[:4] and day not in dates):
+            raise ValueError("The PEI table is missing previously checked draws for this year")
+    return rows
