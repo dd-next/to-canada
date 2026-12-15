@@ -8,6 +8,8 @@ import { useCallback, useSyncExternalStore } from 'react';
 import { STORAGE } from '../../config';
 import type { Observation, Place } from '../../types/contract';
 import { computeBudget, mbmMonthly, type BudgetInputs, type BudgetLine, type BudgetResult } from '../../model/budget';
+import { monthlyPay, takeHome, firstYear, type FirstYear, type IncomePlan } from '../../model/firstYear';
+import { depositLimit } from '../../model/deposits';
 import { studentRates } from './studentRates';
 import { DEFAULT_STUDENT, studentCosts, type StudentInputs, type TuitionLevel, type StudentRates } from '../../model/student';
 import type { CoreData } from '../../data/core';
@@ -73,7 +75,7 @@ export const ONE_TIME_LINES = [
   { id: 'other_once', label: 'Other one-time costs', hint: '' },
 ] as const;
 
-export interface Scenario {
+export interface Scenario extends IncomePlan {
   buying: boolean;
   itemizedTransport: boolean;
   student: boolean;
@@ -82,8 +84,9 @@ export interface Scenario {
   household: number;
   unit: UnitType;
   rentBasis: RentBasis;
-  /** Household take-home (net) income per month. */
-  income: number | null;
+  childCount: number | null;
+  secondNoc: string | null;
+  autoDeposit: boolean;
   savings: number | null;
   noc: string | null;
   /** User-edited rent applies to one place, housing type and benchmark. */
@@ -104,6 +107,14 @@ export const DEFAULT_SCENARIO: Scenario = {
   unit: '1 bedroom',
   rentBasis: 'asking',
   income: null,
+  incomeStartMonth: 1,
+  taxYear: 2026,
+  earners: [],
+  rentChange: 0,
+  payChange: 0,
+  autoDeposit: false,
+  childCount: null,
+  secondNoc: null,
   savings: null,
   noc: null,
   rent: null,
@@ -169,24 +180,40 @@ function sanitizeStudent(raw: unknown, placeId: string | null): StudentInputs {
   };
 }
 
+const startMonth = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 12 ? v : 1;
+const change = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= -100 && v <= 100 ? v : 0;
+const occupation = (v: unknown) => typeof v === 'string' && /^\d{4,5}$/.test(v) ? v : null;
+
 export function sanitizeScenario(raw: unknown): Scenario {
   if (!raw || typeof raw !== 'object') return { ...DEFAULT_SCENARIO };
   const r = raw as Record<string, unknown>;
   const rent = r.rent as { key?: unknown; value?: unknown } | null | undefined;
   const rentVal = rent ? num(rent.value) : null;
   const placeId = typeof r.placeId === 'string' && /^[a-z0-9-]{1,40}$/.test(r.placeId) ? r.placeId : null;
+  const household = typeof r.household === 'number' && Number.isInteger(r.household) && r.household >= 1 && r.household <= MAX_HOUSEHOLD ? r.household : 1;
+  const childCount = typeof r.childCount === 'number' && Number.isInteger(r.childCount) && r.childCount >= 0 && r.childCount < household ? r.childCount : null;
+  const adults = household - (childCount ?? 0);
+  const earners = Array.isArray(r.earners) ? r.earners.slice(0, adults).map(e => ({
+    gross: num(e?.gross), startMonth: startMonth(e?.startMonth),
+  })) : [];
   return {
     buying: r.buying === true,
     itemizedTransport: r.itemizedTransport === true,
     student: r.student === true,
     study: sanitizeStudent(r.study, placeId),
     placeId,
-    household: Number.isInteger(r.household) && (r.household as number) >= 1 && (r.household as number) <= MAX_HOUSEHOLD ? (r.household as number) : 1,
+    household, childCount, earners,
+    autoDeposit: r.autoDeposit === true,
+    taxYear: r.taxYear === 2027 ? 2027 : 2026,
+    incomeStartMonth: startMonth(r.incomeStartMonth),
+    payChange: change(r.payChange),
+    rentChange: change(r.rentChange),
     unit: (UNIT_TYPES as readonly unknown[]).includes(r.unit) ? (r.unit as UnitType) : '1 bedroom',
     rentBasis: r.rentBasis === 'cmhc' ? 'cmhc' : 'asking',
-    income: num(r.income),
+    income: earners.length ? null : num(r.income),
     savings: num(r.savings),
-    noc: typeof r.noc === 'string' && /^\d{4,5}$/.test(r.noc) ? r.noc : null,
+    noc: occupation(r.noc),
+    secondNoc: adults >= 2 ? occupation(r.secondNoc) : null,
     rent: rent && typeof rent.key === 'string' && rentVal !== null ? { key: rent.key, value: rentVal } : null,
     mbm: numRecord(r.mbm),
     user: numRecord(r.user),
@@ -242,11 +269,11 @@ export function useScenario(): [Scenario, (fn: (s: Scenario) => Scenario) => voi
 // ------------------------------------------------------------------ share links
 
 const SHARE_KEYS = ['buying', 'fares', 'scenario', 'hh', 'income', 'savings', 'rent'];
-export const hasSharedNumbers = (p: URLSearchParams) => SHARE_KEYS.some((k) => p.has(k)) || [...p.keys()].some((k) => /^(m|u|o|st)_/.test(k));
+export const hasSharedNumbers = (p: URLSearchParams) => SHARE_KEYS.some((k) => p.has(k)) || [...p.keys()].some((k) => /^(m|u|o|st|fy)_/.test(k));
 
 /** Remove every personal-number key (used after a shared link has been read). */
 export const stripSharedNumbers = (p: URLSearchParams) => {
-  for (const k of [...p.keys()]) if (SHARE_KEYS.includes(k) || /^(m|u|o|st)_/.test(k)) p.delete(k);
+  for (const k of [...p.keys()]) if (SHARE_KEYS.includes(k) || /^(m|u|o|st|fy)_/.test(k)) p.delete(k);
 };
 
 /** Public context for ordinary navigation, including editing a Compare scenario locally. */
@@ -286,7 +313,16 @@ export function encodeScenario(s: Scenario, opts: { lines?: boolean; placeIds?: 
     }
   }
   p.set('hh', String(s.household));
-  if (s.income !== null) p.set('income', String(s.income));
+  if (s.earners.length) {
+    p.set('fy_year', String(s.taxYear));
+    p.set('fy_gross', s.earners.map(e => e.gross ?? '').join(','));
+    p.set('fy_start', s.earners.map(e => e.startMonth).join(','));
+  } else if (s.income !== null) {
+    p.set('income', String(s.income));
+    p.set('fy_start', String(s.incomeStartMonth));
+  }
+  if (s.payChange) p.set('fy_pay', String(s.payChange));
+  if (!s.buying && s.rentChange) p.set('fy_rent', String(s.rentChange));
   if (s.savings !== null) p.set('savings', String(s.savings));
   if (opts.lines !== false) {
     // Keep inactive alternatives private when sharing the current scenario.
@@ -298,7 +334,10 @@ export function encodeScenario(s: Scenario, opts: { lines?: boolean; placeIds?: 
       if (s.mbm[id] !== undefined) p.set(`m_${id}`, String(s.mbm[id]));
     }
     for (const { id } of monthlyLines(s)) if (s.user[id] !== undefined) p.set(`u_${id}`, String(s.user[id]));
-    for (const { id } of arrivalLines(s)) if (s.oneTime[id] !== undefined) p.set(`o_${id}`, String(s.oneTime[id]));
+    for (const { id } of arrivalLines(s)) {
+      if (id === 'deposit' && s.autoDeposit) p.set('fy_deposit', '1');
+      else if (s.oneTime[id] !== undefined) p.set(`o_${id}`, String(s.oneTime[id]));
+    }
   }
   return p;
 }
@@ -335,8 +374,18 @@ export function decodeScenario(p: URLSearchParams, base: Scenario): Scenario {
     return out;
   };
   const rent = n('rent');
+  const starts = p.get('fy_start')?.split(',', MAX_HOUSEHOLD) ?? [];
+  const earners = p.get('fy_gross')?.split(',', MAX_HOUSEHOLD).map((v, i) => ({
+    gross: v.trim() ? Number(v) : null, startMonth: Number(starts[i]),
+  }));
   return sanitizeScenario({
     ...base,
+    earners: earners ?? base.earners,
+    incomeStartMonth: !earners && starts.length ? Number(starts[0]) : base.incomeStartMonth,
+    taxYear: n('fy_year') ?? base.taxYear,
+    autoDeposit: shared ? p.get('fy_deposit') === '1' : base.autoDeposit,
+    payChange: Number(p.get('fy_pay') ?? base.payChange),
+    rentChange: Number(p.get('fy_rent') ?? base.rentChange),
     buying: shared ? p.get('buying') === '1' : base.buying,
     itemizedTransport: shared ? p.get('fares') === '1' : base.itemizedTransport,
     student: p.has('student') ? p.get('student') === '1' : base.student,
@@ -458,6 +507,7 @@ export interface ScenarioModel {
   buying: boolean;
   inputs: BudgetInputs;
   result: BudgetResult;
+  year: FirstYear | null;
   rent: RentInfo;
   mbm: MbmInfo[];
   study: ReturnType<typeof studentCosts> | null;
@@ -498,6 +548,11 @@ export function buildModel(core: CoreData, place: Place | null, s: Scenario, opt
   }
   const oneTime: BudgetLine[] = [];
   for (const l of arrivalLines(s)) {
+    if (l.id === 'deposit' && s.autoDeposit) {
+      const amount = depositLimit(place?.province, rent.value);
+      oneTime.push({ id: l.id, label: l.label, amount, required: true, origin: 'estimate' });
+      continue;
+    }
     const amount = s.oneTime[l.id];
     const required = l.required;
     if (required || amount !== undefined) oneTime.push({ id: l.id, label: l.label, amount: amount ?? null, required, origin: 'user' });
@@ -507,8 +562,12 @@ export function buildModel(core: CoreData, place: Place | null, s: Scenario, opt
     recurring.push(...study.recurring);
     oneTime.push(...study.oneTime);
   }
-  const inputs: BudgetInputs = { takeHomeMonthly: s.income, savings: s.savings, recurring, oneTime };
-  return { buying: s.buying, inputs, result: computeBudget(inputs), rent, mbm, study };
+  const pay = monthlyPay(s, place?.province);
+  const inputs: BudgetInputs = { takeHomeMonthly: takeHome(pay), savings: s.savings, recurring, oneTime };
+  const result = computeBudget(inputs);
+  const later = s.payChange ? monthlyPay(s, place?.province, true) : pay;
+  const year = firstYear(result, s.buying ? 0 : rent.value ?? 0, s.rentChange, pay, later);
+  return { buying: s.buying, inputs, result, year, rent, mbm, study };
 }
 
 /** Qualifier for an observation's geography (adds the MBM basket region). */
