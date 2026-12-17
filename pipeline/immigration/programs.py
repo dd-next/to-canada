@@ -12,6 +12,8 @@ FSTP_VERIFIED_DATE = "2026-11-05"
 C = "https://www.canada.ca/en/immigration-refugees-citizenship/services"
 IC = C + "/immigrate-canada"
 
+RURAL = IC + "/rural-franco-pilots/rural-immigration-program"
+
 # The program monitor follows these same supporting pages. A readable page
 # does not validate the settlement amounts without a separate table review.
 EE_FUNDS = IC + "/express-entry/documents/proof-funds.html"
@@ -20,6 +22,7 @@ FUNDS = {
     "express-entry-fswp": EE_FUNDS,
     "express-entry-fstp": EE_FUNDS,
     "aip": IC + "/atlantic-immigration/proof-funds.html",
+    "rural-program": RURAL + "/eligibility/proof-funds.html",
     "rcip": IC + "/rural-franco-pilots/rural-immigration/eligibility/proof-funds.html",
     "fcip": IC + "/rural-franco-pilots/franco-immigration/eligibility/proof-funds.html",
 }
@@ -33,6 +36,7 @@ SOURCES = {
     "ircc-pnp-nonee": ("Provincial Nominee Program: Non-Express Entry process", "Immigration, Refugees and Citizenship Canada", IC + "/provincial-nominees/non-express-entry.html", "page dated 2026-06-05"),
     "ircc-aip": ("Atlantic Immigration Program (and how-to-immigrate page)", "Immigration, Refugees and Citizenship Canada", IC + "/atlantic-immigration.html", "page dated 2026-09-01"),
     "ircc-rural-franco": ("Rural and Francophone Community Immigration pilots (participating communities)", "Immigration, Refugees and Citizenship Canada", IC + "/rural-franco-pilots.html", "page dated 2026-11-09"),
+    "ircc-rural-program": ("Rural Community Immigration Program", "Immigration, Refugees and Citizenship Canada", RURAL + ".html", "Permanent program from January 1, 2027. Check designation with the participating community."),
     "ircc-rcip": ("Rural Community Immigration Pilot: overview and Who can apply", "Immigration, Refugees and Citizenship Canada", IC + "/rural-franco-pilots/rural-immigration.html", "Overview and eligibility pages dated 2026-11-09. The pilot closes January 1, 2027."),
     "ircc-fcip": ("Francophone Community Immigration Pilot: overview and Who can apply", "Immigration, Refugees and Citizenship Canada", IC + "/rural-franco-pilots/franco-immigration.html", "pages dated 2026-04-30 / 2025-08-13"),
     "ircc-caregivers": ("Caregivers (home care workers)", "Immigration, Refugees and Citizenship Canada", IC + "/caregivers.html", "page dated 2026-01-27"),
@@ -71,6 +75,7 @@ REVIEWED_SOURCES = {
     "ircc-pnp": "2026-12-12T08:19:36+00:00",
     "ircc-pre-arrival": "2026-12-12T08:19:36+00:00",
     "ircc-newcomer-services": "2026-12-12T08:19:37+00:00",
+    "ircc-rural-program": "2026-12-17T16:39:19+00:00",
     "ircc-rcip": "2026-12-12T08:02:38+00:00",
     "ircc-fcip": "2026-12-12T08:02:38+00:00",
     "ircc-rural-franco": "2026-12-12T08:02:42+00:00",
@@ -180,6 +185,20 @@ def build() -> list[dict]:
           links=[("Provincial employer pages via IRCC", IC + "/atlantic-immigration/how-to-immigrate/job-offer.html"),
                  ("Nova Scotia designated employers (PDF)", "https://liveinnovascotia.com/sites/default/files/2024-07/Designated_AIP_employers.pdf"),
                  ("How to immigrate (AIP)", IC + "/atlantic-immigration/how-to-immigrate.html"), ("Hire (employers)", IC + "/atlantic-immigration/hire-immigrant.html")]))
+    A(rec("rural-program", "Rural Community Immigration Program", "federal", I, "federal_economic",
+          "IRCC lists January 1, 2027 as the start of the permanent program. Check local intake and employer designation for this program separately from the pilot.",
+          "Skilled workers planning to work and settle in a participating community.",
+          "14 participating communities across NS, ON, MB, SK, AB and BC. Check the local boundaries.",
+          ["A valid offer from an employer designated for the permanent program. The employer requests a recommendation. The community reviews priority sectors and occupations and must issue a valid certificate.",
+           PILOT_EXPERIENCE, PILOT_LANGUAGE["rcip"],
+           "Canadian secondary or post-secondary credential, or a foreign equivalent with a designated assessment less than five years old when you apply.",
+           "Show settlement funds unless you already work in Canada with a valid work permit."],
+          "yes", RURAL + ".html", "ircc-rural-program", short="Rural program",
+          links=[("Who can apply", RURAL + "/eligibility.html"),
+                 ("Communities, designated employers and recommendation", RURAL + "/job-offer.html"),
+                 ("Work experience and graduate exemption", RURAL + "/eligibility/work-experience.html"),
+                 ("Language requirements", RURAL + "/eligibility/language-test.html"),
+                 ("Education", RURAL + "/eligibility/education-assessment.html")]))
     ropen = st("open", "The pilot closes January 1, 2027. With a recommendation dated December 31, 2026 or earlier, apply for permanent residence before it expires. Without one, see the permanent program opening January 1, 2027.", IC + "/rural-franco-pilots/rural-immigration.html")
     A(rec("rcip", "Rural Community Immigration Pilot (RCIP)", "federal", I, "community_pilot",
           "Permanent residence for skilled workers who want to work and settle in rural and more remote communities; communities approve (designate) employers to hire for jobs they cannot fill locally.",
@@ -376,7 +395,7 @@ def build() -> list[dict]:
     R_COMM = [("pictou", "Pictou County", "NS", [], "https://pictoucountypartnership.com/program/rural-community-immigration-pilot-rcip/"), ("north-bay", "North Bay and Area", "ON", [], "https://nbrcip.ca/"),
               ("sudbury", "Greater Sudbury", "ON", ["sudbury"], "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/"), ("timmins", "Timmins", "ON", [], "https://timminsedc.com/immigration/"),
               ("sault-ste-marie", "Sault Ste. Marie", "ON", [], "https://welcometossm.com/rcip/"), ("thunder-bay", "Thunder Bay", "ON", ["thunder-bay"], "https://gotothunderbay.ca/immigration/"),
-              ("steinbach", "Steinbach", "MB", [], "https://steinbachedc.com/rcip/"), ("altona-rhineland", "Altona/Rhineland", "MB", [], "https://ared-rpga.com/immigration/rcip/"),
+              ("steinbach", "Steinbach", "MB", [], "https://southeastmanitoba.com/rcip/"), ("altona-rhineland", "Altona/Rhineland", "MB", [], "https://ared-rpga.com/immigration/rcip/"),
               ("brandon", "Brandon", "MB", ["brandon"], "https://economicdevelopmentbrandon.com/rcip/rcip"), ("moose-jaw", "Moose Jaw", "SK", [], "https://rcip.mjchamber.com/"),
               ("claresholm", "Claresholm", "AB", [], "https://claresholm-rcip.ca/"), ("west-kootenay", "West Kootenay", "BC", [], "https://westkootenayimmigration.ca/"),
               ("north-okanagan-shuswap", "North Okanagan Shuswap", "BC", [], "https://rcipnorthokanaganshuswap.com/"), ("peace-liard", "Peace Liard", "BC", [], "https://www.nebcimmigration.ca/")]
@@ -458,6 +477,7 @@ BOUNDARIES = {
 }
 TIMMINS_LIST = "https://timminsedc.com/wp-content/uploads/2026/10/Designated-Employer-List-Timmins-Regional-RCIP-FCIP.pdf"
 EMPLOYER_LISTS = {
+    "rcip-steinbach": ("Designated employers (PDF)", "https://southeastmanitoba.com/wp-content/uploads/2026/12/RCIP-Designated-Employers-1.pdf"),
     "rcip-north-bay": ("Designated employers", "https://nbrcip.ca/designated-employers/"),
     "rcip-timmins": ("Designated employers for one or both pilots (PDF)", TIMMINS_LIST),
     "fcip-timmins": ("Designated employers for one or both pilots (PDF)", TIMMINS_LIST),
@@ -489,8 +509,13 @@ def apply_review(record):
     key = record["id"]
     if key in FUNDS:
         record.setdefault("links", []).append({"label": "Proof of funds and exemptions", "url": FUNDS[key]})
+    if key == "rural-program":
+        record["lastChecked"] = REVIEWED_SOURCES["ircc-rural-program"][:10]
     if key in REVIEWED:
         record["lastChecked"] = "2026-12-12"
+    if key == "rcip-steinbach":
+        record["lastChecked"] = "2026-12-17"
+        record["purpose"] += " Southeast Economic Development lists 2026 intake periods. Employer designation and candidate intake are separate."
     if key in LOCAL_CLOSURES:
         record["status"] = st("closed", LOCAL_CLOSURES[key], record["officialUrl"])
     if key in BOUNDARIES:

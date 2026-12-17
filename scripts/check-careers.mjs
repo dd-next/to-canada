@@ -89,7 +89,7 @@ for (const amount of [...gross, base.savings, a.income, a.balance]) assert.ok(!p
 console.log('ok offer payroll, affordability, household size and private fields');
 
 const now = Date.parse('2026-12-15T00:00:00Z');
-const posting = { employer: 'A & C', title: 'Office Manager', placeIds: ['calgary'], fields: ['project'], international: { quote: 'Apply from abroad' } };
+const posting = { retrievedAt: new Date(now).toISOString(), employer: 'A & C', title: 'Office Manager', placeIds: ['calgary'], fields: ['project'], international: { quote: 'Apply from abroad' } };
 const jobs = [posting, { ...posting, title: 'Project Manager' }, { ...posting, employer: 'B' },
   { ...posting, international: null }, { ...posting, validThrough: new Date(now).toISOString() }, { ...posting, placeIds: ['edmonton'] }];
 const groups = employerRanking(jobs, now, { area: 'calgary', international: true });

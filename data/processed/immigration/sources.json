@@ -213,6 +213,24 @@
   "status": "ok"
  },
  {
+  "id": "ircc-rural-program",
+  "title": "Rural Community Immigration Program",
+  "publisher": "Immigration, Refugees and Citizenship Canada",
+  "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program.html",
+  "downloadUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program.html",
+  "retrievedAt": "2026-12-17T16:39:19+00:00",
+  "referencePeriod": "Page(s) read on 2026-12-17",
+  "licence": "Government website content; reproduced here only as short factual paraphrases with a link to the original page",
+  "attribution": "Source: Immigration, Refugees and Citizenship Canada, https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program.html",
+  "transformations": [
+   "Text paraphrased factually; no scoring or eligibility judgement added."
+  ],
+  "notes": [
+   "Permanent program from January 1, 2027. Check designation with the participating community."
+  ],
+  "status": "ok"
+ },
+ {
   "id": "ircc-rcip",
   "title": "Rural Community Immigration Pilot: overview and Who can apply",
   "publisher": "Immigration, Refugees and Citizenship Canada",

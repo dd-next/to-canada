@@ -9,7 +9,7 @@ let checks = 0;
 const ok = (description) => { checks += 1; console.log(`ok ${description}`); };
 try {
   buildSync({ stdin: { contents: "export * from './src/components/services/filter'; export * from './src/components/immigration/programGroups';", resolveDir: process.cwd(), loader: 'ts' }, outfile: join(output, 'filters.mjs'), bundle: true, format: 'esm', platform: 'node', logLevel: 'error' });
-  const { filterServices, readServiceFilters, SERVICE_FILTER_KEYS, SERVICES_PAGE_SIZE, boundedPage, safeServiceUrl, serviceHref, PROGRAM_GROUPS, programInGroup, programGroupHref, programMatchesPlace } = await import(join(output, 'filters.mjs'));
+  const { filterServices, readServiceFilters, SERVICE_FILTER_KEYS, SERVICES_PAGE_SIZE, boundedPage, safeServiceUrl, serviceHref, PROGRAM_GROUPS, programInGroup, programGroupHref, programMatchesPlace, applyPilotClosure } = await import(join(output, 'filters.mjs'));
   const entry = (overrides = {}) => ({ id: 'federal-1', name: 'Aide à l’emploi', description: 'Employment and training information', url: 'https://example.ca/service', tags: ['newcomers', 'skills'], category: 'Employment', jurisdiction: 'Canada', level: 'Federal', type: 'Resource', state: 'current', coverage: { kind: 'national' }, ...overrides });
   const defaults = readServiceFilters(new URLSearchParams());
   const entries = [entry(), entry({ id: 'city-1', name: 'Library help', category: 'Libraries', jurisdiction: 'Smallville', level: 'Municipal', coverage: { kind: 'municipal' } }), entry({ id: 'retired-1', name: 'Former listing', state: 'retired' })];
@@ -70,6 +70,13 @@ try {
     const mapped = pilot.parentId ? pilot.placeIds : programs.filter((p) => p.parentId === pilot.id).flatMap((p) => p.placeIds);
     assert.deepEqual(matches(pilot.id), [...new Set(mapped)].sort(), pilot.id);
   }
+  const pilot = programs.find(p => p.id === 'rcip');
+  assert.equal(applyPilotClosure(pilot, '2026-12-31').status.value, 'open');
+  const closed = applyPilotClosure(pilot, '2027-01-01');
+  assert.equal(closed.status.value, 'closed');
+  assert.equal(closed.lastChecked, pilot.lastChecked);
+  assert.equal(applyPilotClosure({ ...pilot, id: 'fcip' }, '2027-01-01').status.value, 'open');
+  assert.deepEqual(matches('rural-program'), matches('rcip'));
   assert.deepEqual(matches('ab-aaip-rural-renewal'), []);
   assert.ok(matches('ab-aaip').includes('edmonton'));
   assert.ok(matches('on-oinp').includes('toronto'));

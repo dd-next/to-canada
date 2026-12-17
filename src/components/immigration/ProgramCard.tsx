@@ -51,7 +51,8 @@ export function ProgramCard({ p, parentName, placeNames }: { p: ProgramRecord; p
       </header>
       {p.status && (
         <p className={`prog__status prog__status--${p.status.value}`}>
-          <strong>{local && 'Local recommendations · '}{STATUS_LABEL[p.status.value]}</strong> as of {formatDate(p.lastChecked)}
+          <strong>{local && 'Local recommendations · '}{STATUS_LABEL[p.status.value]}</strong>
+          {p.id === 'rcip' && p.status.value === 'closed' ? ' from January 1, 2027' : ' as of ' + formatDate(p.lastChecked)}
           {p.status.note ? <>: {p.status.note}</> : null}{' '}
           <a href={p.status.sourceUrl} target="_blank" rel="noopener noreferrer" className="link">
             Status page

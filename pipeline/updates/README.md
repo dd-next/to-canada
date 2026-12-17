@@ -48,7 +48,7 @@ check time. The source status records the unsuccessful attempt and its error.
 - [PEI Expression of Interest Draws](https://www.princeedwardisland.ca/en/information/office-of-immigration/expression-of-interest-draws)
   lists actual invitation dates, business and labour/Express Entry counts, round totals
   and an optional business point threshold. Read the dated rows in the results table and
-  skip the annual total. Selection text can span multiple rows and remains on the source
+  reconcile the business, labour and overall totals before accepting a single reporting year. An inconsistent year heading, missing total or incomplete history fails only this source. The annual summary is excluded from the draw list. Selection text can span multiple rows and remains on the source
   page. An HTML challenge or a table without recognised headings fails the check even with HTTP 200.
 - The [PEI government’s RSS directory](https://www.princeedwardisland.ca/en/news/rss-feeds) lists the
   [Workforce and Advanced Learning feed](https://www.princeedwardisland.ca/en/department/news/1574/rss.xml).

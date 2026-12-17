@@ -29,7 +29,7 @@ def preview(previous, body, captured, now):
         if earlier and when <= datetime.fromisoformat(earlier):
             raise ValueError("The capture must be newer than the last verified PEI table")
     raw = body.decode("utf-8-sig")
-    rows = check_pei_dates(parse_pei(raw, reconcile=True), previous, checked)
+    rows = check_pei_dates(parse_pei(raw), previous, checked)
     page = Document(raw).root
     canonical = {link.attrs.get("href") for link in page.find("link") if link.attrs.get("rel") == "canonical"}
     canonical.update(m.attrs.get("content") for m in page.find("meta") if m.attrs.get("property") == "og:url")

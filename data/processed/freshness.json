@@ -429,6 +429,17 @@
   "lastSuccessfulCheckAt": null
  },
  {
+  "sourceId": "ircc-rural-program",
+  "title": "Rural Community Immigration Program",
+  "ourPeriod": "Page(s) read on 2026-12-17",
+  "latestPeriod": null,
+  "latestRelease": null,
+  "status": "manual_update_required",
+  "note": "No automatic release check configured. Review the publisher’s page and edition before relying on this snapshot.",
+  "checkedAt": "2026-12-17T16:44:42+00:00",
+  "lastSuccessfulCheckAt": null
+ },
+ {
   "sourceId": "ircc-settling",
   "title": "Settling in Canada (incl. Choose a city)",
   "ourPeriod": "Page(s) read on 2026-11-04",

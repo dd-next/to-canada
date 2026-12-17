@@ -1,5 +1,11 @@
 import type { Place, ProgramRecord } from '../../types/contract';
 
+/** Keep the historical check date. The announced end of the pilot does not establish local intake. */
+export function applyPilotClosure(p: ProgramRecord, today = new Date().toISOString().slice(0, 10)): ProgramRecord {
+  if (p.id !== 'rcip' || p.status?.value !== 'open' || today < '2027-01-01' || p.lastChecked >= '2027-01-01') return p;
+  return { ...p, status: { ...p.status, value: 'closed' } };
+}
+
 /** Editorial navigation over the publisher-derived program categories. */
 export const PROGRAM_GROUPS = [
   { id: '', label: 'All', categories: [] },
@@ -23,6 +29,8 @@ export function programInGroup(program: Pick<ProgramRecord, 'category'>, group: 
  */
 export function programMatchesPlace(program: ProgramRecord, place: Place): boolean {
   if (program.placeIds?.length) return program.placeIds.includes(place.id);
+  // IRCC lists the same 14 communities for the permanent route. This match is geographic only.
+  if (program.id === 'rural-program') return !!place.programTags?.includes('rcip');
   if (program.category === 'community_pilot' || program.category === 'atlantic') {
     return !program.parentId && !!place.programTags?.includes(program.id);
   }

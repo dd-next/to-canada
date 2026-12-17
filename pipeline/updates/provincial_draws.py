@@ -35,7 +35,7 @@ def _draw_rows(raw, headers):
             if not cells:
                 raise ValueError("Invitation table has a row without cells")
             found_rows = True
-            yield cells
+            yield headings, cells
     if not found_rows:
         raise ValueError("Official invitation table missing or empty")
 
@@ -50,7 +50,7 @@ def _round(source, province, url, day, description, program_ids):
 
 def parse_nl(raw):
     result = []
-    for cells in _draw_rows(raw, ("date issued", "number of itas issued", "notes")):
+    for _, cells in _draw_rows(raw, ("date issued", "number of itas issued", "notes")):
         if len(cells) != 3:
             raise ValueError("Expected three Newfoundland and Labrador invitation columns")
         issued, count, notes = map(_value, cells)
@@ -66,7 +66,7 @@ def parse_nl(raw):
     return result
 
 
-def parse_pei(raw, *, reconcile=False):
+def parse_pei(raw):
     if re.search(r"<title[^>]*>\s*(?:Radware Page|Just a moment|Access Denied)|verify (?:you are|that you are) human", raw, re.I):
         raise ValueError("PEI requires browser verification. The draw table could not be read.")
     headers = ("invitation date", "business work permit entrepreneur invitations",
@@ -74,18 +74,19 @@ def parse_pei(raw, *, reconcile=False):
                r"invitation totals(?: for [0-9]{4})?", "selection attributes")
     result = []
     dates, counts, annual = set(), [0, 0, 0], None
-    for cells in _draw_rows(raw, headers):
+    for headings, cells in _draw_rows(raw, headers):
         if _value(cells[0]).lower() == "total":
-            if reconcile:
-                if annual is not None or len(cells) not in {5, 6}:
-                    raise ValueError("Expected one PEI annual total with the original columns")
-                annual = [draw_integer(_value(cells[i])) for i in (1, 3, 4)]
+            if annual is not None or len(cells) not in {5, 6}:
+                raise ValueError("Expected one PEI annual total with the original columns")
+            annual = [draw_integer(_value(cells[i])) for i in (1, 3, 4)]
             continue
         if len(cells) not in {5, 6}:
             raise ValueError("Expected five draw columns and optional selection attributes for PEI")
         issued, business, threshold, labour, total = map(_value, cells[:5])
         day = datetime.strptime(issued, "%m/%d/%Y").date().isoformat()
         business, labour, total = map(draw_integer, (business, labour, total))
+        if " for " in headings[4] and not headings[4].endswith(day[:4]):
+            raise ValueError("PEI draw year disagrees with the invitation totals heading")
         if day in dates or annual is not None:
             raise ValueError("Repeated PEI draw date or a row after the annual total")
         dates.add(day)
@@ -102,7 +103,7 @@ def parse_pei(raw, *, reconcile=False):
                              day, description, ["pe-pnp"]))
     if not result:
         raise ValueError("PEI invitation table has no dated rounds")
-    if reconcile and (annual != counts or len({day[:4] for day in dates}) != 1):
+    if annual != counts or len({day[:4] for day in dates}) != 1:
         raise ValueError("The PEI table must contain one full year to date and matching annual totals")
     return result
 

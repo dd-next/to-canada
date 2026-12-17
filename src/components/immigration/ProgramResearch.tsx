@@ -4,7 +4,7 @@ import { useJSON } from '../../data/useJSON';
 import { formatDate, formatNumber } from '../../lib/format';
 import { checkedAt, isStale } from '../../lib/ircc';
 import { normalize, provinceName } from '../../lib/places';
-import { RURAL_TRANSITION, type Candidate } from '../../model/immigrationExplorer';
+import { RURAL_EMPLOYERS, type Candidate } from '../../model/immigrationExplorer';
 import type { Occupation, ProgramRecord } from '../../types/contract';
 import type { IRCCUpdatesFeed } from '../../types/updates';
 import { Button } from '../ui/Button';
@@ -114,8 +114,11 @@ export function ProvincialHistory({ noc, occupations }: { noc: string | null; oc
       <Search label="Filter by sector, stream or date" value={query} change={q => { setQuery(q); setLimit(6); }} />
     </div>
     {sourceId ? source && <p className="iex-note"><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
-      {' · '}Last successful check {checkedAt(source.lastSuccessfulCheckAt)}.
-      {isStale(source) && <strong> {source.status === 'failed' && 'Latest check failed. '}Recent rounds or corrections may be missing.</strong>}
+      {' · '}Last successful feed check {checkedAt(source.lastSuccessfulCheckAt)}.
+      {source.manualCheck && <> Manual review {checkedAt(source.manualCheck.capturedAt)} · {source.manualCheck.count} rounds.</>}
+      {source.status === 'failed' && <strong> {source.error?.includes('browser verification')
+        ? 'PEI requested browser verification. Showing previously verified draws.' : 'Latest check failed.'}</strong>}
+      {isStale(source) && <strong> Recent rounds or corrections may be missing.</strong>}
     </p> : local && <CitationLine source={local} label={province === 'AB' ? 'Alberta worker draws' : 'BC Skills Immigration invitations'} />}
     {data.loading ? <p role="status">Loading draw groups…</p> : data.error || !draws.length ? <p role="alert">No draw data available.</p> : <>
       <p className="iex-note" role="status">{subset.length} of {draws.length} groups · {formatDate(draws.at(-1)?.date)} – {formatDate(draws[0].date)}.
@@ -146,10 +149,10 @@ export function Employers({ programs }: { programs: ProgramRecord[] }) {
   const more = programs.flatMap(p => (p.links ?? [])
     .filter(l => /designated employers|provincial employer/i.test(l.label) && !lists.some(list => list.url === l.url))
     .map(l => ({ id: p.id, label: p.name + ' · ' + l.label, url: l.url, date: p.lastChecked })));
-  const location = (list: EmployerList) => list.program.split('-')[0].toUpperCase() + ' · ' + list.area;
+  const location = (list: EmployerList) => (list.program.startsWith('rcip-') ? 'RCIP pilot' : list.program.split('-')[0].toUpperCase()) + ' · ' + list.area;
   return <>
     <p>Designation does not promise a vacancy, a recommendation or an invitation. Check current status and apply to advertised jobs only. A past LMIA is a separate record.</p>
-    <p className="iex-note">The rural pilot closes January 1, 2027. See the <a href={RURAL_TRANSITION} target="_blank" rel="noreferrer">permanent program</a> for new applications.</p>
+    <p className="iex-note">RCIP entries below cover the pilot only. For the permanent program starting January 1, 2027, <a href={RURAL_EMPLOYERS} target="_blank" rel="noreferrer">choose one of 14 communities and verify its employer list</a>.</p>
     {directory.loading ? <p role="status">Loading employer lists…</p> : !lists.length ? <p role="alert">Employer lists unavailable.</p> : <>
       <div className="iex-pair">
         <Select label="Program and area" value={program} onChange={v => { setProgram(v); setLimit(8); }}

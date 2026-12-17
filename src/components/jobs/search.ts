@@ -38,13 +38,19 @@ const addresses = new Map(municipalities.map(({ id, name, province }) => [
   id, new Set([province, provinceName(province)].map(pr => normalize(name + ' ' + pr))),
 ]));
 
+// Mirror the pipeline retention window even if every scheduled refresh fails.
+export function listingDeadline(job: DirectoryPosting) {
+  const retention = Date.parse(job.retrievedAt) + 7 * 86_400_000;
+  return job.validThrough ? Math.min(retention, Date.parse(job.validThrough)) : retention;
+}
+
 export function isListed(job: DirectoryPosting, now: number, area?: string | null) {
+  if (!(listingDeadline(job) > now)) return false;
   const local = area && addresses.get(area);
   if (local) {
-    const matched = job.location.split(' · ').some(label => local.has(normalize(label).replace(/ canada$/, '')));
-    return matched && (!job.validThrough || Date.parse(job.validThrough) > now);
+    return job.location.split(' · ').some(label => local.has(normalize(label).replace(/ canada$/, '')));
   }
-  return (!job.validThrough || Date.parse(job.validThrough) > now) && (!area || job.placeIds.includes(area));
+  return !area || job.placeIds.includes(area);
 }
 
 /** Count only matching postings. Filtering or expiry can leave one live requisition in a group. */

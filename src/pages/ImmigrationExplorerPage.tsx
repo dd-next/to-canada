@@ -13,7 +13,7 @@ import { usePageTitle } from '../lib/hooks';
 import { CRS_RULES, EDUCATION } from '../model/crs';
 import { BENCHMARKS } from '../model/crs-language';
 import {
-  CHECKED, FUNDS, ROUTES, RURAL_TRANSITION, isRoute, outcome, pathways, proofOfFunds, readCandidate,
+  reviewedOn, FUNDS, ROUTES, RURAL_TRANSITION, isRoute, outcome, pathways, proofOfFunds, readCandidate,
   sanitizeCandidate, simplifiedAnswers, simulate, writeCandidate, type Candidate, type RouteId,
 } from '../model/immigrationExplorer';
 import type { Occupation, ProgramRecord } from '../types/contract';
@@ -32,7 +32,7 @@ type Update = (patch: Partial<Candidate>) => void;
 interface FormProps { c: Candidate; update: Update }
 
 function Profile({ c, update, occupations }: FormProps & { occupations: Loadable<Occupation[]> }) {
-  const yesNo = (field: 'partner' | 'continuous' | 'recent' | 'tradeYears' | 'tradeDocument' | 'related', label: string) =>
+  const yesNo = (field: 'partner' | 'continuous' | 'recent' | 'tradeYears' | 'tradeDocument' | 'related' | 'recommendation', label: string) =>
     <Select label={label} options={YES_NO} value={c[field] === null ? '' : c[field] ? 'yes' : 'no'}
       onChange={v => update({ [field]: v ? v === 'yes' : null })} />;
   const numeric = (field: 'english' | 'french' | 'canadianYears' | 'foreignYears' | 'age') =>
@@ -59,10 +59,15 @@ function Profile({ c, update, occupations }: FormProps & { occupations: Loadable
     {yesNo('partner', 'Accompanying spouse or partner who is not a Canadian citizen or permanent resident?')}
     <Select label="Job offer" value={c.offer ?? ''} options={[UNKNOWN,
       { value: 'none', label: 'No offer' }, { value: 'other', label: 'Other offer or designation unknown' },
-      ...['aip', 'rcip', 'fcip'].map(value => ({ value, label: 'Valid offer from a designated ' + value.toUpperCase() + ' employer' })),
-    ]} onChange={v => update({ offer: v as Candidate['offer'], offerNoc: null, authorizedJob: false, related: null, tradeDocument: null })} />
+      { value: 'rural-program', label: 'Rural program (2027) · designated employer' },
+      { value: 'rcip', label: 'Rural pilot (RCIP) · designated employer' },
+      ...['aip', 'fcip'].map(value => ({ value, label: 'Valid offer from a designated ' + value.toUpperCase() + ' employer' })),
+    ]} onChange={v => update({ offer: v as Candidate['offer'], offerNoc: null, recommendation: null, authorizedJob: false, related: null, tradeDocument: null })} />
     {c.offer && c.offer !== 'none' && <OccupationFinder {...finderProps} label="Occupation on the offer" selectedNoc={c.offerNoc}
-      onChange={offerNoc => update({ offerNoc, related: null })} hint="Pay and education rules can depend on the offered position." />}
+      onChange={offerNoc => update({ offerNoc, recommendation: null, related: null })} hint="Pay and education rules can depend on the offered position." />}
+    {c.offer === 'rural-program' && <p className="iex-note">IRCC lists January 1, 2027 as the opening date. Confirm the employer’s designation and the community’s intake for the permanent program.</p>}
+    {c.offer === 'rcip' && yesNo('recommendation', 'Unexpired pilot recommendation dated December 31, 2026 or earlier?')}
+    {c.offer === 'rural-program' && yesNo('recommendation', 'Valid recommendation certificate for the permanent rural program?')}
     {designated && yesNo('related', 'One year of related work in the past ' + (c.offer === 'aip' ? 'five' : 'three') + ' years or an eligible graduate exemption?')}
     <details className="iex-details"><summary>Confirm Express Entry work requirements</summary>
       <div className="iex-stack">
@@ -81,21 +86,21 @@ function Matches({ c, update }: FormProps) {
   return <section className="iex-stack" aria-labelledby="iex-checks">
     <h2 className="h2" id="iex-checks">Pathways to check</h2>
     <p className="iex-note">Open a row for the checks behind it. Verify official tests, duties, exceptions, admissibility and intended destination. Express Entry applicants must plan to settle outside Québec.</p>
+    <p className="iex-note">January 1, 2027 marks the switch to the <a href={RURAL_TRANSITION} target="_blank" rel="noreferrer">permanent rural program</a>. With a pilot recommendation dated December 31, 2026 or earlier, apply under the pilot before it expires. Otherwise check the new program.</p>
     <div className="iex-pathways">
       {rows.map(p => <details key={p.id} className="iex-pathway">
         <summary><span>{ROUTES[p.id]}</span><strong className={'iex-' + outcome(p)}>{verdict[outcome(p)]}</strong></summary>
         <div className="iex-stack">
           <ul className="iex-criteria">{p.criteria.map(rule => <li key={rule.rule}>
             <span><strong>{rule.met === null ? 'Verify' : rule.met ? 'Met' : 'Gap'}</strong> · {rule.rule}</span>
-            <a href={rule.source} target="_blank" rel="noreferrer">IRCC · {formatDate(CHECKED)}</a>
+            <a href={rule.source} target="_blank" rel="noreferrer">IRCC · {formatDate(reviewedOn(p.id))}</a>
           </li>)}</ul>
-          <p className="iex-note">{p.review} <a href={p.url} target="_blank" rel="noreferrer">Full rules</a> · {formatDate(CHECKED)}</p>
+          <p className="iex-note">{p.review} <a href={p.url} target="_blank" rel="noreferrer">Full rules</a> · {formatDate(reviewedOn(p.id))}</p>
           <Button size="sm" aria-pressed={c.chosen === p.id} onClick={() => update({ chosen: p.id })}>
             {c.chosen === p.id ? 'Selected for your plan' : 'Select this pathway'}</Button>
         </div>
       </details>)}
     </div>
-    <p className="iex-note">The rural pilot closes January 1, 2027. Check recommendation expiry and the <a href={RURAL_TRANSITION} target="_blank" rel="noreferrer">permanent program</a>.</p>
     <Link className="link" to="/immigration/programs">Open the full program directory</Link>
   </section>;
 }
@@ -135,7 +140,7 @@ function Funds({ c, update, selected }: FormProps & { selected: RouteId | null }
         Your Budget savings of {formatCAD(budget.savings, 2)} are {formatCAD(Math.abs(budget.savings - amount), 2)} {budget.savings >= amount ? 'above' : 'below'} the threshold.
       </p>}
       <p className="iex-note">Confirm accessible, unborrowed funds and supporting documents. Budget savings may include ineligible amounts. Settlement funds are a threshold, not an immigration fee.</p>
-      <p className="iex-note"><a href={table.url} target="_blank" rel="noreferrer">IRCC table</a> · Updated {formatDate(table.edition)} · Checked {formatDate(CHECKED)}. Verify before applying.</p>
+      <p className="iex-note"><a href={table.url} target="_blank" rel="noreferrer">IRCC table</a> · Updated {formatDate(table.edition)} · Checked {formatDate(reviewedOn(id))}. Verify before applying.</p>
       {id === 'rcip' && <p className="iex-note">Applies to the pilot only. <a href={RURAL_TRANSITION} target="_blank" rel="noreferrer">Check the 2027 transition</a>.</p>}
       <a className="link" href="#save-profile">Go to save profile ↑</a>
     </div>

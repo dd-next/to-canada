@@ -15,7 +15,7 @@ def fixture(name):
 
 
 class ProvincialDrawTests(unittest.TestCase):
-    def test_pei_uses_round_dates_and_ignores_annual_total(self):
+    def test_pei_uses_round_dates_and_excludes_annual_total(self):
         rows = parse_pei(fixture("pei-eoi.html"))
         self.assertEqual([item["publishedAt"] for item in rows],
                          ["2026-01-15", "2026-11-09", "2026-11-20"])
@@ -33,6 +33,7 @@ class ProvincialDrawTests(unittest.TestCase):
             "<td>0</td><td>-</td><td>26</td><td>26</td>",
             "<td>1</td><td>80</td><td>25</td><td>26</td>",
         )
+        raw = raw.replace("<td>0</td><td>&nbsp;</td><td>334", "<td>1</td><td>&nbsp;</td><td>333")
         description = parse_pei(raw)[0]["description"]
         self.assertIn("Labour & Express Entry: 25", description)
         self.assertIn("Minimum point threshold for business invitations: 80", description)

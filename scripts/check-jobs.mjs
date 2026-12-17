@@ -17,9 +17,14 @@ const occupations = JSON.parse(readFileSync('public/data/occupations.json', 'utf
 const occupation = (noc) => occupations.find((entry) => entry.noc === noc);
 const now = Date.parse('2026-12-11T23:57:05Z');
 const waterloo = { id: 'kitchener-waterloo' };
-const job = { title: 'Software Engineer II', employer: 'Example', location: 'Waterloo, ON', placeIds: [waterloo.id] };
+const job = { retrievedAt: new Date(now).toISOString(), title: 'Software Engineer II', employer: 'Example', location: 'Waterloo, ON', placeIds: [waterloo.id] };
 const expired = { ...job, validThrough: new Date(now).toISOString() };
 assert.equal(isListed(expired, now), false);
+const week = 7 * 86_400_000;
+assert.equal(isListed(job, now + week - 1), true);
+assert.equal(isListed(job, now + week), false);
+assert.equal(isListed({ ...job, validThrough: '2027-01-05T00:00:00Z' }, now + week, waterloo.id), false);
+assert.equal(isListed({ ...job, retrievedAt: 'unknown' }, now), false);
 const related = [{ ...job, repeatGroup: 'a' }, { ...expired, repeatGroup: 'a' }, job];
 assert.equal(possibleRepeats(related).total, 1);
 assert.equal(possibleRepeats(related).includes(job), false);

@@ -172,7 +172,13 @@ def observe_host(item):
             if not rules.can_fetch(url, UA):
                 raise Unavailable("Disallowed by robots.txt")
             time.sleep(delay)
-            result[url] = fingerprint(url, *download(url), program=url in program_urls)
+            try:
+                document = download(url)
+            except requests.Timeout:
+                # Allow one transient transport failure. Never retry a refusal or challenge.
+                time.sleep(delay)
+                document = download(url)
+            result[url] = fingerprint(url, *document, program=url in program_urls)
         except (Unavailable, requests.RequestException, ValueError) as exc:
             error = str(exc) if isinstance(exc, Unavailable) else type(exc).__name__
             result[url] = {"error": error}

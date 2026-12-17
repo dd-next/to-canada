@@ -40,7 +40,7 @@ export function programsFor(programs: ProgramRecord[], place: Place): ProgramRec
     (p) => programMatchesPlace(p, place) && (
       p.placeIds?.includes(place.id) ||
       (!p.parentId && p.jurisdiction === place.province && (p.category === 'provincial_nominee' || p.category === 'quebec')) ||
-      p.category === 'atlantic'
+      p.category === 'atlantic' || p.id === 'rural-program'
     ),
   );
   const rank = (p: ProgramRecord) => ((p.placeIds ?? []).includes(place.id) ? 0 : p.jurisdiction === place.province ? 1 : 2);

@@ -40,8 +40,8 @@ The full 43-10-0030-01 CSV is ~16 GB and 43-10-0022-01 ~20 GB uncompressed. The 
 * Fredericton: no CMA retention (new 2021 CMA; no immigrants with that intended destination in the 2018 cohort data).
 * No per-category or province-level IRCC detail beyond what the CMA table carries.
 
-## Program directory (`programs.json`, 68 records)
-Federal (Express Entry + 3 programs, PNP overview, AIP, RCIP, FCIP, physicians pathways, closed/paused programs), Quebec (PSTQ, closed PRTQ and food-processing pilot, other pilots), provincial nominee programs and major streams for AB, BC, MB, SK, ON, NB, NS, PE, NL, YT, NT, RCIP (14) and FCIP (6) communities (placeIds for Sudbury, Thunder Bay, Brandon, Kelowna), and IRCC pre-arrival/settlement links. `status` is set only where a page stated it (see `status.note`).
+## Program directory (`programs.json`, 69 records)
+Federal (Express Entry + 3 programs, PNP overview, AIP, the rural pilot and separate permanent rural program, FCIP, physicians pathways, closed/paused programs), Quebec (PSTQ, closed PRTQ and food-processing pilot, other pilots), provincial nominee programs and major streams for AB, BC, MB, SK, ON, NB, NS, PE, NL, YT, NT, RCIP (14) and FCIP (6) communities (placeIds for Sudbury, Thunder Bay, Brandon, Kelowna), and IRCC pre-arrival/settlement links. `status` is set only where a page stated it (see `status.note`).
 
 ### December 12, 2026 verification
 

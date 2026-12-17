@@ -23,6 +23,7 @@ SOURCES = {
     'bc': (BC + '/invitations-to-apply', '2026-12-10'),
     'bc-occupations': (BC + '/the-bc-provincial-nominee-program', '2026-06-17'),
     'aip-Nova': ('https://liveinnovascotia.com/sites/default/files/2024-07/Designated_AIP_employers.pdf', '2026-12-01'),
+    'rcip-steinbach-Designated': ('https://southeastmanitoba.com/wp-content/uploads/2026/12/RCIP-Designated-Employers-1.pdf', None),
     'rcip-timmins-Designated': ('https://timminsedc.com/wp-content/uploads/2026/10/Designated-Employer-List-Timmins-Regional-RCIP-FCIP.pdf', '2026-10-07'),
     'rcip-altona-rhineland-Designated': ('https://ared-rpga.com/immigration/rcip-employers/', None),
     'rcip-sault-ste-marie-Designated': ('https://welcometossm.com/designated-employers/', None),
@@ -80,16 +81,32 @@ def timmins(path):
     return grouped
 
 
+def steinbach(path):
+    pages = pdf(path).strip().split('\f')
+    require(len(pages) == 3, 'Unexpected Southeast Manitoba page count')
+    names = []
+    for i, (page, expected) in enumerate(zip(pages, (15, 23, 11))):
+        lines = [line.strip() for line in page.splitlines() if line.strip()]
+        if i == 0:
+            require(lines.pop(0) == 'List of Designated Employers:', 'Missing list heading')
+        require(len(lines) == expected + 2 and lines[-2].startswith('PO Box 4450 STN Main, Steinbach')
+                and lines[-1] == 'www.southeastmanitoba.com', 'Unexpected Southeast Manitoba layout')
+        names.extend(lines[:-2])
+    require(len(set(names)) == 49 and not any('@' in n for n in names), 'Unexpected Southeast Manitoba list')
+    return names
+
+
 def directory(raw):
     altona = [text(row) for row in html_page(raw / 'rcip-altona-rhineland-Designated').xpath('//table//tr') if text(row)]
     sault = html_page(raw / 'rcip-sault-ste-marie-Designated').xpath('//p[contains(., "ALGOMA TUBES")]')[0]
     sault = [text(row) for row in [sault] + sault.xpath('following-sibling::p') if text(row)]
-    require(len(altona) == 24 and len(sault) == 151, 'Unexpected community list')
+    require(len(altona) == 24 and len(sault) == 150, 'Unexpected community list')
     regional = timmins(raw / 'rcip-timmins-Designated')
     return [
         ('aip', 'Nova Scotia', 'aip-Nova', nova_scotia(raw / 'aip-Nova')),
         ('rcip-altona-rhineland', 'Altona / Rhineland, MB', 'rcip-altona-rhineland-Designated', altona),
         ('rcip-sault-ste-marie', 'Sault Ste. Marie, ON', 'rcip-sault-ste-marie-Designated', sault),
+        ('rcip-steinbach', 'Steinbach / Southeast Manitoba, MB', 'rcip-steinbach-Designated', steinbach(raw / 'rcip-steinbach-Designated')),
         *[(pilot.lower() + '-timmins', 'Timmins region, ON', 'rcip-timmins-Designated', names)
           for pilot, names in regional.items()],
     ]
@@ -139,19 +156,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('raw', type=Path, help='Directory of saved documents named as in SOURCES')
     parser.add_argument('--write', action='store_true', help='Write the reviewed edition instead of validating')
+    parser.add_argument('--employers-only', action='store_true', help='Process employer lists independently of provincial draws')
     args = parser.parse_args()
     raw = args.raw
 
     def metadata(key):
         url, edition = SOURCES[key]
-        return dict(url=url, edition=edition, checked=CHECKED, sha256=hashlib.sha256((raw / key).read_bytes()).hexdigest())
+        checked = '2026-12-17' if key.startswith(('rcip-', 'aip-')) else CHECKED
+        return dict(url=url, edition=edition, checked=checked, sha256=hashlib.sha256((raw / key).read_bytes()).hexdigest())
 
     employers = [dict(program=program, area=area, **metadata(key), names=names)
                  for program, area, key, names in directory(raw)]
-    rounds = [dict(province=province, **metadata(key), rows=draws(raw / key, province == 'BC'))
-              for province, key in [('AB', 'aaip'), ('BC', 'bc')]]
-    targets = dict(**metadata('bc-occupations'), groups=bc_targets(raw / 'bc-occupations'))
-    output = {'designated-employers': employers, 'provincial-draws': dict(rounds=rounds, targets=targets)}
+    output = {'designated-employers': employers}
+    if not args.employers_only:
+        rounds = [dict(province=province, **metadata(key), rows=draws(raw / key, province == 'BC'))
+                  for province, key in [('AB', 'aaip'), ('BC', 'bc')]]
+        targets = dict(**metadata('bc-occupations'), groups=bc_targets(raw / 'bc-occupations'))
+        output['provincial-draws'] = dict(rounds=rounds, targets=targets)
     for name, data in output.items():
         path = DATA / f'{name}.json'
         if args.write:

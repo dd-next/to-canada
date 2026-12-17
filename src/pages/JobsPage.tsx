@@ -29,14 +29,42 @@ const PAGE_SIZE = 20;
 
 function SourceRefresh({ sources }: Pick<JobsSnapshot, 'sources'>) {
   const all = Object.values(sources);
-  const unavailable = all.filter(source => !source.available).map(source => source.name);
+  const unavailable = all.filter(source => !source.available);
   if (!unavailable.length) return null;
 
   const widespread = unavailable.length >= all.length / 2;
   return <p role="status" className={widespread ? 'jobs__notice' : undefined}>
     {widespread && <strong>Refresh failed for {unavailable.length} of {all.length} sources. </strong>}
-    We couldn’t refresh {new Intl.ListFormat('en-CA').format(unavailable)}.
+    We couldn’t refresh {new Intl.ListFormat('en-CA').format(unavailable.map(s => s.name))}.
+    {' '}Results may be incomplete. Listings expire after seven days without verification.
   </p>;
+}
+
+function SourceCoverage({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) {
+  const counts = new Map<string, { total: number; retained: number }>();
+  for (const job of snapshot.postings) {
+    if (!isListed(job, now)) continue;
+    for (const id of job.collections) {
+      const row = counts.get(id) ?? { total: 0, retained: 0 };
+      row.total++;
+      if (job.retrievedAt !== snapshot.checkedAt) row.retained++;
+      counts.set(id, row);
+    }
+  }
+  return <>
+    <p>Counts cover all listings before filters. A posting can appear in several sources.
+      Carried-over postings expire seven days after verification or sooner if the employer sets a deadline.</p>
+    <table className="data-table jobs__coverage">
+      <thead><tr><th scope="col">Source and last read</th><th scope="col" className="n">Listed</th><th scope="col" className="n">Carried over</th></tr></thead>
+      <tbody>{Object.entries(snapshot.sources).map(([id, source]) =>
+        <tr key={id}>
+          <th scope="row"><a className="link" href={source.url}>{source.name}</a>
+            <small>{source.lastReadAt ? formatDate(source.lastReadAt) : 'No successful check'}{!source.available && ' · Refresh unavailable'}</small>
+          </th>
+          <td className="n">{counts.get(id)?.total ?? 0}</td><td className="n">{counts.get(id)?.retained ?? 0}</td>
+        </tr>)}</tbody>
+    </table>
+  </>;
 }
 
 function JobResults({ snapshot, now }: { snapshot: JobsSnapshot; now: number }) {
@@ -291,16 +319,17 @@ export default function JobsPage() {
           {feed.data.failedBoards.length} employer {feed.data.failedBoards.length === 1 ? 'board was' : 'boards were'} unavailable during this refresh. Retained listings show their last verification date.
         </p>}
         <Disclosure variant="plain" summary="Sources and coverage">
-          <p>We check job collections and employer career boards. Sources include {Object.entries(feed.data.sources).map(([id, source], i) =>
-            <span key={id}>{i > 0 && ', '}<a className="link" href={source.url}>{source.name}</a>{!source.available && ' (refresh unavailable)'}</span>)}.
-            {' '}A posting can cover multiple positions or locations. City filters use recognized place names. Additional census municipalities require an exact place and province in the posting location. “Across Canada” also includes postings without a city match.</p>
+          <SourceCoverage snapshot={feed.data} now={now} />
+          <p>A posting can cover multiple positions or locations. City filters use recognized place names. Additional census municipalities require an exact place and province in the posting location. “Across Canada” also includes postings without a city match.</p>
           <p>For historical monthly counts and downloadable records, see the <a className="link" href="https://open.canada.ca/data/en/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072">official Job Bank postings archive</a>. Its records are separate from these search results.</p>
           <p>The pay filter uses structured pay amounts published in Canadian dollars by selected employers. Other postings may list pay in their descriptions. We remove carried-over listings after seven days without verification during refreshes.</p>
           {feed.data.internationalSearch && <p>The outside-Canada filter includes postings that explicitly invite overseas applications or offer work-permit support. Open the hiring conditions on a listing to see the exact wording. Remote work and past LMIA decisions alone do not establish eligibility.</p>}
         </Disclosure>
       </div>
       {daysSinceCheck >= 2 && <p className="jobs__notice" role="status">
-        This snapshot was last checked {daysSinceCheck} days ago. Check the employer’s page for current availability.
+        This snapshot was last checked {daysSinceCheck} days ago. {daysSinceCheck >= 7
+          ? 'All listings are hidden until the next successful refresh. Check the source links above.'
+          : 'Check the employer’s page for current availability.'}
       </p>}
       <JobResults snapshot={feed.data} now={now} />
     </>}

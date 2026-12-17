@@ -176,12 +176,12 @@
     "Permanent residents"
    ],
    "programIds": [
-    "rcip"
+    "rural-program"
    ],
    "audience": "IRCC staff and stakeholders",
    "firstSeenAt": "2026-12-08T17:27:30+00:00",
    "lastCheckedAt": "2026-12-17T13:24:48+00:00",
-   "contentHash": "316d2e49a032fbd39ed4f80fde51f635744ee0550b43429cf69921d60e51f59d"
+   "contentHash": "535bf717b7fa9eaae7daa2969dea2ddefb83df4b78db7698004969dff1cde67e"
   },
   {
    "id": "nl-ita-updates:2026-12-07",
@@ -748,13 +748,13 @@
    "publishedAt": "2026-11-09T10:22:34-05:00",
    "topics": [],
    "programIds": [
-    "rcip"
+    "rural-program"
    ],
    "publicationType": "backgrounders",
    "description": "The Government of Canada recognizes that rural and remote communities face unique demographic and labour market challenges that can affect their economic growth, including population decline, an aging workforce and persistent labour shortages. To support these communities, Immigration, Refugees and Citizenship Canada launched the Rural Community Immigration Pilot in January 2025.",
    "firstSeenAt": "2026-11-09T22:29:43+00:00",
    "lastCheckedAt": "2026-11-24T10:03:46+00:00",
-   "contentHash": "1001eacd605adf17dcba374f0f542ff942830ca3d2587aaef3f74f9feb8dbc0e"
+   "contentHash": "c953467da341ca943c562de174957173d64fef7e72b5d2c5dbf5c4fbf673419a"
   },
   {
    "id": "ircc-news:9f827d45ee10512181d5",
