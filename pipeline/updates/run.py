@@ -79,7 +79,9 @@ def report_sources(states, *, warn_on_source_failure):
         if state["status"] == "failed":
             # Only controlled labels, counts and dates go into Actions commands and Markdown.
             last = state["lastSuccessfulCheckAt"] or "never"
-            message = f"{state['label']} skipped. Retained {state['count']} records. Last successful check: {last}."
+            count = state["count"]
+            unit = "record" if count == 1 else "records"
+            message = f"{state['label']} skipped. Retained {count} {unit}. Last successful check: {last}."
             skipped.append(message)
             print("  " + " ".join(state["error"].splitlines()))
             if warn_on_source_failure:
