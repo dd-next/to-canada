@@ -1,17 +1,19 @@
 """Refresh only the official immigration feeds, retaining each failed source's last entries."""
 from __future__ import annotations
 
-import json
+import argparse
 import fcntl
+import json
 import os
 import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from xml.etree.ElementTree import ParseError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common.fetch import fetch  # noqa: E402
+from common.fetch import FetchError, fetch  # noqa: E402
 from sources import SOURCES, NEWS_PAGE, PDU_ENDPOINT, ROUNDS_PAGE, NS_FEED, PEI_PAGE, PEI_NEWS_FEED, NL_PAGE
 from provincial_rss import parse_ns, parse_pei_news
 from provincial_draws import check_pei_dates, parse_pei, parse_nl
@@ -41,10 +43,12 @@ def refresh(previous, read, checked_at):
     }
     entries, states = [], []
     for source in SOURCES:
+        load = loaders[source["id"]]
         try:
-            rows = loaders[source["id"]]()
+            rows = load()
             merged, state = merge_source(previous, rows, source, checked_at)
-        except Exception as error:
+        except (FetchError, TimeoutError, ConnectionError, ValueError, KeyError, ParseError) as error:
+            # Isolate publisher outages and rejected input. Unexpected runner errors must surface.
             merged, state = merge_source(previous, [], source, checked_at, str(error) or type(error).__name__)
         entries.extend(merged)
         states.append(state)
@@ -67,7 +71,35 @@ def write_atomic(path, value):
         Path(temp).unlink(missing_ok=True)
 
 
-def refresh_locked():
+def report_sources(states, *, warn_on_source_failure):
+    skipped = []
+    for state in states:
+        print(f"{state['id']}: {state['status']}; {state['count']} records; "
+              f"{state['coverageStart']} to {state['coverageEnd']}")
+        if state["status"] == "failed":
+            # Only controlled labels, counts and dates go into Actions commands and Markdown.
+            last = state["lastSuccessfulCheckAt"] or "never"
+            count = state["count"]
+            unit = "record" if count == 1 else "records"
+            message = f"{state['label']} skipped. Retained {count} {unit}. Last successful check: {last}."
+            skipped.append(message)
+            print("  " + " ".join(state["error"].splitlines()))
+            if warn_on_source_failure:
+                print(f"::warning::{message}")
+    if not skipped:
+        return 0
+    if not warn_on_source_failure:
+        return 2
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a", encoding="utf-8") as out:
+            print(f"### Immigration updates · {len(skipped)} of {len(states)} sources skipped\n", file=out)
+            for message in skipped:
+                print(f"- {message}", file=out)
+            print("\nThe next scheduled refresh will retry these sources.", file=out)
+    return 0
+
+
+def refresh_locked(*, warn_on_source_failure):
     previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {"entries": [], "sources": []}
     if OUTPUT.exists():
         validate_feed(previous)
@@ -84,15 +116,10 @@ def refresh_locked():
 
     result = refresh(previous, read, checked_at)
     write_atomic(OUTPUT, result)
-    for state in result["sources"]:
-        print(f"{state['id']}: {state['status']}; {state['count']} records; "
-              f"{state['coverageStart']} to {state['coverageEnd']}")
-        if state.get("error"):
-            print("  " + state["error"])
-    return 2 if any(s["status"] == "failed" for s in result["sources"]) else 0
+    return report_sources(result["sources"], warn_on_source_failure=warn_on_source_failure)
 
 
-def main():
+def main(*, warn_on_source_failure=False):
     # Statistics refresh and standalone app-data builds exchange whole data
     # directories. Serialize before reading the previous feed as well as during
     # the final write, so neither stale merges nor directory swaps lose entries.
@@ -100,8 +127,12 @@ def main():
     raw.mkdir(parents=True, exist_ok=True)
     with (raw / ".publication.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return refresh_locked()
+        return refresh_locked(warn_on_source_failure=warn_on_source_failure)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--warn-on-source-failure", action="store_true",
+                        help="Report skipped feeds as warnings after a validated snapshot is saved.")
+    args = parser.parse_args()
+    raise SystemExit(main(warn_on_source_failure=args.warn_on_source_failure))

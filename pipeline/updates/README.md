@@ -10,8 +10,8 @@ python3 -I -m unittest discover -s pipeline/updates -p 'test_*.py'
 
 `run.py` checks the official federal and provincial sources below and atomically replaces
 `public/data/updates.json` after validation. It does not download statistical
-tables, regenerate city data or call an LLM. Exit `0` means every source check
-succeeded; `2` means at least one source failed. Existing records from a failed
+tables, regenerate city data or call an LLM. By default, exit `0` means every source check
+succeeded and `2` means at least one source failed. Existing records from a failed
 source remain byte-for-byte equivalent, including their last successful record
 check time. The source status records the unsuccessful attempt and its error.
 
@@ -121,8 +121,12 @@ and supports a manual trigger. Changes to the runner, adapters or workflow on
 this check. It shares the `northward-data-publication`
 concurrency group with the weekly statistical refresh. It commits the validated
 feed/source-status file and passes that exact commit SHA to the existing Pages
-workflow. A source failure is published as status with retained records, then
-reported as a failed workflow job so it is not mistaken for “no changes.”
+workflow. With `--warn-on-source-failure`, each unavailable or rejected feed
+produces a GitHub Actions warning and a summary with the retained count and last
+successful check. The next scheduled run retries every source. Even during a
+complete outage, previously validated entries remain available with their original
+dates. The workflow still fails on unexpected runner errors, invalid snapshots,
+failed tests, Git errors or deployment failures.
 
 Local runs also share `data/raw/.publication.lock` with statistical publication
 and standalone app-data builds. The updates runner acquires it before reading the previous feed
