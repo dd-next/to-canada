@@ -119,6 +119,18 @@ class Access(unittest.TestCase):
 
     @patch.object(run.time, "sleep")
     @patch.object(run, "download")
+    def test_timeout_retries_once_and_respects_host_delay(self, download, sleep):
+        policy = ("text/plain", b"User-agent: *\nCrawl-delay: 9")
+        download.side_effect = [policy, run.requests.ReadTimeout(), ("text/html", HTML)]
+        self.assertIn("sha256", run.observe([URL])[URL])
+        self.assertEqual([call.args for call in sleep.call_args_list], [(9,), (9,)])
+        download.reset_mock()
+        download.side_effect = [policy, run.requests.ConnectTimeout(), run.requests.ReadTimeout()]
+        self.assertEqual(run.observe([URL])[URL]["error"], "ReadTimeout")
+        self.assertEqual(download.call_count, 3)
+
+    @patch.object(run.time, "sleep")
+    @patch.object(run, "download")
     def test_rate_limit_stops_host(self, download, sleep):
         download.side_effect = [("text/plain", b""), run.Unavailable("HTTP 429")]
         rows = run.observe([URL, URL + "/other"])

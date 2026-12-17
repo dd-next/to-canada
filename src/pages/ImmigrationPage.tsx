@@ -4,7 +4,7 @@ import { useCore } from '../data/core';
 import { useJSON } from '../data/useJSON';
 import type { ProgramRecord } from '../types/contract';
 import { jurisdictionName, ProgramCard, STATUS_LABEL, CATEGORY_LABEL } from '../components/immigration/ProgramCard';
-import { PROGRAM_GROUPS, programGroupHref, programInGroup, programMatchesPlace } from '../components/immigration/programGroups';
+import { applyPilotClosure, PROGRAM_GROUPS, programGroupHref, programInGroup, programMatchesPlace } from '../components/immigration/programGroups';
 import { Button, ButtonLink } from '../components/ui/Button';
 import { Combobox, type ComboOption } from '../components/ui/Combobox';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -56,7 +56,7 @@ export default function ImmigrationPage() {
   const placeId = params.get('place') && core.placeById.has(params.get('place')!) ? params.get('place')! : '';
   const place = placeId ? core.placeById.get(placeId)! : null;
 
-  const all = programs.data ?? [];
+  const all = useMemo(() => programs.data?.map(p => applyPilotClosure(p)) ?? [], [programs.data]);
   const byId = useMemo(() => new Map(all.map((p) => [p.id, p])), [all]);
   const nq = normalize(q);
 

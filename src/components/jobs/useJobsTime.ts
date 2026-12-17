@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { listingDeadline } from './search';
 import type { JobsSnapshot } from '../../types/jobs';
 
 const DAY = 86_400_000;
@@ -12,8 +13,7 @@ export function useJobsTime(snapshot?: JobsSnapshot) {
     const checked = Date.parse(snapshot.checkedAt);
     let next = Number.isFinite(checked) ? checked + (Math.floor((now - checked) / DAY) + 1) * DAY : now + DAY;
     for (const job of snapshot.postings) {
-      if (!job.validThrough) continue;
-      const deadline = Date.parse(job.validThrough);
+      const deadline = listingDeadline(job);
       if (deadline > now && deadline < next) next = deadline;
     }
     const timer = window.setTimeout(() => setNow(Date.now()), Math.max(0, next - Date.now() + 1));

@@ -203,6 +203,55 @@
   ]
  },
  {
+  "id": "rural-program",
+  "name": "Rural Community Immigration Program",
+  "jurisdiction": "federal",
+  "operator": "IRCC",
+  "category": "federal_economic",
+  "purpose": "IRCC lists January 1, 2027 as the start of the permanent program. Check local intake and employer designation for this program separately from the pilot.",
+  "audience": "Skilled workers planning to work and settle in a participating community.",
+  "geography": "14 participating communities across NS, ON, MB, SK, AB and BC. Check the local boundaries.",
+  "majorConditions": [
+   "A valid offer from an employer designated for the permanent program. The employer requests a recommendation. The community reviews priority sectors and occupations and must issue a valid certificate.",
+   "Normally at least 1 year (1,560 hours) of related work experience in the past 3 years. International graduates of a public post-secondary institution in the recommending community may qualify for an exemption. Check the credential, residence, study and graduation date rules.",
+   "Approved English or French test. Minimum CLB/NCLC by job offer is 6 for TEER 0–1, 5 for TEER 2–3 and 4 for TEER 4–5.",
+   "Canadian secondary or post-secondary credential, or a foreign equivalent with a designated assessment less than five years old when you apply.",
+   "Show settlement funds unless you already work in Canada with a valid work permit."
+  ],
+  "jobOfferRequired": "yes",
+  "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program.html",
+  "lastChecked": "2026-12-17",
+  "sourceId": "ircc-rural-program",
+  "shortName": "Rural program",
+  "placeIds": [],
+  "links": [
+   {
+    "label": "Who can apply",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility.html"
+   },
+   {
+    "label": "Communities, designated employers and recommendation",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/job-offer.html"
+   },
+   {
+    "label": "Work experience and graduate exemption",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/work-experience.html"
+   },
+   {
+    "label": "Language requirements",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/language-test.html"
+   },
+   {
+    "label": "Education",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/education-assessment.html"
+   },
+   {
+    "label": "Proof of funds and exemptions",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/proof-funds.html"
+   }
+  ]
+ },
+ {
   "id": "rcip",
   "name": "Rural Community Immigration Pilot (RCIP)",
   "jurisdiction": "federal",
@@ -1440,7 +1489,7 @@
   "jurisdiction": "MB",
   "operator": "Steinbach community organization (RCIP)",
   "category": "community_pilot",
-  "purpose": "Community recommendation and employer designation for the Rural Community Immigration Pilot in Steinbach.",
+  "purpose": "Community recommendation and employer designation for the Rural Community Immigration Pilot in Steinbach. Southeast Economic Development lists 2026 intake periods. Employer designation and candidate intake are separate.",
   "audience": "Skilled workers with a job offer from a designated employer in the community.",
   "geography": "Steinbach and area (boundary map on IRCC's page).",
   "majorConditions": [
@@ -1450,12 +1499,16 @@
    "Community-specific requirements are published on the community's own website."
   ],
   "jobOfferRequired": "yes",
-  "officialUrl": "https://steinbachedc.com/rcip/",
-  "lastChecked": "2026-11-04",
+  "officialUrl": "https://southeastmanitoba.com/rcip/",
+  "lastChecked": "2026-12-17",
   "sourceId": "ircc-rural-franco",
   "parentId": "rcip",
   "placeIds": [],
   "links": [
+   {
+    "label": "Designated employers (PDF)",
+    "url": "https://southeastmanitoba.com/wp-content/uploads/2026/12/RCIP-Designated-Employers-1.pdf"
+   },
    {
     "label": "Community boundary map",
     "url": "https://www.google.com/maps/d/u/0/viewer?mid=1ytiEDNmWR4YRc-IZZjRE3uAWIKCkmRE&ll=49.36050000000005%2C-96.10829&z=10"

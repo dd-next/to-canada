@@ -1,4 +1,8 @@
 .jobs { min-width: 0; }
+.jobs__coverage { margin: var(--s-3) 0; table-layout: fixed; width: 100%; }
+.jobs__coverage th { overflow-wrap: anywhere; white-space: normal; }
+.jobs__coverage th.n { width: 23%; white-space: normal; }
+.jobs__coverage small { display: block; font-weight: 400; }
 .jobs__explore { max-width: 520px; margin: var(--s-5) 0 var(--s-2); }
 .jobs__occupation { margin: 0 0 var(--s-4); font-size: var(--fs-sm); color: var(--ink-2); }
 .jobs__occupation .link { font-weight: 600; }

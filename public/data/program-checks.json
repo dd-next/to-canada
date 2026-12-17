@@ -1,7 +1,7 @@
 {
   "https://aaip.alberta.ca/eligibility-explorer": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:04:22+00:00",
+    "checkedAt": "2026-12-17T16:49:40+00:00",
     "error": "Insufficient page text",
     "lastGood": null,
     "previous": null,
@@ -13,7 +13,8 @@
   },
   "https://ared-rpga.com/immigration/rcip-employers/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:17+00:00",
+    "checkedAt": "2026-12-17T16:51:29+00:00",
+    "error": "robots.txt: ReadTimeout",
     "lastGood": {
       "bytes": 78922,
       "checkedAt": "2026-12-16T04:02:17+00:00",
@@ -29,15 +30,15 @@
     "programIds": [
       "rcip-altona-rhineland"
     ],
-    "status": "unchanged",
+    "status": "unavailable",
     "url": "https://ared-rpga.com/immigration/rcip-employers/"
   },
   "https://ared-rpga.com/immigration/rcip/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:20+00:00",
+    "checkedAt": "2026-12-17T16:49:21+00:00",
     "lastGood": {
       "bytes": 79375,
-      "checkedAt": "2026-12-16T04:02:20+00:00",
+      "checkedAt": "2026-12-17T16:49:21+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "79252fba28e2ebe7a2ae3ef5b963449c24ed3c926ca271bd39ff80937ac4d773",
@@ -57,7 +58,7 @@
   },
   "https://claresholm-rcip.ca/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:04:26+00:00",
+    "checkedAt": "2026-12-17T16:49:25+00:00",
     "error": "robots.txt: HTTP 403",
     "lastGood": null,
     "previous": null,
@@ -69,8 +70,8 @@
   },
   "https://economicdevelopmentbrandon.com/rcip/rcip": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:04:11+00:00",
-    "error": "robots.txt: SSLError",
+    "checkedAt": "2026-12-17T16:49:36+00:00",
+    "error": "robots.txt: HTTP 503",
     "lastGood": null,
     "previous": null,
     "programIds": [
@@ -81,10 +82,10 @@
   },
   "https://gotothunderbay.ca/immigration/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:03:55+00:00",
+    "checkedAt": "2026-12-17T16:49:33+00:00",
     "lastGood": {
       "bytes": 177713,
-      "checkedAt": "2026-12-16T04:03:55+00:00",
+      "checkedAt": "2026-12-17T16:49:33+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "a1456079eb76d9bf9a3bd0f6b75dacf074d8eea66311ccc83a2862c1ade92613",
@@ -103,10 +104,10 @@
   },
   "https://immigratemanitoba.com/mpnp/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:00:07+00:00",
+    "checkedAt": "2026-12-17T16:48:00+00:00",
     "lastGood": {
-      "bytes": 169323,
-      "checkedAt": "2026-12-16T04:00:07+00:00",
+      "bytes": 174631,
+      "checkedAt": "2026-12-17T16:48:00+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "75acc2aac4906cdf43a43c8c2500f06d85fca232b4c122a9a6f9cb990968a5b6",
@@ -125,10 +126,10 @@
   },
   "https://immigratemanitoba.com/mpnp/bis/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:00:10+00:00",
+    "checkedAt": "2026-12-17T16:48:04+00:00",
     "lastGood": {
-      "bytes": 176600,
-      "checkedAt": "2026-12-16T04:00:10+00:00",
+      "bytes": 181947,
+      "checkedAt": "2026-12-17T16:48:04+00:00",
       "format": "html-text-links-v1",
       "sections": {},
       "sha256": "af29e0c658b8927eb4697ae30807e255afe186a6b136d4eec111e3ee208f43c9",
@@ -143,10 +144,10 @@
   },
   "https://immigratemanitoba.com/mpnp/ies/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:00:14+00:00",
+    "checkedAt": "2026-12-17T16:48:08+00:00",
     "lastGood": {
-      "bytes": 177431,
-      "checkedAt": "2026-12-16T04:00:14+00:00",
+      "bytes": 182827,
+      "checkedAt": "2026-12-17T16:48:08+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "b7c50414338ca19b1ac852c751845574ffaef7b04dca3a3878ced566235dc72e"
@@ -163,10 +164,10 @@
   },
   "https://immigratemanitoba.com/mpnp/skilled-worker/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:00:17+00:00",
+    "checkedAt": "2026-12-17T16:48:11+00:00",
     "lastGood": {
-      "bytes": 176471,
-      "checkedAt": "2026-12-16T04:00:17+00:00",
+      "bytes": 181803,
+      "checkedAt": "2026-12-17T16:48:11+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "b86b5bffe8b0ea38310f846fb303e2545eb769549cc481db76a7fb9dc2c40d49"
@@ -183,10 +184,10 @@
   },
   "https://inspirepeninsuleacadienne.ca/programme-pilote-immigration-communautes-francophones/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:43+00:00",
+    "checkedAt": "2026-12-17T16:48:37+00:00",
     "lastGood": {
       "bytes": 272955,
-      "checkedAt": "2026-12-16T04:02:43+00:00",
+      "checkedAt": "2026-12-17T16:48:37+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Funds": "51cecd5c73b237fe743b2189f28c61eb66eab69b0f27400253cae0622e6834cb",
@@ -206,10 +207,10 @@
   },
   "https://inspirepeninsuleacadienne.ca/wp-content/uploads/2026/11/Liste-des-employeurs-designes-PPICF-19-novembre-2026.pdf": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:47+00:00",
+    "checkedAt": "2026-12-17T16:48:41+00:00",
     "lastGood": {
       "bytes": 255524,
-      "checkedAt": "2026-12-16T04:02:47+00:00",
+      "checkedAt": "2026-12-17T16:48:41+00:00",
       "format": "pdf",
       "sha256": "0e6e0dcd3b1c283488c7d3faf912628993430c0af7d420e33ae04c9f74ab8a7c",
       "url": "https://inspirepeninsuleacadienne.ca/wp-content/uploads/2026/11/Liste-des-employeurs-designes-PPICF-19-novembre-2026.pdf"
@@ -223,10 +224,10 @@
   },
   "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:03:30+00:00",
+    "checkedAt": "2026-12-17T16:49:54+00:00",
     "lastGood": {
       "bytes": 217834,
-      "checkedAt": "2026-12-16T04:03:30+00:00",
+      "checkedAt": "2026-12-17T16:49:54+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "e6ca561164ae501723a408a2bfbd9beaae9db22ace36342c219ed54547fe395c",
@@ -248,9 +249,26 @@
     "url": "https://investsudbury.ca/why-sudbury/newcomers/rcipfcip/"
   },
   "https://ircc.canada.ca/english/newcomers/services/index.asp": {
-    "changes": [],
-    "checkedAt": "2026-12-16T04:02:26+00:00",
+    "changes": [
+      {
+        "observedAt": "2026-12-17T16:49:31+00:00",
+        "topics": []
+      }
+    ],
+    "checkedAt": "2026-12-17T16:49:31+00:00",
     "lastGood": {
+      "bytes": 57468,
+      "checkedAt": "2026-12-17T16:49:31+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Funds": "b00414b45bd013f5cfafff53e8cac44b654a0ddbb7240585403b384be74ed994",
+        "Language": "3173ca03f1fe160932ce8d62439b93750b5213e8c6fe648e268c761056a9782d",
+        "Work and occupation": "d36bc0def7d731fa784d085f013af501c0d23354cd5a789553b1d641012c781f"
+      },
+      "sha256": "b9471632a49787c094c097361b146e58f8a3ced93cd4239dd3295f1bb341a3e5",
+      "url": "https://ircc.canada.ca/english/newcomers/services/index.asp"
+    },
+    "previous": {
       "bytes": 57260,
       "checkedAt": "2026-12-16T04:02:26+00:00",
       "format": "html-text-links-v1",
@@ -262,19 +280,18 @@
       "sha256": "6f1e550ca319846116d0879988fa31cb42ff1c4c849c09014703e73702f2fd75",
       "url": "https://ircc.canada.ca/english/newcomers/services/index.asp"
     },
-    "previous": null,
     "programIds": [
       "ircc-newcomer-services"
     ],
-    "status": "unchanged",
+    "status": "changed",
     "url": "https://ircc.canada.ca/english/newcomers/services/index.asp"
   },
   "https://liveinnovascotia.com/nova-scotia-nominee-program": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:53+00:00",
+    "checkedAt": "2026-12-17T16:48:29+00:00",
     "lastGood": {
       "bytes": 39371,
-      "checkedAt": "2026-12-16T04:02:53+00:00",
+      "checkedAt": "2026-12-17T16:48:29+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "6d83e85f56a1536bacff9a0c8f3f8340163cc6e960aef7ab69a0f2c5cd84b6f1",
@@ -293,11 +310,10 @@
   },
   "https://liveinnovascotia.com/sites/default/files/2024-07/Designated_AIP_employers.pdf": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:03:02+00:00",
-    "error": "ConnectTimeout",
+    "checkedAt": "2026-12-17T16:48:33+00:00",
     "lastGood": {
       "bytes": 433699,
-      "checkedAt": "2026-12-15T09:55:02+00:00",
+      "checkedAt": "2026-12-17T16:48:33+00:00",
       "format": "pdf",
       "sha256": "9090ea018d752248438f9eac61cb1d8d4f43316dfbaf46c5eb23ebea4aeffac1",
       "url": "https://liveinnovascotia.com/sites/default/files/2024-07/Designated_AIP_employers.pdf"
@@ -306,15 +322,15 @@
     "programIds": [
       "aip"
     ],
-    "status": "unavailable",
+    "status": "unchanged",
     "url": "https://liveinnovascotia.com/sites/default/files/2024-07/Designated_AIP_employers.pdf"
   },
   "https://nbrcip.ca/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:59+00:00",
+    "checkedAt": "2026-12-17T16:48:52+00:00",
     "lastGood": {
-      "bytes": 132929,
-      "checkedAt": "2026-12-16T04:02:59+00:00",
+      "bytes": 131815,
+      "checkedAt": "2026-12-17T16:48:52+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "a67cb97a901636c2828e599d35a752d03f179e62c969880010eec72f588979f3",
@@ -332,10 +348,10 @@
   },
   "https://nbrcip.ca/designated-employers/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:03:02+00:00",
+    "checkedAt": "2026-12-17T16:48:55+00:00",
     "lastGood": {
-      "bytes": 86997,
-      "checkedAt": "2026-12-16T04:03:02+00:00",
+      "bytes": 85883,
+      "checkedAt": "2026-12-17T16:48:55+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "7e961ebc65c85eebd9dac051402a3b603c2241b45819bb1b53eea064ce48400e"
@@ -352,10 +368,10 @@
   },
   "https://pictoucountypartnership.com/program/rural-community-immigration-pilot-rcip/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:04:00+00:00",
+    "checkedAt": "2026-12-17T16:49:36+00:00",
     "lastGood": {
-      "bytes": 419797,
-      "checkedAt": "2026-12-16T04:04:00+00:00",
+      "bytes": 419800,
+      "checkedAt": "2026-12-17T16:49:36+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "cac756326e86c7c982da843a1becb255ce96996cee23acf7a18bbe18508d526d",
@@ -373,10 +389,10 @@
   },
   "https://rcip.mjchamber.com/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:31+00:00",
+    "checkedAt": "2026-12-17T16:48:45+00:00",
     "lastGood": {
       "bytes": 83774,
-      "checkedAt": "2026-12-16T04:02:31+00:00",
+      "checkedAt": "2026-12-17T16:48:45+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "1d497eec9c4ffa5ad62fb06d7abe5779413199a61e63311246df6b442df5e6ce",
@@ -395,10 +411,10 @@
   },
   "https://rcip.mjchamber.com/wp-content/uploads/2026/08/designated-employer-list-AUG-26.pdf": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:34+00:00",
+    "checkedAt": "2026-12-17T16:48:48+00:00",
     "lastGood": {
       "bytes": 72734,
-      "checkedAt": "2026-12-16T04:02:34+00:00",
+      "checkedAt": "2026-12-17T16:48:48+00:00",
       "format": "pdf",
       "sha256": "fec3c14fbea89a3ccd83716251ba9bdb87f7f648fa73642583057ca17aa50e1d",
       "url": "https://rcip.mjchamber.com/wp-content/uploads/2026/08/designated-employer-list-AUG-26.pdf"
@@ -411,9 +427,26 @@
     "url": "https://rcip.mjchamber.com/wp-content/uploads/2026/08/designated-employer-list-AUG-26.pdf"
   },
   "https://rcipnorthokanaganshuswap.com/": {
-    "changes": [],
-    "checkedAt": "2026-12-16T04:04:29+00:00",
+    "changes": [
+      {
+        "observedAt": "2026-12-17T16:49:47+00:00",
+        "topics": []
+      }
+    ],
+    "checkedAt": "2026-12-17T16:49:47+00:00",
     "lastGood": {
+      "bytes": 68020,
+      "checkedAt": "2026-12-17T16:49:47+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Intake": "2d74ad9208f21108ac174e8fed9adcfbc9120b2fe66a25204644dffafb737710",
+        "Offer and employer": "02e975eef299e53a30dbcb6f13d4585dc6f91838fd23bc171e517f87e862768a",
+        "Work and occupation": "aac83690deab215205cd809e0c74ff54aad586f40220ce684244d1a48fe672d9"
+      },
+      "sha256": "c148d119735fcbf68c2ca1e606eba2e7293b179ae312272bb65e0e95c9c5dcd5",
+      "url": "https://rcipnorthokanaganshuswap.com/"
+    },
+    "previous": {
       "bytes": 68025,
       "checkedAt": "2026-12-16T04:04:29+00:00",
       "format": "html-text-links-v1",
@@ -425,31 +458,59 @@
       "sha256": "3045bfbafd12b0d3a63c0524ae272bad9ce39d03f1117dd8b695bc1bd42db460",
       "url": "https://rcipnorthokanaganshuswap.com/"
     },
-    "previous": null,
     "programIds": [
       "rcip-north-okanagan-shuswap"
     ],
-    "status": "unchanged",
+    "status": "changed",
     "url": "https://rcipnorthokanaganshuswap.com/"
   },
-  "https://steinbachedc.com/rcip/": {
+  "https://southeastmanitoba.com/rcip/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:04:54+00:00",
-    "error": "HTTP 404",
-    "lastGood": null,
+    "checkedAt": "2026-12-17T16:48:45+00:00",
+    "lastGood": {
+      "bytes": 153185,
+      "checkedAt": "2026-12-17T16:48:45+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "08557d49f1bad70b878a2b5a7562707eb24c7765f6bd4a5701eaed0a59f2d9be",
+        "Funds": "0a514e763afe9e6090125ed46de82bfc5c650e6b406293d5859eea725ecdcc87",
+        "Intake": "c6b42856232938df7728e613a327e951a3ff21f1eefe344faa716a9f80f84956",
+        "Offer and employer": "7967278c4217534c48c5dc6c24c29b2fdf78939ccf5684d96a0502d6228ea574",
+        "Work and occupation": "7db6f5c8cfe5af779be3479ad9b5f3ad99170527ba48664267d646f34dacc234"
+      },
+      "sha256": "7628a17ffd40a5fd52dfd4c6c91e27673f34f37d51dac84305ddd32fd8adf006",
+      "url": "https://southeastmanitoba.com/rcip/"
+    },
     "previous": null,
     "programIds": [
       "rcip-steinbach"
     ],
-    "status": "unavailable",
-    "url": "https://steinbachedc.com/rcip/"
+    "status": "baseline",
+    "url": "https://southeastmanitoba.com/rcip/"
+  },
+  "https://southeastmanitoba.com/wp-content/uploads/2026/12/RCIP-Designated-Employers-1.pdf": {
+    "changes": [],
+    "checkedAt": "2026-12-17T16:48:48+00:00",
+    "lastGood": {
+      "bytes": 544619,
+      "checkedAt": "2026-12-17T16:48:48+00:00",
+      "format": "pdf",
+      "sha256": "bc6d437fdebfa0f85b0dddcfb0de878785e801df834507578aec9f288b74d125",
+      "url": "https://southeastmanitoba.com/wp-content/uploads/2026/12/RCIP-Designated-Employers-1.pdf"
+    },
+    "previous": null,
+    "programIds": [
+      "rcip-steinbach"
+    ],
+    "status": "baseline",
+    "url": "https://southeastmanitoba.com/wp-content/uploads/2026/12/RCIP-Designated-Employers-1.pdf"
   },
   "https://superioreastcfdc.ca/superioreastcfdc.ca/index.php/fcip": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:04:11+00:00",
+    "checkedAt": "2026-12-17T16:50:49+00:00",
     "lastGood": {
       "bytes": 71906,
-      "checkedAt": "2026-12-16T04:04:11+00:00",
+      "checkedAt": "2026-12-17T16:50:49+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "ea0c889a558b2343a343854fea5e741136493ee5236d1cd56115d58e65ce1ebc",
@@ -469,10 +530,10 @@
   },
   "https://timminsedc.com/immigration/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:45+00:00",
+    "checkedAt": "2026-12-17T16:48:37+00:00",
     "lastGood": {
-      "bytes": 133779,
-      "checkedAt": "2026-12-16T04:02:45+00:00",
+      "bytes": 133758,
+      "checkedAt": "2026-12-17T16:48:37+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "e0d1e16e10d500f878f63cf624fb5e074bd6f832b37c51e9d7f75d07e1fe5e48",
@@ -495,10 +556,10 @@
   },
   "https://timminsedc.com/wp-content/uploads/2026/10/Designated-Employer-List-Timmins-Regional-RCIP-FCIP.pdf": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:48+00:00",
+    "checkedAt": "2026-12-17T16:48:40+00:00",
     "lastGood": {
       "bytes": 248776,
-      "checkedAt": "2026-12-16T04:02:48+00:00",
+      "checkedAt": "2026-12-17T16:48:40+00:00",
       "format": "pdf",
       "sha256": "0f6c3053470e94748d92da1789528c77789c6d564fdd613b3c2499b33f19317d",
       "url": "https://timminsedc.com/wp-content/uploads/2026/10/Designated-Employer-List-Timmins-Regional-RCIP-FCIP.pdf"
@@ -513,7 +574,8 @@
   },
   "https://villagestpierrejolys.ca/p/francophone-communities-immigration-pilot-program": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:03:57+00:00",
+    "checkedAt": "2026-12-17T16:49:26+00:00",
+    "error": "robots.txt: HTTP 403",
     "lastGood": {
       "bytes": 121641,
       "checkedAt": "2026-12-16T04:03:57+00:00",
@@ -528,13 +590,30 @@
     "programIds": [
       "fcip-st-pierre-jolys"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://villagestpierrejolys.ca/p/francophone-communities-immigration-pilot-program"
   },
   "https://welcometossm.com/designated-employers/": {
-    "changes": [],
-    "checkedAt": "2026-12-16T04:02:38+00:00",
+    "changes": [
+      {
+        "observedAt": "2026-12-17T16:49:00+00:00",
+        "topics": []
+      }
+    ],
+    "checkedAt": "2026-12-17T16:49:00+00:00",
     "lastGood": {
+      "bytes": 113721,
+      "checkedAt": "2026-12-17T16:49:00+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "97b429b2bfde29103b75a1597a93ede708763f5c4128ee8126850ab806f1bf40",
+        "Offer and employer": "fe76bca36edb8e72a608b05284faabea4bb3cdc3ee75f741a9e70dcf135d52d3",
+        "Work and occupation": "2665beb4fdcf8e5ff6369f682df1bfceec61674a217fc7682dc93603db4d74fa"
+      },
+      "sha256": "1af7996f31b64e368b7957247f699113ffe5ac99903c78b7b8bfa870b7d7725f",
+      "url": "https://welcometossm.com/designated-employers/"
+    },
+    "previous": {
       "bytes": 113364,
       "checkedAt": "2026-12-16T04:02:38+00:00",
       "format": "html-text-links-v1",
@@ -546,19 +625,18 @@
       "sha256": "894b5104ea519eee166b3fc1e9b572a44bac8973a9e7e3b870de72718bdf5fc1",
       "url": "https://welcometossm.com/designated-employers/"
     },
-    "previous": null,
     "programIds": [
       "rcip-sault-ste-marie"
     ],
-    "status": "unchanged",
+    "status": "changed",
     "url": "https://welcometossm.com/designated-employers/"
   },
   "https://welcometossm.com/rcip/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:41+00:00",
+    "checkedAt": "2026-12-17T16:49:03+00:00",
     "lastGood": {
-      "bytes": 114886,
-      "checkedAt": "2026-12-16T04:02:41+00:00",
+      "bytes": 115269,
+      "checkedAt": "2026-12-17T16:49:03+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "adf46def6ae5ca37fc73750d5f27c4962234cde0e90dfd30518325700ce44007",
@@ -577,10 +655,10 @@
   },
   "https://westkootenayimmigration.ca/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:03:22+00:00",
+    "checkedAt": "2026-12-17T16:49:17+00:00",
     "lastGood": {
       "bytes": 105906,
-      "checkedAt": "2026-12-16T04:03:22+00:00",
+      "checkedAt": "2026-12-17T16:49:17+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "337bb20e92cabebb1eb5a88c065e7855c2db991d75fe4f5934b32dfa8c04f160",
@@ -598,10 +676,10 @@
   },
   "https://www.alberta.ca/aaip-alberta-express-entry-stream": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:37+00:00",
+    "checkedAt": "2026-12-17T16:47:59+00:00",
     "lastGood": {
-      "bytes": 46935,
-      "checkedAt": "2026-12-16T03:58:37+00:00",
+      "bytes": 47064,
+      "checkedAt": "2026-12-17T16:47:59+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "44412bb5266fac6af961373a694f01beb9f8264f1df3e2f6abf352386962396d",
@@ -620,10 +698,10 @@
   },
   "https://www.alberta.ca/aaip-alberta-express-entry-stream-eligibility": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:40+00:00",
+    "checkedAt": "2026-12-17T16:48:02+00:00",
     "lastGood": {
-      "bytes": 53394,
-      "checkedAt": "2026-12-16T03:58:40+00:00",
+      "bytes": 53499,
+      "checkedAt": "2026-12-17T16:48:02+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "dc366168d1d5db0e184b0fac31e8cff3b060f9f4da3c5d5c550b6dffb9cb94f5",
@@ -641,10 +719,10 @@
   },
   "https://www.alberta.ca/aaip-application-streams": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:43+00:00",
+    "checkedAt": "2026-12-17T16:48:06+00:00",
     "lastGood": {
-      "bytes": 49342,
-      "checkedAt": "2026-12-16T03:58:43+00:00",
+      "bytes": 49471,
+      "checkedAt": "2026-12-17T16:48:06+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "d8b0de95e71af301634cf48921859b01c7a77c5c5af4afe9bac23620483935ca",
@@ -665,10 +743,10 @@
   },
   "https://www.alberta.ca/aaip-processing-information": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:47+00:00",
+    "checkedAt": "2026-12-17T16:48:09+00:00",
     "lastGood": {
-      "bytes": 70924,
-      "checkedAt": "2026-12-16T03:58:47+00:00",
+      "bytes": 71029,
+      "checkedAt": "2026-12-17T16:48:09+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Language": "0f89a5e0a1197dfe3cd510c2ac05780819553be7083a81d7b6bed417276a6325",
@@ -691,10 +769,10 @@
   },
   "https://www.alberta.ca/aaip-rural-renewal-stream-eligibility": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:50+00:00",
+    "checkedAt": "2026-12-17T16:48:12+00:00",
     "lastGood": {
-      "bytes": 64206,
-      "checkedAt": "2026-12-16T03:58:50+00:00",
+      "bytes": 64311,
+      "checkedAt": "2026-12-17T16:48:12+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "fd8789f69d8325ba0e788667f9fe63ac9e6073eaf0312363d2f10a2bddc53a4b",
@@ -715,10 +793,10 @@
   },
   "https://www.alberta.ca/alberta-advantage-immigration-program": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:53+00:00",
+    "checkedAt": "2026-12-17T16:48:16+00:00",
     "lastGood": {
-      "bytes": 53188,
-      "checkedAt": "2026-12-16T03:58:53+00:00",
+      "bytes": 53317,
+      "checkedAt": "2026-12-17T16:48:16+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "d1395b3d0ea2cf9f0b5d44a7fd44ac474cbd6ac987efaa4f4da57310cc78789f",
@@ -737,10 +815,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/agri-food-pilot.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:57:39+00:00",
+    "checkedAt": "2026-12-17T16:47:59+00:00",
     "lastGood": {
-      "bytes": 24877,
-      "checkedAt": "2026-12-16T03:57:39+00:00",
+      "bytes": 24867,
+      "checkedAt": "2026-12-17T16:47:59+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "939172a22e6b3c87444efce840ac66b0b43d5826e20b243f0ec6c47810ab16f2",
@@ -759,10 +837,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:57:43+00:00",
+    "checkedAt": "2026-12-17T16:48:03+00:00",
     "lastGood": {
-      "bytes": 25376,
-      "checkedAt": "2026-12-16T03:57:43+00:00",
+      "bytes": 25366,
+      "checkedAt": "2026-12-17T16:48:03+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "446a295197c3dcf08325b55d6cf5d2c869c2ad153d48c9cc074de4c43422d45a"
@@ -779,10 +857,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/hire-immigrant.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:57:46+00:00",
+    "checkedAt": "2026-12-17T16:48:06+00:00",
     "lastGood": {
-      "bytes": 23293,
-      "checkedAt": "2026-12-16T03:57:46+00:00",
+      "bytes": 23283,
+      "checkedAt": "2026-12-17T16:48:06+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "1c2904ccd1aa30fae8bf39e85f217b824d08ba05a88edbe38482b38a57b23f71"
@@ -799,10 +877,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/how-to-immigrate.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:57:49+00:00",
+    "checkedAt": "2026-12-17T16:48:10+00:00",
     "lastGood": {
-      "bytes": 27626,
-      "checkedAt": "2026-12-16T03:57:49+00:00",
+      "bytes": 27616,
+      "checkedAt": "2026-12-17T16:48:10+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "8827711287b5431bdee81f01e3c2e212944b8ad7bb69b89bcaa230be64956864"
@@ -819,10 +897,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/how-to-immigrate/job-offer.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:57:53+00:00",
+    "checkedAt": "2026-12-17T16:48:13+00:00",
     "lastGood": {
-      "bytes": 26916,
-      "checkedAt": "2026-12-16T03:57:53+00:00",
+      "bytes": 26906,
+      "checkedAt": "2026-12-17T16:48:13+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "2a44342d2c0e29d4ffee5d1ba2d0317ae7d3e99c8fe368ed9beeac5615fddde9",
@@ -840,10 +918,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/proof-funds.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:57:56+00:00",
+    "checkedAt": "2026-12-17T16:48:16+00:00",
     "lastGood": {
-      "bytes": 28370,
-      "checkedAt": "2026-12-16T03:57:56+00:00",
+      "bytes": 28360,
+      "checkedAt": "2026-12-17T16:48:16+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "54b84fa3ef8ba19164963dfedffbf9ead11d6fa61e61fab1913e8a1fe93b130f",
@@ -864,10 +942,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:57:59+00:00",
+    "checkedAt": "2026-12-17T16:48:20+00:00",
     "lastGood": {
-      "bytes": 24094,
-      "checkedAt": "2026-12-16T03:57:59+00:00",
+      "bytes": 24084,
+      "checkedAt": "2026-12-17T16:48:20+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "25233b32f602e1304cb22d13d98576bf3ccbdc1a02ef5271ccb600592b00d832",
@@ -885,10 +963,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:02+00:00",
+    "checkedAt": "2026-12-17T16:48:23+00:00",
     "lastGood": {
-      "bytes": 28041,
-      "checkedAt": "2026-12-16T03:58:02+00:00",
+      "bytes": 28031,
+      "checkedAt": "2026-12-17T16:48:23+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "7d56316e04bc8e721e2e6f511f467067bb9ee0f889db7c8c756716dad4b1c01b",
@@ -909,10 +987,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:05+00:00",
+    "checkedAt": "2026-12-17T16:48:27+00:00",
     "lastGood": {
-      "bytes": 31697,
-      "checkedAt": "2026-12-16T03:58:05+00:00",
+      "bytes": 31687,
+      "checkedAt": "2026-12-17T16:48:27+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "deffa2071ad2d2caaeb732fa6f5a1a9a19b9fe380bfd13444bdad32225e2f3cd",
@@ -933,9 +1011,22 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html": {
-    "changes": [],
-    "checkedAt": "2026-12-16T03:58:08+00:00",
+    "changes": [
+      {
+        "observedAt": "2026-12-17T16:48:30+00:00",
+        "topics": []
+      }
+    ],
+    "checkedAt": "2026-12-17T16:48:30+00:00",
     "lastGood": {
+      "bytes": 34193,
+      "checkedAt": "2026-12-17T16:48:30+00:00",
+      "format": "html-text-links-v1",
+      "sections": {},
+      "sha256": "6bc80dc4f7827c23cd331275b174a699514985321703284b475b3f7cce865cbb",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html"
+    },
+    "previous": {
       "bytes": 34251,
       "checkedAt": "2026-12-16T03:58:08+00:00",
       "format": "html-text-links-v1",
@@ -943,19 +1034,18 @@
       "sha256": "f5863cb2870a2e1ca246e5e31c820d0a16091aee97d204ca031d49b266960e55",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html"
     },
-    "previous": null,
     "programIds": [
       "express-entry"
     ],
-    "status": "unchanged",
+    "status": "changed",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:11+00:00",
+    "checkedAt": "2026-12-17T16:48:33+00:00",
     "lastGood": {
-      "bytes": 33663,
-      "checkedAt": "2026-12-16T03:58:11+00:00",
+      "bytes": 33653,
+      "checkedAt": "2026-12-17T16:48:33+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "c8b24718e62a2c0b02f1ed108ff92fcf32200ca9fa1d3669f6c1ea1eae9c1b5b",
@@ -977,10 +1067,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-trades.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:15+00:00",
+    "checkedAt": "2026-12-17T16:48:37+00:00",
     "lastGood": {
-      "bytes": 39106,
-      "checkedAt": "2026-12-16T03:58:15+00:00",
+      "bytes": 39096,
+      "checkedAt": "2026-12-17T16:48:37+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "79f5f77aada6538594dfaca01b485bbcf742049fe791d80824ca203cedf3c9fb",
@@ -1001,10 +1091,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/medical-doctors.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:18+00:00",
+    "checkedAt": "2026-12-17T16:48:40+00:00",
     "lastGood": {
-      "bytes": 36545,
-      "checkedAt": "2026-12-16T03:58:18+00:00",
+      "bytes": 36535,
+      "checkedAt": "2026-12-17T16:48:40+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "18e702925d0474a45a62f75614eafb45893fd88ea37009adf3d23a9291c98f88",
@@ -1023,10 +1113,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:21+00:00",
+    "checkedAt": "2026-12-17T16:48:43+00:00",
     "lastGood": {
-      "bytes": 38019,
-      "checkedAt": "2026-12-16T03:58:21+00:00",
+      "bytes": 38009,
+      "checkedAt": "2026-12-17T16:48:43+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "5d252d3021dab7b00e4a3916f685511817af6600fac3d02d66da3ba61f4efe64",
@@ -1045,10 +1135,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees/express-entry.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:24+00:00",
+    "checkedAt": "2026-12-17T16:48:47+00:00",
     "lastGood": {
-      "bytes": 25627,
-      "checkedAt": "2026-12-16T03:58:24+00:00",
+      "bytes": 25617,
+      "checkedAt": "2026-12-17T16:48:47+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "beb67b3563c1c3b367ff192eee49da922274273bd70c52397d8472dc6497c705",
@@ -1066,10 +1156,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees/non-express-entry.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:27+00:00",
+    "checkedAt": "2026-12-17T16:48:50+00:00",
     "lastGood": {
-      "bytes": 36769,
-      "checkedAt": "2026-12-16T03:58:27+00:00",
+      "bytes": 36759,
+      "checkedAt": "2026-12-17T16:48:50+00:00",
       "format": "html-text-links-v1",
       "sections": {},
       "sha256": "3e53f6dd8396be1eb0128266634f85725bf1e37f6774a7bd959e0f6790ce649d",
@@ -1084,10 +1174,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/quebec-skilled-workers.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:30+00:00",
+    "checkedAt": "2026-12-17T16:48:53+00:00",
     "lastGood": {
-      "bytes": 23790,
-      "checkedAt": "2026-12-16T03:58:30+00:00",
+      "bytes": 23780,
+      "checkedAt": "2026-12-17T16:48:53+00:00",
       "format": "html-text-links-v1",
       "sections": {},
       "sha256": "a28781aa6126646c7bdbebca5bd1bfb8248acc8958cd1f9ca5249d93cbf19965",
@@ -1102,10 +1192,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:33+00:00",
+    "checkedAt": "2026-12-17T16:48:57+00:00",
     "lastGood": {
-      "bytes": 48211,
-      "checkedAt": "2026-12-16T03:58:33+00:00",
+      "bytes": 48201,
+      "checkedAt": "2026-12-17T16:48:57+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "001b9b423550ab5135fc71a900380c7ddf8622a6e76a62d3d9fee44a7c852fae",
@@ -1144,10 +1234,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:36+00:00",
+    "checkedAt": "2026-12-17T16:49:00+00:00",
     "lastGood": {
-      "bytes": 25486,
-      "checkedAt": "2026-12-16T03:58:36+00:00",
+      "bytes": 25476,
+      "checkedAt": "2026-12-17T16:49:00+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "c32aee9e9ce4f024a357898390a74b8e0009a5dae91203effc72c06351aaf047"
@@ -1164,10 +1254,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:40+00:00",
+    "checkedAt": "2026-12-17T16:49:03+00:00",
     "lastGood": {
-      "bytes": 26950,
-      "checkedAt": "2026-12-16T03:58:40+00:00",
+      "bytes": 26940,
+      "checkedAt": "2026-12-17T16:49:03+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "5df12e4e946e345461d567b131950b289ef6d44b73707133c1904c351b1388b5",
@@ -1188,10 +1278,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/language-test.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:43+00:00",
+    "checkedAt": "2026-12-17T16:49:07+00:00",
     "lastGood": {
-      "bytes": 39728,
-      "checkedAt": "2026-12-16T03:58:43+00:00",
+      "bytes": 39716,
+      "checkedAt": "2026-12-17T16:49:07+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "c6ca1b3bd29adf5b9063562c1ba00c0308589cff986e5d76668843c4d026c687",
@@ -1212,10 +1302,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/proof-funds.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:46+00:00",
+    "checkedAt": "2026-12-17T16:49:10+00:00",
     "lastGood": {
-      "bytes": 28308,
-      "checkedAt": "2026-12-16T03:58:46+00:00",
+      "bytes": 28298,
+      "checkedAt": "2026-12-17T16:49:10+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "4b73db384ac4742b4e385212b25f76b56b8536ef6c85266a59373a709474795b",
@@ -1236,10 +1326,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/eligibility/work-experience.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:49+00:00",
+    "checkedAt": "2026-12-17T16:49:14+00:00",
     "lastGood": {
-      "bytes": 30890,
-      "checkedAt": "2026-12-16T03:58:49+00:00",
+      "bytes": 30878,
+      "checkedAt": "2026-12-17T16:49:14+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "2a0fae98a5f55d0cefe23eb569e4ab36a8c03b05a30287d0efe36c8d4d2fe979",
@@ -1260,10 +1350,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/franco-immigration/job-offer.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:53+00:00",
+    "checkedAt": "2026-12-17T16:49:17+00:00",
     "lastGood": {
-      "bytes": 27626,
-      "checkedAt": "2026-12-16T03:58:53+00:00",
+      "bytes": 27614,
+      "checkedAt": "2026-12-17T16:49:17+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "699a4d9d265d092e6a58fa9c3811cb8ffcfedd2483c94d63cbe7c0e8b95b7308",
@@ -1281,10 +1371,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:56+00:00",
+    "checkedAt": "2026-12-17T16:49:20+00:00",
     "lastGood": {
-      "bytes": 24525,
-      "checkedAt": "2026-12-16T03:58:56+00:00",
+      "bytes": 24513,
+      "checkedAt": "2026-12-17T16:49:20+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "02f0538783acf6659f43edbb5d474d617691808b18457ffc54f16bfad1dafed4"
@@ -1294,17 +1384,159 @@
     },
     "previous": null,
     "programIds": [
-      "rcip"
+      "rcip",
+      "rural-program"
     ],
     "status": "unchanged",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program.html"
   },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility.html": {
+    "changes": [],
+    "checkedAt": "2026-12-17T16:49:24+00:00",
+    "lastGood": {
+      "bytes": 25053,
+      "checkedAt": "2026-12-17T16:49:24+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "784d9d198d0378a9ce6329df4c17b9d85182319b45716b7f459370944af2189c",
+        "Funds": "b22473837b82105558042cfa11074144a5d92dc59604f49c7e270ca0ab093632",
+        "Language": "41355d026b4fcfe919dd33a7784a469b8fb5b85f091f28335ff7acd2566393c5",
+        "Offer and employer": "9b51b972a0cfe7d64d9a65d4bb8fed138bebfa960d53654fce34bc900727c657",
+        "Work and occupation": "e2a2c2ec699b0fdc3ad592c483ffc5b0a7dcf7b7d19365b5f4d247e9dafbe4fe"
+      },
+      "sha256": "48da5932430fd74858178f0dbcdb03dea5cfe62c389358f94bd9f83c8e34622b",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility.html"
+    },
+    "previous": null,
+    "programIds": [
+      "rural-program"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility.html"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/education-assessment.html": {
+    "changes": [],
+    "checkedAt": "2026-12-17T16:49:30+00:00",
+    "lastGood": {
+      "bytes": 29239,
+      "checkedAt": "2026-12-17T16:49:30+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "2aa5b857cb3587ede1de6c3b33c73ae7552b0ce33686e391b7ab6330119c14ae",
+        "Funds": "056be12cd7a371b162bc40e7b4ed01368ffb74d02152b937a4085fa97476df5f",
+        "Language": "7d79c1d87e6d6e6180a9d053d4b0098d26c9f060aadd6851a713a66bbe321335",
+        "Offer and employer": "0d11c436e78866d174078b78841fa02aeaacc23104bf6c5dae70d20cb69601ae",
+        "Work and occupation": "849053e1006eab870aa69d19d7371df7f312aac02219605883f82411070b5706"
+      },
+      "sha256": "2e94cd84ffd4b61d0d9fa415e18bc329f460d7c837768d1c9ec7896cbc3ffd35",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/education-assessment.html"
+    },
+    "previous": null,
+    "programIds": [
+      "rural-program"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/education-assessment.html"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/language-test.html": {
+    "changes": [],
+    "checkedAt": "2026-12-17T16:49:33+00:00",
+    "lastGood": {
+      "bytes": 41300,
+      "checkedAt": "2026-12-17T16:49:33+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "fdaac0668ddc03d5766cea7d2b391acccbe28758c514e4e9ee6cd8d22c94da06",
+        "Funds": "b22473837b82105558042cfa11074144a5d92dc59604f49c7e270ca0ab093632",
+        "Language": "4f27c7ac6959ccdc1c30bc11a475f9180e8092b8c8b4eaadb382be72951ffcfa",
+        "Offer and employer": "fa13e273290f22f0e476074de7ffbc006cb5fad0bc5afb890fd394f9c9b190a2",
+        "Work and occupation": "df7c346d2d3720ed8b2c080977a27152ab88634f18d5a306b3f9d49d9c6c26fa"
+      },
+      "sha256": "605f83a921113a167f54756e15467356ac12e94df1cb4138b1750322c2f48959",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/language-test.html"
+    },
+    "previous": null,
+    "programIds": [
+      "rural-program"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/language-test.html"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/proof-funds.html": {
+    "changes": [],
+    "checkedAt": "2026-12-17T16:49:37+00:00",
+    "lastGood": {
+      "bytes": 26835,
+      "checkedAt": "2026-12-17T16:49:37+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "cbcabf38fc74133504def158fcee451939fa9566153d43089e39b3bc34fb1797",
+        "Funds": "7673e8b5064346190df6c01ac89a06730173c085f50fa6fd30edd3e9de57c19a",
+        "Language": "7d79c1d87e6d6e6180a9d053d4b0098d26c9f060aadd6851a713a66bbe321335",
+        "Offer and employer": "2e1ef618411344255a41ebf6635de1a590a69febfabd9b86e84a1da1a38e2ed1",
+        "Work and occupation": "02aee8065517416145a81d5926fd292d2f1277f1e062ba80a0edf9e51b340a02"
+      },
+      "sha256": "d69ef2f841b75955e393aa77050b96a412ac24a769dc33e04d7f25e5302571ff",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/proof-funds.html"
+    },
+    "previous": null,
+    "programIds": [
+      "rural-program"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/proof-funds.html"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/work-experience.html": {
+    "changes": [],
+    "checkedAt": "2026-12-17T16:49:40+00:00",
+    "lastGood": {
+      "bytes": 29384,
+      "checkedAt": "2026-12-17T16:49:40+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Education": "6a978647c2bf7a5a581bece3f41db69a630c41ef23579da2e4bed318f38e9f6b",
+        "Funds": "b22473837b82105558042cfa11074144a5d92dc59604f49c7e270ca0ab093632",
+        "Language": "e8baceabd48a844ff01e15c7749f5f50baae78fe7632192251a2a6a837760000",
+        "Offer and employer": "5f6e64a6dba75d7ce3084c41c28107cc240002b38249b7dc89c9de3c13482923",
+        "Work and occupation": "64caafac1873096e40d6c854402c6c539c2159943e48b3161c80e23336b63fe7"
+      },
+      "sha256": "384e1a0de60000ce70c1e8d0b10d8b3e93556c3ee6a4c7805ec9ed6e70df74d6",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/work-experience.html"
+    },
+    "previous": null,
+    "programIds": [
+      "rural-program"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/eligibility/work-experience.html"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/job-offer.html": {
+    "changes": [],
+    "checkedAt": "2026-12-17T16:49:43+00:00",
+    "lastGood": {
+      "bytes": 30232,
+      "checkedAt": "2026-12-17T16:49:43+00:00",
+      "format": "html-text-links-v1",
+      "sections": {
+        "Offer and employer": "eb90f2796fe26c346053f4d7b3b5b765525029aba26331fa18632be2ae7dc613",
+        "Work and occupation": "d878cc895c2e41b4758bb3a8bc79e44798e42393b530dbdc7c139380cbfc3c16"
+      },
+      "sha256": "805fe92aa6c09586b6a2c2aa0f2a0e4be93f2455fee1caf0db560fe9cc0e5bf0",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/job-offer.html"
+    },
+    "previous": null,
+    "programIds": [
+      "rural-program"
+    ],
+    "status": "baseline",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program/job-offer.html"
+  },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:59+00:00",
+    "checkedAt": "2026-12-17T16:49:47+00:00",
     "lastGood": {
-      "bytes": 25680,
-      "checkedAt": "2026-12-16T03:58:59+00:00",
+      "bytes": 25668,
+      "checkedAt": "2026-12-17T16:49:47+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "02f0538783acf6659f43edbb5d474d617691808b18457ffc54f16bfad1dafed4"
@@ -1321,10 +1553,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:02+00:00",
+    "checkedAt": "2026-12-17T16:49:50+00:00",
     "lastGood": {
-      "bytes": 26610,
-      "checkedAt": "2026-12-16T03:59:02+00:00",
+      "bytes": 26598,
+      "checkedAt": "2026-12-17T16:49:50+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "784d9d198d0378a9ce6329df4c17b9d85182319b45716b7f459370944af2189c",
@@ -1345,10 +1577,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/language-test.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:05+00:00",
+    "checkedAt": "2026-12-17T16:49:53+00:00",
     "lastGood": {
-      "bytes": 42785,
-      "checkedAt": "2026-12-16T03:59:05+00:00",
+      "bytes": 42773,
+      "checkedAt": "2026-12-17T16:49:53+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "fdaac0668ddc03d5766cea7d2b391acccbe28758c514e4e9ee6cd8d22c94da06",
@@ -1369,10 +1601,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/proof-funds.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:08+00:00",
+    "checkedAt": "2026-12-17T16:49:57+00:00",
     "lastGood": {
-      "bytes": 27909,
-      "checkedAt": "2026-12-16T03:59:08+00:00",
+      "bytes": 27897,
+      "checkedAt": "2026-12-17T16:49:57+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "cbcabf38fc74133504def158fcee451939fa9566153d43089e39b3bc34fb1797",
@@ -1393,10 +1625,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/work-experience.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:11+00:00",
+    "checkedAt": "2026-12-17T16:50:00+00:00",
     "lastGood": {
-      "bytes": 30838,
-      "checkedAt": "2026-12-16T03:59:11+00:00",
+      "bytes": 30826,
+      "checkedAt": "2026-12-17T16:50:00+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "6a978647c2bf7a5a581bece3f41db69a630c41ef23579da2e4bed318f38e9f6b",
@@ -1417,10 +1649,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/job-offer.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:15+00:00",
+    "checkedAt": "2026-12-17T16:50:03+00:00",
     "lastGood": {
-      "bytes": 31554,
-      "checkedAt": "2026-12-16T03:59:15+00:00",
+      "bytes": 31542,
+      "checkedAt": "2026-12-17T16:50:03+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "faf2db7f4cb89cd06d6c7a7182f1be7c08c4e59ca310a9879b3d3e7562472e22",
@@ -1438,10 +1670,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-northern-immigration-pilot.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:18+00:00",
+    "checkedAt": "2026-12-17T16:50:06+00:00",
     "lastGood": {
-      "bytes": 27504,
-      "checkedAt": "2026-12-16T03:59:18+00:00",
+      "bytes": 27492,
+      "checkedAt": "2026-12-17T16:50:06+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "d7912c95cda15043e1866d624bf8534ad297bcd6e5b699a97bc3ada1e55d23d6",
@@ -1459,10 +1691,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/self-employed.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:21+00:00",
+    "checkedAt": "2026-12-17T16:50:10+00:00",
     "lastGood": {
-      "bytes": 25342,
-      "checkedAt": "2026-12-16T03:59:21+00:00",
+      "bytes": 25330,
+      "checkedAt": "2026-12-17T16:50:10+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "7335216883099036d42eef1fe29d908643ce1d31e5f44f6a7866c968ee5f5108"
@@ -1479,10 +1711,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:24+00:00",
+    "checkedAt": "2026-12-17T16:50:13+00:00",
     "lastGood": {
-      "bytes": 22759,
-      "checkedAt": "2026-12-16T03:59:24+00:00",
+      "bytes": 22747,
+      "checkedAt": "2026-12-17T16:50:13+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "1740ad003331f2d4c8eb96be7895be532ea686a4f14ce3718fd9331e9e2a8258"
@@ -1499,10 +1731,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/tr-pr-pathway.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:27+00:00",
+    "checkedAt": "2026-12-17T16:50:16+00:00",
     "lastGood": {
-      "bytes": 26553,
-      "checkedAt": "2026-12-16T03:59:27+00:00",
+      "bytes": 26541,
+      "checkedAt": "2026-12-17T16:50:16+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "159703571655451d32aca26a33562af70ef6117acef0c19ff8ecb2284b2fc79a",
@@ -1520,10 +1752,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:30+00:00",
+    "checkedAt": "2026-12-17T16:50:20+00:00",
     "lastGood": {
-      "bytes": 50326,
-      "checkedAt": "2026-12-16T03:59:30+00:00",
+      "bytes": 50314,
+      "checkedAt": "2026-12-17T16:50:20+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "1a8f9eb8976167ecc87b69daef0341b6bc9176f1ac8a0a56994e1899182ab8b9",
@@ -1541,10 +1773,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/choose-city.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:33+00:00",
+    "checkedAt": "2026-12-17T16:50:23+00:00",
     "lastGood": {
-      "bytes": 32661,
-      "checkedAt": "2026-12-16T03:59:33+00:00",
+      "bytes": 32649,
+      "checkedAt": "2026-12-17T16:50:23+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Language": "910288969e3a11e916263b24d312de40fa26bb4a9c0555809466e110b5547251"
@@ -1560,9 +1792,22 @@
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/choose-city.html"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/newcomer-services/eligibility.html": {
-    "changes": [],
-    "checkedAt": "2026-12-16T03:59:37+00:00",
+    "changes": [
+      {
+        "observedAt": "2026-12-17T16:50:26+00:00",
+        "topics": []
+      }
+    ],
+    "checkedAt": "2026-12-17T16:50:26+00:00",
     "lastGood": {
+      "bytes": 29380,
+      "checkedAt": "2026-12-17T16:50:26+00:00",
+      "format": "html-text-links-v1",
+      "sections": {},
+      "sha256": "fef7408820756e9a34dd70fa863380028f4c5f006991d5e727645373c3d291db",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/newcomer-services/eligibility.html"
+    },
+    "previous": {
       "bytes": 29209,
       "checkedAt": "2026-12-16T03:59:37+00:00",
       "format": "html-text-links-v1",
@@ -1570,19 +1815,18 @@
       "sha256": "9b96f547e870effd7844fe8dee69e47ccadcf8d50eb38b187db77f1bae3a58e2",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/newcomer-services/eligibility.html"
     },
-    "previous": null,
     "programIds": [
       "ircc-newcomer-services"
     ],
-    "status": "unchanged",
+    "status": "changed",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/newcomer-services/eligibility.html"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/pre-arrival-services.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:40+00:00",
+    "checkedAt": "2026-12-17T16:50:30+00:00",
     "lastGood": {
-      "bytes": 21739,
-      "checkedAt": "2026-12-16T03:59:40+00:00",
+      "bytes": 21729,
+      "checkedAt": "2026-12-17T16:50:30+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "a139e7713adba4165c02ad572d3ab6be0512bec50951e62d8cbdf1791d2386c5"
@@ -1599,10 +1843,10 @@
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/pre-arrival-services/eligibility.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:43+00:00",
+    "checkedAt": "2026-12-17T16:50:33+00:00",
     "lastGood": {
-      "bytes": 22028,
-      "checkedAt": "2026-12-16T03:59:43+00:00",
+      "bytes": 22016,
+      "checkedAt": "2026-12-17T16:50:33+00:00",
       "format": "html-text-links-v1",
       "sections": {},
       "sha256": "d47d6a6845d90bb5e0270591134af4a7a007b82798c320e8309b0a38a3f492b0",
@@ -1617,7 +1861,8 @@
   },
   "https://www.gnb.ca/en/topic/family-home-community/immigration/provincial-nominee-program.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:02+00:00",
+    "checkedAt": "2026-12-17T16:48:16+00:00",
+    "error": "robots.txt: HTTP 403",
     "lastGood": {
       "bytes": 72389,
       "checkedAt": "2026-12-16T04:02:02+00:00",
@@ -1635,12 +1880,13 @@
     "programIds": [
       "nb-pnp"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.gnb.ca/en/topic/family-home-community/immigration/provincial-nominee-program.html"
   },
   "https://www.gnb.ca/en/topic/family-home-community/immigration/provincial-nominee-program/express-entry-stream.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:06+00:00",
+    "checkedAt": "2026-12-17T16:48:16+00:00",
+    "error": "robots.txt: HTTP 403",
     "lastGood": {
       "bytes": 48055,
       "checkedAt": "2026-12-16T04:02:06+00:00",
@@ -1659,12 +1905,13 @@
     "programIds": [
       "nb-express-entry"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.gnb.ca/en/topic/family-home-community/immigration/provincial-nominee-program/express-entry-stream.html"
   },
   "https://www.gnb.ca/en/topic/family-home-community/immigration/provincial-nominee-program/skilled-worker-stream.html": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:09+00:00",
+    "checkedAt": "2026-12-17T16:48:16+00:00",
+    "error": "robots.txt: HTTP 403",
     "lastGood": {
       "bytes": 47122,
       "checkedAt": "2026-12-16T04:02:09+00:00",
@@ -1682,15 +1929,15 @@
     "programIds": [
       "nb-skilled-worker"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.gnb.ca/en/topic/family-home-community/immigration/provincial-nominee-program/skilled-worker-stream.html"
   },
   "https://www.gov.nl.ca/immigration/immigrating-to-newfoundland-and-labrador/provincial-nominee-program/applicants/skilled-worker/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:01:50+00:00",
+    "checkedAt": "2026-12-17T16:49:09+00:00",
     "lastGood": {
       "bytes": 76590,
-      "checkedAt": "2026-12-16T04:01:50+00:00",
+      "checkedAt": "2026-12-17T16:49:09+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Funds": "aba8979c47525efb427fd19d66b1e80327525d18c84d1f5849a1d8d88d6813d8",
@@ -1711,10 +1958,10 @@
   },
   "https://www.gov.nl.ca/immigration/immigrating-to-newfoundland-and-labrador/provincial-nominee-program/overview/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:01:55+00:00",
+    "checkedAt": "2026-12-17T16:49:13+00:00",
     "lastGood": {
       "bytes": 72524,
-      "checkedAt": "2026-12-16T04:01:55+00:00",
+      "checkedAt": "2026-12-17T16:49:13+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Language": "f8e4375a226da5dcd0241a6cf5dfe4901ce246540affd9d8b067c0b2eaa088bf",
@@ -1732,10 +1979,10 @@
   },
   "https://www.immigratenwt.ca/immigrate-here": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:04:19+00:00",
+    "checkedAt": "2026-12-17T16:49:45+00:00",
     "lastGood": {
       "bytes": 28038,
-      "checkedAt": "2026-12-16T04:04:19+00:00",
+      "checkedAt": "2026-12-17T16:49:45+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Intake": "da2948ac76a50442c684301d7148b6b1f48fc0ac61be5ced41d77a624a023335",
@@ -1748,15 +1995,15 @@
     "programIds": [
       "nt-nwtnp"
     ],
-    "status": "baseline",
+    "status": "unchanged",
     "url": "https://www.immigratenwt.ca/immigrate-here"
   },
   "https://www.nebcimmigration.ca/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:04:25+00:00",
+    "checkedAt": "2026-12-17T16:49:50+00:00",
     "lastGood": {
-      "bytes": 1048169,
-      "checkedAt": "2026-12-16T04:04:25+00:00",
+      "bytes": 1046906,
+      "checkedAt": "2026-12-17T16:49:50+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Offer and employer": "45339a5f90233c8ea7aa0ffc46e56a65f4c69ce698243bb2a00c8b38cc0c8aad"
@@ -1773,7 +2020,8 @@
   },
   "https://www.ontario.ca/page/invitations-apply-oinp": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:46+00:00",
+    "checkedAt": "2026-12-17T16:48:16+00:00",
+    "error": "robots.txt: HTTP 403",
     "lastGood": {
       "bytes": 187471,
       "checkedAt": "2026-12-16T03:59:46+00:00",
@@ -1790,12 +2038,13 @@
     "programIds": [
       "on-oinp"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.ontario.ca/page/invitations-apply-oinp"
   },
   "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:49+00:00",
+    "checkedAt": "2026-12-17T16:48:16+00:00",
+    "error": "robots.txt: HTTP 403",
     "lastGood": {
       "bytes": 100740,
       "checkedAt": "2026-12-16T03:59:49+00:00",
@@ -1814,12 +2063,13 @@
       "on-oinp-previous-streams",
       "on-oinp-workforce-priority"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp"
   },
   "https://www.ontario.ca/page/ontario-immigrant-nominee-program-streams": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:53+00:00",
+    "checkedAt": "2026-12-17T16:48:16+00:00",
+    "error": "robots.txt: HTTP 403",
     "lastGood": {
       "bytes": 100510,
       "checkedAt": "2026-12-16T03:59:53+00:00",
@@ -1839,12 +2089,13 @@
       "on-oinp",
       "on-oinp-previous-streams"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.ontario.ca/page/ontario-immigrant-nominee-program-streams"
   },
   "https://www.ontario.ca/page/ontario-workforce-priority-stream": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:56+00:00",
+    "checkedAt": "2026-12-17T16:48:16+00:00",
+    "error": "robots.txt: HTTP 403",
     "lastGood": {
       "bytes": 176045,
       "checkedAt": "2026-12-16T03:59:56+00:00",
@@ -1864,13 +2115,13 @@
     "programIds": [
       "on-oinp-workforce-priority"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.ontario.ca/page/ontario-workforce-priority-stream"
   },
   "https://www.princeedwardisland.ca/en/topic/immigrate-to-pei-as-a-worker": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:02:46+00:00",
-    "error": "Skipped after host refusal",
+    "checkedAt": "2026-12-17T16:49:26+00:00",
+    "error": "Possible challenge, login or error page",
     "lastGood": null,
     "previous": null,
     "programIds": [
@@ -1881,7 +2132,8 @@
   },
   "https://www.quebec.ca/en/immigration/permanent/skilled-workers": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:09+00:00",
+    "checkedAt": "2026-12-17T16:47:56+00:00",
+    "error": "robots.txt: HTTP 405",
     "lastGood": {
       "bytes": 25851,
       "checkedAt": "2026-12-16T03:58:09+00:00",
@@ -1896,12 +2148,13 @@
     "programIds": [
       "qc-other-pilots"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.quebec.ca/en/immigration/permanent/skilled-workers"
   },
   "https://www.quebec.ca/en/immigration/permanent/skilled-workers/food-processing": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:12+00:00",
+    "checkedAt": "2026-12-17T16:47:56+00:00",
+    "error": "robots.txt: HTTP 405",
     "lastGood": {
       "bytes": 22865,
       "checkedAt": "2026-12-16T03:58:12+00:00",
@@ -1914,12 +2167,13 @@
     "programIds": [
       "qc-food-processing-pilot"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.quebec.ca/en/immigration/permanent/skilled-workers/food-processing"
   },
   "https://www.quebec.ca/en/immigration/permanent/skilled-workers/regular-skilled-worker-program": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:15+00:00",
+    "checkedAt": "2026-12-17T16:47:56+00:00",
+    "error": "robots.txt: HTTP 405",
     "lastGood": {
       "bytes": 24138,
       "checkedAt": "2026-12-16T03:58:15+00:00",
@@ -1932,12 +2186,13 @@
     "programIds": [
       "qc-prtq"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.quebec.ca/en/immigration/permanent/skilled-workers/regular-skilled-worker-program"
   },
   "https://www.quebec.ca/en/immigration/permanent/skilled-workers/skilled-worker-selection-program": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:18+00:00",
+    "checkedAt": "2026-12-17T16:47:56+00:00",
+    "error": "robots.txt: HTTP 405",
     "lastGood": {
       "bytes": 29845,
       "checkedAt": "2026-12-16T03:58:18+00:00",
@@ -1950,12 +2205,13 @@
     "programIds": [
       "qc-pstq"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.quebec.ca/en/immigration/permanent/skilled-workers/skilled-worker-selection-program"
   },
   "https://www.quebec.ca/en/immigration/permanent/skilled-workers/skilled-worker-selection-program/requirements": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:21+00:00",
+    "checkedAt": "2026-12-17T16:47:56+00:00",
+    "error": "robots.txt: HTTP 405",
     "lastGood": {
       "bytes": 91782,
       "checkedAt": "2026-12-16T03:58:21+00:00",
@@ -1974,12 +2230,13 @@
     "programIds": [
       "qc-pstq"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.quebec.ca/en/immigration/permanent/skilled-workers/skilled-worker-selection-program/requirements"
   },
   "https://www.quebec.ca/en/immigration/settle-and-integrate-in-quebec": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:24+00:00",
+    "checkedAt": "2026-12-17T16:47:56+00:00",
+    "error": "robots.txt: HTTP 405",
     "lastGood": {
       "bytes": 95651,
       "checkedAt": "2026-12-16T03:58:24+00:00",
@@ -2000,12 +2257,13 @@
       "ircc-newcomer-services",
       "ircc-settling-in-canada"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.quebec.ca/en/immigration/settle-and-integrate-in-quebec"
   },
   "https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:31+00:00",
+    "checkedAt": "2026-12-17T16:47:56+00:00",
+    "error": "robots.txt: HTTP 405",
     "lastGood": {
       "bytes": 27002,
       "checkedAt": "2026-12-16T03:58:31+00:00",
@@ -2020,12 +2278,13 @@
     "programIds": [
       "qc-peq"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise"
   },
   "https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise/conditions-selection": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:34+00:00",
+    "checkedAt": "2026-12-17T16:47:56+00:00",
+    "error": "robots.txt: HTTP 405",
     "lastGood": {
       "bytes": 59703,
       "checkedAt": "2026-12-16T03:58:34+00:00",
@@ -2040,15 +2299,15 @@
     "programIds": [
       "qc-peq"
     ],
-    "status": "baseline",
+    "status": "unavailable",
     "url": "https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise/conditions-selection"
   },
   "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:29+00:00",
+    "checkedAt": "2026-12-17T16:48:15+00:00",
     "lastGood": {
       "bytes": 50603,
-      "checkedAt": "2026-12-16T03:59:29+00:00",
+      "checkedAt": "2026-12-17T16:48:15+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Language": "0e0d4ec25a4043ad1026c3c8ff2ad634da728c88cbb20db0e1fd07a7c5c30bda"
@@ -2065,10 +2324,10 @@
   },
   "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/browse-sinp-programs": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:32+00:00",
+    "checkedAt": "2026-12-17T16:48:18+00:00",
     "lastGood": {
       "bytes": 49067,
-      "checkedAt": "2026-12-16T03:59:32+00:00",
+      "checkedAt": "2026-12-17T16:48:18+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Language": "958d31e7ceff069e4d31e5b346504d19181c4c2afce5b53337aade2e637aa404",
@@ -2086,10 +2345,10 @@
   },
   "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/browse-sinp-programs/entrepreneur/entrepreneur-eoi-system": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:36+00:00",
+    "checkedAt": "2026-12-17T16:48:22+00:00",
     "lastGood": {
       "bytes": 58597,
-      "checkedAt": "2026-12-16T03:59:36+00:00",
+      "checkedAt": "2026-12-17T16:48:22+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Funds": "e4f2285ceb2b6a7a54333c223e1d52ec137062dee34e3b4a99c16991836f714f",
@@ -2108,10 +2367,10 @@
   },
   "https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/browse-sinp-programs/farm-owner-and-operator/applicants-farm-owners-and-operators": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:59:39+00:00",
+    "checkedAt": "2026-12-17T16:48:25+00:00",
     "lastGood": {
       "bytes": 80454,
-      "checkedAt": "2026-12-16T03:59:39+00:00",
+      "checkedAt": "2026-12-17T16:48:25+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "6f0155f6e73669ee1e7b2d3d6eadb4e0c544254cb9e15fc9ffa3cad457dc5500",
@@ -2132,10 +2391,10 @@
   },
   "https://www.sdecb.com/en/pilot-program/": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:04:52+00:00",
+    "checkedAt": "2026-12-17T16:49:25+00:00",
     "lastGood": {
-      "bytes": 366057,
-      "checkedAt": "2026-12-16T04:04:52+00:00",
+      "bytes": 364943,
+      "checkedAt": "2026-12-17T16:49:25+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "9cd9cf4d6743dc6a2545dc09cfb4efdd92fbcac3de135a5f63566bd2a6341033",
@@ -2161,10 +2420,10 @@
         "topics": []
       }
     ],
-    "checkedAt": "2026-12-16T04:00:25+00:00",
+    "checkedAt": "2026-12-17T16:48:21+00:00",
     "lastGood": {
-      "bytes": 123806,
-      "checkedAt": "2026-12-16T04:00:25+00:00",
+      "bytes": 123599,
+      "checkedAt": "2026-12-17T16:48:21+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "8f6e3ab2e904360807e56df2a4e017916b42fa2d6467024af104880e4a73c85d",
@@ -2189,15 +2448,15 @@
     "programIds": [
       "bc-pnp"
     ],
-    "status": "changed",
+    "status": "unchanged",
     "url": "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/invitations-to-apply"
   },
   "https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/the-bc-provincial-nominee-program": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:00:29+00:00",
+    "checkedAt": "2026-12-17T16:48:25+00:00",
     "lastGood": {
-      "bytes": 84965,
-      "checkedAt": "2026-12-16T04:00:29+00:00",
+      "bytes": 84758,
+      "checkedAt": "2026-12-17T16:48:25+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "7bc9e8f6c5e87c31123bca7b26a8f7cc4ab7b8ec89b9e67074ed44cb34abc6c4",
@@ -2217,10 +2476,10 @@
   },
   "https://www.welcomebc.ca/immigrate-to-b-c/for-workers": {
     "changes": [],
-    "checkedAt": "2026-12-16T04:00:32+00:00",
+    "checkedAt": "2026-12-17T16:48:29+00:00",
     "lastGood": {
-      "bytes": 89837,
-      "checkedAt": "2026-12-16T04:00:32+00:00",
+      "bytes": 89630,
+      "checkedAt": "2026-12-17T16:48:29+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "5e38054d71ed4765ebd1f663d771a5a12f70796db8b63c348d6715996b24c22a",
@@ -2243,11 +2502,10 @@
   },
   "https://yukon.ca/en/immigration/apply-immigrate-yukon/immigrate-yukon": {
     "changes": [],
-    "checkedAt": "2026-12-16T03:58:34+00:00",
-    "error": "robots.txt: HTTP 403",
+    "checkedAt": "2026-12-17T16:49:21+00:00",
     "lastGood": {
-      "bytes": 67141,
-      "checkedAt": "2026-12-15T09:55:29+00:00",
+      "bytes": 67142,
+      "checkedAt": "2026-12-17T16:49:21+00:00",
       "format": "html-text-links-v1",
       "sections": {
         "Education": "caeb035ee86efd13e6e02d665b55e193a68cf8cbe05caeb1504c8847f85249d1",
@@ -2263,7 +2521,7 @@
     "programIds": [
       "yt-ynp"
     ],
-    "status": "unavailable",
+    "status": "unchanged",
     "url": "https://yukon.ca/en/immigration/apply-immigrate-yukon/immigrate-yukon"
   }
 }

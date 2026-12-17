@@ -41,10 +41,18 @@ assert.equal(result('aip', offer), 'gap');
 assert.equal(result('aip', { ...offer, offerNoc: '42202' }), 'aligned');
 assert.equal(result('aip', { ...offer, offerNoc: '65201' }), 'gap');
 assert.equal(result('rcip', { ...offer, offer: 'rcip' }), 'gap');
-assert.equal(result('rcip', { ...offer, offer: 'rcip', english: 6 }), 'aligned');
+for (const id of ['rcip', 'rural-program']) {
+  const rural = { ...offer, offer: id, english: 6 };
+  assert.equal(result(id, rural), 'unknown');
+  assert.equal(result(id, { ...rural, recommendation: false }), 'gap');
+  assert.equal(result(id, { ...rural, recommendation: true }), 'aligned');
+  assert.equal(result(id === 'rcip' ? 'rural-program' : 'rcip', { ...rural, recommendation: true }), 'gap');
+}
+assert.match(FUNDS['rural-program'].url, /rural-immigration-program\/eligibility/);
+assert.equal(sanitizeCandidate({ recommendation: true, offer: 'other' }).recommendation, null);
 assert.equal(result('fcip', { ...offer, offer: 'fcip' }), 'gap');
 assert.equal(result('fcip', { ...offer, offer: 'fcip', french: 5 }), 'aligned');
-console.log('ok · Six federal pathways, missing criteria, NOC exceptions and distinct offer rules');
+console.log('ok · Seven federal pathways, missing criteria, NOC exceptions and distinct offer rules');
 
 const tables = {
   ee: [15263, 19001, 23360, 28362, 32168, 36280, 40392, 44504, 48616],
@@ -110,13 +118,16 @@ function citation(data) {
   assert.ok(data.checked && (!data.edition || data.edition <= data.checked));
 }
 const directory = load('designated-employers');
-assert.deepEqual(directory.map(d => d.names.length), [1589, 24, 151, 166, 38]);
+assert.deepEqual(directory.map(d => d.names.length), [1589, 24, 150, 49, 166, 38]);
 for (const list of directory) {
   citation(list);
   assert.ok(programs.get(list.program)?.links.some(l => l.url === list.url));
   assert.equal(new Set(list.names).size, list.names.length);
   assert.ok(list.names.every(name => name.trim() && !name.includes('P a g e')));
 }
+const southeast = directory.find(list => list.program === 'rcip-steinbach');
+assert.ok(['1st Choice Convenience', 'HyLife Ltd.', 'WS Steel'].every(n => southeast.names.includes(n)));
+assert.ok(!southeast.names.some(n => /@|PO Box|www\./.test(n)));
 const rural = directory.find(list => list.program === 'rcip-timmins');
 const french = directory.find(list => list.program === 'fcip-timmins');
 assert.ok(rural.names.includes('Extendicare (Timmins)') && french.names.includes('Extendicare (Timmins)'));
@@ -141,4 +152,4 @@ const codes = Object.values(targets.groups).flat();
 assert.equal(new Set(codes).size, 45);
 assert.ok(codes.every(code => occupations.has(code)));
 assert.deepEqual(targets.groups.Childcare, ['42202']);
-console.log('ok · 1,968 employer listings, 153 worker draw groups and 45 priority NOCs');
+console.log('ok · 2,016 employer listings, 153 worker draw groups and 45 priority NOCs');

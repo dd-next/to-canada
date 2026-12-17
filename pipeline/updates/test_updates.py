@@ -40,6 +40,12 @@ class IRCCUpdatesTests(unittest.TestCase):
         self.inputs = source_inputs()
         self.feed = refresh({"entries": [], "sources": []}, self.inputs.__getitem__, NOW)
 
+    def test_rural_program_and_pilot_are_distinct(self):
+        from ingest import related
+        self.assertEqual(related("Overview of the Rural Community Immigration Program"), ["rural-program"])
+        self.assertEqual(related("Rural Community Immigration Pilot (RCIP)"), ["rcip"])
+        self.assertEqual(related("Rural community immigration"), [])
+
     def test_real_news_publication_dates_and_publisher_teaser(self):
         rows = parse_news(fixture("news.json"))
         self.assertEqual(len(rows), 4)

@@ -8,19 +8,23 @@ const PILOTS = IRCC + '/rural-franco-pilots';
 const RCIP = PILOTS + '/rural-immigration/eligibility';
 const FCIP = PILOTS + '/franco-immigration/eligibility';
 export const CHECKED = '2026-12-15';
-export const RURAL_TRANSITION = PILOTS + '/rural-immigration-program.html';
+const RURAL = PILOTS + '/rural-immigration-program';
+export const RURAL_TRANSITION = RURAL + '.html';
+export const RURAL_EMPLOYERS = RURAL + '/job-offer.html';
+export const reviewedOn = (id: RouteId) => id === 'rural-program' ? '2026-12-17' : CHECKED;
 export const ROUTES = {
   'express-entry-fswp': 'Federal Skilled Worker Program',
   'express-entry-cec': 'Canadian Experience Class',
   'express-entry-fstp': 'Federal Skilled Trades Program',
   aip: 'Atlantic Immigration Program',
+  'rural-program': 'Rural Community Immigration Program · 2027',
   rcip: 'Rural Community Immigration Pilot',
   fcip: 'Francophone Community Immigration Pilot',
 } as const;
 export type RouteId = keyof typeof ROUTES;
 export const isRoute = (id: string | null): id is RouteId => id !== null && Object.hasOwn(ROUTES, id);
 
-const OFFERS = ['none', 'other', 'aip', 'rcip', 'fcip'] as const;
+const OFFERS = ['none', 'other', 'aip', 'rural-program', 'rcip', 'fcip'] as const;
 export interface Candidate {
   age: number | null;
   education: Education | null;
@@ -36,6 +40,7 @@ export interface Candidate {
   recent: boolean | null;
   tradeYears: boolean | null;
   tradeDocument: boolean | null;
+  recommendation: boolean | null;
   related: boolean | null;
   family: number | null;
   authorizedJob: boolean;
@@ -58,6 +63,7 @@ export function sanitizeCandidate(raw: unknown): Candidate {
     age: integer(c.age, 17, 100), education: choice(EDUCATION.map(e => e.value), c.education), noc: occupation(c.noc),
     english: choice(BENCHMARKS, c.english), french: choice(BENCHMARKS, c.french), partner: answer(c.partner),
     canadianYears: choice([0, 1, 2, 3, 4, 5] as const, c.canadianYears), foreignYears: choice([0, 1, 2, 3] as const, c.foreignYears),
+    recommendation: offer === 'rcip' || offer === 'rural-program' ? answer(c.recommendation) : null,
     offer, offerNoc: offer && offer !== 'none' ? occupation(c.offerNoc) : null,
     continuous: answer(c.continuous), recent: answer(c.recent), tradeYears: answer(c.tradeYears),
     tradeDocument: answer(c.tradeDocument), related: answer(c.related), family: integer(c.family, 1, 100),
@@ -92,6 +98,7 @@ export const FUNDS = {
   'express-entry-cec': express, 'express-entry-fswp': express, 'express-entry-fstp': express,
   aip: { amounts: [3815, 4750, 5840, 7090, 8042, 9070, 10098], additional: 1028,
     edition: '2025-07-29', url: ATLANTIC + '/proof-funds.html' },
+  'rural-program': { ...community, url: RURAL + '/eligibility/proof-funds.html' },
   rcip: { ...community, url: RCIP + '/proof-funds.html' },
   fcip: { ...community, url: FCIP + '/proof-funds.html' },
 };
@@ -140,10 +147,14 @@ export function pathways(c: Candidate): Pathway[] {
   }
   const offer = (id: RouteId, url: string) => criterion('Valid job offer from a designated employer for this program',
     c.offer === null || c.offer === 'other' ? null : c.offer === id, url);
-  const community = (id: 'rcip' | 'fcip', base: string): Pathway => ({
+  const community = (id: 'rural-program' | 'rcip' | 'fcip', base: string): Pathway => ({
     id, url: base + '.html',
     criteria: [
       offer(id, base + '.html'),
+      ...(id === 'fcip' ? [] : [criterion(id === 'rcip'
+        ? 'Unexpired pilot recommendation dated December 31, 2026 or earlier'
+        : 'Valid community recommendation for the permanent program',
+        c.offer === id ? c.recommendation : null, id === 'rcip' ? PILOTS + '/rural-immigration.html' : RURAL_EMPLOYERS)]),
       id === 'fcip' ? criterion('French at NCLC 5 in all four skills', min(c.french, 5), base + '/language-test.html')
         : offered === null ? criterion('Language depends on offer TEER. Enter the offer occupation.', null, base + '/language-test.html')
         : language(offered < 2 ? 6 : offered < 4 ? 5 : 4, base + '/language-test.html'),
@@ -152,7 +163,8 @@ export function pathways(c: Candidate): Pathway[] {
         c.offer === id ? c.related : null, base + '/work-experience.html'),
     ],
     review: 'Confirm local occupation priorities, community recommendation, settlement funds and intake.' +
-      (id === 'rcip' ? ' The pilot closes January 1, 2027. Apply before a qualifying 2026 recommendation expires.' : ''),
+      (id === 'rcip' ? ' Pilot closure on January 1, 2027. Apply before your qualifying pilot recommendation expires.'
+        : id === 'rural-program' ? ' IRCC lists January 1, 2027 as the start date. Verify designation under the permanent program.' : ''),
   });
   const results: Pathway[] = [
     { id: 'express-entry-fswp', url: fswp, criteria: [
@@ -182,7 +194,7 @@ export function pathways(c: Candidate): Pathway[] {
       criterion('One related year in the past five or an Atlantic graduate exemption',
         c.offer === 'aip' ? c.related : null, ATLANTIC + '/how-to-immigrate/work-experience.html'),
     ], review: 'Confirm offer duration, work duties, settlement plan, funds and provincial endorsement.' },
-    community('rcip', RCIP), community('fcip', FCIP),
+    community('rural-program', RURAL + '/eligibility'), community('rcip', RCIP), community('fcip', FCIP),
   ];
   return results;
 }

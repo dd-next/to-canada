@@ -26,8 +26,7 @@ def pei_state(feed):
 class ManualPEI(unittest.TestCase):
     def setUp(self):
         inputs = source_inputs()
-        # The fixture is a three-round excerpt. Give this test its own matching category totals.
-        table = inputs[PEI_PAGE].replace("1791", "334")
+        table = inputs[PEI_PAGE]
         self.body = (f'<html><head><link rel="canonical" href="{PEI_PAGE}"></head>'
                      f'<body>{table}</body></html>').encode()
         feed = refresh({}, inputs.__getitem__, NOW)
@@ -66,6 +65,22 @@ class ManualPEI(unittest.TestCase):
         for timestamp in (NOW, "2026-12-08T14:00:00Z", "2026-12-08", "2026-12-08T08:00:00"):
             with self.subTest(timestamp=timestamp), self.assertRaises(ValueError):
                 import_pei.preview(self.failed, self.body, timestamp, CLOCK)
+
+    def test_automatic_reconciliation_and_year_rollover(self):
+        table = source_inputs()[PEI_PAGE]
+        for broken in (table.replace("334", "335"), table.replace("for 2026", "for 2027"),
+                       table.split("<tr><td>Total")[0] + "</tbody></table>"):
+            self.inputs[PEI_PAGE] = broken
+            result = refresh(self.failed, self.inputs.__getitem__, CAPTURED)
+            self.assertEqual(pei_state(result)["status"], "failed")
+            self.assertEqual(pei_state(result)["lastSuccessfulCheckAt"], NOW)
+            self.assertEqual(pei_state(result)["count"], 3)
+            self.assertEqual(sum(s["status"] == "failed" for s in result["sources"]), 1)
+        self.inputs[PEI_PAGE] = table.replace("2026", "2027")
+        result = refresh(self.failed, self.inputs.__getitem__, "2027-12-08T08:00:00Z")
+        self.assertEqual(pei_state(result)["status"], "ok")
+        self.assertEqual(pei_state(result)["count"], 6)
+        self.assertEqual(pei_state(result)["coverageStart"], "2026-01-15")
 
     def test_automated_truncation_is_a_failed_check(self):
         self.inputs[PEI_PAGE] = source_inputs()[PEI_PAGE].replace("11/09/2026", "11/10/2026")
