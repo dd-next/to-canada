@@ -30,7 +30,6 @@ jobs:
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
       sha: ${{ steps.commit.outputs.sha }}
-      source_failure: ${{ steps.refresh.outputs.source_failure }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -40,18 +39,7 @@ jobs:
           python-version: '3.12'
       - run: pip install 'requests>=2.31'
       - name: Refresh official immigration feeds
-        id: refresh
-        run: |
-          set +e
-          python3 -I pipeline/updates/run.py
-          code=$?
-          set -e
-          if [ "$code" = 2 ]; then
-            echo 'source_failure=true' >> "$GITHUB_OUTPUT"
-            echo 'One or more sources failed; their last valid entries are retained.' >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$code" != 0 ]; then
-            exit "$code"
-          fi
+        run: python3 -I pipeline/updates/run.py --warn-on-source-failure
       - name: Validate snapshot and ingestion regressions
         run: |
           python3 -I pipeline/updates/check.py
@@ -82,12 +70,3 @@ jobs:
     uses: ./.github/workflows/deploy-pages.yml
     with:
       ref: ${{ needs.refresh.outputs.sha }}
-
-  report-source-failure:
-    needs: [refresh, deploy]
-    if: always() && needs.refresh.outputs.source_failure == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          echo 'Immigration check incomplete. Last valid records were retained and source status was published. Inspect the refresh log.'
-          exit 1

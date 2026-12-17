@@ -1,19 +1,24 @@
 """Focused regressions, with real source excerpts; no network or extra test stack."""
 import copy
 import fcntl
+import io
 import json
+import os
 import select
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ingest import (SOURCES, NEWS_PAGE, PDU_ENDPOINT, ROUNDS_PAGE, parse_news, parse_pdu,
                     parse_rounds, news_endpoint, rounds_endpoint, merge_source, validate_feed,
                     news_atom_endpoint, news_publication_types)
 from sources import IRCC_IDS, NS_FEED, PEI_NEWS_FEED, PEI_PAGE, NL_PAGE
+import run
 from run import refresh
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -156,7 +161,7 @@ class IRCCUpdatesTests(unittest.TestCase):
     def test_network_failure_retains_entries_and_successful_check_time(self):
         def read(url):
             if url == PDU_ENDPOINT:
-                raise OSError("Simulated unavailable official source")
+                raise run.FetchError("Simulated unavailable official source")
             return self.inputs[url]
         after = refresh(self.feed, read, LATER)
         self.assertEqual([e for e in after["entries"] if e["sourceId"] == SOURCES[1]["id"]],
@@ -165,6 +170,47 @@ class IRCCUpdatesTests(unittest.TestCase):
         self.assertEqual(state["status"], "failed")
         self.assertEqual(state["lastSuccessfulCheckAt"], NOW)
         self.assertEqual(state["lastCheckedAt"], LATER)
+
+    def test_workflow_warns_on_skips_then_recovers(self):
+        def read(url):
+            if url == NL_PAGE:
+                raise run.FetchError("Timeout")
+            if url == PEI_PAGE:
+                return "<title>Radware Page</title>"
+            return self.inputs[url]
+
+        partial = refresh(self.feed, read, LATER)
+        skipped = [s for s in partial["sources"] if s["status"] == "failed"]
+        self.assertEqual([s["id"] for s in skipped], ["pei-eoi-draws", "nl-ita-updates"])
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()) as log:
+            summary = Path(directory) / "summary.md"
+            with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}):
+                self.assertEqual(run.report_sources(partial["sources"], warn_on_source_failure=True), 0)
+            self.assertEqual(log.getvalue().count("::warning::"), 2)
+            self.assertIn("2 of 7 sources skipped", summary.read_text())
+            for state in skipped:
+                self.assertIn(state["label"], summary.read_text())
+                self.assertIn(f"Retained {state['count']} records", summary.read_text())
+                self.assertEqual(state["lastSuccessfulCheckAt"], NOW)
+            self.assertIn(NOW, summary.read_text())
+            self.assertEqual(run.report_sources(partial["sources"], warn_on_source_failure=False), 2)
+        recovered = refresh(partial, self.inputs.__getitem__, "2026-12-09T06:00:00Z")
+        self.assertTrue(all(s["status"] == "ok" and "error" not in s for s in recovered["sources"]))
+
+    def test_outage_can_warn_but_internal_errors_still_stop_publication(self):
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()) as log:
+            output = Path(folder) / "updates.json"
+            output.write_text(json.dumps(self.feed))
+            with patch.object(run, "OUTPUT", output), patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}):
+                with patch.object(run, "fetch", side_effect=run.FetchError("Unavailable")):
+                    self.assertEqual(run.refresh_locked(warn_on_source_failure=True), 0)
+                self.assertEqual(log.getvalue().count("::warning::"), len(SOURCES))
+                self.assertEqual(json.loads(output.read_text())["entries"], self.feed["entries"])
+                before = output.read_bytes()
+                with patch.object(run, "fetch", side_effect=RuntimeError("runner bug")):
+                    with self.assertRaisesRegex(RuntimeError, "runner bug"):
+                        run.refresh_locked(warn_on_source_failure=True)
+                self.assertEqual(output.read_bytes(), before)
 
     def test_unexpected_format_retains_source_and_reports_error(self):
         self.inputs[PDU_ENDPOINT] = '{"data": []}'
@@ -265,7 +311,7 @@ def flock(fd, operation):
     return original_flock(fd, operation)
 run.fcntl.flock = flock
 def unavailable(*args, **kwargs):
-    raise OSError('Offline concurrency regression; preserve the feed read after locking')
+    raise run.FetchError('Offline concurrency regression; preserve the feed read after locking')
 run.fetch = unavailable
 raise SystemExit(run.main())
 '''
